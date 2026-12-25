@@ -1,0 +1,11 @@
+== KDGM16-50
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2166]
+PASS      L, low X side                         spec         0  got     0.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      L, high X side                        spec        50  got    50.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      M outside diameter, low Z side        spec        -8  got    -8.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      M outside diameter, high Z side       spec         8  got     8.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      no wrench flats                       spec         2  got          2           [S1 2019 US p.2166] the two end faces
+PASS      threads                               spec         1  got          1           [S1 2019 US p.2166]
+PASS      thread over the whole length M16      spec       yes  got        yes           [S1 2019 US p.2166]
+PASS      number of holes, counted on the page  spec         0  got          0           [S1 p.2166] solid rods with an outside thread; wrench flats are no holes
+9/9 passed

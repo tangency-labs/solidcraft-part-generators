@@ -1,0 +1,19 @@
+key,thread,sizes,mode,list,sibling,coarse,material,hardness,surface,nut,page
+ANBM,F,3|4|5|6|8|10|12,selectable,NIC,,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,electroless nickel plating,"1018 carbon steel or equivalent, trivalent chromate",1694
+ANB,F,3|4|5|6|8|10|12|16|20,selectable,STD,ANFB,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",1694
+ANFB,F,3|4|5|6|8|10|12|16|20,configurable,CFG,,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",1694
+ANBH,F,3|4|5|6|8|10|12|16|20,selectable,ALY,ANFBH,,4137 alloy steel,50 HRC or more at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",1694
+ANFBH,F,3|4|5|6|8|10|12|16|20,configurable,CFG,,,4137 alloy steel,50 HRC or more at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",1694
+ANBS,F,3|4|5|6|8|10|12|16|20,selectable,STD,ANFBS,,304 stainless steel,,,304 stainless steel or equivalent,1694
+ANFBS,F,3|4|5|6|8|10|12|16|20,configurable,CFG,,,304 stainless steel,,,304 stainless steel or equivalent,1694
+SANB,F,3|4|5|6|8|10|12|16|20,selectable,STD,SANFB,,420J2 stainless steel,45 HRC or more at the tip,,304 stainless steel or equivalent,1694
+SANFB,F,3|4|5|6|8|10|12|16|20,configurable,CFG,,,420J2 stainless steel,45 HRC or more at the tip,,304 stainless steel or equivalent,1694
+ANBNM,C,3|4|5|6|8|10|12,selectable,NIC,,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,electroless nickel plating,"1018 carbon steel or equivalent, trivalent chromate",1694
+ANBN,C,3|4|5|6|8|10|12|16|20,selectable,STD,ANFBN,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",1694
+ANFBN,C,3|4|5|6|8|10|12|16|20,configurable,CFG,,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",1694
+ANBNH,C,3|4|5|6|8|10|12|16|20,selectable,ALY,ANFBNH,,4137 alloy steel,50 HRC or more at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",1694
+ANFBNH,C,3|4|5|6|8|10|12|16|20,configurable,CFG,,,4137 alloy steel,50 HRC or more at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",1694
+ANBNS,C,3|4|5|6|8|10|12|16|20,selectable,STD,ANFBNS,,304 stainless steel,,,304 stainless steel or equivalent,1694
+ANFBNS,C,3|4|5|6|8|10|12|16|20,configurable,CFG,,,304 stainless steel,,,304 stainless steel or equivalent,1694
+SANBN,C,3|4|5|6|8|10|12|16|20,selectable,STD,SANFBN,,420J2 stainless steel,45 HRC or more at the tip,,304 stainless steel or equivalent,1694
+SANFBN,C,3|4|5|6|8|10|12|16|20,configurable,CFG,,,420J2 stainless steel,45 HRC or more at the tip,,304 stainless steel or equivalent,1694

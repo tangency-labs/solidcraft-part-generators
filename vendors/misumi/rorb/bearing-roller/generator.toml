@@ -1,0 +1,152 @@
+id = "misumi.rorb.bearing-roller"
+name = "MISUMI rollers with bearings, straight and crowned (RORB, RORUS, ROCRS and 36 other types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "RORUS40-30"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Roller with bearings", "Conveyor roller", "Urethane roller with bearings", "Crowned roller with bearings"]
+keywords = ["roller", "bearing roller", "conveyor roller", "urethane roller", "rubber roller", "crowned roller", "idler roller"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "rorb-straight-roller"
+generator  = "rorb-straight-roller"
+pattern    = '^(?P<type>ROFRUS|ROFRUA|ROFRGA|ROFRHA|ROFRSS|ROFRTS|RORKS|RORKA|RORUS|RORUZ|RORUA|RORUP|RORGS|RORGA|RORHS|RORHA|RORSS|RORSA|RORJS|RORJA|RORWS|RORTS|RORTA|RORNS|RORNA|RORB|RORM|RORS|RORA)(?P<size>\d{2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", length_mm = "{length}" }
+examples          = ["RORB40-30"]
+negative_examples = ["RORB40-30-SB", "RORB4030", "ROCRB40-30", "RORB40A-30"]
+
+[[declares.matches]]
+id         = "rorb-straight-roller-altered"
+generator  = "rorb-straight-roller"
+pattern    = '^(?P<type>ROFRUS|ROFRUA|ROFRGA|ROFRHA|ROFRSS|ROFRTS|RORKS|RORKA|RORUS|RORUZ|RORUA|RORUP|RORGS|RORGA|RORHS|RORHA|RORSS|RORSA|RORJS|RORJA|RORWS|RORTS|RORTA|RORNS|RORNA|RORB|RORM|RORS|RORA)(?P<size>\d{2})-(?P<length>\d{2,3})-(?P<alt>UDC|SB)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", length_mm = "{length}", alt = "{alt}" }
+examples          = ["RORB40-30-SB"]
+negative_examples = ["RORB40-30", "RORB4030-SB", "ROCRB40-30-SB", "RORB40A-30-SB"]
+
+[[declares.matches]]
+id         = "rorb-straight-roller-a"
+generator  = "rorb-straight-roller"
+pattern    = '^(?P<type>ROFRUS|ROFRUA|ROFRGA|ROFRHA|ROFRSS|ROFRTS|RORKS|RORKA|RORUS|RORUZ|RORUA|RORUP|RORGS|RORGA|RORHS|RORHA|RORSS|RORSA|RORJS|RORJA|RORWS|RORTS|RORTA|RORNS|RORNA|RORB|RORM|RORS|RORA)(?P<size>\d{2})A-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", wide = "A", length_mm = "{length}" }
+examples          = ["RORB40A-30"]
+negative_examples = ["RORB40A-30-SB", "RORB40A30", "ROCRB40A-30", "RORB40-30"]
+
+[[declares.matches]]
+id         = "rorb-straight-roller-a-altered"
+generator  = "rorb-straight-roller"
+pattern    = '^(?P<type>ROFRUS|ROFRUA|ROFRGA|ROFRHA|ROFRSS|ROFRTS|RORKS|RORKA|RORUS|RORUZ|RORUA|RORUP|RORGS|RORGA|RORHS|RORHA|RORSS|RORSA|RORJS|RORJA|RORWS|RORTS|RORTA|RORNS|RORNA|RORB|RORM|RORS|RORA)(?P<size>\d{2})A-(?P<length>\d{2,3})-(?P<alt>UDC|SB)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", wide = "A", length_mm = "{length}", alt = "{alt}" }
+examples          = ["RORB40A-30-SB"]
+negative_examples = ["RORB40A-30", "RORB40A30-SB", "ROCRB40A-30-SB", "RORB40-30-SB"]
+
+[[declares.matches]]
+id         = "rorb-crowned-core"
+generator  = "rorb-crowned-core"
+pattern    = '^(?P<type>ROCRB|ROCRM|ROCRS|ROCRA)(?P<size>\d{2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", length_mm = "{length}" }
+examples          = ["ROCRB40-30"]
+negative_examples = ["ROCRB40-30-SB", "ROCRB4030", "RORB40-30", "ROCRB40A-30"]
+
+[[declares.matches]]
+id         = "rorb-crowned-core-altered"
+generator  = "rorb-crowned-core"
+pattern    = '^(?P<type>ROCRB|ROCRM|ROCRS|ROCRA)(?P<size>\d{2})-(?P<length>\d{2,3})-(?P<alt>UDC|SB)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", length_mm = "{length}", alt = "{alt}" }
+examples          = ["ROCRB40-30-SB"]
+negative_examples = ["ROCRB40-30", "ROCRB4030-SB", "RORB40-30-SB", "ROCRB40A-30-SB"]
+
+[[declares.matches]]
+id         = "rorb-crowned-core-a"
+generator  = "rorb-crowned-core"
+pattern    = '^(?P<type>ROCRB|ROCRM|ROCRS|ROCRA)(?P<size>\d{2})A-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", wide = "A", length_mm = "{length}" }
+examples          = ["ROCRB40A-30"]
+negative_examples = ["ROCRB40A-30-SB", "ROCRB40A30", "RORB40A-30", "ROCRB40-30"]
+
+[[declares.matches]]
+id         = "rorb-crowned-core-a-altered"
+generator  = "rorb-crowned-core"
+pattern    = '^(?P<type>ROCRB|ROCRM|ROCRS|ROCRA)(?P<size>\d{2})A-(?P<length>\d{2,3})-(?P<alt>UDC|SB)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", wide = "A", length_mm = "{length}", alt = "{alt}" }
+examples          = ["ROCRB40A-30-SB"]
+negative_examples = ["ROCRB40A-30", "ROCRB40A30-SB", "RORB40A-30-SB", "ROCRB40-30-SB"]
+
+[[declares.matches]]
+id         = "rorb-crowned-lined"
+generator  = "rorb-crowned-lined"
+pattern    = '^(?P<type>ROCRUS|ROCRUA|ROCRGS|ROCRGA|ROCRHS|ROCRSS)(?P<size>\d{2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", length_mm = "{length}" }
+examples          = ["ROCRUS40-30"]
+negative_examples = ["ROCRUS40-30-SB", "ROCRUS4030", "ROCRS40-30", "ROCRUS40A-30"]
+
+[[declares.matches]]
+id         = "rorb-crowned-lined-altered"
+generator  = "rorb-crowned-lined"
+pattern    = '^(?P<type>ROCRUS|ROCRUA|ROCRGS|ROCRGA|ROCRHS|ROCRSS)(?P<size>\d{2})-(?P<length>\d{2,3})-(?P<alt>UDC|SB)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", length_mm = "{length}", alt = "{alt}" }
+examples          = ["ROCRUS40-30-SB"]
+negative_examples = ["ROCRUS40-30", "ROCRUS4030-SB", "ROCRS40-30-SB", "ROCRUS40A-30-SB"]
+
+[[declares.matches]]
+id         = "rorb-crowned-lined-a"
+generator  = "rorb-crowned-lined"
+pattern    = '^(?P<type>ROCRUS|ROCRUA|ROCRGS|ROCRGA|ROCRHS|ROCRSS)(?P<size>\d{2})A-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", wide = "A", length_mm = "{length}" }
+examples          = ["ROCRUS40A-30"]
+negative_examples = ["ROCRUS40A-30-SB", "ROCRUS40A30", "ROCRS40A-30", "ROCRUS40-30"]
+
+[[declares.matches]]
+id         = "rorb-crowned-lined-a-altered"
+generator  = "rorb-crowned-lined"
+pattern    = '^(?P<type>ROCRUS|ROCRUA|ROCRGS|ROCRGA|ROCRHS|ROCRSS)(?P<size>\d{2})A-(?P<length>\d{2,3})-(?P<alt>UDC|SB)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", wide = "A", length_mm = "{length}", alt = "{alt}" }
+examples          = ["ROCRUS40A-30-SB"]
+negative_examples = ["ROCRUS40A-30", "ROCRUS40A30-SB", "ROCRS40A-30-SB", "ROCRUS40-30-SB"]
+
+[inputs]
+part_type = { choices = ["RORB", "RORM", "RORS", "RORA", "RORKS", "RORKA", "RORUS", "RORUZ", "RORUA", "RORUP", "RORGS", "RORGA", "RORHS", "RORHA", "RORSS", "RORSA", "RORJS", "RORJA", "RORWS", "RORTS", "RORTA", "RORNS", "RORNA", "ROCRB", "ROCRM", "ROCRS", "ROCRA", "ROCRUS", "ROCRUA", "ROCRGS", "ROCRGA", "ROCRHS", "ROCRSS", "ROFRUS", "ROFRUA", "ROFRGA", "ROFRHA", "ROFRSS", "ROFRTS"] }
+length_mm = { min = 15, max = 100 }
+alt = { choices = ["UDC", "SB"] }
+
+[guarantee]
+not_guaranteed = [
+  "L in 1 mm steps with No. 50 and 50A: p.1148 prints 26 to 99 mm for both, p.1149 prints 26 to 50 mm for No. 50 and 51 to 99 mm for No. 50A. Only the lengths both pages allow are offered; ask MISUMI for the others.",
+  "D, d, D1, dh, B and L are drawn at their nominal values. The printed tolerances (D +-0.2, D1 H7, L 0/-0.2) are stated in the part properties or in the README and are not geometry.",
+  "Each bearing is drawn as one plain ring d x D1 x B: no inner and outer ring, balls, shields or edge radii. The catalog refers to its bearing pages for those.",
+  "The crown is drawn as one circular arc through the full D at mid-length and 0.3 mm less on the radius at both ends. The catalog prints the 0.3 and draws a curve, but gives no radius and no name for it.",
+  "One of the drawings marks the seat at the left end B1 instead of B. No table has a B1, so both seats are drawn B deep.",
+  "The hole dh between the bearings of No. 35A is 15 mm in the table of the listed lengths and 18 mm in the table of the lengths in 1 mm steps. Each type is drawn with its own table; nothing fits into this hole.",
+  "Edges are drawn sharp, as on the page. Hardness, color, material, surface treatment and roughness are stated as printed or left out and are never checked. No weight is printed, so there is no mass check."
+]

@@ -1,0 +1,35 @@
+[[rows]]
+designs = ["fxha-standard"]
+data = "standard.csv"
+[rows.values]
+shaft_d = "D"
+tap_m = "M"
+root_d = "d"
+groove_m = "m"
+end_n = "n"
+collar = "H"
+flats_w = "W"
+
+[[rows]]
+designs = ["fxha-stepped"]
+data = "stepped.csv"
+[rows.values]
+shaft_d = "D"
+tap_m = "M"
+root_d = "d"
+groove_m = "m"
+end_n = "n"
+collar = "H"
+flats_w = "W"
+boss = "V"
+
+[[rows]]
+designs = ["fxha-hex"]
+data = "hex.csv"
+[rows.values]
+shaft_d = "D"
+tap_m = "M"
+root_d = "d"
+groove_m = "m"
+end_n = "n"
+af = "B"

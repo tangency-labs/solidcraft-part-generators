@@ -1,0 +1,12 @@
+key,value,meaning,source,page,status
+cover_pilot_h,2,"BVFCC and BVFPC types: height of the pilot D above the flange face, +0.02/0",S1,2019 US p.1058,labelled
+web_t,3,BVFCC types: outer face to the bottom of the dh recess,S1,2019 US p.1058,labelled
+recess_t,1,BVFPC types: pilot end to the bottom of the dh recess,S1,2019 US p.1058,labelled
+groove_t,0.8,BVFPC types: depth of the gasket groove in the flange face,S1,2019 US p.1058,labelled
+gasket_t,1,thickness of the included gasket,S1,2019 US p.1058,labelled
+chamfer_c,0.5,both rims of the flange and the end of the pilot: C0.5,S1,2019 US p.1059,labelled
+v_lower,0.1,lower limit of the V hole: V +0.1,S1,2019 US p.1059,labelled
+v_upper,0.3,upper limit of the V hole: V +0.3,S1,2019 US p.1059,labelled
+corner_r,0.5,"alteration FC: round between the wall and the bottom of the blind hole, R0.5",S1,2019 US p.1059 Alterations,labelled
+fc_min,3,alteration FC: smallest depth,S1,2019 US p.1059 Alterations,published
+fc_rest,1,alteration FC: FC at most T minus this,S1,2019 US p.1059 Alterations,published

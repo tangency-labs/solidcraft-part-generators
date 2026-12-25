@@ -1,0 +1,18 @@
+[[rows]]
+designs = ["fxkb-standard"]
+data = "sizes.csv"
+[rows.values]
+shaft_d = "D"
+pilot = "P"
+thread_m = "M"
+af = "B"
+
+[[rows]]
+designs = ["fxkb-stepped"]
+data = "sizes.csv"
+[rows.values]
+shaft_d = "D"
+pilot = "P"
+thread_m = "M"
+af = "B"
+boss = "V"

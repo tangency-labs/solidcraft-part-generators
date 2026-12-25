@@ -1,0 +1,12 @@
+GDT35-450	GDT35-450: No. 35 is not listed; listed: 40, 50, 60 (2019 US catalog p.1533)
+GDC80-450	GDC80-450: No. 80 is not listed; listed: 40, 50, 60 (2019 US catalog p.1533)
+GDT50-500	GDT50-500: L 500 is not offered; offered: 450, 950, 2000 mm (2019 US catalog p.1533)
+GDC50-1000	GDC50-1000: L 1000 is not offered; offered: 450, 950, 2000 mm (2019 US catalog p.1533)
+GDC40-3000	GDC40-3000: L 3000 is not offered; offered: 450, 950, 2000 mm (2019 US catalog p.1533)
+GDT50	`GDT50` is not a MISUMI raised track or channel ordering code; write GDT<No.>-<L>, such as GDT50-450
+GDT50450	GDT50450: did you mean GDT50-450?
+GDC602000	GDC602000: did you mean GDC60-2000?
+GDTC50-450	`GDTC50-450` is not a MISUMI raised track or channel ordering code; write GDT<No.>-<L>, such as GDT50-450
+GDT50-0450	`GDT50-0450` is not a MISUMI raised track or channel ordering code; write GDT<No.>-<L>, such as GDT50-450
+GDT050-450	`GDT050-450` is not a MISUMI raised track or channel ordering code; write GDT<No.>-<L>, such as GDT50-450
+GDC50-450-N	`GDC50-450-N` is not a MISUMI raised track or channel ordering code; write GDC<No.>-<L>, such as GDC50-450

@@ -1,0 +1,10 @@
+# Row names are type and chain number. E, F, G, H and L come from the code reader.
+[[rows]]
+designs = ["gdt-rail"]
+data = "sizes.csv"
+key = "{key}"
+[rows.values]
+rib_a = 'A'
+rib_b = 'B'
+wide_c = 'C'
+high_d = 'D'

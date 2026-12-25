@@ -1,0 +1,13 @@
+== DGMS16-400-390
+PASS      one closed body                             spec         1  got          1           [S1 2019 US p.2166]
+PASS      L, low X side                               spec         0  got     0.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      L, high X side                              spec       400  got   400.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      M outside diameter, low Z side              spec        -8  got    -8.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      M outside diameter, high Z side             spec         8  got     8.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      wrench flats 10 long, S from the end x = 0  spec       yes  got        yes           [S1 2019 US p.2166] x = 390 to 400
+PASS      two parallel wrench flats                   spec       yes  got        yes           [S1 2019 US p.2166]
+PASS      W across the wrench flats                   spec        14  got    14.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      threads                                     spec         1  got          1           [S1 2019 US p.2166]
+PASS      thread over the whole length M16            spec       yes  got        yes           [S1 2019 US p.2166]
+PASS      number of holes, counted on the page        spec         0  got          0           [S1 p.2166] solid rods with an outside thread; wrench flats are no holes
+11/11 passed

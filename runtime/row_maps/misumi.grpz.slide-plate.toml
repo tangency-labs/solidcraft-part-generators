@@ -1,0 +1,12 @@
+# One row per type and screw hole. A, B, T and the places of the holes come from the code reader.
+
+[[rows]]
+designs = ["grpz-slide-plate"]
+match = "[2346]H[AB]?-(?P<screw>[PZ][0-9])"
+data = "holes.csv"
+key = "{key}"
+find = "{screw}"
+[rows.values]
+hole_d = "d"
+head_d = "d1"
+head_h = "h"

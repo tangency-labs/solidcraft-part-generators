@@ -1,0 +1,34 @@
+# core_d is D less two linings of 3 mm (rows U), or D without a lining (rows C); clear_d is M + 1. The MC rows have the holes of the
+# printed M; every other thread size is switched off.
+[[rows]]
+designs = ["rousp-press-fit-roller"]
+match = 'U-(?P<size_pair>\d+-\d+)'
+data = "python:catalogue.PAIRS"
+key = "{D}-{d}"
+find = "{size_pair}"
+codes = ["ROUSP{D}-{d}-{item(lengths, 0)}"]
+[rows.values]
+outer_d = 'D'
+bore_d = 'd'
+core_d = 'D - 2 * 3'
+clear_d = 'thread(tap) + 1'
+"suppress:Clear*" = 'True'
+"suppress:*M3*" = 'True'
+"suppress:*M4*" = 'True'
+"suppress:*M5*" = 'True'
+[[rows]]
+designs = ["rousp-press-fit-roller"]
+match = 'U-(?P<size_pair>\d+-\d+)-MC'
+data = "python:catalogue.PAIRS"
+key = "{D}-{d}"
+find = "{size_pair}"
+codes = ["ROUSP{D}-{d}-{item(lengths, 0)}-MC"]
+[rows.values]
+outer_d = 'D'
+bore_d = 'd'
+core_d = 'D - 2 * 3'
+clear_d = 'thread(tap) + 1'
+"suppress:Clear*" = 'False'
+"suppress:*M3*" = 'tap != "M3"'
+"suppress:*M4*" = 'tap != "M4"'
+"suppress:*M5*" = 'tap != "M5"'

@@ -1,0 +1,83 @@
+id = "misumi.sbrk.sensor-bracket"
+name = "MISUMI sensor brackets, flag rods and disc flags (SBRK, DSB, DGSF, DGM, DGMS, DSS, DMG, DMGFS)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "DSB12"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Sensor bracket", "Sensor flag", "Sensor dog", "Proximity sensor bracket", "Detection disc"]
+keywords = ["sensor bracket", "sensor flag", "proximity sensor", "sensor dog", "flag rod", "detection disc"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "sbrk-bracket"
+generator  = "sbrk-bracket"
+pattern    = '^(?P<type>SBRK)(?P<rest>4-(?:8|12))$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SBRK4-8", "SBRK4-12"]
+negative_examples = ["SBRK4", "SBRK4-10"]
+
+[[declares.matches]]
+id         = "sbrk-flag-bracket"
+generator  = "sbrk-flag-bracket"
+pattern    = '^(?P<type>DSB)(?P<rest>10|12|16)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["DSB10", "DSB16"]
+negative_examples = ["DSB8", "DSB12-10"]
+
+[[declares.matches]]
+id         = "sbrk-flag-rod"
+generator  = "sbrk-flag-rod"
+pattern    = '^(?P<type>K?DG(?:SF|M))(?P<rest>1[026]-\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["DGSF10-150", "KDGM16-400"]
+negative_examples = ["DGSF10", "DGM10-150-20", "DGSF8-150"]
+
+[[declares.matches]]
+id         = "sbrk-flag-rod-flats"
+generator  = "sbrk-flag-rod"
+pattern    = '^(?P<type>K?DGMS)(?P<rest>1[026]-\d{2,3}-\d{1,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["DGMS16-300-100", "KDGMS10-50-0"]
+negative_examples = ["DGMS16-300"]
+
+[[declares.matches]]
+id         = "sbrk-set-disc"
+generator  = "sbrk-set-disc"
+pattern    = '^(?P<type>DSS|DMGFS|DMG)(?P<rest>(?:25|30|40|50)-(?:8|10|12|16))$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["DSS25-8", "DMG30-10", "DMGFS50-16"]
+negative_examples = ["DMG30", "DSS60-16"]
+
+[inputs]
+part_type = { choices = ["SBRK", "DSB", "DGSF", "KDGSF", "DGM", "KDGM", "DGMS", "KDGMS", "DSS", "DMG", "DMGFS"] }
+length = { min = 50, max = 600 }
+
+[guarantee]
+not_guaranteed = [
+  "The slit discs DSG, DMS and DMSL of p.2167 are not made: the page prints no diameter for the counterbore and the passage of their clamp screw, and the drawing shows the passage as wide as the screw.",
+  "The bore d of DSS is drawn at d + 0.15, the middle of the printed limits +0.1 to +0.2. D is drawn at its nominal value; its tolerance 0.1 is not modeled.",
+  "DSS and DMG: the set screws are drawn in the middle of the width of 14; that place is not printed and never checked.",
+  "DSB: the round top (R 15 about the thread, from 75 - 60), the thickness of the foot (as the upright, 6) and the outside radius of the bend (3 + 6) follow from printed sizes and the drawing; they are not printed.",
+  "SBRK: the two foot holes are drawn in the middle of the depth of 8; that place is not printed.",
+  "The rods are drawn at nominal D; the printed tolerance 0 to -0.2 is not modeled.",
+  "Threads are cosmetic. The bore under a thread is nominal minus pitch, rounded to the usual drill (approximate).",
+  "The end chamfers of the rods and the thread run-outs are drawn without sizes and are not modeled.",
+  "Set screws and brass balls are accessories and are not modeled. Material and surface treatment are stated as printed and never checked."
+]

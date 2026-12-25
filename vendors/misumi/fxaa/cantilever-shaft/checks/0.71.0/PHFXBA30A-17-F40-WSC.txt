@@ -1,0 +1,35 @@
+== PHFXBA30A-17-F40-WSC
+PASS      one closed body                                                 spec         1  got          1           [S1 2019 US p.914]
+PASS      mount thread end face                                           spec       -24  got   -24.0000  +-0.002  [S1 2019 US p.914] x = 0 is the collar face on the mount side
+PASS      end face (Y + F + n)                                            spec        62  got    62.0000  +-0.002  [S1 2019 US p.914]
+PASS      axis Y                                                          spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      axis Z                                                          spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      mount thread: undercut g within the printed 1.5 to 3            spec       yes  got        yes           [S1 2019 US p.914] read 2.250
+PASS      mount thread: undercut f within the printed 13.6 to 13.8        spec       yes  got        yes           [S1 2019 US p.914] read 13.700
+PASS      face at x = -24 looking -X                                      spec     201.1  got   201.0619  +-0.01   [S1 2019 US p.914] mm2
+PASS      face at x = 0 looking -X                                        spec     781.5  got   781.4788  +-0.01   [S1 2019 US p.914] mm2
+PASS      face at x = 5 looking +X                                        spec     51.79  got    51.7924  +-0.01   [S1 2019 US p.914] mm2
+PASS      face at x = 15 looking -X                                       spec     30.82  got    30.8226  +-0.01   [S1 2019 US p.914] mm2
+PASS      face at x = 17 looking +X                                       spec     201.1  got   201.0619  +-0.01   [S1 2019 US p.914] mm2
+PASS      face at x = 57 looking +X                                       spec     64.43  got    64.4341  +-0.01   [S1 2019 US p.914] mm2
+PASS      face at x = 58.65 looking -X                                    spec     64.43  got    64.4341  +-0.01   [S1 2019 US p.914] mm2
+PASS      face at x = 62 looking +X                                       spec     706.9  got   706.8583  +-0.01   [S1 2019 US p.914] mm2
+PASS      no other faces across the axis                                  spec         9  got          9           [S1 2019 US p.914]
+PASS      wrench flats: sides                                             spec [(-1.0, 0.0), (0.0, -1.0), (0.0, 1.0), (1.0, 0.0)]  got [(-1.0, 0.0), (0.0, -1.0), (0.0, 1.0), (1.0, 0.0)]           [S1 2019 US p.914]
+PASS      W/2 flat (0.0, 1.0)                                             spec        16  got    16.0000  +-0.002  [S1 2019 US p.914]
+PASS      flat (0.0, 1.0) length x chord                                  spec     197.4  got   197.3534  +-0.01   [S1 2019 US p.914] mm2
+PASS      W/2 flat (0.0, -1.0)                                            spec        16  got    16.0000  +-0.002  [S1 2019 US p.914]
+PASS      flat (0.0, -1.0) length x chord                                 spec     197.4  got   197.3534  +-0.01   [S1 2019 US p.914] mm2
+PASS      W/2 flat (1.0, 0.0)                                             spec        16  got    16.0000  +-0.002  [S1 2019 US p.914]
+PASS      flat (1.0, 0.0) length x chord                                  spec     197.4  got   197.3534  +-0.01   [S1 2019 US p.914] mm2
+PASS      W/2 flat (-1.0, 0.0)                                            spec        16  got    16.0000  +-0.002  [S1 2019 US p.914]
+PASS      flat (-1.0, 0.0) length x chord                                 spec     197.4  got   197.3534  +-0.01   [S1 2019 US p.914] mm2
+PASS      volume                                                          spec 5.164e+04  got 51638.3505  +-0.0516384 [derived from the printed values] with the undercuts as read
+PASS      threads, and no other                                           spec         1  got          1           [S1 2019 US p.914]
+PASS      mount thread M16                                                spec         1  got          1           [S1 2019 US p.914]
+PASS      mount thread M16: length                                        spec     21.75  got    21.7500  +-0.01   [S1 2019 US p.914]
+GAP       D g6 limits                                                     spec -0.007 / -0.02  got          -           [S1 2019 US p.914] the model has the nominal diameter
+GAP       d limits                                                        spec +0 / -0.21  got          -           [S1 2019 US p.914] the model has the nominal diameter
+GAP       thread helix, chamfers, undercut radius, reliefs, center holes  spec not printed  got          -           [S1 2019 US p.914] not modeled
+PASS      number of holes, counted on the page                            spec         0  got          0           [S1 p.914-915] solid pin with outside thread, groove and wrench flats only, in all three shapes; the possible centering holes are mentioned in a note and not drawn
+30/30 passed, 3 declared gaps (GAP rows: shown, not counted)

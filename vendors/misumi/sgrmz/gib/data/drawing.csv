@@ -1,0 +1,3 @@
+key,value,meaning,source,page,status
+corner_max,0.5,4-C0.5 or less: the largest corner chamfer,S1,731,labelled
+t_tol,0.05,T +/-0.05,S1,731,labelled

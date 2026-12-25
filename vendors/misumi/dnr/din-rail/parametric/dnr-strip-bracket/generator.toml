@@ -1,0 +1,27 @@
+format = "solidcraft-generator/2"
+id = "dnr-strip-bracket"
+name = "MISUMI simple strip brackets"
+license = "CC0-1.0"
+model = "dnr-strip-bracket.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["EYST", "EYSTE"] }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._ -]" }
+
+[[template]]    # p.2179: the type is the whole code
+pattern = '{part_type}'
+
+[[template]]    # anything else after the type: refused, with the right spelling where there is one
+pattern = '{part_type}{joined}'
+
+[rows."EYST"]
+source = "S1"
+page = "2019 US p.2179"
+status = "needs_review"
+note = "Every size printed"
+
+[rows."EYSTE"]
+source = "S1"
+page = "2019 US p.2179"
+status = "needs_review"
+note = "Every size printed"

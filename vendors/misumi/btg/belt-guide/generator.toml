@@ -1,0 +1,50 @@
+id = "misumi.btg.belt-guide"
+name = "MISUMI timing belt guides (BTG, BTGZ)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "BTGZ200A-300-P100-H3-K5"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Timing belt guide", "Belt guide rail", "BTG", "BTGZ"]
+keywords = ["belt guide", "timing belt", "guide rail", "UHMW", "polyethylene", "conveyor", "T5", "T10", "counterbored"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "belt-guide"
+generator  = "btg-guide"
+pattern    = '^(?P<type>BTG)(?P<rest>[1-5][05]0[AB]?-[1-9]\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["BTG150-300", "BTG200A-1800"]
+negative_examples = ["BTG150", "BTGZ150-300", "BTG150-300-P50-H2-K4"]
+
+[[declares.matches]]
+id         = "belt-guide-with-holes"
+generator  = "btg-guide"
+pattern    = '^(?P<type>BTGZ)(?P<rest>[1-5][05]0[AB]?-[1-9]\d{2,3}-P[1-9]\d{1,2}-H(?:[2-9]|10)-K[456])$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["BTGZ200A-1200-P160-H8-K5"]
+negative_examples = ["BTGZ200A-1200", "BTGZ200A-1200-P160-H8", "BTG200A-1200-P160-H8-K5"]
+
+[inputs]
+part_type = { choices = ["BTG", "BTGZ"] }
+length = { min = 200, max = 1800 }
+pitch = { min = 50, max = 500 }
+holes = { min = 2, max = 10 }
+screw = { choices = ["4", "5", "6"] }
+
+[guarantee]
+not_guaranteed = [
+  "Both ends of the channel floor slope down as a lead-in for the belt. The page draws the slope without a size, so it is left out: the floor is flat from end to end.",
+  "All sizes are drawn at their nominal value. The page allows +-0.2 mm for A, B, C, D and E and +-1.0 mm for L.",
+  "The material and its thermal expansion are stated and never checked. The page prints no weight, so there is no mass check."
+]

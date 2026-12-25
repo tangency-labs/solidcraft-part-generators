@@ -1,0 +1,135 @@
+# Screw jacks: every B, with and without NR, every stroke
+SJKB17-10
+SJKB17-20
+SJKB17-30
+SJKB17-20-NR
+SJKN19-10
+SJKN19-20-NR
+SJKN24-20
+SJKS24-10-NR
+SJKS27-30
+SJKB27-30-NR
+# Leveling screws with a hexagon socket
+LVW12-10
+LVWM12-20
+LVWM16-15
+LVWS16-30
+LVWS20-15
+LVW20-40
+LVW24-20
+LVWM24-40
+LVWM30-25
+LVWS30-40
+LVFW12-10
+LVFWM12-30
+LVFWM16-15
+LVFWS16-37
+LVFWS20-15
+LVFW20-40
+LVFW24-20
+LVFWM24-47
+LVFWM30-25
+LVFWS30-60
+LVFW12-20
+# Leveling screws with wrench flats, with the washers of both materials
+LVGB12-10
+LVGM12-20
+LVGM16-15
+LVGB16-30
+LVGB20-15
+LVGM20-40
+LVGM24-20
+LVGB24-40
+LVGB30-25
+LVGM30-40
+LVGS12-10
+LVGS12-20
+LVGS16-15
+LVGS16-30
+LVGS20-15
+LVGS20-40
+LVGS24-20
+LVGS24-40
+LVGS30-25
+LVGS30-40
+# Leveling bolts
+LVB8-5
+LVBM8-30
+LVBM10-10
+LVBS10-50
+LVBS12-10
+LVB12-50
+LVB16-15
+LVBM16-80
+LVBM20-20
+LVBS20-80
+LVBS24-25
+LVB24-80
+LVB30-30
+LVBM30-100
+LVFB8-5
+LVFBM8-50
+LVFBM10-10
+LVFBS10-57
+LVFBS12-10
+LVFB12-60
+LVFB16-15
+LVFBM16-77
+LVFBM20-15
+LVFBS20-100
+LVFBS24-20
+LVFB24-97
+LVFB30-25
+LVFBM30-120
+# Leveling bolts with a thick head
+LLVBB8-5
+LLVBM8-35
+LLVBM10-10
+LLVBS10-52
+LLVBS12-10
+LLVBB12-60
+LLVBB16-15
+LLVBM16-67
+LLVBM20-15
+LLVBS20-80
+LLVBS24-20
+LLVBB24-77
+LLVBB30-25
+LLVBM30-80
+# Lock nuts
+LVN8
+LVNM10
+LVNS12
+LVN16
+LVNM20
+LVNS24
+LVN30
+
+!SJKB17        # the stroke S is missing
+!SJKB1720      # a hyphen is missing
+!SJKB10-20     # the code has the width B, not the thread
+!SJKB22-20     # B 22 is not listed
+!SJKB17-15     # S 15 is not listed
+!SJKB17-20-SC  # only NR is printed
+!SJKS24-10NR   # the hyphen before NR is missing
+!LVW12         # L is missing
+!LVW1220       # a hyphen is missing
+!LVW12-12      # selectable lengths only: LVFW12-12
+!LVW16-25      # M16 prints 15, 20 and 30; LVFW16-25 is offered
+!LVW12-35      # no L 35 at M12
+!LVW8-10       # leveling screws start at M12
+!LVFW12-31     # above the range
+!LVFW12-12.5   # 1 mm steps
+!LVGB20-22     # L 22 is not listed
+!LVGB12-35     # a dash in the availability table
+!LVGB8-10      # no M8
+!LVB30-60      # M30 prints no L 60; LVFB30-60 is offered
+!LVB8-50       # above the selectable lengths; LVFB8-50 is offered
+!LVFB20-14     # below the range
+!LVB14-20      # no M14
+!LLVBB8-36     # above the range
+!LLVBM10       # L is missing
+!LNV20         # the size table is headed LNV, the type is LVN
+!LNVM20        # the same for LVNM
+!LVN14         # no M14
+!LVN20-10      # a lock nut has no length

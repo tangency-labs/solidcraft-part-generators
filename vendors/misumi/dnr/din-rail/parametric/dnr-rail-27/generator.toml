@@ -1,0 +1,25 @@
+format = "solidcraft-generator/2"
+id = "dnr-rail-27"
+name = "MISUMI DIN rails with a 27 mm installation surface"
+license = "CC0-1.0"
+model = "dnr-rail-27.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["DNR274"] }
+size_code = { type = "text", min = 1, max = 8, escape = "[0-9]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._ -]" }
+
+[[template]]    # p.2178: the type, a hyphen and L
+pattern = '{part_type}\-{size_code}'
+
+[[template]]    # the type alone: refused with the codes it stands for
+pattern = '{part_type}'
+
+[[template]]    # anything else after the type: refused, with the right spelling where there is one
+pattern = '{part_type}{joined}'
+
+[rows."DNR274-1000"]
+source = "S1"
+page = "2019 US p.2178"
+status = "needs_review"
+note = "Width, opening, installation surface, height, flange and slots printed; web and flange step scaled from the drawing"

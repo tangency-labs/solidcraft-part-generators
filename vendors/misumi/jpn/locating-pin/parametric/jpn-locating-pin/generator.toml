@@ -1,0 +1,178 @@
+format = "solidcraft-generator/2"
+id = "jpn-locating-pin"
+name = "MISUMI large head locating pins, threaded shank"
+license = "CC0-1.0"
+model = "jpn-locating-pin.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["JPN", "GJPN", "SJPN", "HJPN", "CJPN", "FPN", "GFPN", "BFPN", "SFPN", "HFPN", "CFPN", "FPNL", "GFPNL", "SFPNL", "CFPNL"] }
+shape_code = { type = "choice", values = ["BB", "A", "D"] }
+d_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+p_code = { type = "text", min = 1, max = 9, escape = "[Pp0-9.]" }
+l_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+b_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+ml_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+alt = { type = "text", min = 1, max = 6, escape = "[A-Za-z0-9]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._ -]" }
+
+[[template]]
+pattern = '{part_type}{shape_code}{d_code}\-P{p_code}\-L{l_code}\-B{b_code}\-ML{ml_code}[\-{alt}]'
+
+[[template]]
+pattern = '{part_type}{shape_code}{d_code}\-P{p_code}\-L{l_code}\-B{b_code}[\-{alt}]'
+
+[[template]]
+pattern = '{part_type}{shape_code}{d_code}\-{p_code}[\-{alt}]'
+
+[[template]]    # anything else after a type: refused with the printed forms
+pattern = '{part_type}{joined}'
+
+[rows."round-M3"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."round-M4"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."round-M5"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."round-M6"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."round-M8"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."round-M10"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."round-M12"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."round-M16"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."round-M20"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."diamond-M3"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."diamond-M4"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."diamond-M5"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."diamond-M6"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."diamond-M8"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."diamond-M10"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."diamond-M12"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."diamond-M16"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."diamond-M20"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."round-SC-M5"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."round-SC-M6"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."round-SC-M8"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."round-SC-M10"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."round-SC-M12"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."round-SC-M16"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"
+
+[rows."round-SC-M20"]
+source = "S1"
+page = "2019 US pp.1548-1549"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin of this thread; the code always sends its own sizes"

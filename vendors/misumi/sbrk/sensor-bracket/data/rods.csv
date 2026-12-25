@@ -1,0 +1,10 @@
+key,base,M,L_min,L_max,D,W,tail,source,page,status
+DGSF10,DGSF,10,50,500,10,8,45,S1,2166,published
+DGSF12,DGSF,12,50,500,12,10,45,S1,2166,published
+DGSF16,DGSF,16,50,600,16,12,45,S1,2166,published
+DGM10,DGM,10,50,400,,,0,S1,2166,published
+DGM12,DGM,12,50,400,,,0,S1,2166,published
+DGM16,DGM,16,50,400,,,0,S1,2166,published
+DGMS10,DGMS,10,50,400,,8,0,S1,2166,published
+DGMS12,DGMS,12,50,400,,10,0,S1,2166,published
+DGMS16,DGMS,16,50,400,,14,0,S1,2166,published

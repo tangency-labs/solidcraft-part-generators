@@ -1,0 +1,74 @@
+# pp.1694 and 1695: one configuration row per printed size and thread; F is the fine and C the coarse thread.
+[[rows]]
+designs = ["anb-socket-screw"]
+data = "socket.csv"
+key = "{key}"
+[rows.values]
+thread_d = "M"
+tip_r = "SR"
+nut_af = "B"
+nut_t = "T"
+socket_af = "B1"
+socket_l = "l"
+thread_size = 'join("", "M", text(M), "x", text(pitch)) if thread == "F" else join("", "M", text(M))'
+
+[[rows]]
+designs = ["anb-flat-screw"]
+data = "flat.csv"
+key = "{key}"
+[rows.values]
+thread_d = "M"
+tip_r = "SR"
+nut_af = "B"
+nut_t = "T"
+flat_af = "A"
+flat_l = "l1"
+thread_size = 'join("", "M", text(M), "x", text(pitch)) if thread == "F" else join("", "M", text(M))'
+
+[[rows]]
+designs = ["anb-pilot-screw"]
+data = "pilot.csv"
+key = "{key}"
+[rows.values]
+thread_d = "M"
+tip_r = "SR"
+nut_af = "B"
+nut_t = "T"
+socket_af = "B1"
+socket_l = "l"
+pilot_l = "E"
+pilot_d = "D"
+pilot_t = "t"
+thread_size = 'join("", "M", text(M), "x", text(pitch)) if thread == "F" else join("", "M", text(M))'
+
+[[rows]]
+designs = ["anb-hex-bolt"]
+data = "bolt.csv"
+key = "{key}"
+[rows.values]
+thread_d = "M"
+tip_r = "SR"
+nut_af = "B"
+nut_t = "T"
+head_af = "B"
+head_h = "H"
+socket_af = "B1"
+socket_l = "l"
+shank_l = "l1"
+thread_size = 'join("", "M", text(M), "x", text(pitch)) if thread == "F" else join("", "M", text(M))'
+
+[[rows]]
+designs = ["anb-knob-screw"]
+data = "knob.csv"
+key = "{key}"
+[rows.values]
+thread_d = "M"
+tip_r = "SR"
+nut_af = "B"
+nut_t = "T"
+knob_d = "B1"
+knob_l = "A"
+socket_af = "B2"
+socket_l = "l"
+shank_l = "l1"
+thread_size = 'join("", "M", text(M), "x", text(pitch)) if thread == "F" else join("", "M", text(M))'

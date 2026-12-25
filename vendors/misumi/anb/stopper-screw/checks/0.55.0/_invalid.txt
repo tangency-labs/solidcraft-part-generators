@@ -1,0 +1,27 @@
+ANB8	ANB8: L is missing (2019 US catalog p.1694); listed: 20, 25, 30, 35, 40, 45, 50, 60, such as ANB8-20
+ANFB8	ANFB8: L is missing (2019 US catalog p.1694); 15 to 60 mm in 1 mm steps, such as ANFB8-15
+ANB840	ANB840: did you mean ANB8-40?
+ANB8-42	ANB8-42: L 42 mm is not listed for ANB8 (2019 US catalog p.1694); listed: 20, 25, 30, 35, 40, 45, 50, 60; did you mean ANFB8-42?
+ANB8-15	ANB8-15: L 15 mm is not listed for ANB8 (2019 US catalog p.1694); listed: 20, 25, 30, 35, 40, 45, 50, 60; did you mean ANFB8-15?
+ANBH4-15	ANBH4-15: L 15 mm is not listed for ANBH4 (2019 US catalog p.1694); listed: 20, 25, 30, 35, 40, 45, 50, 60; did you mean ANFBH4-15?
+ANBH10-80	ANBH10-80: L 80 mm is not listed for ANBH10 (2019 US catalog p.1694); listed: 30, 35, 40, 45, 50, 60, 70; did you mean ANFBH10-80?
+ANBM3-30	ANBM3-30: L 30 mm is not listed for ANBM3 (2019 US catalog p.1694); listed: 15, 20, 25
+ANBNM16-40	ANBNM16-40: M16 is not listed for ANBNM (2019 US catalog p.1694); listed: 3, 4, 5, 6, 8, 10, 12
+ANB7-20	ANB7-20: M7 is not listed for ANB (2019 US catalog p.1694); listed: 3, 4, 5, 6, 8, 10, 12, 16, 20
+ANFB8-61	ANFB8-61: L 61 mm is outside the printed range 15 to 60 mm of ANFB8 (2019 US catalog p.1694)
+ANFBN20-39	ANFBN20-39: L 39 mm is outside the printed range 40 to 120 mm of ANFBN20 (2019 US catalog p.1694)
+ANFB8-20.5	ANFB8-20.5: L 20.5 is not a whole number of millimeters (2019 US catalog p.1694)
+ANFB8-020	ANFB8-020: L 020 is not a whole number of millimeters (2019 US catalog p.1694)
+ANS6-15	ANS6-15: L 15 mm is not listed for ANS6 (2019 US catalog p.1694); listed: 20, 25, 30, 35, 40, 45, 50, 60
+SANSN16-90	SANSN16-90: L 90 mm is not listed for SANSN16 (2019 US catalog p.1694); listed: 40, 45, 50, 60, 70, 80, 100
+HANS3-15	HANS3-15: M3 is not listed for HANS (2019 US catalog p.1695); listed: 4, 5, 6, 8, 10, 12
+SHANB16-40	SHANB16-40: M16 is not listed for SHANB (2019 US catalog p.1695); listed: 4, 5, 6, 8, 10, 12
+HANS4-35	HANS4-35: L 35 mm is not listed for HANS4 (2019 US catalog p.1695); listed: 15, 20, 25, 30
+HANB12-30	HANB12-30: L 30 mm is not listed for HANB12 (2019 US catalog p.1695); listed: 40, 50, 60
+ANH3-20	ANH3-20: M3 is not listed for ANH (2019 US catalog p.1695); listed: 4, 5, 6, 8, 10, 12, 16, 20; M3 is printed with coarse thread only: ANHN3
+SANH3-20	SANH3-20: M3 is not listed for SANH (2019 US catalog p.1695); listed: 4, 5, 6, 8, 10, 12, 16, 20; M3 is printed with coarse thread only: SANHN3
+ANHNS16-40	ANHNS16-40: M16 is not listed for ANHNS (2019 US catalog p.1695); listed: 3, 4, 5, 6, 8, 10, 12
+ANH20-40	ANH20-40: L 40 mm is not listed for ANH20 (2019 US catalog p.1695); listed: 45, 50, 60, 70, 80, 100, 120
+ANKB12-30	ANKB12-30: L 30 mm is not listed for ANKB12 (2019 US catalog p.1695); listed: 40, 50, 60, 80
+ANKSS16-60	ANKSS16-60: M16 is not listed for ANKSS (2019 US catalog p.1695); listed: 3, 4, 5, 6, 8, 10, 12
+ANKB6-60	ANKB6-60: L 60 mm is not listed for ANKB6 (2019 US catalog p.1695); listed: 20, 25, 30, 40

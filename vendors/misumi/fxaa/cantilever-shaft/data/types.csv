@@ -1,0 +1,18 @@
+key,design,thread,d_least,material,surface,source,page,status
+FXAA,fxaa-standard,fixed,3,1045 carbon steel or equivalent,black oxide,S1,914,published
+PFXAA,fxaa-standard,fixed,3,1045 carbon steel or equivalent,electroless nickel plating,S1,914,published
+SFXAA,fxaa-standard,fixed,3,304 stainless steel,none,S1,914,published
+HFXAA,fxaa-standard,fixed,6,"4137 alloy steel equivalent, hardness 35 to 40 HRC min.",black oxide,S1,914,published
+FXNAA,fxaa-standard,configurable,3,1045 carbon steel or equivalent,black oxide,S1,914,published
+PFXNAA,fxaa-standard,configurable,3,1045 carbon steel or equivalent,electroless nickel plating,S1,914,published
+SFXNAA,fxaa-standard,configurable,3,304 stainless steel,none,S1,914,published
+FXBA,fxaa-stepped,fixed,3,1045 carbon steel or equivalent,black oxide,S1,914,published
+PFXBA,fxaa-stepped,fixed,3,1045 carbon steel or equivalent,electroless nickel plating,S1,914,published
+SFXBA,fxaa-stepped,fixed,3,304 stainless steel,none,S1,914,published
+PHFXBA,fxaa-stepped,fixed,6,"4137 alloy steel equivalent, hardness 35 to 40 HRC min.",electroless nickel plating,S1,914,published
+LXAA,fxaa-hex,fixed,3,1045 carbon steel or equivalent,black oxide,S1,915,published
+PLXAA,fxaa-hex,fixed,3,1045 carbon steel or equivalent,electroless nickel plating,S1,915,published
+SLXAA,fxaa-hex,fixed,3,304 stainless steel,none,S1,915,published
+LXNAA,fxaa-hex,configurable,3,1045 carbon steel or equivalent,black oxide,S1,915,published
+PLXNAA,fxaa-hex,configurable,3,1045 carbon steel or equivalent,electroless nickel plating,S1,915,published
+SLXNAA,fxaa-hex,configurable,3,304 stainless steel,none,S1,915,published

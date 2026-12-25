@@ -1,0 +1,39 @@
+== PFXNLB25A-17-F40-G20-N40-MA8
+PASS      one closed body                                        spec         1  got          1           [S1 2019 US p.936]
+PASS      mount thread end face                                  spec       -60  got   -60.0000  +-0.002  [S1 2019 US p.936] x = 0 is the face of the hexagon on the mount side
+PASS      end face                                               spec        57  got    57.0000  +-0.002  [S1 2019 US p.936] Y + F
+PASS      axis Y                                                 spec         0  got    -0.0000  +-0.002  [recipe convention]
+PASS      axis Z                                                 spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      the tapped hole of the end face ends MA x 2 = 16 deep  spec       yes  got        yes           [S1 2019 US p.936]
+PASS      end hole: a bore smaller than M8                       spec       yes  got        yes           [S1 2019 US p.936] the page prints no tap drill
+PASS      face at x = -60 looking -X                             spec     201.1  got   201.0619  +-0.01   [S1 2019 US p.936] mm2
+PASS      face at x = 0 looking -X                               spec     578.4  got   578.3609  +-0.01   [S1 2019 US p.936] mm2
+PASS      face at x = 14 looking +X                              spec     118.9  got   118.9030  +-0.01   [S1 2019 US p.936] mm2
+PASS      face at x = 17 looking +X                              spec     169.6  got   169.6460  +-0.01   [S1 2019 US p.936] mm2
+PASS      face at x = 57 looking +X                              spec     454.6  got   454.5570  +-0.01   [S1 2019 US p.936] mm2
+PASS      no other faces across the axis                         spec         6  got          6           [S1 2019 US p.936]
+PASS      hexagon: two faces across Z, four at 60 degrees        spec [(-0.866, -0.5), (-0.866, 0.5), (0.0, -1.0), (0.0, 1.0), (0.866, -0.5), (0.866, 0.5)]  got [(-0.866, -0.5), (-0.866, 0.5), (0.0, -1.0), (0.0, 1.0), (0.866, -0.5), (0.866, 0.5)]           [S1 2019 US p.936]
+PASS      B/2 face (0.0, 1.0)                                    spec        15  got    15.0000  +-0.002  [S1 2019 US p.936]
+PASS      length x side of face (0.0, 1.0)                       spec     242.5  got   242.4871  +-0.01   [S1 2019 US p.936] mm2
+PASS      B/2 face (0.0, -1.0)                                   spec        15  got    15.0000  +-0.002  [S1 2019 US p.936]
+PASS      length x side of face (0.0, -1.0)                      spec     242.5  got   242.4871  +-0.01   [S1 2019 US p.936] mm2
+PASS      B/2 face (0.866, 0.5)                                  spec        15  got    15.0000  +-0.002  [S1 2019 US p.936]
+PASS      length x side of face (0.866, 0.5)                     spec     242.5  got   242.4871  +-0.01   [S1 2019 US p.936] mm2
+PASS      B/2 face (0.866, -0.5)                                 spec        15  got    15.0000  +-0.002  [S1 2019 US p.936]
+PASS      length x side of face (0.866, -0.5)                    spec     242.5  got   242.4871  +-0.01   [S1 2019 US p.936] mm2
+PASS      B/2 face (-0.866, 0.5)                                 spec        15  got    15.0000  +-0.002  [S1 2019 US p.936]
+PASS      length x side of face (-0.866, 0.5)                    spec     242.5  got   242.4871  +-0.01   [S1 2019 US p.936] mm2
+PASS      B/2 face (-0.866, -0.5)                                spec        15  got    15.0000  +-0.002  [S1 2019 US p.936]
+PASS      length x side of face (-0.866, -0.5)                   spec     242.5  got   242.4871  +-0.01   [S1 2019 US p.936] mm2
+GAP       (C) across corners                                     spec      34.6  got     34.641           [S1 2019 US p.936] printed in parentheses as a reference; the collar is a regular hexagon of the printed B
+PASS      volume                                                 spec 4.401e+04  got 44011.0806  +-0.0440111 [derived from the printed values] with the bore as read
+PASS      threads, and no other                                  spec         2  got          2           [S1 2019 US p.936]
+PASS      mount thread M16                                       spec         1  got          1           [S1 2019 US p.936]
+PASS      mount thread M16: length                               spec        40  got    40.0000  +-0.01   [S1 2019 US p.936]
+PASS      tapped hole M8 in the end face                         spec         1  got          1           [S1 2019 US p.936]
+PASS      tapped hole M8 in the end face: length                 spec        16  got    16.0000  +-0.01   [S1 2019 US p.936]
+GAP       D g6 limits                                            spec -0.007 / -0.02  got          -           [S1 2019 US p.936] the model has the nominal diameter
+GAP       tap drill bore and its flat bottom                     spec not printed  got          -           [S1 2019 US p.936] appearance, approximate; never checked
+GAP       thread helix, chamfers, reliefs, center holes          spec not printed  got          -           [S1 2019 US p.936] not modeled
+GAP       number of holes, counted on the page                   spec         1  got          -           [S1 p.936-937] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+32/32 passed, 5 declared gaps (GAP rows: shown, not counted)

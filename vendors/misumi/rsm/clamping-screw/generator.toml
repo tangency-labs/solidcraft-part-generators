@@ -1,0 +1,74 @@
+id = "misumi.rsm.clamping-screw"
+name = "MISUMI clamping screws (ball, angle, non-reverse, serration) and long-lock screws (BALTAR, SALTAR, BALTAN)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "RSM8-21.2"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Clamping screw", "Ball point set screw", "Swivel tip set screw", "Long-lock screw"]
+keywords = ["clamping screw", "ball point", "set screw", "swivel", "serrated tip", "hex socket", "clamp", "long-lock"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "rsm-ball"
+generator  = "rsm-ball"
+pattern    = '^(?P<type>RS[MU])(?P<size>\d{1,2})-(?P<length>\d{1,2}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["RSM4-10.5", "RSU12-22"]
+negative_examples = ["RSM4", "FSM4-10", "RSFJ16-500"]
+
+[[declares.matches]]
+id         = "rsm-flat-face"
+generator  = "rsm-flat-face"
+pattern    = '^(?P<type>FS[MU][BG]?)(?P<size>\d{1,2})-(?P<length>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["FSM8-20", "FSMB6-16", "FSUG16-35"]
+negative_examples = ["FSM8", "FSMC8-20", "RSM4-10.5"]
+
+[[declares.matches]]
+id         = "rsm-long-lock"
+generator  = "rsm-long-lock"
+pattern    = '^(?P<type>[BS]ALTAR)(?P<size>\d{1,2})-(?P<length>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["BALTAR6-30", "SALTAR6-20"]
+negative_examples = ["BALTAR6", "BALTAN6-30"]
+
+[[declares.matches]]
+id         = "rsm-long-lock-flat"
+generator  = "rsm-long-lock-flat"
+pattern    = '^(?P<type>BALTAN)(?P<size>\d{1,2})-(?P<length>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["BALTAN6-30", "BALTAN10-70"]
+negative_examples = ["BALTAN6", "SALTAR6-30"]
+
+[inputs]
+part_type = { choices = ["RSM", "RSU", "FSM", "FSU", "FSMB", "FSUB", "FSMG", "FSUG", "BALTAR", "SALTAR", "BALTAN"] }
+size_code = { choices = ["3", "4", "5", "6", "8", "10", "12", "16"] }
+length = { min = 5.2, max = 70 }
+
+[guarantee]
+not_guaranteed = [
+  "Threads are a plain cylinder at the thread size M: the page prints no pitch, so no pitch, helix or thread callout is modeled. The end chamfers of the threaded body are drawn without a size and are left out (the long-lock body's cone from l to (F), or on BALTAN to its neck, is modeled).",
+  "Hex sockets have a flat floor at the printed depth: the drill cone below it and the corner rounds are not modeled.",
+  "Ball type: the seat in the body is modeled at the ball's own size; the lip that holds the ball and its clearance are not printed.",
+  "Angle, non-reverse and serration types: only the part of the ball that stands out of the body is modeled, as a cylinder d2 by S1 or S2. The ball inside the body and its seat, the rounded side beside d2 and the tilting are not modeled.",
+  "Serration type: L and S2 end at the tooth roots on the page. The teeth stand beyond that and are drawn without a size, so they are left out: the real screw is longer than L by the tooth height.",
+  "Long-lock screws: the neck diameter (2.6, 3.6, 4.6 mm; BALTAN 2.3, 3.2, 4 mm), the head length of BALTAR and SALTAR (2.2, 2.9, 3.5 mm) and the neck length of BALTAN (1.5 mm) are not printed; they are scaled from the drawing against every printed length of the same figure, the smallest result rounded down to 0.1 mm (appearance, approximate).",
+  "Long-lock screws: the ball and the shank inside the body are not modeled; (F) is a reference dimension on the page.",
+  "BALTAN: the loose polyacetal cap (D by S, 3 mm deep) that comes with it is not modeled, because the diameter of its recess is not printed.",
+  "Withstand load, mass, hardness, tolerances and the 9 degree tilt limit are not modeled."
+]

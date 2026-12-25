@@ -1,0 +1,92 @@
+id = "misumi.dnr.din-rail"
+name = "MISUMI DIN rails (DNR), C-shaped sensor rails (SERCC), simple strip brackets (EYST) and grounding blocks (ETB)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "ETB12-5"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["DIN rail", "Sensor rail", "Strip bracket", "Grounding block"]
+keywords = ["din rail", "35 mm rail", "sensor rail", "c rail", "strip bracket", "perforated strip", "grounding block", "ground bar", "terminal bar"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "din-rail-27"
+generator  = "dnr-rail-27"
+pattern    = '^(?P<type>DNR274)-(?P<size>1000)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["DNR274-1000"]
+negative_examples = ["DNR274", "DNR274-150", "DNR314-1000"]
+
+[[declares.matches]]
+id         = "din-rail-31"
+generator  = "dnr-rail-31"
+pattern    = '^(?P<type>DNR31[45])-(?P<size>1000)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["DNR314-1000", "DNR315-1000"]
+negative_examples = ["DNR315", "DNR315-200", "DNR274-1000"]
+
+[[declares.matches]]
+id         = "sensor-rail"
+generator  = "dnr-sensor-rail"
+pattern    = '^(?P<type>SERCC)-(?P<size>[235]00)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["SERCC-200", "SERCC-500"]
+negative_examples = ["SERCC", "SERCC-400"]
+
+[[declares.matches]]
+id         = "strip-bracket"
+generator  = "dnr-strip-bracket"
+pattern    = '^(?P<type>EYSTE?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}" }
+examples          = ["EYST", "EYSTE"]
+negative_examples = ["EYST-200", "EYSTX"]
+
+[[declares.matches]]
+id         = "grounding-block"
+generator  = "dnr-grounding-block"
+pattern    = '^(?P<type>ETB6)-(?P<size>[456])$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["ETB6-4", "ETB6-6"]
+negative_examples = ["ETB3-4", "ETB6-8", "ETB12-4"]
+
+[[declares.matches]]
+id         = "grounding-block-double"
+generator  = "dnr-grounding-block-double"
+pattern    = '^(?P<type>ETB12)-(?P<size>[456])$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}" }
+examples          = ["ETB12-5"]
+negative_examples = ["ETB12", "ETB12-3", "ETB6-4"]
+
+[inputs]
+part_type = { choices = ["DNR274", "DNR314", "DNR315", "SERCC", "EYST", "EYSTE", "ETB3", "ETB6", "ETB12"] }
+
+[guarantee]
+not_guaranteed = [
+  "DIN rails: the page prints the width, the opening, the installation surface, the height, the 1 mm flange and the slots. The web, the slanted step under each flange and, on DNR314 and DNR315, the side walls and the flare of the installation surface are scaled from the drawing, rounded down to 0.1 mm.",
+  "DIN rails: the bend radii are not printed; every bend is drawn sharp. Burrs in the mounting holes, which the page mentions, are not drawn.",
+  "DIN rails of L 100, 150 and 200 mm are not made: the page says they are cut at random positions, so the places of their slots are not defined.",
+  "Sensor rail SERCC: the thickness of the side walls and of the lips and the place of the first slot from the rail end are scaled from the drawing. Do not drill by the slots' distance from the end. The inside corners are drawn sharp, inside the printed R0.5 or less.",
+  "Strip brackets: the corners are drawn as the 1 mm chamfer their label C1 names; the drawing itself shows them slightly round. The strips are drawn flat; the page says they can be bent where needed.",
+  "Grounding block ETB3 is not made: the page shows it from the front only and prints no thickness for it.",
+  "Grounding blocks: the d holes are drawn as open circles without a depth; they are taken as through holes (assumption).",
+  "Grounding blocks: the thread is the coarse thread of its size; the page prints M only. The tap drill bore is approximate.",
+  "Material and surface treatment are stated as printed and never checked. The page prints no weight, so there is no mass check."
+]

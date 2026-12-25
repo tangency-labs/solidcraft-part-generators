@@ -1,0 +1,8 @@
+LCSR9-3	LCSR9-3: nominal 9 is not listed (2019 US catalog p.384); listed: 6, 8, 10, 12, 13, 16, 20, 25, 30
+LCSC35-5	LCSC35-5: nominal 35 is not listed (2019 US catalog p.384); listed: 6, 8, 10, 12, 13, 16, 20, 25, 30
+LCSR12-4	LCSR12-4: T 4 mm is not offered (2019 US catalog p.384); listed: 1, 3, 5
+LCSS16-3.5	LCSS16-3.5: T 3.5 mm is not offered (2019 US catalog p.384); listed: 1, 3, 5
+LCSR12	LCSR12: the thickness T is missing; write LCSR12-1, LCSR12-3 or LCSR12-5 (2019 US catalog p.384)
+LCSC255	LCSC255: did you mean LCSC25-5?
+LCSS83	LCSS83: did you mean LCSS8-3?
+LCSR12-5-MC	`LCSR12-5-MC` is not a MISUMI LCSR, LCSS and LCSC height adjusting spacers ordering code

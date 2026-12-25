@@ -1,0 +1,81 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:759bdac612b057ccfac588c87f6ad3fd704a602d3520296a7e92eb0d700e110a"
+method = "Pages 1148 and 1149 rendered at 5 to 14 times and read before the generator was opened; both size tables and the three availability tables written down by the reader and every type, No., L and alteration tried against the code reader in Python by script; all recipe rows compared by script; the recipes read command by command. Not checked: nothing was built or measured in this read, the Rhai reader was compared by eye only, and the bearing pages 1018 and 1028 were not opened. Later pass: the L ranges of all configurable rows read again on both pages after row 3 was corrected. Nothing was built, run or measured in SolidCraft in this pass."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1148 L Selectable: nine rows agree in D, L, d, D1, dh, B and bearing. 35A, 40A and 50A stop at L 50; 35A has dh 15."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1149: dashes at 60-100 for the silicone rubber types with D 25 to 40, and no such lines at all for heat resistant urethane, NBR and the crowned types, except D 50. The core only and the urethane straight types have dots at 60-100. The A sizes at 60-100 have a dot in the joint cells but no L in the table of 1148; refusing them is the careful reading."
+
+[[row]]
+id = 3
+verdict = "corrected"
+note = "1148 and 1149: the values d, D1, dh, B, D and the bearing of the eight rows agree, also dh 18 for 35A, whose merged cell covers 35A, 35 and 40A and which is named. The pages disagree on L of No. 50 and 50A: 1148 prints 26-99 for both, 1149 prints 26-50 for No. 50 and 51-99 for No. 50A. The generator now offers only what both pages allow, 26-50 and 51-99, and not_guaranteed names the conflict. The L ranges of the other six are the same on both pages."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1148: D20 only for the eight core only types, no 35A, 40A, 50A for RORUP; the dashes for D 20 on 1149 agree."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1148: the 3 runs from the outside, on the crowned type from its highest point at mid-length, to the straight line under the hatching. Core D - 6 over the full L."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1148: the 0.3 runs from the highest line of the outside to the corner of the end face, on the radius; both ends the same. The arc is an assumption and named."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1148: at each end a bearing with ball and rings, flush with the end face; D1 ends at its outside, d at its bore, B at its width, dh at the walls of the hole between the bearings, in the core. dh is smaller than D1 in every row. B1 at the left end stands on the first drawing only and is named. The page names core, lining and bearing, and so does the generator. The bearing is a plain ring, named."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1148: L 0/-0.2, D1 H7, D +-0.2 on the straight drawings only; the row says straight."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "1148 table: 23 straight types with L selectable, 10 crowned, 6 with L configurable; core, lining, hardness and bearing compared line by line. RORUZ is the only type with stainless bearings, RORUP the only one with an MC nylon core. RORGS, RORHS have no type with L configurable."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "1149: Urethane Shore A90; the eight natural color types of that hardness. The heat resistant type has Shore A90 too, but a name of its own; refusing it is the careful reading."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "1149: not applicable to RORUZ; example RORNS40-50-SB."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "1149: ROFRSS40-38 and RORNS40-50-SB; the box shows both alterations, the page no code with both."
+
+[[holes]]
+codes = 'RO(R[BMSA]|CR[BMSA])\d+A?-.+'
+holes = 3
+source = "S1"
+page = "1148"
+note = "the stepped bore of the core (D1, dh, D1), which the bearings fill at both ends, and the bore d of each of the two bearings"
+
+[[holes]]
+codes = 'RO(R(K[SA]|U[SZAP]|G[SA]|H[SA]|S[SA]|J[SA]|WS|T[SA]|N[SA])|CR(U[SA]|G[SA]|HS|SS)|FR(U[SA]|GA|HA|SS|TS))\d+A?-.+'
+holes = 4
+source = "S1"
+page = "1148"
+note = "the stepped bore of the core, the bore d of each of the two bearings and the bore of the lining that the core fills"

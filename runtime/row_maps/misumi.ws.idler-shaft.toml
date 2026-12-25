@@ -1,0 +1,14 @@
+# Row names are the printed numbers.
+[[rows]]
+designs = ["ws-shaft"]
+data = "sizes.csv"
+key = "{key}"
+[rows.values]
+seat_a = 'A'
+hex_b = 'B'
+seat_d = 'D'
+right_l = 'l1'
+right_m = 'M1'
+left_l = 'l2'
+left_m = 'M2'
+hex_e = 'E'

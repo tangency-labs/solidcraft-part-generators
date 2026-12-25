@@ -1,0 +1,73 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "77869bae2073e4112994deb40a0223a7fa97c821"
+sources_hash = "sha256:a881e687bf8b9a435612eb6896bf1c683faafd27f368a6ae63624eabb377e591"
+method = "The catalog PDF was downloaded again (same sha256 as sources.toml), rendered large, and every table value and the end of every extension line written down before any file of the generator was opened. A script then compared that reading with data/, the configuration rows of the four recipes and the length lists of the readers; the recipes, readers and checker were read by eye. Not checked: nothing was built, measured in SolidCraft or run through the repository's checks, and the generator's tests were not run. Second pass: both pages rendered and read again; the lengths in data/figure.csv compared with the PDF's own line coordinates (all within 0.02 point); the recipe rows compared with data/ by script again. Later pass: the wording about the cap's recess compared with 1717. Nothing was built, run or measured in SolidCraft in this pass. Last pass: the changed sentence of generator.toml about the end of the cone compared with the SR Shape and Flat Shape drawings of 1717 and their line coordinates; the PDF has the sha256 of sources.toml. Nothing was built or run."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1716: all 8 sizes of M, 27 lengths, d1, B, l, the values in parentheses and S agree. L runs from the socket end to the top of the ball, S from the small end of the point to the top of the ball, d1 is the ball's diameter. The recipe puts the ball's center d1/2 behind L and ends the body at L-S, as drawn; the point's cone is left out and named."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1716: all 7 sizes agree; FSU has a dash at M16 and is refused there. d2 ends at the rim of the flat, S1 runs from the small end of the point to the flat, L ends at the flat. The recipe's disc d2 by S1 stands at that end, the socket at the other."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1717: all 5 sizes agree for the four types. Non-reverse: L and S2 end at the flat. Serration: seen enlarged, the shared extension line of L and S2 ends at the tooth roots and the teeth stand beyond it, as the generator says."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1716 and 1717: the asterisk stands at M8 (11.2; 10; 10), M10 (13.7; 12; 12), M12 (18; 16; 16) and M16 (23.3; 20; 20) for ball, angle and the 1717 types; depths 2.5, 3.5, 3 and 3. The -short rows hold exactly these lengths."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1717: 6 rows and the dots per type agree; BALTAR6 has no L 20, SALTAR6 has. l ends where the full thread diameter ends, (F) starts at the small end of the cone, l2 is the socket at the other end, d the head's diameter, SR its end. The recipe uses each letter there."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1717: 6 rows agree. h runs from the rear face of the head to its flat, where L ends. No letter fixes where the body ends on BALTAN: the Flat Shape drawing has no (F), so the end of the cone follows from the scaled neck. The sizes are right, but one sentence under not_guaranteed is not: generator.toml line 65 says the cone runs on BALTAN to its cap. The page draws the cap as a loose part beside the screw; the cone ends at the neck, and the neck (5.67 pt) and the head (h, 11.34 pt) lie between the cone and the end the cap goes on. With its recess printed 3 deep and h 3, 4 or 5 the cap does not pass the rear face of the head, so it cannot reach the cone. It should say to the neck. (Author, afterwards: it says to its neck now.) For BALTAR and SALTAR the words from l to (F) are right. The cap's recess is printed 3 deep and without a diameter; generator.toml, sources.toml, README.md and src/check.py all say that. No size changed."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1716 and 1717: 11 types with material, surface treatment and hardness agree. For the long-lock screws tip_hardness is that of the head (55 to 60 HRC); the inner ball's 58 to 63 HRC is not in the data and the ball is not modeled."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1716 and 1717: RSM4-10.5, FSMB6-16 and BALTAR6-30 are read as printed. No size or length beyond the tables is in the readers' lists."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "1717: neck diameter, head length of the SR shape and neck length of the flat shape are not printed. Scaled again against every printed length of the same figure and direction, B and SR included: 2.6, 3.6, 4.6; 2.2, 2.9, 3.5; 2.3, 3.2, 4; 1.5. The deciding lengths are d, l or (F) for the SR shape and the cap's D and its printed 3 for the flat shape. Each is the smallest result rounded down to 0.1 mm, and each is named under not_guaranteed."
+
+[[holes]]
+codes = 'RS[MU].+'
+holes = 0
+source = "S1"
+page = "1716"
+note = "one blind hexagon socket, which is not a hole; the ball sits in a round seat, no bore is drawn"
+
+[[holes]]
+codes = 'FS[MU].+'
+holes = 0
+source = "S1"
+page = "1716 and 1717"
+note = "one blind hexagon socket, which is not a hole; no bore is drawn"
+
+[[holes]]
+codes = '[BS]ALTA[RN].+'
+holes = 0
+source = "S1"
+page = "1717"
+note = "one blind hexagon socket, which is not a hole; the recess is in BALTAN's loose cap, a separate part that is not in the model"

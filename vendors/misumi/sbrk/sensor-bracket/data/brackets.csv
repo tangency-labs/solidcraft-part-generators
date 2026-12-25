@@ -1,0 +1,6 @@
+key,part_type,M,thread,pitch,source,page,status
+SBRK4-8,SBRK,8,M8x1,1.0,S1,2166,published
+SBRK4-12,SBRK,12,M12x1,1.0,S1,2166,published
+DSB10,DSB,10,M10,,S1,2166,published
+DSB12,DSB,12,M12,,S1,2166,published
+DSB16,DSB,16,M16,,S1,2166,published

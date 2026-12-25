@@ -1,0 +1,129 @@
+[meta]
+clean_room = "Public 2019 US catalog spread only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "ed790b25054d3318e267ef86b8d9bb3d7ea1c855b17d9ed0e57851036e5c1cc7"
+catalogue = "MISUMI FA catalog 2019 US: Oil-Free Slide Plates, Configurable Copper Alloy"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0734.pdf"
+pages = "734 (left page of the PDF) and 735 (right page); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "A ranges and X of each type"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "734 table"
+status = "published"
+note = "data/x_pitch.csv; \"65 x 2\" is two pitches of 65."
+
+[[dimension]]
+id = 2
+item = "B ranges, screw holes for T 5 and T 10"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "734 table"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 3
+item = "Y by B"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "734 table, column Y"
+status = "published"
+note = "data/y_pitch.csv. The column reads 30 (B<=80), 60 (B<=81) for 2HA and 2HB, and 30 (B<=80), 60 (B<=100), 80 (B<=120), 100 (B<=121) for 4H and 6H. The last condition of each is a misprint; the widths that depend on it are refused (data/types.csv, B_clear)."
+
+[[dimension]]
+id = 4
+item = "A >= B"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "734 below the drawings"
+status = "published"
+note = "A note of the page."
+
+[[dimension]]
+id = 5
+item = "d, d1, h of each screw hole"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "734 Hole Machining Details"
+status = "published"
+note = "data/holes.csv. (11.5 - 5.5) / 2 = 3 and (13.5 - 6.5) / 2 = 3.5: 90 degree countersinks."
+
+[[dimension]]
+id = 6
+item = "2HA: holes at the lower left and the upper right; 2HB: at the upper left and the lower right"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "734 front views 2HA and 2HB"
+status = "labelled"
+note = "data/types.csv column places: A is the lower row, B the upper row, the number is the column."
+
+[[dimension]]
+id = 7
+item = "Countersinks and counterbores in the face the front view shows"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "734 front views"
+status = "labelled"
+note = "Both circles are solid."
+
+[[dimension]]
+id = 8
+item = "4-C1, the corners of the front view"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "734 front views"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 9
+item = "C1 and C0.5 around the two faces"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "734 side view"
+status = "labelled"
+note = "Left out. The side view stands to the left of the front view, so its right side, C0.5, would be the front; but on the facing page the face with the screw heads has the larger edge and the finer finish, here C1 on the left."
+
+[[dimension]]
+id = 10
+item = "Columns centered in A, two rows centered in B"
+value = ""
+source = ["S1"]
+source_text = "drawing, no number"
+page = "734 front views"
+status = "measured"
+note = "Declared as gaps in the check."
+
+[[dimension]]
+id = 11
+item = "Part number form GRPZ<holes>-<A>-<B>-<T>-<screw>"
+value = ""
+source = ["S1"]
+source_text = "printed example"
+page = "734 Part Number Example"
+status = "published"
+note = "Example GRPZ4H-150-100-10-Z6."
+
+[[dimension]]
+id = 12
+item = "Material"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "734"
+status = "published"
+note = "data/types.csv"

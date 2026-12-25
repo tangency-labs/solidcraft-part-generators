@@ -1,0 +1,53 @@
+# 2H: both ends of every range of A, every screw hole.
+GRPZ2H-50-28-5-P5
+GRPZ2H-60-50-10-P6
+GRPZ2H-61-28-10-Z6
+GRPZ2H-80-80-5-P5
+GRPZ2H-81-80-10-P6
+GRPZ2H-100-40-10-Z6
+GRPZ2H-101-50-5-P5
+GRPZ2H-120-80-10-P6
+GRPZ2H-121-60-10-Z6
+GRPZ2H-150-80-5-P5
+# 3H
+GRPZ3H-151-28-5-P6
+GRPZ3H-180-80-10-P6
+GRPZ3H-181-50-10-Z8
+GRPZ3H-200-80-5-P6
+# 2HA and 2HB: one is the mirror image of the other.
+GRPZ2HA-50-50-5-P5
+GRPZ2HB-50-50-5-P5
+GRPZ2HA-80-60-10-P6
+GRPZ2HB-100-80-10-P6
+GRPZ2HA-120-80-10-Z6
+GRPZ2HB-150-70-10-Z6
+# 4H: both row distances.
+GRPZ4H-80-50-5-P5
+GRPZ4H-100-80-10-P6
+GRPZ4H-101-81-10-Z6
+GRPZ4H-120-100-5-P5
+GRPZ4H-150-100-10-Z6
+# 6H
+GRPZ6H-150-100-5-P6
+GRPZ6H-180-101-10-P6
+GRPZ6H-181-120-10-Z8
+GRPZ6H-200-120-5-P6
+# Refused, with the reason.
+!GRPZ2H-49-40-5-P5  # A starts at 50 for 2H
+!GRPZ2H-151-40-5-P5  # A goes up to 150 for 2H
+!GRPZ3H-150-40-5-P6  # A starts at 151 for 3H
+!GRPZ4H-79-50-5-P5  # A starts at 80 for 4H
+!GRPZ2H-100-27-5-P5  # B starts at 28
+!GRPZ4H-150-101-10-Z6  # B goes up to 100 for 4H
+!GRPZ2H-60-70-5-P5  # A must be B or more
+!GRPZ2H-100.5-50-5-P5  # 1 mm steps
+!GRPZ2H-100-50-8-P5  # T is 5 or 10
+!GRPZ2H-100-50-5-P6  # T 5 takes P5
+!GRPZ2H-100-50-10-P5  # T 10 takes P6 or Z6
+!GRPZ3H-160-50-10-Z6  # 3H takes P6 or Z8
+!GRPZ2HA-150-90-5-P5  # the page gives Y 60 for "B<=81", which cannot stand beside Y 30 for B<=80
+!GRPZ2HB-150-81-10-Z6  # as above
+!GRPZ6H-200-150-10-Z8  # the page gives Y 100 for "B<=121", which cannot stand beside Y 80 for B<=120
+!GRPZ4H-150-10010-Z6  # hyphen missing: GRPZ4H-150-100-10-Z6
+!GRPZ4H-150-100-10  # the screw hole is missing
+!GRPZ-150-100-10-Z6  # the number of holes is missing

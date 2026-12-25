@@ -1,0 +1,13 @@
+RNG1	RNG1: No. 1 is not listed; listed: 3, 4, 5 (2019 US catalog p.1522)
+RNG2	RNG2: No. 2 is not listed; listed: 3, 4, 5 (2019 US catalog p.1522)
+RNG6	RNG6: No. 6 is not listed; listed: 3, 4, 5 (2019 US catalog p.1522)
+RNG35	RNG35: No. 35 is not listed; listed: 3, 4, 5 (2019 US catalog p.1522)
+RNG3-SET	RNG3-SET: the bracket set is not modeled; the guide alone is RNG3 (2019 US catalog p.1522)
+RNG4-SET	RNG4-SET: the bracket set is not modeled; the guide alone is RNG4 (2019 US catalog p.1522)
+RNG5-SET	RNG5-SET: the bracket set is not modeled; the guide alone is RNG5 (2019 US catalog p.1522)
+RNG6-SET	RNG6-SET: No. 6 is not listed; listed: 3, 4, 5 (2019 US catalog p.1522)
+RNG3SET	`RNG3SET` is not a MISUMI return guide ordering code; write RNG<No.>, such as RNG3
+RNG03	`RNG03` is not a MISUMI return guide ordering code; write RNG<No.>, such as RNG3
+RNG3-100	`RNG3-100` is not a MISUMI return guide ordering code; write RNG<No.>, such as RNG3
+RNGSET	`RNGSET` is not a MISUMI return guide ordering code; write RNG<No.>, such as RNG3
+RNG3-SET-SET	`RNG3-SET-SET` is not a MISUMI return guide ordering code; write RNG<No.>, such as RNG3

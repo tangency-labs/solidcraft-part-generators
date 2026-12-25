@@ -1,0 +1,4 @@
+key,load_min,load_max,sx_load_min,sx_load_max
+10,7,17,6,15
+12,9,24,8,21
+16,11,30,9,26

@@ -1,0 +1,163 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: published = printed table or note; labelled = printed on a drawing; derived = computed from printed values;
+# measured = scaled from the drawing, never checked; approximate = a choice.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "c346ed0d25dbb4355f50046698d8ad6b5e5fbee18d09b654eb14a891a9dcb535"
+catalogue = "MISUMI FA catalog 2019 US: DIN Rails, C-Shaped Sensor Rails, Simple Brackets, Grounding Blocks"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2178.pdf"
+pages = "2178 (left page of the PDF) and 2179 (right page)"
+
+[[dimension]]
+id = 1
+item = "DIN rail types and lengths: DNR274, DNR314, DNR315 with L 100, 150, 200, 1000; material and surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed tables"
+page = "2178, type table and Part Number / L table"
+status = "published"
+note = "data/types.csv. Only L 1000 is made: the page says that rails with L 100, 150 and 200 are cut at random positions."
+
+[[dimension]]
+id = 2
+item = "DIN rail section: width 35 (tolerance 0.3), opening 24 (DNR274) or 25, installation surface 27 (DNR274) or 31, height 7.3 / 7.5 / 7.2, flange 1"
+value = ""
+source = ["S1"]
+source_text = "drawing labels"
+page = "2178, side views"
+status = "labelled"
+note = "data/rails.csv. 27 and 31 end at the outer edges of the face with the slots, 24 and 25 at the inner faces of the side walls, 1 at the two faces of a flange."
+
+[[dimension]]
+id = 3
+item = "DIN rail slots: 25 x 4.5, pitch 35, 10 between slots, 15 from the end (DNR274, DNR314); 8 x 5.5, pitch 12.5, 4.5 between slots, 4 of a slot left at the end (DNR315)"
+value = ""
+source = ["S1"]
+source_text = "drawing labels"
+page = "2178, front views"
+status = "labelled"
+note = "data/rails.csv"
+
+[[dimension]]
+id = 4
+item = "DIN rail slots at L 1000: 28 slots from 27.5 mm (DNR274, DNR314); 81 from 0, the first and the last cut in half by the ends (DNR315)"
+value = ""
+source = ["S1"]
+source_text = "computed from the printed distances"
+page = "2178, front views"
+status = "derived"
+note = "data/rail-slots.csv. 15 + 27 x 35 + 25 + 15 = 1000 and 80 x 12.5 = 1000: the printed end distances fit both ends."
+
+[[dimension]]
+id = 5
+item = "DIN rail web, side walls, slanted step under the flange, edge and flare of the installation surface"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "2178, side views"
+status = "measured"
+note = "data/rail-scaled.csv. Each drawn length against every printed length of the same figure in the same direction, the smallest result, rounded down to 0.1 mm. The DNR315 view is drawn higher than its 7.2 mm. The side wall of DNR274 is (27-24)/2."
+
+[[dimension]]
+id = 6
+item = "Sensor rail section: 15 x 8, back wall 1, 4.5 from the outer side to the edge of the opening, R0.5 or less inside"
+value = ""
+source = ["S1"]
+source_text = "drawing labels"
+page = "2179, C-Shaped Sensor Rails, side view"
+status = "labelled"
+note = "data/sensor-rail.csv. The inside corners are drawn sharp."
+
+[[dimension]]
+id = 7
+item = "Sensor rail slots: 10 between the centers of the round ends, 3.6 wide, pitch 20; L 200, 300, 500"
+value = ""
+source = ["S1"]
+source_text = "drawing labels and printed table"
+page = "2179, C-Shaped Sensor Rails, front view and Part Number table"
+status = "labelled"
+note = "data/sensor-rail.csv, data/types.csv. The extension lines of 10 stand at the arc centers, so a slot is 13.6 long. data/sensor-lengths.csv has the number of slots on the pitch; the last one is cut open by the far end, as drawn."
+
+[[dimension]]
+id = 8
+item = "Sensor rail side walls, lips and the place of the first slot"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "2179, C-Shaped Sensor Rails"
+status = "measured"
+note = "data/sensor-scaled.csv, scaled as the DIN rails. All walls are drawn equally thick, but across the width the drawing's scale gives 1.3 mm where the back wall prints 1."
+
+[[dimension]]
+id = 9
+item = "Strip bracket EYST: 200 x 15 x 1.2, 15 holes of diameter 7, 9 from the end, pitch 13; EYSTE: 7 slots 7 wide, 9.5 from the end to the first arc center, 13 between the arc centers of a slot, 15 to the next slot"
+value = ""
+source = ["S1"]
+source_text = "drawing labels and printed table"
+page = "2179, Simple Brackets"
+status = "labelled"
+note = "data/strips.csv. 9 + 14 x 13 + 9 = 200 and 9.5 + 7 x 13 + 6 x 15 + 9.5 = 200."
+
+[[dimension]]
+id = 10
+item = "Strip bracket corners 4-C1"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2179, Simple Brackets"
+status = "labelled"
+note = "data/strips.csv column corner. The label names a chamfer; the corners are drawn slightly round."
+
+[[dimension]]
+id = 11
+item = "Grounding blocks ETB6 and ETB12: 120 long, 16 or 30 wide, 6 thick; holes 15 apart, the first 7.5 from the end; 105 between the d holes; 14 between the rows of ETB12"
+value = ""
+source = ["S1"]
+source_text = "drawing labels"
+page = "2179, Grounding Blocks"
+status = "labelled"
+note = "data/blocks.csv"
+
+[[dimension]]
+id = 12
+item = "Grounding block chamfers 2-C3: the two long edges of the front face"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2179, Grounding Blocks, side views of ETB6 and ETB12"
+status = "labelled"
+note = "data/blocks.csv column chamfer. ETB3 has no side view and is not made."
+
+[[dimension]]
+id = 13
+item = "Grounding block holes: M 4, 5, 6 with d 4.5, 5.5, 6.6"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2179, Grounding Blocks, table M / d"
+status = "published"
+note = "data/threads.csv. The dashed lines of the side views run through the whole thickness, at the drawn thread diameter; d is drawn as an open circle without a depth."
+
+[[dimension]]
+id = 14
+item = "Tap drill bores of M4, M5 and M6"
+value = ""
+source = ["S1"]
+source_text = "ISO metric coarse practice, not printed"
+page = "2179, the drawings show only the thread"
+status = "approximate"
+note = "data/taps.csv; appearance, never checked"
+
+[[dimension]]
+id = 15
+item = "Part number forms <type>-<L>, <type>-<M> and the type alone"
+value = ""
+source = ["S1"]
+source_text = "printed examples"
+page = "2178 and 2179, Part Number Example"
+status = "published"
+note = "Read by the checker in src/ and by generator.rhai."

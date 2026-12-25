@@ -1,0 +1,16 @@
+key,type,no,H,h,D,D1,d,d1,load_n,pcs_per_pkg,shape,source,page,status
+ECRKC15,ECRKC,15,9,4,15,14,3,6,70,16,cone,S1,1537,published
+ECRKC20,ECRKC,20,12,7,20,16,3,6,160,12,cone,S1,1537,published
+ECRKC30,ECRKC,30,19,10,29,23,4,9,230,4,cone,S1,1537,published
+ECRKC3225,ECRKC,3225,25,13,32,27,5,14,335,4,cone,S1,1537,published
+ECRKC3520,ECRKC,3520,20,8,35,29,5,14,420,4,cone,S1,1537,published
+ECRK10,ECRK,10,5,3,10,10,3,5,98,24,cone,S1,1537,published
+ECRK15,ECRK,15,8,5,15,14,3,6,147,16,cone,S1,1537,published
+ECRK16,ECRK,16,10,5,16,14,3,6,147,12,cone,S1,1537,published
+ECRK18,ECRK,18,11,7,18,15,4,7,147,12,cone,S1,1537,published
+ECRK20,ECRK,20,12,7,20,16,4,7,196,12,cone,S1,1537,published
+ECRK24,ECRK,24,10,5,24,19,4,9,196,4,cone,S1,1537,published
+ECRK26,ECRK,26,15,10,26,20,4,10,294,4,cone,S1,1537,published
+ECRK30,ECRK,30,19,10,30,24,4,14,294,4,cone,S1,1537,published
+ECRK3225,ECRK,3225,25,9,32,28,5,14,490,4,cone,S1,1537,published
+ECRK3617,ECRK,3617,17,9,36,20,6,17,147,4,domed,S1,1537,published

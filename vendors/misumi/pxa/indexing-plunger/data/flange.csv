@@ -1,0 +1,4 @@
+key,value,meaning,source,page,status
+flange_t,6,thickness of the flange,S1,2019 US p.1765,labelled
+corner_c,4,the four corners: 4-C4,S1,2019 US p.1765,labelled
+holes,2,through holes of diameter d: 2-d Through,S1,2019 US p.1765,labelled

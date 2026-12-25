@@ -1,0 +1,16 @@
+key,name,material,hardness,surface,page,class,partner,listed
+WGLBC,"work guide, L-shaped compact type",1045 carbon steel or equivalent,none printed,black oxide,1724,compact,WGLB,10|12
+WGLMC,"work guide, L-shaped compact type",1045 carbon steel or equivalent,none printed,electroless nickel plating,1724,compact,WGLM,10|12
+WGLSC,"work guide, L-shaped compact type",304 stainless steel,none printed,none printed,1724,compact,WGLS,10|12
+WGLJC,"work guide, L-shaped compact type",polyacetal,none printed,none printed,1724,compact,WGLJ,10|12
+WGLNC,"work guide, L-shaped compact type",MC nylon,none printed,none printed,1724,compact,WGLN,10|12
+WGLB,"work guide, L-shaped type",1045 carbon steel or equivalent,none printed,black oxide,1724,standard,WGLBC,12|15|20|25|30
+WGLM,"work guide, L-shaped type",1045 carbon steel or equivalent,none printed,electroless nickel plating,1724,standard,WGLMC,12|15|20|25|30
+WGLHB,"work guide, L-shaped type",1045 carbon steel or equivalent,40 HRC or more,black oxide,1724,standard,,12|15|20|25|30
+WGLHM,"work guide, L-shaped type",1045 carbon steel or equivalent,40 HRC or more,electroless nickel plating,1724,standard,,12|15|20|25|30
+WGLA,"work guide, L-shaped type",2017 aluminum alloy,none printed,none printed,1724,standard,,12|15|20|25|30
+WGLS,"work guide, L-shaped type",304 stainless steel,none printed,none printed,1724,standard,WGLSC,12|15|20|25|30
+WGLJ,"work guide, L-shaped type",polyacetal,none printed,none printed,1724,standard,WGLJC,12|15|20|25|30
+WGLN,"work guide, L-shaped type",MC nylon,none printed,none printed,1724,standard,WGLNC,12|15|20|25|30
+WGLNE,"work guide, L-shaped type",conductive MC nylon R2,none printed,none printed,1724,standard,,12|15|20|25|30
+WGLPT,"work guide, L-shaped type",PTFE,none printed,none printed,1724,standard,,12|15|20|25|30

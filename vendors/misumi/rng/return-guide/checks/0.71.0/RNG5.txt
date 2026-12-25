@@ -1,0 +1,28 @@
+== RNG5
+PASS      one closed body                                                                         spec         1  got          1           [S1 2019 US p.1522]
+PASS      flat back at x = 0                                                                      spec         0  got    -0.0000  +-0.001  [S1 2019 US p.1522]
+PASS      flat bottom at z = 0                                                                    spec         0  got    -0.0000  +-0.001  [S1 2019 US p.1522]
+PASS      A/2 on the -Y side                                                                      spec       -22  got   -22.0000  +-0.001  [S1 2019 US p.1522]
+PASS      A/2 on the +Y side                                                                      spec        22  got    22.0000  +-0.001  [S1 2019 US p.1522]
+PASS      front edge, from R and G                                                                spec     60.93  got    60.9296  +-0.001  [S1 2019 US p.1522]
+PASS      top edge of the back, from R and G                                                      spec     60.93  got    60.9296  +-0.001  [S1 2019 US p.1522]
+PASS      flat faces that look to -Y: a groove wall at B/2 and the outside at A/2                 spec [-22.0, 7.0]  got [-22.0, 7.0]           [S1 2019 US p.1522]
+PASS      flat faces that look to +Y: a groove wall at B/2 and the outside at A/2                 spec [-7.0, 22.0]  got [-7.0, 22.0]           [S1 2019 US p.1522]
+PASS      round faces across the width: r and R, center G behind the back and G below the bottom  spec [54.0, 64.0]  got [54.0, 64.0]           [S1 2019 US p.1522]
+PASS      no other round face across the width                                                    spec         2  got          2           [S1 2019 US p.1522]
+PASS      D groove depth, R less r                                                                spec        10  got    10.0000  +-0.001  [S1 2019 US p.1522]
+PASS      groove bottom r in the middle                                                           spec     [0.0]  got      [0.0]           [S1 2019 US p.1522]
+PASS      outside R on both sides of the groove                                                   spec [-14.5, 14.5]  got [-14.5, 14.5]           [S1 2019 US p.1522]
+PASS      threads                                                                                 spec         2  got          2           [S1 2019 US p.1522]
+PASS      thread at y = -10, E below the top edge of the back: one hole from the back, F deep     spec [0.0, 25.0]  got [0.0, 25.0]           [S1 2019 US p.1522]
+GAP       thread at y = -10, E below the top edge of the back: tap drill of M8                    spec       6.8  got     6.8000           [S1 2019 US p.1522] DECLARED GAP: not printed; approximate; never checked
+PASS      thread at y = -10, E below the top edge of the back: M                                  spec    ['M8']  got     ['M8']           [S1 2019 US p.1522]
+PASS      thread at y = -10, E below the top edge of the back: starts at the back                 spec         0  got     0.0000  +-0.001  [S1 2019 US p.1522]
+PASS      thread at y = -10, E below the top edge of the back: ends at the depth F                spec        25  got    25.0000  +-0.001  [S1 2019 US p.1522]
+PASS      thread at y = 10, E below the top edge of the back: one hole from the back, F deep      spec [0.0, 25.0]  got [0.0, 25.0]           [S1 2019 US p.1522]
+GAP       thread at y = 10, E below the top edge of the back: tap drill of M8                     spec       6.8  got     6.8000           [S1 2019 US p.1522] DECLARED GAP: not printed; approximate; never checked
+PASS      thread at y = 10, E below the top edge of the back: M                                   spec    ['M8']  got     ['M8']           [S1 2019 US p.1522]
+PASS      thread at y = 10, E below the top edge of the back: starts at the back                  spec         0  got     0.0000  +-0.001  [S1 2019 US p.1522]
+PASS      thread at y = 10, E below the top edge of the back: ends at the depth F                 spec        25  got    25.0000  +-0.001  [S1 2019 US p.1522]
+PASS      number of holes, counted on the page                                                    spec         2  got          2           [S1 p.1522] 2-M: two blind tapped holes in the flat back; the bracket set, which has four holes of its own, is not part of these codes
+24/24 passed, 2 declared gaps (GAP rows: shown, not counted)

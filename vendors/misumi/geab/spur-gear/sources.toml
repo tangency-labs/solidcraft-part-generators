@@ -1,0 +1,109 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = computed from printed values; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public MISUMI catalog pages only; no CAD, logos or photos, nothing compared against MISUMI CAD, and no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "b9c105bbe7208fc40c83299d8cd194b6d7c27a68e5854ef03160b50132777684"
+catalogue = "MISUMI FA catalog 2019 US: Spur Gears, Pressure Angle 20 degrees, Module 0.8"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1474_001.pdf"
+pages = "1474 (left page of the PDF, 12 to 50 teeth) and 1475 (51 to 120 teeth, part number examples, alterations)"
+
+[[source]]
+id = "S2409"
+sha256 = "204d2af2b3b8e2d990e2968cd5ce9d92042522c21b3d03ead83e8007c89d08f0"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: M x P coarse pitch, M2 to M12"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408.pdf"
+pages = "2409"
+
+[[dimension]]
+id = 1
+item = "d reference, D tip and G root diameter, H hub diameter, L, l1, l2 and the M thread by number of teeth, 12 to 120"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1474 and 1475 tables"
+status = "published"
+note = "data/sizes.csv; H, L, l1, l2 and M are merged cells read by their ruled lines. H 11.2 spans 12 and 13 teeth. l2 is empty for 51 to 120 teeth and M for 51 to 69; both stay empty."
+
+[[dimension]]
+id = 2
+item = "Shaft bore P H7 ranges in 1 mm steps for the straight bore and the straight bore with tap, and 6.35"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1474 and 1475 tables, 1474 footnote"
+status = "published"
+note = "data/sizes.csv bore_min, bore_max, bore_635; data/drawing.csv bore_extra. 6.35 is printed in the cell of 13 to 23 teeth; the p.1474 footnote says it is available, so it is taken where the p.1474 range covers it (24 to 50 teeth), not at 12 teeth (4 / 5) and not on p.1475."
+
+[[dimension]]
+id = 3
+item = "Face width B by number of teeth: 7 for 12 to 15, 5 or 7 for 16 to 32, 5 for 33 to 50, 7 for 51 to 120"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1474 and 1475 tables"
+status = "published"
+note = "data/sizes.csv widths. 16 to 30 teeth have a line each for 5 and 7; 32 has one line inside the 5 and 7 cell."
+
+[[dimension]]
+id = 4
+item = "Types, materials, surface treatments and set screw materials; brass only where a brass bending strength is printed"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1474 Type table; 1474 and 1475 strength columns"
+status = "published"
+note = "data/types.csv, data/sizes.csv brass. A dash in the brass column is read as not offered in brass."
+
+[[dimension]]
+id = 5
+item = "Gear shapes: K for 12 to 15 teeth, A or B from 16; no tapped hole in shape A; shape when none is written: K for 12 to 15, B for 16 to 50"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1474 table and bore specification box; 1475 note under the examples"
+status = "published"
+note = "data/sizes.csv shapes, default_shape. No default is printed for 51 teeth and more."
+
+[[dimension]]
+id = 6
+item = "Module 0.8, pressure angle 20 degrees; drawing: B from the free end, L = B + l1, l2 from the hub end to the tapped hole axis"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1474 title and Gear Shape drawings"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 7
+item = "Coarse pitch and tap drill of M3 and M4"
+value = ""
+source = ["S2409"]
+source_text = "printed table"
+page = "2409 M x P (Coarse) table"
+status = "derived"
+note = "data/threads.csv; tap drill = nominal minus pitch."
+
+[[dimension]]
+id = 8
+item = "Tooth flank: involute of module 0.8 and 20 degrees, tooth thickness half the pitch on the reference circle"
+value = ""
+source = ["S1"]
+source_text = "derivation"
+page = "1474 module and pressure angle"
+status = "derived"
+note = "Computed, one three-point arc per flank."
+
+[[dimension]]
+id = 9
+item = "Radial flank below the base circle, chamfers, root fillet, undercut and tooth run-out of shape K"
+value = ""
+source = []
+source_text = "drawing"
+page = "not printed as dimensions"
+status = "approximate"
+note = "Appearance only, never checked; chamfers, fillet, undercut and run-out are not modeled."

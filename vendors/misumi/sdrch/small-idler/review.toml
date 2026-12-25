@@ -1,0 +1,39 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "077a0a7a6440edbd1f853a264e70514cb80b3d10"
+sources_hash = "sha256:df4b07d515d2e9c740e6e7e27ce118a973a058461f5594edcf4e9317f7b79d99"
+method = "p.1528 rendered large and read before the generator was opened; all eleven table rows compared with data/ and the recipe rows by eye, L = B + 2 x S recomputed; the extension lines of every letter followed in an enlarged section. Not checked: the part was not built, no tool or check was run, the code reader was read, not executed."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1528: eleven rows. Merged cells: T 4.4/7.5/9/11.8 and H 2.2/2.2/2.7/3.5 for No.35/40/50/60. T ends at the two side faces of the raised land in the middle, the one with the outside diameter D (its hardened running face); it is not the width of the lower shoulders, which run the whole length L."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1528: 606ZZ 17/6, 6000ZZ 26/8, 6201ZZ 32/10, 6202ZZ 35/11, on the right rows; L = B + 2 x S in all eleven."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1528: H runs from the outside D to the shoulder on one side of the axis, so it is a radius step; the recipe uses D/2 - H."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1528: left end open at D1 with the ring in its groove, right end closed down to dh; S from each end face to the bearing. The recipe has seat D1 from x = 0 to S + B and dh from there to the +X end. Ring and groove have no printed size, are left out and named."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1528: SDRCH40-60; 1045 carbon steel, induction hardened to 55-60 HRC on T, black oxide."
+
+[[holes]]
+codes = 'SDRCH.*'
+holes = 2
+source = "S1"
+page = "1528"
+note = "the idler's stepped bore (seat D1 and opening dh, one axis) and the bore d of the bearing in it; no cross, tapped or wrench holes are drawn"

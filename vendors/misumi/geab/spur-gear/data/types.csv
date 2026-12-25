@@ -1,0 +1,11 @@
+key,family,material,surface,is_brass,steel_type,straight_type,set_screw,source,page,status
+GEAHBN,straight,1045 carbon steel or equivalent,none printed,no,GEAHBN,GEAHBN,none,S1,1474,published
+GEAHBB,straight,1045 carbon steel or equivalent,black oxide,no,GEAHBN,GEAHBB,none,S1,1474,published
+GEAHBG,straight,1045 carbon steel or equivalent,electroless nickel plating,no,GEAHBN,GEAHBG,none,S1,1474,published
+GEAHB,straight,free-cutting brass,none printed,yes,GEAHBN,GEAHBN,none,S1,1474,published
+GEAHBS,straight,304 stainless steel,none printed,no,GEAHBN,GEAHBS,none,S1,1474,published
+GEABN,tap,1045 carbon steel or equivalent,none printed,no,GEABN,GEAHBN,"4137 alloy steel, black oxide",S1,1474,published
+GEABB,tap,1045 carbon steel or equivalent,black oxide,no,GEABN,GEAHBB,"4137 alloy steel, black oxide",S1,1474,published
+GEABG,tap,1045 carbon steel or equivalent,electroless nickel plating,no,GEABN,GEAHBG,"4137 alloy steel, black oxide",S1,1474,published
+GEAB,tap,free-cutting brass,none printed,yes,GEABN,GEAHBN,"4137 alloy steel, black oxide",S1,1474,published
+GEABS,tap,304 stainless steel,none printed,no,GEABN,GEAHBS,304 stainless steel,S1,1474,published

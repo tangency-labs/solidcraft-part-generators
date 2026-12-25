@@ -1,0 +1,64 @@
+id = "misumi.kncl.metal-collar"
+name = "MISUMI metal collars, standard and precision grade (KNCL, NCL, ASC, FNCL, FAS and their material and finish forms)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "NCLCH-V6-D12-L25.5"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Metal collar", "Spacer", "Spacer sleeve", "KNCL", "NCL", "FNCL"]
+keywords = ["collar", "metal collar", "spacer", "sleeve", "standoff", "bushing spacer"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "collar"
+generator  = "kncl-metal-collar"
+pattern    = '^(?P<type>KNCLSS|KNCLB|KNCLM|NCLSS|AASC|ABSC|ACSC|AMSC|NCLA|NCLB|NCLC|NCLM|SASC)(?P<v>\d{1,2})-(?P<outer>\d{1,2})-(?P<length>\d{1,3}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { plain_type = "{type}", v_code = "{v}", outer_code = "{outer}", length_code = "{length}" }
+examples          = ["KNCLB3-5-10", "NCLB3-5-10.5", "SASC30-60-100"]
+negative_examples = ["NCLB3-5", "NCLCH-V6-D12-L25.5", "CLBU10-17-33.5"]
+
+[[declares.matches]]
+id         = "hardened-collar"
+generator  = "kncl-metal-collar"
+pattern    = '^(?P<type>FNCLBH|FNCLCH|FNCLMH|FNCLSH|FNCSKB|FNCSKM|FSASCH|NCLSSH|FASKB|FASKM|FNCSK|FPASC|NCLBH|NCLCH|NCLMH|SASCH|FASC|FASK|PASC|ASC|ASH|FAS)-V(?P<v>\d{1,3}(?:\.\d)?)-D(?P<outer>\d{1,3}(?:\.\d)?)-L(?P<length>\d{1,3}(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { hard_type = "{type}", v_code = "{v}", outer_code = "{outer}", length_code = "{length}" }
+examples          = ["NCLCH-V6-D12-L25.5", "FNCLCH-V10.5-D19.5-L50.5"]
+negative_examples = ["NCLCH-V6-D12", "NCLCH6-12-25.5", "FNCLBH-V10.5-D30-L30.5-VKC"]
+
+[[declares.matches]]
+id         = "hardened-collar-altered"
+generator  = "kncl-metal-collar"
+pattern    = '^(?P<type>FNCLBH|FNCLCH|FNCLMH|FNCLSH|FNCSKB|FNCSKM|FSASCH|NCLSSH|FASKB|FASKM|FNCSK|FPASC|NCLBH|NCLCH|NCLMH|SASCH|FASC|FASK|PASC|ASC|ASH|FAS)-V(?P<v>\d{1,3}(?:\.\d)?)-D(?P<outer>\d{1,3}(?:\.\d)?)-L(?P<length>\d{1,3}(?:\.\d)?)-(?P<alt>VKC)$'
+flags      = "i"
+confidence = "exact"
+params     = { hard_type = "{type}", v_code = "{v}", outer_code = "{outer}", length_code = "{length}", alt = "{alt}" }
+examples          = ["FNCLBH-V10.5-D30-L30.5-VKC"]
+negative_examples = ["FNCLBH-V10.5-D30-L30.5", "FNCLBH-V10.5-D30-L30.5-LKC"]
+
+[inputs]
+part_type = { choices = ["KNCLB", "KNCLM", "KNCLSS", "NCLC", "ACSC", "NCLB", "ABSC", "NCLM", "AMSC", "NCLA", "AASC", "NCLSS", "SASC", "NCLCH", "ASH", "NCLBH", "ASC", "NCLMH", "PASC", "NCLSSH", "SASCH", "FNCLCH", "FAS", "FNCLBH", "FASC", "FNCLMH", "FPASC", "FNCSK", "FASK", "FNCSKB", "FASKB", "FNCSKM", "FASKM", "FNCLSH", "FSASCH"] }
+length = { min = 10, max = 100 }
+alt = { choices = ["VKC"] }
+
+[guarantee]
+not_guaranteed = [
+  "The printed limits of the bore (V +0.1 to +0.3) leave out the nominal value, so the bore is drawn at their middle, V + 0.2 mm. D and L are drawn at their nominal values, inside their printed limits. A real part may lie anywhere inside the limits.",
+  "With VKC the bore is drawn at V, the lower limit of an H7 hole; the page prints the letter H7 only, not its upper limit.",
+  "The page prints the chamfer of the outer edges as a range: C0.1 to 0.2 for D 16 and smaller, C0.5 or less above. The largest value is drawn; the check accepts any chamfer inside the range.",
+  "The bore edges are drawn sharp, as on the page; the leader of 4-C points at an outer edge, and the four corners of the side view are the two outer edges.",
+  "The first list of wall limits on p.2325 names no material, so it is applied to the O1 tool steel types as well as their own list. For L 50.1 to 50.4 the page prints no limit; the one from 50.5 is applied.",
+  "The page prints no wall limit beside the table of fixed sizes, so every size and length of that table is offered as printed.",
+  "Hardened 1045 carbon steel: the page says the hardness may be under 45 HRC, depending on thickness and length. No size is named there.",
+  "FSASCH: a note under the table of largest D on p.2325 says Not available for FSASCH without saying what. It is taken to mean the D from 61 to 100, which are refused for this type anyway (assumption).",
+  "Material is stated as printed: the page gives 304 stainless steel for NCLC and ACSC. Surface treatment, hardness and surface roughness are stated or left out and never checked. The page prints no weight, so there is no mass check."
+]

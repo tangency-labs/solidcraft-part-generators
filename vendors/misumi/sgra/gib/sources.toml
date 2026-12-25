@@ -1,0 +1,119 @@
+[meta]
+clean_room = "Public 2019 US catalog spread only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "fc2488a3defb52979917e4b1f01b697fdbf34c98905a85bdbe12df2304a6c761"
+catalogue = "MISUMI FA catalog 2019 US: Gibs"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0736.pdf"
+pages = "736 (left page of the PDF) and 737 (right page); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "B, the A and S selections of each B, W, T, X, Y, d1, d2, h and M"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "737 table Gibs"
+status = "published"
+note = "data/sizes.csv; one table for SGRA and SGRB."
+
+[[dimension]]
+id = 2
+item = "SGRA: four holes d2 through, counterbore d1 depth h from the opposite side"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "737 drawing SGRA"
+status = "labelled"
+note = "The counterbores are dashed in the front view, and the side view shows them at the side away from the groove. data/types.csv column holes = back."
+
+[[dimension]]
+id = 3
+item = "SGRB: four threads M, Mx2 deep, and two holes d2 with counterbore d1 depth h on the center line of the groove"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "737 drawing SGRB"
+status = "labelled"
+note = "Both circles of the groove holes are solid in the front view, and the side view shows the wide part next to the groove floor: the counterbore starts at the groove floor. The Mx2 dimension ends at the end of the full thread, not at the end of the drill."
+
+[[dimension]]
+id = 4
+item = "W +0.15/+0.05, S +0.15/+0.05"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "737 side views"
+status = "labelled"
+note = "data/drawing.csv; both leave out the nominal value, so the middle is drawn."
+
+[[dimension]]
+id = 5
+item = "Corner chamfer 4-C0.5 or less, drawn at its largest value; 2-R0.2 or less in the groove, left out"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "737 drawings"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 6
+item = "SC: groove depth in 1 mm steps, 1 to 21 for B 50 and 60, 1 to 28 for B 80, not for B 40"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "737 Part Number Alterations, Dimension S"
+status = "published"
+note = "data/sizes.csv column sc_max"
+
+[[dimension]]
+id = 7
+item = "NC: two dowel holes d H7 through, one in each hole row"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "737 Part Number Alterations, Dowel Hole"
+status = "published"
+note = "data/sizes.csv column nc_d. The place along A has no number."
+
+[[dimension]]
+id = 8
+item = "Place of the dowel holes along A: the middle"
+value = ""
+source = ["S1"]
+source_text = "drawing, no number"
+page = "737 Part Number Alterations, Dowel Hole"
+status = "measured"
+note = "The figure shows each dowel hole halfway between the two mounting holes and halfway between the ends. Shown as a declared gap in the check."
+
+[[dimension]]
+id = 9
+item = "Part number form <type><B>-<A>-<S>, with -SC<n> or -NC"
+value = ""
+source = ["S1"]
+source_text = "printed example"
+page = "737 Part Number Example and Part Number Alterations"
+status = "published"
+note = "Examples SGRA40-50-12 and SGRA80-100-25-SC10. The page shows no code with both alterations."
+
+[[dimension]]
+id = 10
+item = "Material, surface treatment and hardness"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "737 below the drawings"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 11
+item = "Tap drills of M4, M5 and M6"
+value = ""
+source = ["S1"]
+source_text = "not printed"
+page = "737 drawing SGRB"
+status = "approximate"
+note = "data/taps.csv: thread size less the coarse pitch, for the look of the bore only."

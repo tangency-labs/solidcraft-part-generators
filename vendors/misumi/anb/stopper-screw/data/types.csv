@@ -1,0 +1,38 @@
+key,design,thread,sizes,mode,list,sibling,coarse,material,hardness,surface,nut,source,page,status
+ANBM,anb-socket-screw,F,3|4|5|6|8|10|12,selectable,NIC,,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,electroless nickel plating,"1018 carbon steel or equivalent, trivalent chromate",S1,1694,published
+ANB,anb-socket-screw,F,3|4|5|6|8|10|12|16|20,selectable,STD,ANFB,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",S1,1694,published
+ANFB,anb-socket-screw,F,3|4|5|6|8|10|12|16|20,configurable,CFG,,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",S1,1694,published
+ANBH,anb-socket-screw,F,3|4|5|6|8|10|12|16|20,selectable,ALY,ANFBH,,4137 alloy steel,50 HRC or more at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",S1,1694,published
+ANFBH,anb-socket-screw,F,3|4|5|6|8|10|12|16|20,configurable,CFG,,,4137 alloy steel,50 HRC or more at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",S1,1694,published
+ANBS,anb-socket-screw,F,3|4|5|6|8|10|12|16|20,selectable,STD,ANFBS,,304 stainless steel,,,304 stainless steel or equivalent,S1,1694,published
+ANFBS,anb-socket-screw,F,3|4|5|6|8|10|12|16|20,configurable,CFG,,,304 stainless steel,,,304 stainless steel or equivalent,S1,1694,published
+SANB,anb-socket-screw,F,3|4|5|6|8|10|12|16|20,selectable,STD,SANFB,,420J2 stainless steel,45 HRC or more at the tip,,304 stainless steel or equivalent,S1,1694,published
+SANFB,anb-socket-screw,F,3|4|5|6|8|10|12|16|20,configurable,CFG,,,420J2 stainless steel,45 HRC or more at the tip,,304 stainless steel or equivalent,S1,1694,published
+ANBNM,anb-socket-screw,C,3|4|5|6|8|10|12,selectable,NIC,,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,electroless nickel plating,"1018 carbon steel or equivalent, trivalent chromate",S1,1694,published
+ANBN,anb-socket-screw,C,3|4|5|6|8|10|12|16|20,selectable,STD,ANFBN,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",S1,1694,published
+ANFBN,anb-socket-screw,C,3|4|5|6|8|10|12|16|20,configurable,CFG,,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",S1,1694,published
+ANBNH,anb-socket-screw,C,3|4|5|6|8|10|12|16|20,selectable,ALY,ANFBNH,,4137 alloy steel,50 HRC or more at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",S1,1694,published
+ANFBNH,anb-socket-screw,C,3|4|5|6|8|10|12|16|20,configurable,CFG,,,4137 alloy steel,50 HRC or more at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",S1,1694,published
+ANBNS,anb-socket-screw,C,3|4|5|6|8|10|12|16|20,selectable,STD,ANFBNS,,304 stainless steel,,,304 stainless steel or equivalent,S1,1694,published
+ANFBNS,anb-socket-screw,C,3|4|5|6|8|10|12|16|20,configurable,CFG,,,304 stainless steel,,,304 stainless steel or equivalent,S1,1694,published
+SANBN,anb-socket-screw,C,3|4|5|6|8|10|12|16|20,selectable,STD,SANFBN,,420J2 stainless steel,45 HRC or more at the tip,,304 stainless steel or equivalent,S1,1694,published
+SANFBN,anb-socket-screw,C,3|4|5|6|8|10|12|16|20,configurable,CFG,,,420J2 stainless steel,45 HRC or more at the tip,,304 stainless steel or equivalent,S1,1694,published
+ANS,anb-flat-screw,F,3|4|5|6|8|10|12|16|20,selectable,FLT,,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",S1,1694,published
+SANS,anb-flat-screw,F,3|4|5|6|8|10|12|16|20,selectable,FLT,,,420J2 stainless steel,45 HRC or more at the tip,,304 stainless steel,S1,1694,published
+ANSN,anb-flat-screw,C,3|4|5|6|8|10|12|16|20,selectable,FLT,,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",S1,1694,published
+SANSN,anb-flat-screw,C,3|4|5|6|8|10|12|16|20,selectable,FLT,,,420J2 stainless steel,45 HRC or more at the tip,,304 stainless steel,S1,1694,published
+HANS,anb-pilot-screw,F,4|5|6|8|10|12,selectable,PIL,,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",S1,1695,published
+SHANS,anb-pilot-screw,F,4|5|6|8|10|12,selectable,PIL,,,420J2 stainless steel,45 HRC or more at the tip,,304 stainless steel or equivalent,S1,1695,published
+HANB,anb-pilot-screw,C,4|5|6|8|10|12,selectable,PIL,,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",S1,1695,published
+SHANB,anb-pilot-screw,C,4|5|6|8|10|12,selectable,PIL,,,420J2 stainless steel,45 HRC or more at the tip,,304 stainless steel or equivalent,S1,1695,published
+ANH,anb-hex-bolt,F,4|5|6|8|10|12|16|20,selectable,BLT,,ANHN,4137 alloy steel,45 to 50 HRC at the tip,"bright chromate plating, printed as not RoHS compliant","1018 carbon steel or equivalent, trivalent chromate",S1,1695,published
+SANH,anb-hex-bolt,F,4|5|6|8|10|12|16|20,selectable,BLT,,SANHN,410 stainless steel,45 to 50 HRC at the tip,,304 stainless steel or equivalent,S1,1695,published
+ANHN,anb-hex-bolt,C,3|4|5|6|8|10|12|16|20,selectable,BLT,,,4137 alloy steel,45 to 50 HRC at the tip,"bright chromate plating, printed as not RoHS compliant","1018 carbon steel or equivalent, trivalent chromate",S1,1695,published
+ANHNS,anb-hex-bolt,C,3|4|5|6|8|10|12,selectable,BLT,,,304 stainless steel,,,304 stainless steel or equivalent,S1,1695,published
+SANHN,anb-hex-bolt,C,3|4|5|6|8|10|12|16|20,selectable,BLT,,,410 stainless steel,45 to 50 HRC at the tip,,304 stainless steel or equivalent,S1,1695,published
+ANKSB,anb-knob-screw,F,3|4|5|6|8|10|12,selectable,KNB,,,4137 alloy steel,45 to 50 HRC at the tip,black oxide,"1018 carbon steel or equivalent, trivalent chromate",S1,1695,published
+ANKSM,anb-knob-screw,F,3|4|5|6|8|10|12,selectable,KNB,,,4137 alloy steel,45 to 50 HRC at the tip,electroless nickel plating,"1018 carbon steel or equivalent, trivalent chromate",S1,1695,published
+ANKSS,anb-knob-screw,F,3|4|5|6|8|10|12,selectable,KNB,,,410 stainless steel,45 to 50 HRC at the tip,,304 stainless steel or equivalent,S1,1695,published
+ANKB,anb-knob-screw,C,3|4|5|6|8|10|12,selectable,KNB,,,4137 alloy steel,45 to 50 HRC at the tip,black oxide,"1018 carbon steel or equivalent, trivalent chromate",S1,1695,published
+ANKM,anb-knob-screw,C,3|4|5|6|8|10|12,selectable,KNB,,,4137 alloy steel,45 to 50 HRC at the tip,electroless nickel plating,"1018 carbon steel or equivalent, trivalent chromate",S1,1695,published
+ANKS,anb-knob-screw,C,3|4|5|6|8|10|12,selectable,KNB,,,410 stainless steel,45 to 50 HRC at the tip,,304 stainless steel or equivalent,S1,1695,published

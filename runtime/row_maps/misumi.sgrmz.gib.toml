@@ -1,0 +1,16 @@
+# One row per B and number of holes. A comes from the code reader; T goes with B.
+
+[[rows]]
+designs = ["sgrmz-gib"]
+match = "(?P<b>[0-9]+)-[23]"
+data = "sizes.csv"
+key = "{key}"
+find = "{b}"
+[rows.values]
+b_w = "key"
+thick = "T"
+x_in = "X"
+y_top = "Y"
+cb_d = "d1"
+hole_d = "d2"
+cb_h = "h"

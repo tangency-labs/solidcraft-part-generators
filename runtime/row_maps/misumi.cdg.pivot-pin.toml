@@ -1,0 +1,7 @@
+[[rows]]
+designs = ["cdg-pin"]
+data = "sizes.csv"
+[rows.values]
+pin_d = "D"
+root_d = "d"
+groove_m = "m"

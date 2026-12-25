@@ -1,0 +1,4 @@
+key,upper,lower,meaning,source,page,status
+L,-0.1,-0.2,length,S1,384,labelled
+D,-0.1,-0.3,outside diameter,S1,384,labelled
+d,0.3,0,bore,S1,384,labelled

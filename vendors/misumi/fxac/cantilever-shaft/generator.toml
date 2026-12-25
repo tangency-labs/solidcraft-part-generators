@@ -1,0 +1,59 @@
+id = "misumi.fxac.cantilever-shaft"
+name = "MISUMI cantilever shafts, both ends threaded"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FXAC12-20-F30-MA8"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Cantilever shaft", "Idler shaft", "Pivot pin", "FXAC", "FXBC", "LXAC"]
+keywords = ["cantilever shaft", "idler shaft", "idler axle", "pivot pin", "fulcrum pin", "threaded mount", "threaded stud shaft", "threaded end", "both ends threaded"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "fxac-standard"
+generator  = "fxac-standard"
+pattern    = '^(?P<type>FXAC|PFXAC|SFXAC|PHFXAC|FXNAC|PFXNAC|SFXNAC)(?P<rest>\d+A?-\d+-F\d+(?:-N\d+)?-(?:MA|MSC)\d+(?:-YKC|-WSC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FXAC3-20-F30-MA3", "FXAC15-2-F100-MSC15", "FXAC10-53-F30-MSC10-WSC"]
+negative_examples = ["FXAC3-20", "FXBC3-20-F30-MA3", "FXAC3-20-F30-MA3-LKC"]
+
+[[declares.matches]]
+id         = "fxac-stepped"
+generator  = "fxac-stepped"
+pattern    = '^(?P<type>FXBC|PFXBC|SFXBC)(?P<rest>\d+A?-\d+-F\d+-(?:MA|MSC)\d+(?:-YKC|-WSC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SFXBC3-7-F50-MA3-WSC", "FXBC13-17-F40-MA6-YKC-WSC", "FXBC30A-17-F40-MA30-WSC"]
+negative_examples = ["SFXBC3-7", "LXAC3-7-F50-MA3-WSC", "SFXBC3-7-F50-MA3-WSC-LKC"]
+
+[[declares.matches]]
+id         = "fxac-hex"
+generator  = "fxac-hex"
+pattern    = '^(?P<type>LXAC|PLXAC|SLXAC|LXNAC)(?P<rest>\d+A?-\d+-F\d+(?:-N\d+)?-(?:MA|MSC)\d+(?:-YKC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["LXAC3-16-F25-MSC3", "SLXAC17-2-F75-MA12", "LXNAC10-30-F50-N10-MA6"]
+negative_examples = ["LXAC3-16", "FXAC3-16-F25-MSC3", "LXAC3-16-F25-MSC3-LKC"]
+
+[inputs]
+part_type = { choices = ["FXAC", "PFXAC", "SFXAC", "PHFXAC", "FXNAC", "PFXNAC", "SFXNAC", "FXBC", "PFXBC", "SFXBC", "LXAC", "PLXAC", "SLXAC", "LXNAC"] }
+
+[guarantee]
+not_guaranteed = [
+  "Stepped types with W smaller than V: the page dimensions the wrench flats only from Y 17. For Y 7 to 16 they run over the whole Y, as on the standard type; no length is printed.",
+  "The threads are cosmetic: no helix is cut.",
+  "The thread undercuts have the middle of the printed g and f ranges; their radius r is left out.",
+  "Chamfers and the reliefs drawn at the shoulders have no printed size and are left out, as is the R1max at the boss of the stepped type.",
+  "The page says these types may have center holes, depending on the dimensions, and prints none: no center hole is modeled.",
+  "YKC changes only the Y tolerance. Tolerances, perpendicularity, concentricity, surface finish, hardness, material and mass are stated or left out and never checked."
+]

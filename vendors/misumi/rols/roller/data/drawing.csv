@@ -1,0 +1,8 @@
+key,value,meaning,source,page,status
+lining,3,thickness of the lining; at mid-length on a crowned roller,S1,1142,labelled
+crown,0.3,"how much lower a crowned roller is at both ends, on the radius",S1,1142,labelled
+bore_land,2,"length of d H7 at each end when the bore has a relief, as a multiple of d",S1,1142,labelled
+relief_over,1,relief diameter: d plus this,S1,1142,labelled
+clearance_over,1,clearance hole through the lining: M plus this,S1,1143,labelled
+l_tolerance,0/-0.2 mm,tolerance of L,S1,1142,labelled
+d_tolerance,+-0.2 mm,tolerance of D,S1,1142,labelled

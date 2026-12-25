@@ -1,0 +1,18 @@
+== CJPDA16-25-CN
+PASS      one closed body                                              spec         1  got          1           [S1 2019 US p.1586]
+PASS      from X                                                       spec         0  got     0.0000  +-0.005  [S1 2019 US p.1586]
+PASS      to X                                                         spec        49  got    49.0000  +-0.005  [S1 2019 US p.1586]
+PASS      from Y                                                       spec     -12.5  got   -12.5000  +-0.005  [S1 2019 US p.1586]
+PASS      to Y                                                         spec      12.5  got    12.5000  +-0.005  [S1 2019 US p.1586]
+PASS      from Z                                                       spec     -12.5  got   -12.5000  +-0.005  [S1 2019 US p.1586]
+PASS      to Z                                                         spec      12.5  got    12.5000  +-0.005  [S1 2019 US p.1586]
+PASS      chamfer C on the shank end                                   spec       yes  got        yes           [S1 2019 US p.1586]
+PASS      shank D meets the shoulder at L                              spec       yes  got        yes           [S1 2019 US p.1586]
+PASS      shoulder at L, on P                                          spec       yes  got        yes           [S1 2019 US p.1586]
+PASS      chamfer on the head end is at most C0.5, 45 degrees          spec       yes  got        yes           [S1 2019 US p.1586]
+GAP       size of the CN chamfer                                       spec 0.5 or less  got     0.5000           [S1 2019 US p.1586] drawn as 0.5; never checked
+PASS      volume of the nominal shape                                  spec 1.689e+04  got 16889.7257  +-0.339795 [S1 2019 US p.1586] derived from the code's sizes; mm3
+GAP       center holes, identification groove, relief at the shoulder  spec not printed  got          -           [S1 2019 US p.1586] no size on the page: not drawn, never checked
+PASS      threads                                                      spec         0  got          0           [S1 2019 US p.1586]
+PASS      number of holes, counted on the page                         spec         0  got          0           [S1 p.1586] the page shows 2, 2 of them not modeled: a conical center hole in each end, drawn without a size; the page says 304 stainless pins sometimes have none; not modeled: both center holes
+14/14 passed, 2 declared gaps (GAP rows: shown, not counted)

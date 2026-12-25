@@ -1,0 +1,23 @@
+# Row names are belt type and belt width.
+[[rows]]
+designs = ["tbck-clamp"]
+data = "sizes.csv"
+key = "{key}"
+[rows.join.tap]
+data = "tap.csv"
+key = "{key}"
+find = "{M}"
+[rows.values]
+belt_w = 'W'
+plate_a = 'A'
+plate_b = 'B'
+rack_t = 'T1'
+support_t = 'T2'
+slot_t = 'T3'
+tooth_h = 'h'
+hole_l = 'L'
+hole_p = 'P'
+screw_m = 'M'
+hole_d = 'd'
+hole_n = 'holes'
+pilot = 'tap.pilot'

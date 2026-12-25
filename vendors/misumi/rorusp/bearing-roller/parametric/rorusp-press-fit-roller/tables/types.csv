@@ -1,0 +1,7 @@
+key,prefix,group,shape,sizes,pair,core,surface,hardness,bearing,page
+RORUSP,U,full,straight,25|30|35|40|50,none,304 stainless steel,"press-fit urethane, natural color",Shore A90,steel,1156
+RORUAP,U,full,straight,25|30|35|40|50,none,aluminum alloy,"press-fit urethane, natural color",Shore A90,steel,1156
+RORMSP,U,full,straight,25|30|35|40|50,none,304 stainless steel,"press-fit foam urethane, green",Shore A65,steel,1156
+RORMAP,U,full,straight,25|30|35|40|50,none,aluminum alloy,"press-fit foam urethane, green",Shore A65,steel,1156
+RORSSP,U,full,straight,25|30|35|40|50,none,304 stainless steel,press-fit chloroprene rubber sponge,Shore A25,steel,1156
+RORSAP,U,full,straight,25|30|35|40|50,none,aluminum alloy,press-fit chloroprene rubber sponge,Shore A25,steel,1156

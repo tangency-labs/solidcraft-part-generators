@@ -1,0 +1,39 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "42d2e065ada9df6a5941a41e8172bc0ae7a7fb66"
+sources_hash = "sha256:b4b641d5a924a575f14632e6a8d3b019da9c80e07f83af5dac3792d677f6897a"
+method = "Independent second reading. The cited PDF was downloaded (its sha256 equals the pinned one), p.938 was rendered large, and the drawing, the merged cells, the feature each extension line ends at and the number of holes were read before data, recipe, reader and checker were opened. The two size tables, the tolerance table and the alteration table were then transcribed from the page and compared with data/ by script (192 cells, 0 differences), the type table by eye, and the recipe rows with data/ by a second script (32 values, 0 differences; N by eye). Code reader and checker were read as text. Not done: no build in SolidCraft, no test, lint or spec check was run, and the preview picture was not used."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "938: 7 selectable and 16 configurable sizes agree. The stars stand before 16 in the row D 3 and before 18 in the row D 4, and the sentence that these are not available is printed under CMG, above CMGH and SCMG: only CMG refuses them. L1 is L + 2N + d in every row."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "938: the five g6 pairs agree; a note says the g6 limits hold only over the length L."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "938: ten types with material, hardness and surface treatment; three with selectable and seven with configurable L."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "938: N runs from the end face to the axis of the hole, L between the walls of the two holes that face each other, not between the axes, L1 end face to end face. The holes go right through, across the pin axis. Recipe: axes at N and at N + d + L, length L + 2N + d."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "938: NC runs from the end face to the hole axis, as N. The listed values by D agree, the note L1 = L + NC x 2 + d is what the recipe does, and NC is for the configurable types only."
+
+[[holes]]
+codes = '.+'
+holes = 2
+source = "S1"
+page = "938"
+note = "two through holes d across the pin, one near each end; the possible centering holes are mentioned in a note and not drawn"

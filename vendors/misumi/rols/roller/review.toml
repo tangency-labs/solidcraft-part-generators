@@ -1,0 +1,85 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:dcd06ef357af5d2dd0343cc25e1684341a7afc19f2bafa1b887dcfd1268d9b0f"
+method = "Pages 1142 and 1143 rendered at 4 to 7 times and read before the generator was opened; the tables written down by the reader and every printed type, D, d, L and alteration, with a grid of others beside them, tried against the code reader in Python by script (accepted and refused); all recipe rows compared by script; the recipe read command by command. Not checked: nothing was built or measured in this read, the Rhai reader was compared by eye only, and the tap drills have no printed value. Later pass: rows 1, 5, 8 and 9 compared with 1142 and 1143 again after the wording and the citation were corrected. Nothing was built, run or measured in SolidCraft in this pass."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1142: all 8 sizes of D, 29 pairs of D and d, the listed L of each D and the 1 mm ranges agree. Every printed combination of type, D, d and L and several hundred thousand others tried by script in the first pass: what is printed is accepted, what is not printed is refused. The tap sizes are printed on 1143 only, and data/sizes.csv cites 1142-1143 now."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1142: on the straight type the 3 runs from the outside to the line under the hatching, on the crowned type from the highest point of the outside at mid-length to the same line. The core line is straight in both sections. The recipe cuts the lining over D - 6 for the full L; core and lining end flush, as drawn."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1142: the 0.3 runs from the extension line of the highest point to the corner of the end face, so it is on the radius and the same at both ends. The recipe draws a three-point arc through D/2 at L/2 and D/2 - 0.3 at both ends. The arc shape is an assumption and named in not_guaranteed."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1142 relief drawings: d x 2 runs from each end face to the dashed step, d + 1 is the wide middle part. The recipe cuts d + 1 from 2 d to L - 2 d and only when L is above 4 d. The page asks for boring from both ends from L above 3 d; between 3 d and 4 d the two lengths meet, so nothing can be drawn there."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1142: L 0/-0.2 and d H7 on all four drawings; D +-0.2 on the two straight drawings only. The row in sources.toml now says that the crowned drawings print no tolerance for D."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1142 table: 36 types; core, finish or lining and hardness compared line by line. ROFCUA is the only crowned type with L configurable and ROGS has none, as in the data."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1142 notes and the dashes on 1143 name the same six types for D 60 and D 80."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1143: 2-M with L/2 from the left end face to the hole axis; one hole up and one toward the viewer, thread from the outside of the core into the bore, M + 1 only through the lining. M3 for D 20 to 30, M4 for 35 and 40, M5 for 50 to 80. The recipe does the same. Refusing MC for silicone rubber and NBR is a reading of the word Urethane on the drawing, named in not_guaranteed now."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "1143: the text names ROUSN, ROCUSN, ROUAN and ROCUAN, the example is ROUS20-8-30-UDC. Accepting the seven Shore A90 types in natural color is a sensible reading, named in not_guaranteed now. No geometry depends on it."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Not printed on 1143, marked approximate and named in not_guaranteed."
+
+[[holes]]
+codes = 'RO(L[BMSA]|C[SA])\d+-\d+-\d+'
+holes = 1
+source = "S1"
+page = "1142"
+note = "one through bore; the relief in its middle is part of that bore"
+
+[[holes]]
+codes = 'RO(L[BMSA]|C[SA])\d+-\d+-\d+-MC'
+holes = 3
+source = "S1"
+page = "1142-1143"
+note = "one through bore and two tapped holes at L/2, 90 degrees apart, each through one wall into the bore"
+
+[[holes]]
+codes = 'RO(K[SA]|U[SA]|G[SA]|H[SA]|M[SA]|S[SA]|JA|T[SA]|NA|F[UH][SA]|FGA|FSS|FCUA|C[UGH][SA]|CSS)\d+-\d+-\d+(-UDC)?'
+holes = 2
+source = "S1"
+page = "1142"
+note = "the through bore of the core and the bore of the lining that the core fills; the relief is part of the core bore"
+
+[[holes]]
+codes = 'RO(K[SA]|U[SA]|G[SA]|H[SA]|M[SA]|T[SA]|F[UH][SA]|FGA|FCUA|C[UGH][SA])\d+-\d+-\d+-MC'
+holes = 6
+source = "S1"
+page = "1142-1143"
+note = "the core bore, the lining bore that the core fills, two tapped holes M through one wall of the core each, and in line with them two holes M + 1 through the lining"

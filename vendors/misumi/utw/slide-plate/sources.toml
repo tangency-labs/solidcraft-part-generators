@@ -1,0 +1,92 @@
+[meta]
+clean_room = "Public 2019 US catalog spread only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "ed790b25054d3318e267ef86b8d9bb3d7ea1c855b17d9ed0e57851036e5c1cc7"
+catalogue = "MISUMI FA catalog 2019 US: Oil-Free Slide Plates"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0734.pdf"
+pages = "734 (left page of the PDF) and 735 (right page); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "W, L, number of holes, l, l1"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "735 table UTW"
+status = "published"
+note = "data/layout.csv. L less the hole pitches leaves 2 x 15 for every size, and W less l1 leaves 2 x 15."
+
+[[dimension]]
+id = 2
+item = "Thickness 5, hole 10, countersink 18 and 90 degrees, 1 below the countersink"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "735 section UTW"
+status = "labelled"
+note = "data/drawing.csv. (18 - 10) / 2 = 4 = 5 - 1, so the numbers agree."
+
+[[dimension]]
+id = 3
+item = "15 from the end face to the first hole"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "735 plan views 3-Hole and 6-Hole"
+status = "labelled"
+note = "Printed for these two views only; the 2-Hole and 4-Hole views show the holes centered."
+
+[[dimension]]
+id = 4
+item = "R1 around the face with the countersinks, C0.5 around the other face"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "735 section UTW"
+status = "labelled"
+note = "The leaders end at the upper and at the lower corner of the section; the countersinks open upward."
+
+[[dimension]]
+id = 5
+item = "Holes centered in W; in L with two columns"
+value = ""
+source = ["S1"]
+source_text = "drawing, no number"
+page = "735 plan views"
+status = "measured"
+note = "Declared as gaps in the check."
+
+[[dimension]]
+id = 6
+item = "Plugs of solid lubricant"
+value = ""
+source = ["S1"]
+source_text = "drawing, no number"
+page = "735 plan views"
+status = "none"
+note = "No diameter and no place is printed."
+
+[[dimension]]
+id = 7
+item = "Part number form UTW<W>-<L>"
+value = ""
+source = ["S1"]
+source_text = "printed example"
+page = "735 Part Number Example"
+status = "published"
+note = "Example UTW75-100."
+
+[[dimension]]
+id = 8
+item = "Material"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "735"
+status = "published"
+note = "data/types.csv"
+
+[[note]]
+text = "STW and STWT on the same page are not made: the section gives R5 and 4 for the same edge, and the plan view adds a second edge line, so the shape of the rim is not clear from the print."

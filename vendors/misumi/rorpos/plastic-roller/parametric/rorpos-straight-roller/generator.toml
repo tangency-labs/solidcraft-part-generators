@@ -1,0 +1,84 @@
+format = "solidcraft-generator/2"
+id = "rorpos-straight-roller"
+name = "MISUMI RORPOS plastic rollers with bearings, straight"
+license = "CC0-1.0"
+model = "rorpos-straight-roller.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["RORPOS", "RORPHS", "RORPES", "RORPJS", "RORPSS", "RORPQS", "RORMCS"] }
+size = { type = "int", min = 1, max = 9999 }
+bore = { type = "int", min = 1, max = 9999 }
+length_mm = { type = "int", min = 1, max = 9999 }
+bare = { type = "int", min = 1, max = 9999 }
+
+[[template]]
+pattern = '{part_type}{size}[\-{bore}]\-L{length_mm}'
+
+[[template]]    # the letters are missing: refused, with the code it stands for
+pattern = '{part_type}{size}[\-{bore}]\-{bare}'
+
+[rows."S-20"]
+source = "S1"
+page = "2019 US p.1152"
+status = "needs_review"
+note = "Printed D, D1, d, B and dh of the No."
+
+[rows."S-30"]
+source = "S1"
+page = "2019 US p.1152"
+status = "needs_review"
+note = "Printed D, D1, d, B and dh of the No."
+
+[rows."S-30-10"]
+source = "S1"
+page = "2019 US p.1152"
+status = "needs_review"
+note = "Printed D, D1, d, B and dh of the No."
+
+[rows."S-30-12"]
+source = "S1"
+page = "2019 US p.1152"
+status = "needs_review"
+note = "Printed D, D1, d, B and dh of the No."
+
+[rows."S-40"]
+source = "S1"
+page = "2019 US p.1152"
+status = "needs_review"
+note = "Printed D, D1, d, B and dh of the No."
+
+[rows."S-40-12"]
+source = "S1"
+page = "2019 US p.1152"
+status = "needs_review"
+note = "Printed D, D1, d, B and dh of the No."
+
+[rows."S-40-15"]
+source = "S1"
+page = "2019 US p.1152"
+status = "needs_review"
+note = "Printed D, D1, d, B and dh of the No."
+
+[rows."S-40-20"]
+source = "S1"
+page = "2019 US p.1152"
+status = "needs_review"
+note = "Printed D, D1, d, B and dh of the No."
+
+[rows."S-50"]
+source = "S1"
+page = "2019 US p.1152"
+status = "needs_review"
+note = "Printed D, D1, d, B and dh of the No."
+
+[rows."S-60"]
+source = "S1"
+page = "2019 US p.1152"
+status = "needs_review"
+note = "Printed D, D1, d, B and dh of the No."
+
+[rows."S-80"]
+source = "S1"
+page = "2019 US p.1152"
+status = "needs_review"
+note = "Printed D, D1, d, B and dh of the No."

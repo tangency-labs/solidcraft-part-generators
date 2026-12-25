@@ -1,0 +1,156 @@
+# Every code the page offers. JZB10-12 is its part number example (2019 US p.463).
+JZB3-3
+JZB3-4
+JZB3-5
+JZB4-3
+JZB4-4
+JZB4-5
+JZB4-6
+JZB5-3
+JZB5-4
+JZB5-5
+JZB5-6
+JZB5-8
+JZB6-4
+JZB6-5
+JZB6-6
+JZB6-8
+JZB6-10
+JZB8-5
+JZB8-6
+JZB8-8
+JZB8-10
+JZB8-12
+JZB8-15
+JZB10-6
+JZB10-8
+JZB10-10
+JZB10-12
+JZB10-15
+JZB10-20
+JZB12-8
+JZB12-10
+JZB12-12
+JZB12-15
+JZB12-20
+JZB15-10
+JZB15-12
+JZB15-15
+JZB15-20
+JZB15-25
+JZB16-10
+JZB16-12
+JZB16-15
+JZB16-20
+JZB16-25
+JZB18-12
+JZB18-15
+JZB18-20
+JZB18-25
+JZB18-30
+JZB20-15
+JZB20-20
+JZB20-25
+JZB20-30
+JZB22-20
+JZB22-30
+JZB25-20
+JZB25-25
+JZB25-30
+JZB30-20
+JZB30-25
+JZB30-30
+JZB30-40
+JZB35-25
+JZB35-30
+JZB35-40
+JZB40-30
+JZB40-40
+JZB40-50
+JZB50-30
+JZB50-40
+JZB50-50
+JZF3-3
+JZF3-4
+JZF3-5
+JZF4-3
+JZF4-4
+JZF4-5
+JZF4-6
+JZF5-3
+JZF5-4
+JZF5-5
+JZF5-6
+JZF6-3
+JZF6-5
+JZF6-6
+JZF6-8
+JZF6-10
+JZF8-5
+JZF8-6
+JZF8-8
+JZF8-10
+JZF8-12
+JZF8-15
+JZF10-6
+JZF10-8
+JZF10-10
+JZF10-12
+JZF10-15
+JZF10-20
+JZF12-8
+JZF12-10
+JZF12-12
+JZF12-15
+JZF12-20
+JZF15-10
+JZF15-12
+JZF15-15
+JZF15-20
+JZF15-25
+JZF16-10
+JZF16-12
+JZF16-15
+JZF16-20
+JZF16-25
+JZF18-12
+JZF18-15
+JZF18-20
+JZF18-25
+JZF18-30
+JZF20-12
+JZF20-15
+JZF20-20
+JZF20-25
+JZF20-30
+JZF22-20
+JZF22-30
+JZF25-20
+JZF25-25
+JZF25-30
+JZF30-20
+JZF30-25
+JZF30-30
+JZF30-40
+JZF35-25
+JZF35-30
+JZF35-40
+JZF40-30
+JZF40-40
+JZF40-50
+JZF50-30
+JZF50-40
+JZF50-50
+# Refused, with the reason both readers give.
+!JZB7-10  # JZB7-10: d 7 mm is not listed (2019 US catalog p.463); listed: 3, 4, 5, 6, 8, 10, 12, 15, 16, 18, 20, 22, 25, 30, 35, 40, 50
+!JZF60-30  # JZF60-30: d 60 mm is not listed (2019 US catalog p.463); listed: 3, 4, 5, 6, 8, 10, 12, 15, 16, 18, 20, 22, 25, 30, 35, 40, 50
+!JZB22-25  # JZB22-25: the page contradicts itself (2019 US catalog p.463): the L column lists 20, 30 for d 22 mm, the Available Types table of JZB marks 20, 25, 30; offered: 20, 30
+!JZF22-25  # JZF22-25: L 25 mm is not offered for JZF22 (2019 US catalog p.463); listed: 20, 30
+!JZF5-8  # JZF5-8: L 8 mm is not offered for JZF5 (2019 US catalog p.463); listed: 3, 4, 5, 6; JZB5-8 is listed
+!JZB6-3  # JZB6-3: L 3 mm is not offered for JZB6 (2019 US catalog p.463); listed: 4, 5, 6, 8, 10; JZF6-3 is listed
+!JZF6-4  # JZF6-4: L 4 mm is not offered for JZF6 (2019 US catalog p.463); listed: 3, 5, 6, 8, 10; JZB6-4 is listed
+!JZB20-12  # JZB20-12: L 12 mm is not offered for JZB20 (2019 US catalog p.463); listed: 15, 20, 25, 30; JZF20-12 is listed
+!JZF16-12.5  # JZF16-12.5: L 12.5 mm is not offered for JZF16 (2019 US catalog p.463); listed: 10, 12, 15, 20, 25
+!JZF8  # JZF8: the length L is missing (2019 US catalog p.463); listed for d 8 mm: 5, 6, 8, 10, 12, 15
+!JZB1212  # JZB1212: did you mean JZB12-12?
+!JZB10-12-5  # `JZB10-12-5` is not a MISUMI JZB and JZF oil-free polyacetal bushings ordering code

@@ -1,0 +1,6 @@
+key,value
+corner_max,0.5
+fit_lower,0.05
+fit_upper,0.15
+tap_factor,2
+sc_min,1

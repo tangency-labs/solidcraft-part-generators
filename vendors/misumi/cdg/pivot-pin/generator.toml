@@ -1,0 +1,49 @@
+id = "misumi.cdg.pivot-pin"
+name = "MISUMI precision pivot pins, straight, retaining ring"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "CCG15-120.3"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Pivot pin", "Precision pivot pin", "Retaining ring type", "CDG", "CCG"]
+keywords = ["pivot pin", "precision pivot pin", "fulcrum pin", "hinge pin", "pin with grooves", "retaining ring groove", "e-ring pin", "c-ring pin"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "cdg-selectable"
+generator  = "cdg-pin"
+pattern    = '^(?P<type>CDG|CDGH|SCDG)(?P<rest>\d+-\d+)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["CDG8-30", "SCDG10-25"]
+negative_examples = ["CDG8", "CDG8-30-NC3", "CCG15-120.3"]
+
+[[declares.matches]]
+id         = "cdg-configurable"
+generator  = "cdg-pin"
+pattern    = '^(?P<type>CCG|CCGH|PCCG|PCCGH|GCCG|SCCG|SCCGH|GSCCGH)(?P<rest>\d+-\d+(?:\.\d)?(?:-NC\d(?:\.\d)?)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["CCG15-120.3", "CCG15-120.3-NC3"]
+negative_examples = ["CCG15", "CCG15-120.3-LKC", "CDG8-30"]
+
+[inputs]
+part_type = { choices = ["CDG", "CDGH", "SCDG", "CCG", "CCGH", "PCCG", "PCCGH", "GCCG", "SCCG", "SCCGH", "GSCCGH"] }
+
+[guarantee]
+not_guaranteed = [
+  "The page prints no step for NC: 0.1 mm is assumed.",
+  "The end chamfers are printed as C0.5 or less, without a size, and are left out: the ends are square.",
+  "The identification grooves on the end of the types that are not hardened have no printed size and are left out.",
+  "The page says that this type may have centering holes, depending on the dimensions, and prints none: no center hole is modeled.",
+  "The two retaining rings that come with the pin are not included.",
+  "Tolerances, hardness, plating thickness, surface finish, material and mass are stated or left out and never checked."
+]

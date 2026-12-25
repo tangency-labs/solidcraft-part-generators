@@ -1,0 +1,20 @@
+== AROE30-50-19-B4-P15
+PASS      one closed body                                        spec         1  got          1           [S1 2019 US p.1156]
+PASS      first end face at x = 0                                spec         0  got     0.0000  +-0.002  [S1 2019 US p.1156]
+PASS      L to the other end face                                spec        50  got    50.0000  +-0.002  [S1 2019 US p.1156]
+PASS      D/2 on the +Y side                                     spec        15  got    15.0000  +-0.002  [S1 2019 US p.1156]
+PASS      D/2 on the -Y side                                     spec        15  got    15.0000  +-0.002  [S1 2019 US p.1156]
+PASS      D/2 on the +Z side                                     spec        15  got    15.0000  +-0.002  [S1 2019 US p.1156]
+PASS      D/2 on the -Z side                                     spec        15  got    15.0000  +-0.002  [S1 2019 US p.1156]
+PASS      coaxial walls (P, d and D)                             spec         3  got          3           [S1 2019 US p.1156]
+PASS      D outside diameter                                     spec        30  got    30.0000  +-0.002  [S1 2019 US p.1156] the drawing labels it d, the table D
+PASS      d seat                                                 spec        19  got    19.0000  +-0.002  [S1 2019 US p.1156] printed H7; drawn at the nominal diameter
+PASS      P bore between the seats                               spec        15  got    15.0000  +-0.002  [S1 2019 US p.1156]
+PASS      D and d reach the end face at x = 0 with sharp edges   spec       yes  got        yes           [S1 2019 US p.1156] as drawn
+PASS      B: the seat at x = 0 ends at x = 4, on P               spec       yes  got        yes           [S1 2019 US p.1156]
+PASS      D and d reach the end face at x = 50 with sharp edges  spec       yes  got        yes           [S1 2019 US p.1156] as drawn
+PASS      B: the seat at x = 50 ends at x = 46, on P             spec       yes  got        yes           [S1 2019 US p.1156]
+PASS      threads                                                spec         0  got          0           [S1 2019 US p.1156]
+GAP       tolerances of D, L, B and P                            spec not printed  got          -           [S1 2019 US p.1156] the page prints H7 for d only; never checked
+GAP       number of holes, counted on the page                   spec         1  got          -           [S1 p.1156] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+16/16 passed, 2 declared gaps (GAP rows: shown, not counted)

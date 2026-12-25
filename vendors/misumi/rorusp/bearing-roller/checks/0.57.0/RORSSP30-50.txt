@@ -1,0 +1,41 @@
+== RORSSP30-50
+PASS      closed bodies (core, two bearings, and the lining when there is one)  spec         4  got          4           [S1 2019 US p.1156]
+PASS      core: first end face at x = 0                                         spec         0  got     0.0000  +-0.002  [S1 2019 US p.1156]
+PASS      core: L to the other end face                                         spec        50  got    50.0000  +-0.002  [S1 2019 US p.1156] printed +-0.3 mm
+PASS      core: walls inside (dh and D1)                                        spec         2  got          2           [S1 2019 US p.1156]
+PASS      core: dh between the bearings                                         spec        15  got    15.0000  +-0.002  [S1 2019 US p.1156]
+PASS      core: D1 seats of the bearings                                        spec        19  got    19.0000  +-0.002  [S1 2019 US p.1156] printed H7
+PASS      core: D1 opens in the end face at x = 0                               spec       yes  got        yes           [S1 2019 US p.1156]
+PASS      core: seat B deep, to x = 6                                           spec       yes  got        yes           [S1 2019 US p.1156]
+PASS      core: D1 opens in the end face at x = 50                              spec       yes  got        yes           [S1 2019 US p.1156]
+PASS      core: seat B deep, to x = 44                                          spec       yes  got        yes           [S1 2019 US p.1156]
+PASS      bearing at x = 0: one wall inside, one outside                        spec         2  got          2           [S1 2019 US p.1156]
+PASS      bearing at x = 0: d bore                                              spec         8  got     8.0000  +-0.002  [S1 2019 US p.1156]
+PASS      bearing at x = 0: D1 in the core                                      spec        19  got    19.0000  +-0.002  [S1 2019 US p.1156]
+PASS      bearing at x = 0: starts at                                           spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1156]
+PASS      bearing at x = 0: ends at                                             spec         6  got     6.0000  +-0.002  [S1 2019 US p.1156]
+PASS      bearing at x = 0: sharp edges at x = 0                                spec       yes  got        yes           [S1 2019 US p.1156] as drawn
+PASS      bearing at x = 0: sharp edges at x = 6                                spec       yes  got        yes           [S1 2019 US p.1156] as drawn
+PASS      bearing at the far end: one wall inside, one outside                  spec         2  got          2           [S1 2019 US p.1156]
+PASS      bearing at the far end: d bore                                        spec         8  got     8.0000  +-0.002  [S1 2019 US p.1156]
+PASS      bearing at the far end: D1 in the core                                spec        19  got    19.0000  +-0.002  [S1 2019 US p.1156]
+PASS      bearing at the far end: starts at                                     spec        44  got    44.0000  +-0.002  [S1 2019 US p.1156]
+PASS      bearing at the far end: ends at                                       spec        50  got    50.0000  +-0.002  [S1 2019 US p.1156]
+PASS      bearing at the far end: sharp edges at x = 44                         spec       yes  got        yes           [S1 2019 US p.1156] as drawn
+PASS      bearing at the far end: sharp edges at x = 50                         spec       yes  got        yes           [S1 2019 US p.1156] as drawn
+PASS      core diameter under the lining, D - 2 x 3                             spec        24  got    24.0000  +-0.002  [S1 2019 US p.1156]
+PASS      lining thickness at the middle                                        spec         3  got     3.0000  +-0.002  [S1 2019 US p.1156]
+PASS      lining: first end face at x = 0                                       spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1156]
+PASS      lining: L to the other end face                                       spec        50  got    50.0000  +-0.002  [S1 2019 US p.1156]
+PASS      the lining ends flush with the core at x = 0                          spec       yes  got        yes           [S1 2019 US p.1156]
+PASS      the lining ends flush with the core at x = 50                         spec       yes  got        yes           [S1 2019 US p.1156]
+PASS      lining: D across, +Y side                                             spec        15  got    15.0000  +-0.002  [S1 2019 US p.1156] at the middle of a crowned roller
+PASS      lining: D across, -Z side                                             spec        15  got    15.0000  +-0.002  [S1 2019 US p.1156]
+PASS      D outside diameter of the straight roller                             spec        30  got    30.0000  +-0.002  [S1 2019 US p.1156] printed D +-0.2
+PASS      D reaches the end face at x = 0 with a sharp edge                     spec       yes  got        yes           [S1 2019 US p.1156] as drawn
+PASS      D reaches the end face at x = 50 with a sharp edge                    spec       yes  got        yes           [S1 2019 US p.1156] as drawn
+PASS      threads                                                               spec         0  got          0           [S1 2019 US p.1156]
+GAP       rings, balls and shields of the bearings                              spec         -  got          -           [S1 2019 US p.1156] drawn as one plain ring; never checked
+GAP       surface roughness                                                     spec         -  got          -           [S1 2019 US p.1156] not geometry; never checked
+PASS      number of holes, counted on the page                                  spec         4  got          4           [S1 p.1156] the stepped bore of the core (D1, dh, D1), which the bearings fill at both ends, the bore d of each of the two bearings and the bore of the cover that the core fills
+37/37 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,7 @@
+UTW50-100	UTW50-100: W 50 mm is not listed (2019 US catalog p.735); listed: 28, 38, 48, 75, 100
+UTW28-125	UTW28-125: L 125 mm is not listed for W 28 (2019 US catalog p.735); listed: 50, 75, 100, 150
+UTW48-50	UTW48-50: L 50 mm is not listed for W 48 (2019 US catalog p.735); listed: 75, 100, 125, 150
+UTW100-75	UTW100-75: L 75 mm is not listed for W 100 (2019 US catalog p.735); listed: 100, 125, 150
+UTW75100	UTW75100: did you mean UTW75-100?
+UTW75	`UTW75` is not a MISUMI thin slide plate ordering code
+UTW75-100-5	`UTW75-100-5` is not a MISUMI thin slide plate ordering code

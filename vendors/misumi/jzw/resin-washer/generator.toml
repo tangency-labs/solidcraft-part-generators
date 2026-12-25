@@ -1,0 +1,36 @@
+id = "misumi.jzw.resin-washer"
+name = "MISUMI oil-free resin washers (JZW)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "JZW10"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Resin washer", "Thrust washer", "Oil-free washer"]
+keywords = ["washer", "oil-free", "polyacetal", "pom", "thrust washer", "plain bearing"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "washer"
+generator  = "jzw-resin-washer"
+pattern    = '^JZW(?P<size>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "JZW", size_code = "{size}" }
+examples          = ["JZW10", "JZW23"]
+negative_examples = ["JZW", "JZB10-12", "JZW10-2"]
+
+[inputs]
+size_code = { choices = ["8", "10", "12", "17", "21", "23"] }
+
+[guarantee]
+not_guaranteed = [
+  "The gate cut, a small flat of 0.5 mm or less on the outside, is left out: the page prints neither its place nor its width.",
+  "T, d and D are drawn at their nominal values; the page prints T +/-0.1, d +/-0.3 and D +/-0.3.",
+  "Material and allowable temperature are stated as printed or left out and never checked. No weight is printed, so there is no mass check."
+]

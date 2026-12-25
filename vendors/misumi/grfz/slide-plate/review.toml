@@ -1,0 +1,80 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "6f73463fce9f14ce7df7746ccab1a46539212698"
+sources_hash = "sha256:31e95c95cd2876835c796be2a51adc72aa3208adc674d446d854c4a350315d07"
+method = "The cited PDF was fetched again (its sha256 equals the one in sources.toml), rendered large and read first; the feature at the end of every letter's extension lines, the tables and the hole counts were noted before the generator was opened. A script then compared that reading with data/, and the recipe features, its configuration rows, the code reader, the row map and the checker's parser were read in words. Remark: neither the front view nor the hole detail tells which layer the countersinks are cut from; the part is one body and the open point is named. Not checked: no SolidCraft build, no spec check, no other repository check was run for this review, so whether SolidCraft lists the same number of holes is open; no person has read it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "736: both tables print the same ranges for A, B and T; A is B or more by the note below the drawings."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "736: the ranges of X and Y and both rules agree, with d for N and d1 for P. The reader and the checker's parser use the printed formulas: 2H and 4H X up to A - d - 5, 6H X up to A/2 - d/2 - 2.5, 2H Y from d/2 + 2.5 to B - d/2 - 2.5, 4H and 6H Y from d + 5 to B - d - 5."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "736: d for 3, 4, 5, 6 and 8; d1 7.5 and h 2 for size 3 only, and P only with T 2.5. d1 ends at the wide mouth in the upper face, h at that face and at the end of the cone."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "736: -0.03/-0.13 beside T in the side view; drawn at T - 0.08, named."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "736: Y of 2H goes from the lower edge to the hole axes, Y of 4H and 6H from the lower to the upper row; X is one pitch, twice in 6H."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "736: two solid circles at each hole of the front views; the recipe cuts the cone from the face looked at."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "736: no end distance is printed for X nor for the two rows; drawn in the middle, named."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "736: GRFZ-150-50-1 and GRFZ2H-100-50-1-X80-Y25-N5 have this form."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "736: filled polytetrafluoroethylene, sintered bronze and back metal layers; one body, named."
+
+[[holes]]
+codes = 'GRFZ-.+'
+holes = 0
+source = "S1"
+page = "736"
+note = "the standard plate has no hole"
+
+[[holes]]
+codes = 'GRFZ2H-.+'
+holes = 2
+source = "S1"
+page = "736"
+note = "2 holes, plain or countersunk"
+
+[[holes]]
+codes = 'GRFZ4H-.+'
+holes = 4
+source = "S1"
+page = "736"
+note = "4 holes, plain or countersunk"
+
+[[holes]]
+codes = 'GRFZ6H-.+'
+holes = 6
+source = "S1"
+page = "736"
+note = "6 holes in 2 rows of 3, plain or countersunk"

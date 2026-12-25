@@ -1,0 +1,24 @@
+== SERCC-500
+PASS      closed bodies                                                      spec      Rail  got       Rail           [S1 2019 US p.2179]
+PASS      length along X, from                                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.2179]
+PASS      length along X, to                                                 spec       500  got   500.0000  +-0.005  [S1 2019 US p.2179]
+PASS      width along Y, from                                                spec      -7.5  got    -7.5000  +-0.005  [S1 2019 US p.2179]
+PASS      width along Y, to                                                  spec       7.5  got     7.5000  +-0.005  [S1 2019 US p.2179]
+PASS      height along Z, from                                               spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2179]
+PASS      height along Z, to                                                 spec         8  got     8.0000  +-0.005  [S1 2019 US p.2179]
+PASS      faces looking along X                                              spec [0.0, 500.0]  got [0.0, 500.0]           [S1 2019 US p.2179]
+PASS      opening, the width less 4.5 on each side, +Y side from the middle  spec         3  got     3.0000  +-0.005  [S1 2019 US p.2179]
+PASS      opening, the width less 4.5 on each side, -Y side from the middle  spec         3  got     3.0000  +-0.005  [S1 2019 US p.2179]
+PASS      back wall thickness                                                spec         1  got     1.0000  +-0.005  [S1 2019 US p.2179]
+PASS      inside corners at most R0.5                                        spec       yes  got        yes           [S1 2019 US p.2179] drawn sharp, inside the printed R0.5max
+PASS      slots: number of round ends                                        spec        49  got         49           [S1 2019 US p.2179]
+PASS      slots: width across the round ends                                 spec       3.6  got     3.6000  +-0.005  [S1 2019 US p.2179] the one farthest from the printed value
+PASS      slots: distance from the center line                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.2179]
+PASS      slots: largest error of a place along X                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.2179] pitch and slot length; the first slot's place is scaled
+GAP       side wall thickness                                                spec not printed  got          -           [S1 2019 US p.2179] scaled from the drawing; never checked
+GAP       lip thickness                                                      spec not printed  got          -           [S1 2019 US p.2179] scaled from the drawing; never checked
+GAP       place of the first slot                                            spec not printed  got          -           [S1 2019 US p.2179] scaled from the drawing; never checked
+PASS      threads in all                                                     spec         0  got          0           [S1 2019 US p.2179]
+GAP       material, surface treatment, roughness                             spec   printed  got          -           [S1 2019 US p.2179] stated, not geometry; never checked
+PASS      number of holes, counted on the page                               spec         0  got          0           [S1 p.2178 and 2179] only elongated openings, which are slots
+18/18 passed, 4 declared gaps (GAP rows: shown, not counted)

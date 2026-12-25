@@ -1,0 +1,22 @@
+== GDT60-950
+PASS      one closed body                             spec         1  got          1           [S1 2019 US p.1533]
+PASS      start end at x = 0                          spec         0  got     0.0000  +-0.001  [S1 2019 US p.1533]
+PASS      L far end                                   spec       950  got   950.0000  +-0.001  [S1 2019 US p.1533]
+PASS      C/2 on the -Y side                          spec     -12.5  got   -12.5000  +-0.001  [S1 2019 US p.1533]
+PASS      C/2 on the +Y side                          spec      12.5  got    12.5000  +-0.001  [S1 2019 US p.1533]
+PASS      flat base at z = 0                          spec         0  got     0.0000  +-0.001  [S1 2019 US p.1533]
+PASS      D overall height                            spec        10  got    10.0000  +-0.001  [S1 2019 US p.1533]
+PASS      walls on the -Y side                        spec         1  got          1           [S1 2019 US p.1533]
+PASS      A/2 on the -Y side                          spec      -5.9  got    -5.9000  +-0.001  [S1 2019 US p.1533]
+PASS      A middle of the wall height on the -Y side  spec      8.25  got     8.2500  +-0.001  [S1 2019 US p.1533]
+PASS      walls on the +Y side                        spec         1  got          1           [S1 2019 US p.1533]
+PASS      A/2 on the +Y side                          spec       5.9  got     5.9000  +-0.001  [S1 2019 US p.1533]
+PASS      A middle of the wall height on the +Y side  spec      8.25  got     8.2500  +-0.001  [S1 2019 US p.1533]
+PASS      level faces that look up                    spec         3  got          3           [S1 2019 US p.1533]
+PASS      top of the rib at D                         spec         1  got          1           [S1 2019 US p.1533] at z = 10
+PASS      shoulders at D - B, one on each side        spec         2  got          2           [S1 2019 US p.1533] at z = 6.5
+PASS      level faces that look down                  spec         1  got          1           [S1 2019 US p.1533]
+PASS      flat base                                   spec         1  got          1           [S1 2019 US p.1533] at z = 0
+GAP       mass per meter                              spec      0.36  got          -           [S1 2019 US p.1533] the page prints no density; never checked
+PASS      number of holes, counted on the page        spec         0  got          0           [S1 p.1533] plain rails; the page shows no hole in GDT or GDC
+19/19 passed, 1 declared gap (GAP rows: shown, not counted)

@@ -1,0 +1,5 @@
+key,rest,nut,material,surface,loads
+FPXA,0,0,1213 carbon steel,black oxide,load
+FPXK,0,1,1213 carbon steel,black oxide,load
+FPXY,1,0,1213 carbon steel,black oxide,load
+FPXR,1,1,1213 carbon steel,black oxide,load

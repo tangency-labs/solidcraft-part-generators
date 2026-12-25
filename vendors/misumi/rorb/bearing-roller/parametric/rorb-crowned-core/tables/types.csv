@@ -1,0 +1,40 @@
+key,prefix,group,shape,sizes,pair,core,surface,hardness,bearing,page
+RORB,C,full,straight,20|25|30|35A|35|40A|40|50A|50,none,1045 carbon steel or equivalent,black oxide,none printed,steel,1148
+RORM,C,full,straight,20|25|30|35A|35|40A|40|50A|50,none,1045 carbon steel or equivalent,electroless nickel plating,none printed,steel,1148
+RORS,C,full,straight,20|25|30|35A|35|40A|40|50A|50,none,304 stainless steel,none printed,none printed,steel,1148
+RORA,C,full,straight,20|25|30|35A|35|40A|40|50A|50,none,aluminum alloy,clear anodize,none printed,steel,1148
+RORKS,U,full,straight,25|30|35A|35|40A|40|50A|50,none,304 stainless steel,"urethane lining, natural color",Shore A95,steel,1148
+RORKA,U,full,straight,25|30|35A|35|40A|40|50A|50,none,aluminum alloy,"urethane lining, natural color",Shore A95,steel,1148
+RORUS,U,full,straight,25|30|35A|35|40A|40|50A|50,ROFRUS,304 stainless steel,"urethane lining, natural color",Shore A90,steel,1148
+RORUZ,U,full,straight,25|30|35A|35|40A|40|50A|50,none,304 stainless steel,"urethane lining, natural color",Shore A90,stainless steel,1148
+RORUA,U,full,straight,25|30|35A|35|40A|40|50A|50,ROFRUA,aluminum alloy,"urethane lining, natural color",Shore A90,steel,1148
+RORUP,U,full,straight,25|30|35|40|50,none,MC nylon,"urethane lining, natural color",Shore A90,steel,1148
+RORGS,U,full,straight,25|30|35A|35|40A|40|50A|50,none,304 stainless steel,"urethane lining, natural color",Shore A70,steel,1148
+RORGA,U,full,straight,25|30|35A|35|40A|40|50A|50,ROFRGA,aluminum alloy,"urethane lining, natural color",Shore A70,steel,1148
+RORHS,U,full,straight,25|30|35A|35|40A|40|50A|50,none,304 stainless steel,"urethane lining, natural color",Shore A50,steel,1148
+RORHA,U,full,straight,25|30|35A|35|40A|40|50A|50,ROFRHA,aluminum alloy,"urethane lining, natural color",Shore A50,steel,1148
+RORSS,U,short,straight,25|30|35A|35|40A|40|50A|50,ROFRSS,304 stainless steel,"silicone rubber lining, light gray",Shore A70,steel,1148
+RORSA,U,short,straight,25|30|35A|35|40A|40|50A|50,none,aluminum alloy,"silicone rubber lining, light gray",Shore A70,steel,1148
+RORJS,U,short,straight,25|30|35A|35|40A|40|50A|50,none,304 stainless steel,"silicone rubber lining, light gray",Shore A50,steel,1148
+RORJA,U,short,straight,25|30|35A|35|40A|40|50A|50,none,aluminum alloy,"silicone rubber lining, light gray",Shore A50,steel,1148
+RORWS,U,short,straight,25|30|35A|35|40A|40|50A|50,none,304 stainless steel,"silicone rubber lining, white",Shore A70,steel,1148
+RORTS,U,short,straight,25|30|35A|35|40A|40|50A|50,ROFRTS,304 stainless steel,"heat resistant urethane lining, red brown, up to 110 C",Shore A90,steel,1148
+RORTA,U,short,straight,25|30|35A|35|40A|40|50A|50,none,aluminum alloy,"heat resistant urethane lining, red brown, up to 110 C",Shore A90,steel,1148
+RORNS,U,short,straight,25|30|35A|35|40A|40|50A|50,none,304 stainless steel,"NBR nitrile rubber lining, black",Shore A60,steel,1148
+RORNA,U,short,straight,25|30|35A|35|40A|40|50A|50,none,aluminum alloy,"NBR nitrile rubber lining, black",Shore A60,steel,1148
+ROCRB,C,short,crowned,20|25|30|35A|35|40A|40|50A|50,none,1045 carbon steel or equivalent,black oxide,none printed,steel,1148
+ROCRM,C,short,crowned,20|25|30|35A|35|40A|40|50A|50,none,1045 carbon steel or equivalent,electroless nickel plating,none printed,steel,1148
+ROCRS,C,short,crowned,20|25|30|35A|35|40A|40|50A|50,none,304 stainless steel,none printed,none printed,steel,1148
+ROCRA,C,short,crowned,20|25|30|35A|35|40A|40|50A|50,none,aluminum alloy,clear anodize,none printed,steel,1148
+ROCRUS,U,short,crowned,25|30|35A|35|40A|40|50A|50,none,304 stainless steel,"urethane lining, natural color",Shore A90,steel,1148
+ROCRUA,U,short,crowned,25|30|35A|35|40A|40|50A|50,none,aluminum alloy,"urethane lining, natural color",Shore A90,steel,1148
+ROCRGS,U,short,crowned,25|30|35A|35|40A|40|50A|50,none,304 stainless steel,"urethane lining, natural color",Shore A70,steel,1148
+ROCRGA,U,short,crowned,25|30|35A|35|40A|40|50A|50,none,aluminum alloy,"urethane lining, natural color",Shore A70,steel,1148
+ROCRHS,U,short,crowned,25|30|35A|35|40A|40|50A|50,none,304 stainless steel,"urethane lining, natural color",Shore A50,steel,1148
+ROCRSS,U,short,crowned,25|30|35A|35|40A|40|50A|50,none,304 stainless steel,"silicone rubber lining, light gray",Shore A70,steel,1148
+ROFRUS,F,configurable,straight,25|30|35A|35|40A|40|50A|50,RORUS,304 stainless steel,"urethane lining, natural color",Shore A90,steel,1148
+ROFRUA,F,configurable,straight,25|30|35A|35|40A|40|50A|50,RORUA,aluminum alloy,"urethane lining, natural color",Shore A90,steel,1148
+ROFRGA,F,configurable,straight,25|30|35A|35|40A|40|50A|50,RORGA,aluminum alloy,"urethane lining, natural color",Shore A70,steel,1148
+ROFRHA,F,configurable,straight,25|30|35A|35|40A|40|50A|50,RORHA,aluminum alloy,"urethane lining, natural color",Shore A50,steel,1148
+ROFRSS,F,configurable,straight,25|30|35A|35|40A|40|50A|50,RORSS,304 stainless steel,"silicone rubber lining, light gray",Shore A70,steel,1148
+ROFRTS,F,configurable,straight,25|30|35A|35|40A|40|50A|50,RORTS,304 stainless steel,"heat resistant urethane lining, red brown, up to 110 C",Shore A90,steel,1148

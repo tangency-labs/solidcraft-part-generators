@@ -1,0 +1,4 @@
+key,value,upper,lower,meaning,source,page,status
+corner_c,1,,,chamfer C1 on the two corners away from the bushing,S1,384,labelled
+D1,,0,-0.1,limits of the arc that goes into the retaining ring groove,S1,384,labelled
+t,,0.05,-0.05,limits of the thickness,S1,384,labelled

@@ -1,0 +1,32 @@
+== GDC50-450
+PASS      one closed body                                              spec         1  got          1           [S1 2019 US p.1533]
+PASS      start end at x = 0                                           spec         0  got     0.0000  +-0.001  [S1 2019 US p.1533]
+PASS      L far end                                                    spec       450  got   450.0000  +-0.001  [S1 2019 US p.1533]
+PASS      C/2 on the -Y side                                           spec       -15  got   -15.0000  +-0.001  [S1 2019 US p.1533]
+PASS      C/2 on the +Y side                                           spec        15  got    15.0000  +-0.001  [S1 2019 US p.1533]
+PASS      flat base at z = 0                                           spec         0  got     0.0000  +-0.001  [S1 2019 US p.1533]
+PASS      D overall height                                             spec        35  got    35.0000  +-0.001  [S1 2019 US p.1533]
+PASS      walls on the -Y side                                         spec         3  got          3           [S1 2019 US p.1533]
+PASS      E/2 on the -Y side                                           spec     -5.35  got    -5.3500  +-0.001  [S1 2019 US p.1533]
+PASS      E middle of the wall height on the -Y side                   spec      30.6  got    30.6000  +-0.001  [S1 2019 US p.1533]
+PASS      F/2 on the -Y side                                           spec     -8.25  got    -8.2500  +-0.001  [S1 2019 US p.1533]
+PASS      F middle of the wall height on the -Y side                   spec     23.35  got    23.3500  +-0.001  [S1 2019 US p.1533]
+PASS      A/2 on the -Y side                                           spec      -3.2  got    -3.2000  +-0.001  [S1 2019 US p.1533]
+PASS      A middle of the wall height on the -Y side                   spec     19.65  got    19.6500  +-0.001  [S1 2019 US p.1533]
+PASS      walls on the +Y side                                         spec         3  got          3           [S1 2019 US p.1533]
+PASS      E/2 on the +Y side                                           spec      5.35  got     5.3500  +-0.001  [S1 2019 US p.1533]
+PASS      E middle of the wall height on the +Y side                   spec      30.6  got    30.6000  +-0.001  [S1 2019 US p.1533]
+PASS      F/2 on the +Y side                                           spec      8.25  got     8.2500  +-0.001  [S1 2019 US p.1533]
+PASS      F middle of the wall height on the +Y side                   spec     23.35  got    23.3500  +-0.001  [S1 2019 US p.1533]
+PASS      A/2 on the +Y side                                           spec       3.2  got     3.2000  +-0.001  [S1 2019 US p.1533]
+PASS      A middle of the wall height on the +Y side                   spec     19.65  got    19.6500  +-0.001  [S1 2019 US p.1533]
+PASS      level faces that look up                                     spec         5  got          5           [S1 2019 US p.1533]
+PASS      lips at D, one on each side                                  spec         2  got          2           [S1 2019 US p.1533] at z = 35
+PASS      pocket floor at the depth G, one on each side of the groove  spec         2  got          2           [S1 2019 US p.1533] at z = 20.5
+PASS      groove floor at the depth H                                  spec         1  got          1           [S1 2019 US p.1533] at z = 18.8
+PASS      level faces that look down                                   spec         3  got          3           [S1 2019 US p.1533]
+PASS      flat base                                                    spec         1  got          1           [S1 2019 US p.1533] at z = 0
+PASS      underside of the lips at the depth B, one on each side       spec         2  got          2           [S1 2019 US p.1533] at z = 26.2
+GAP       mass per meter                                               spec       0.8  got          -           [S1 2019 US p.1533] the page prints no density; never checked
+PASS      number of holes, counted on the page                         spec         0  got          0           [S1 p.1533] plain rails; the page shows no hole in GDT or GDC
+29/29 passed, 1 declared gap (GAP rows: shown, not counted)

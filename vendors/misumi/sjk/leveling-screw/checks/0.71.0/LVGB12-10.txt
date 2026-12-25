@@ -1,0 +1,22 @@
+== LVGB12-10
+PASS      closed bodies                                                  spec         2  got          2           [S1 2019 US p.1714]
+PASS      flat faces square to the axis: wrench end, shoulder, far face  spec         3  got          3           [S1 2019 US p.1714]
+PASS      wrench end at x = 0                                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.1714] the thread is at the other end
+PASS      T length of the wrench end                                     spec         6  got     6.0000  +-0.005  [S1 2019 US p.1714]
+PASS      L shoulder to the far face                                     spec        10  got    10.0000  +-0.005  [S1 2019 US p.1714] without T
+PASS      B across both pairs of wrench flats                            spec        10  got    10.0000  +-0.005  [S1 2019 US p.1714]
+PASS      the flats lie on the wrench end                                spec       yes  got        yes           [S1 2019 US p.1714]
+PASS      d bore                                                         spec         6  got     6.0000  +-0.005  [S1 2019 US p.1714]
+PASS      the bore runs through                                          spec       yes  got        yes           [S1 2019 US p.1714]
+PASS      M thread diameter                                              spec        12  got    12.0000  +-0.005  [S1 2019 US p.1714]
+PASS      threads M12x1, fine pitch                                      spec ['M12x1']  got  ['M12x1']           [S1 2019 US p.1714]
+PASS      each thread runs over its whole printed length                 spec       yes  got        yes           [S1 2019 US p.1714] from and to x = 6..16
+PASS      D washer outside diameter                                      spec        10  got    10.0000  +-0.005  [S1 2019 US p.1714]
+PASS      d1 washer hole                                                 spec       4.5  got     4.5000  +-0.005  [S1 2019 US p.1714]
+PASS      t washer thickness                                             spec       1.6  got     1.6000  +-0.005  [S1 2019 US p.1714]
+GAP       washer to the wrench end                                       spec         5  got     5.0000           [S1 2019 US p.1714] DECLARED GAP: chosen; the page gives no position
+GAP       corners of the wrench end                                      spec   no size  got          -           [S1 2019 US p.1714] DECLARED GAP: drawn at M; the page draws them at the root of the thread; never checked
+GAP       applicable bolts                                               spec        M4  got          -           [S1 2019 US p.1714] DECLARED GAP: not geometry; never checked
+GAP       surface treatment and material                                 spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.1714] DECLARED GAP: stated, not modeled; never checked
+PASS      number of holes, counted on the page                           spec         2  got          2           [S1 p.1714] the bore d through the screw and the hole d1 of the loose washer
+16/16 passed, 4 declared gaps (GAP rows: shown, not counted)

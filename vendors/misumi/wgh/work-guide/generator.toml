@@ -1,0 +1,71 @@
+id = "misumi.wgh.work-guide"
+name = "MISUMI work guides (straight WGH, L-shaped WGL, height adjusting WGDL, pedestal WGD)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "WGLJ-40-20-20"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Work guide", "Locating block", "Corner guide", "Height adjusting block"]
+keywords = ["work guide", "guide block", "workpiece guide", "locating block", "corner locator", "lead-in", "nest", "fixture", "pedestal"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "wgh-straight"
+generator  = "wgh-straight"
+pattern    = '^(?P<type>WGH(?:[BMSJN]C|H[BM]|NE|PT|[BMASJN]))-(?P<rest>\d{1,2}-\d{1,2}-\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", after = "{rest}" }
+examples          = ["WGHJ-40-10-20", "WGHBC-17-6-10"]
+negative_examples = ["WGHJ-40-10", "WGLJ-40-10-20", "WGHX-40-10-20"]
+
+[[declares.matches]]
+id         = "wgh-l-shaped"
+generator  = "wgh-l-shaped"
+pattern    = '^(?P<type>WGL(?:[BMSJN]C|H[BM]|NE|PT|[BMASJN]))-(?P<rest>\d{1,2}-\d{1,2}-\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", after = "{rest}" }
+examples          = ["WGLMC-20-8-10", "WGLPT-60-30-30"]
+negative_examples = ["WGLMC-20-8", "WGHMC-20-8-10"]
+
+[[declares.matches]]
+id         = "wgh-height-adjusting"
+generator  = "wgh-height-adjusting"
+pattern    = '^(?P<type>WGDL(?:NE|[JN]))-(?P<rest>\d{1,2}-\d{1,2}-\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", after = "{rest}" }
+examples          = ["WGDLJ-20-10-3", "WGDLNE-50-42-15"]
+negative_examples = ["WGDLJ-20-10", "WGDJ-20-10-3"]
+
+[[declares.matches]]
+id         = "wgh-pedestal"
+generator  = "wgh-pedestal"
+pattern    = '^(?P<type>WGD(?:H[BM]|NE|[BMSJN]))-(?P<rest>\d{1,2}-\d{1,2}-\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", after = "{rest}" }
+examples          = ["WGDM-30-10-10", "WGDNE-60-25-15"]
+negative_examples = ["WGDM-30-10", "WGDLJ-30-10-10", "WGNJ-20-40"]
+
+[inputs]
+part_type = { choices = ["WGHBC", "WGHMC", "WGHSC", "WGHJC", "WGHNC", "WGHB", "WGHM", "WGHHB", "WGHHM", "WGHA", "WGHS", "WGHJ", "WGHN", "WGHNE", "WGHPT", "WGLBC", "WGLMC", "WGLSC", "WGLJC", "WGLNC", "WGLB", "WGLM", "WGLHB", "WGLHM", "WGLA", "WGLS", "WGLJ", "WGLN", "WGLNE", "WGLPT", "WGDLJ", "WGDLN", "WGDLNE", "WGDB", "WGDM", "WGDHB", "WGDHM", "WGDS", "WGDJ", "WGDN", "WGDNE"] }
+a_len = { min = 15, max = 60 }
+height = { min = 3, max = 42 }
+thick = { min = 2, max = 30 }
+
+[guarantee]
+not_guaranteed = [
+  "L-shaped and height adjusting types: the round relief drawn in the inner corner, where the two guiding faces meet, has no printed size. It is left out: the guiding faces meet in a sharp corner, and on the height adjusting type the shallow recess the relief leaves in the shelf is left out with it.",
+  "Height adjusting type: the inside corner of the shelf's outer faces, printed R2 or less, and the small round drawn between shelf and guiding face are sharp.",
+  "Pedestal type: the inside corner between foot and guiding face, printed R0.5 or less, is sharp.",
+  "The angle type WGN of p.1725 is not made: the thickness of its upright is not printed, and its two views draw it differently.",
+  "Dimensions are drawn at their nominal values. Tolerances (squareness 0.05; height adjusting and pedestal type also H +-0.05), roughness, material, hardness and surface treatment are not modeled."
+]

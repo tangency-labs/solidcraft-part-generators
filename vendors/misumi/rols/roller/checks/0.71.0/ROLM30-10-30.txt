@@ -1,0 +1,17 @@
+== ROLM30-10-30
+PASS      closed bodies (core, and the lining when there is one)  spec         1  got          1           [S1 2019 US p.1142]
+PASS      core: first end face at x = 0                           spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1142]
+PASS      core: L to the other end face                           spec        30  got    30.0000  +-0.002  [S1 2019 US p.1142] printed 0/-0.2 mm; drawn at the nominal length
+PASS      core: outside, +Y side                                  spec        15  got    15.0000  +-0.002  [S1 2019 US p.1142]
+PASS      core: outside, -Z side                                  spec        15  got    15.0000  +-0.002  [S1 2019 US p.1142]
+PASS      D outside diameter of the straight roller               spec        30  got    30.0000  +-0.002  [S1 2019 US p.1142] printed D +-0.2
+PASS      D reaches the end face at x = 0 with a sharp edge       spec       yes  got        yes           [S1 2019 US p.1142] as drawn
+PASS      D reaches the end face at x = 30 with a sharp edge      spec       yes  got        yes           [S1 2019 US p.1142] as drawn
+PASS      d bore                                                  spec        10  got    10.0000  +-0.002  [S1 2019 US p.1142] printed H7; drawn at the nominal diameter
+PASS      d opens in the end face at x = 0                        spec       yes  got        yes           [S1 2019 US p.1142]
+PASS      d opens in the end face at x = 30                       spec       yes  got        yes           [S1 2019 US p.1142]
+PASS      one bore without relief                                 spec         1  got          1           [S1 2019 US p.1142] the two lengths of 2 x d meet
+PASS      threads                                                 spec      none  got       none           [S1 2019 US p.1142]
+GAP       surface roughness 6.3 and 1.6                           spec   printed  got          -           [S1 2019 US p.1142] not geometry; never checked
+PASS      number of holes, counted on the page                    spec         1  got          1           [S1 p.1142] one through bore; the relief in its middle is part of that bore
+14/14 passed, 1 declared gap (GAP rows: shown, not counted)

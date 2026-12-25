@@ -1,0 +1,102 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository. No _001, _002 or _003 edition of this file is published."
+
+[[source]]
+id = "S1"
+sha256 = "82ba27e9f68289a04723ef4d35cde0574eadbc2df997376f5328208bdbdafdb8"
+catalogue = "MISUMI FA catalog 2019 US: Cantilever Shafts (Pilot - Both Ends Threaded), standard, stepped and hex"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0924.pdf"
+pages = "924 (left page of the PDF) and 925 (right page)"
+
+[[dimension]]
+id = 1
+item = "Standard: D with its g6 limits, P, M, MA, H, W, the Y, F and G and N ranges and the types shown with a dash by No."
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "924 upper table"
+status = "published"
+note = "data/standard.csv; merged cells read by their borders. No. 5A is left out: the page prints W 17 with H 13."
+
+[[dimension]]
+id = 2
+item = "Stepped: D with its g6 limits, P, M, MA, V, H, W, the Y, F and G ranges and the types shown with a dash by No."
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "924 lower table"
+status = "published"
+note = "data/stepped.csv."
+
+[[dimension]]
+id = 3
+item = "Hex: D with its g6 limits, P, M, MA, B, (C), the Y, F and G ranges by No."
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "925 table"
+status = "published"
+note = "data/hex.csv. (C) is a reference value."
+
+[[dimension]]
+id = 4
+item = "Types: material, surface treatment, fixed or configurable thread length"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "924 and 925 type tables"
+status = "published"
+note = "data/types.csv."
+
+[[dimension]]
+id = 5
+item = "Mount side: the thread is M x 1.5, or N, long from the end face, then the plain pilot P is G long up to the collar face"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "924 and 925 drawings"
+status = "published"
+note = "data/rules.csv thread_factor."
+
+[[dimension]]
+id = 6
+item = "Lengths: Y from the mount-side collar face to the shoulder, F between the two shoulders, MA x 1.5 from the second shoulder to the end face, the undercut inside it; D = MA has no undercut"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "924 and 925 drawings"
+status = "published"
+note = "The separate figure for D = MA."
+
+[[dimension]]
+id = 7
+item = "End thread undercut g, r, f by thread size, coarse and fine, and the fine pitches of MSC"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "925 tables"
+status = "published"
+note = "data/thread.csv. The model takes the middle of each g and f range."
+
+[[dimension]]
+id = 8
+item = "Wrench flats: over the collar, 15 long from the mount-side face when Y is 17 or more; stepped: 5 long H collar, the flats reach the V boss when W is less than V"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "924 drawings and footnote"
+status = "published"
+note = "data/rules.csv flats_from, flats_length, step_collar."
+
+[[dimension]]
+id = 9
+item = "WSC: four wrench flats, standard and stepped; YKC: Y tolerance only"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "925 alteration table"
+status = "published"
+note = "The figure shows W in both directions."

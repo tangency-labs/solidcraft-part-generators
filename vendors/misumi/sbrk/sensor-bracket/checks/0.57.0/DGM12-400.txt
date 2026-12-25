@@ -1,0 +1,11 @@
+== DGM12-400
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2166]
+PASS      L, low X side                         spec         0  got     0.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      L, high X side                        spec       400  got   400.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      M outside diameter, low Z side        spec        -6  got    -6.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      M outside diameter, high Z side       spec         6  got     6.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      no wrench flats                       spec         2  got          2           [S1 2019 US p.2166] the two end faces
+PASS      threads                               spec         1  got          1           [S1 2019 US p.2166]
+PASS      thread over the whole length M12      spec       yes  got        yes           [S1 2019 US p.2166]
+PASS      number of holes, counted on the page  spec         0  got          0           [S1 p.2166] solid rods with an outside thread; wrench flats are no holes
+9/9 passed

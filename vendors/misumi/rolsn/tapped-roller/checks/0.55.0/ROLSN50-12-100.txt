@@ -1,0 +1,23 @@
+== ROLSN50-12-100
+PASS      closed bodies (core, and the lining when there is one)  spec         1  got          1           [S1 2019 US p.1144]
+PASS      core: first end face at x = 0                           spec         0  got     0.0000  +-0.002  [S1 2019 US p.1144]
+PASS      core: L to the other end face                           spec       100  got   100.0000  +-0.002  [S1 2019 US p.1144] printed 0/-0.2 mm; drawn at the nominal length
+PASS      core: outside, +Y side                                  spec        25  got    25.0000  +-0.002  [S1 2019 US p.1144]
+PASS      core: outside, -Z side                                  spec        25  got    25.0000  +-0.002  [S1 2019 US p.1144]
+PASS      D outside diameter of the straight roller               spec        50  got    50.0000  +-0.002  [S1 2019 US p.1144] printed D +-0.2
+PASS      D reaches the end face at x = 0 with a sharp edge       spec       yes  got        yes           [S1 2019 US p.1144] as drawn
+PASS      D reaches the end face at x = 100 with a sharp edge     spec       yes  got        yes           [S1 2019 US p.1144] as drawn
+PASS      d bore                                                  spec        12  got    12.0000  +-0.002  [S1 2019 US p.1144] printed H7; drawn at the nominal diameter
+PASS      d opens in the end face at x = 0                        spec       yes  got        yes           [S1 2019 US p.1144]
+PASS      d opens in the end face at x = 100                      spec       yes  got        yes           [S1 2019 US p.1144]
+PASS      relief diameter d + 1                                   spec        13  got    13.0000  +-0.002  [S1 2019 US p.1144]
+PASS      relief ends at x = 24, 2 x d from the end face          spec       yes  got        yes           [S1 2019 US p.1144]
+PASS      relief ends at x = 76, 2 x d from the end face          spec       yes  got        yes           [S1 2019 US p.1144]
+PASS      threads                                                 spec     M5 M5  got      M5 M5           [S1 2019 US p.1144]
+PASS      tapped hole at L/2, +Z, up                              spec        50  got    50.0000  +-0.002  [S1 2019 US p.1144] the two holes are 90 degrees apart
+PASS      tapped hole at L/2, -Y, toward the viewer               spec        50  got    50.0000  +-0.002  [S1 2019 US p.1144] the two holes are 90 degrees apart
+GAP       tap drill of M5 (mm)                                    spec       4.2  got          -           [S1 2019 US p.1144] not printed; appearance, approximate; never checked
+GAP       whether this roller has the relief                      spec     drawn  got          -           [S1 2019 US p.1144] the page: there is no relief in some cases; never checked
+GAP       surface roughness 6.3 and 1.6                           spec   printed  got          -           [S1 2019 US p.1144] not geometry; never checked
+GAP       number of holes, counted on the page                    spec         3  got          -           [S1 p.1144] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+17/17 passed, 4 declared gaps (GAP rows: shown, not counted)

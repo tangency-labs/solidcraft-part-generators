@@ -1,0 +1,72 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository. This is the corrected edition _001 of the page; no _002 or _003 is published."
+
+[[source]]
+id = "S1"
+sha256 = "196f9838f41b4b8ec9796731f13ac28e7555c3d61a4ffd53862ed6e5431dcf30"
+catalogue = "MISUMI FA catalog 2019 US: Shaft for Tension - Push Type / Pull Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0896_001.pdf"
+pages = "896 (left page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "D with its h9 limits, M, W, (Y) max. and the L, F and T ranges by D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "896 table"
+status = "published"
+note = "data/sizes.csv; merged cells read by their borders. L minimum and maximum and (Y) are partly printed in red, which the page explains as added specifications."
+
+[[dimension]]
+id = 2
+item = "Types: material, surface treatment; D6 is not available for SSFMRPS and SSFMRPL"
+value = ""
+source = ["S1"]
+source_text = "printed table and notes"
+page = "896 type table"
+status = "published"
+note = "data/types.csv. NSFMRPS and NSFMRPL are printed in red, which the page explains as added specifications."
+
+[[dimension]]
+id = 3
+item = "Lengths: F from each end face to the step, L between the steps, (Y) over both end faces; L + 2F at most (Y) max."
+value = ""
+source = ["S1"]
+source_text = "printed drawings and footnote"
+page = "896 drawings"
+status = "published"
+note = "The flats are over F at both ends; the round part is L long."
+
+[[dimension]]
+id = 4
+item = "End chamfers 2-C0.5 (Circumference)"
+value = "0.5"
+source = ["S1"]
+source_text = "printed drawings"
+page = "896 drawings"
+status = "published"
+note = "data/rules.csv chamfer. Round the whole end: the side view draws the slope at the flats too."
+
+[[dimension]]
+id = 5
+item = "Pull type: 2-M, T from each end face to the axis of the hole, through and parallel to the flats"
+value = ""
+source = ["S1"]
+source_text = "printed drawings"
+page = "896 pull type drawing"
+status = "published"
+note = "The side view with the flats edge on shows the holes as circles; in the end view they are dashed across the whole section."
+
+[[dimension]]
+id = 6
+item = "Tap drill bores: nominal diameter minus the coarse pitch, as a drill size"
+value = "M2.6 2.1, M4 3.3, M5 4.2, M6 5, M8 6.8, M10 8.5, M12 10.2"
+source = []
+source_text = "not printed"
+page = ""
+status = "approximate"
+note = "Appearance only; the threads themselves are printed."

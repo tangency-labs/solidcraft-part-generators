@@ -1,0 +1,7 @@
+key,thread,sizes,mode,list,sibling,coarse,material,hardness,surface,nut,page
+ANKSB,F,3|4|5|6|8|10|12,selectable,KNB,,,4137 alloy steel,45 to 50 HRC at the tip,black oxide,"1018 carbon steel or equivalent, trivalent chromate",1695
+ANKSM,F,3|4|5|6|8|10|12,selectable,KNB,,,4137 alloy steel,45 to 50 HRC at the tip,electroless nickel plating,"1018 carbon steel or equivalent, trivalent chromate",1695
+ANKSS,F,3|4|5|6|8|10|12,selectable,KNB,,,410 stainless steel,45 to 50 HRC at the tip,,304 stainless steel or equivalent,1695
+ANKB,C,3|4|5|6|8|10|12,selectable,KNB,,,4137 alloy steel,45 to 50 HRC at the tip,black oxide,"1018 carbon steel or equivalent, trivalent chromate",1695
+ANKM,C,3|4|5|6|8|10|12,selectable,KNB,,,4137 alloy steel,45 to 50 HRC at the tip,electroless nickel plating,"1018 carbon steel or equivalent, trivalent chromate",1695
+ANKS,C,3|4|5|6|8|10|12,selectable,KNB,,,410 stainless steel,45 to 50 HRC at the tip,,304 stainless steel or equivalent,1695

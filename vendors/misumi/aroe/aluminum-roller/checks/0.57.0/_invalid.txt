@@ -1,0 +1,18 @@
+AROE35-100-24-B6-P22	AROE35-100-24-B6-P22: D 35 mm is not listed (2019 US catalog p.1156); listed: 30, 40, 50, 60
+AROE30-49-24-B6-P22	AROE30-49-24-B6-P22: L 49 mm is outside the printed range 50 to 300 mm (2019 US catalog p.1156)
+AROE30-301-24-B6-P22	AROE30-301-24-B6-P22: L 301 mm is outside the printed range 50 to 300 mm (2019 US catalog p.1156)
+AROE30-100-18-B6-P15	AROE30-100-18-B6-P15: d 18 mm is outside the printed range 19 to 55 mm (2019 US catalog p.1156)
+AROE60-100-56-B6-P22	AROE60-100-56-B6-P22: d 56 mm is outside the printed range 19 to 55 mm (2019 US catalog p.1156)
+AROE30-100-26-B6-P22	AROE30-100-26-B6-P22: d 26 mm is too large for D 30 mm: d is at most D - 5, 25 mm (2019 US catalog p.1156)
+AROE40-100-36-B6-P22	AROE40-100-36-B6-P22: d 36 mm is too large for D 40 mm: d is at most D - 5, 35 mm (2019 US catalog p.1156)
+AROE30-100-24-B3-P22	AROE30-100-24-B3-P22: B 3 mm is outside the printed range 4 to 15 mm (2019 US catalog p.1156)
+AROE30-100-24-B16-P22	AROE30-100-24-B16-P22: B 16 mm is outside the printed range 4 to 15 mm (2019 US catalog p.1156)
+AROE30-100-24-B6-P14	AROE30-100-24-B6-P14: P 14 mm is outside the printed range 15 to 53 mm (2019 US catalog p.1156)
+AROE60-100-55-B6-P54	AROE60-100-55-B6-P54: P 54 mm is outside the printed range 15 to 53 mm (2019 US catalog p.1156)
+AROE30-100-24-B6-P23	AROE30-100-24-B6-P23: P 23 mm is too large for d 24 mm: P is at most d - 2, 22 mm (2019 US catalog p.1156)
+AROE30-24-100-B6-P22	AROE30-24-100-B6-P22: L 24 mm is outside the printed range 50 to 300 mm (2019 US catalog p.1156)
+AROE30-100-24-6-22	AROE30-100-24-6-22: did you mean AROE30-100-24-B6-P22?
+AROE30-100-24B6P22	AROE30-100-24B6P22: did you mean AROE30-100-24-B6-P22?
+AROE30-100-24-P22-B6	`AROE30-100-24-P22-B6` is not a MISUMI AROE aluminum rollers ordering code
+AROE30-100-24	`AROE30-100-24` is not a MISUMI AROE aluminum rollers ordering code
+AROE30-0100-24-B6-P22	`AROE30-0100-24-B6-P22` is not a MISUMI AROE aluminum rollers ordering code

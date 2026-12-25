@@ -1,0 +1,26 @@
+[[rows]]
+designs = ["fxhb-standard"]
+data = "standard.csv"
+[rows.values]
+shaft_d = "D"
+tap_m = "M"
+collar = "H"
+flats_w = "W"
+
+[[rows]]
+designs = ["fxhb-stepped"]
+data = "stepped.csv"
+[rows.values]
+shaft_d = "D"
+tap_m = "M"
+collar = "H"
+flats_w = "W"
+boss = "V"
+
+[[rows]]
+designs = ["fxhb-hex"]
+data = "hex.csv"
+[rows.values]
+shaft_d = "D"
+tap_m = "M"
+af = "B"

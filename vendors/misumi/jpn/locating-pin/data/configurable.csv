@@ -1,0 +1,10 @@
+key,p_min,p_max,l,b,ml,nose,w,source,page,status
+3,3.5,6,2,5,4.5,2,1.5,S1,1548,published
+4,4.5,7,2,6,6,3,1.8,S1,1548,published
+5,5.5,8,3,6,7.5,3,2.2,S1,1548,published
+6,6.5,10,3,8,9,3,3,S1,1548,published
+8,9,13,5,8,12,4,3.5,S1,1548,published
+10,11,15,5,10,15,4,4,S1,1548,published
+12,13,18,8,10,18,4,5,S1,1548,published
+16,17,25,8,10,24,5,7,S1,1548,published
+20,22,30,10,15,30,5,9,S1,1548,published

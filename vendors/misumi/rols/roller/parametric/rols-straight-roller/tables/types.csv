@@ -1,0 +1,37 @@
+key,shape,lined,lengths,sizes,pair,core,surface,hardness,page
+ROLB,straight,no,selectable,20|25|30|35|40|50|60|80,none,1045 carbon steel or equivalent,black oxide,none printed,1142
+ROLM,straight,no,selectable,20|25|30|35|40|50|60|80,none,1045 carbon steel or equivalent,electroless nickel plating,none printed,1142
+ROLS,straight,no,selectable,20|25|30|35|40|50|60|80,none,304 stainless steel,none printed,none printed,1142
+ROLA,straight,no,selectable,20|25|30|35|40|50|60|80,none,aluminum alloy,clear anodize,none printed,1142
+ROKS,straight,yes,selectable,20|25|30|35|40|50|60|80,none,304 stainless steel,"urethane lining, natural color",Shore A95,1142
+ROKA,straight,yes,selectable,20|25|30|35|40|50|60|80,none,aluminum alloy,"urethane lining, natural color",Shore A95,1142
+ROUS,straight,yes,selectable,20|25|30|35|40|50|60|80,ROFUS,304 stainless steel,"urethane lining, natural color",Shore A90,1142
+ROUA,straight,yes,selectable,20|25|30|35|40|50|60|80,ROFUA,aluminum alloy,"urethane lining, natural color",Shore A90,1142
+ROGS,straight,yes,selectable,20|25|30|35|40|50|60|80,none,304 stainless steel,"urethane lining, natural color",Shore A70,1142
+ROGA,straight,yes,selectable,20|25|30|35|40|50|60|80,ROFGA,aluminum alloy,"urethane lining, natural color",Shore A70,1142
+ROHS,straight,yes,selectable,20|25|30|35|40|50|60|80,ROFHS,304 stainless steel,"urethane lining, natural color",Shore A50,1142
+ROHA,straight,yes,selectable,20|25|30|35|40|50|60|80,ROFHA,aluminum alloy,"urethane lining, natural color",Shore A50,1142
+ROMS,straight,yes,selectable,20|25|30|35|40|50|60|80,none,304 stainless steel,"antistatic urethane lining, gray",Shore A90,1142
+ROMA,straight,yes,selectable,20|25|30|35|40|50|60|80,none,aluminum alloy,"antistatic urethane lining, gray",Shore A90,1142
+ROSS,straight,yes,selectable,20|25|30|35|40|50,ROFSS,304 stainless steel,"silicone rubber lining, light gray",Shore A70,1142
+ROSA,straight,yes,selectable,20|25|30|35|40|50,none,aluminum alloy,"silicone rubber lining, light gray",Shore A70,1142
+ROJA,straight,yes,selectable,20|25|30|35|40|50,none,aluminum alloy,"silicone rubber lining, light gray",Shore A50,1142
+ROTS,straight,yes,selectable,20|25|30|35|40|50|60|80,none,304 stainless steel,"heat resistant urethane lining, red brown, up to 110 C",Shore A90,1142
+ROTA,straight,yes,selectable,20|25|30|35|40|50|60|80,none,aluminum alloy,"heat resistant urethane lining, red brown, up to 110 C",Shore A90,1142
+RONA,straight,yes,selectable,20|25|30|35|40|50,none,aluminum alloy,"NBR nitrile rubber lining, black",Shore A60,1142
+ROCS,crowned,no,selectable,20|25|30|35|40|50|60|80,none,304 stainless steel,none printed,none printed,1142
+ROCA,crowned,no,selectable,20|25|30|35|40|50|60|80,none,aluminum alloy,clear anodize,none printed,1142
+ROCUS,crowned,yes,selectable,20|25|30|35|40|50|60|80,none,304 stainless steel,"urethane lining, natural color",Shore A90,1142
+ROCUA,crowned,yes,selectable,20|25|30|35|40|50|60|80,ROFCUA,aluminum alloy,"urethane lining, natural color",Shore A90,1142
+ROCGS,crowned,yes,selectable,20|25|30|35|40|50|60|80,none,304 stainless steel,"urethane lining, natural color",Shore A70,1142
+ROCGA,crowned,yes,selectable,20|25|30|35|40|50|60|80,none,aluminum alloy,"urethane lining, natural color",Shore A70,1142
+ROCHS,crowned,yes,selectable,20|25|30|35|40|50|60|80,none,304 stainless steel,"urethane lining, natural color",Shore A50,1142
+ROCHA,crowned,yes,selectable,20|25|30|35|40|50|60|80,none,aluminum alloy,"urethane lining, natural color",Shore A50,1142
+ROCSS,crowned,yes,selectable,20|25|30|35|40|50,none,304 stainless steel,"silicone rubber lining, light gray",Shore A70,1142
+ROFUS,straight,yes,configurable,20|25|30|35|40|50|60|80,ROUS,304 stainless steel,"urethane lining, natural color",Shore A90,1142
+ROFUA,straight,yes,configurable,20|25|30|35|40|50|60|80,ROUA,aluminum alloy,"urethane lining, natural color",Shore A90,1142
+ROFGA,straight,yes,configurable,20|25|30|35|40|50|60|80,ROGA,aluminum alloy,"urethane lining, natural color",Shore A70,1142
+ROFHS,straight,yes,configurable,20|25|30|35|40|50|60|80,ROHS,304 stainless steel,"urethane lining, natural color",Shore A50,1142
+ROFHA,straight,yes,configurable,20|25|30|35|40|50|60|80,ROHA,aluminum alloy,"urethane lining, natural color",Shore A50,1142
+ROFSS,straight,yes,configurable,20|25|30|35|40|50,ROSS,304 stainless steel,"silicone rubber lining, light gray",Shore A70,1142
+ROFCUA,crowned,yes,configurable,20|25|30|35|40|50|60|80,ROCUA,aluminum alloy,"urethane lining, natural color",Shore A90,1142

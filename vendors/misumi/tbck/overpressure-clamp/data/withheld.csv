@@ -1,0 +1,5 @@
+key,reason,source,page,status
+MA5100,P 7 mm is printed with a belt channel 11 mm wide; the holes would lie in the channel,S1,1448,published
+MA5250,B 37 mm is printed here and 42 mm for the same rack as TBCF on p.1449; with 37 mm only 0.25 mm is left beside the holes,S1,1448,published
+T10100,belt width 100 is printed with W 20 mm; that is the size of a belt width 200,S1,1448,published
+T10200,no belt width 200 is printed for T10; the row with W 20 mm is printed as 100,S1,1448,published
