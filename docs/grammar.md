@@ -956,6 +956,20 @@ not made are refused with their page and the reason. Clearance, tolerance, greas
 Refused: every designation the table does not print; the refusal lists what is printed in that size. Clearance, tolerance, grease
 and heat treatment suffixes (C3, P6, MT33, S1 ...) do not change the drawn shape and are refused: the tables print the designation
 without them.
+## skf.thrust.ball-bearing
+
+`{series}{bore}[-{suffix}]`, SKF's designation with or without its blanks, for example `51105`, `51205`, `51230M`, `511/500F`.
+Source: SKF catalog "Rolling bearings" (2018), product table 5.1.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | 511, 512 | series 511 pp.472-481; series 512 pp.472-481 |
+| bore | the size number as printed (with a slash where SKF prints one, `511/500F`), only the sizes of the table | the product table |
+| suffix | M, F, only where the table prints it for that size | the product table |
+
+Refused: every designation the table does not print; the refusal lists what is printed in that size. Clearance, tolerance, grease
+and heat treatment suffixes (P5, P6 ...) do not change the drawn shape and are refused: the tables print the designation without
+them.
 
 ## misumi.sbpp.set-screw
 
