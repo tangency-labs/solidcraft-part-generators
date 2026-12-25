@@ -1,0 +1,54 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-25"
+commit = "a0c8731e19a0838d30f27336fb54672ae7738388"
+sources_hash = "sha256:b5155dee3a41d7fa67b23d23213525d71aa0ff1a849e39edfac4a6ac817dc3f6"
+method = "Read the drawing on p.87 (rendered large) before opening the recipe, the checker or the README, and wrote down where each letter ends and the angle of every hole. Compared the 5 table rows with data/sizes.csv by script from the page text and by eye. Took the line ends of the drawing from the PDF again and redid the scaled values. Compared the 5 design rows and the reader's tables with data/. No model was built and no test was run."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.87: 5 rows, every d, lead, circuits, D, L, F, T, E, W, H, X, Y and Z agrees with sizes.csv. The table has no S."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.87. Side view: flange at the left, barrel to the right, oil hole toward the reader. L from the left flange face to the barrel end, T the flange, Z from the left flange face, Y the counterbore open in that face, X the bore on the barrel side, one D g6 for the whole barrel. End view, seen on the left flange face: oil hole at the right (0 degrees), bolt holes at 60, 120, 240 and 300 degrees on E and none at 180. Return tubes at the right, on the oil hole's side, and again at the left. W spans the tubes from top to bottom, H runs from the axis to the outside of their cover plate. The recipe has the flange at the left, the barrel to +X, the oil hole to +Z, the bolt holes at the same angles from it and a block of W by H on both sides, so it is not mirrored."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.87: 1/8PT OIL HOLE, without a condition on T; all rows carry 1/8PT."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Measured again: T 23.09, Z 10.58, L 105.35, oil hole axis 11.54 from the left flange face, end of the tubes' cover plate 71.76 behind the flange; F 116.79, E 88.76, X 10.58, Y 18.28, W 40.98, H 33.21, oil hole depth 19.40 points. The note's numbers are the same lengths in a unit 0.13 percent smaller, so every ratio agrees. Each value is the smallest result, rounded down. The 68.78 points taken as D are the hidden circle of the end view, which is smaller than the barrel of the side view; that only makes the oil hole of 16-16A2 up to 0.1 mm shallower. The flat under the tubes ends farther back, at 74.63 points; it is not modeled, and the README does not name it."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "The page prints the thread only; 8.566 mm is marked approximate and not from the page."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.36 Table 4.10 read as an image: the C0 to C6 cells of diameters 16, 20, 25, 32 and 40 agree with lengths.csv, compared by script with the values typed from the page. None of these cells is in the gray 'please consult' area."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.15 Table 4.2, row for 300 mm: 3.5, 5, 6, 8, 12, 18, 23 (0.001 mm) for C0 to C6; the HIWIN row of Table 4.3 prints the same."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.39 prints start type, R, diameter, lead, turns, nut letters, thread length, total length, lead deviation in 300 mm, note. Start type 2 is double start and the nut start letter D is high lead double start, so 2R agrees; p.143 writes 2R15-10U2-DFSH-239-321-0.018 the same way. E2, R1, C1, C2, Q1 (optional functions), D, M, H, L (note) and DIN (note 6) are printed there, and the refusals name them as printed."
+
+[[holes]]
+codes = '2R.+-DFSV(-.+)?'
+holes = 6
+source = "S1"
+page = "87"
+note = "end view: four counterbored bolt holes at 60, 120, 240 and 300 degrees, the oil hole in the rim at 0 degrees, and the bore of the nut. The slotted circles on the barrel are screws, not holes."
