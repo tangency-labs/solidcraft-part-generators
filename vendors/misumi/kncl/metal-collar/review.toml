@@ -2,14 +2,14 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "b5ce02ab3ff68f2c36f3d680d32f5d1df4aa2b17"
-sources_hash = "sha256:05dcd9b7b163f42f5dcc81ab747aecda326673be8ea9055a97a9e463cf89b25d"
-method = "The catalog PDF was downloaded again (same sha256 as sources.toml), both pages were rendered large, and the size tables, notes and drawings were written down before any file of the generator except sources.toml was opened. A script then compared that reading of the V, D and L tables with data/sizes.csv and the reader's tables/bores.csv: no difference. The other data files, the recipe, both code readers and the checker were read by eye. Every size and the shape agree; two printed notes are missing or shortened (rows 1 and 5). Not checked: nothing was built or measured in SolidCraft, and no repository check and no test was run."
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:787f559bc24b6bce26db2de45960a524502c1c7fcdb82cc113b5adde41e8fad4"
+method = "The catalog PDF was downloaded again (same sha256 as sources.toml), both pages were rendered large, and the size tables, notes and drawings were written down before any file of the generator except sources.toml was opened. A script then compared that reading of the V, D and L tables with data/sizes.csv and the reader's tables/bores.csv: no difference. The other data files, the recipe, both code readers and the checker were read by eye. Every size and the shape agree; two printed notes are missing or shortened (rows 1 and 5). Not checked: nothing was built or measured in SolidCraft, and no repository check and no test was run. Later pass: rows 1 and 5 read again on the page after the generator was corrected. Nothing was built, run or measured in SolidCraft in this pass."
 
 [[row]]
 id = 1
-verdict = "disagree"
-note = "2324 and 2325: all 35 types agree in grade, material and surface; the 304 cell does span KNCLSS, NCLC and ACSC. The hardness does not: the page prints 45~50 HRC min. for the 1045 and 440C or 420 types, data/types.csv lines 15 to 28, 35 and 36 say 45 to 50 HRC and drop min., while lines 29 to 34 turn 55 HRC min. into 55 HRC or more. The note below the type table, that hardened 1045 may be under 45 HRC depending on thickness and length, is nowhere in the generator, though the hardness goes into the part's properties."
+verdict = "corrected"
+note = "2324 and 2325: all 35 types agree in grade, material and surface. The hardness now stands as printed: 45~50 HRC min. for 1045 and for 440C or 420, 55 HRC min. for O1. The note that hardened 1045 may be under 45 HRC depending on thickness and length is now in generator.toml and README.md. An earlier reading had marked both as missing."
 
 [[row]]
 id = 2
@@ -28,8 +28,8 @@ note = "2325: V 2.0, 2.6 and 3.0 to 90.0 in 0.5 steps, D 4.0 to 20.0 in 0.5 and 
 
 [[row]]
 id = 5
-verdict = "disagree"
-note = "2325: the three largest D (100, 75, 50) agree with the second and third note. The first note under the same table, Not available for FSASCH, is left out: it does not say what is not available. It most likely belongs to the asterisk at D 61-80 and 81-100, which FSASCH is refused for anyway, but that is a guess. generator.toml offers FSASCH in every V and L up to D 50 and not_guaranteed says nothing about the note."
+verdict = "corrected"
+note = "2325: the three largest D (100, 75, 50) agree with the second and third note. The first note under the table reads Not available for FSASCH and does not say what; an asterisk stands at D 61-80 and 81-100. Reading the note as belonging to that asterisk is an assumption and is now named in not_guaranteed and README.md; FSASCH is offered up to D 50."
 
 [[row]]
 id = 6
