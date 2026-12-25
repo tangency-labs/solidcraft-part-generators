@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "42d2e065ada9df6a5941a41e8172bc0ae7a7fb66"
-sources_hash = "sha256:a6b5bed9400521960348acd1c3746105589a994a83869a8da075c94e137e2529"
-method = "Independent second reading. The cited PDF was downloaded (its sha256 equals the pinned one), pp.934 and 935 were rendered large, and the drawings, the merged cells, the feature each extension line ends at and the number of holes were read before data, recipe, reader and checker were opened. The size, undercut and APC tables were then transcribed from the page and compared with data/ by script (535 cells, 0 differences), the type table by eye, every recipe row with data/ (171 values, 0 differences) and every undercut, stud and end thread of the recipe with the middle of the printed ranges (82 features, 0 differences). Code reader and checker were read as text. Not done: no build in SolidCraft, no test, lint or spec check was run, and the preview picture was not used."
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:1339b6a0977b6e14ac5e48f90ff4afa5f223e18bda24fe8f392fd85a420b845a"
+method = "Independent second reading. The cited PDF was downloaded (its sha256 equals the pinned one), pp.934 and 935 were rendered large, and the drawings, the merged cells, the feature each extension line ends at and the number of holes were read before data, recipe, reader and checker were opened. The size, undercut and APC tables were then transcribed from the page and compared with data/ by script (535 cells, 0 differences), the type table by eye, every recipe row with data/ (171 values, 0 differences) and every undercut, stud and end thread of the recipe with the middle of the printed ranges (82 features, 0 differences). Code reader and checker were read as text. Not done: no build in SolidCraft, no test, lint or spec check was run, and the preview picture was not used. Later pass: row 7 compared with 935 again after the note was corrected. Nothing was built, run or measured in SolidCraft in this pass."
 
 [[row]]
 id = 1
@@ -39,7 +39,7 @@ note = "935: The counterbore d1 opens on the shaft side, h deep; from its floor 
 [[row]]
 id = 7
 verdict = "agree"
-note = "935: the 18 rows of g, r and f in data/ agree, and the pitches 0.75, 1.0 and 1.5. The middle of the ranges and the missing r are named under not_guaranteed. The note in sources.toml is not exact: the page prints pitch 1.0 for M8-20, which takes in M16, but no undercut for a fine M16; for M4 and M5 it prints the undercut but no pitch; for M24 neither. Refusing all four is right."
+note = "935: the 18 rows of g, r and f in data/ agree, and the pitches 0.75, 1.0 and 1.5. The middle of the ranges and the missing r are named under not_guaranteed. The page prints pitch 1.0 for M8-20, which takes in M16, but no undercut for a fine M16; for M4 and M5 it prints the undercut but no pitch; for M24 neither. The note in sources.toml now gives these reasons, and refusing all four is right."
 
 [[row]]
 id = 8
