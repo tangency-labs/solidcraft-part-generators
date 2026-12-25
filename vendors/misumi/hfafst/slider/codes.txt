@@ -1,0 +1,27 @@
+# Every printed tapped slider.
+HFAFSTA5
+HFAFSTA5L
+HFAFSTA6
+HFAFSTA6L
+HFAFSTA8
+HFAFSTA8L
+HFAFSTB5
+HFAFSTB5L
+HFAFSTB6
+HFAFSTB6L
+HFAFSTB8
+HFAFSTB8L
+# Refused.
+!HFAFSZA6  # HFAFSZA6: the step t on the back is printed without its width and length (2019 US catalog p.2909), so the counterbored sliders are not made; the tapped slider of this size is HFAFSTA6
+!HFAFSZA6L  # HFAFSZA6L: the step t on the back is printed without its width and length (2019 US catalog p.2909), so the counterbored sliders are not made; the tapped slider of this size is HFAFSTA6L
+!HFAFSZA8  # HFAFSZA8: the step t on the back is printed without its width and length (2019 US catalog p.2909), so the counterbored sliders are not made; the tapped slider of this size is HFAFSTA8
+!HFAFSZA8L  # HFAFSZA8L: the step t on the back is printed without its width and length (2019 US catalog p.2909), so the counterbored sliders are not made; the tapped slider of this size is HFAFSTA8L
+!HFAFSZB6  # HFAFSZB6: the step t on the back is printed without its width and length (2019 US catalog p.2909), so the counterbored sliders are not made; the tapped slider of this size is HFAFSTB6
+!HFAFSZB6L  # HFAFSZB6L: the step t on the back is printed without its width and length (2019 US catalog p.2909), so the counterbored sliders are not made; the tapped slider of this size is HFAFSTB6L
+!HFAFSZB8  # HFAFSZB8: the step t on the back is printed without its width and length (2019 US catalog p.2909), so the counterbored sliders are not made; the tapped slider of this size is HFAFSTB8
+!HFAFSZB8L  # HFAFSZB8L: the step t on the back is printed without its width and length (2019 US catalog p.2909), so the counterbored sliders are not made; the tapped slider of this size is HFAFSTB8L
+!HFBFSZB6  # HFBFSZB6: the step t on the back is printed without its width and length (2019 US catalog p.2909), so the counterbored sliders are not made
+!HFBFSZB8  # HFBFSZB8: the step t on the back is printed without its width and length (2019 US catalog p.2909), so the counterbored sliders are not made
+!HFAFSTA6-L  # HFAFSTA6L is written in one word, without a hyphen or a space
+!HFAFSTB8-SET  # `HFAFSTB8SET` is not an ordering code of these MISUMI sliders
+!HFAFSTA5LL  # `HFAFSTA5LL` is not an ordering code of these MISUMI sliders

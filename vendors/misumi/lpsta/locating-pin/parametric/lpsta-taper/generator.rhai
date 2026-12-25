@@ -28,8 +28,17 @@ fn written(value, places) {             // 1250 with 2 places is 12.50
     let cut = text.len() - places;
     text.sub_string(0, cut) + "." + text.sub_string(cut)
 }
-fn num(name, key, col) { table(name, key, col).to_int() }
-fn real(name, key, col) { table(name, key, col).to_float() }
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
+fn num(tbl, key, column) { parse_float(cell(tbl, key, column)) }
 fn said(code, why, page) {
     let text = code + ": " + why;
     text += " (2019 US catalog p." + page;
@@ -92,7 +101,7 @@ fn tip_problem(size, length, tip, angle, tapping) {
     let of = " for D " + size;
     of += " and A " + angle;
     let key = size + "-" + angle;
-    let last = num("tips", key, "e_max");
+    let last = num("tips", key, "e_max").to_int();
     if last < 5 {
         let why = "A " + angle + " is not offered for D ";
         why += size + ": even E 0.5 leaves less";
@@ -106,14 +115,14 @@ fn tip_problem(size, length, tip, angle, tapping) {
         why += ": printed for D ";
         return why + table("lists", "MH", "items");
     }
-    last = num("tips", key, "e_max_mh");
+    last = num("tips", key, "e_max_mh").to_int();
     if last < 5 {
         let why = "MH is not offered" + of;
         return why + ": even E 0.5 leaves less than the thread + 2 mm at the tip";
     }
     of += " with MH";
     if depth > last { return outside("E", tip, of, 5, last, 1, "0.1"); }
-    let shortest = num("tip_taps", size, "shortest");
+    let shortest = num("tip_taps", size, "shortest").to_int();
     if units(length, 1) + depth < 10 * shortest {
         let why = "MH needs L + E of " + shortest.to_string();
         return why + " mm or more for D " + size;
@@ -133,8 +142,8 @@ fn problem(typ, rest, read) {
         return said(code, why, "1612");
     }
     let of = " for D " + size;
-    let low = num("sizes", row, "L_min");
-    let high = num("sizes", row, "L_max");
+    let low = num("sizes", row, "L_min").to_int();
+    let high = num("sizes", row, "L_max").to_int();
     let length = units(read[2], 1);
     if length < low || length > high { return said(code, outside("L", read[2], of, low, high, 1, "0.1"), "1612"); }
     let wrong = tip_problem(size, read[2], read[3], read[4], read[5]);
@@ -185,7 +194,7 @@ fn resolve(fields) {
     order += "-E" + written(depth, 1);
     order += "-A" + read[4];
     let tip_e = depth.to_float() / 10.0;
-    let slope = real("angles", read[4], "tan");
+    let slope = num("angles", read[4], "tan");
     let tip_d = parse_int(size).to_float() - 2.0 * tip_e * slope;
     let tip_tap = "none";
     if read[5] != "" {

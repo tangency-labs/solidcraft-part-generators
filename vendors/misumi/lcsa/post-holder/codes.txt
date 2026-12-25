@@ -1,0 +1,28 @@
+# Every row of both tables.
+LCSA5-6
+LCSA5-8
+LCSA5-10
+LCSA6-8
+LCSA6-10
+LCSA6-12
+LCSBN5-6
+LCSBN5-8
+LCSBN5-10
+LCSBN6-8
+LCSBN6-10
+LCSBN6-12
+# Refused.
+!LCSB5  # LCSB5: LCSB has changed to LCSBN, with counterbored mounting holes (2019 US catalog p.2914); did you mean LCSBN5?
+!LCSB6  # LCSB6: LCSB has changed to LCSBN, with counterbored mounting holes (2019 US catalog p.2914); did you mean LCSBN6?
+!LCSB5-6  # LCSB5: LCSB has changed to LCSBN, with counterbored mounting holes (2019 US catalog p.2914); did you mean LCSBN5?
+!LCSA5-12  # LCSA5-12: D 12 is not printed for LCSA5; printed: 6, 8, 10 (2019 US catalog p.2914)
+!LCSA6-6  # LCSA6-6: D 6 is not printed for LCSA6; printed: 8, 10, 12 (2019 US catalog p.2914)
+!LCSBN5-12  # LCSBN5-12: D 12 is not printed for LCSBN5; printed: 6, 8, 10 (2019 US catalog p.2914)
+!LCSBN6-6  # LCSBN6-6: D 6 is not printed for LCSBN6; printed: 8, 10, 12 (2019 US catalog p.2914)
+!LCSA5-7  # LCSA5-7: D 7 is not printed for LCSA5; printed: 6, 8, 10 (2019 US catalog p.2914)
+!LCSBN6-10-SET  # LCSBN6-10-SET: D 10-SET is not printed for LCSBN6; printed: 8, 10, 12 (2019 US catalog p.2914)
+!LCSA5  # LCSA5: the post diameter D must follow, printed: 6, 8, 10 (2019 US catalog p.2914)
+!LCSBN6  # LCSBN6: the post diameter D must follow, printed: 8, 10, 12 (2019 US catalog p.2914)
+!LCSA510  # LCSA510: did you mean LCSA5-10?
+!LCSBN68  # LCSBN68: did you mean LCSBN6-8?
+!LCSA6X  # `LCSA6X` is not an ordering code of these MISUMI post holders

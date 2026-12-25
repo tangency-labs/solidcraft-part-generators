@@ -1,0 +1,196 @@
+format = "solidcraft-generator/2"
+id = "srbn-disk-spring"
+name = "MISUMI disk springs (SRBN, SSRBN)"
+license = "CC0-1.0"
+model = "srbn-disk-spring.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SRBN", "SSRBN"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}\-{code}'
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."8-A"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."8-B"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."10-A"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."10-B"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."12.5-A"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."12.5-B"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."14-A"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."14-B"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."16-A"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."16-B"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."18-A"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."18-B"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."20-A"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."20-B"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."22.5-A"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."22.5-B"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."25-A"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."25-B"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."28-A"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."28-B"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."31.5-A"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."31.5-B"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."35.5-A"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."35.5-B"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."40-A"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."40-B"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."45-A"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."45-B"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."50-A"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"
+
+[rows."50-B"]
+source = "S1"
+page = "2019 US p.2523"
+status = "needs_review"
+note = "Printed D, d, t and H; the tilt follows from them"

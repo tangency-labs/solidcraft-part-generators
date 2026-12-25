@@ -1,0 +1,26 @@
+== FRDOS-D18-L20
+PASS      one closed body                                 spec         1  got          1           [S1 2019 US p.2491]
+PASS      from X                                          spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2491]
+PASS      to X                                            spec        20  got    20.0000  +-0.005  [S1 2019 US p.2491]
+PASS      from Y                                          spec        -9  got    -9.0000  +-0.005  [S1 2019 US p.2491]
+PASS      to Y                                            spec         9  got     9.0000  +-0.005  [S1 2019 US p.2491]
+PASS      from Z                                          spec        -9  got    -9.0000  +-0.005  [S1 2019 US p.2491]
+PASS      to Z                                            spec         9  got     9.0000  +-0.005  [S1 2019 US p.2491]
+PASS      circular edges of the outline                   spec         4  got          4           [S1 2019 US p.2491]
+PASS      left end, inner circle of the chamfer: x        spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2491]
+PASS      left end, inner circle of the chamfer: radius   spec         8  got     8.0000  +-0.005  [S1 2019 US p.2491]
+PASS      left end, outer circle of the chamfer: x        spec         1  got     1.0000  +-0.005  [S1 2019 US p.2491]
+PASS      left end, outer circle of the chamfer: radius   spec         9  got     9.0000  +-0.005  [S1 2019 US p.2491]
+PASS      right end, outer circle of the chamfer: x       spec        19  got    19.0000  +-0.005  [S1 2019 US p.2491]
+PASS      right end, outer circle of the chamfer: radius  spec         9  got     9.0000  +-0.005  [S1 2019 US p.2491]
+PASS      right end, inner circle of the chamfer: x       spec        20  got    20.0000  +-0.005  [S1 2019 US p.2491]
+PASS      right end, inner circle of the chamfer: radius  spec         8  got     8.0000  +-0.005  [S1 2019 US p.2491]
+PASS      L end face to end face                          spec        20  got    20.0000  +-0.005  [S1 2019 US p.2491]
+PASS      D outside diameter                              spec        18  got    18.0000  +-0.005  [S1 2019 US p.2491] nominal; the printed limits are on the page
+PASS      C on the left end                               spec         1  got     1.0000  +-0.005  [S1 2019 US p.2491]
+PASS      C on the right end                              spec         1  got     1.0000  +-0.005  [S1 2019 US p.2491]
+PASS      threads                                         spec         0  got          0           [S1 2019 US p.2491]
+PASS      volume from the printed letters                 spec      5035  got  5034.9258  +-0.100699 [S1 2019 US p.2491] mm3; a tapped bore with its measured radius
+GAP       material, surface treatment and roughness       spec not checked  got          -           [S1 2019 US p.2491] stated on the page, not geometry
+PASS      number of holes, counted on the page            spec         0  got          0           [S1 p.2490, 2491] plain rod: the drawing shows no hole; the circle in the end view is the outside
+23/23 passed, 1 declared gap (GAP rows: shown, not counted)

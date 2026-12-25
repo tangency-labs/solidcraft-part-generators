@@ -1,0 +1,30 @@
+== HFLANB8-4040
+PASS      one closed body                                spec         1  got          1           [S1 2019 US p.2933]
+PASS      side -X                                        spec       -20  got   -20.0000  +-0.005  [S1 2019 US p.2933]
+PASS      side +X                                        spec        20  got    20.0000  +-0.005  [S1 2019 US p.2933]
+PASS      back of the upright                            spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2933]
+PASS      foot, 70: tip                                  spec        70  got    70.0000  +-0.005  [S1 2019 US p.2933]
+PASS      underside of the foot                          spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2933]
+PASS      upright, 200: top                              spec       200  got   200.0000  +-0.005  [S1 2019 US p.2933]
+PASS      foot 6 thick: inner face                       spec       yes  got        yes           [S1 2019 US p.2933]
+PASS      upright 6 thick: inner face                    spec       yes  got        yes           [S1 2019 US p.2933]
+PASS      anchor hole of dia 13: count                   spec         1  got          1           [S1 2019 US p.2933]
+PASS      anchor hole from the side -X                   spec        20  got    20.0000  +-0.005  [S1 2019 US p.2933]
+PASS      anchor hole from the back of the upright       spec        45  got    45.0000  +-0.005  [S1 2019 US p.2933]
+PASS      slot ends of radius 4.5: count                 spec         4  got          4           [S1 2019 US p.2933]
+PASS      slot end 1 from the center line                spec         0  got     0.0000  +-0.005  [S1 2019 US p.2933]
+PASS      slot end 1 over the underside                  spec        50  got    50.0000  +-0.005  [S1 2019 US p.2933]
+PASS      slot end 2 from the center line                spec         0  got     0.0000  +-0.005  [S1 2019 US p.2933]
+PASS      slot end 2 over the underside                  spec       100  got   100.0000  +-0.005  [S1 2019 US p.2933]
+PASS      slot end 3 from the center line                spec         0  got     0.0000  +-0.005  [S1 2019 US p.2933]
+PASS      slot end 3 over the underside                  spec       130  got   130.0000  +-0.005  [S1 2019 US p.2933]
+PASS      slot end 4 from the center line                spec         0  got     0.0000  +-0.005  [S1 2019 US p.2933]
+PASS      slot end 4 over the underside                  spec       180  got   180.0000  +-0.005  [S1 2019 US p.2933]
+PASS      lower slot at 0: width between the flat sides  spec         9  got     9.0000  +-0.005  [S1 2019 US p.2933]
+PASS      upper slot at 0: width between the flat sides  spec         9  got     9.0000  +-0.005  [S1 2019 US p.2933]
+PASS      flat sides of slots: count                     spec         4  got          4           [S1 2019 US p.2933]
+PASS      no other round face                            spec         5  got          5           [S1 2019 US p.2933]
+GAP       bend                                           spec sharp, as drawn  got          -           [S1 2019 US p.2933] the photograph shows a bent plate; the page prints no bend radius; never checked
+GAP       mass                                           spec     500 g  got          -           [S1 2019 US p.2933] the page gives no density; never checked
+GAP       number of holes, counted on the page           spec         1  got          -           [S1 p.2933] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+25/25 passed, 3 declared gaps (GAP rows: shown, not counted)

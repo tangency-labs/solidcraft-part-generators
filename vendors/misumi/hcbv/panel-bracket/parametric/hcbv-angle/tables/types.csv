@@ -1,0 +1,7 @@
+key,design,shape,material,surface,page,screws,nuts
+HCBA6,angle,"angle, 2 holes",6063-T5 aluminum alloy,anodize,2900,"CBM6-12 x 2, CBM6-12 and HCBM5-10 in the set",HNTT6-6 x 2
+HCBA6S,angle,"angle, 2 holes",6063-T5 aluminum alloy,anodize,2900,"CBM6-12 x 2, CBM6-12 and HCBM5-10 in the set",HNTT6-6 x 2
+HCBA8,angle,"angle, 2 holes",6063-T5 aluminum alloy,anodize,2900,"CBM6-15 x 2, CBM6-15 and HCBM5-10 in the set",HNTT8-6 x 2
+HCBAB6,angle,"angle, 2 holes",6063-T5 aluminum alloy,black anodize,2900,"C6-12 x 2, CB6-12 and HCBMB5-10 in the set",HNTT6-6 x 2
+HCBAB6S,angle,"angle, 2 holes",6063-T5 aluminum alloy,black anodize,2900,"C6-12 x 2, CB6-12 and HCBMB5-10 in the set",HNTT6-6 x 2
+HCBAB8,angle,"angle, 2 holes",6063-T5 aluminum alloy,black anodize,2900,"CBM6-15 x 2, CB6-15 and HCBMB5-10 in the set",HNTT8-6 x 2

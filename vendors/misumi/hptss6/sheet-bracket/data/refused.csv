@@ -1,0 +1,15 @@
+key,design,why,source,page,status
+HPTSD6,strip,"the hole pitch across the plate is not printed (2019 US catalog p.2754), so the part is not made",S1,2754,published
+SHPTSD6,strip,"the hole pitch across the plate is not printed (2019 US catalog p.2754), so the part is not made",S1,2754,published
+HPTLN6,corner,"the places of the holes in the foot are not printed (2019 US catalog p.2754), so the part is not made",S1,2754,published
+SHPTLN6,corner,"the places of the holes in the foot are not printed (2019 US catalog p.2754), so the part is not made",S1,2754,published
+SHPTLD6-50,corner,not listed in stainless steel (2019 US catalog p.2754); did you mean HPTLD6-50?,S1,2754,published
+SHPTLD6,corner,not listed in stainless steel (2019 US catalog p.2754); did you mean HPTLD6?,S1,2754,published
+HPTUL6,gusset,"the end widths beside the slanted edge and the height of its flange are not printed (2019 US catalog p.2754), so the part is not made",S1,2754,published
+SHPTUL6,gusset,"the end widths beside the slanted edge and the height of its flange are not printed (2019 US catalog p.2754), so the part is not made",S1,2754,published
+HPTWUL6,gusset,"the end widths beside the slanted edge are not printed (2019 US catalog p.2754), so the part is not made",S1,2754,published
+SHPTWUL6,gusset,"the end widths beside the slanted edge are not printed (2019 US catalog p.2754), so the part is not made",S1,2754,published
+SHPTTD6,tee,not listed in stainless steel (2019 US catalog p.2755); did you mean HPTTD6?,S1,2755,published
+SHPTPS6,cross,not listed in stainless steel (2019 US catalog p.2755); did you mean HPTPS6?,S1,2755,published
+SHPTBD6-50,angle,not listed in stainless steel (2019 US catalog p.2755); did you mean HPTBD6-50?,S1,2755,published
+SHPTGS6,brace,not listed in stainless steel (2019 US catalog p.2755); did you mean HPTGS6?,S1,2755,published

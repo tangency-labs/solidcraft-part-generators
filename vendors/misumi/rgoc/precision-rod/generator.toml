@@ -1,0 +1,39 @@
+id = "misumi.rgoc.precision-rod"
+name = "MISUMI precision rods (RGOC, RGOB, RGOM, RGOF, RGOS, RGOCG, RGOFG)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "RGOF13-50-WMC6"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Precision rod", "Ground rod", "RGOC"]
+keywords = ["rod", "round bar", "ground bar", "h7", "g6", "tapped rod", "steel rod"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "precision-rod"
+generator  = "rgoc-precision-rod"
+pattern    = '^(?P<type>RGO(?:CG|FG|[CBMFS]))(?P<rest>[1-9]\d?-[1-9]\d{1,3}(?:-(?:W?MC\d{1,2}|LKC))?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["RGOC15-700", "RGOC20-535-MC8", "RGOM18-200-LKC"]
+negative_examples = ["RGOC15", "RGOC15-100.5"]
+
+[inputs]
+part_type = { choices = ["RGOC", "RGOB", "RGOM", "RGOF", "RGOS", "RGOCG", "RGOFG"] }
+D = { choices = ["3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "25", "30"] }
+L = { min = 10, max = 1000 }
+
+[guarantee]
+not_guaranteed = [
+  "The page prints neither the pitch nor the tap drill: the thread is coarse with a usual tap drill, and the pilot hole ends flat at the printed thread depth. The page says that the pilot hole of MC may go through when L is at most M x 4; it is drawn blind there.",
+  "D and L are drawn at their nominal value; h7, g6 and the printed limits of L are not drawn.",
+  "The chamfer table starts at \"More Than D3\"; D 3 itself is read as part of that row and gets C0.5.",
+  "Material, surface treatment and roughness are stated as printed and never checked."
+]

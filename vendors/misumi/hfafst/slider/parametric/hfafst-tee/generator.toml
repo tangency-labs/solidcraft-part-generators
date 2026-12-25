@@ -1,0 +1,51 @@
+format = "solidcraft-generator/2"
+id = "hfafst-tee"
+name = "MISUMI sliders for aluminum extrusions, with a T-shaped head"
+license = "CC0-1.0"
+model = "hfafst-tee.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HFAFSTB5L", "HFAFSTB6L", "HFAFSTB8L", "HFAFSZA6L", "HFAFSZA8L", "HFAFSZB6L", "HFAFSZB8L", "HFAFSTB5", "HFAFSTB6", "HFAFSTB8", "HFAFSZA6", "HFAFSZA8", "HFAFSZB6", "HFAFSZB8", "HFBFSZB6", "HFBFSZB8"] }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}'
+
+[[template]]    # something behind the part number: refused
+pattern = '{part_type}{joined}'
+
+[rows."HFAFSTB5"]
+source = "S1"
+page = "2019 US p.2909"
+status = "needs_review"
+note = "Printed table row"
+
+[rows."HFAFSTB5L"]
+source = "S1"
+page = "2019 US p.2909"
+status = "needs_review"
+note = "Printed table row"
+
+[rows."HFAFSTB6"]
+source = "S1"
+page = "2019 US p.2909"
+status = "needs_review"
+note = "Printed table row"
+
+[rows."HFAFSTB6L"]
+source = "S1"
+page = "2019 US p.2909"
+status = "needs_review"
+note = "Printed table row"
+
+[rows."HFAFSTB8"]
+source = "S1"
+page = "2019 US p.2909"
+status = "needs_review"
+note = "Printed table row"
+
+[rows."HFAFSTB8L"]
+source = "S1"
+page = "2019 US p.2909"
+status = "needs_review"
+note = "Printed table row"

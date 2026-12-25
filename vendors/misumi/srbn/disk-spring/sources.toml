@@ -1,0 +1,49 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "2825acae2af3f9e76898502d79c82b49adab1a3ae839601d5ab14e4f0f8b26a1"
+catalogue = "MISUMI FA catalog 2019 US: Disk Springs"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2522_005.pdf"
+pages = "2523 (right page of the PDF); the newest edition found of 2019_US_2522.pdf"
+
+[[dimension]]
+id = 1
+item = "d, t, H, h, limits and reference loads of 30 sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2523, size table"
+status = "published"
+note = "data/sizes.csv; the same shape for SRBN and SSRBN"
+
+[[dimension]]
+id = 2
+item = "Letters: D upper corner of the outer edge, d lower corner of the inner edge, H lowest to highest corner, t square to the slanted faces, h lowest corner to the lower corner of the inner edge"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2523 drawing"
+status = "labelled"
+note = "src/check.py measures each between those corners"
+
+[[dimension]]
+id = 3
+item = "Tilt of the section"
+value = ""
+source = ["S1"]
+source_text = "worked out"
+page = "2523"
+status = "derived"
+note = "data/tilt.csv; the only rectangle of thickness t that ends at D, d and H. It makes h larger than the printed H - t by up to 0.02 mm."
+
+[[dimension]]
+id = 4
+item = "Types, materials, surface treatments"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2523, type table"
+status = "published"
+note = "data/types.csv"

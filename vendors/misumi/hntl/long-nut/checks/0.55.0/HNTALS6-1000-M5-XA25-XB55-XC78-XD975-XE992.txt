@@ -1,0 +1,31 @@
+== HNTALS6-1000-M5-XA25-XB55-XC78-XD975-XE992
+PASS      one closed body                              spec         1  got          1           [S1 2019 US p.2763]
+PASS      first end at x                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.2763]
+PASS      L, other end at x                            spec      1000  got  1000.0000  +-0.005  [S1 2019 US p.2763]
+PASS      B, left edge                                 spec     -5.75  got    -5.7500  +-0.005  [S1 2019 US p.2763]
+PASS      B, right edge                                spec      5.75  got     5.7500  +-0.005  [S1 2019 US p.2763]
+PASS      back at z                                    spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2763]
+PASS      T, top of the neck at z                      spec       6.3  got     6.3000  +-0.005  [S1 2019 US p.2763]
+PASS      A, neck left face                            spec       yes  got        yes           [S1 2019 US p.2763] y = -3.9
+PASS      E, left shoulder from the neck to the edge   spec       yes  got        yes           [S1 2019 US p.2763] z = 5.5
+PASS      A, neck right face                           spec       yes  got        yes           [S1 2019 US p.2763] y = 3.9
+PASS      E, right shoulder from the neck to the edge  spec       yes  got        yes           [S1 2019 US p.2763] z = 5.5
+PASS      flat back: faces at z = 0                    spec         1  got          1           [S1 2019 US p.2763]
+PASS      slanted flanks: count                        spec         2  got          2           [S1 2019 US p.2763]
+GAP       width of the back between the flanks         spec not printed  got          -           [S1 2019 US p.2763] scaled from the drawing; never checked
+PASS      round faces: count                           spec         5  got          5           [S1 2019 US p.2763]
+PASS      tapped holes of nominal dia 5: count         spec         5  got          5           [S1 2019 US p.2763]
+PASS      hole 1 from the first end                    spec        25  got    25.0000  +-0.005  [S1 2019 US p.2763]
+PASS      hole 1 from the center line                  spec         0  got     0.0000  +-0.005  [S1 2019 US p.2763]
+PASS      hole 2 from the first end                    spec        55  got    55.0000  +-0.005  [S1 2019 US p.2763]
+PASS      hole 2 from the center line                  spec         0  got     0.0000  +-0.005  [S1 2019 US p.2763]
+PASS      hole 3 from the first end                    spec        78  got    78.0000  +-0.005  [S1 2019 US p.2763]
+PASS      hole 3 from the center line                  spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2763]
+PASS      hole 4 from the first end                    spec       975  got   975.0000  +-0.005  [S1 2019 US p.2763]
+PASS      hole 4 from the center line                  spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2763]
+PASS      hole 5 from the first end                    spec       992  got   992.0000  +-0.005  [S1 2019 US p.2763]
+PASS      hole 5 from the center line                  spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2763]
+PASS      holes go through the bar: floors found       spec         0  got          0           [S1 2019 US p.2763]
+GAP       thread                                       spec        M5  got          -           [S1 2019 US p.2763] holes are drawn at the nominal size, without a helix; the pitch is not printed
+GAP       number of holes, counted on the page         spec         5  got          -           [S1 p.2763] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+26/26 passed, 3 declared gaps (GAP rows: shown, not counted)

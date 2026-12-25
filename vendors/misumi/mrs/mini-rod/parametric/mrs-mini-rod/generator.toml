@@ -1,0 +1,28 @@
+format = "solidcraft-generator/2"
+id = "mrs-mini-rod"
+name = "MISUMI mini rods (MRS, MRSB, MRSM, MRSK, MRSD, MRSS, MRSG, MRSF, MRSC)"
+license = "CC0-1.0"
+model = "mrs-mini-rod.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["MRS", "MRSB", "MRSM", "MRSK", "MRSD", "MRSS", "MRSG", "MRSF", "MRSC"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}\-{code}'
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."PLAIN"]
+source = "S1"
+page = "2019 US p.2493"
+status = "needs_review"
+note = "Printed D and L, nominal"
+
+[rows."TAPER"]
+source = "S1"
+page = "2019 US p.2493"
+status = "needs_review"
+note = "Printed AC with 15 degrees a side on the left end"

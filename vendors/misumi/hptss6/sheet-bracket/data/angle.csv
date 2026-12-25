@@ -1,0 +1,8 @@
+key,plate_t,foot,upright,width,corner_r,hole_d,hole_at,hole_side,hole_pitch,slot_w,slot_pitch,up_start,up_long,up_gap,up_second,foot_start,foot_long,foot_gap,foot_second,bend,source,page,status
+HPTBS6,3.2,30,30,25,2,7,20,12.5,,7,,15,5,,,,,,,round,S1,2755,labelled
+SHPTBS6,3,30,30,25,2,7,20,12.5,,7,,15,5,,,,,,,round,S1,2755,labelled
+HPTBD6,3.2,30,30,55,2,7,20,,30,7,30,15,5,,,,,,,round,S1,2755,labelled
+SHPTBD6,3,30,30,55,2,7,20,,30,7,30,15,5,,,,,,,round,S1,2755,labelled
+HPTBD6-50,3.2,30,30,45,2,7,20,,20,7,20,15,5,,,,,,,sharp,S1,2755,labelled
+HPTBDW6,4.5,60,60,55,2,,,,,7,30,15,5,25,5,15,5,25,5,round,S1,2755,labelled
+SHPTBDW6,4,60,60,55,2,,,,,7,30,15,5,25,5,15,5,25,5,round,S1,2755,labelled

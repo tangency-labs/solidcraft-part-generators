@@ -1,0 +1,13 @@
+# Row names are D. Everything is drawn at the middle of the printed limits.
+[[rows]]
+designs = ["sswa-washer"]
+data = "sizes.csv"
+key = "D{key}"
+[rows.join.kind]
+data = "types.csv"
+key = "{key}"
+find = "SSWA"
+[rows.values]
+outer_d = "D + mid(D_lower, D_upper)"
+hole_d = "d + mid(d_lower, d_upper)"
+t_dev = "mid(kind.t_lower, kind.t_upper)"

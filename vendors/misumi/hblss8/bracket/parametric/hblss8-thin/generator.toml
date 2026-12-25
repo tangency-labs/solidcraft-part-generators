@@ -1,0 +1,46 @@
+format = "solidcraft-generator/2"
+id = "hblss8-thin"
+name = "MISUMI thin brackets for 8 and 8-45 series extrusions"
+license = "CC0-1.0"
+model = "hblss8-thin.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HBLSS8-45", "HBLSD8-45", "HBLSD8-P", "HBLSSB8", "HBLSS8", "HBLSD8"] }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."HBLSS8"]
+source = "S2"
+page = "2019 US p.2786"
+status = "needs_review"
+note = "Printed outline and holes"
+
+[rows."HBLSSB8"]
+source = "S2"
+page = "2019 US p.2786"
+status = "needs_review"
+note = "Printed outline and holes"
+
+[rows."HBLSD8"]
+source = "S2"
+page = "2019 US p.2786"
+status = "needs_review"
+note = "Printed outline and holes"
+
+[rows."HBLSS8-45"]
+source = "S4"
+page = "2019 US p.2824"
+status = "needs_review"
+note = "Printed outline and holes"
+
+[rows."HBLSD8-45"]
+source = "S4"
+page = "2019 US p.2824"
+status = "needs_review"
+note = "Printed outline and holes"

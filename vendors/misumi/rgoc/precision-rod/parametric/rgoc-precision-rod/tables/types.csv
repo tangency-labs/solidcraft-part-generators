@@ -1,0 +1,8 @@
+key,kind,material,surface,page,sizes,form,example
+RGOC,selectable,1045 carbon steel or equivalent,none printed,2492,3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|25|30,RGOC<D>-<L>,RGOC30-100
+RGOB,selectable,1045 carbon steel or equivalent,black oxide,2492,3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|25|30,RGOB<D>-<L>,RGOB30-100
+RGOM,selectable,1045 carbon steel or equivalent,electroless nickel plating,2492,3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|25|30,RGOM<D>-<L>,RGOM30-100
+RGOF,selectable,303 stainless steel,none printed,2492,3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|25|30,RGOF<D>-<L>,RGOF30-100
+RGOS,selectable,304 stainless steel,none printed,2492,3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|25|30,RGOS<D>-<L>,RGOS30-100
+RGOCG,selectable,1045 carbon steel or equivalent,none printed,2492,3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|25|30,RGOCG<D>-<L>,RGOCG30-100
+RGOFG,selectable,303 stainless steel,none printed,2492,3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|25|30,RGOFG<D>-<L>,RGOFG30-100

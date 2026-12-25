@@ -1,0 +1,27 @@
+== RGOM18-200-LKC
+PASS      one closed body                                 spec         1  got          1           [S1 2019 US p.2492]
+PASS      from X                                          spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2492]
+PASS      to X                                            spec       200  got   200.0000  +-0.005  [S1 2019 US p.2492]
+PASS      from Y                                          spec        -9  got    -9.0000  +-0.005  [S1 2019 US p.2492]
+PASS      to Y                                            spec         9  got     9.0000  +-0.005  [S1 2019 US p.2492]
+PASS      from Z                                          spec        -9  got    -9.0000  +-0.005  [S1 2019 US p.2492]
+PASS      to Z                                            spec         9  got     9.0000  +-0.005  [S1 2019 US p.2492]
+PASS      circular edges of the outline                   spec         4  got          4           [S1 2019 US p.2492]
+PASS      left end, inner circle of the chamfer: x        spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2492]
+PASS      left end, inner circle of the chamfer: radius   spec         8  got     8.0000  +-0.005  [S1 2019 US p.2492]
+PASS      left end, outer circle of the chamfer: x        spec         1  got     1.0000  +-0.005  [S1 2019 US p.2492]
+PASS      left end, outer circle of the chamfer: radius   spec         9  got     9.0000  +-0.005  [S1 2019 US p.2492]
+PASS      right end, outer circle of the chamfer: x       spec       199  got   199.0000  +-0.005  [S1 2019 US p.2492]
+PASS      right end, outer circle of the chamfer: radius  spec         9  got     9.0000  +-0.005  [S1 2019 US p.2492]
+PASS      right end, inner circle of the chamfer: x       spec       200  got   200.0000  +-0.005  [S1 2019 US p.2492]
+PASS      right end, inner circle of the chamfer: radius  spec         8  got     8.0000  +-0.005  [S1 2019 US p.2492]
+PASS      L end face to end face                          spec       200  got   200.0000  +-0.005  [S1 2019 US p.2492]
+PASS      D outside diameter                              spec        18  got    18.0000  +-0.005  [S1 2019 US p.2492] nominal; h7 or g6 as printed for the type
+PASS      C on the left end                               spec         1  got     1.0000  +-0.005  [S1 2019 US p.2492]
+PASS      C on the right end                              spec         1  got     1.0000  +-0.005  [S1 2019 US p.2492]
+PASS      threads                                         spec         0  got          0           [S1 2019 US p.2492]
+PASS      volume from the printed letters                 spec 5.084e+04  got 50839.3467  +-1.01679 [S1 2019 US p.2492] mm3; a tapped bore with its measured radius
+GAP       LKC, L within 0.05 mm                           spec not checked  got          -           [S1 2019 US p.2492] stated on the page; the length is drawn nominal
+GAP       material, surface treatment and roughness       spec not checked  got          -           [S1 2019 US p.2492] stated on the page, not geometry
+GAP       number of holes, counted on the page            spec         0  got          -           [S1 p.2492] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+22/22 passed, 3 declared gaps (GAP rows: shown, not counted)

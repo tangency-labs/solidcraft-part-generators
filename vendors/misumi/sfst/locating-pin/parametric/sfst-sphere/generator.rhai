@@ -28,8 +28,17 @@ fn written(value, places) {             // 1250 with 2 places is 12.50
     let cut = text.len() - places;
     text.sub_string(0, cut) + "." + text.sub_string(cut)
 }
-fn num(name, key, col) { table(name, key, col).to_int() }
-fn real(name, key, col) { table(name, key, col).to_float() }
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
+fn num(tbl, key, column) { parse_float(cell(tbl, key, column)) }
 fn said(code, why, page) {
     let text = code + ": " + why;
     text += " (2019 US catalog p." + page;
@@ -118,17 +127,17 @@ fn problem(typ, rest, read) {
     if group == "selectable" { return picked(code, read); }
     let places = places_of(group);
     let size = units(read[1], places);
-    let low = num("types", typ, "D_min");
-    let high = num("ranges", group, "D_max");
+    let low = num("types", typ, "D_min").to_int();
+    let high = num("ranges", group, "D_max").to_int();
     let of = " for " + typ;
     let grid = written(1, places);      // 0.1 or 0.01
     if size < low || size > high { return said(code, outside("D", read[1], of, low, high, places, grid), "1617"); }
     if places == 1 { size *= 10; }      // hundredths of a millimeter from here on
     of = " for D " + read[1];
-    let step = num("ranges", group, "L_step");
+    let step = num("ranges", group, "L_step").to_int();
     grid = written(step, 1);
-    low = num("ranges", group, "L_min");
-    high = num("ranges", group, "L_max");
+    low = num("ranges", group, "L_min").to_int();
+    high = num("ranges", group, "L_max").to_int();
     let length = units(read[2], 1);
     if length < low || length > high || length % step != 0 {
         return said(code, outside("L", read[2], of, low, high, 1, grid), "1617");

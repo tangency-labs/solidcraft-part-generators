@@ -1,0 +1,118 @@
+format = "solidcraft-generator/2"
+id = "rgoc-precision-rod"
+name = "MISUMI precision rods (RGOC, RGOB, RGOM, RGOF, RGOS, RGOCG, RGOFG)"
+license = "CC0-1.0"
+model = "rgoc-precision-rod.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["RGOC", "RGOB", "RGOM", "RGOF", "RGOS", "RGOCG", "RGOFG"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}\-{code}'
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."PLAIN"]
+source = "S1"
+page = "2019 US p.2492"
+status = "needs_review"
+note = "Printed D, L and C; no tapped end"
+
+[rows."MC3"]
+source = "S1"
+page = "2019 US p.2492"
+status = "needs_review"
+note = "Printed thread size and depth; the tap drill is chosen"
+
+[rows."MC4"]
+source = "S1"
+page = "2019 US p.2492"
+status = "needs_review"
+note = "Printed thread size and depth; the tap drill is chosen"
+
+[rows."MC5"]
+source = "S1"
+page = "2019 US p.2492"
+status = "needs_review"
+note = "Printed thread size and depth; the tap drill is chosen"
+
+[rows."MC6"]
+source = "S1"
+page = "2019 US p.2492"
+status = "needs_review"
+note = "Printed thread size and depth; the tap drill is chosen"
+
+[rows."MC8"]
+source = "S1"
+page = "2019 US p.2492"
+status = "needs_review"
+note = "Printed thread size and depth; the tap drill is chosen"
+
+[rows."MC10"]
+source = "S1"
+page = "2019 US p.2492"
+status = "needs_review"
+note = "Printed thread size and depth; the tap drill is chosen"
+
+[rows."MC12"]
+source = "S1"
+page = "2019 US p.2492"
+status = "needs_review"
+note = "Printed thread size and depth; the tap drill is chosen"
+
+[rows."MC16"]
+source = "S1"
+page = "2019 US p.2492"
+status = "needs_review"
+note = "Printed thread size and depth; the tap drill is chosen"
+
+[rows."WMC3"]
+source = "S1"
+page = "2019 US p.2492"
+status = "needs_review"
+note = "Printed thread size and depth; the tap drill is chosen"
+
+[rows."WMC4"]
+source = "S1"
+page = "2019 US p.2492"
+status = "needs_review"
+note = "Printed thread size and depth; the tap drill is chosen"
+
+[rows."WMC5"]
+source = "S1"
+page = "2019 US p.2492"
+status = "needs_review"
+note = "Printed thread size and depth; the tap drill is chosen"
+
+[rows."WMC6"]
+source = "S1"
+page = "2019 US p.2492"
+status = "needs_review"
+note = "Printed thread size and depth; the tap drill is chosen"
+
+[rows."WMC8"]
+source = "S1"
+page = "2019 US p.2492"
+status = "needs_review"
+note = "Printed thread size and depth; the tap drill is chosen"
+
+[rows."WMC10"]
+source = "S1"
+page = "2019 US p.2492"
+status = "needs_review"
+note = "Printed thread size and depth; the tap drill is chosen"
+
+[rows."WMC12"]
+source = "S1"
+page = "2019 US p.2492"
+status = "needs_review"
+note = "Printed thread size and depth; the tap drill is chosen"
+
+[rows."WMC16"]
+source = "S1"
+page = "2019 US p.2492"
+status = "needs_review"
+note = "Printed thread size and depth; the tap drill is chosen"

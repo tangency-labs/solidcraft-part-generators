@@ -1,0 +1,66 @@
+# Every part number, plain and, where the page lists it, with the screw and nut set.
+HPTSS6
+HPTSS6-SET
+SHPTSS6
+SHPTSS6-SET
+HPTSSL6
+HPTSSL6-SET
+SHPTSSL6
+SHPTSSL6-SET
+HPTLS6
+HPTLS6-SET
+SHPTLS6
+SHPTLS6-SET
+HPTLD6-50
+HPTLD6-50-SET
+HPTLD6
+HPTLD6-SET
+HPTCUL6
+HPTCUL6-SET
+SHPTCUL6
+SHPTCUL6-SET
+HPTTS6
+HPTTS6-SET
+SHPTTS6
+SHPTTS6-SET
+HPTTD6
+HPTTD6-SET
+HPTPS6
+HPTPS6-SET
+HPTBS6
+HPTBS6-SET
+SHPTBS6
+SHPTBS6-SET
+HPTBD6
+HPTBD6-SET
+SHPTBD6
+SHPTBD6-SET
+HPTBD6-50
+HPTBD6-50-SET
+HPTBDW6
+SHPTBDW6
+HPTGS6
+HPTGS6-SET
+# Refused.
+!HPTSD6  # HPTSD6: the hole pitch across the plate is not printed (2019 US catalog p.2754), so the part is not made
+!SHPTSD6  # SHPTSD6: the hole pitch across the plate is not printed (2019 US catalog p.2754), so the part is not made
+!HPTLN6  # HPTLN6: the places of the holes in the foot are not printed (2019 US catalog p.2754), so the part is not made
+!SHPTLN6  # SHPTLN6: the places of the holes in the foot are not printed (2019 US catalog p.2754), so the part is not made
+!SHPTLD6-50  # SHPTLD6-50: not listed in stainless steel (2019 US catalog p.2754); did you mean HPTLD6-50?
+!SHPTLD6  # SHPTLD6: not listed in stainless steel (2019 US catalog p.2754); did you mean HPTLD6?
+!HPTUL6  # HPTUL6: the end widths beside the slanted edge and the height of its flange are not printed (2019 US catalog p.2754), so the part is not made
+!SHPTUL6  # SHPTUL6: the end widths beside the slanted edge and the height of its flange are not printed (2019 US catalog p.2754), so the part is not made
+!HPTWUL6  # HPTWUL6: the end widths beside the slanted edge are not printed (2019 US catalog p.2754), so the part is not made
+!SHPTWUL6  # SHPTWUL6: the end widths beside the slanted edge are not printed (2019 US catalog p.2754), so the part is not made
+!SHPTTD6  # SHPTTD6: not listed in stainless steel (2019 US catalog p.2755); did you mean HPTTD6?
+!SHPTPS6  # SHPTPS6: not listed in stainless steel (2019 US catalog p.2755); did you mean HPTPS6?
+!SHPTBD6-50  # SHPTBD6-50: not listed in stainless steel (2019 US catalog p.2755); did you mean HPTBD6-50?
+!SHPTGS6  # SHPTGS6: not listed in stainless steel (2019 US catalog p.2755); did you mean HPTGS6?
+!HPTBDW6-SET  # HPTBDW6-SET: the screw and nut set is not listed for HPTBDW6 (2019 US catalog p.2755); order HPTBDW6 and the screws and nuts on their own
+!SHPTBDW6-SET  # SHPTBDW6-SET: the screw and nut set is not listed for SHPTBDW6 (2019 US catalog p.2755); order SHPTBDW6 and the screws and nuts on their own
+!HPTSS6SET  # HPTSS6SET: did you mean HPTSS6-SET?
+!HPTBD650  # HPTBD650: did you mean HPTBD6-50?
+!HPTLD650-SET  # HPTLD650-SET: did you mean HPTLD6-50-SET?
+!HPTPS6-SST  # HPTPS6-SST: SST is not a printed alteration; printed: SET (2019 US catalog p.2755)
+!HPTLS6-C  # HPTLS6-C: C is not a printed alteration; printed: SET (2019 US catalog p.2754)
+!HPTBDW6-C  # HPTBDW6-C: C is not a printed alteration; no alteration is printed for HPTBDW6 (2019 US catalog p.2755)

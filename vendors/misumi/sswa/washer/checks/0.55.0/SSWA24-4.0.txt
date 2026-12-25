@@ -1,0 +1,24 @@
+== SSWA24-4.0
+PASS      one closed body                                                spec         1  got          1           [S1 2019 US p.2547]
+PASS      from X                                                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.2547]
+PASS      to X                                                           spec      3.95  got     3.9500  +-0.005  [S1 2019 US p.2547]
+PASS      from Y                                                         spec     -11.9  got   -11.9000  +-0.005  [S1 2019 US p.2547]
+PASS      to Y                                                           spec      11.9  got    11.9000  +-0.005  [S1 2019 US p.2547]
+PASS      from Z                                                         spec     -11.9  got   -11.9000  +-0.005  [S1 2019 US p.2547]
+PASS      to Z                                                           spec      11.9  got    11.9000  +-0.005  [S1 2019 US p.2547]
+PASS      circular edges of the outline                                  spec         4  got          4           [S1 2019 US p.2547]
+PASS      hole, face at x = 0: x                                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.2547]
+PASS      hole, face at x = 0: radius                                    spec      7.35  got     7.3500  +-0.005  [S1 2019 US p.2547]
+PASS      outside, face at x = 0: x                                      spec         0  got     0.0000  +-0.005  [S1 2019 US p.2547]
+PASS      outside, face at x = 0: radius                                 spec      11.9  got    11.9000  +-0.005  [S1 2019 US p.2547]
+PASS      hole, far face: x                                              spec      3.95  got     3.9500  +-0.005  [S1 2019 US p.2547]
+PASS      hole, far face: radius                                         spec      7.35  got     7.3500  +-0.005  [S1 2019 US p.2547]
+PASS      outside, far face: x                                           spec      3.95  got     3.9500  +-0.005  [S1 2019 US p.2547]
+PASS      outside, far face: radius                                      spec      11.9  got    11.9000  +-0.005  [S1 2019 US p.2547]
+PASS      D outside, middle of the printed limits -0.1/-0.3              spec      23.8  got    23.8000  +-0.005  [S1 2019 US p.2547]
+PASS      d hole, middle of the printed limits +0.1/+0.3                 spec      14.7  got    14.7000  +-0.005  [S1 2019 US p.2547]
+PASS      t between the flat faces, middle of the printed limits 0/-0.1  spec      3.95  got     3.9500  +-0.005  [S1 2019 US p.2547]
+PASS      volume from the printed letters                                spec      1087  got  1086.8988  +-0.021738 [S1 2019 US p.2547] mm3
+GAP       material and roughness                                         spec not checked  got          -           [S1 2019 US p.2547] stated on the page, not geometry
+GAP       number of holes, counted on the page                           spec         1  got          -           [S1 p.2547] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+20/20 passed, 2 declared gaps (GAP rows: shown, not counted)

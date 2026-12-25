@@ -28,8 +28,17 @@ fn written(value, places) {             // 1250 with 2 places is 12.50
     let cut = text.len() - places;
     text.sub_string(0, cut) + "." + text.sub_string(cut)
 }
-fn num(name, key, col) { table(name, key, col).to_int() }
-fn real(name, key, col) { table(name, key, col).to_float() }
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
+fn num(tbl, key, column) { parse_float(cell(tbl, key, column)) }
 fn said(code, why, page) {
     let text = code + ": " + why;
     text += " (2019 US catalog p." + page;
@@ -79,8 +88,8 @@ fn problem(typ, rest, read) {
     }
     of = " for " + of;
     for i in 0..names.len() {
-        let low = num("sizes", size, names[i] + "_min");
-        let high = num("sizes", size, names[i] + "_max");
+        let low = num("sizes", size, names[i] + "_min").to_int();
+        let high = num("sizes", size, names[i] + "_max").to_int();
         let text = read[i + 1];
         let value = units(text, 1);
         if value < low || value > high {
@@ -124,10 +133,10 @@ fn resolve(fields) {
     let order = size;
     let values = [];
     for i in 0..names.len() {
-        let value = units(read[i + 1], 1);
+        let size_tenths = units(read[i + 1], 1);
         order += "-" + names[i];
-        order += written(value, 1);
-        values.push(value.to_float() / 10.0);
+        order += written(size_tenths, 1);
+        values.push(size_tenths.to_float() / 10.0);
     }
     let number = whole(typ, order);
     let desc = "MISUMI " + number + " locating pin for grippers, stepped, 2019 US catalog p.1634.";

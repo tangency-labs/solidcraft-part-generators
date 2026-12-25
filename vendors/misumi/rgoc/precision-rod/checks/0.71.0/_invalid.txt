@@ -1,0 +1,12 @@
+RGOC22-100	RGOC22-100: D 22 mm is not offered for RGOC (2019 US catalog p.2492); offered: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 25, 30
+RGOFG35-100	RGOFG35-100: D 35 mm is not offered for RGOFG (2019 US catalog p.2492); offered: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 25, 30
+RGOC5-251	RGOC5-251: L 251 mm is outside the printed range 10 to 250 mm for D 5 mm (2019 US catalog p.2492)
+RGOS16-901	RGOS16-901: L 901 mm is outside the printed range 10 to 900 mm for D 16 mm (2019 US catalog p.2492)
+RGOB17-19	RGOB17-19: L 19 mm is outside the printed range 20 to 1000 mm for D 17 mm (2019 US catalog p.2492)
+RGOC5-100-MC3	RGOC5-100-MC3: tapped ends are printed for D 6 to 30 mm only (2019 US catalog p.2492)
+RGOC6-100-MC4	RGOC6-100-MC4: M4 is not offered for D 6 mm (2019 US catalog p.2492); offered: M3
+RGOC30-100-WMC20	RGOC30-100-WMC20: M20 is not offered for D 30 mm (2019 US catalog p.2492); offered: M3, M4, M5, M6, M8, M10, M12, M16
+RGOC15-100.5	`RGOC15-100.5` is not a MISUMI precision rod ordering code; write RGOC<D>-<L>, with -MC<M> or -WMC<M> for tapped ends or -LKC for the closer length, such as RGOC30-100
+RGOC15100	`RGOC15100` is not a MISUMI precision rod ordering code; write RGOC<D>-<L>, with -MC<M> or -WMC<M> for tapped ends or -LKC for the closer length, such as RGOC30-100
+RGOF15-100-MC	`RGOF15-100-MC` is not a MISUMI precision rod ordering code; write RGOF<D>-<L>, with -MC<M> or -WMC<M> for tapped ends or -LKC for the closer length, such as RGOF30-100
+RGOC15-100-LKC-MC5	`RGOC15-100-LKC-MC5` is not a MISUMI precision rod ordering code; write RGOC<D>-<L>, with -MC<M> or -WMC<M> for tapped ends or -LKC for the closer length, such as RGOC30-100

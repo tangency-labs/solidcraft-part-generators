@@ -1,0 +1,17 @@
+{"commands": [
+{"command": "parameters.add", "params": {"name": "part_type", "expression": "FWUNS", "unit": "text", "comment": "Ordering type"}},
+{"command": "parameters.add", "params": {"name": "rest_code", "expression": "D19-V3-T5", "unit": "text", "comment": "The rest of the ordering code, as the catalog writes it"}},
+{"command": "parameters.add", "params": {"name": "outer_d", "expression": "19", "unit": "mm", "comment": "Printed D, nominal"}},
+{"command": "parameters.add", "params": {"name": "hole_v", "expression": "3", "unit": "mm", "comment": "Printed V, nominal; not used without a hole"}},
+{"command": "parameters.add", "params": {"name": "thick", "expression": "5", "unit": "mm", "comment": "Printed T, nominal"}},
+{"command": "component.create", "params": {"name": "Rubber washer"}},
+{"command": "sketch.create", "params": {"plane": "XY", "name": "DiscProfile"}},
+{"command": "sketch.line", "params": {"points": [[0, 0], [0, "outer_d/2"], ["thick", "outer_d/2"], ["thick", 0]], "closed": true}},
+{"command": "sketch.finish", "params": {}},
+{"command": "solid.revolve", "params": {"sketch": "DiscProfile", "axis": "X", "angle": "360 deg", "operation": "new", "name": "DiscRevolve", "body_name": "Main"}},
+{"command": "solid.cylinder", "params": {"diameter": "hole_v", "height": "thick+2", "base": [-1, 0, 0], "axis": "X", "operation": "cut", "targets": ["Main"], "name": "Hole"}},
+{"command": "config.configure", "params": {"params": [], "features": ["Hole"]}},
+{"command": "config.row", "params": {"name": "RING", "values": {"suppress:Hole": false}}},
+{"command": "config.row", "params": {"name": "DISC", "values": {"suppress:Hole": true}}},
+{"command": "config.activate", "params": {"row": "RING"}}
+]}

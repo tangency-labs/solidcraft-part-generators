@@ -1,0 +1,15 @@
+# One row per section (pre, post) and form: plain, pitch, or the number of holes with configurable positions. L, M and the hole places come from
+# the code reader.
+[[rows]]
+designs = ["hntl-nut"]
+match = "(?P<section>pre|post)-(?P<form>plain|pitch|[1-5])"
+data = "sections.csv"
+key = "{key}"
+find = "{section}"
+same = true
+[rows.join.scaled]
+data = "scaled.csv"
+key = "{key}"
+find = "{section}"
+[rows.values]
+bottom_w = "scaled.bottom_w"

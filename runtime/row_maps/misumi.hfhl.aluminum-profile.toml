@@ -1,0 +1,28 @@
+# One row per printed size and wall thickness. L and the holes come from the code reader, and rules switch the holes on.
+[[rows]]
+designs = ["hfhl-angle"]
+data = "profiles.csv"
+key = "{key}"
+find = "HFHL{row}"
+same = true
+
+[[rows]]
+designs = ["hfhl-channel"]
+data = "profiles.csv"
+key = "{key}"
+find = "HFHC{row}"
+same = true
+
+[[rows]]
+designs = ["hfhl-flat"]
+data = "profiles.csv"
+key = "{key}"
+find = "HFHF{row}"
+same = true
+
+[[rows]]
+designs = ["hfhl-tube"]
+data = "profiles.csv"
+key = "{key}"
+find = "HFHQ{row}"
+same = true

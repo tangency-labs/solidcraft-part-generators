@@ -1,0 +1,58 @@
+# One row per printed part number; a parameter has the name of its data column.
+[[rows]]
+designs = ["hptss6-strip"]
+data = "strip.csv"
+same = true
+
+[[rows]]
+designs = ["hptss6-corner"]
+data = "corner.csv"
+same = true
+[rows.values]
+end_at = "end"
+[rows.blank]
+cross = "HPTLS6 has one line of holes on each leg"
+
+[[rows]]
+designs = ["hptss6-gusset"]
+data = "gusset.csv"
+same = true
+
+[[rows]]
+designs = ["hptss6-tee"]
+data = "tee.csv"
+same = true
+[rows.blank]
+bar_pitch = "HPTTS6 has one line of holes in the bar"
+stem_side = "the stem holes of HPTTS6 lie on the stem axis"
+stem_cross = "HPTTS6 has one line of holes in the stem"
+
+[[rows]]
+designs = ["hptss6-cross"]
+data = "cross.csv"
+same = true
+
+[[rows]]
+designs = ["hptss6-angle"]
+data = "angle.csv"
+same = true
+[rows.values]
+bend_ro = 'cell("scaled.csv", "value", "name", "bend_ro")'
+bend_ri = 'cell("scaled.csv", "value", "name", "bend_ri")'
+[rows.blank]
+hole_d = "HPTBDW6 has no round holes"
+hole_at = "HPTBDW6 has no round holes"
+hole_side = "printed for HPTBS6 only"
+hole_pitch = "printed for HPTBD6 and HPTBD6-50 only"
+slot_pitch = "HPTBS6 has one slot"
+up_gap = "only HPTBDW6 has two slots in line"
+up_second = "only HPTBDW6 has two slots in line"
+foot_start = "only HPTBDW6 has slots in the foot"
+foot_long = "only HPTBDW6 has slots in the foot"
+foot_gap = "only HPTBDW6 has slots in the foot"
+foot_second = "only HPTBDW6 has slots in the foot"
+
+[[rows]]
+designs = ["hptss6-brace"]
+data = "brace.csv"
+same = true

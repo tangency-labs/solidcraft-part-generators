@@ -1,0 +1,26 @@
+[[rows]]
+designs = ["spgcc-spring-washer"]
+data = "limits.csv"
+key = "{key}"
+[rows.values]
+d_dev = "mid(d_lower, d_upper)"
+h_dev = "mid(h_lower, h_upper)"
+n_dev = "mid(n_lower, n_upper)"
+cham = "C"
+
+# Row names: the kind of flange (FLAT for SPGMC and SPGMS, KNURLED for SPGRC and SPGRS) and the thread.
+[[rows]]
+designs = ["spgcc-tapped-spring-washer"]
+match = "(?:FLAT|KNURLED)-(?P<m>M[0-9]+)"
+data = "taps.csv"
+key = "{key}"
+find = "{m}"
+[rows.join.limits]
+data = "limits.csv"
+key = "{key}"
+find = "TAPPED"
+[rows.values]
+d_dev = "mid(limits.d_lower, limits.d_upper)"
+h_dev = "mid(limits.h_lower, limits.h_upper)"
+cham = "limits.C"
+tap_d = "drill"

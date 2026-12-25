@@ -1,0 +1,98 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "24ca6df6c5dcfe546fef8a53f44499402705c1d7"
+sources_hash = "sha256:bcf9a4265dac70a30fd56c91e9c9476e6a1fbca4392bdd9e2019ca5a7df5c00c"
+method = "Pages 2794, 2795, 2828 and 2829 rendered large and read, with a written list of every printed length and the feature its extension lines end at, before the generator was opened. That list was then compared by script with every cell of data/*.csv, and by reading with the four recipes, the reader, the checker and the row map. Bend radii measured again from the line art of the page. Not checked: nothing was built or measured in SolidCraft, no test, linter or gate was run, and no manufacturer CAD was compared."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2794 and 2828: 75, 155, 80 and 170 end at the short edges, 35 and 40 at the long edges, pitch 40 and 45 between hole axes, 2 or 4 of dia 9, 4-R2 at the outline corners. The place of the hole row across the width is not printed; named in not_guaranteed."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2794 and 2828: legs 85, 160, 180 and 200, leg widths 28, 78, 88 and 98, five chamfers at both free ends and the heel, not at the inner corner. Holes: HPTLS8 10 and 28 from each free end, 14 from the outer edge in the upright and 14 from the upper edge in the foot (the middle of 28); HPTLD8 19 and 40, HPTLD8-45 21.5 and 45, HPTLD8-50 24 and 50, both ways, from the free ends and the outer edges."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2794 and 2829 print the same plate: 150 on both edges, 36 at both ends, three C3 (not at the slanted edge), holes 18 from the edge, first hole 18 + 37.5 from the square corner and the next 76.5 further; no hole in the square corner."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2795: HPTBD8 round holes in the foot 25 from the outside face of the upright, slots in the upright 9 wide with arc centers 19.5 and 19.5 + 6 from the outside face of the foot, pitch 40 in both legs. HPTBDW8 has slots only, on both legs 20, 9, 31, 9 in line from the outside face of the other leg, pitch 40."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2794, 2795 and 2828 tables: T, mass, material, surface, screws and nuts of all 17 modeled part numbers compared by script, no difference; -SET is listed for each of them. T is 4.5 for HPTBD8 and 6 for HPTBDW8."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2795: no radius is printed. Measured again against the printed lengths of the side views and the slot lengths beside them: the smallest results are 2.47 outside and 1.22 inside, at the 6 of HPTBD8, so 2.4 and 1.2 are rounded down. Named as scaled in not_guaranteed."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "HPTSD8, HPTSD8-45 and HPTSD8-50 print the hole pitch for one direction only, HPTLN8 prints no place for the holes in the foot, HPTUL8, HPTWUL8 and their -45 forms print no end width. HPTSD8-50 prints 4 in the drawing and 3.2 in the table. Not listed in stainless steel: HPTLD8 in all sizes, HPTUL8, HPTWUL8, HPTBDW8. HPTTD8 and SHPTBD8 of p.2795 are named as not available."
+
+[[holes]]
+codes = 'S?HPTSS8(-45)?(-SET)?'
+holes = 2
+source = "S1"
+page = "2794"
+note = "two screw holes in line, 2-dia 9; p.2828 (S2) shows the -45 part with two as well"
+
+[[holes]]
+codes = 'S?HPTSSL8(-45)?(-SET)?'
+holes = 4
+source = "S1"
+page = "2794"
+note = "four screw holes in line, 4-dia 9; p.2828 (S2) shows the -45 part with four as well"
+
+[[holes]]
+codes = 'S?HPTLS8(-SET)?'
+holes = 4
+source = "S1"
+page = "2794"
+note = "two screw holes in each leg, none in the heel, 4-dia 9"
+
+[[holes]]
+codes = 'HPTLD8(-SET)?'
+holes = 8
+source = "S1"
+page = "2794"
+note = "four screw holes at the free end of each leg, 8-dia 9"
+
+[[holes]]
+codes = 'HPTLD8-(45|50)(-SET)?'
+holes = 8
+source = "S2"
+page = "2828"
+note = "four screw holes at the free end of each leg, 8-dia 9"
+
+[[holes]]
+codes = 'S?HPTCUL8(-SET)?'
+holes = 4
+source = "S1"
+page = "2794"
+note = "two screw holes along each straight edge, 4-dia 9"
+
+[[holes]]
+codes = 'HPTBD8(-SET)?'
+holes = 2
+source = "S1"
+page = "2795"
+note = "two round holes in the foot, 2-dia 9; the two openings of the upright are slots and not counted"
+
+[[holes]]
+codes = 'HPTBDW8(-SET)?'
+holes = 0
+source = "S1"
+page = "2795"
+note = "no round hole: four slots in each leg"

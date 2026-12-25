@@ -1,0 +1,59 @@
+# Every part number, plain and with the screw and nut set.
+HPTSS8
+HPTSS8-SET
+SHPTSS8
+SHPTSS8-SET
+HPTSSL8
+HPTSSL8-SET
+SHPTSSL8
+SHPTSSL8-SET
+HPTSS8-45
+HPTSS8-45-SET
+SHPTSS8-45
+SHPTSS8-45-SET
+HPTSSL8-45
+HPTSSL8-45-SET
+SHPTSSL8-45
+SHPTSSL8-45-SET
+HPTLS8
+HPTLS8-SET
+SHPTLS8
+SHPTLS8-SET
+HPTLD8
+HPTLD8-SET
+HPTLD8-45
+HPTLD8-45-SET
+HPTLD8-50
+HPTLD8-50-SET
+HPTCUL8
+HPTCUL8-SET
+SHPTCUL8
+SHPTCUL8-SET
+HPTBD8
+HPTBD8-SET
+HPTBDW8
+HPTBDW8-SET
+# Refused.
+!HPTSD8  # HPTSD8: the hole pitch across the plate is not printed (2019 US catalog p.2794), so the part is not made
+!SHPTSD8  # SHPTSD8: the hole pitch across the plate is not printed (2019 US catalog p.2794), so the part is not made
+!HPTSD8-45  # HPTSD8-45: the hole pitch across the plate is not printed (2019 US catalog p.2828), so the part is not made
+!SHPTSD8-45  # SHPTSD8-45: the hole pitch across the plate is not printed (2019 US catalog p.2828), so the part is not made
+!HPTSD8-50  # HPTSD8-50: the hole pitch across the plate is not printed (2019 US catalog p.2828), so the part is not made
+!HPTLN8  # HPTLN8: the places of the holes in the foot are not printed (2019 US catalog p.2794), so the part is not made
+!SHPTLN8  # SHPTLN8: the places of the holes in the foot are not printed (2019 US catalog p.2794), so the part is not made
+!SHPTLD8  # SHPTLD8: not listed in stainless steel (2019 US catalog p.2794); did you mean HPTLD8?
+!SHPTLD8-45  # SHPTLD8-45: not listed in stainless steel (2019 US catalog p.2828); did you mean HPTLD8-45?
+!SHPTLD8-50  # SHPTLD8-50: not listed in stainless steel (2019 US catalog p.2828); did you mean HPTLD8-50?
+!HPTUL8  # HPTUL8: the end widths beside the slanted edge are not printed (2019 US catalog p.2794), so the part is not made
+!SHPTUL8  # SHPTUL8: the end widths beside the slanted edge are not printed (2019 US catalog p.2794), so the part is not made
+!HPTWUL8  # HPTWUL8: the end widths beside the slanted edge are not printed (2019 US catalog p.2794), so the part is not made
+!SHPTWUL8  # SHPTWUL8: the end widths beside the slanted edge are not printed (2019 US catalog p.2794), so the part is not made
+!HPTUL8-45  # HPTUL8-45: the end widths beside the slanted edge are not printed (2019 US catalog p.2829), so the part is not made
+!HPTWUL8-45  # HPTWUL8-45: the end widths beside the slanted edge are not printed (2019 US catalog p.2829), so the part is not made
+!SHPTBDW8  # SHPTBDW8: not listed in stainless steel (2019 US catalog p.2795); did you mean HPTBDW8?
+!HPTSS8SET  # HPTSS8SET: did you mean HPTSS8-SET?
+!HPTBD8-S-ET  # HPTBD8-S-ET: did you mean HPTBD8-SET?
+!HPTLD850  # HPTLD850: did you mean HPTLD8-50?
+!HPTSS845-SET  # HPTSS845-SET: did you mean HPTSS8-45-SET?
+!HPTLS8-SST  # HPTLS8-SST: SST is not a printed alteration; printed: SET (2019 US catalog p.2794)
+!HPTBDW8-C  # HPTBDW8-C: C is not a printed alteration; printed: SET (2019 US catalog p.2795)

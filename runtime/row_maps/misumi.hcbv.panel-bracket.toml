@@ -1,0 +1,30 @@
+# One row per printed part number; a parameter has the name of its data column. L, CTW45 and MH come from the code reader.
+[[rows]]
+designs = ["hcbv-bent"]
+data = "bent.csv"
+same = true
+[rows.join.bends]
+data = "bends.csv"
+key = "{key}"
+find = "{row}"
+[rows.values]
+bend_ro = "bends.bend_ro"
+bend_ri = "bends.bend_ri"
+[rows.blank]
+bend_ro = "No. 5 is drawn sharp outside"
+hole_d = "only No. 5 has round holes in the foot"
+hole_side = "only No. 5 has round holes in the foot"
+hole_pitch = "only No. 5 has round holes in the foot"
+slot_w = "No. 5 has no slots"
+slot_long = "No. 5 has no slots"
+slot_less = "No. 5 has no slots"
+
+[[rows]]
+designs = ["hcbv-angle"]
+data = "angle.csv"
+same = true
+
+[[rows]]
+designs = ["hcbv-long"]
+data = "long.csv"
+same = true

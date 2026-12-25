@@ -1,0 +1,55 @@
+== HBLPL8-8080-DC12
+PASS      one closed body                                              spec         1  got          1           [S3 2019 US p.2788]
+PASS      end face, -X                                                 spec       -70  got   -70.0000  +-0.005  [S3 2019 US p.2788]
+PASS      end face, +X                                                 spec        70  got    70.0000  +-0.005  [S3 2019 US p.2788]
+PASS      side face, -Y                                                spec       -40  got   -40.0000  +-0.005  [S3 2019 US p.2788]
+PASS      side face, +Y                                                spec        40  got    40.0000  +-0.005  [S3 2019 US p.2788]
+PASS      back, -Z                                                     spec         0  got     0.0000  +-0.005  [S3 2019 US p.2788]
+PASS      front, +Z                                                    spec        16  got    16.0000  +-0.005  [S3 2019 US p.2788]
+PASS      C1 on the corner edges +X+Y and -X-Y                         spec       yes  got        yes           [S3 2019 US p.2788]
+PASS      C1 on the corner edges +X-Y and -X+Y                         spec       yes  got        yes           [S3 2019 US p.2788]
+PASS      Z1 at (-20, -20), 50 from the end: a counterbored hole       spec       yes  got        yes           [S3 2019 US p.2788]
+PASS      Z1 at (-20, -20), 50 from the end: counterbore in the front  spec         1  got          1           [S3 2019 US p.2788]
+PASS      Z1 at (-20, -20), 50 from the end: hole diameter             spec         9  got     9.0000  +-0.005  [S3 2019 US p.2788]
+PASS      Z1 at (-20, -20), 50 from the end: counterbore diameter      spec        14  got    14.0000  +-0.005  [S3 2019 US p.2788]
+PASS      Z1 at (-20, -20), 50 from the end: counterbore depth         spec         9  got     9.0000  +-0.005  [S3 2019 US p.2788]
+PASS      Z1 at (-20, 20), 50 from the end: a counterbored hole        spec       yes  got        yes           [S3 2019 US p.2788]
+PASS      Z1 at (-20, 20), 50 from the end: counterbore in the front   spec         1  got          1           [S3 2019 US p.2788]
+PASS      Z1 at (-20, 20), 50 from the end: hole diameter              spec         9  got     9.0000  +-0.005  [S3 2019 US p.2788]
+PASS      Z1 at (-20, 20), 50 from the end: counterbore diameter       spec        14  got    14.0000  +-0.005  [S3 2019 US p.2788]
+PASS      Z1 at (-20, 20), 50 from the end: counterbore depth          spec         9  got     9.0000  +-0.005  [S3 2019 US p.2788]
+PASS      Z1 at (20, -20), 50 from the end: a counterbored hole        spec       yes  got        yes           [S3 2019 US p.2788]
+PASS      Z1 at (20, -20), 50 from the end: counterbore in the front   spec         1  got          1           [S3 2019 US p.2788]
+PASS      Z1 at (20, -20), 50 from the end: hole diameter              spec         9  got     9.0000  +-0.005  [S3 2019 US p.2788]
+PASS      Z1 at (20, -20), 50 from the end: counterbore diameter       spec        14  got    14.0000  +-0.005  [S3 2019 US p.2788]
+PASS      Z1 at (20, -20), 50 from the end: counterbore depth          spec         9  got     9.0000  +-0.005  [S3 2019 US p.2788]
+PASS      Z1 at (20, 20), 50 from the end: a counterbored hole         spec       yes  got        yes           [S3 2019 US p.2788]
+PASS      Z1 at (20, 20), 50 from the end: counterbore in the front    spec         1  got          1           [S3 2019 US p.2788]
+PASS      Z1 at (20, 20), 50 from the end: hole diameter               spec         9  got     9.0000  +-0.005  [S3 2019 US p.2788]
+PASS      Z1 at (20, 20), 50 from the end: counterbore diameter        spec        14  got    14.0000  +-0.005  [S3 2019 US p.2788]
+PASS      Z1 at (20, 20), 50 from the end: counterbore depth           spec         9  got     9.0000  +-0.005  [S3 2019 US p.2788]
+PASS      Z2 at (-55, -20), 15 from the end: a counterbored hole       spec       yes  got        yes           [S3 2019 US p.2788]
+PASS      Z2 at (-55, -20), 15 from the end: counterbore in the back   spec        -1  got         -1           [S3 2019 US p.2788]
+GAP       Z2 at (-55, -20), 15 from the end: hole diameter             spec         9  got     9.0000           [S3 2019 US p.2788] DECLARED GAP: scaled from the drawing, not printed; never checked
+GAP       Z2 at (-55, -20), 15 from the end: counterbore diameter      spec        14  got    14.0000           [S3 2019 US p.2788] DECLARED GAP: scaled from the drawing, not printed; never checked
+GAP       Z2 at (-55, -20), 15 from the end: counterbore depth         spec         9  got     9.0000           [S3 2019 US p.2788] DECLARED GAP: scaled from the drawing, not printed; never checked
+PASS      Z2 at (-55, 20), 15 from the end: a counterbored hole        spec       yes  got        yes           [S3 2019 US p.2788]
+PASS      Z2 at (-55, 20), 15 from the end: counterbore in the back    spec        -1  got         -1           [S3 2019 US p.2788]
+GAP       Z2 at (-55, 20), 15 from the end: hole diameter              spec         9  got     9.0000           [S3 2019 US p.2788] DECLARED GAP: scaled from the drawing, not printed; never checked
+GAP       Z2 at (-55, 20), 15 from the end: counterbore diameter       spec        14  got    14.0000           [S3 2019 US p.2788] DECLARED GAP: scaled from the drawing, not printed; never checked
+GAP       Z2 at (-55, 20), 15 from the end: counterbore depth          spec         9  got     9.0000           [S3 2019 US p.2788] DECLARED GAP: scaled from the drawing, not printed; never checked
+PASS      Z2 at (55, -20), 15 from the end: a counterbored hole        spec       yes  got        yes           [S3 2019 US p.2788]
+PASS      Z2 at (55, -20), 15 from the end: counterbore in the back    spec        -1  got         -1           [S3 2019 US p.2788]
+GAP       Z2 at (55, -20), 15 from the end: hole diameter              spec         9  got     9.0000           [S3 2019 US p.2788] DECLARED GAP: scaled from the drawing, not printed; never checked
+GAP       Z2 at (55, -20), 15 from the end: counterbore diameter       spec        14  got    14.0000           [S3 2019 US p.2788] DECLARED GAP: scaled from the drawing, not printed; never checked
+GAP       Z2 at (55, -20), 15 from the end: counterbore depth          spec         9  got     9.0000           [S3 2019 US p.2788] DECLARED GAP: scaled from the drawing, not printed; never checked
+PASS      Z2 at (55, 20), 15 from the end: a counterbored hole         spec       yes  got        yes           [S3 2019 US p.2788]
+PASS      Z2 at (55, 20), 15 from the end: counterbore in the back     spec        -1  got         -1           [S3 2019 US p.2788]
+GAP       Z2 at (55, 20), 15 from the end: hole diameter               spec         9  got     9.0000           [S3 2019 US p.2788] DECLARED GAP: scaled from the drawing, not printed; never checked
+GAP       Z2 at (55, 20), 15 from the end: counterbore diameter        spec        14  got    14.0000           [S3 2019 US p.2788] DECLARED GAP: scaled from the drawing, not printed; never checked
+GAP       Z2 at (55, 20), 15 from the end: counterbore depth           spec         9  got     9.0000           [S3 2019 US p.2788] DECLARED GAP: scaled from the drawing, not printed; never checked
+PASS      DC center hole, diameter                                     spec        12  got    12.0000  +-0.005  [S3 2019 US p.2788]
+PASS      no other round face                                          spec        17  got         17           [S3 2019 US p.2788]
+GAP       mass                                                         spec    1240 g  got          -           [S3 2019 US p.2788] the page gives no density; never checked
+PASS      number of holes, counted on the page                         spec         9  got          9           [S3 p.2788] eight counterbored holes and the added DC through hole
+40/40 passed, 13 declared gaps (GAP rows: shown, not counted)

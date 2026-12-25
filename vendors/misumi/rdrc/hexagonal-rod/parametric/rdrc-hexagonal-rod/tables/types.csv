@@ -1,0 +1,6 @@
+key,kind,material,surface,page,sizes,form,example
+RDRC,selectable,1045 carbon steel or equivalent,none printed,2496,6|7|8|10|12|13|14|17|19|24|27|30|32,RDRC<B>-<L>,RDRC32-100
+RDRF,selectable,303 stainless steel,none printed,2496,6|7|8|10|12|13|14|17|19|24|27|30|32,RDRF<B>-<L>,RDRF32-100
+RDRS,selectable,304 stainless steel,none printed,2496,6|7|8|10|12|13|14|17|19|24|27|30|32,RDRS<B>-<L>,RDRS32-100
+RDRG,selectable,C 36000 brass,none printed,2496,6|7|8|10|12|13|14|17|19|24|27|30|32,RDRG<B>-<L>,RDRG32-100
+RDRA,selectable,2011 aluminum alloy,none printed,2496,6|7|8|10|12|13|14|17|19|24|27|30|32,RDRA<B>-<L>,RDRA32-100

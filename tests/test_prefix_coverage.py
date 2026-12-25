@@ -175,6 +175,34 @@ def drawn_prefixes(generator, prefixes):
         # The forms p.2830 does not list are read only so that they reach their refusal, which names the listed part.
         return prefixes - set(generator.module('catalogue').REFUSED)
 
+    if generator.id == 'misumi.hntl.long-nut':
+        # The bars without a printed flange height, the 8 types with two printed sections and SHNTALF6 are read only to be refused.
+        return prefixes - set(generator.module('catalogue').REFUSED)
+
+    if generator.id == 'misumi.hblss8.bracket':
+        # HBLSD8-P, HBLPL8-9090 and the plates without an extrusion number are read only to be refused.
+        return prefixes - set(generator.module('catalogue').REFUSED)
+
+    if generator.id in ('misumi.hftank.anchor-stand', 'misumi.hflank.anchor-stand'):
+        # The stands without an extrusion number are read only to be refused.
+        return prefixes - set(generator.module('catalogue').REFUSED)
+
+    if generator.id == 'misumi.lcsa.post-holder':
+        # LCSB is read only to be refused with its present name, LCSBN.
+        return prefixes - set(generator.module('catalogue').REFUSED)
+
+    if generator.id == 'misumi.hfafst.slider':
+        # The counterbored sliders are read only to be refused.
+        return prefixes - set(generator.module('catalogue').REFUSED)
+
+    if generator.id == 'misumi.hcbv.panel-bracket':
+        # The brackets with a size pp.2899 and 2900 do not print, and the misprinted HCBAL5, are read only to be refused.
+        return prefixes - set(generator.module('catalogue').REFUSED)
+
+    if generator.id in ('misumi.hptss6.sheet-bracket', 'misumi.hptss8.sheet-bracket'):
+        # The parts with a size pp.2754 and 2794 do not print and the stainless forms they do not list are read only to be refused.
+        return prefixes - set(generator.module('catalogue').REFUSED)
+
     if generator.id == 'misumi.hsca.slot-cover':
         # The seal and protection covers and the panel clamps of the same pages are read only so that they reach their "not modeled" refusal.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)

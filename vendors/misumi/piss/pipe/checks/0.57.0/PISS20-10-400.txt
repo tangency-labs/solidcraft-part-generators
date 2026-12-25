@@ -1,0 +1,25 @@
+== PISS20-10-400
+PASS      one closed body                                    spec         1  got          1           [S1 2019 US p.2497]
+PASS      from X                                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.2497]
+PASS      to X                                               spec       400  got   400.0000  +-0.005  [S1 2019 US p.2497]
+PASS      from Y                                             spec    -9.925  got    -9.9250  +-0.005  [S1 2019 US p.2497]
+PASS      to Y                                               spec     9.925  got     9.9250  +-0.005  [S1 2019 US p.2497]
+PASS      from Z                                             spec    -9.925  got    -9.9250  +-0.005  [S1 2019 US p.2497]
+PASS      to Z                                               spec     9.925  got     9.9250  +-0.005  [S1 2019 US p.2497]
+PASS      circular edges of the outline                      spec         4  got          4           [S1 2019 US p.2497]
+PASS      left end, bore: x                                  spec         0  got     0.0000  +-0.005  [S1 2019 US p.2497]
+PASS      left end, bore: radius                             spec       5.1  got     5.1000  +-0.005  [S1 2019 US p.2497]
+PASS      left end, outside: x                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.2497]
+PASS      left end, outside: radius                          spec     9.925  got     9.9250  +-0.005  [S1 2019 US p.2497]
+PASS      right end, bore: x                                 spec       400  got   400.0000  +-0.005  [S1 2019 US p.2497]
+PASS      right end, bore: radius                            spec       5.1  got     5.1000  +-0.005  [S1 2019 US p.2497]
+PASS      right end, outside: x                              spec       400  got   400.0000  +-0.005  [S1 2019 US p.2497]
+PASS      right end, outside: radius                         spec     9.925  got     9.9250  +-0.005  [S1 2019 US p.2497]
+PASS      L end face to end face                             spec       400  got   400.0000  +-0.005  [S1 2019 US p.2497]
+PASS      D outside, middle of the printed limits -0.1/-0.2  spec     19.85  got    19.8500  +-0.005  [S1 2019 US p.2497]
+PASS      V bore, middle of the printed limits +0.1/+0.3     spec      10.2  got    10.2000  +-0.005  [S1 2019 US p.2497]
+GAP       edges, C0.5 or less                                spec not checked  got          -           [S1 2019 US p.2497] no size printed, only a limit; drawn sharp
+PASS      volume from the printed letters                    spec  9.11e+04  got 91100.6892  +-1.82201 [S1 2019 US p.2497] mm3
+GAP       material, surface treatment and roughness          spec not checked  got          -           [S1 2019 US p.2497] stated on the page, not geometry
+PASS      number of holes, counted on the page               spec         1  got          1           [S1 p.2497] one bore V from end to end; tapped ends (MC, WMC) are refused, and they would not add a hole
+21/21 passed, 2 declared gaps (GAP rows: shown, not counted)

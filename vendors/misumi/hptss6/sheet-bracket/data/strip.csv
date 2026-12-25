@@ -1,0 +1,5 @@
+key,plate_t,length,width,corner_r,hole_d,pitch,holes,source,page,status
+HPTSS6,3.2,55,25,2,7,30,2,S1,2754,labelled
+SHPTSS6,3,55,25,2,7,30,2,S1,2754,labelled
+HPTSSL6,3.2,115,25,2,7,30,4,S1,2754,labelled
+SHPTSSL6,3,115,25,2,7,30,4,S1,2754,labelled

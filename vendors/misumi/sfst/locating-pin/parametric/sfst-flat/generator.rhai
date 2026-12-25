@@ -28,8 +28,17 @@ fn written(value, places) {             // 1250 with 2 places is 12.50
     let cut = text.len() - places;
     text.sub_string(0, cut) + "." + text.sub_string(cut)
 }
-fn num(name, key, col) { table(name, key, col).to_int() }
-fn real(name, key, col) { table(name, key, col).to_float() }
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
+fn num(tbl, key, column) { parse_float(cell(tbl, key, column)) }
 fn said(code, why, page) {
     let text = code + ": " + why;
     text += " (2019 US catalog p." + page;
@@ -114,10 +123,10 @@ fn picked(code, read) {                 // the L selectable types: D and L from 
 }
 // The tip length E against its printed range: size in hundredths of a millimeter, length in tenths.
 fn tip_problem(code, group, read, of, size, length) {
-    let step = num("ranges", group, "E_step");
+    let step = num("ranges", group, "E_step").to_int();
     let grid = written(step, 1);
-    let low = num("ranges", group, "E_min");
-    let high = num("ranges", group, "E_max");
+    let low = num("ranges", group, "E_min").to_int();
+    let high = num("ranges", group, "E_max").to_int();
     if size / 10 < high { high = size / 10; }
     if length - 10 < high { high = length - 10; }
     high = high - high % step;
@@ -136,17 +145,17 @@ fn problem(typ, rest, read) {
     if group == "selectable" { return picked(code, read); }
     let places = places_of(group);
     let size = units(read[1], places);
-    let low = num("types", typ, "D_min");
-    let high = num("ranges", group, "D_max");
+    let low = num("types", typ, "D_min").to_int();
+    let high = num("ranges", group, "D_max").to_int();
     let of = " for " + typ;
     let grid = written(1, places);      // 0.1 or 0.01
     if size < low || size > high { return said(code, outside("D", read[1], of, low, high, places, grid), "1617"); }
     if places == 1 { size *= 10; }      // hundredths of a millimeter from here on
     of = " for D " + read[1];
-    let step = num("ranges", group, "L_step");
+    let step = num("ranges", group, "L_step").to_int();
     grid = written(step, 1);
-    low = num("ranges", group, "L_min");
-    high = num("ranges", group, "L_max");
+    low = num("ranges", group, "L_min").to_int();
+    high = num("ranges", group, "L_max").to_int();
     let length = units(read[2], 1);
     if length < low || length > high || length % step != 0 {
         return said(code, outside("L", read[2], of, low, high, 1, grid), "1617");
@@ -204,18 +213,18 @@ fn resolve(fields) {
     }
     let pin_d = size.to_float() / 10.0;
     if places == 2 { pin_d = size.to_float() / 100.0; }
-    let cham = real("chamfers", "C0.1", "C");
+    let cham = num("chamfers", "C0.1", "C");
     let tip_e = cham;                   // the flat tip: C0.1
     let tip_d = pin_d - 2.0 * cham;
     if table("types", typ, "tip") == "tapered" {
         let depth = 0;
-        if group == "selectable" { depth = num("selectable", plain(size), "E"); }
+        if group == "selectable" { depth = num("selectable", plain(size), "E").to_int(); }
         else {
             depth = units(read[3], 1);
             order += "-E" + written(depth, 1);
         }
         tip_e = depth.to_float() / 10.0;
-        let slope = real("drawing", "tan", "value");
+        let slope = num("drawing", "tan", "value");
         tip_d = pin_d - 2.0 * tip_e * slope;
     }
     let row = "C0.1";
