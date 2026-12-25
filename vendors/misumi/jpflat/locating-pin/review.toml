@@ -2,14 +2,14 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
-sources_hash = "sha256:d13dff9b5299f8c955bc17013cffcca63991d07bd85a013d43f9647d95af10a1"
-method = "Pages 1586 and 1587 rendered large and every printed letter written down with the feature its extension lines end at, and the holes counted, before the generator was opened. Every size of the three tables compared by script with that reading, types, dashes and alterations by eye with the page and its text; letters followed by eye through the code reader into the recipe. Not checked: nothing was built or run, so no solid, no hole list, no code reader and no spec check was seen working; the tap drills are not printed; the price list the page points to for combinations was not seen. Later pass: row 1 read again on the page after the generator was corrected. Nothing was built, run or measured in SolidCraft in this pass."
+commit = "77869bae2073e4112994deb40a0223a7fa97c821"
+sources_hash = "sha256:5e8626d4c978a71c051a8272e0313ab81ae7020091a6c705a4a7ccce4f022320"
+method = "Pages 1586 and 1587 rendered large and every printed letter written down with the feature its extension lines end at, and the holes counted, before the generator was opened. Every size of the three tables compared by script with that reading, types, dashes and alterations by eye with the page and its text; letters followed by eye through the code reader into the recipe. Not checked: nothing was built or run, so no solid, no hole list, no code reader and no spec check was seen working; the tap drills are not printed; the price list the page points to for combinations was not seen. Later pass: row 1 read again on the page after the generator was corrected. Nothing was built, run or measured in SolidCraft in this pass. Last pass: the title and the material table of 1586 rendered and read again for row 1 after the correction; the PDF has the sha256 of sources.toml. Nothing was built or run."
 
 [[row]]
 id = 1
-verdict = "disagree"
-note = "1586: all 12 types, materials and surface treatments agree. The hardness of GJP and GFP is complete now. Still wrong: the page prints Plating Hardness 750 HV min. for the 304 types with hard chrome too, and data/types.csv line 6 (HJP) and line 12 (HFP) say plating 750 HV without min. No size depends on it. 1586 prints SKS3 for BJP and BFP, the tables on 1587 call the same number (3) O1 tool steel; the data has SKS3. sources.toml line 10 has the page title right now, Locating Pins (Large Flat Head), but still adds press fit, which pages 1586 and 1587 do not print."
+verdict = "corrected"
+note = "1586: all 12 types, materials, surface treatments and hardnesses agree. Corrected: the page prints Plating Hardness 750 HV min. for material (5), 304 stainless with hard chrome, and data/types.csv says plating 750 HV min. for HJP and HFP now, as it does for GJP and GFP; sources.toml has the page title as printed, Locating Pins (Large Flat Head), without press fit. No size depends on either. 1586 prints SKS3 for BJP and BFP, the tables on 1587 call the same number (3) O1 tool steel; the data has SKS3."
 
 [[row]]
 id = 2
