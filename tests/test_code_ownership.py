@@ -52,6 +52,12 @@ EXPECTED_CLASHES = {
        for code in ("MSTNM6-150", "MSTNM25-450", "MSTNM30-60", "MSTAM15-350", "MSTAM25-50", "MSTAM40-500", "MSTNM8-116-MN",
                     "MSTAM10-139-MN", "MSTNM20-223-MN", "MSTAM30-252-MN", "MSTNM50-351-MN", "MSTNM10-35-MTC3", "MSTNM12-35-MTC4",
                     "MSTNM15-40-MTC4", "MSTNM30-67-MTC12", "MSTNM35-500-MTC12", "MSTNM40-80-MTC10")},
+    **{("misumi.wta.tapped-washer", code, "vendors/misumi/wfspring/round-wire-spring/parametric/wfspring-coil"):
+       "WT is a round wire spring type and a text field also takes letters, so the template reads this washer code; its reader always refuses it."
+       for code in ("WTAB10-2-3", "WTAM10-3-5", "WTAS10-4-8", "WTAB10-5-10", "WTAM12-4-5", "WTAS12-5-8", "WTAB12-6-10", "WTAM12-4-15",
+                    "WTAS16-5-5", "WTAB16-6-8", "WTAM16-8-10", "WTAS16-5-15", "WTAB20-6-8", "WTAM20-8-10", "WTAS20-10-15",
+                    "WTAB20-6-20", "WTAM30-8-10", "WTAS30-10-15", "WTAB30-12-20", "WTAM40-10-10", "WTAS40-12-15", "WTAB40-16-20",
+                    "WTAM50-16-15", "WTAS50-20-20", "WTAB60-16-15", "WTAM60-20-20", "WTAB12-6-5")},
 }
 
 

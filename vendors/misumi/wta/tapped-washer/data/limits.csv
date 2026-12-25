@@ -1,0 +1,4 @@
+key,value,meaning,source,page,status
+wall_min,2,"(D - M)/2, the least wall of the fully configurable types",S1,2318,published
+wsc_over_m,4,WSC is at least M + 4,S1,2318,published
+wsc_d_over,8,WSC is not offered for D 6 to 8,S1,2318,published

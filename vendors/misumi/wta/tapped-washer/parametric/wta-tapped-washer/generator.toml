@@ -1,0 +1,168 @@
+format = "solidcraft-generator/2"
+id = "wta-tapped-washer"
+name = "MISUMI tapped metal washers"
+license = "CC0-1.0"
+model = "wta-tapped-washer.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["WTAB", "WTAM", "WTAS", "TWTAB", "TWTAM", "TWTAS", "FWTAC", "FWTAB", "FWTAM", "FWTAA", "FWTAAB", "FWTAS"] }
+rest = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."M2"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M2-WSC"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M2.6"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M2.6-WSC"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M3"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M3-WSC"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M4"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M4-WSC"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M5"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M5-WSC"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M6"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M6-WSC"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M8"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M8-WSC"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M10"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M10-WSC"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M12"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M12-WSC"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M16"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M16-WSC"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M20"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M20-WSC"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M24"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M24-WSC"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M30"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"
+
+[rows."M30-WSC"]
+source = "S1"
+page = "2019 US p.2318"
+status = "needs_review"
+note = "Thread size; D, T and WSC come from the code, the tap drill is approximate"

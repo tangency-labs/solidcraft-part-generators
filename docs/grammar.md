@@ -1553,3 +1553,16 @@ Source: MISUMI FA catalog 2019 US, pp.2316-2317.
 | D | 10 to 20 in 0.5 steps, 21 to 100 in 1 mm steps; the FWZS types up to 60 | p.2317 |
 | V, P, H, T | 5 to 90, 3 to 88, 1 to 48, 3 to 50 in 0.5 steps, inside the printed wall conditions | p.2317 |
 | TKC | T +-0.01; the standard FWZA types except FWZAAB, up to D 60 for FWZAA, FWZAS and FWZASH | p.2317 |
+
+## misumi.wta.tapped-washer
+
+`{type}{D}-{M}-{T}` or `{type}-D{D}-M{M}-T{T}[-WSC{width}]`, for example `WTAB12-6-5` or `FWTAS-D15-M6-T15-WSC10`. Source: MISUMI FA catalog 2019 US, p.2318.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, fixed T | WTAB, WTAM, WTAS: D 10 to 60 with the M and T of its row | p.2318 |
+| type, T configurable | TWTAB, TWTAM, TWTAS: D 6 to 30 with the M of its row, T 3 (from D 12: 3.5) to 20 in 0.5 steps, at most M x 5 for M 2 | p.2318 |
+| type, all configurable | FWTAC, FWTAB, FWTAM, FWTAA, FWTAAB, FWTAS | p.2318 |
+| D | 6 to 20 in 0.5 steps, 21 to 100 in 1 mm steps, at least M + 4 | p.2318 |
+| M, T | 2, 2.6, 3 to 30, each with its own range of T, 3 to 50 in 0.5 steps | p.2318 |
+| WSC | two flats, whole mm from M + 4 to under D; D above 8, all configurable only | p.2318 |

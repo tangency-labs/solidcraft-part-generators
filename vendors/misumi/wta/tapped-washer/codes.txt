@@ -1,0 +1,123 @@
+# Fixed T: every D with every listed M and every listed T, the types take turns.
+WTAB10-2-3
+WTAM10-3-5
+WTAS10-4-8
+WTAB10-5-10
+WTAM12-4-5
+WTAS12-5-8
+WTAB12-6-10
+WTAM12-4-15
+WTAS16-5-5
+WTAB16-6-8
+WTAM16-8-10
+WTAS16-5-15
+WTAB20-6-8
+WTAM20-8-10
+WTAS20-10-15
+WTAB20-6-20
+WTAM30-8-10
+WTAS30-10-15
+WTAB30-12-20
+WTAM40-10-10
+WTAS40-12-15
+WTAB40-16-20
+WTAM50-16-15
+WTAS50-20-20
+WTAB60-16-15
+WTAM60-20-20
+# Configurable T: every D at the ends of its range.
+TWTAB6-2-3
+TWTAM6-4-20
+TWTAS6-3-9.5
+TWTAB8-2-3
+TWTAM8-4-20
+TWTAS8-3-9.5
+TWTAB10-2-3
+TWTAM10-5-20
+TWTAS10-3-9.5
+TWTAB12-4-3.5
+TWTAM12-6-20
+TWTAS12-5-9.5
+TWTAB16-5-3.5
+TWTAM16-8-20
+TWTAS16-6-9.5
+TWTAB20-6-3.5
+TWTAM20-10-20
+TWTAS20-8-9.5
+TWTAB30-8-3.5
+TWTAM30-12-20
+TWTAS30-10-9.5
+# Every dimension configurable: each M with its thinnest wall and its longest T, then with the narrowest WSC.
+FWTAC-D6-M2-T3
+FWTAB-D12.5-M2-T10
+FWTAM-D9-M2-T3.5-WSC6
+FWTAA-D7-M2.6-T3
+FWTAAB-D33-M2.6-T13
+FWTAS-D9-M2.6-T3.5-WSC7
+FWTAC-D7-M3-T3
+FWTAB-D100-M3-T24
+FWTAM-D9-M3-T3.5-WSC7
+FWTAA-D8-M4-T3
+FWTAAB-D12.5-M4-T32
+FWTAS-D10-M4-T3.5-WSC8
+FWTAC-D9-M5-T3
+FWTAB-D33-M5-T40
+FWTAM-D11-M5-T3.5-WSC9
+FWTAA-D10-M6-T3
+FWTAAB-D100-M6-T48
+FWTAS-D12-M6-T3.5-WSC10
+FWTAC-D12-M8-T4
+FWTAB-D94-M8-T50
+FWTAM-D14-M8-T4.5-WSC12
+FWTAA-D14-M10-T5
+FWTAAB-D93-M10-T50
+FWTAS-D16-M10-T5.5-WSC14
+FWTAC-D16-M12-T6
+FWTAB-D92-M12-T50
+FWTAM-D18-M12-T6.5-WSC16
+FWTAA-D20-M16-T6
+FWTAAB-D91-M16-T50
+FWTAS-D22-M16-T6.5-WSC20
+FWTAC-D24-M20-T8
+FWTAB-D90-M20-T50
+FWTAM-D26-M20-T8.5-WSC24
+FWTAA-D28-M24-T10
+FWTAAB-D89-M24-T50
+FWTAS-D30-M24-T10.5-WSC28
+FWTAC-D34-M30-T12
+FWTAB-D88-M30-T50
+FWTAM-D36-M30-T12.5-WSC34
+# The part number examples of the page.
+WTAB12-6-5
+TWTAB12-6-5.5
+FWTAM-D20-M5-T4.5
+FWTAS-D15-M6-T15-WSC10
+FWTAC-D8.5-M2-T5-WSC8
+# Refused, with the reason both readers give.
+!WTAB15-6-5  # WTAB15-6-5: D 15 is not listed (2019 US catalog p.2318); listed: 10, 12, 16, 20, 30, 40, 50, 60
+!WTAB12-3-5  # WTAB12-3-5: M 3 is not listed for D 12 (2019 US catalog p.2318); listed: 4, 5, 6
+!WTAB12-6-3  # WTAB12-6-3: T 3 is not listed for D 12 (2019 US catalog p.2318); listed: 5, 8, 10, 15
+!WTAB12-6-5-WSC10  # WTAB12-6-5-WSC10: WSC is only for the types with every dimension configurable (2019 US catalog p.2318)
+!TWTAB40-10-10  # TWTAB40-10-10: D 40 is not listed (2019 US catalog p.2318); listed: 6, 8, 10, 12, 16, 20, 30
+!TWTAB12-6-3  # TWTAB12-6-3: T 3 is not listed for D 12 (2019 US catalog p.2318); listed: 3.5 to 20 in 0.5 mm steps
+!TWTAB12-6-5.25  # TWTAB12-6-5.25: T 5.25 is not listed for D 12 (2019 US catalog p.2318); listed: 3.5 to 20 in 0.5 mm steps
+!TWTAB10-2-10.5  # TWTAB10-2-10.5: T must be at most M x 5, 10 mm (2019 US catalog p.2318)
+!FWTAC-D5.5-M2-T5  # FWTAC-D5.5-M2-T5: D 5.5 is not listed (2019 US catalog p.2318); listed: 6 to 20 in 0.5 mm steps, 21 to 100 in 1 mm steps
+!FWTAC-D20.5-M5-T5  # FWTAC-D20.5-M5-T5: D 20.5 is not listed (2019 US catalog p.2318); listed: 6 to 20 in 0.5 mm steps, 21 to 100 in 1 mm steps
+!FWTAC-D20-M7-T5  # FWTAC-D20-M7-T5: M 7 is not listed (2019 US catalog p.2318); listed: 2, 2.6, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 30
+!FWTAC-D8.5-M5-T5  # FWTAC-D8.5-M5-T5: the wall (D - M)/2 must be 2 mm or more (2019 US catalog p.2318); M 5 takes D from 9
+!FWTAC-D20-M2-T10.5  # FWTAC-D20-M2-T10.5: T 10.5 is not listed for M 2 (2019 US catalog p.2318); listed: 3 to 10 in 0.5 mm steps
+!FWTAC-D20-M16-T5.5  # FWTAC-D20-M16-T5.5: T 5.5 is not listed for M 16 (2019 US catalog p.2318); listed: 6 to 50 in 0.5 mm steps
+!FWTAC-D20-M5-T50  # FWTAC-D20-M5-T50: T 50 is not listed for M 5 (2019 US catalog p.2318); listed: 3 to 40 in 0.5 mm steps
+!FWTAC-D33-M30-T12  # FWTAC-D33-M30-T12: the wall (D - M)/2 must be 2 mm or more (2019 US catalog p.2318); M 30 takes D from 34
+!FWTAC-D8-M2-T5-WSC7  # FWTAC-D8-M2-T5-WSC7: WSC is not offered for D 6 to 8 (2019 US catalog p.2318)
+!FWTAC-D15-M6-T15-WSC9  # FWTAC-D15-M6-T15-WSC9: WSC must be a whole number, M + 4 = 10 or more and under D 15 (2019 US catalog p.2318)
+!FWTAC-D15-M6-T15-WSC15  # FWTAC-D15-M6-T15-WSC15: WSC must be a whole number, M + 4 = 10 or more and under D 15 (2019 US catalog p.2318)
+!FWTAC-D15-M6-T15-WSC10.5  # FWTAC-D15-M6-T15-WSC10.5: WSC must be a whole number, M + 4 = 10 or more and under D 15 (2019 US catalog p.2318)
+!FWTAC-D15-M6-T15-WSC  # FWTAC-D15-M6-T15-WSC: WSC is written with its width, as in WSC10 (2019 US catalog p.2318)
+!FWTAC-D15-M6-T15-SC10  # FWTAC-D15-M6-T15-SC10: the alteration SC10 is not printed (2019 US catalog p.2318); printed: WSC
+!FWTAC-D15-M6-T15-WSC10-WSC12  # FWTAC-D15-M6-T15-WSC10-WSC12: the alteration WSC10-WSC12 is not printed (2019 US catalog p.2318); printed: WSC
+!WTAB1265  # `WTAB1265` is not a MISUMI tapped washer ordering code; written as in WTAB12-6-5
+!FWTAC-D15-M6T15  # FWTAC-D15-M6T15: did you mean FWTAC-D15-M6-T15?
+!WTAB12-6  # `WTAB12-6` is not a MISUMI tapped washer ordering code; written as in WTAB12-6-5
+!FWTAC-15-6-15  # `FWTAC-15-6-15` is not a MISUMI tapped washer ordering code; written as in FWTAM-D20-M5-T4.5
