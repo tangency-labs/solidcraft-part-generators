@@ -62,10 +62,10 @@ def down(value):
     return math.floor(value * 10 + 1e-6) / 10
 
 
-def scaled(view, name, printed, columns):
+def scaled(view, name, printed, columns, drawn={}):
     """`name` read from the view against every printed length of the same direction: the smallest result, rounded down to 0.1 mm."""
     point = lambda key: FIGURE[f"{view}_{key}"]["value"]
-    return down(min(point(name) / point(c) * printed[c] for c in columns))
+    return down(min(point(name) / drawn.get(c, point(c)) * printed[c] for c in columns))
 
 
 def _limits(family, b):
@@ -95,8 +95,9 @@ def _values(family, key):
 def _rescale(family, v):
     """The rest position types have an S of their own, and the coarse ones an L5 in place of L2: the sizes along the axis follow the smallest scale."""
     f, own = FAMILIES[family], ("s", "l5") if family == "coarse" else ("s",)
+    drawn = {"s": FIGURE["fine_rest_s"]["value"]} if family == "fine" else {}         # this drawing prints an S line of its own
     for name, view in [(n, "_a") for n, direction in f.scaled if direction == "along"] + ([("nut_at", "_k")] if f.nut else []):
-        v[name] = min(v[name], scaled(family + view, name, v, own))
+        v[name] = min(v[name], scaled(family + view, name, v, own, drawn if view == "_a" else {}))
 
 
 def _rows(family):
