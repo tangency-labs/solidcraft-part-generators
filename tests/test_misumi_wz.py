@@ -133,6 +133,11 @@ class Readers(unittest.TestCase):
         self.assertEqual({d: (float(r['h']), r['t'].replace('|', ' '), float(r['v']), float(r['p'])) for d, r in cat.SIZES.items()}, PRINTED)
         self.assertEqual(list(cat.TYPES), FIXED + T_CONFIGURABLE + STANDARD + PRECISION)
 
+    def test_the_stainless_steels_of_the_newest_edition(self):
+        for code, material in (('WZASH15-10', '440C or 420 stainless steel'), ('FWZASH-D15-V10.5-P6.5-H12.5-T18.5', '440C or 420 stainless steel'), ('WZAS15-10', '304 stainless steel')):
+            self.assertEqual(GEN.parse(code).material, material)
+            self.assertEqual(READER.parse(code)[0]['properties']['material'], material)
+
     def test_fixed_thickness(self):
         for typ in FIXED:
             for d in ('8', *PRINTED, '61'):
