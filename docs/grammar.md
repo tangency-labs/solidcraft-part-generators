@@ -1579,3 +1579,15 @@ Source: MISUMI FA catalog 2019 US, pp.2316-2317.
 | V | 2, 2.6, 3 to 30 in 0.5 steps | p.2319 |
 | E, T | 2 to 10 in 0.5 steps, E at most T | p.2319 |
 | TKC | T +-0.01, all configurable only | p.2319 |
+
+## misumi.wba.screw-hole-washer
+
+`{type}{D}-V{V}-Q{Q}-T{T}[-FC{depth}]`, for example `WBAB30-V8-Q18-T3` or `WBAS40-V10-Q25-T10-FC3`. Source: MISUMI FA catalog 2019 US, p.2319.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | WBAC, WBAB, WBAM, WBAA, WBAS | p.2319 |
+| D | 20, 25, 30, 35, 40, 50, 60 | p.2319 |
+| V, Q | the range printed for the D, in 0.5 steps; Q is V + d + 4 or more | p.2319 |
+| T | 1 to 10 in 1 mm steps, from 2 for WBAA | p.2319 |
+| FC | blind center hole, 2 to T - 2 in 1 mm steps, V 10 or more | p.2319 |

@@ -1,0 +1,3 @@
+key,value,meaning,source,page,status
+holes,4,number of screw holes,S1,2319,labelled
+first,45,"angle of the first hole from the center line, as drawn",S1,2319,measured
