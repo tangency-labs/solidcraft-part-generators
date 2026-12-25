@@ -122,6 +122,9 @@ def parse(code: str, **opts) -> Post:
     if not (match := TYPE.match(code.strip())):
         raise NotPrinted(f"`{code.strip().upper()}` is not a {NAME} ordering code")
     typ, rest = match[1].upper(), match[2].upper()
+    shorter = next((typ[:-n] for n in (1, 2) if typ[:-n] in TYPES), "")
+    if shorter and (not rest or rest[0] in " -_/."):       # STNUG--... or STNUG alone: SolidCraft then reads the shorter type STN
+        typ, rest = shorter, code.strip().upper()[len(shorter):]
 
     def read_code(whole):
         """`whole` is the type and the rest; the type is known and never changes."""

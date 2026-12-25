@@ -123,6 +123,18 @@ class Readers(unittest.TestCase):
                 else:
                     self.assertEqual(theirs, ours, code)
 
+    def test_two_separators_after_the_longer_type(self):
+        for mark in ('--', '.-', '-.', '//', '-_', '  '):
+            code = f'FWTAAB{mark}D12.5-M4-T32'
+            self.assertIn('is not a MISUMI tapped washer ordering code', python(code)[1])
+            self.assertEqual(solidcraft(code), python(code), code)
+        for code in ('FWTAAB', 'FWTAAB-', 'FWTAAB--', 'FWTAAB-B-D12.5-M4-T32', 'FWTAA--D12.5-M4-T32'):
+            theirs = solidcraft(code)
+            self.assertIsNone(python(code)[0], code)
+            if theirs[1] != 'no template':
+                self.assertEqual(theirs, python(code), code)
+        self.assertEqual(python('FWTAAB.D12.5-M4-T32'), ('FWTAAB-D12.5-M4-T32', None))
+
     def test_the_part_reads_back_as_its_code(self):
         for line in lines(True):
             values = READER.parse(line.code)[0]['parameters']
