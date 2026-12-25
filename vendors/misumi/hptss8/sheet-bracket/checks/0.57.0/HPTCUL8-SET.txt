@@ -1,0 +1,25 @@
+== HPTCUL8-SET
+PASS      one closed bracket body                              spec         1  got          1           [S1 2019 US p.2794]
+PASS      back at z                                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.2794]
+PASS      T plate thickness, front at z                        spec       3.2  got     3.2000  +-0.005  [S1 2019 US p.2794]
+PASS      left edge                                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.2794]
+PASS      right end                                            spec       150  got   150.0000  +-0.005  [S1 2019 US p.2794]
+PASS      bottom end                                           spec         0  got     0.0000  +-0.005  [S1 2019 US p.2794]
+PASS      top edge                                             spec       150  got   150.0000  +-0.005  [S1 2019 US p.2794]
+PASS      bottom end edge                                      spec       yes  got        yes           [S1 2019 US p.2794] side face at (19.5, 0)
+PASS      slanted edge at 45 degrees                           spec       yes  got        yes           [S1 2019 US p.2794] side face at (93, 57)
+PASS      right end edge                                       spec       yes  got        yes           [S1 2019 US p.2794] side face at (150, 130.5)
+PASS      C3 top right                                         spec       yes  got        yes           [S1 2019 US p.2794] side face at (148.5, 148.5)
+PASS      top edge                                             spec       yes  got        yes           [S1 2019 US p.2794] side face at (75, 150)
+PASS      C3 square corner, top left                           spec       yes  got        yes           [S1 2019 US p.2794] side face at (1.5, 148.5)
+PASS      left edge                                            spec       yes  got        yes           [S1 2019 US p.2794] side face at (0, 75)
+PASS      C3 bottom left                                       spec       yes  got        yes           [S1 2019 US p.2794] side face at (1.5, 1.5)
+PASS      outline edges: count                                 spec         8  got          8           [S1 2019 US p.2794]
+PASS      holes: count                                         spec         4  got          4           [S1 2019 US p.2794]
+PASS      top row, near hole at (55.5, 132)                    spec       yes  got        yes           [S1 2019 US p.2794] nearest found (55.5, 132.0)
+PASS      top row, far hole at (132, 132)                      spec       yes  got        yes           [S1 2019 US p.2794] nearest found (132.0, 132.0)
+PASS      left column, near hole at (18, 94.5)                 spec       yes  got        yes           [S1 2019 US p.2794] nearest found (18.0, 94.5)
+PASS      left column, far hole at (18, 18)                    spec       yes  got        yes           [S1 2019 US p.2794] nearest found (18.0, 18.0)
+PASS      openings along Z go through the plate: floors found  spec         0  got          0           [S1 2019 US p.2794]
+GAP       mass                                                 spec     360 g  got          -           [S1 2019 US p.2794] one printed mass for steel and stainless steel, and no density on the page; never checked
+22/22 passed, 1 declared gap (GAP rows: shown, not counted)

@@ -1,0 +1,47 @@
+id = "misumi.jpat.height-pin"
+name = "MISUMI press-fit height adjusting pins (JPAT, JPAM, JPATF, JPAMF and their B, H, S and C forms)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "JPAT8-15.00"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Height adjusting pin", "Press-fit pin", "Rest button", "JPAT", "JPAM"]
+keywords = ["height adjusting pin", "height pin", "rest button", "press fit pin", "stepped pin", "fixture"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "jpat"
+generator  = "jpat-height-pin"
+pattern    = '^(?P<type>[BHSC]?JPA[TM])(?P<rest>[0-9]{1,2}-[0-9]{1,2}(?:\.[0-9]{1,2})?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["JPAT8-15.00", "SJPAM12-50.00"]
+negative_examples = ["JPAT8", "JPATF8-15.00-12"]
+
+[[declares.matches]]
+id         = "jpatf"
+generator  = "jpat-height-pin"
+pattern    = '^(?P<type>[BHSC]?JPA[TM]F)(?P<rest>[0-9]{1,2}-[0-9]{1,2}(?:\.[0-9]{1,2})?-[0-9]{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["JPATF8-15.00-12", "CJPAMF3-2.00-5"]
+negative_examples = ["JPATF8-15.00", "JPAT8-15.00"]
+
+[inputs]
+part_type = { choices = ["JPAT", "JPAM", "JPATF", "JPAMF", "BJPAT", "BJPAM", "BJPATF", "BJPAMF", "HJPAT", "HJPAM", "HJPATF", "HJPAMF", "SJPAT", "SJPAM", "SJPATF", "SJPAMF", "CJPAT", "CJPAM", "CJPATF", "CJPAMF"] }
+
+[guarantee]
+not_guaranteed = [
+  "The shank end and both edges of the head are printed as C0.5 or less; the largest value, 0.5 mm, is drawn. When D is d + 1 the three are drawn at 0.25 mm, a chosen value inside the printed limit, because 0.5 mm would leave no face under the head.",
+  "Drawn on the page without a size and left out: the relief groove between shank and head, and the center hole in the shank end.",
+  "All sizes are drawn at their nominal values. The printed limits of d (m6 or p6) lie beside the nominal value and are stored as text; l is printed +0.3/0, L +0.01/0 and D +-0.1.",
+  "Material, surface treatment, hardness, surface roughness and mass are stated as printed or left out and are never checked. The page prints no weight."
+]

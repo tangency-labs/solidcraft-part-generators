@@ -1,0 +1,149 @@
+# Every printed D and P, once as a solid disc, once with the slit and once with an open sector; black and clear anodize in turn (p.2168).
+HPSCN28-5
+HPSCWN28-6
+HPSCN28-8
+HPSCWN32-3
+HPSCN32-4
+HPSCWN32-5
+HPSCN32-6
+HPSCWN32-6.35
+HPSCN32-8
+HPSCWN40-3
+HPSCN40-4
+HPSCWN40-5
+HPSCN40-6
+HPSCWN40-6.35
+HPSCN40-8
+HPSCWN40-9.5
+HPSCN40-10
+HPSCWN40-12
+HPSCN45-5
+HPSCWN45-6
+HPSCN45-8
+HPSCWN45-10
+HPSCN45-12
+HPSCWN45-15
+HPSCN50-4
+HPSCWN50-5
+HPSCN50-6
+HPSCWN50-6.35
+HPSCN50-8
+HPSCWN50-9.5
+HPSCN50-10
+HPSCWN50-12
+HPSCN50-15
+HPSCWN60-6
+HPSCN60-6.35
+HPSCWN60-8
+HPSCN60-9.5
+HPSCWN60-10
+HPSCN60-12
+HPSCWN60-15
+HPSC28-5
+HPSCW28-6
+HPSC28-8
+HPSCW32-3
+HPSC32-4
+HPSCW32-5
+HPSC32-6
+HPSCW32-6.35
+HPSC32-8
+HPSCW40-3
+HPSC40-4
+HPSCW40-5
+HPSC40-6
+HPSCW40-6.35
+HPSC40-8
+HPSCW40-9.5
+HPSC40-10
+HPSCW40-12
+HPSC45-5
+HPSCW45-6
+HPSC45-8
+HPSCW45-10
+HPSC45-12
+HPSCW45-15
+HPSC50-4
+HPSCW50-5
+HPSC50-6
+HPSCW50-6.35
+HPSC50-8
+HPSCW50-9.5
+HPSC50-10
+HPSCW50-12
+HPSC50-15
+HPSCW60-6
+HPSC60-6.35
+HPSCW60-8
+HPSC60-9.5
+HPSCW60-10
+HPSC60-12
+HPSCW60-15
+HPSCZ28-5-90
+HPSCWZ28-6-180
+HPSCZ28-8-270
+HPSCWZ32-3-45
+HPSCZ32-4-10
+HPSCWZ32-5-350
+HPSCZ32-6-120
+HPSCWZ32-6.35-300
+HPSCZ32-8-200
+HPSCWZ40-3-31
+HPSCZ40-4-90
+HPSCWZ40-5-180
+HPSCZ40-6-270
+HPSCWZ40-6.35-45
+HPSCZ40-8-10
+HPSCWZ40-9.5-350
+HPSCZ40-10-120
+HPSCWZ40-12-300
+HPSCZ45-5-200
+HPSCWZ45-6-31
+HPSCZ45-8-90
+HPSCWZ45-10-180
+HPSCZ45-12-270
+HPSCWZ45-15-45
+HPSCZ50-4-10
+HPSCWZ50-5-350
+HPSCZ50-6-120
+HPSCWZ50-6.35-300
+HPSCZ50-8-200
+HPSCWZ50-9.5-31
+HPSCZ50-10-90
+HPSCWZ50-12-180
+HPSCZ50-15-270
+HPSCWZ60-6-45
+HPSCZ60-6.35-10
+HPSCWZ60-8-350
+HPSCZ60-9.5-120
+HPSCWZ60-10-300
+HPSCZ60-12-200
+HPSCWZ60-15-31
+HPSCZ50-9.5-180
+
+# Refused, with the words both readers give.
+!HPSC40-PC11-SC1.8  # HPSC40-PC11-SC1.8: the alterations SC (slit width), PC (shaft bore) and NC (number of slits) are not made (2019 US catalog p.2168)
+!HPSC40-10-SC1.8  # HPSC40-10-SC1.8: the alterations SC (slit width), PC (shaft bore) and NC (number of slits) are not made (2019 US catalog p.2168)
+!HPSCN32-PC7  # HPSCN32-PC7: the alterations SC (slit width), PC (shaft bore) and NC (number of slits) are not made (2019 US catalog p.2168)
+!HPSCW50-10-NC3  # HPSCW50-10-NC3: the alterations SC (slit width), PC (shaft bore) and NC (number of slits) are not made (2019 US catalog p.2168)
+!HPSC30-5  # HPSC30-5: D 30 is not printed; the page has 28, 32, 40, 45, 50 and 60 (2019 US catalog p.2168)
+!HPSCN55-10  # HPSCN55-10: D 55 is not printed; the page has 28, 32, 40, 45, 50 and 60 (2019 US catalog p.2168)
+!HPSC28-3  # HPSC28-3: P 3 is not printed for D 28; the page has 5, 6, 8 (2019 US catalog p.2168)
+!HPSC45-6.35  # HPSC45-6.35: P 6.35 is not printed for D 45; the page has 5, 6, 8, 10, 12, 15 (2019 US catalog p.2168)
+!HPSCN50-3  # HPSCN50-3: P 3 is not printed for D 50; the page has 4, 5, 6, 6.35, 8, 9.5, 10, 12, 15 (2019 US catalog p.2168)
+!HPSC60-5  # HPSC60-5: P 5 is not printed for D 60; the page has 6, 6.35, 8, 9.5, 10, 12, 15 (2019 US catalog p.2168)
+!HPSC40-6.0  # HPSC40-6.0: P 6.0 is not printed for D 40; the page has 3, 4, 5, 6, 6.35, 8, 9.5, 10, 12 (2019 US catalog p.2168)
+!HPSCZ32-10-90  # HPSCZ32-10-90: P 10 is not printed for D 32; the page has 3, 4, 5, 6, 6.35, 8 (2019 US catalog p.2168)
+!HPSCZ40-10  # HPSCZ40-10: the open sector needs its angle Z, for example HPSCZ40-10-180 (2019 US catalog p.2168)
+!HPSC40-10-90  # HPSC40-10-90: the angle Z belongs to HPSCZ, not to HPSC (2019 US catalog p.2168)
+!HPSCWN40-10-90  # HPSCWN40-10-90: the angle Z belongs to HPSCWZ, not to HPSCWN (2019 US catalog p.2168)
+!HPSCZ40-10-9  # HPSCZ40-10-9: Z 9 is not offered; whole degrees from 10 to 350 are (2019 US catalog p.2168)
+!HPSCZ40-10-351  # HPSCZ40-10-351: Z 351 is not offered; whole degrees from 10 to 350 are (2019 US catalog p.2168)
+!HPSCZ40-10-090  # HPSCZ40-10-090: Z 090 is not offered; whole degrees from 10 to 350 are (2019 US catalog p.2168)
+!HPSCZ40-10-90.5  # HPSCZ40-10-90.5: Z 90.5 is not offered; whole degrees from 10 to 350 are (2019 US catalog p.2168)
+!HPSC40  # `HPSC40` is not a MISUMI HPSC photo sensor cam ordering code
+!HPSC4O-10  # `HPSC4O-10` is not a MISUMI HPSC photo sensor cam ordering code
+!HPSCC50-15  # `HPSCC50-15` is not a MISUMI HPSC photo sensor cam ordering code
+!HPSCA40-12  # `HPSCA40-12` is not a MISUMI HPSC photo sensor cam ordering code
+!HPSC40-10-90-5  # `HPSC40-10-90-5` is not a MISUMI HPSC photo sensor cam ordering code
+!HPSC40-10A  # `HPSC40-10A` is not a MISUMI HPSC photo sensor cam ordering code

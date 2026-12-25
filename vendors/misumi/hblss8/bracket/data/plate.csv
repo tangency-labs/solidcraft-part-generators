@@ -1,0 +1,4 @@
+key,length,width,thick,corner_c,outer_from_end,inner_from_end,row_from_side,hole_d,cb_d,cb_depth,back_hole_d,back_cb_d,back_depth,dc_min,dc_max,source,page,status
+HBLPL6-5050,90,50,12,1,10,35,15,9,14,9,6.5,11,6.5,10,20,S1,2749,labelled
+HBLPL6-6060,100,60,12,1,10,35,15,9,14,9,6.5,11,6.5,10,20,S1,2749,labelled
+HBLPL8-8080,140,80,16,1,15,50,20,9,14,9,,,,10,20,S3,2788,labelled

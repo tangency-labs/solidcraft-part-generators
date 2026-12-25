@@ -24,11 +24,14 @@ GUARD_LINES = {
     ("grpz-slide-plate", "types", "B_clear"): 'if table("types", typ, "B_clear") != () {',
     **{("strl-slide-plate", "layout", c): "if columns > 1.0 { x = " for c in ("X", "l1")},
     **{("strl-slide-plate", "layout", c): 'if table("layout", size, "Y") != () { y = ' for c in ("Y", "l2")},
+    **{("urws-urethane-washer", "types", c): "    if single {\n        check_selectable(typ, found, number);\n    } else {" for c in ("t_min", "t_max")},
     ("utw-slide-plate", "layout", "l1"): 'if table("layout", size, "l1") != () { across'}
 # columns of a nut size table that only one form of code reads
 NUT_COLUMNS = {"L_min", "L_max", "H"}
 # readers that call parse_float only on the code's own text and have no cell() helper: excused while they turn no table cell into a number
-CODE_TEXT_ONLY = ("vendors/misumi/hdh/bearing-unit/", "vendors/misumi/lcsr/flange-spacer/", "vendors/misumi/rorpos/plastic-roller/", "vendors/misumi/tfzb/ptfe-bushing/")
+CODE_TEXT_ONLY = ("vendors/misumi/hdh/bearing-unit/", "vendors/misumi/lcsr/flange-spacer/", "vendors/misumi/rorpos/plastic-roller/", "vendors/misumi/tfzb/ptfe-bushing/",
+                  "vendors/misumi/hblss8/bracket/", "vendors/misumi/hcbv/panel-bracket/",
+                  "vendors/misumi/piss/pipe/", "vendors/misumi/srbn/disk-spring/", "vendors/misumi/sswa/washer/")
 # columns numbers are read from and the tables they live in, found in the reader by this test (others: params rows, checked separately)
 PAT = [re.compile(r'tnum\(\s*"(\w+)"\s*,\s*"?\w+"?\s*,\s*"(\w+)"\s*\)'), re.compile(r'num\(\s*table\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)'),
        re.compile(r'parse_float\(\s*cell\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)'),

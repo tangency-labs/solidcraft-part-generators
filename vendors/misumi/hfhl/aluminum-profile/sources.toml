@@ -1,0 +1,69 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "71104b85e3a796cbb39ec63cfe6a260765d2ac06e1f2f555e511c95ef2f6fc37"
+catalogue = "MISUMI FA catalog 2019 US: Aluminum Extrusions, Angles / Channels and Flat Bars / Rectangular Tubing"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2884.pdf"
+pages = "2884 (left page of the PDF) and 2885 (right page); no red-corrected file (_002) is published"
+
+[[dimension]]
+id = 1
+item = "HFHL and HFHC: A, B, T, L range"
+value = "15 x 30 to 150 x 150, 2 to 6; 15 x 15 to 25 x 50, 2 and 3; 50 to 2000"
+source = ["S1"]
+source_text = "printed table"
+page = "2884 tables"
+status = "published"
+note = "data/profiles.csv, one row per size and T. A runs across the foot, B up the web. The printed section area of every row agrees with A, B and one wall thickness T all around."
+
+[[dimension]]
+id = 2
+item = "HFHF and HFHQ: A, B, T, L range"
+value = "10 to 50, 2, 3, 5; 15 x 15 to 50 x 50, 1.5 and 2; 50 to 2000"
+source = ["S1"]
+source_text = "printed table"
+page = "2885 tables"
+status = "published"
+note = "data/profiles.csv. For the flat bar side_b is the printed A and side_a the printed T. The section areas printed for HFHF25 (75, 125, 184) do not fit 25 x T, its masses do; the areas are not used. The two length columns of HFHF offer the same T."
+
+[[dimension]]
+id = 3
+item = "Corner radius of the sections"
+value = "6-R0.3, 8-R0.3, 4-R0.3, 8-R0.3"
+source = ["S1"]
+source_text = "drawing label"
+page = "2884 and 2885 section drawings"
+status = "labelled"
+note = "The counts are all corners of each section, inner ones included."
+
+[[dimension]]
+id = 4
+item = "Through holes: diameter for the screw size N"
+value = "3.5, 4.5, 5.5, 6.5, 9"
+source = ["S1"]
+source_text = "printed table"
+page = "2884 and 2885, Hole Machining Details"
+status = "published"
+note = "data/holes.csv; the same table is printed four times."
+
+[[dimension]]
+id = 5
+item = "Through holes: planes, middle of each side, distance from the first end"
+value = "A/2, B/2, 5 + N/2 from an end, up to five holes in one plane"
+source = ["S1"]
+source_text = "drawing label"
+page = "2884 and 2885, Machining Plane drawings"
+status = "labelled"
+note = "X is the foot, Y the web, Z the upper leg or wall, Q the wall across from Y. The side view looks at the open side with the first end on the left, which gives the hand of the part. The flat bar drawing names its width B; the table calls it A."
+
+[[dimension]]
+id = 6
+item = "N 3, 4 and 5 only for small sizes"
+value = ""
+source = ["S1"]
+source_text = "printed note"
+page = "2884 and 2885, notes of the hole tables"
+status = "published"
+note = "data/sizes.csv, column screws: A 15 for the angle, A 10 for the flat bar, A and B 15 for the channel and the tube. The last one is read as: a side of 15 takes no N6 or N8."

@@ -1,0 +1,121 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "24ca6df6c5dcfe546fef8a53f44499402705c1d7"
+sources_hash = "sha256:db0b1a3a1888aa824eff6631ce8456934d7f77421090053cd61a3a602dd36c96"
+method = "Pages 2884 and 2885 rendered large and read, with a written list of every table value, drawing label and note, before the generator was opened. That list was then compared by script with every row of data/profiles.csv and data/sizes.csv and every size row of the four recipes, and by reading with data/holes.csv, data/types.csv, the recipes, the four code readers, the checker and the row map. Not checked: nothing was built or measured in SolidCraft, no test, linter or gate was run, and no manufacturer CAD was compared."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2884: 18 rows of HFHL and 6 of HFHC, script comparison of A, B, T, section area and mass without a difference; L 50 to 2000. A is the horizontal leg and B the upright, both outside sizes, and the recipes draw them so."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2885: 16 rows of HFHF and 11 of HFHQ, no difference. The areas printed for HFHF25 (75, 125, 184) do not fit 25 x T, as the dimension note says; they are kept as printed and not used."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "6-R0.3, 8-R0.3, 4-R0.3 and 8-R0.3 are printed. The counts equal all corners of each section, inner ones included, and the recipes round exactly these."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "3.5, 4.5, 5.5, 6.5 and 9 for N 3, 4, 5, 6 and 8, the same in all four hole tables."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "X at A/2 of the foot, Y at B/2 of the upright or web, Z at A/2 of the upper wall, Q at B/2 of the wall across from Y; 5 + N/2 from an end; up to five holes in one face; places from the first end in 1 mm steps. Each hole passes one wall. The order X, Y, Z, Q is printed in the ordering form, and a plane may be left out: the HFHQ example starts with Y. The side view shows the open side with the first end on the left, and the recipes have that hand. Only the letters are printed as ordered A, B, C; that B must lie further along than A is read from the drawings and only refuses codes."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "The angle prints A = 15 and the flat bar A = 10, so HFHL1530 and HFHF10 are limited. The channel and the tube print: when A and B dimensions are 15. Read literally this limits only size 1515, and the angle on the same page is worded differently, so HFHC1530 and HFHQ1530 with N6 or N8 look orderable. The generator refuses these four kinds of code and says so in not_guaranteed; no part is built wrong. README line 21 states the limit for both 1530 sizes without that doubt."
+
+[[holes]]
+codes = 'HFH[LC]\d+-\d-\d+'
+holes = 0
+source = "S1"
+page = "2884"
+note = "angles and channels without the hole alteration"
+
+[[holes]]
+codes = 'HFH[LC]\d+-\d-\d+-N\d(-[XYZ][A-E]\d+){1}'
+holes = 1
+source = "S1"
+page = "2884"
+note = "one hole through the web; every letter is one hole through one wall"
+
+[[holes]]
+codes = 'HFH[LC]\d+-\d-\d+-N\d(-[XYZ][A-E]\d+){4}'
+holes = 4
+source = "S1"
+page = "2884"
+note = "two holes in each leg, or one in the web and three in the flanges, or four in the upright; every letter is one hole through one wall"
+
+[[holes]]
+codes = 'HFH[LC]\d+-\d-\d+-N\d(-[XYZ][A-E]\d+){5}'
+holes = 5
+source = "S1"
+page = "2884"
+note = "three holes in the foot and two in the upright; every letter is one hole through one wall"
+
+[[holes]]
+codes = 'HFH[LC]\d+-\d-\d+-N\d(-[XYZ][A-E]\d+){9}'
+holes = 9
+source = "S1"
+page = "2884"
+note = "three holes in each of the three walls; every letter is one hole through one wall"
+
+[[holes]]
+codes = 'HFH[FQ]\d+-[\d.]+-\d+'
+holes = 0
+source = "S1"
+page = "2885"
+note = "flat bars and tubes without the hole alteration; the open tube is not a hole"
+
+[[holes]]
+codes = 'HFH[FQ]\d+-[\d.]+-\d+-N\d(-[XYZQ][A-E]\d+){2}'
+holes = 2
+source = "S1"
+page = "2885"
+note = "two ordered places; every letter is one hole through one wall"
+
+[[holes]]
+codes = 'HFH[FQ]\d+-[\d.]+-\d+-N\d(-[XYZQ][A-E]\d+){3}'
+holes = 3
+source = "S1"
+page = "2885"
+note = "three ordered places; every letter is one hole through one wall"
+
+[[holes]]
+codes = 'HFH[FQ]\d+-[\d.]+-\d+-N\d(-[XYZQ][A-E]\d+){4}'
+holes = 4
+source = "S1"
+page = "2885"
+note = "four ordered places; every letter is one hole through one wall"
+
+[[holes]]
+codes = 'HFH[FQ]\d+-[\d.]+-\d+-N\d(-[XYZQ][A-E]\d+){5}'
+holes = 5
+source = "S1"
+page = "2885"
+note = "five ordered places in one face; every letter is one hole through one wall"
+
+[[holes]]
+codes = 'HFH[FQ]\d+-[\d.]+-\d+-N\d(-[XYZQ][A-E]\d+){7}'
+holes = 7
+source = "S1"
+page = "2885"
+note = "five holes in the lower wall, one in the upper and one in the far wall; every letter is one hole through one wall"
+
+[[holes]]
+codes = 'HFH[FQ]\d+-[\d.]+-\d+-N\d(-[XYZQ][A-E]\d+){11}'
+holes = 11
+source = "S1"
+page = "2885"
+note = "five holes in the lower wall and two in each of the other three; every letter is one hole through one wall"

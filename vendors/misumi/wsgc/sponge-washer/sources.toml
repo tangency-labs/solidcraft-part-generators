@@ -1,0 +1,69 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "837990dbf340fc01031652d8dad15f322b91ef35b13668ec9425014fde861c0a"
+catalogue = "MISUMI FA catalog 2019 US: Sponge Washers"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2572_001.pdf"
+pages = "2573 (right page of the PDF); the newer edition of 2019_US_2572.pdf"
+
+[[dimension]]
+id = 1
+item = "V and T of the 12 selectable D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2573, Standard Type, without and with adhesive"
+status = "published"
+note = "data/sizes.csv; both tables print the same sizes"
+
+[[dimension]]
+id = 2
+item = "T of the configurable types and the D each is available for"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2573, Configurable, Available Types"
+status = "published"
+note = "data/thicknesses.csv; a dash for T 10 at D 10-20, for WSGNF and WSGNFA also at D 21-40"
+
+[[dimension]]
+id = 3
+item = "V 0 or 5 to 80, D - V at least 5 up to D 40 and 8 above"
+value = ""
+source = ["S1"]
+source_text = "printed note"
+page = "2573, Configurable"
+status = "published"
+note = "worked out by the reader and the checker"
+
+[[dimension]]
+id = 4
+item = "Letters: D outside, V hole, T the whole washer, on the adhesive types with the film"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2573 drawing"
+status = "labelled"
+note = "src/check.py measures each on that feature"
+
+[[dimension]]
+id = 5
+item = "Adhesive film"
+value = ""
+source = ["S1"]
+source_text = "drawing label \"Thickness 0.14-0.2 mm\""
+page = "2573 drawing"
+status = "approximate"
+note = "a range, not a size: left out and named"
+
+[[dimension]]
+id = 6
+item = "Types, materials, hardness and colors"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2573, type table"
+status = "published"
+note = "data/types.csv"

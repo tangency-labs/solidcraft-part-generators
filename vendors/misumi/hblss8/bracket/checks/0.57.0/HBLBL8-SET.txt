@@ -1,0 +1,28 @@
+== HBLBL8-SET
+PASS      one closed body                               spec         1  got          1           [S2 2019 US p.2787]
+PASS      open end face                                 spec         0  got     0.0000  +-0.005  [S2 2019 US p.2787]
+PASS      closed end face, +X                           spec        35  got    35.0000  +-0.005  [S2 2019 US p.2787]
+PASS      side face, -Y                                 spec       -15  got   -15.0000  +-0.005  [S2 2019 US p.2787]
+PASS      side face, +Y                                 spec        15  got    15.0000  +-0.005  [S2 2019 US p.2787]
+PASS      underside, -Z                                 spec         0  got     0.0000  +-0.005  [S2 2019 US p.2787]
+PASS      top face, +Z                                  spec        35  got    35.0000  +-0.005  [S2 2019 US p.2787]
+PASS      horizontal bore dia 14: count                 spec         1  got          1           [S2 2019 US p.2787]
+PASS      horizontal bore dia 14 from the side face -Y  spec        15  got    15.0000  +-0.005  [S2 2019 US p.2787]
+PASS      horizontal bore dia 14 from the underside     spec        20  got    20.0000  +-0.005  [S2 2019 US p.2787]
+PASS      horizontal hole dia 9: count                  spec         1  got          1           [S2 2019 US p.2787]
+PASS      horizontal hole dia 9 from the side face -Y   spec        15  got    15.0000  +-0.005  [S2 2019 US p.2787]
+PASS      horizontal hole dia 9 from the underside      spec        20  got    20.0000  +-0.005  [S2 2019 US p.2787]
+PASS      vertical bore dia 14: count                   spec         1  got          1           [S2 2019 US p.2787]
+PASS      vertical bore dia 14 from the side face -Y    spec        15  got    15.0000  +-0.005  [S2 2019 US p.2787]
+PASS      vertical bore dia 14 from the closed end      spec        25  got    25.0000  +-0.005  [S2 2019 US p.2787]
+PASS      vertical hole dia 9: count                    spec         1  got          1           [S2 2019 US p.2787]
+PASS      vertical hole dia 9 from the side face -Y     spec        15  got    15.0000  +-0.005  [S2 2019 US p.2787]
+PASS      vertical hole dia 9 from the closed end       spec        25  got    25.0000  +-0.005  [S2 2019 US p.2787]
+PASS      no other round face                           spec         4  got          4           [S2 2019 US p.2787]
+PASS      horizontal bore opens in the end face x = 0   spec        -1  got         -1           [S2 2019 US p.2787]
+PASS      vertical bore opens in the top face           spec         1  got          1           [S2 2019 US p.2787]
+PASS      wall at the closed end                        spec         6  got     6.0000  +-0.005  [S2 2019 US p.2787]
+PASS      wall under the vertical bore                  spec         6  got     6.0000  +-0.005  [S2 2019 US p.2787]
+GAP       mass                                          spec      79 g  got          -           [S2 2019 US p.2787] the page gives no density; never checked
+PASS      number of holes, counted on the page          spec         2  got          2           [S2 p.2787] two crossing counterbored screw holes; each access opening belongs to the hole in the opposite wall
+25/25 passed, 1 declared gap (GAP rows: shown, not counted)

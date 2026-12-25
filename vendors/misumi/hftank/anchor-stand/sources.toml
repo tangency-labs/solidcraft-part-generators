@@ -1,0 +1,59 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "a8a6d097c36102e4f0b8eab2151acc1cfcc690cbf5f99b440aa0efe935981cd8"
+catalogue = "MISUMI FA catalog 2019 US: Anchor Stands for Aluminum Extrusions, 4-Point / 2-Point Anchor"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2934.pdf"
+pages = "2934 (left page of the PDF); no red-corrected file (_002) is published"
+
+[[dimension]]
+id = 1
+item = "A, W, V, mass, applicable extrusion, set screws"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2934 tables 4-Point Anchor Type and 2-Point Anchor Type"
+status = "published"
+note = "data/stands.csv and data/types.csv. W and V are the clear inside of the tube; V is given for the 3060 and 4080 stands only, the others have W in both directions."
+
+[[dimension]]
+id = 2
+item = "Base: thickness, corners, anchor holes"
+value = "6, 4-C5, dia 13, 20 from the edges"
+source = ["S1"]
+source_text = "drawing label"
+page = "2934 upper and lower drawings"
+status = "labelled"
+note = "HFTANK has an A x A base with four holes. The base of HFTANM is A long and W + 6.4 wide, with two holes on its center line; on 3060 and 4080 A lies in the direction of V."
+
+[[dimension]]
+id = 3
+item = "Tube: wall, height, overall height"
+value = "3.2, 140, 146"
+source = ["S1"]
+source_text = "drawing label"
+page = "2934 front views"
+status = "labelled"
+note = "146 is 140 and the 6 of the base. The hidden lines of the inside end at the top of the base."
+
+[[dimension]]
+id = 4
+item = "Set screw holes"
+value = "4-M6 or 6-M6, 30 under the top, 110 over the base, W/4 and W/2"
+source = ["S1"]
+source_text = "drawing label"
+page = "2934 front and side views"
+status = "labelled"
+note = "One hole in each wall; on 3060 and 4080 two in each of the wide walls, W/4 from the inside corner and W/2 apart."
+
+[[dimension]]
+id = 5
+item = "SET"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2934 Part Number Alterations"
+status = "published"
+note = "The set screws come with the stand; the stand is the same."

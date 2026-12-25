@@ -1,0 +1,33 @@
+== HFHQ1530-1.5-250
+PASS      one closed body                                   spec         1  got          1           [S1 2019 US p.2885]
+PASS      first end at x                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.2885]
+PASS      L, other end at x                                 spec       250  got   250.0000  +-0.005  [S1 2019 US p.2885]
+PASS      A, far side at y                                  spec       -15  got   -15.0000  +-0.005  [S1 2019 US p.2885]
+PASS      back at y                                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.2885]
+PASS      underside at z                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.2885]
+PASS      B, top at z                                       spec        30  got    30.0000  +-0.005  [S1 2019 US p.2885]
+PASS      T, inside of the leg at z                         spec       yes  got        yes           [S1 2019 US p.2885] z = 1.5
+PASS      T, inside of the web at y                         spec       yes  got        yes           [S1 2019 US p.2885] y = -1.5
+PASS      T, inside of the upper wall at z                  spec       yes  got        yes           [S1 2019 US p.2885] z = 28.5
+PASS      T, inside of the far wall at y                    spec       yes  got        yes           [S1 2019 US p.2885] y = -13.5
+PASS      8-R0.3: count                                     spec         8  got          8           [S1 2019 US p.2885]
+PASS      corner round at (-14.7, 0.3)                      spec       yes  got        yes           [S1 2019 US p.2885]
+PASS      corner round at (-0.3, 0.3)                       spec       yes  got        yes           [S1 2019 US p.2885]
+PASS      corner round at (-14.7, 29.7)                     spec       yes  got        yes           [S1 2019 US p.2885]
+PASS      corner round at (-0.3, 29.7)                      spec       yes  got        yes           [S1 2019 US p.2885]
+PASS      corner round at (-13.2, 1.8)                      spec       yes  got        yes           [S1 2019 US p.2885]
+PASS      corner round at (-1.8, 1.8)                       spec       yes  got        yes           [S1 2019 US p.2885]
+PASS      corner round at (-13.2, 28.2)                     spec       yes  got        yes           [S1 2019 US p.2885]
+PASS      corner round at (-1.8, 28.2)                      spec       yes  got        yes           [S1 2019 US p.2885]
+PASS      plane X, holes: count                             spec         0  got          0           [S1 2019 US p.2885]
+PASS      plane X, holes go through the wall: floors found  spec         0  got          0           [S1 2019 US p.2885]
+PASS      plane Y, holes: count                             spec         0  got          0           [S1 2019 US p.2885]
+PASS      plane Y, holes go through the wall: floors found  spec         0  got          0           [S1 2019 US p.2885]
+PASS      plane Z, holes: count                             spec         0  got          0           [S1 2019 US p.2885]
+PASS      plane Z, holes go through the wall: floors found  spec         0  got          0           [S1 2019 US p.2885]
+PASS      plane Q, holes: count                             spec         0  got          0           [S1 2019 US p.2885]
+PASS      plane Q, holes go through the wall: floors found  spec         0  got          0           [S1 2019 US p.2885]
+PASS      holes on their axes, whole bar: count             spec         0  got          0           [S1 2019 US p.2885]
+GAP       mass                                              spec per meter  got          -           [S1 2019 US p.2885] printed for the bar without holes, and the page gives no density; never checked
+PASS      number of holes, counted on the page              spec         0  got          0           [S1 p.2885] flat bars and tubes without the hole alteration; the open tube is not a hole
+30/30 passed, 1 declared gap (GAP rows: shown, not counted)

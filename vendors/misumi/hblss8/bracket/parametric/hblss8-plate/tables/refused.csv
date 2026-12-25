@@ -1,0 +1,4 @@
+key,why
+HBLPL6,"a printed extrusion number must follow, 5050 or 6060, for example HBLPL6-5050 (2019 US catalog p.2749)"
+HBLPL8,"the printed extrusion number 8080 must follow, HBLPL8-8080 (2019 US catalog p.2788)"
+HBLPL8-9090,"the printed sizes along its length add up to 145 mm, the printed length is 140 mm (2019 US catalog p.2825), so the part is not made"

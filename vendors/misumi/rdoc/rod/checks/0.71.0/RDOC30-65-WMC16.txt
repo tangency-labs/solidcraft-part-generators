@@ -1,0 +1,34 @@
+== RDOC30-65-WMC16
+PASS      one closed body                                 spec         1  got          1           [S1 2019 US p.2490]
+PASS      from X                                          spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2490]
+PASS      to X                                            spec        65  got    65.0000  +-0.005  [S1 2019 US p.2490]
+PASS      from Y                                          spec       -15  got   -15.0000  +-0.005  [S1 2019 US p.2490]
+PASS      to Y                                            spec        15  got    15.0000  +-0.005  [S1 2019 US p.2490]
+PASS      from Z                                          spec       -15  got   -15.0000  +-0.005  [S1 2019 US p.2490]
+PASS      to Z                                            spec        15  got    15.0000  +-0.005  [S1 2019 US p.2490]
+PASS      tapped bores where the code puts them           spec       yes  got        yes           [S1 2019 US p.2490]
+PASS      circular edges of the outline                   spec         4  got          4           [S1 2019 US p.2490]
+PASS      left end, inner circle of the chamfer: x        spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2490]
+PASS      left end, inner circle of the chamfer: radius   spec        14  got    14.0000  +-0.005  [S1 2019 US p.2490]
+PASS      left end, outer circle of the chamfer: x        spec         1  got     1.0000  +-0.005  [S1 2019 US p.2490]
+PASS      left end, outer circle of the chamfer: radius   spec        15  got    15.0000  +-0.005  [S1 2019 US p.2490]
+PASS      right end, outer circle of the chamfer: x       spec        64  got    64.0000  +-0.005  [S1 2019 US p.2490]
+PASS      right end, outer circle of the chamfer: radius  spec        15  got    15.0000  +-0.005  [S1 2019 US p.2490]
+PASS      right end, inner circle of the chamfer: x       spec        65  got    65.0000  +-0.005  [S1 2019 US p.2490]
+PASS      right end, inner circle of the chamfer: radius  spec        14  got    14.0000  +-0.005  [S1 2019 US p.2490]
+PASS      L end face to end face                          spec        65  got    65.0000  +-0.005  [S1 2019 US p.2490]
+PASS      D outside diameter                              spec        30  got    30.0000  +-0.005  [S1 2019 US p.2490] nominal; the printed limits are on the page
+PASS      C on the left end                               spec         1  got     1.0000  +-0.005  [S1 2019 US p.2490]
+PASS      C on the right end                              spec         1  got     1.0000  +-0.005  [S1 2019 US p.2490]
+PASS      threads                                         spec         2  got          2           [S1 2019 US p.2490]
+PASS      tapped hole in the left end: size               spec       M16  got        M16           [S1 2019 US p.2490]
+PASS      tapped hole in the left end: from x             spec         0  got     0.0000  +-0.01   [S1 2019 US p.2490]
+PASS      tapped hole in the left end: to x               spec        32  got    32.0000  +-0.01   [S1 2019 US p.2490]
+PASS      tapped hole in the right end: size              spec       M16  got        M16           [S1 2019 US p.2490]
+PASS      tapped hole in the right end: from x            spec        33  got    33.0000  +-0.01   [S1 2019 US p.2490]
+PASS      tapped hole in the right end: to x              spec        65  got    65.0000  +-0.01   [S1 2019 US p.2490]
+PASS      volume from the printed letters                 spec   3.6e+04  got 36001.6046  +-0.720032 [S1 2019 US p.2490] mm3; a tapped bore with its measured radius
+GAP       tap drill and the end of the pilot hole         spec not checked  got          -           [S1 2019 US p.2490] not printed; a usual drill with a flat end at the printed thread depth
+GAP       material, surface treatment and roughness       spec not checked  got          -           [S1 2019 US p.2490] stated on the page, not geometry
+PASS      number of holes, counted on the page            spec         2  got          2           [S1 p.2490, 2491] Both Ends Tapped, "2-WMC": one blind tapped hole in each end, L above M x 4
+30/30 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,81 @@
+# Every diameter, the types in turn, at the shortest and the longest L.
+MRS0.5-5.0
+MRSB0.6-50.0
+MRSM0.7-5.0
+MRSK0.8-50.0
+MRSD0.9-5.0
+MRSS1.0-50.0
+MRSG1.1-5.0
+MRSF1.2-60.0
+MRSC1.3-5.0
+MRS1.4-70.0
+MRSB1.5-5.0
+MRSM1.6-80.0
+MRSK1.7-5.0
+MRSD1.8-90.0
+MRSS1.9-5.0
+MRSG2.0-100.0
+MRSF2.1-5.0
+MRSC2.2-100.0
+MRS2.3-5.0
+MRSB2.4-100.0
+MRSM2.5-5.0
+MRSK2.6-100.0
+MRSD2.7-5.0
+MRSS2.8-100.0
+MRSG2.9-5.0
+MRSF3.0-150.0
+MRSC3.1-5.0
+MRS3.2-150.0
+MRSB3.3-5.0
+MRSM3.4-150.0
+MRSK3.5-5.0
+MRSD3.6-150.0
+MRSS3.7-5.0
+MRSG3.8-150.0
+MRSF3.9-5.0
+MRSC4.0-150.0
+MRS4.1-5.0
+MRSB4.2-150.0
+MRSM4.3-5.0
+MRSK4.4-150.0
+MRSD4.5-5.0
+MRSS4.6-150.0
+MRSG4.7-5.0
+MRSF4.8-150.0
+MRSC4.9-5.0
+MRS5.0-150.0
+# The longest taper of every third diameter, and a short one.
+MRS0.5-20.0-AC0.5
+MRSG0.8-20.0-AC1.1
+MRSK1.1-20.0-AC1.6
+MRS1.4-20.0-AC2.2
+MRSG1.7-20.0-AC2.7
+MRSK2.0-20.0-AC3.3
+MRS2.3-20.0-AC3.9
+MRSG2.6-20.0-AC4.4
+MRSK2.9-20.0-AC5.0
+MRS3.2-20.0-AC5.5
+MRSG3.5-20.0-AC6.1
+MRSK3.8-20.0-AC6.7
+MRS4.1-20.0-AC7.2
+MRSG4.4-20.0-AC7.8
+MRSK4.7-20.0-AC8.3
+MRS5.0-20.0-AC8.9
+MRS5.0-150.0-AC0.5
+MRSD3.0-9.1-AC5.0
+# The catalog's own examples.
+MRS1.2-60.0
+MRS1.2-60.0-AC1.0
+# Refused, with the reason both readers give.
+!MRS5.1-50.0  # MRS5.1-50.0: D 5.1 mm is not offered for MRS (2019 US catalog p.2493); offered: 0.5 to 5.0 mm in steps of 0.1 mm
+!MRSB0.4-20.0  # MRSB0.4-20.0: D 0.4 mm is not offered for MRSB (2019 US catalog p.2493); offered: 0.5 to 5.0 mm in steps of 0.1 mm
+!MRSK1.2-60.1  # MRSK1.2-60.1: L 60.1 mm is outside the printed range 5 to 60 mm for D 1.2 mm (2019 US catalog p.2493)
+!MRSC3.0-4.9  # MRSC3.0-4.9: L 4.9 mm is outside the printed range 5 to 150 mm for D 3.0 mm (2019 US catalog p.2493)
+!MRS1.2-60.0-AC0.4  # MRS1.2-60.0-AC0.4: AC 0.4 mm is outside the range for D 1.2 mm (2019 US catalog p.2493): 0.5 to 1.8 mm, so that the tip keeps 0.2 mm
+!MRS1.2-60.0-AC2.0  # MRS1.2-60.0-AC2.0: AC 2.0 mm is outside the range for D 1.2 mm (2019 US catalog p.2493): 0.5 to 1.8 mm, so that the tip keeps 0.2 mm
+!MRS5.0-6.0-AC6.0  # MRS5.0-6.0-AC6.0: a taper of AC 6.0 mm leaves no straight part of L 6.0 mm; the page shows one (2019 US catalog p.2493)
+!MRS1.25-60.0  # `MRS1.25-60.0` is not a MISUMI mini rod ordering code; write MRS<D>-<L> or MRS<D>-<L>-AC<length>, such as MRS1.2-60.0
+!MRS1.2  # `MRS1.2` is not a MISUMI mini rod ordering code; write MRS<D>-<L> or MRS<D>-<L>-AC<length>, such as MRS1.2-60.0
+!MRSS1.2-60.0-1.0  # `MRSS1.2-60.0-1.0` is not a MISUMI mini rod ordering code; write MRSS<D>-<L> or MRSS<D>-<L>-AC<length>, such as MRSS1.2-60.0
+!MRS1.2-60.0-AC  # `MRS1.2-60.0-AC` is not a MISUMI mini rod ordering code; write MRS<D>-<L> or MRS<D>-<L>-AC<length>, such as MRS1.2-60.0

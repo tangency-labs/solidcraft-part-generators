@@ -1,0 +1,49 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "0add1fe893691639ab5cc461dd09644ea955ad79"
+sources_hash = "sha256:de4ae129a511e246c3ea0968eb87655b13ad746b39166282517e42e86031dafc"
+method = "Page 2168 was rendered large; every printed size was written down with the feature its extension lines end at, and the holes were counted, before the generator was opened. The six disc sizes and all 40 pairs of D and P with their thread were typed from the page and compared with data/sizes.csv and data/bores.csv by script, and every code of codes.txt was held against the 40 pairs; the types, the limits, the code reader and the recipe were read line by line against the list. The PDF read is the file named in sources.toml (same sha256). Not checked: nothing was built, measured or previewed, no tool of the repository except the hash and hole-count rules was run, and no person has reviewed it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "N solid, no letter slit, Z open sector; black anodize, with W clear anodize; 6063 aluminum alloy."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All six sizes agree. A is the hub beyond the disc, without t. C runs from the rim to the flat floor of the slit, which stays outside B in every size."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "All 40 pairs agree. The thread changes from M3 to M4 between P 8 and 9.5 or 10 for D 40, 45 and 50; D 28 and 32 have M3 only, D 60 M4 only."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "The front view shows the hub side. The sector starts at the wall at the top, on the vertical center line, and opens counterclockwise, to the left; it goes in to the outside of the hub and through the disc only. The recipe has it so."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "+0.01/+0.06 beside P in the side view; the middle, P + 0.035, is drawn and named."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "A/2 is measured from the free end of the hub. The front views draw one screw at the bottom and one at the right, a quarter turn apart, with no printed angle. README.md says that it is not printed; not_guaranteed says only that it is drawn so. The page leaves open the place of the screws against the slit, not the angle between them."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The page prints no tap drill; named in not_guaranteed."
+
+[[holes]]
+codes = "HPSCW?[NZ]?[0-9]{2}-.*"
+holes = 3
+source = "S1"
+page = "2168"
+note = "the shaft bore and two tapped set screw holes, each through one wall of the hub into the bore; the slit and the open sector are no holes"

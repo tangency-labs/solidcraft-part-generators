@@ -1,0 +1,12 @@
+# The page gives the size of the inside of the tube and distances from edges; the design holds the base in both directions and places from the axis.
+[[rows]]
+designs = ["hftank-stand"]
+data = "stands.csv"
+same = true
+[rows.values]
+base_x = "base_a if anchors == 4 else tube_w + 2*wall"
+base_y = "base_a"
+hole_x = "base_a/2 - hole_edge if anchors == 4 else 0"
+hole_y = "base_a/2 - hole_edge"
+tube_v = 'tube_v if tube_v != "" else tube_w'
+tap_x = "tube_w/4 if taps == 6 else 0"

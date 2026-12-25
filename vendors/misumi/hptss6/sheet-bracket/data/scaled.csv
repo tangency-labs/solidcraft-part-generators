@@ -1,0 +1,3 @@
+name,value,meaning,source,page,status
+bend_ro,1.9,outside bend radius of the angles except HPTBD6-50,S1,2755,derived
+bend_ri,0.9,inside bend radius of the angles except HPTBD6-50,S1,2755,derived

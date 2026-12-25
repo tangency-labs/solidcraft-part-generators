@@ -1,0 +1,9 @@
+key,form,holes,material,coating,widths,t_min,t_max,a_min,a_max,b_min,b_max,b_open,n_b_min,source,page,status
+ALB33HS,HS,3,A-36 steel,black oxide,20|25,10,20,65,120,50,120,,,S1,1895,published
+SALB33HS,HS,3,303/304 stainless steel,none,20|25,10,20,65,120,50,120,,,S1,1895,published
+ALB33VS,VS,3,A-36 steel,black oxide,20|25,10,20,65,120,65,120,50,,S2,1896,published
+SALB33VS,VS,3,303/304 stainless steel,none,20|25,10,20,65,120,65,120,50,,S2,1896,published
+ALB44HS,HS,4,A-36 steel,black oxide,20|25,10,20,80,120,65,120,,,S2,1897,published
+SALB44HS,HS,4,303/304 stainless steel,none,20|25,10,20,80,120,65,120,,,S2,1897,published
+ALB44VS,VS,4,A-36 steel,black oxide,20|25,10,20,80,120,80,120,65,85,S3,1898,published
+SALB44VS,VS,4,303/304 stainless steel,none,20|25,10,20,80,120,80,120,65,85,S3,1898,published

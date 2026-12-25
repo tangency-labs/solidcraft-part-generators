@@ -1,0 +1,41 @@
+id = "misumi.mrs.mini-rod"
+name = "MISUMI mini rods (MRS, MRSB, MRSM, MRSK, MRSD, MRSS, MRSG, MRSF, MRSC)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "MRS5.0-20.0-AC4.0"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Mini rod", "Pin", "MRS"]
+keywords = ["thin rod", "ground rod", "gauge pin", "tool steel rod", "needle", "pointed rod"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "mini-rod"
+generator  = "mrs-mini-rod"
+pattern    = '^(?P<type>MRS[BMKDSGFC]?)(?P<rest>[0-5](?:\.\d)?-[1-9]\d{0,2}(?:\.\d)?(?:-AC\d{1,2}(?:\.\d)?)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["MRS1.2-60.0", "MRS1.2-60.0-AC1.0"]
+negative_examples = ["MRS1.2", "MRS1.25-60.0"]
+
+[inputs]
+part_type = { choices = ["MRS", "MRSB", "MRSM", "MRSK", "MRSD", "MRSS", "MRSG", "MRSF", "MRSC"] }
+D = { min = 0.5, max = 5 }
+L = { min = 5, max = 150 }
+AC = { min = 0.5, max = 10 }
+
+[guarantee]
+not_guaranteed = [
+  "The ends are drawn sharp: the page asks for deburring and prints no size.",
+  "D and L are drawn at their nominal values; the printed limits are 0/-0.005 and +/-0.05.",
+  "No figure shows it, but L is taken over the whole rod, with the point.",
+  "An AC as long as the rod is refused, although the page has no rule for it.",
+  "Material, hardness, surface treatment and roughness are stated as printed and never checked."
+]

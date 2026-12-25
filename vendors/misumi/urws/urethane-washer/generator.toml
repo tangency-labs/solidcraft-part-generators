@@ -1,0 +1,50 @@
+id = "misumi.urws.urethane-washer"
+name = "MISUMI urethane washers (URWS, URFS, UAWS, URHWH, UREWH, VULFH, URCES and others)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "URFM-D19-V3-T4.5"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Urethane washer", "Rubber washer", "URWS", "URFM"]
+keywords = ["polyurethane", "bumper", "damper", "antistatic", "soft washer", "Vulkollan", "spacer"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "selectable"
+generator  = "urws-urethane-washer"
+pattern    = '^(?P<type>U[RA]W[SHM]|URWL|URHWH|UREW[HM])(?P<rest>[1-9]\d?-[1-9]\d?-[1-9]\d?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["URWL20-10-5", "UREWH20-10-5"]
+negative_examples = ["URWL20-10", "URWHS10-4-3"]
+
+[[declares.matches]]
+id         = "configurable"
+generator  = "urws-urethane-washer"
+pattern    = '^(?P<type>URF[SHMLY]|URF[HML]E|UAFSN|UAF[HM]|URHFH|VULF[HM]|UREF[HM]|URCE[SHM])-(?P<rest>D[1-9]\d{0,2}-V\d{1,2}-T\d{1,2}(?:\.[05])?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["URFM-D19-V3-T4.5", "VULFH-D19-V3-T4.5"]
+negative_examples = ["URFM-19-3-4.5", "URFM19-3-4.5"]
+
+[inputs]
+part_type = { choices = ["URWS", "URWH", "URWM", "URWL", "UAWS", "UAWH", "UAWM", "URHWH", "UREWH", "UREWM", "URFS", "URFH", "URFM", "URFL", "URFY", "URFHE", "URFME", "URFLE", "UAFSN", "UAFH", "UAFM", "URHFH", "VULFH", "VULFM", "UREFH", "UREFM", "URCES", "URCEH", "URCEM"] }
+D = { min = 6, max = 100 }
+V = { min = 0, max = 80 }
+T = { min = 1, max = 10 }
+
+[guarantee]
+not_guaranteed = [
+  "D, V and T are drawn at their nominal values, for the standard and the precision grade alike; the printed limits differ by grade and size.",
+  "The page prints two different hardnesses for UREWH and UREWM; both are named.",
+  "Material, hardness and color are stated as printed and never checked.",
+  "The marks that machining may leave on the side face are not drawn."
+]

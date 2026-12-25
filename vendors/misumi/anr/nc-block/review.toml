@@ -1,0 +1,75 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "0add1fe893691639ab5cc461dd09644ea955ad79"
+sources_hash = "sha256:1be459a36609d75ed221981ed139ba1582f23a483c39b68e840c3943523c0211"
+method = "Pages 1927, 1928, 1929 and 1930 were rendered large; every printed size was written down with the feature its extension lines end at, and the holes were counted, before the generator was opened. All 60 specification numbers were typed from the pages and compared with data/specs.csv by script; the sizes, the code reader and the recipe were read line by line against the list, for one block of each page and series. The PDFs read are the files named in sources.toml (same sha256). Not checked: nothing was built, measured or previewed, no tool of the repository except the hash and hole-count rules was run, and no person has reviewed it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 60 numbers agree in page, form, hole count, series, A, selection hole, dowel hole and material. The example ANR-320 printed on 1927 does not fit the tables of that page, which list 130 to 137 and 600 to 607; it stands in the 20 series table of 1928 (three side holes, M8, 8F7, A 80.0, 4140 alloy steel) and is made as that. The second table heading of 1927 says L-Shaped; drawing and numbers are the rectangular block."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1927, 1929: 12.5 or 10.0 from the hole line to the right edge of the front view, 25.0 or 20.0 is the thickness along the holes. 1928, 1930: 12.5 or 10.0 to both edges of the narrow side; 25.0 (M10 and 8F7) or 20.0 (M8 and 8F7, on 1930 M8 and 6F7 or 8F7) runs from the drilled face to the floor of the dowel holes and to the end of the thread. The tap drill goes further and every bore has a drill point, both without a size; not_guaranteed names them."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1927, 1929: 100.0 is the width of the front view, so 87.5 or 90.0 remain at the left of the hole line. 1928, 1930: 100.0 runs from the drilled narrow face to the back. The recipe has it so in both forms."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "9.0 (Start) from the bottom edge to the first dowel hole; from there 15.00 selection hole, 30.000 dowel hole and, on 1929 and 1930, 45.00 selection hole."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "8F7 +0.013/+0.028 on all four pages, 6F7 +0.010/+0.022 on 1929 and 1930; middles 8.0205 and 6.016."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "M10 x 1.5 and diameter 11 for the 25 series, M8 x 1.25 and diameter 9 for the 20 series. The side hole blocks are offered tapped only."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The pages print no tap drill; named in not_guaranteed."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "4140 alloy steel with black oxide, 304 stainless steel with a dash for the coating."
+
+[[holes]]
+codes = "ANR-(13[0-7]|60[0-7])"
+holes = 3
+source = "S1"
+page = "1927"
+note = "two dowel holes with one selection hole between them, all through the thickness"
+
+[[holes]]
+codes = "ANR-(23[0-3]|32[0-3])"
+holes = 3
+source = "S2"
+page = "1928"
+note = "two dowel holes with one tapped hole between them, blind, from the narrow face"
+
+[[holes]]
+codes = "ANR-(14[0-7]|44[0-7]|30[1-8])"
+holes = 4
+source = "S2"
+page = "1929"
+note = "two dowel holes and two selection holes in turn, all through the thickness"
+
+[[holes]]
+codes = "ANR-(24[0-3]|54[0-3]|31[1-4])"
+holes = 4
+source = "S3"
+page = "1930"
+note = "two dowel holes and two tapped holes in turn, blind, from the narrow face"

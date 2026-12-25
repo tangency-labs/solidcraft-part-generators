@@ -1,0 +1,54 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "47db345842250d6eca3ae5adcba414b75ae3d976"
+sources_hash = "sha256:1db7a41ac808f5b0f1db4009d0d70c7771080354c315efaed1ecb2adf736b85e"
+method = "The page was rendered large and the feature each letter ends at was written down before the generator was opened. Every value in data/ was compared by script with a transcription typed from the page images (typed after data/ had been seen, so not blind), and the recipe's configuration rows with those values; the code reader and the profile were followed by reading. Not checked: no build, no code run through the readers, no check, lint or test run, no measured part. No person review."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1640 Hex: all five rows agree: L from 16.00 with M5 x 8 for B 8 and 10, from 22.00 with M8 x 12 for B 13, 17 and 19. The page says coarse."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1640 Round: all six rows agree. D 6 and 8 have a dash under W, so the W types start at D 10; the W ranges follow M+2<W<D. The page says coarse."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1640: L is the whole length, l the full thread from the left end face, B across the flats of the hex, W across the two wrench flats, D the round. The flats run the whole length in the side view. The profiles match."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1640: 2-C0.5 or less on both outer edges of the round body. The largest value is drawn and named in not_guaranteed."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1640: not printed; 0.4 lies inside C0.5 or less and is named in not_guaranteed. With 0.5 and W = D - 1 the end circle is exactly as wide as W."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1640: no drill is printed. Appearance only and named in not_guaranteed."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1640: all nine types agree in material, treatment and hardness."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1640: JPRM8-20.00, JPHUF6-20.00 and BJPHUW10-17.00-W8 are printed and accepted."
+
+[[holes]]
+codes = '.+'
+holes = 1
+source = "S1"
+page = "1640"
+note = "one blind tapped hole in the left end; the other end is plain"

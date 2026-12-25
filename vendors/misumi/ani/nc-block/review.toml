@@ -1,0 +1,56 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "0add1fe893691639ab5cc461dd09644ea955ad79"
+sources_hash = "sha256:bac74e387e267a7af7af5ddd87f77e6f63a59f6475e56e0c4dbbdd87a53423f8"
+method = "Pages 1922 and 1923 were rendered large; every printed size was written down with the feature its extension lines end at, and the holes were counted, before the generator was opened. All 40 specification numbers were typed from the pages and compared with data/specs.csv by script; the sizes, the code reader and the recipe were read line by line against the list, for a 25 and a 20 series block with three and with four holes. The PDF read is the file named in sources.toml (same sha256). Not checked: nothing was built, measured or previewed, no tool of the repository except the hash and hole-count rules was run, and no person has reviewed it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1922 and 1923: all 40 numbers agree in hole count, series, A, B, selection hole, dowel hole and material. Nothing else is accepted."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Front views: 12.5 (25 series) or 10.0 (20 series) from the hole line to each side edge, so 25.0 or 20.0 wide; B, in the side view, is the size along the holes, 25.0 or 20.0 from the table."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Front views: 9.0 (Start) from the bottom edge to the first dowel hole; from that hole 15.00 to a selection hole, 30.000 to the second dowel hole, and on 1923 45.00 to the second selection hole. A runs from the bottom to the top edge, so the free length is at the top. The block is the same seen from the front and from the back. The side views draw every hole with hidden lines from face to face. The small marking view of 1922 shows four holes on the three-hole page; the main views, the title and the callout count three."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "8F7 +0.013/+0.028 on both pages, 6F7 +0.010/+0.022 on 1923; middles 8.0205 and 6.016."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "M10 x 1.5 and diameter 11 for the 25 series, M8 x 1.25 and diameter 9 for the 20 series."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "The pages print no tap drill; named in not_guaranteed."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "4140 alloy steel with black oxide, 304 stainless steel with a dash for the coating."
+
+[[holes]]
+codes = "ANI-(08[0-3]|12[0-3]|20[6-9]|21[6-9])"
+holes = 3
+source = "S1"
+page = "1922"
+note = "two dowel holes with one selection hole between them, all through B"
+
+[[holes]]
+codes = "ANI-(08[4-7]|12[6-9]|20[1-4]|21[1-4]|38[4-7]|42[6-9])"
+holes = 4
+source = "S1"
+page = "1923"
+note = "two dowel holes and two selection holes in turn, all through B"

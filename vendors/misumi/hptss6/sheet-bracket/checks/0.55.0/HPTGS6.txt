@@ -1,0 +1,31 @@
+== HPTGS6
+PASS      one closed bracket body                                spec         1  got          1           [S1 2019 US p.2755]
+PASS      left side                                              spec       -14  got   -14.0000  +-0.005  [S1 2019 US p.2755]
+PASS      right side                                             spec        14  got    14.0000  +-0.005  [S1 2019 US p.2755]
+PASS      foot tab end                                           spec         0  got     0.0000  +-0.005  [S1 2019 US p.2755]
+PASS      top tab outside face                                   spec       205  got   205.0000  +-0.005  [S1 2019 US p.2755]
+PASS      foot tab underside                                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.2755]
+PASS      top tab end                                            spec       205  got   205.0000  +-0.005  [S1 2019 US p.2755]
+PASS      T of the foot tab: top face at z                       spec       yes  got        yes           [S1 2019 US p.2755]
+PASS      T of the top tab: inside face at y                     spec       yes  got        yes           [S1 2019 US p.2755]
+PASS      slope, lower face between the two printed bend points  spec       yes  got        yes           [S1 2019 US p.2755] 150 from the right face and 150 from the underside, at 45 degrees
+PASS      slope, upper face one T above                          spec       yes  got        yes           [S1 2019 US p.2755]
+PASS      foot tab end edge between its chamfers                 spec       yes  got        yes           [S1 2019 US p.2755]
+PASS      top tab end edge between its chamfers                  spec       yes  got        yes           [S1 2019 US p.2755]
+PASS      C3 foot tab, left                                      spec       yes  got        yes           [S1 2019 US p.2755]
+PASS      C3 top tab, left                                       spec       yes  got        yes           [S1 2019 US p.2755]
+PASS      C3 foot tab, right                                     spec       yes  got        yes           [S1 2019 US p.2755]
+PASS      C3 top tab, right                                      spec       yes  got        yes           [S1 2019 US p.2755]
+PASS      foot tab holes: count                                  spec         2  got          2           [S1 2019 US p.2755]
+PASS      foot tab hole near the bend at (0, 42.5)               spec       yes  got        yes           [S1 2019 US p.2755] nearest found (0.0, 42.5)
+PASS      foot tab hole far from the bend at (0, 12.5)           spec       yes  got        yes           [S1 2019 US p.2755] nearest found (0.0, 12.5)
+GAP       foot tab holes across the width                        spec not printed  got          -           [S1 2019 US p.2755] no view shows them across the width; modeled in the middle, as the top tab's
+PASS      top tab holes: count                                   spec         2  got          2           [S1 2019 US p.2755]
+PASS      top tab hole near the bend at (0, 162.5)               spec       yes  got        yes           [S1 2019 US p.2755] nearest found (0.0, 162.5)
+PASS      top tab hole far from the bend at (0, 192.5)           spec       yes  got        yes           [S1 2019 US p.2755] nearest found (0.0, 192.5)
+PASS      openings along Z go through the plate: floors found    spec         0  got          0           [S1 2019 US p.2755]
+PASS      openings along Y go through the plate: floors found    spec         0  got          0           [S1 2019 US p.2755]
+GAP       bend radii                                             spec not printed  got          -           [S1 2019 US p.2755] drawn sharp and modeled sharp
+GAP       mass                                                   spec     213 g  got          -           [S1 2019 US p.2755] one printed mass for steel and stainless steel, and no density on the page; never checked
+GAP       number of holes, counted on the page                   spec         4  got          -           [S1 p.2755] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+25/25 passed, 4 declared gaps (GAP rows: shown, not counted)

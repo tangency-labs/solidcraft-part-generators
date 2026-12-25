@@ -1,0 +1,116 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "8ed1f97e9f0a1bed4e2de9c7ec936d6deda535bb7de1d4c976a35a6fba370074"
+catalogue = "MISUMI FA catalog 2019 US: NAAMS Components, L Blocks - L Wide Blocks"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1892.pdf"
+pages = "1892 (left page of the PDF, three holes) and 1893 (right page, four holes, standard); no later edition of this file (_001, _002) is published"
+
+[[source]]
+id = "S2"
+sha256 = "0ee180f2014c05e1c0cceedf39d0e245d02162e3366a8583f8bdece4fc97ebfb"
+catalogue = "MISUMI FA catalog 2019 US: NAAMS Components, L Blocks - L Wide Blocks"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1894.pdf"
+pages = "1894 (left page, four holes, opposite); no later edition is published"
+
+[[dimension]]
+id = 1
+item = "The 26 metric specifications with series, holes, dowel holes and material"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "1892 to 1894 specification tables with metric holes"
+status = "published"
+note = "data/specs.csv"
+
+[[dimension]]
+id = 2
+item = "The 10 inch specifications that are refused"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "1892 to 1894 specification tables with inch holes"
+status = "published"
+note = "data/refused.csv; 3/8-16 threads, 13/32 through holes, 5/16 dowel holes +0.0005/+0.0010 inch"
+
+[[dimension]]
+id = 3
+item = "Section: hole line to the outer face 32.50 / 35.00, to the inner face 13.00 / 15.00, to the free end 12.50 / 10.00, in both legs"
+value = ""
+source = ["S1", "S2"]
+source_text = "drawing label"
+page = "1892 to 1894 side and front views"
+status = "labelled"
+note = "data/series.csv"
+
+[[dimension]]
+id = 4
+item = "Width from the first dowel hole: 9.0 and 39.0, 24.0 and 39.0, 9.0 and 54.0; selection holes at 15.00, at 15.00 on both sides, at 15.00 and 45.00"
+value = ""
+source = ["S1", "S2"]
+source_text = "drawing label"
+page = "1892 to 1894 top and front views"
+status = "labelled"
+note = "data/forms.csv; a minus sign means to the left in the front view"
+
+[[dimension]]
+id = 5
+item = "Second dowel hole 30.000, overall 45.0, chamfer 1.5 x 45 degrees"
+value = ""
+source = ["S1", "S2"]
+source_text = "drawing label"
+page = "1892 to 1894 drawings"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 6
+item = "Dowel hole limits: 8F7 +0.013/+0.028, 8H6 0/+0.009, 6H6 0/+0.008"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "1892 to 1894 dowel hole columns"
+status = "published"
+note = "data/dowels.csv; drawn at the middle of the limits"
+
+[[dimension]]
+id = 7
+item = "Selection holes: M10x1.5, M8x1.25, diameter 11 and 9 through"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "1892 to 1894 hole columns and notes"
+status = "published"
+note = "data/selection.csv"
+
+[[dimension]]
+id = 8
+item = "Tap drill of M10 and M8: 8.5 and 6.8 mm"
+value = ""
+source = ["S1"]
+source_text = "not printed"
+page = "1892 to 1894 print the thread only"
+status = "approximate"
+note = "data/selection.csv; shown by the check, never counted as a pass"
+
+[[dimension]]
+id = 9
+item = "Inner corner R 0.50 max."
+value = ""
+source = ["S1", "S2"]
+source_text = "drawing label"
+page = "1892 to 1894 side views"
+status = "labelled"
+note = "a largest value only; the corner is drawn sharp"
+
+[[dimension]]
+id = 10
+item = "Materials and coatings: A-36 steel with black oxide, 304 stainless steel"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "1892 to 1894 material tables"
+status = "published"
+note = "data/materials.csv"

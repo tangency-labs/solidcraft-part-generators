@@ -1,0 +1,5 @@
+key,design,shape,planes,sizes,screws,material,surface,l_min,l_max,corner_r,order,example,source,page,status
+HFHL,angle,angle,X|Y,1530|2020|2040|2525|2550|3030|4040|5050|6060|7575|100100|150150,N3|N4|N5|N6|N8,6063-T5 aluminum alloy,clear anodize,50,2000,0.3,HFHL<AB>-<T>-<L>[-N<N>-<holes>],HFHL2040-2-90-N8-XA42-XB62-YA20-YB42,S1,2884,published
+HFHC,channel,channel,X|Y|Z,1515|1530|2020|2040|2525|2550,N3|N4|N5|N6|N8,6063-T5 aluminum alloy,clear anodize,50,2000,0.3,HFHC<AB>-<T>-<L>[-N<N>-<holes>],HFHC2040-2-90-N8-XA50-YA20-ZA20-ZB42,S1,2884,published
+HFHF,flat,flat bar,Y,10|15|20|25|30|40|50,N3|N4|N5|N6|N8,6063-T5 aluminum alloy,clear anodize,50,2000,0.3,HFHF<A>-<T>-<L>[-N<N>-<holes>],HFHF20-2-90-N8-YA20-YB55,S1,2885,published
+HFHQ,tube,rectangular tube,X|Y|Z|Q,1515|1530|2020|2040|2525|2550|3030|3060|4040|4080|5050,N3|N4|N5|N6|N8,6063-T5 aluminum alloy,clear anodize,50,2000,0.3,HFHQ<AB>-<T>-<L>[-N<N>-<holes>],HFHQ2040-2-90-N8-YA60-ZA20-QA45,S1,2885,published

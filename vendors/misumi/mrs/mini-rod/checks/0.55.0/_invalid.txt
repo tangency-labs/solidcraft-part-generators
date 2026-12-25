@@ -1,0 +1,11 @@
+MRS5.1-50.0	MRS5.1-50.0: D 5.1 mm is not offered for MRS (2019 US catalog p.2493); offered: 0.5 to 5.0 mm in steps of 0.1 mm
+MRSB0.4-20.0	MRSB0.4-20.0: D 0.4 mm is not offered for MRSB (2019 US catalog p.2493); offered: 0.5 to 5.0 mm in steps of 0.1 mm
+MRSK1.2-60.1	MRSK1.2-60.1: L 60.1 mm is outside the printed range 5 to 60 mm for D 1.2 mm (2019 US catalog p.2493)
+MRSC3.0-4.9	MRSC3.0-4.9: L 4.9 mm is outside the printed range 5 to 150 mm for D 3.0 mm (2019 US catalog p.2493)
+MRS1.2-60.0-AC0.4	MRS1.2-60.0-AC0.4: AC 0.4 mm is outside the range for D 1.2 mm (2019 US catalog p.2493): 0.5 to 1.8 mm, so that the tip keeps 0.2 mm
+MRS1.2-60.0-AC2.0	MRS1.2-60.0-AC2.0: AC 2.0 mm is outside the range for D 1.2 mm (2019 US catalog p.2493): 0.5 to 1.8 mm, so that the tip keeps 0.2 mm
+MRS5.0-6.0-AC6.0	MRS5.0-6.0-AC6.0: a taper of AC 6.0 mm leaves no straight part of L 6.0 mm; the page shows one (2019 US catalog p.2493)
+MRS1.25-60.0	`MRS1.25-60.0` is not a MISUMI mini rod ordering code; write MRS<D>-<L> or MRS<D>-<L>-AC<length>, such as MRS1.2-60.0
+MRS1.2	`MRS1.2` is not a MISUMI mini rod ordering code; write MRS<D>-<L> or MRS<D>-<L>-AC<length>, such as MRS1.2-60.0
+MRSS1.2-60.0-1.0	`MRSS1.2-60.0-1.0` is not a MISUMI mini rod ordering code; write MRSS<D>-<L> or MRSS<D>-<L>-AC<length>, such as MRSS1.2-60.0
+MRS1.2-60.0-AC	`MRS1.2-60.0-AC` is not a MISUMI mini rod ordering code; write MRS<D>-<L> or MRS<D>-<L>-AC<length>, such as MRS1.2-60.0

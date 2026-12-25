@@ -1,0 +1,54 @@
+format = "solidcraft-generator/2"
+id = "jpat-height-pin"
+name = "MISUMI press-fit height adjusting pins"
+license = "CC0-1.0"
+model = "jpat-height-pin.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["JPAT", "JPAM", "JPATF", "JPAMF", "BJPAT", "BJPAM", "BJPATF", "BJPAMF", "HJPAT", "HJPAM", "HJPATF", "HJPAMF", "SJPAT", "SJPAM", "SJPATF", "SJPAMF", "CJPAT", "CJPAM", "CJPATF", "CJPAMF"] }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."3"]
+source = "S1"
+page = "2019 US p.1639"
+status = "needs_review"
+note = "Printed d and l; L and D come from the code"
+
+[rows."4"]
+source = "S1"
+page = "2019 US p.1639"
+status = "needs_review"
+note = "Printed d and l; L and D come from the code"
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.1639"
+status = "needs_review"
+note = "Printed d and l; L and D come from the code"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.1639"
+status = "needs_review"
+note = "Printed d and l; L and D come from the code"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.1639"
+status = "needs_review"
+note = "Printed d and l; L and D come from the code"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.1639"
+status = "needs_review"
+note = "Printed d and l; L and D come from the code"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.1639"
+status = "needs_review"
+note = "Printed d and l; L and D come from the code"

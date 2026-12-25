@@ -1,0 +1,7 @@
+# The two slot columns lie evenly about the center line.
+[[rows]]
+designs = ["hflank-stand"]
+data = "stands.csv"
+same = true
+[rows.values]
+slot_x = 'slot_pitch/2 if slot_pitch != "" else 0'

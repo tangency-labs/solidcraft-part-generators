@@ -1,0 +1,32 @@
+== SHPTTS6-SET
+PASS      one closed bracket body                              spec         1  got          1           [S1 2019 US p.2755]
+PASS      back at z                                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.2755]
+PASS      T plate thickness, front at z                        spec         3  got     3.0000  +-0.005  [S1 2019 US p.2755]
+PASS      left bar end                                         spec       -50  got   -50.0000  +-0.005  [S1 2019 US p.2755]
+PASS      right bar end                                        spec        50  got    50.0000  +-0.005  [S1 2019 US p.2755]
+PASS      stem end                                             spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2755]
+PASS      top edge                                             spec        90  got    90.0000  +-0.005  [S1 2019 US p.2755]
+PASS      stem end edge                                        spec       yes  got        yes           [S1 2019 US p.2755] side face at (0, 0)
+PASS      C5 stem end, right                                   spec       yes  got        yes           [S1 2019 US p.2755] side face at (11.5, 2.5)
+PASS      stem right edge                                      spec       yes  got        yes           [S1 2019 US p.2755] side face at (14, 33.5)
+PASS      bar lower edge, right                                spec       yes  got        yes           [S1 2019 US p.2755] side face at (29.5, 62)
+PASS      C5 bar right, lower                                  spec       yes  got        yes           [S1 2019 US p.2755] side face at (47.5, 64.5)
+PASS      bar right end edge                                   spec       yes  got        yes           [S1 2019 US p.2755] side face at (50, 76)
+PASS      C5 bar right, upper                                  spec       yes  got        yes           [S1 2019 US p.2755] side face at (47.5, 87.5)
+PASS      bar top edge                                         spec       yes  got        yes           [S1 2019 US p.2755] side face at (0, 90)
+PASS      C5 bar left, upper                                   spec       yes  got        yes           [S1 2019 US p.2755] side face at (-47.5, 87.5)
+PASS      bar left end edge                                    spec       yes  got        yes           [S1 2019 US p.2755] side face at (-50, 76)
+PASS      C5 bar left, lower                                   spec       yes  got        yes           [S1 2019 US p.2755] side face at (-47.5, 64.5)
+PASS      bar lower edge, left                                 spec       yes  got        yes           [S1 2019 US p.2755] side face at (-29.5, 62)
+PASS      stem left edge                                       spec       yes  got        yes           [S1 2019 US p.2755] side face at (-14, 33.5)
+PASS      C5 stem end, left                                    spec       yes  got        yes           [S1 2019 US p.2755] side face at (-11.5, 2.5)
+PASS      outline edges: count                                 spec        14  got         14           [S1 2019 US p.2755]
+PASS      holes: count                                         spec         4  got          4           [S1 2019 US p.2755]
+PASS      bar left hole, row 1 at (-40, 76)                    spec       yes  got        yes           [S1 2019 US p.2755] nearest found (-40.0, 76.0)
+PASS      bar right hole, row 1 at (40, 76)                    spec       yes  got        yes           [S1 2019 US p.2755] nearest found (40.0, 76.0)
+PASS      stem end hole, column 1 at (0, 10)                   spec       yes  got        yes           [S1 2019 US p.2755] nearest found (0.0, 10.0)
+PASS      stem next hole, column 1 at (0, 40)                  spec       yes  got        yes           [S1 2019 US p.2755] nearest found (0.0, 40.0)
+PASS      openings along Z go through the plate: floors found  spec         0  got          0           [S1 2019 US p.2755]
+GAP       mass                                                 spec     106 g  got          -           [S1 2019 US p.2755] one printed mass for steel and stainless steel, and no density on the page; never checked
+GAP       number of holes, counted on the page                 spec         4  got          -           [S1 p.2755] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+28/28 passed, 2 declared gaps (GAP rows: shown, not counted)

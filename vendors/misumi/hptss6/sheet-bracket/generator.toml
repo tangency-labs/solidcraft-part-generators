@@ -1,0 +1,100 @@
+id = "misumi.hptss6.sheet-bracket"
+name = "MISUMI sheet metal plates and brackets for HFS6 extrusions (HPTSS6, HPTLS6, HPTCUL6, HPTTS6, HPTPS6, HPTBS6, HPTGS6 and more)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HPTLS6"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Sheet metal plate", "Sheet metal bracket", "HPTSS6", "HPTSSL6", "HPTLS6", "HPTLD6", "HPTCUL6", "HPTTS6", "HPTTD6", "HPTPS6", "HPTBS6", "HPTBD6", "HPTBDW6", "HPTGS6"]
+keywords = ["bracket", "sheet metal plate", "aluminum frame", "extrusion bracket", "slot 8", "30 series", "gusset", "joining plate"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "strip"
+generator  = "hptss6-strip"
+pattern    = '^S?HPTSSL?6(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HPTSS6", "SHPTSSL6-SET"]
+negative_examples = ["HPTSD6", "HPTSS6SET"]
+
+[[declares.matches]]
+id         = "corner"
+generator  = "hptss6-corner"
+pattern    = '^(?:S?HPTLS6|HPTLD6(?:-50)?)(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HPTLS6", "HPTLD6-50-SET"]
+negative_examples = ["HPTLN6", "SHPTLD6"]
+
+[[declares.matches]]
+id         = "gusset"
+generator  = "hptss6-gusset"
+pattern    = '^S?HPTCUL6(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HPTCUL6", "SHPTCUL6-SET"]
+negative_examples = ["HPTUL6", "HPTWUL6"]
+
+[[declares.matches]]
+id         = "tee"
+generator  = "hptss6-tee"
+pattern    = '^(?:S?HPTTS6|HPTTD6)(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HPTTS6", "HPTTD6-SET"]
+negative_examples = ["SHPTTD6", "HPTTS5"]
+
+[[declares.matches]]
+id         = "cross"
+generator  = "hptss6-cross"
+pattern    = '^HPTPS6(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HPTPS6", "HPTPS6-SET"]
+negative_examples = ["SHPTPS6", "HPTPS8"]
+
+[[declares.matches]]
+id         = "angle"
+generator  = "hptss6-angle"
+pattern    = '^(?:(?:S?HPTB[SD]6|HPTBD6-50)(?:-SET)?|S?HPTBDW6)$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HPTBS6", "HPTBD6-50-SET", "SHPTBDW6"]
+negative_examples = ["HPTBDW6-SET", "SHPTBD6-50"]
+
+[[declares.matches]]
+id         = "brace"
+generator  = "hptss6-brace"
+pattern    = '^HPTGS6(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HPTGS6", "HPTGS6-SET"]
+negative_examples = ["SHPTGS6", "HPTGS"]
+
+[inputs]
+part_type = { choices = ["HPTSS6", "SHPTSS6", "HPTSSL6", "SHPTSSL6", "HPTLS6", "SHPTLS6", "HPTLD6-50", "HPTLD6", "HPTCUL6", "SHPTCUL6", "HPTTS6", "SHPTTS6", "HPTTD6", "HPTPS6", "HPTBS6", "SHPTBS6", "HPTBD6", "SHPTBD6", "HPTBD6-50", "HPTBDW6", "SHPTBDW6", "HPTGS6"] }
+tail = { choices = ["SET"] }
+
+[guarantee]
+not_guaranteed = [
+  "Bend radii of HPTBS6, HPTBD6 and HPTBDW6 are not printed: scaled from the side views, outside 1.9 mm and inside 0.9 mm for steel and stainless steel (appearance, approximate). HPTBD6-50 and HPTGS6 are drawn and modeled with sharp bends.",
+  "Drawn in the middle without a printed number, so modeled there and never checked: the hole row across HPTSS6 and HPTSSL6, the stem of HPTTD6 along its bar, both arms of HPTPS6 along each other and its holes across the arms, the two foot holes of HPTBD6 and HPTBD6-50 across the width, and the upright slots of every bent angle across the width.",
+  "The foot tab holes of HPTGS6 across the width are in no view (14 is drawn for the top tab): modeled in the middle like the top tab, never checked.",
+  "Not made, because a size is not printed: HPTSD6 (hole pitch across the plate), HPTLN6 (places of the foot holes), HPTUL6 (end widths, flange height) and HPTWUL6 (end widths), nor their stainless steel forms.",
+  "The screws and nuts of -SET are named in the properties and are not modeled.",
+  "Mass is not checked: one value is printed for steel and stainless steel, and the page gives no density. Material and surface treatment are stated as printed; no plating thickness is added."
+]

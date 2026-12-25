@@ -1,0 +1,27 @@
+== HFHF20-2-90-N8-YA20-YB55
+PASS      one closed body                                   spec         1  got          1           [S1 2019 US p.2885]
+PASS      first end at x                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.2885]
+PASS      L, other end at x                                 spec        90  got    90.0000  +-0.005  [S1 2019 US p.2885]
+PASS      T, far side at y                                  spec        -2  got    -2.0000  +-0.005  [S1 2019 US p.2885]
+PASS      back at y                                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.2885]
+PASS      underside at z                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.2885]
+PASS      A, top at z                                       spec        20  got    20.0000  +-0.005  [S1 2019 US p.2885]
+PASS      end of the upright                                spec       yes  got        yes           [S1 2019 US p.2885]
+PASS      lower edge                                        spec       yes  got        yes           [S1 2019 US p.2885]
+PASS      4-R0.3: count                                     spec         4  got          4           [S1 2019 US p.2885]
+PASS      corner round at (-1.7, 0.3)                       spec       yes  got        yes           [S1 2019 US p.2885]
+PASS      corner round at (-0.3, 0.3)                       spec       yes  got        yes           [S1 2019 US p.2885]
+PASS      corner round at (-1.7, 19.7)                      spec       yes  got        yes           [S1 2019 US p.2885]
+PASS      corner round at (-0.3, 19.7)                      spec       yes  got        yes           [S1 2019 US p.2885]
+PASS      plane Y, holes: count                             spec         2  got          2           [S1 2019 US p.2885]
+PASS      YA from the first end                             spec        20  got    20.0000  +-0.005  [S1 2019 US p.2885]
+PASS      YA in the middle of the side                      spec        10  got    10.0000  +-0.005  [S1 2019 US p.2885]
+PASS      YA diameter d for N8                              spec         9  got     9.0000  +-0.005  [S1 2019 US p.2885]
+PASS      YB from the first end                             spec        55  got    55.0000  +-0.005  [S1 2019 US p.2885]
+PASS      YB in the middle of the side                      spec        10  got    10.0000  +-0.005  [S1 2019 US p.2885]
+PASS      YB diameter d for N8                              spec         9  got     9.0000  +-0.005  [S1 2019 US p.2885]
+PASS      plane Y, holes go through the wall: floors found  spec         0  got          0           [S1 2019 US p.2885]
+PASS      holes on their axes, whole bar: count             spec         2  got          2           [S1 2019 US p.2885]
+GAP       mass                                              spec per meter  got          -           [S1 2019 US p.2885] printed for the bar without holes, and the page gives no density; never checked
+GAP       number of holes, counted on the page              spec         2  got          -           [S1 p.2885] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+23/23 passed, 2 declared gaps (GAP rows: shown, not counted)

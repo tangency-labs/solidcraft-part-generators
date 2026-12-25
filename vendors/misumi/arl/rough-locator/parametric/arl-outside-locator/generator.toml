@@ -1,0 +1,108 @@
+format = "solidcraft-generator/2"
+id = "arl-outside-locator"
+name = "MISUMI ARL rough locators, L-shaped, bent away from the foot"
+license = "CC0-1.0"
+model = "arl-outside-locator.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["ARL"] }
+spec = { type = "text", min = 1, max = 8, escape = "[A-Za-z0-9]" }
+
+[[template]]
+pattern = '{part_type}-{spec}'
+
+[rows."075L"]
+source = "S3"
+page = "2019 US p.1935"
+status = "needs_review"
+note = "Printed A, bend, foot and width; thickness and slot width at the middle of their limits; the slot length is read between centers"
+
+[rows."076L"]
+source = "S3"
+page = "2019 US p.1935"
+status = "needs_review"
+note = "Printed A, bend, foot and width; thickness and slot width at the middle of their limits; the slot length is read between centers"
+
+[rows."100L"]
+source = "S3"
+page = "2019 US p.1935"
+status = "needs_review"
+note = "Printed A, bend, foot and width; thickness and slot width at the middle of their limits; the slot length is read between centers"
+
+[rows."101L"]
+source = "S3"
+page = "2019 US p.1935"
+status = "needs_review"
+note = "Printed A, bend, foot and width; thickness and slot width at the middle of their limits; the slot length is read between centers"
+
+[rows."125L"]
+source = "S3"
+page = "2019 US p.1935"
+status = "needs_review"
+note = "Printed A, bend, foot and width; thickness and slot width at the middle of their limits; the slot length is read between centers"
+
+[rows."126L"]
+source = "S3"
+page = "2019 US p.1935"
+status = "needs_review"
+note = "Printed A, bend, foot and width; thickness and slot width at the middle of their limits; the slot length is read between centers"
+
+[rows."150L"]
+source = "S3"
+page = "2019 US p.1935"
+status = "needs_review"
+note = "Printed A, bend, foot and width; thickness and slot width at the middle of their limits; the slot length is read between centers"
+
+[rows."151L"]
+source = "S3"
+page = "2019 US p.1935"
+status = "needs_review"
+note = "Printed A, bend, foot and width; thickness and slot width at the middle of their limits; the slot length is read between centers"
+
+[rows."175L"]
+source = "S3"
+page = "2019 US p.1935"
+status = "needs_review"
+note = "Printed A, bend, foot and width; thickness and slot width at the middle of their limits; the slot length is read between centers"
+
+[rows."176L"]
+source = "S3"
+page = "2019 US p.1935"
+status = "needs_review"
+note = "Printed A, bend, foot and width; thickness and slot width at the middle of their limits; the slot length is read between centers"
+
+[rows."200L"]
+source = "S3"
+page = "2019 US p.1935"
+status = "needs_review"
+note = "Printed A, bend, foot and width; thickness and slot width at the middle of their limits; the slot length is read between centers"
+
+[rows."201L"]
+source = "S3"
+page = "2019 US p.1935"
+status = "needs_review"
+note = "Printed A, bend, foot and width; thickness and slot width at the middle of their limits; the slot length is read between centers"
+
+[rows."225L"]
+source = "S3"
+page = "2019 US p.1935"
+status = "needs_review"
+note = "Printed A, bend, foot and width; thickness and slot width at the middle of their limits; the slot length is read between centers"
+
+[rows."226L"]
+source = "S3"
+page = "2019 US p.1935"
+status = "needs_review"
+note = "Printed A, bend, foot and width; thickness and slot width at the middle of their limits; the slot length is read between centers"
+
+[rows."250L"]
+source = "S3"
+page = "2019 US p.1935"
+status = "needs_review"
+note = "Printed A, bend, foot and width; thickness and slot width at the middle of their limits; the slot length is read between centers"
+
+[rows."251L"]
+source = "S3"
+page = "2019 US p.1935"
+status = "needs_review"
+note = "Printed A, bend, foot and width; thickness and slot width at the middle of their limits; the slot length is read between centers"

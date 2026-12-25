@@ -1,0 +1,25 @@
+HPSC40-PC11-SC1.8	HPSC40-PC11-SC1.8: the alterations SC (slit width), PC (shaft bore) and NC (number of slits) are not made (2019 US catalog p.2168)
+HPSC40-10-SC1.8	HPSC40-10-SC1.8: the alterations SC (slit width), PC (shaft bore) and NC (number of slits) are not made (2019 US catalog p.2168)
+HPSCN32-PC7	HPSCN32-PC7: the alterations SC (slit width), PC (shaft bore) and NC (number of slits) are not made (2019 US catalog p.2168)
+HPSCW50-10-NC3	HPSCW50-10-NC3: the alterations SC (slit width), PC (shaft bore) and NC (number of slits) are not made (2019 US catalog p.2168)
+HPSC30-5	HPSC30-5: D 30 is not printed; the page has 28, 32, 40, 45, 50 and 60 (2019 US catalog p.2168)
+HPSCN55-10	HPSCN55-10: D 55 is not printed; the page has 28, 32, 40, 45, 50 and 60 (2019 US catalog p.2168)
+HPSC28-3	HPSC28-3: P 3 is not printed for D 28; the page has 5, 6, 8 (2019 US catalog p.2168)
+HPSC45-6.35	HPSC45-6.35: P 6.35 is not printed for D 45; the page has 5, 6, 8, 10, 12, 15 (2019 US catalog p.2168)
+HPSCN50-3	HPSCN50-3: P 3 is not printed for D 50; the page has 4, 5, 6, 6.35, 8, 9.5, 10, 12, 15 (2019 US catalog p.2168)
+HPSC60-5	HPSC60-5: P 5 is not printed for D 60; the page has 6, 6.35, 8, 9.5, 10, 12, 15 (2019 US catalog p.2168)
+HPSC40-6.0	HPSC40-6.0: P 6.0 is not printed for D 40; the page has 3, 4, 5, 6, 6.35, 8, 9.5, 10, 12 (2019 US catalog p.2168)
+HPSCZ32-10-90	HPSCZ32-10-90: P 10 is not printed for D 32; the page has 3, 4, 5, 6, 6.35, 8 (2019 US catalog p.2168)
+HPSCZ40-10	HPSCZ40-10: the open sector needs its angle Z, for example HPSCZ40-10-180 (2019 US catalog p.2168)
+HPSC40-10-90	HPSC40-10-90: the angle Z belongs to HPSCZ, not to HPSC (2019 US catalog p.2168)
+HPSCWN40-10-90	HPSCWN40-10-90: the angle Z belongs to HPSCWZ, not to HPSCWN (2019 US catalog p.2168)
+HPSCZ40-10-9	HPSCZ40-10-9: Z 9 is not offered; whole degrees from 10 to 350 are (2019 US catalog p.2168)
+HPSCZ40-10-351	HPSCZ40-10-351: Z 351 is not offered; whole degrees from 10 to 350 are (2019 US catalog p.2168)
+HPSCZ40-10-090	HPSCZ40-10-090: Z 090 is not offered; whole degrees from 10 to 350 are (2019 US catalog p.2168)
+HPSCZ40-10-90.5	HPSCZ40-10-90.5: Z 90.5 is not offered; whole degrees from 10 to 350 are (2019 US catalog p.2168)
+HPSC40	`HPSC40` is not a MISUMI HPSC photo sensor cam ordering code
+HPSC4O-10	`HPSC4O-10` is not a MISUMI HPSC photo sensor cam ordering code
+HPSCC50-15	`HPSCC50-15` is not a MISUMI HPSC photo sensor cam ordering code
+HPSCA40-12	`HPSCA40-12` is not a MISUMI HPSC photo sensor cam ordering code
+HPSC40-10-90-5	`HPSC40-10-90-5` is not a MISUMI HPSC photo sensor cam ordering code
+HPSC40-10A	`HPSC40-10A` is not a MISUMI HPSC photo sensor cam ordering code

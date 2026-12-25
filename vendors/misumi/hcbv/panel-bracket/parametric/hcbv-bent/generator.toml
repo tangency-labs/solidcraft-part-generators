@@ -1,0 +1,64 @@
+format = "solidcraft-generator/2"
+id = "hcbv-bent"
+name = "MISUMI HCBV steel and stainless steel panel brackets"
+license = "CC0-1.0"
+model = "hcbv-bent.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SHCBCV8-45", "SHCBV8-45", "HCBCV8-45", "HCBRB8-45", "HCBV8-45", "HCBR8-45", "SHCBCV5", "SHCBCV6", "SHCBCV8", "HCBRB6S", "SHCBV5", "SHCBV6", "SHCBV8", "HCBCV5", "HCBCV6", "HCBCV8", "HCBR6S", "HCBRB5", "HCBRB6", "HCBRB8", "HCBV5", "HCBV6", "HCBV8", "HCBR5", "HCBR6", "HCBR8"] }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."HCBV5"]
+source = "S1"
+page = "2019 US p.2899"
+status = "needs_review"
+note = "Printed outline, holes and slots; bend radii scaled"
+
+[rows."HCBV6"]
+source = "S1"
+page = "2019 US p.2899"
+status = "needs_review"
+note = "Printed outline, holes and slots; bend radii scaled"
+
+[rows."HCBV8"]
+source = "S1"
+page = "2019 US p.2899"
+status = "needs_review"
+note = "Printed outline, holes and slots; bend radii scaled"
+
+[rows."HCBV8-45"]
+source = "S1"
+page = "2019 US p.2899"
+status = "needs_review"
+note = "Printed outline, holes and slots; bend radii scaled"
+
+[rows."SHCBV5"]
+source = "S1"
+page = "2019 US p.2899"
+status = "needs_review"
+note = "Printed outline, holes and slots; bend radii scaled"
+
+[rows."SHCBV6"]
+source = "S1"
+page = "2019 US p.2899"
+status = "needs_review"
+note = "Printed outline, holes and slots; bend radii scaled"
+
+[rows."SHCBV8"]
+source = "S1"
+page = "2019 US p.2899"
+status = "needs_review"
+note = "Printed outline, holes and slots; bend radii scaled"
+
+[rows."SHCBV8-45"]
+source = "S1"
+page = "2019 US p.2899"
+status = "needs_review"
+note = "Printed outline, holes and slots; bend radii scaled"

@@ -1,0 +1,21 @@
+{"commands": [
+{"command": "parameters.add", "params": {"name": "part_type", "expression": "STST", "unit": "text", "comment": "Ordering type"}},
+{"command": "parameters.add", "params": {"name": "order_code", "expression": "D2.0-L10.0", "unit": "text", "comment": "The rest of the ordering code, as the catalog writes it"}},
+{"command": "parameters.add", "params": {"name": "pin_d", "expression": "2", "unit": "mm", "comment": "Printed D; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "length", "expression": "10", "unit": "mm", "comment": "Printed L, back end to the end of the tip"}},
+{"command": "parameters.add", "params": {"name": "cham", "expression": "0.1", "unit": "mm", "comment": "Printed chamfer on the back end, 0.3 with CC"}},
+{"command": "parameters.add", "params": {"name": "nose_r", "expression": "0.2", "unit": "mm", "comment": "Printed R, tangent to the cone of 30 degrees"}},
+{"command": "component.create", "params": {"name": "Locating pin"}},
+{"command": "sketch.create", "params": {"plane": "XY", "name": "PinProfile"}},
+{"command": "sketch.line", "params": {"points": [[0, 0], [0, "pin_d/2-cham"], ["cham", "pin_d/2"], ["length-nose_r+nose_r*0.258819045103-(pin_d/2-nose_r*0.965925826289)*3.732050807569", "pin_d/2"], ["length-nose_r+nose_r*0.258819045103", "nose_r*0.965925826289"]]}},
+{"command": "sketch.arc.three_point", "params": {"start": "l4.end", "end": ["length", 0], "through": ["length-nose_r+nose_r*0.793353340291", "nose_r*0.608761429009"]}},
+{"command": "sketch.line", "params": {"points": ["a1.end", [0, 0]]}},
+{"command": "sketch.finish", "params": {}},
+{"command": "solid.revolve", "params": {"sketch": "PinProfile", "axis": "X", "angle": "360 deg", "operation": "new", "name": "PinRevolve", "body_name": "Main"}},
+{"command": "config.configure", "params": {"params": ["cham", "nose_r"], "features": []}},
+{"command": "config.row", "params": {"name": "R0.2", "values": {"param:cham": "0.1", "param:nose_r": "0.2"}}},
+{"command": "config.row", "params": {"name": "R0.2-CC", "values": {"param:cham": "0.3", "param:nose_r": "0.2"}}},
+{"command": "config.row", "params": {"name": "R0.4", "values": {"param:cham": "0.1", "param:nose_r": "0.4"}}},
+{"command": "config.row", "params": {"name": "R0.4-CC", "values": {"param:cham": "0.3", "param:nose_r": "0.4"}}},
+{"command": "config.activate", "params": {"row": "R0.2"}}
+]}

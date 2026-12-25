@@ -1,0 +1,39 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "dcc144dadc61b027dbee950036fbffbef1614c2c"
+sources_hash = "sha256:2e15bd5f2b7002a9f957a97fafb0d383480d1701c38cddf33251b64a2a6a1144"
+method = "Read the catalog page first, rendered large, and wrote down for every letter the feature its extension lines end at and the number of holes; only then opened the generator. A script compared a separate transcription of the printed tables with every row of data/ and with what the Python code reader accepts and refuses (28152 codes, no difference). The recipe and the SolidCraft code reader were read line by line. NOT checked: nothing was built, no check, table, lint or test tool was run, the SolidCraft code reader was not executed, and no person has reviewed this."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2493: all 46 diameters, 0.5 to 5.0 in 0.1 mm steps, and the longest L compared: to 1.1 50, 1.2 and 1.3 60, 1.4 70, 1.5 75, 1.6 and 1.7 80, 1.8 and 1.9 90, 2.0 to 2.9 100, 3.0 to 5.0 150; L from 5.0 in 0.1 mm steps."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Printed: AC in 0.1 mm steps, 0.5 to 10, D - 2(AC tan 15) at least 0.2. ac_max recomputed for all 46 diameters, largest step that keeps the tip. The limit of 10 is never reached: D 5.0 stops at 8.9."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "D: the ground outside in the end view. L: end face to end face. AC: from the small end face, the left one in the figure, to the line where the full diameter starts. 15 degrees: between the straight outside, carried on, and the taper line, so per side; the printed formula with 2 x AC x tan 15 confirms it. The recipe cuts the left end with that cone through (AC, D/2). The Point Taper figure prints no L; that L includes the point is read from the main drawing."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2-Deburring points at the edge of the end and has no size; both ends are drawn sharp and not_guaranteed says so."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2493: nine types compared with material, hardness and surface treatment. MRSF is printed 65-68 HRC min."
+
+[[holes]]
+codes = 'MRS.+'
+holes = 0
+source = "S1"
+page = "2493"
+note = "solid rod: no hole in the drawing, the end view or the Point Taper figure; the application example shows a holder, not the rod"

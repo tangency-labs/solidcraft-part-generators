@@ -1,0 +1,18 @@
+== HNTALF6-1000
+PASS      one closed body                              spec         1  got          1           [S1 2019 US p.2763]
+PASS      first end at x                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.2763]
+PASS      L, other end at x                            spec      1000  got  1000.0000  +-0.005  [S1 2019 US p.2763]
+PASS      B, left edge                                 spec     -5.75  got    -5.7500  +-0.005  [S1 2019 US p.2763]
+PASS      B, right edge                                spec      5.75  got     5.7500  +-0.005  [S1 2019 US p.2763]
+PASS      back at z                                    spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2763]
+PASS      T, top of the neck at z                      spec       6.3  got     6.3000  +-0.005  [S1 2019 US p.2763]
+PASS      A, neck left face                            spec       yes  got        yes           [S1 2019 US p.2763] y = -3.9
+PASS      E, left shoulder from the neck to the edge   spec       yes  got        yes           [S1 2019 US p.2763] z = 5.5
+PASS      A, neck right face                           spec       yes  got        yes           [S1 2019 US p.2763] y = 3.9
+PASS      E, right shoulder from the neck to the edge  spec       yes  got        yes           [S1 2019 US p.2763] z = 5.5
+PASS      flat back: faces at z = 0                    spec         1  got          1           [S1 2019 US p.2763]
+PASS      slanted flanks: count                        spec         2  got          2           [S1 2019 US p.2763]
+GAP       width of the back between the flanks         spec not printed  got          -           [S1 2019 US p.2763] scaled from the drawing; never checked
+PASS      round faces: count                           spec         0  got          0           [S1 2019 US p.2763]
+PASS      number of holes, counted on the page         spec         0  got          0           [S1 p.2763] the bars without holes
+15/15 passed, 1 declared gap (GAP rows: shown, not counted)

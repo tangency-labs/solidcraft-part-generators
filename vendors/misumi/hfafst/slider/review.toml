@@ -1,0 +1,44 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "24ca6df6c5dcfe546fef8a53f44499402705c1d7"
+sources_hash = "sha256:063e612792b4b00f6f2687b269a0966cbdf6c0040d80aeadf7058af7eab70043"
+method = "Read the cited page rendered large before opening the generator, wrote down the feature each printed size ends at, then compared. Every data cell of the size tables was compared by script with values typed from the rendered page. Drawn-only sizes were recomputed from the vector coordinates of the PDF. The recipe was followed by hand from the data to each face, with left and right, front and back in words. Read from the newer edition 2019_US_2908_001.pdf and compared with the cited one: the page 2909 is the same in both, the change is on the facing page 2908. Not checked: the built part (nothing was built, no tool of the repository was run except the hash), the wording and the refusals of the code readers in SolidCraft, the facing pages, other editions of the catalog in other regions. Read again on 2026-12-25 after a correction: row 1 on page 2909 of 2019_US_2908_001.pdf, every size of the 12 rows, with the sha256 of the file."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2909: every size of all 12 rows agrees, F 2.5 is one cell for the B types 5 and 6. S is the width and F the height of the web between plate and head; B is the width and T the thickness of the head; H is the plate. E runs from the outer face of the head to the place where it reaches its full width B, so it is the height of the bevel. Beside HFAFSTB the letter S is misprinted as other words; that length is 9.8 at the scale of the drawing. sources.toml now cites the newest edition, 2019_US_2908_001.pdf; the sha256 is that of the file, _002 answers 404, and page 2909 prints the same sizes in both editions."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2909: the plate has the C2 at both ends on the side of the web, over the whole width."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2909: 4-C2 of HFAFSTA are the four upright corners of the web in the plan view, 2.08 PDF points at 1.042 points per mm."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2909: on HFAFSTB these corners are drawn with hidden lines and not labelled. 2.12 PDF points against S, W and B: 1.19, 1.21, 1.06 on No. 5, 1.60, 1.61, 1.49 on No. 6 and 2.01 on No. 8; along the length L and P give no smaller result. Smallest, rounded down: 1, 1.4 and 2. Named under not_guaranteed."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2909: no angle is printed; 2.64 points along E and 2.64 across it. Named under not_guaranteed. The slope faces away from the plate."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2909: h, t, D and d of the counterbored sliders are printed, the width and length of the step t are not. On HFAFSZA and HFAFSZB it is drawn as wide as the web, on HFBFSZB it runs across the plate."
+
+[[holes]]
+codes = 'HFAFST[AB][568]L?'
+holes = 2
+source = "S1"
+page = "2909"
+note = "2-M: two tapped holes through the whole height, on HFAFSTB also through the head"

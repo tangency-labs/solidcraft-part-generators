@@ -1,0 +1,4 @@
+key,plate_t,leg_up,leg_foot,hole_d,hole_end,hole_at,tap_d,tap_end,tap_end_cut,tap_up,l_min,l_max,source,page,status
+HCBAL6,4,25,25,6.6,20,10,5,12,20,12,50,2000,S2,2900,labelled
+HCBAL6S,4,25,25,6.6,20,12,5,12,20,12,50,2000,S2,2900,labelled
+HCBAL8,4,25,25,6.6,20,15,5,12,20,12,50,2000,S2,2900,labelled

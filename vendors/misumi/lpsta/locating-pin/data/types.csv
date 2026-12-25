@@ -1,0 +1,25 @@
+key,tip,form,material,surface,hardness,source,page,status
+LPSTA,taper,standard,O1 tool steel equivalent,none printed,60 to 63 HRC min.,S1,1612,published
+GLPSTA,taper,standard,O1 tool steel equivalent,chrome plating,50 to 55 HRC min.; plating 750 HV min.,S1,1612,published
+BLPSTA,taper,standard,O1 tool steel equivalent,none printed,none printed,S1,1612,published
+SLPSTA,taper,standard,304 stainless steel equivalent,none printed,none printed,S1,1612,published
+HLPSTA,taper,standard,304 stainless steel equivalent,chrome plating,plating 750 HV min.,S1,1612,published
+CLPSTA,taper,standard,440C or 420 stainless steel,none printed,50 to 55 HRC min.,S1,1612,published
+LPSTTA,taper,tapped,O1 tool steel equivalent,none printed,60 to 63 HRC min.,S1,1612,published
+GLPSTTA,taper,tapped,O1 tool steel equivalent,chrome plating,50 to 55 HRC min.; plating 750 HV min.,S1,1612,published
+BLPSTTA,taper,tapped,O1 tool steel equivalent,none printed,none printed,S1,1612,published
+SLPSTTA,taper,tapped,304 stainless steel equivalent,none printed,none printed,S1,1612,published
+HLPSTTA,taper,tapped,304 stainless steel equivalent,chrome plating,plating 750 HV min.,S1,1612,published
+CLPSTTA,taper,tapped,440C or 420 stainless steel,none printed,50 to 55 HRC min.,S1,1612,published
+LPSQA,sphere,standard,O1 tool steel equivalent,none printed,60 to 63 HRC min.,S1,1613,published
+GLPSQA,sphere,standard,O1 tool steel equivalent,chrome plating,50 to 55 HRC min.; plating 750 HV min.,S1,1613,published
+BLPSQA,sphere,standard,O1 tool steel equivalent,none printed,none printed,S1,1613,published
+SLPSQA,sphere,standard,304 stainless steel equivalent,none printed,none printed,S1,1613,published
+HLPSQA,sphere,standard,304 stainless steel equivalent,chrome plating,plating 750 HV min.,S1,1613,published
+CLPSQA,sphere,standard,440C or 420 stainless steel,none printed,50 to 55 HRC min.,S1,1613,published
+LPSQTA,sphere,tapped,O1 tool steel equivalent,none printed,60 to 63 HRC min.,S1,1613,published
+GLPSQTA,sphere,tapped,O1 tool steel equivalent,chrome plating,50 to 55 HRC min.; plating 750 HV min.,S1,1613,published
+BLPSQTA,sphere,tapped,O1 tool steel equivalent,none printed,none printed,S1,1613,published
+SLPSQTA,sphere,tapped,304 stainless steel equivalent,none printed,none printed,S1,1613,published
+HLPSQTA,sphere,tapped,304 stainless steel equivalent,chrome plating,plating 750 HV min.,S1,1613,published
+CLPSQTA,sphere,tapped,440C or 420 stainless steel,none printed,50 to 55 HRC min.,S1,1613,published

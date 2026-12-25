@@ -1,0 +1,5 @@
+key,design,shape,extrusion,posts,material,surface,source,page,status
+LCSA5,cross,"post holder, post across the extrusion",HFS5,6|8|10,2017 aluminum alloy,anodize,S1,2914,published
+LCSA6,cross,"post holder, post across the extrusion",HFS6,8|10|12,2017 aluminum alloy,anodize,S1,2914,published
+LCSBN5,along,"post holder, post along the extrusion",HFS5,6|8|10,2017 aluminum alloy,anodize,S1,2914,published
+LCSBN6,along,"post holder, post along the extrusion",HFS6,8|10|12,2017 aluminum alloy,anodize,S1,2914,published

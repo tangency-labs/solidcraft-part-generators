@@ -1,0 +1,18 @@
+JPRM9-20.00	JPRM9-20.00: B 9 is not listed for JPRM; listed: 8, 10, 13, 17, 19 (2019 US catalog p.1640)
+JPRM8-15.99	JPRM8-15.99: L 15.99 is not offered for B 8: 16.00 to 50.00 in 0.01 mm steps (2019 US catalog p.1640)
+JPRM13-21.99	JPRM13-21.99: L 21.99 is not offered for B 13: 22.00 to 50.00 in 0.01 mm steps (2019 US catalog p.1640)
+JPRM19-50.01	JPRM19-50.01: L 50.01 is not offered for B 19: 22.00 to 50.00 in 0.01 mm steps (2019 US catalog p.1640)
+JPRM8-20.005	JPRM8-20.005: L 20.005 is not offered for B 8: 16.00 to 50.00 in 0.01 mm steps (2019 US catalog p.1640)
+JPHUF7-20.00	JPHUF7-20.00: D 7 is not listed for JPHUF; listed: 6, 8, 10, 12, 16, 20 (2019 US catalog p.1640)
+JPHUF6-30.01	JPHUF6-30.01: L 30.01 is not offered for D 6: 12.00 to 30.00 in 0.01 mm steps (2019 US catalog p.1640)
+JPHUW8-20.00-W7	JPHUW8-20.00-W7: D 8 is not listed for JPHUW; listed: 10, 12, 16, 20 (2019 US catalog p.1640)
+JPHUW10-20.00-W7	JPHUW10-20.00-W7: W 7 is not offered for D 10: 8 to 9 in 1 mm steps (2019 US catalog p.1640)
+JPHUW10-20.00-W10	JPHUW10-20.00-W10: W 10 is not offered for D 10: 8 to 9 in 1 mm steps (2019 US catalog p.1640)
+JPHUW20-30.00-W10	JPHUW20-30.00-W10: W 10 is not offered for D 20: 11 to 19 in 1 mm steps (2019 US catalog p.1640)
+JPHUW12-20.00-W9.5	JPHUW12-20.00-W9.5: W 9.5 is not offered for D 12: 8 to 11 in 1 mm steps (2019 US catalog p.1640)
+JPHUW10-20.00	JPHUW10-20.00: not written as the catalog prints it, such as JPRM8-20.00, JPHUF6-20.00 or, with wrench flats, BJPHUW10-17.00-W8 (2019 US catalog p.1640)
+JPHUF10-20.00-W8	JPHUF10-20.00-W8: not written as the catalog prints it, such as JPRM8-20.00, JPHUF6-20.00 or, with wrench flats, BJPHUW10-17.00-W8 (2019 US catalog p.1640)
+JPRM8-20.00-W7	JPRM8-20.00-W7: not written as the catalog prints it, such as JPRM8-20.00, JPHUF6-20.00 or, with wrench flats, BJPHUW10-17.00-W8 (2019 US catalog p.1640)
+JPRM8-L20.00	JPRM8-L20.00: not written as the catalog prints it, such as JPRM8-20.00, JPHUF6-20.00 or, with wrench flats, BJPHUW10-17.00-W8 (2019 US catalog p.1640)
+JPRM820.00	JPRM820.00: did you mean JPRM8-20.00?
+JPHUW10-20.00W8	JPHUW10-20.00W8: did you mean JPHUW10-20.00-W8?

@@ -1,0 +1,31 @@
+== ANI-122
+PASS      closed bodies                                       spec      Main  got       Main           [S1 2019 US p.1922]
+PASS      A, bottom edge to top edge                          spec       120  got   120.0000  +-0.002  [S1 2019 US p.1922]
+PASS      B, front face to back face                          spec        25  got    25.0000  +-0.002  [S1 2019 US p.1922]
+PASS      twice the distance of the hole line from each edge  spec        25  got    25.0000  +-0.002  [S1 2019 US p.1922]
+PASS      flat faces that look to -X, X                       spec   -12.500  got    -12.500           [S1 2019 US p.1922]
+PASS      flat faces that look to +X, X                       spec    12.500  got     12.500           [S1 2019 US p.1922]
+PASS      flat faces that look to -Y, Y                       spec     0.000  got      0.000           [S1 2019 US p.1922]
+PASS      flat faces that look to +Y, Y                       spec    25.000  got     25.000           [S1 2019 US p.1922]
+PASS      flat faces that look to -Z, Z                       spec    -9.000  got     -9.000           [S1 2019 US p.1922]
+PASS      flat faces that look to +Z, Z                       spec   111.000  got    111.000           [S1 2019 US p.1922]
+PASS      slanted flat faces                                  spec         0  got          0           [S1 2019 US p.1922]
+PASS      bores                                               spec         3  got          3           [S1 2019 US p.1922] one at every printed place, no other round wall
+PASS      first dowel hole: X of its axis                     spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1922]
+PASS      first dowel hole: Z of its axis                     spec         0  got     0.0000  +-0.002  [S1 2019 US p.1922]
+PASS      first dowel hole: diameter                          spec     8.021  got     8.0205  +-0.0075 [S1 2019 US p.1922] printed limits 8.013 to 8.028 mm
+PASS      first dowel hole: ends of the bore, Y               spec 0.000, 25.000  got 0.000, 25.000           [S1 2019 US p.1922] open at both ends
+PASS      selection hole at 15.00: X of its axis              spec         0  got     0.0000  +-0.002  [S1 2019 US p.1922]
+PASS      selection hole at 15.00: Z of its axis              spec        15  got    15.0000  +-0.002  [S1 2019 US p.1922]
+PASS      selection hole at 15.00: diameter                   spec        11  got    11.0000  +-0.002  [S1 2019 US p.1922] printed diameter
+PASS      selection hole at 15.00: ends of the bore, Y        spec 0.000, 25.000  got 0.000, 25.000           [S1 2019 US p.1922] open at both ends
+PASS      dowel hole at 30.000: X of its axis                 spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1922]
+PASS      dowel hole at 30.000: Z of its axis                 spec        30  got    30.0000  +-0.002  [S1 2019 US p.1922]
+PASS      dowel hole at 30.000: diameter                      spec     8.021  got     8.0205  +-0.0075 [S1 2019 US p.1922] printed limits 8.013 to 8.028 mm
+PASS      dowel hole at 30.000: ends of the bore, Y           spec 0.000, 25.000  got 0.000, 25.000           [S1 2019 US p.1922] open at both ends
+PASS      threads                                             spec         0  got          0           [S1 2019 US p.1922]
+PASS      volume                                              spec  7.01e+04  got 70097.9994  +-7.0098 [S1 2019 US p.1922] the printed outline less the bores as measured
+GAP       part number marking                                 spec not drawn  got          -           [S1 2019 US p.1922] the page shows its place, not its size; never checked
+GAP       surface roughness                                   spec not drawn  got          -           [S1 2019 US p.1922] not geometry; never checked
+PASS      number of holes, counted on the page                spec         3  got          3           [S1 p.1922] two dowel holes with one selection hole between them, all through B
+27/27 passed, 2 declared gaps (GAP rows: shown, not counted)

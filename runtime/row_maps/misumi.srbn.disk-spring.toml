@@ -1,0 +1,15 @@
+# Row names are the code after the type: D and the load type.
+[[rows]]
+designs = ["srbn-disk-spring"]
+data = "sizes.csv"
+key = "{key}"
+[rows.join.tilt]
+data = "tilt.csv"
+key = "{key}"
+find = "{row}"
+[rows.values]
+outer_d = "D"
+inner_d = "d"
+free_h = "H"
+edge_r = "tilt.lx"
+edge_x = "tilt.ly"

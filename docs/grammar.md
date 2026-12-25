@@ -2120,6 +2120,288 @@ P is written with two decimals and L of a configurable type with one; `JBAF10-P4
 offered: a length marked * in JBAMC, JBAUN, JBHMC and JBHUC, and d 2 or d 13 in the types whose column has a dash. Refused besides: RS (the
 size of its grooves is not printed), the JBHUF types (only in an older edition of p.1683), and JBAF types with h7, D 12 and P 7.99.
 
+## misumi.hptss6.sheet-bracket
+
+`{type}[-SET]`, for example `HPTSS6` or `HPTLD6-50-SET`. Source: MISUMI FA catalog 2019 US, pp.2754 and 2755.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | steel: HPTSS6, HPTSSL6, HPTLS6, HPTLD6, HPTLD6-50, HPTCUL6, HPTTS6, HPTTD6, HPTPS6, HPTBS6, HPTBD6, HPTBD6-50, HPTBDW6, HPTGS6; stainless steel: SHPTSS6, SHPTSSL6, SHPTLS6, SHPTCUL6, SHPTTS6, SHPTBS6, SHPTBD6, SHPTBDW6 | part tables |
+| SET | the screws and nuts for the part come with it; the shape is the same; not listed for HPTBDW6 and SHPTBDW6 | alteration tables of both pages |
+
+Refused: HPTSD6, HPTLN6, HPTUL6 and HPTWUL6 with their stainless forms, because the page leaves out a size they need (the refusal names it);
+the stainless forms the page does not list (the refusal names the steel part); SET on HPTBDW6 and SHPTBDW6; any other alteration.
+
+## misumi.hptss8.sheet-bracket
+
+`{type}[-SET]`, for example `HPTSS8` or `HPTLD8-50-SET`. Source: MISUMI FA catalog 2019 US, pp.2794, 2795, 2828 and 2829.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | steel: HPTSS8, HPTSSL8, HPTSS8-45, HPTSSL8-45, HPTLS8, HPTLD8, HPTLD8-45, HPTLD8-50, HPTCUL8, HPTBD8, HPTBDW8; stainless steel: SHPTSS8, SHPTSSL8, SHPTSS8-45, SHPTSSL8-45, SHPTLS8, SHPTCUL8 | part tables |
+| SET | the screws and nuts for the part come with it; the shape is the same | alteration tables of pp.2794, 2795 and 2829 |
+
+Refused: HPTSD8, HPTLN8, HPTUL8 and HPTWUL8 with their stainless, -45 and -50 forms, because the page leaves out a size they need (the refusal
+names it); SHPTLD8, SHPTLD8-45, SHPTLD8-50 and SHPTBDW8, which the pages do not list; any other alteration. The other part numbers of p.2795 are read by
+misumi.hptts8.sheet-bracket.
+
+## misumi.hntl.long-nut
+
+Without holes `{type}-{L}`, for example `HNTLF6-1800`. Configurable pitch `{type}-{L}-M{M}-N{N}-P{P}-{S}`, for example
+`HNTLP6-200-M3-N10-P30-7`. Configurable hole positions `{type}-{L}-M{M}-XA{XA}[-XB{XB}][-XC{XC}][-XD{XD}][-XE{XE}]`, for example
+`HNTLS6-1050-M5-XA20-XB105`. Source: MISUMI FA catalog 2019 US, p.2763.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, without holes | HNTLF6, SHNTLF6 (pre-assembly insertion), HNTALF6 (post-assembly) | type table |
+| type, configurable pitch | HNTLP6, SHNTLP6, HNTALP6, SHNTALP6 | type table |
+| type, configurable hole positions | HNTLS6, SHNTLS6, HNTALS6, SHNTALS6 | type table |
+| L | HNTL types 50 to 2000, HNTAL types 50 to 1000, 1 mm steps | L columns |
+| M | 3, 4, 5, 6 | M columns |
+| N | 5 to L - 5 | Configurable Pitch |
+| P | 2 x M to L - 2 x M | Configurable Pitch |
+| S | 2 to 20; the last hole at most at L - 5 | Configurable Pitch |
+| XA to XE | 5 to L - 5, one to five holes in rising order | Configurable Hole Positions |
+
+Refused: the bars with a fixed length (HNTK6, HNTLG6, HNTK8, HNTLG8), whose flange height is not printed; the HNTL and HNTAL types that end in 8,
+because pp.2803 and 2838 print different sections for the same part number; SHNTALF6, which is not listed.
+
+## misumi.hfhl.aluminum-profile
+
+`{type}{size}-{T}-{L}[-N{N}-{hole}-{hole}...]`, for example `HFHL3030-3-800` or `HFHC2040-2-90-N8-XA50-YA20-ZA20-ZB42`. Source: MISUMI FA catalog 2019
+US, pp.2884 and 2885.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HFHL (angle), HFHC (channel), HFHF (flat bar), HFHQ (rectangular tube) | type columns |
+| size | HFHL 1530, 2020, 2040, 2525, 2550, 3030, 4040, 5050, 6060, 7575, 100100, 150150; HFHC 1515, 1530, 2020, 2040, 2525, 2550; HFHF 10, 15, 20, 25, 30, 40, 50; HFHQ 1515, 1530, 2020, 2040, 2525, 2550, 3030, 3060, 4040, 4080, 5050 | A and B columns |
+| T | the wall thicknesses printed for the size | T columns |
+| L | 50 to 2000, 1 mm steps | L columns |
+| N | 3, 4, 5, 6, 8; only 3, 4, 5 for a side of 15 and for HFHF10 | hole tables and their notes |
+| hole | plane, letter, distance: XA42. Planes HFHL X, Y; HFHC X, Y, Z; HFHF Y; HFHQ X, Y, Z, Q. Letters A to E in order. Distance at least 5 + N/2 from both ends | Machining Plane drawings |
+
+Refused: any other size, T, N or plane; N without a hole and a hole without N; planes or letters in another order; holes that would run into each other.
+
+## misumi.hcbv.panel-bracket
+
+`{type}[-SET]` or `{type}-{L}[-CTW45|-MH]`, for example `HCBV6-SET` or `HCBAL6-500-CTW45`. Source: MISUMI FA catalog 2019 US, pp.2899 and 2900.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, fixed sizes | HCBV5, HCBV6, HCBV8, HCBV8-45, SHCBV5, SHCBV6, SHCBV8, SHCBV8-45, HCBA6, HCBA6S, HCBA8, HCBAB6, HCBAB6S, HCBAB8 | part tables |
+| SET | the screws and nuts for the part come with it; the shape is the same; fixed sizes only | alteration tables of both pages |
+| type, cut to length | HCBAL6, HCBAL6S, HCBAL8 | drawing and examples of p.2900 |
+| L | 50 to 2000, 1 mm steps | size table of HCBAL |
+| alteration | CTW45 (both ends cut at 45 degrees) or MH (an M5 hole in the middle), one of them | alteration table of HCBAL |
+
+Refused: HCBCV, SHCBCV, HCBR, HCBRB, HCBA5, HCBAB5, HCBAN6 and HCBAN8, because the page leaves out a size they need (the refusal names it); HCBAL5, a
+misprint for HCBAL6; any other alteration.
+
+## misumi.hblss8.bracket
+
+`{type}[-{set}]` for the thin and block brackets, `{type}[-DC{diameter}]` for the plate brackets, for example `HBLSS8-45-SET` or `HBLPL6-5050-DC12`. Source:
+MISUMI FA catalog 2019 US, pp.2748, 2749, 2786, 2787, 2788, 2824 and 2825.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| thin type | HBLSS8, HBLSSB8, HBLSD8, HBLSS8-45, HBLSD8-45 | part tables |
+| block type | HBLBL6, HBLBL8 | part tables |
+| plate type | HBLPL6-5050, HBLPL6-6060, HBLPL8-8080 | part tables |
+| set | SET, SST, SEU, SSU, SEP, SSP: screws and nuts come with it, the shape is the same; SEC on HBLSS8, HBLSSB8 and HBLSD8 only | alteration tables |
+| DC | 10 to 20, 1 mm steps: a center hole of that diameter | alteration tables of the plates |
+
+Refused: HBLSD8-P, because the places of its foot holes are not printed; HBLPL8-9090, because its printed lengths disagree; HBLPL6 and HBLPL8 without a printed
+extrusion number; two set codes in one part number.
+
+## misumi.hftank.anchor-stand
+
+`{type}[-SET]`, for example `HFTANK6-3030-SET`. Source: MISUMI FA catalog 2019 US, p.2934.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, 4 anchor holes | HFTANK6-3030, HFTANK6-3060, HFTANK8-4040, HFTANK8-4080 | part table |
+| type, 2 anchor holes | HFTANM6-3030, HFTANM6-3060, HFTANM8-4040, HFTANM8-4080 | part table |
+| SET | the set screws come with the stand | alteration table |
+
+HFTANK6, HFTANK8, HFTANM6 and HFTANM8 without a printed extrusion number are refused.
+
+## misumi.lcsa.post-holder
+
+`{type}-{D}`, for example `LCSA6-10`. Source: MISUMI FA catalog 2019 US, p.2914.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | LCSA5, LCSA6: post across the extrusion; LCSBN5, LCSBN6: post along it | part tables |
+| D | 6, 8 or 10 on No. 5; 8, 10 or 12 on No. 6 | part tables |
+
+LCSB5 and LCSB6 are refused with the present name, LCSBN5 and LCSBN6.
+
+## misumi.hflank.anchor-stand
+
+`{type}[-SET]`, for example `HFLANK6-3030-SET`. Source: MISUMI FA catalog 2019 US, p.2933.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, trivalent chromate | HFLANK6-3030, HFLANK6-3060, HFLANK8-4040, HFLANK8-4080 | part table |
+| type, black oxide | HFLANB6-3030, HFLANB6-3060, HFLANB8-4040, HFLANB8-4080 | part table |
+| SET | the screws and nuts come with the stand | alteration table |
+
+HFLANK6, HFLANK8, HFLANB6 and HFLANB8 without a printed extrusion number are refused.
+
+## misumi.hfafst.slider
+
+`{type}{number}` in one word, for example `HFAFSTA6L`. Source: MISUMI FA catalog 2019 US, p.2909.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HFAFSTA: straight web; HFAFSTB: web with a T-shaped head | part table |
+| number | 5, 6, 8; 5L, 6L, 8L: the long slider of the same section | part table |
+
+Refused: the counterbored sliders HFAFSZA, HFAFSZB and HFBFSZB, because the step on their back has no printed width and length.
+
+## misumi.rdoc.rod
+
+`{type}{D}-{L}` or, for FRDOC and FRDOS, `{type}-D{D}-L{L}`, each optionally with `-MC{M}` or `-WMC{M}`: `RDOC15-700`, `FRDOC-D11-L113`, `RDOC20-535-MC8`.
+Source: MISUMI FA catalog 2019 US, pp.2490 and 2491.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | RDOC, RDOB, RDOM, RDSS, RDSSB, RDSSM, RD435S, FRDOC (p.2490), RDOF, RDOS, RDOH, RDOA, RDOK, RD52A, RDOG, RDOT, FRDOS (p.2491) | type tables |
+| D | the diameters listed for the type, 3 to 80; 6 to 30 in 1 mm steps for FRDOC and FRDOS | pp.2490, 2491 |
+| L | 1 mm steps in the range printed for D | pp.2490, 2491 |
+| MC, WMC | D 6 to 30: M3 to M16, the sizes printed for D | Part Number Alterations |
+
+Refused: every other size, with the printed ones named, and a configurable code without its letters or hyphens.
+
+## misumi.rdrc.hexagonal-rod
+
+`{type}{B}-{L}`, optionally with `-MC{M}` or `-WMC{M}`: `RDRC10-300`, `RDRC19-535-MC8`. Source: MISUMI FA catalog 2019 US, p.2496.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | RDRC, RDRF, RDRS, RDRG, RDRA | p.2496 type table |
+| B | 6, 7, 8, 10, 12, 13, 14, 17, 19, 24, 27, 30, 32 | p.2496 size table |
+| L | 1 mm steps: 15 to 400 up to B 8, 25 to 600 up to B 13, 35 to 800 up to B 19, 65 to 1000 above | p.2496 size table |
+| MC, WMC | M3 to M16, the sizes printed for B | Part Number Alterations |
+
+Refused: every other size, with the printed ones named.
+
+## misumi.piss.pipe
+
+`{type}{D}-{V}-{L}`, optionally with `-LKC`, and `PIPS{D}-{t}-{L}`: `PISS20-10-400`, `PIPS4-1-125`. Source: MISUMI FA catalog 2019 US, p.2497.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | PISS, PISK, PISN with V; PIPS with t | p.2497 type tables |
+| D | 6 to 30, the sizes of the table; PIPS 3 to 30 | p.2497 size tables |
+| V, t | the bores 3 to 25 or walls 1 to 6 printed for D | p.2497 size tables |
+| L | 1 mm steps, 10 to 1000; PIPS up to 250, 500, 900 or 1000 by D | p.2497 size tables |
+| LKC | L 100 to 500, not for PIPS | Part Number Alterations |
+
+Refused: MC and WMC (no tap drill printed), PIPS with t 0.5 (the printed chamfer takes the whole wall).
+
+## misumi.spgcc.spring-washer
+
+`{type}{H}-{D}-{N}` with a plain bore, `{type}{H}-{D}-{M}` tapped: `SPGCS20-9-6`, `SPGMC20-16-6`, `SPGRS25-20-12`.
+Source: MISUMI FA catalog 2019 US, pp.2546 and 2547.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SPGCC, SPGCS, SPGCJ, SPGCK, SPGCM, SPGCW (N); SPGMC, SPGMS, SPGRC, SPGRS (M) | pp.2546, 2547 type tables |
+| H | 8 to 30, the sizes printed for the type | pp.2546, 2547 |
+| D | 1 mm steps in the range printed for H, at least 3 mm more than N or M | pp.2546, 2547 |
+| N, M | N 3 to 16 or M4 to M16 (written without the letter), the sizes printed for H | pp.2546, 2547 |
+
+Refused: `SPGCC-6-3`, an example on the page that lacks H.
+
+## misumi.srbn.disk-spring
+
+`{type}{D}-{load type}`: `SRBN22.5-A`. Source: MISUMI FA catalog 2019 US, p.2523.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SRBN, SSRBN | p.2523 type table |
+| D | 8, 10, 12.5, 14, 16, 18, 20, 22.5, 25, 28, 31.5, 35.5, 40, 45, 50 | p.2523 size table |
+| load type | A, B | p.2523 size table |
+
+Refused: every other D, with the printed ones named.
+
+## misumi.urws.urethane-washer
+
+`{type}{D}-{V}-{T}` or `{type}-D{D}-V{V}-T{T}`: `URWL20-10-5`, `URFM-D19-V3-T4.5`. Source: MISUMI FA catalog 2019 US, pp.2570 and 2571.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, first form | URWS, URWH, URWM, URWL, UAWS, UAWH, UAWM, URHWH, UREWH, UREWM | type tables |
+| type, second form | URFS, URFH, URFM, URFL, URFY, URFHE, URFME, URFLE, UAFSN, UAFH, UAFM, URHFH, VULFH, VULFM, UREFH, UREFM, URCES, URCEH, URCEM | type tables |
+| D | 6 to 60, the sizes of the table; second form 6 to 100 in 1 mm steps, VULFH and VULFM to 45 | size tables |
+| V | the holes printed for D; second form 0 (no hole) or 2 to 41, 10 to 70 or 20 to 80 by D, at most D - 4 | size tables |
+| T | 1, 2, 3, 5 or 10 as printed for D; second form 1.0 to 10.0 in 0.5 mm steps, from 3.0 for VULFH and VULFM, from 5.0 for URCES, URCEH and URCEM | size tables and notes |
+
+Refused: the adhesive types URWHS and URWMS.
+
+## misumi.rgoc.precision-rod
+
+`{type}{D}-{L}`, optionally with `-MC{M}`, `-WMC{M}` or `-LKC`: `RGOC15-700`, `RGOC20-535-MC8`, `RGOM18-200-LKC`. Source: MISUMI FA catalog 2019 US, p.2492.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | RGOC, RGOB, RGOM, RGOF, RGOS (h7), RGOCG, RGOFG (g6) | p.2492 type table |
+| D | 3 to 20 in 1 mm steps, 25, 30 | p.2492 size table |
+| L | 1 mm steps in the range printed for D, 10 to 1000 | p.2492 size table |
+| MC, WMC | D 6 to 30: M3 to M16, the sizes printed for D | Part Number Alterations |
+| LKC | L within 0.05 mm, not together with a tapped end | Part Number Alterations |
+
+Refused: every other size, with the printed ones named.
+
+## misumi.wrbn.rubber-washer
+
+`{type}{D}-{V}-{T}` or `{type}-D{D}-V{V}-T{T}`: `WUNS20-10-5`, `WRBNA20-10-5`, `FWUNS-D19-V3-T5`. Source: MISUMI FA catalog 2019 US, p.2572.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, first form | WRBN, WRBC, WRBP, WUNS, WRBS, WRBA, WRBF, WRBR, WRBW, each also with A for adhesive | p.2572 type table |
+| type, second form | the same nine without adhesive, with F in front | p.2572 type table |
+| D | 6 to 60, the sizes of the table; second form 6 to 100 in 1 mm steps | p.2572 size tables |
+| V | the holes printed for D; second form 0 (no hole) or 2 to 39, 10 to 70 or 20 to 80 by D, at most D - 6 | p.2572 size tables |
+| T | 1, 2, 3 or 5 as printed for D; second form 1 to 10 in 1 mm steps | p.2572 size tables |
+
+## misumi.mrs.mini-rod
+
+`{type}{D}-{L}`, optionally with `-AC{length}`: `MRS1.2-60.0`, `MRS1.2-60.0-AC1.0`. Source: MISUMI FA catalog 2019 US, p.2493.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | MRS, MRSB, MRSM, MRSK, MRSD, MRSS, MRSG, MRSF, MRSC | p.2493 type table |
+| D | 0.5 to 5.0 in 0.1 mm steps | p.2493 size table |
+| L | 5.0 to 50.0, 60.0, 70.0, 75.0, 80.0, 90.0, 100.0 or 150.0 by D, in 0.1 mm steps | p.2493 size table |
+| AC | 0.5 mm or more in 0.1 mm steps, D - 2(AC tan 15) at least 0.2 mm, shorter than L | Part Number Alterations |
+
+Whole numbers get their decimal: `MRS2-60` is read as `MRS2.0-60.0`.
+
+## misumi.sswa.washer
+
+`SSWA{D}-{t}`: `SSWA15-2.0`. Source: MISUMI FA catalog 2019 US, p.2547.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| D | 5, 7, 9, 11.5, 13, 15, 17, 19, 21, 24, 26, 29, 34, 39 | p.2547 size table |
+| t | 1.0, 2.0, 3.0, 4.0, 5.0 | p.2547 size table |
+
+Refused: every other size, with the printed ones named.
+
+## misumi.wsgc.sponge-washer
+
+`{type}{D}-{V}-{T}` or `{type}{T}-D{D}-V{V}`: `WSGPA15-6-5`, `WSGNA3-D12-V6`. Source: MISUMI FA catalog 2019 US, p.2573.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, first form | WSGC, WSGP, WSGB, WSEA, WSGA, WSGF, each also with A for adhesive | p.2573 type table |
+| type, second form | WSGNC, WSGNP, WSGNB, WSEPA, WSGNA, WSGNF, each also with A for adhesive | p.2573 type table |
+| D | 6 to 60, the sizes of the table; second form 10 to 100 in 1 mm steps, from 21 or 41 for T 10 | p.2573 size tables |
+| V | the holes printed for D; second form 0 (no hole) or 5 to 80, at most D - 5 up to D 40 and D - 8 above | p.2573 size tables |
+| T | 3, 5 or 10 as printed for D; second form 3, 5, 8, 10, for WSGNF and WSGNFA 2, 3, 5, 10 | p.2573 size tables |
+
 ## misumi.pxa.indexing-plunger
 
 `{type}{size}`, for example `PXK16`, `PMXA6M` or `FPXR12L`; tapped nose types `{type}{M}-{S}`, for example `PXTAB10-5`. Source: MISUMI FA
@@ -2610,3 +2892,211 @@ Refused: CMG3-16 and CMG4-18, which the page marks as not available; NC on the t
 | NC | configurable types only, once: 0.1 mm steps in the range of the row | p.939 |
 
 Refused: NC on the types with selectable L.
+## misumi.jphu.height-pin
+
+`{type}{No.}-{L}` or `{Z type}{No.}-{L}-{D}`, for example `JPHU3-10.00` or `JPHUZ5-10.00-20`. Source: MISUMI FA catalog 2019 US, p.1639.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | JPHU, BJPHU, HJPHU, SJPHU, CJPHU; with D in the code: JPHUZ, BJPHUZ, HJPHUZ, SJPHUZ, CJPHUZ | p.1639 material table |
+| No. | 3, 4, 5, 6, 8 | p.1639 size tables |
+| L | 0.01 mm steps: 6 to 15, 7 to 20, 8 to 20, 9 to 25, 11 to 30 mm for the No. in the same order | p.1639 size tables |
+| D | Z types only, 1 mm steps: 10 to 15, 12 to 20, 15 to 20, 15 to 25, 18 to 30 mm | p.1639 D & L Configurable |
+
+Refused: any other No., L or D (the refusal names the printed list or range), a D on a type without Z and a Z type without D.
+
+## misumi.jpat.height-pin
+
+`{type}{d}-{L}` or `{F type}{d}-{L}-{D}`, for example `JPAT8-15.00` or `JPATF8-15.00-12`. Source: MISUMI FA catalog 2019 US, p.1639.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | JPAT (d p6), JPAM (d m6); with D in the code: JPATF, JPAMF; each also with B, H, S or C in front | p.1639 type table |
+| d | 3, 4, 5, 6, 8, 10, 12 | p.1639 size tables |
+| L | 0.01 mm steps: d 3 to 5: 2 to 10 mm; d 6 and 8: 5 to 30 mm; d 10 and 12: 10 to 50 mm | p.1639 size tables |
+| D | F types only, 1 mm steps, 5 to 30 mm and d < D < 5d | p.1639 D & L Configurable |
+
+Refused: any other d, L or D (the refusal names the printed list or range), a D on a type without F and an F type without D.
+
+## misumi.cmpa.centering-pin
+
+`{type}-D{D}-P{P}-L{L}-B{B}` with an optional `-NTP`, for example `CMPA-D5.0-P7.0-L9.0-B1.5`. Source: MISUMI FA catalog 2019 US, p.1634.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | CMPA, BCMPA, SCMPA | p.1634 type table |
+| P | 3.0 to 40.0 mm; it sets the size class (up to 10.0, 25.0, 40.0) | p.1634 size table |
+| D | 2.0, 9.0 or 15.0 mm for the class, up to P - 1 | p.1634 size table and its note |
+| L | 5.0 to 20.0 mm, at most 5 times D | p.1634 size table and its note |
+| B | 1.0, 1.5 or 2.0 mm for the class, up to 20.0 mm and at most 5 times P | p.1634 size table and its note |
+| NTP | tap in the head, D 6.0 mm or more; M3 to M8 follow from D | p.1634 Part Number Alterations |
+
+All sizes in 0.1 mm steps. Refused: any size outside its range (the refusal names the range that applies) and NTP below D 6.0.
+
+## misumi.lpsta.locating-pin
+
+`{type}{tolerance}{D}-L{L}-E{E}-A{A}` with an optional `-MH`, or `{type}{tolerance}{D}-L{L}`, for example `LPSTAM6-L14.0-E2.5-A30` or
+`LPSQAM6-L14.0`. Source: MISUMI FA catalog 2019 US, p.1612 and p.1613.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | tapered tip: LPSTA, tapped LPSTTA; spherical tip: LPSQA, tapped LPSQTA; each also with G, B, S, H or C in front | type tables |
+| tolerance | M m6, P p6, G g6, H h7 | Tolerance Selection |
+| D | 1, 2, 3, 4, 5, 6, 8, 10; tapped types 5, 6, 8, 10 | size tables |
+| L | 0.1 mm steps; standard D 1: 3 to 10, D 2 and 3: 3 to 20, D 4: 3 to 25, D 5: 4 to 30, D 6, 8, 10: 5 to 40 mm; tapped D 5: 10 to 30, D 6: 10 to 40, D 8, 10: 15 to 40 mm | size tables |
+| E | tapered tip only, 0.1 mm steps, 0.5 to 10.0 mm, and D - 2 E tan A at least 0.73 mm | p.1612 |
+| A | tapered tip only: 15, 30, 45, 60 | p.1612 |
+| MH | tapped hole in the tapered tip: D 6, 8, 10, tip at least the thread + 2 mm, L + E at least 12 mm (D 6) or 14 mm | p.1612 alterations |
+
+Refused: any other value (the refusal names the list or the range that applies), and the printed alterations GDC, AC, DKM, DKP, DKG and DKH,
+which are not modeled.
+
+## misumi.sfst.locating-pin
+
+`{type}-D{D}-L{L}`, `{type}-D{D}-L{L}-E{E}` or `{type}{tolerance}-D{D}-L{L}`, the last two with an optional `-CC`; for example `SPKS-D1-L5`,
+`SXST-D1.5-L5.0-E1.0` or `SPPTP-D0.55-L5.0`. Source: MISUMI FA catalog 2019 US, p.1617.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, L selectable | SFKT, SFKS, SPKT, SPKS, SXKT, SXKS | p.1617 type table |
+| type, L configurable | SFST, SFSS, SFSXC, SPST, SPSS, SPSXC, SPSSG, SPSDG, STST, STSS, STSXC, SXST, SXSS, SXSXC | p.1617 type table |
+| type, with a tolerance letter | SFFPT, SFPS, SFPXC, SPPT, SPPS, SPPXC, STPT, STPS, STPXC, SXFPT, SXFPS, SXFPXC, then P, Q, R or H | p.1617 type table |
+| D | selectable 1, 1.5, 2, 3; configurable 1.0 to 3.0 in 0.1 mm steps; with a letter 0.50 to 3.00 in 0.01 mm steps, from 1.01 for all but SFFPT, SFPS, SPPT, SPPS | p.1617 |
+| L | selectable: the printed lengths of the D; configurable 3.0 to 30.0 in 0.5 mm steps, with a letter in 0.1 mm steps; taper R (ST): L - 1 at least 1.85 D - 2.75 R | p.1617 |
+| E | tapered types (SX) that are not selectable: 0.5 to 2.5 in 0.5 mm steps, at most D and L - 1 | p.1617 |
+| CC | back chamfer 0.3 instead of 0.1; D 1.5 or more, not for the selectable types | p.1617 alterations |
+
+Refused: any other value (the refusal names the list or the range that applies), and the printed alteration GDC, which is not modeled.
+
+## misumi.jprm.tapped-height-pin
+
+`{type}{B or D}-{L}`, or `{type}{D}-{L}-W{W}` with wrench flats, for example `JPRM8-20.00`, `JPHUF6-20.00` or `BJPHUW10-17.00-W8`. Source: MISUMI
+FA catalog 2019 US, p.1640.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | hex JPRM, BJPRM, HJPRM; round JPHUF, BJPHUF, HJPHUF; with wrench flats JPHUW, BJPHUW, HJPHUW | p.1640 type tables |
+| B (hex) | 8, 10, 13, 17, 19 | p.1640 |
+| D (round) | 6, 8, 10, 12, 16, 20; with wrench flats 10, 12, 16, 20 | p.1640 |
+| L | 0.01 mm steps; hex B 8 and 10: 16 to 50 mm, larger ones 22 to 50 mm; round D 6: 12 to 30, D 8: 16 to 30, D 10 and 12: 16 to 50, D 16 and 20: 22 to 50 mm | p.1640 |
+| W | 1 mm steps; D 10: 8 to 9, D 12: 8 to 11, D 16: 11 to 15, D 20: 11 to 19 mm | p.1640 |
+
+Refused: any other B, D, L or W (the refusal names the printed list or range), a W on a type without flats and JPHUW without a W.
+
+## misumi.ipma.gripper-pin
+
+`{type}{D}-P{P}-L{L}-B{B}`, `{type}{No.}-D{D}-L{L}` or `{type}{M}-D{D}-L{L}`, for example `IPMA8-P13.0-L9.0-B1.5`, `IPZA4-D17.0-L7.0` or
+`IPTA4-D17.0-L7.0`. Source: MISUMI FA catalog 2019 US, p.1634.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | stepped IPMA, SIPMA; counterbored IPZA, SIPZA; tapped IPTA, SIPTA | p.1634 type table |
+| stepped | D 5, 6, 8, 10, 12 with P 6 to 15, 7 to 20, 10 to 20, 12 to 25, 16 to 32 mm in the same order; L 5 to 10, B 1 to 10 mm | p.1634 |
+| counterbored | No. 3: D 10 to 15, L 5 to 30; No. 4: D 10 to 32, L 6 to 30; No. 5: D 12 to 32, L 7 to 30 mm | p.1634 |
+| tapped | M 3: D 10 to 20, M 4: D 10 to 32, M 5: D 12 to 32 mm; L 3 to 30 mm | p.1634 |
+
+P, D, L and B in 0.1 mm steps. Refused: any other value; the refusal names the printed list or range.
+## misumi.ani.nc-block
+
+`ANI-{specification}`, for example `ANI-084`. Source: MISUMI FA catalog 2019 US, pp.1922 and 1923.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ANI | p.1922 |
+| specification, 3 holes | 080 to 083, 120 to 123 (25 series); 206 to 209, 216 to 219 (20 series) | p.1922 table |
+| specification, 4 holes | 084 to 087, 126 to 129 (25 series); 201 to 204, 211 to 214, 384 to 387, 426 to 429 (20 series) | p.1923 table |
+
+Refused: every other number. `ANI-80` is answered with `ANI-080`.
+
+## misumi.anr.nc-block
+
+`ANR-{specification}`, for example `ANR-140`. Source: MISUMI FA catalog 2019 US, pp.1927 to 1930.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ANR | p.1927 |
+| specification, holes through the thickness | 130 to 137, 600 to 607 (three holes); 140 to 147, 301 to 308, 440 to 447 (four holes) | pp.1927 and 1929 tables |
+| specification, side holes | 230 to 233, 320 to 323 (three holes); 240 to 243, 311 to 314, 540 to 543 (four holes) | pp.1928 and 1930 tables |
+
+Refused: every other number.
+
+## misumi.anl.nc-block
+
+`ANL-{specification}`, for example `ANL-104`. Source: MISUMI FA catalog 2019 US, pp.1924 to 1926.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ANL | p.1924 |
+| specification, holes through the short leg | 060 to 063, 100 to 103 (three holes); 066, 067, 106, 107 (four holes) | pp.1924 and 1925 tables |
+| specification, one hole under the upright leg | 064, 065, 104, 105, 211, 212, 311, 312, 364, 365, 404, 405 | p.1926 table |
+
+Refused: 215 to 218, 225 to 228, 221, 222, 366, 367, 406, 407, 411 and 412, which are printed without a size the solid needs (the refusal names it), and every
+number the pages do not print.
+
+## misumi.alb.l-wide-block
+
+`ALB{specification}`, for example `ALB110M`; the pages write `ALB 110M`. Source: MISUMI FA catalog 2019 US, pp.1892 to 1894.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ALB | p.1892 |
+| specification, three holes | 100M to 103M, 570M to 573M | p.1892 tables |
+| specification, four holes, standard | 115M, 116M, 415M, 416M, 531M, 532M | p.1893 tables |
+| specification, four holes, opposite | 110M to 113M, 410M to 413M, 521M to 524M | p.1894 tables |
+
+Refused: the inch blocks 100 to 103, 110 to 113, 115 and 116 (the refusal names the metric block). Other ALB numbers are not read.
+
+## misumi.alb33.side-hole-block
+
+`{type}{W}-T{T}-A{A}-B{B}-{hole}-{dowel}-{hole A}-{dowel A}`, for example `SALB33HS25-T17-A74-B62-M8-D8F-MA8-DA8F`. Source: MISUMI FA catalog 2019 US, pp.1895 to 1898.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | A-36 steel: ALB33HS, ALB33VS, ALB44HS, ALB44VS; 303/304 stainless steel: SALB33HS, SALB33VS, SALB44HS, SALB44VS | pp.1895 to 1898 type tables |
+| W | 20, 25 | configurable tables |
+| T | 10 to 20, 1 mm steps | configurable tables |
+| A | 65 to 120 (33 types), 80 to 120 (44 types), 1 mm steps | configurable tables |
+| B | 33HS 50 to 120; 33VS and 44HS 65 to 120; 44VS 80 to 120, or 85 to 120 with N9 or N11; 1 mm steps | configurable tables, footnote of p.1898 |
+| hole, dowel (base) | N9, N11, M8, M10; D6F, D6H, D8F, D8H | Selection (1) |
+| hole A, dowel A (upright leg) | NA9, NA11, MA8, MA10; DA6F, DA6H, DA8F, DA8H | Selection (2) |
+
+Refused: B 50 of the 33VS types and B 65 of the 44VS types (printed, but the last base hole would lie under the upright leg without a printed depth), and every
+size or selection the pages do not print.
+
+## misumi.arl.rough-locator
+
+`ARL-{specification}`, for example `ARL-075R` or `ARL-151RH`. Source: MISUMI FA catalog 2019 US, pp.1932, 1935 and 1936.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ARL | p.1932 |
+| specification, L bent toward the foot | 075R to 250R and 076R to 251R in steps of 25 | p.1932 table |
+| specification, L bent away from the foot | 075L to 250L and 076L to 251L in steps of 25 | p.1935 table |
+| specification, straight | 145, 170, 195, 220, 245, 270, 298, 320 and 146, 171, 196, 221, 246, 271, 299, 321 | p.1936 table |
+| H at the end | case hardened, with every number above | the same tables |
+
+Refused: the locators with a resin guide (P, LP and RP numbers of pp.1931, 1933 and 1934, not completely dimensioned) and every number the pages do not
+print. `ARL-75R`, `ARL-075` and `ARL-295` are answered with the printed numbers.
+
+## misumi.ach6.slotted-shim
+
+`ACH{specification}`, for example `ACH610`. Source: MISUMI FA catalog 2019 US, p.1899.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | ACH | p.1899 |
+| specification | 602 (0.25 mm), 605 (0.50 mm), 610 (1.00 mm), 620 (2.00 mm) | p.1899 table |
+
+Refused: `ACH6` and `ACH6-KIT` (packs of seven shims, the refusal names the pieces) and every number the page does not print.
+
+## misumi.hpsc.sensor-cam
+
+`{type}{D}-{P}`, with `-{Z}` for HPSCZ and HPSCWZ, for example `HPSC40-6.35` or `HPSCZ50-9.5-180`. Source: MISUMI FA catalog 2019 US, p.2168.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HPSCN, HPSCWN (solid), HPSC, HPSCW (slit), HPSCZ, HPSCWZ (open sector) | p.2168 type table |
+| D, P | 28: 5, 6, 8. 32: 3, 4, 5, 6, 6.35, 8. 40: 3, 4, 5, 6, 6.35, 8, 9.5, 10, 12. 45: 5, 6, 8, 10, 12, 15. 50: 4, 5, 6, 6.35, 8, 9.5, 10, 12, 15. 60: 6, 6.35, 8, 9.5, 10, 12, 15 | p.2168 size table |
+| Z | 10 to 350 in whole degrees, HPSCZ and HPSCWZ only | p.2168 size table |
+
+Refused: the alterations SC, PC and NC, an angle on the other types, and every size the page does not print.

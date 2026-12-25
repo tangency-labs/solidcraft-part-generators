@@ -1,0 +1,23 @@
+key,design,shape,material,surface,mass_g,screw,screw_qty,nut,nut_qty,set_screw,set_nut,set,source,page,status
+HPTSS6,strip,strip with 2 holes,low carbon steel,bright chromate plating,32,M6-10,2,M6,2,CBM,HNTT,yes,S1,2754,published
+SHPTSS6,strip,strip with 2 holes,304 stainless steel,none printed,32,M6-10,2,M6,2,SCB,HNTTSN,yes,S1,2754,published
+HPTSSL6,strip,strip with 4 holes,low carbon steel,bright chromate plating,64,M6-10,4,M6,4,CBM,HNTT,yes,S1,2754,published
+SHPTSSL6,strip,strip with 4 holes,304 stainless steel,none printed,64,M6-10,4,M6,4,SCB,HNTTSN,yes,S1,2754,published
+HPTLS6,corner,L plate with 4 holes,low carbon steel,bright chromate plating,92,M6-10,4,M6,4,CBM,HNTT,yes,S1,2754,published
+SHPTLS6,corner,L plate with 4 holes,304 stainless steel,none printed,92,M6-10,4,M6,4,SCB,HNTTSN,yes,S1,2754,published
+HPTLD6-50,corner,wide L plate with 8 holes at pitch 20,low carbon steel,trivalent chromate,250,M6-10,8,M6,8,CBM,HNTT,yes,S1,2754,published
+HPTLD6,corner,wide L plate with 8 holes,low carbon steel,bright chromate plating,230,M6-10,8,M6,8,CBM,HNTT,yes,S1,2754,published
+HPTCUL6,gusset,gusset plate with 4 holes,low carbon steel,trivalent chromate,150,M6-10,4,M6,4,CBM,HNTT,yes,S1,2754,published
+SHPTCUL6,gusset,gusset plate with 4 holes,304 stainless steel,none printed,150,M6-10,4,M6,4,SCB,HNTTSN,yes,S1,2754,published
+HPTTS6,tee,T plate with 4 holes,low carbon steel,bright chromate plating,106,M6-10,4,M6,4,CBM,HNTT,yes,S1,2755,published
+SHPTTS6,tee,T plate with 4 holes,304 stainless steel,none printed,106,M6-10,4,M6,4,SCB,HNTTSN,yes,S1,2755,published
+HPTTD6,tee,wide T plate with 8 holes,low carbon steel,bright chromate plating,217,M6-10,8,M6,8,CBM,HNTT,yes,S1,2755,published
+HPTPS6,cross,cross plate with 6 holes,low carbon steel,bright chromate plating,140,M6-10,6,M6,6,CBM,HNTT,yes,S1,2755,published
+HPTBS6,angle,"bent angle, 1 hole and 1 slot",low carbon steel or equivalent,bright chromate plating,31,M6-10,2,M6,2,CBM,HNTT,yes,S1,2755,published
+SHPTBS6,angle,"bent angle, 1 hole and 1 slot",304 stainless steel,none printed,31,M6-10,2,M6,2,SCB,HNTTSN,yes,S1,2755,published
+HPTBD6,angle,"bent angle, 2 holes and 2 slots",low carbon steel or equivalent,bright chromate plating,69,M6-10,4,M6,4,CBM,HNTT,yes,S1,2755,published
+SHPTBD6,angle,"bent angle, 2 holes and 2 slots",304 stainless steel,none printed,69,M6-10,4,M6,4,SCB,HNTTSN,yes,S1,2755,published
+HPTBD6-50,angle,"bent angle, 2 holes and 2 slots at pitch 20",low carbon steel or equivalent,trivalent chromate,64,M6-10,4,M6,4,CBM,HNTT,yes,S1,2755,published
+HPTBDW6,angle,"bent angle, 8 slots",low carbon steel or equivalent,bright chromate plating,197,M6-10,8,M6,8,CBM,HNTT,no,S1,2755,published
+SHPTBDW6,angle,"bent angle, 8 slots",304 stainless steel,none printed,197,M6-10,8,M6,8,SCB,HNTTSN,no,S1,2755,published
+HPTGS6,brace,diagonal brace with 4 holes,low carbon steel or equivalent,bright chromate plating,213,M6-10,4,M6,4,CBM,HNTT,yes,S1,2755,published

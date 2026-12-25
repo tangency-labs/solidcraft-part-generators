@@ -1,0 +1,24 @@
+== MRSG4.4-20.0-AC7.8
+PASS      one closed body                                      spec         1  got          1           [S1 2019 US p.2493]
+PASS      from X                                               spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2493]
+PASS      to X                                                 spec        20  got    20.0000  +-0.005  [S1 2019 US p.2493]
+PASS      from Y                                               spec      -2.2  got    -2.2000  +-0.005  [S1 2019 US p.2493]
+PASS      to Y                                                 spec       2.2  got     2.2000  +-0.005  [S1 2019 US p.2493]
+PASS      from Z                                               spec      -2.2  got    -2.2000  +-0.005  [S1 2019 US p.2493]
+PASS      to Z                                                 spec       2.2  got     2.2000  +-0.005  [S1 2019 US p.2493]
+PASS      circular edges of the outline                        spec         3  got          3           [S1 2019 US p.2493]
+PASS      tip, left end: x                                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.2493]
+PASS      tip, left end: radius                                spec      0.11  got     0.1100  +-0.005  [S1 2019 US p.2493]
+PASS      start of the full diameter: x                        spec       7.8  got     7.8000  +-0.005  [S1 2019 US p.2493]
+PASS      start of the full diameter: radius                   spec       2.2  got     2.2000  +-0.005  [S1 2019 US p.2493]
+PASS      right end: x                                         spec        20  got    20.0000  +-0.005  [S1 2019 US p.2493]
+PASS      right end: radius                                    spec       2.2  got     2.2000  +-0.005  [S1 2019 US p.2493]
+PASS      L end face to end face                               spec        20  got    20.0000  +-0.005  [S1 2019 US p.2493] nominal
+PASS      D outside                                            spec       4.4  got     4.4000  +-0.005  [S1 2019 US p.2493] nominal; printed 0/-0.005
+PASS      AC left end face to the full diameter                spec       7.8  got     7.8000  +-0.005  [S1 2019 US p.2493]
+PASS      taper on the left end, degrees a side                spec        15  got    15.0000  +-0.05   [S1 2019 US p.2493]
+PASS      volume from the printed letters                      spec     227.1  got   227.1140  +-0.0227114 [S1 2019 US p.2493] mm3
+GAP       deburred ends                                        spec not checked  got          -           [S1 2019 US p.2493] no size printed; drawn sharp
+GAP       material, hardness, surface treatment and roughness  spec not checked  got          -           [S1 2019 US p.2493] stated on the page, not geometry
+GAP       number of holes, counted on the page                 spec         0  got          -           [S1 p.2493] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+19/19 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,28 @@
+key,kind,adhesive,material,hardness,color,page,sizes,form,example
+WRBN,selectable,no,nitrile rubber (NBR),Shore A70,black,2572,6|8|10|12|15|20|25|30|35|40|50|60,WRBN<D>-<V>-<T>,WRBN20-10-5
+WRBC,selectable,no,chloroprene rubber (CR),Shore A65,black,2572,6|8|10|12|15|20|25|30|35|40|50|60,WRBC<D>-<V>-<T>,WRBC20-10-5
+WRBP,selectable,no,ethylene rubber (EPDM),Shore A65,black,2572,6|8|10|12|15|20|25|30|35|40|50|60,WRBP<D>-<V>-<T>,WRBP20-10-5
+WUNS,selectable,no,low elasticity rubber (HANENITE GP-35LE),Shore A35,black,2572,6|8|10|12|15|20|25|30|35|40|50|60,WUNS<D>-<V>-<T>,WUNS20-10-5
+WRBS,selectable,no,silicone rubber (SI),Shore A70,light gray,2572,6|8|10|12|15|20|25|30|35|40|50|60,WRBS<D>-<V>-<T>,WRBS20-10-5
+WRBA,selectable,no,silicone rubber (SI),Shore A50,milky white,2572,6|8|10|12|15|20|25|30|35|40|50|60,WRBA<D>-<V>-<T>,WRBA20-10-5
+WRBF,selectable,no,fluoro rubber (FPM),Shore A80,black,2572,6|8|10|12|15|20|25|30|35|40|50|60,WRBF<D>-<V>-<T>,WRBF20-10-5
+WRBR,selectable,no,butyl rubber (IIR),Shore A65,black,2572,6|8|10|12|15|20|25|30|35|40|50|60,WRBR<D>-<V>-<T>,WRBR20-10-5
+WRBW,selectable,no,white butyl rubber (IIR),Shore A65,white,2572,6|8|10|12|15|20|25|30|35|40|50|60,WRBW<D>-<V>-<T>,WRBW20-10-5
+WRBNA,selectable,yes,nitrile rubber (NBR),Shore A70,black,2572,6|8|10|12|15|20|25|30|35|40|50|60,WRBNA<D>-<V>-<T>,WRBNA20-10-5
+WRBCA,selectable,yes,chloroprene rubber (CR),Shore A65,black,2572,6|8|10|12|15|20|25|30|35|40|50|60,WRBCA<D>-<V>-<T>,WRBCA20-10-5
+WRBPA,selectable,yes,ethylene rubber (EPDM),Shore A65,black,2572,6|8|10|12|15|20|25|30|35|40|50|60,WRBPA<D>-<V>-<T>,WRBPA20-10-5
+WUNSA,selectable,yes,low elasticity rubber (HANENITE GP-35LE),Shore A35,black,2572,6|8|10|12|15|20|25|30|35|40|50|60,WUNSA<D>-<V>-<T>,WUNSA20-10-5
+WRBSA,selectable,yes,silicone rubber (SI),Shore A70,light gray,2572,6|8|10|12|15|20|25|30|35|40|50|60,WRBSA<D>-<V>-<T>,WRBSA20-10-5
+WRBAA,selectable,yes,silicone rubber (SI),Shore A50,milky white,2572,6|8|10|12|15|20|25|30|35|40|50|60,WRBAA<D>-<V>-<T>,WRBAA20-10-5
+WRBFA,selectable,yes,fluoro rubber (FPM),Shore A80,black,2572,6|8|10|12|15|20|25|30|35|40|50|60,WRBFA<D>-<V>-<T>,WRBFA20-10-5
+WRBRA,selectable,yes,butyl rubber (IIR),Shore A65,black,2572,6|8|10|12|15|20|25|30|35|40|50|60,WRBRA<D>-<V>-<T>,WRBRA20-10-5
+WRBWA,selectable,yes,white butyl rubber (IIR),Shore A65,white,2572,6|8|10|12|15|20|25|30|35|40|50|60,WRBWA<D>-<V>-<T>,WRBWA20-10-5
+FWRBN,configurable,no,nitrile rubber (NBR),Shore A70,black,2572,,FWRBN-D<D>-V<V>-T<T>,FWRBN-D35-V18-T8
+FWRBC,configurable,no,chloroprene rubber (CR),Shore A65,black,2572,,FWRBC-D<D>-V<V>-T<T>,FWRBC-D35-V18-T8
+FWRBP,configurable,no,ethylene rubber (EPDM),Shore A65,black,2572,,FWRBP-D<D>-V<V>-T<T>,FWRBP-D35-V18-T8
+FWUNS,configurable,no,low elasticity rubber (HANENITE GP-35LE),Shore A35,black,2572,,FWUNS-D<D>-V<V>-T<T>,FWUNS-D35-V18-T8
+FWRBS,configurable,no,silicone rubber (SI),Shore A70,light gray,2572,,FWRBS-D<D>-V<V>-T<T>,FWRBS-D35-V18-T8
+FWRBA,configurable,no,silicone rubber (SI),Shore A50,milky white,2572,,FWRBA-D<D>-V<V>-T<T>,FWRBA-D35-V18-T8
+FWRBF,configurable,no,fluoro rubber (FPM),Shore A80,black,2572,,FWRBF-D<D>-V<V>-T<T>,FWRBF-D35-V18-T8
+FWRBR,configurable,no,butyl rubber (IIR),Shore A65,black,2572,,FWRBR-D<D>-V<V>-T<T>,FWRBR-D35-V18-T8
+FWRBW,configurable,no,white butyl rubber (IIR),Shore A65,white,2572,,FWRBW-D<D>-V<V>-T<T>,FWRBW-D35-V18-T8

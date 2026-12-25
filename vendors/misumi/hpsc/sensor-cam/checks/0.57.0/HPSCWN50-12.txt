@@ -1,0 +1,35 @@
+== HPSCWN50-12
+PASS      closed bodies                                       spec      Main  got       Main           [S1 2019 US p.2168]
+PASS      flat faces that look to -X                          spec     0.000  got      0.000           [S1 2019 US p.2168] the free face of the disc
+PASS      flat faces that look to +X                          spec 1.500, 9.000  got 1.500, 9.000           [S1 2019 US p.2168] the disc on the hub side, the end of the hub
+PASS      t, thickness of the disc                            spec       1.5  got     1.5000  +-0.002  [S1 2019 US p.2168]
+PASS      A, disc to the end of the hub                       spec       7.5  got     7.5000  +-0.002  [S1 2019 US p.2168]
+PASS      slanted flat faces                                  spec         0  got          0           [S1 2019 US p.2168]
+PASS      round faces about the axis                          spec         3  got          3           [S1 2019 US p.2168] shaft bore, hub and disc
+PASS      all three are on the axis                           spec       yes  got        yes           [S1 2019 US p.2168]
+PASS      P, shaft bore                                       spec     12.04  got    12.0350  +-0.025  [S1 2019 US p.2168] printed limits 12.01 to 12.06 mm
+PASS      B, outside of the hub                               spec        25  got    25.0000  +-0.002  [S1 2019 US p.2168]
+PASS      D, outside of the disc                              spec        50  got    50.0000  +-0.002  [S1 2019 US p.2168]
+PASS      D is the disc at x = 0                              spec       yes  got        yes           [S1 2019 US p.2168] the middle of its rim lies at t/2
+PASS      flat walls through the disc                         spec         0  got          0           [S1 2019 US p.2168] none in a solid disc
+PASS      round faces across the axis                         spec         2  got          2           [S1 2019 US p.2168] 2-M, one hole each
+PASS      2-M, threads                                        spec         2  got          2           [S1 2019 US p.2168]
+PASS      screw hole toward -Z                                spec         1  got          1           [S1 2019 US p.2168]
+PASS      A/2, end of the hub to the screw hole toward -Z     spec      3.75  got     3.7500  +-0.002  [S1 2019 US p.2168]
+GAP       tap drill toward -Z                                 spec       3.3  got     3.3000           [S1 2019 US p.2168] DECLARED GAP: the page prints no tap drill diameter
+PASS      thread toward -Z                                    spec        M4  got         M4           [S1 2019 US p.2168]
+PASS      thread toward -Z reaches the outside of the hub     spec       yes  got        yes           [S1 2019 US p.2168] near 12.5: 12.499937003813251
+PASS      thread toward -Z runs into the shaft bore           spec       yes  got        yes           [S1 2019 US p.2168] near 6.0175: 6.017437003813251
+PASS      screw hole toward +Y                                spec         1  got          1           [S1 2019 US p.2168]
+PASS      A/2, end of the hub to the screw hole toward +Y     spec      3.75  got     3.7500  +-0.002  [S1 2019 US p.2168]
+GAP       tap drill toward +Y                                 spec       3.3  got     3.3000           [S1 2019 US p.2168] DECLARED GAP: the page prints no tap drill diameter
+PASS      thread toward +Y                                    spec        M4  got         M4           [S1 2019 US p.2168]
+PASS      thread toward +Y reaches the outside of the hub     spec       yes  got        yes           [S1 2019 US p.2168] near 12.5: 12.499937003813258
+PASS      thread toward +Y runs into the shaft bore           spec       yes  got        yes           [S1 2019 US p.2168] near 6.0175: 6.017437003813258
+PASS      volume                                              spec      5492  got  5491.5753  +-1.09832 [S1 2019 US p.2168] the printed sizes; shaft bore and tap drill as measured
+GAP       angle between the set screws                        spec not printed  got          -           [S1 2019 US p.2168] drawn on the center lines, a quarter turn apart; not printed; never checked
+GAP       place of the set screws against the slit or sector  spec not printed  got          -           [S1 2019 US p.2168] the page says it is not fixed; drawn as in the front view; never checked
+GAP       set screws                                          spec not printed  got          -           [S1 2019 US p.2168] accessories, not modeled; never checked
+GAP       edge breaks                                         spec not printed  got          -           [S1 2019 US p.2168] not on the page; never checked
+PASS      number of holes, counted on the page                spec         3  got          3           [S1 p.2168] the shaft bore and two tapped set screw holes, each through one wall of the hub into the bore; the slit and the open sector are no holes
+27/27 passed, 6 declared gaps (GAP rows: shown, not counted)

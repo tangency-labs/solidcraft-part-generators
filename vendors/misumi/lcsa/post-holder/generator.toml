@@ -1,0 +1,50 @@
+id = "misumi.lcsa.post-holder"
+name = "MISUMI post holders for aluminum extrusions (LCSA, LCSBN)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "LCSA6-10"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Post holder", "Holder for aluminum extrusions", "LCSA", "LCSBN", "LCSA5", "LCSA6", "LCSBN5", "LCSBN6"]
+keywords = ["post holder", "shaft holder", "rod clamp", "split clamp", "aluminum frame", "sensor post", "20 series", "30 series"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "cross"
+generator  = "lcsa-cross"
+pattern    = '^LCSA(?:5-(?:6|8|10)|6-(?:8|10|12))$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["LCSA5-6", "LCSA6-12"]
+negative_examples = ["LCSA5-12", "LCSA6-6", "LCSB5-6"]
+
+[[declares.matches]]
+id         = "along"
+generator  = "lcsa-along"
+pattern    = '^LCSBN(?:5-(?:6|8|10)|6-(?:8|10|12))$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["LCSBN5-6", "LCSBN6-12"]
+negative_examples = ["LCSBN5-12", "LCSB6-10"]
+
+[inputs]
+part_type = { choices = ["LCSA5", "LCSA6", "LCSBN5", "LCSBN6"] }
+post = { choices = ["6", "8", "10", "12"] }
+
+[guarantee]
+not_guaranteed = [
+  "The round Rb of 1 mm along the front edge of the base is printed and left out of the model. The rounds of the block and the corners of the key are modeled.",
+  "LCSA: the page draws the ends of the base as half circles, but prints Ra 1 mm smaller than half the printed width B + 2. The printed numbers are used, so each end keeps a flat of 2 mm.",
+  "h, D and K are modeled at the nominal size; the printed tolerances (h +/-0.1, D +0.05/0, K 0/-0.1) are not modeled.",
+  "The tapped hole has the nominal size and no thread helix; the thread pitch is not printed.",
+  "The clamping screw is included in the order, named in the properties and not modeled. The page prints no mass. Material and surface treatment are stated as printed and are not checked.",
+  "Not made: the square post holders LCAH and LCAC of the same page, whose molded recesses are named and not drawn with sizes."
+]
