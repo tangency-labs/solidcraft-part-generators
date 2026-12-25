@@ -1,0 +1,130 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "1d092b129df2294aba195184818edad3abfe5dcba1c3571e2203ca87c4f0aa0c"
+catalogue = "MISUMI FA catalog 2019 US: Block Brackets and Thin Brackets, HFS6 Series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2748.pdf"
+pages = "2748 (left page of the PDF) and 2749 (right page); no red-corrected file (_002) is published"
+
+[[source]]
+id = "S2"
+sha256 = "8f9d05f1cba7f2c409aaae0280780cc2716a071bef261b09643838dc6f46b90a"
+catalogue = "MISUMI FA catalog 2019 US: Thin Brackets and Block Brackets, HFS8 Series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2786.pdf"
+pages = "2786 (left page of the PDF) and 2787 (right page); no red-corrected file (_002) is published"
+
+[[source]]
+id = "S3"
+sha256 = "52d2f3cd8927a58a91adea5edc6227e9434124c0f648e2de215d758a4dd9364b"
+catalogue = "MISUMI FA catalog 2019 US: Thin Brackets and Plate Brackets, HFS8 Series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2788.pdf"
+pages = "2788 (left page of the PDF); no red-corrected file (_002) is published"
+
+[[source]]
+id = "S4"
+sha256 = "31845f25ece3da09936842bab91c146ac755f74f72ca3cf0769fdaea4d81b485"
+catalogue = "MISUMI FA catalog 2019 US: Block Brackets and Thin Brackets, HFS8-45 Series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2824.pdf"
+pages = "2824 (left page of the PDF) and 2825 (right page); no red-corrected file (_002) is published"
+
+[[dimension]]
+id = 1
+item = "HBLSS8, HBLSSB8 and HBLSD8: legs, width, foot thickness, holes"
+value = "40, 40, 30/70, 6, dia 9, 30, 20, 15, 40"
+source = ["S2"]
+source_text = "drawing label"
+page = "2786 upper drawings"
+status = "labelled"
+note = "data/thin.csv. The foot hole is 30 from the back of the upright, the upright hole 20 over the underside. The drawing of HBLSS8 is captioned HBLSSB8; the table gives both the same mass and load."
+
+[[dimension]]
+id = 2
+item = "HBLSS8-45 and HBLSD8-45: legs, width, thickness, holes"
+value = "51, 40, 20/65, 14 and 14, dia 9, 10, 22.5, 10, 45"
+source = ["S4"]
+source_text = "drawing label"
+page = "2824 upper drawings"
+status = "labelled"
+note = "data/thin.csv. The foot hole is 10 from the tip of the foot; both legs have a printed 14."
+
+[[dimension]]
+id = 3
+item = "Upright thickness of HBLSS8, HBLSSB8 and HBLSD8"
+value = "5.8, 5.8, 6"
+source = ["S2"]
+source_text = "measured from the drawing"
+page = "2786 upper drawings"
+status = "measured"
+note = "data/scaled.csv. The edge of the upright in PDF points against the printed 40 and 30 along the same direction: 5.84 to 6.15 on HBLSS8, 6.00 on HBLSD8. The smallest results, rounded down to 0.1 mm."
+
+[[dimension]]
+id = 4
+item = "HBLBL6 and HBLBL8: block, bores, holes, walls"
+value = "30 x 20 x 25, 11, 7, 20, 15, 10, 5, 5; 35 x 30 x 35, 14, 9, 25, 20, 15, 6, 6"
+source = ["S1", "S2"]
+source_text = "drawing label"
+page = "2748 and 2787 upper drawings"
+status = "labelled"
+note = "data/block.csv. One bore opens in an end face, the other in the top face; each ends one wall before the opposite face, and the smaller hole goes on through it."
+
+[[dimension]]
+id = 5
+item = "HBLPL6-5050 and HBLPL6-6060: plate, rows, Z1 and Z2"
+value = "90 x 50, 100 x 60, 12, C1, 10, 10, 15, G 20/30, 15, 9/14/9 deep, 6.5/11/6.5 deep"
+source = ["S1"]
+source_text = "drawing label and printed table"
+page = "2749 lower drawing and table"
+status = "labelled"
+note = "data/plate.csv. Z1 (M8) opens in the front, Z2 (M6) in the back. 10 + 10 + 15 from the end gives the inner rows, and what is left over is G on both sizes."
+
+[[dimension]]
+id = 6
+item = "HBLPL8-8080: plate, rows, Z1"
+value = "140 x 80, 16, C1, 15, 15, 20, 40, 20, 9/14/9 deep"
+source = ["S3"]
+source_text = "drawing label"
+page = "2788 lower drawing"
+status = "labelled"
+note = "data/plate.csv. The table gives M8 for Z1 and Z2; the sizes are printed at a Z1 hole only."
+
+[[dimension]]
+id = 7
+item = "HBLPL8-8080: Z2"
+value = "9, 14, 9 deep"
+source = ["S3"]
+source_text = "measured from the drawing"
+page = "2788 lower drawing, section Y-Y"
+status = "measured"
+note = "data/scaled.csv. In the section Z2 has the same size in PDF points as Z1 in all three: 6.53, 10.09 and 5.64. The smallest results against the printed lengths in the same direction."
+
+[[dimension]]
+id = 8
+item = "DC"
+value = "10 to 20 in 1 mm steps, at A/2 and B/2"
+source = ["S1", "S3"]
+source_text = "printed table"
+page = "2749 and 2788 alteration tables"
+status = "published"
+note = "data/plate.csv, dc_min and dc_max."
+
+[[dimension]]
+id = 9
+item = "Set codes, mass, material, surface treatment, screws and nuts"
+value = ""
+source = ["S1", "S2", "S3", "S4"]
+source_text = "printed table"
+page = "2748, 2749, 2786, 2787, 2788, 2824"
+status = "published"
+note = "data/types.csv. SEC is printed for the brackets of p.2786 only."
+
+[[dimension]]
+id = 10
+item = "Part numbers that are printed but not made"
+value = ""
+source = ["S2", "S4"]
+source_text = "drawing label"
+page = "2786 alteration table; 2825 lower drawing"
+status = "published"
+note = "data/refused.csv. HBLSD8-P: the upright holes are drawn 19 and 54 mm from the end, printed are 25 and 60, so the unlabeled foot holes cannot be scaled. HBLPL8-9090: 15 + 15 + 20 + 45 + 20 + 15 + 15 is 145, printed is 140."

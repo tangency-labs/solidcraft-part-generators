@@ -1,0 +1,59 @@
+id = "misumi.hblss8.bracket"
+name = "MISUMI thin, block and plate brackets for 8, 8-45 and 6 series (HBLSS8, HBLSD8, HBLSS8-45, HBLSD8-45, HBLBL6, HBLBL8, HBLPL)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HBLSD8"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Thin bracket", "Block bracket", "Plate bracket", "HBLSS8", "HBLSSB8", "HBLSD8", "HBLSS8-45", "HBLSD8-45", "HBLBL6", "HBLBL8", "HBLPL6", "HBLPL8"]
+keywords = ["bracket", "aluminum frame", "extrusion bracket", "corner brace", "block bracket", "plate bracket", "slot 10", "40 series", "45 series"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "thin"
+generator  = "hblss8-thin"
+pattern    = '^(?:HBLS(?:S|SB|D)8(?:-(?:SET|SST|SEU|SSU|SEP|SSP|SEC))?|HBLS[SD]8-45(?:-(?:SET|SST|SEU|SSU|SEP|SSP))?)$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HBLSS8", "HBLSD8-SEC", "HBLSS8-45-SET"]
+negative_examples = ["HBLSD8-P", "HBLSS8-45-SEC"]
+
+[[declares.matches]]
+id         = "block"
+generator  = "hblss8-block"
+pattern    = '^HBLBL[68](?:-(?:SET|SST|SEU|SSU|SEP|SSP))?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HBLBL6", "HBLBL8-SET"]
+negative_examples = ["HBLBL5", "HBLBL8-SEC"]
+
+[[declares.matches]]
+id         = "plate"
+generator  = "hblss8-plate"
+pattern    = '^HBLPL(?:6-5050|6-6060|8-8080)(?:-DC(?:1\d|20))?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HBLPL6-5050", "HBLPL8-8080-DC20"]
+negative_examples = ["HBLPL6", "HBLPL8-9090", "HBLPL6-6060-DC21"]
+
+[inputs]
+part_type = { choices = ["HBLSS8", "HBLSSB8", "HBLSD8", "HBLSS8-45", "HBLSD8-45", "HBLBL6", "HBLBL8", "HBLPL6-5050", "HBLPL6-6060", "HBLPL8-8080"] }
+
+[guarantee]
+not_guaranteed = [
+  "HBLSS8, HBLSSB8 and HBLSD8: 6 mm is printed at the foot only. The thickness of the upright is scaled from each drawing, 5.8 mm for HBLSS8 and HBLSSB8 and 6 mm for HBLSD8 (approximate). The printed mass fits 6 mm.",
+  "HBLPL8-8080: diameter, counterbore and depth of the four holes that open in the back are printed at the front ones only; both are for M8 and drawn alike, and the scaled sizes are the same 9, 14 and 9 mm (approximate).",
+  "HBLPL with DC: the center hole is made for the whole printed range. On HBLPL6-5050 it cuts into the front counterbores from DC15 on, and from DC20 on into their through holes.",
+  "Not made: HBLSD8-P (the places of its foot holes along the width are not printed and the drawing is not to scale) and HBLPL8-9090 (the printed lengths add up to 145 mm, the printed total is 140 mm).",
+  "The screws and nuts of the set codes are named in the properties and are not modeled. Edges without a printed chamfer are sharp.",
+  "Mass is not checked: the page gives no density. Allowable load, material and surface treatment are not checked."
+]

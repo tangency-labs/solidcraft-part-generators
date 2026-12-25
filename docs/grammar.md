@@ -1583,3 +1583,19 @@ Refused: any other size, T, N or plane; N without a hole and a hole without N; p
 
 Refused: HCBCV, SHCBCV, HCBR, HCBRB, HCBA5, HCBAB5, HCBAN6 and HCBAN8, because the page leaves out a size they need (the refusal names it); HCBAL5, a
 misprint for HCBAL6; any other alteration.
+
+## misumi.hblss8.bracket
+
+`{type}[-{set}]` for the thin and block brackets, `{type}[-DC{diameter}]` for the plate brackets, for example `HBLSS8-45-SET` or `HBLPL6-5050-DC12`. Source:
+MISUMI FA catalog 2019 US, pp.2748, 2749, 2786, 2787, 2788, 2824 and 2825.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| thin type | HBLSS8, HBLSSB8, HBLSD8, HBLSS8-45, HBLSD8-45 | part tables |
+| block type | HBLBL6, HBLBL8 | part tables |
+| plate type | HBLPL6-5050, HBLPL6-6060, HBLPL8-8080 | part tables |
+| set | SET, SST, SEU, SSU, SEP, SSP: screws and nuts come with it, the shape is the same; SEC on HBLSS8, HBLSSB8 and HBLSD8 only | alteration tables |
+| DC | 10 to 20, 1 mm steps: a center hole of that diameter | alteration tables of the plates |
+
+Refused: HBLSD8-P, because the places of its foot holes are not printed; HBLPL8-9090, because its printed lengths disagree; HBLPL6 and HBLPL8 without a printed
+extrusion number; two set codes in one part number.

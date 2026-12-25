@@ -1,0 +1,5 @@
+key,design,why,source,page,status
+HBLSD8-P,thin,"the places of the two foot holes along the width are not printed, and the drawing is not to scale (2019 US catalog p.2786), so the part is not made; did you mean HBLSD8?",S2,2786,published
+HBLPL6,plate,"a printed extrusion number must follow, 5050 or 6060, for example HBLPL6-5050 (2019 US catalog p.2749)",S1,2749,published
+HBLPL8,plate,"the printed extrusion number 8080 must follow, HBLPL8-8080 (2019 US catalog p.2788)",S3,2788,published
+HBLPL8-9090,plate,"the printed sizes along its length add up to 145 mm, the printed length is 140 mm (2019 US catalog p.2825), so the part is not made",S4,2825,published
