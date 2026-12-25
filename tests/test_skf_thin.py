@@ -38,6 +38,8 @@ NO_SIZES = ('61899', '618/11', '61999')
 REFUSED = {
     '61808-2RS1':
         '61808-2RS1 (SKF catalog p.268) is not made: p.268 prints it among the bearings for d 15, while its number and the other 61808 bearings (p.276) say d 40; made in this size: 61808-2RZ, 61808',
+    '619/630-N1MA':
+        '619/630 N1MA (SKF catalog p.304) is not made: its outer ring has a locating slot, which the catalog draws but this generator does not model',
     '61922MA':
         '61922 MA (SKF catalog p.292) is not made: p.293 prints its D2 as 81.5, which is smaller than its bore d 110; made in this size: 61922',
     '61804-ZZ':

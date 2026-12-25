@@ -41,7 +41,7 @@ what is made here. Printed designations that are not made are listed in `data/no
 - The outside of the inner ring and the bore of the outer ring are printed at the faces of the rings (d1 or d2, D1 or D2) and are
   drawn straight from face to face.
 - Refused with the reason: 61808-2RS1, printed among the bearings for d 15 though its number says d 40; 61922 MA, whose printed D2
-  is smaller than its bore; and the bearing with an N1 locating slot, which has no printed size.
+  is smaller than its bore; and the bearing with an N1 locating slot, which is printed but not modeled.
 - Clearance, tolerance, grease and heat treatment suffixes (C3, P6, MT33, S1 ...) do not change the drawn shape and are refused:
   the tables print the designation without them.
 - The load ratings, the fatigue load limit, the speed ratings, the mass, the abutment sizes (da, Da, ra) and the calculation

@@ -1,4 +1,4 @@
 key,designation,page,reason
 61808-2RS1,61808-2RS1,268,"p.268 prints it among the bearings for d 15, while its number and the other 61808 bearings (p.276) say d 40"
 61922-MA,61922 MA,292,"p.293 prints its D2 as 81.5, which is smaller than its bore d 110"
-619/630-N1MA,619/630 N1MA,304,its outer ring has a locating slot whose size these pages do not print
+619/630-N1MA,619/630 N1MA,304,"its outer ring has a locating slot, which the catalog draws but this generator does not model"
