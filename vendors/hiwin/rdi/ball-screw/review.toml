@@ -1,0 +1,44 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-25"
+commit = "a0c8731e19a0838d30f27336fb54672ae7738388"
+sources_hash = "sha256:9e5accd48aa8126cdac6ff7e1754ee175c61d60df51e8fd62b09d0e21edcc24a"
+method = "Rendered the pages 15, 36, 39, 74 and 75 of the catalog and wrote down from the drawing where each letter begins and ends, which side each feature is on and the holes of the end view, before opening the recipe and the check. Compared the data tables with the text of the pages by script and read unclear cells by eye. Compared the rows of the recipe and of the code reader with the data by script. Measured the scaled sizes again from the coordinates of the vector drawing. Not done: no part was built or measured, tools/check and tools/row-check were not run, and the hole counts were not compared with a built part."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "pp.74-75: 61 models, 305 cells of data/sizes.csv and also model, diameter, lead, circuits and page compared with the page text by script: no difference, no printed model missing. Where two nut diameters are printed the larger one is the size and the smaller one stands in its own column; the README and not_guaranteed say that the larger one is drawn."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.74, the same drawing on p.75: a round double nut, no flange and no oil hole. Two keyways on the same side of the nut, one near each end; K over the round ends of each, W across, H from the outermost line of the nut to the floor, L over both ends. The groove in the middle has no size. In the recipe both keyways are on +Z."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Measured on p.74: end face to keyway 24.73 points at both ends, L 206.22, K 49.46. The smaller result over L and K, rounded down to 0.1 mm, gives all 61 rows of data/scaled.csv. The page prints no letter for this place; it is marked as measured."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.36 Table 4.10 compared cell by cell with data/lengths.csv by script: no difference; every diameter of this nut table has its column. The table shades diameters 50 and 55 at C0 to C3 and 63 to 100 at C0 to C4 as sizes to consult the manufacturer about; the lengths are printed all the same, and the generator does not mention the shading."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "p.15 read by eye: the 300p row gives 3.5, 5, 6, 8, 12, 18 and 23 micrometers for C0 to C6, the seven values of data/accuracy.csv."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.39 figure read by eye: start and direction, nominal diameter, lead, turns with T or S, nut type, thread length, total length, accuracy, in this order. The accepted codes follow it, and each letter of data/marks.csv has the meaning printed there. The figure prints no code for a nut alone; that form ends after the nut type."
+
+[[holes]]
+codes = '1?R[0-9]+-[0-9.]+T[0-9]-RDI(-.*)?'
+holes = 1
+source = "S1"
+page = "74-75"
+note = "End view: only the bore of the nut, on the shaft or empty. The two keyways are not holes."
