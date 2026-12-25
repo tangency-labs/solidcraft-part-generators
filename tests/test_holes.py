@@ -48,6 +48,7 @@ NOT_MODELED_AT_MOST = {
     "misumi.unka.universal-joint": 1,
     "misumi.wgh.work-guide": 2,
     "skf.ge.radial-bearing": 4,
+    "skf.na.needle-bearing": 5,
 }
 # generators without a count, by name: none is left, and none may come back
 EXEMPT_AT_MOST = set()
