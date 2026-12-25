@@ -233,6 +233,7 @@ fn resolve(fields) {
     let params = #{ part_type: typ, rest: tail, v: bore, d: parse_float(v[2]), length: length };
     let props = #{ part_number: number, material: cell("types", typ, "material"), surface_treatment: cell("types", typ, "surface"),
         grade: cell("types", typ, "grade"), tolerance_selection: v[0], description: summary(number, relief) };
+    if relief { props.relief_note = "The page adds a relief in the middle of this bore, V +0.1 to +0.5 mm. It has no exact size, so it is not drawn."; }
     #{ configuration: "plain", parameters: params, properties: props }
 }
 

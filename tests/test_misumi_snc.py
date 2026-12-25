@@ -161,6 +161,7 @@ class Readers(unittest.TestCase):
             text = code('SNCC', selection, v, 25, l)
             self.assertEqual(GEN.parse(text).relief, relief, text)
             self.assertEqual('middle relief' in READER.parse(text)[0]['properties']['description'], relief, text)
+            self.assertEqual('relief_note' in READER.parse(text)[0]['properties'], relief, text)
 
     def test_alterations_of_each_grade(self):
         for typ in STANDARD + PRECISION:
