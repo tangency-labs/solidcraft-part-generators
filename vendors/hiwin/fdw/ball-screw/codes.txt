@@ -1,0 +1,172 @@
+# The nut alone, one code for every printed size that is offered this way.
+R16-5B2-FDW
+R16-5B1-FDW
+R16-5C1-FDW
+R20-5B1-FDW
+R20-5B2-FDW
+R20-6B1-FDW
+R20-6C1-FDW
+R25-5A2-FDW
+R25-5B1-FDW
+R25-5B2-FDW
+R25-5C1-FDW
+R25-6B2-FDW
+R25-6C1-FDW
+R25-10B1-FDW
+R28-5B1-FDW
+R28-5B2-FDW
+R28-6A2-FDW
+R28-6B2-FDW
+R32-4B2-FDW
+R32-5B1-FDW
+R32-5B2-FDW
+R32-5C1-FDW
+R32-6B1-FDW
+R32-6B2-FDW
+R32-6C1-FDW
+R32-8A2-FDW
+R32-8B1-FDW
+R32-8B2-FDW
+R32-8B3-FDW
+R32-8C1-FDW
+R32-10A2-FDW
+R32-10B1-FDW
+R32-10C1-FDW
+R32-12B1-FDW
+R32-12B2-FDW
+R32-12C1-FDW
+R36-6B1-FDW
+R36-6B2-FDW
+R36-12A2-FDW
+R36-12B1-FDW
+R36-12B2-FDW
+R36-8A2-FDW
+R36-8B2-FDW
+R40-5B2-FDW
+R40-6B2-FDW
+R40-8B1-FDW
+R40-8B2-FDW
+R40-8B3-FDW
+R40-8C1-FDW
+R40-10A2-FDW
+R40-10B1-FDW
+R40-10C1-FDW
+R40-12A2-FDW
+R40-12B1-FDW
+R40-12C1-FDW
+R40-16A2-FDW
+R40-16B1-FDW
+R40-16B2-FDW
+R45-10B1-FDW
+R45-10B2-FDW
+R45-12B2-FDW
+R45-16B2-FDW
+R50-5A2-FDW
+R50-5A3-FDW
+R50-6B2-FDW
+R50-6B3-FDW
+R50-8B1-FDW
+R50-8B2-FDW
+R50-8B3-FDW
+R50-10B1-FDW
+R50-10B2-FDW
+R50-10B3-FDW
+R50-10C1-FDW
+R50-12B1-FDW
+R50-12B2-FDW
+R50-12C1-FDW
+R50-16B2-FDW
+R50-20B1-FDW
+R55-10C1-FDW
+R55-12B2-FDW
+R63-8A2-FDW
+R63-8A3-FDW
+R63-10B2-FDW
+R63-10B3-FDW
+R63-12B2-FDW
+R63-16B2-FDW
+R63-20B2-FDW
+R70-10B2-FDW
+R70-10B3-FDW
+R70-12B2-FDW
+R70-12B3-FDW
+R70-20B2-FDW
+R80-10B2-FDW
+R80-10B3-FDW
+R80-12B2-FDW
+R80-12B3-FDW
+R80-16B2-FDW
+R80-16B3-FDW
+R80-20B2-FDW
+R80-20B3-FDW
+R100-12B2-FDW
+R100-12B3-FDW
+R100-16B2-FDW
+R100-16B3-FDW
+R100-20B2-FDW
+R100-20B3-FDW
+# On a shaft: the longest one of each diameter and a short one.
+R16-5C1-FDW-1310-1410-0.018
+R16-5B2-FDW-110-147-0.018
+R20-6C1-FDW-1300-1400-0.008
+R20-5B1-FDW-80-117-0.018
+R25-10B1-FDW-900-1000-0.0035
+R25-5A2-FDW-102-139-0.018
+R28-6B2-FDW-2900-3000-0.023
+R28-5B1-FDW-80-117-0.018
+R32-12C1-FDW-2400-2500-0.012
+R32-4B2-FDW-93-130-0.018
+R36-8B2-FDW-1700-1800-0.005
+R36-6B1-FDW-92-129-0.018
+R40-16B2-FDW-2800-2900-0.006
+R40-5B2-FDW-114-151-0.018
+R45-16B2-FDW-3900-4000-0.018
+R45-10B1-FDW-134-171-0.018
+R50-20B1-FDW-4400-4500-0.008
+R50-5A2-FDW-107-144-0.018
+R55-12B2-FDW-1900-2000-0.0035
+R55-10C1-FDW-154-191-0.018
+R63-20B2-FDW-6800-6900-0.023
+R63-8A2-FDW-142-179-0.018
+R70-20B2-FDW-7000-7100-0.012
+R70-10B2-FDW-196-233-0.018
+R80-20B3-FDW-3900-4000-0.005
+R80-10B2-FDW-200-237-0.018
+R100-20B3-FDW-6200-6300-0.006
+R100-12B2-FDW-240-277-0.018
+R32-10B1-FDW-800-1000-0.018
+R32-10B1-FDW-250-350-0.018
+1R32-10B1-FDW-800-1000-0.018
+1R32-10B1-FDW
+# Refused, with the reason both readers give.
+!R32-7T4-FDW  # R32-7T4-FDW: model 32-7T4 is not in the FDW table (HIWIN S99TE22-2009 p.64-66); offered for diameter 32: 32-4B2, 32-5B1, 32-5B2, 32-5C1, 32-6B1, 32-6B2, 32-6C1, 32-8A2, 32-8B1, 32-8B2, 32-8B3, 32-8C1, 32-10A2, 32-10B1, 32-10C1, 32-12B1, 32-12B2, 32-12C1
+!R40-10X9-FDW  # R40-10X9-FDW: model 40-10X9 is not in the FDW table (HIWIN S99TE22-2009 p.64-66); offered for diameter 40: 40-5B2, 40-6B2, 40-8B1, 40-8B2, 40-8B3, 40-8C1, 40-10A2, 40-10B1, 40-10C1, 40-12A2, 40-12B1, 40-12C1, 40-16A2, 40-16B1, 40-16B2
+!R32-10B1-FDW-1000  # R32-10B1-FDW-1000: after FDW the code has <thread length>-<total length>-<accuracy>, such as R32-10B1-FDW-800-1000-0.018, or nothing for the nut alone (HIWIN S99TE22-2009 p.39)
+!R32-10B1-FDW-800-1000  # R32-10B1-FDW-800-1000: after FDW the code has <thread length>-<total length>-<accuracy>, such as R32-10B1-FDW-800-1000-0.018, or nothing for the nut alone (HIWIN S99TE22-2009 p.39)
+!R32-10B1-FDW-800-1000-0.018-X  # R32-10B1-FDW-800-1000-0.018-X: after FDW the code has <thread length>-<total length>-<accuracy>, such as R32-10B1-FDW-800-1000-0.018, or nothing for the nut alone (HIWIN S99TE22-2009 p.39)
+!R32-10B1-FDW-800.5-1000-0.018  # R32-10B1-FDW-800.5-1000-0.018: thread length 800.5 is not a whole number of millimeters from 1 to 99999 (HIWIN S99TE22-2009 p.39)
+!R32-10B1-FDW-800-0-0.018  # R32-10B1-FDW-800-0-0.018: total length 0 is not a whole number of millimeters from 1 to 99999 (HIWIN S99TE22-2009 p.39)
+!R32-10B1-FDW-800-1000-0.050  # R32-10B1-FDW-800-1000-0.050: accuracy 0.050 is not offered (HIWIN S99TE22-2009 p.15); offered: 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023
+!R32-10B1-FDW-800-1000-0.01  # R32-10B1-FDW-800-1000-0.01: accuracy 0.01 is not offered (HIWIN S99TE22-2009 p.15); offered: 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023
+!R32-10B1-FDW-800-1000-C5  # R32-10B1-FDW-800-1000-C5: accuracy C5 is not offered (HIWIN S99TE22-2009 p.15); offered: 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023
+!R32-10B1-FDW-1001-1000-0.018  # R32-10B1-FDW-1001-1000-0.018: thread length 1001 mm is longer than total length 1000 mm (HIWIN S99TE22-2009 p.39)
+!R32-10B1-FDW-121-1000-0.018  # R32-10B1-FDW-121-1000-0.018: thread length 121 mm is shorter than the nut, 122 mm (HIWIN S99TE22-2009 p.64)
+!R32-10B1-FDW-800-1201-0.0035  # R32-10B1-FDW-800-1201-0.0035: total length 1201 mm is above 1200 mm, the longest shaft of diameter 32 at 0.0035, grade C0 (HIWIN S99TE22-2009 p.36)
+!R32-10B1-FDW-800-3001-0.018  # R32-10B1-FDW-800-3001-0.018: total length 3001 mm is above 3000 mm, the longest shaft of diameter 32 at 0.018, grade C5 (HIWIN S99TE22-2009 p.36)
+!R32-10B1-FDW-800-1000-0.018-D  # R32-10B1-FDW-800-1000-0.018-D: D, biaxial movement, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10B1-FDW-800-1000-0.018
+!R32-10B1-FDW-800-1000-0.018-M  # R32-10B1-FDW-800-1000-0.018-M: M, stainless steel, upon request, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10B1-FDW-800-1000-0.018
+!R32-10B1-FDW-800-1000-0.018-H  # R32-10B1-FDW-800-1000-0.018-H: H, hollow shaft, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10B1-FDW-800-1000-0.018
+!R32-10B1-FDW-800-1000-0.018-L  # R32-10B1-FDW-800-1000-0.018-L: L, heavy load type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10B1-FDW-800-1000-0.018
+!R32-10B1-FDW-800-1000-0.018-DIN  # R32-10B1-FDW-800-1000-0.018-DIN: DIN, DIN 69051 type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10B1-FDW-800-1000-0.018
+!R32-10B1-FDW-800-1000-0.018-E2  # R32-10B1-FDW-800-1000-0.018-E2: E2, self-lubrication, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10B1-FDW-800-1000-0.018
+!R32-10B1-FDW-800-1000-0.018-R1  # R32-10B1-FDW-800-1000-0.018-R1: R1, rotating nut, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10B1-FDW-800-1000-0.018
+!R32-10B1-FDW-800-1000-0.018-C1  # R32-10B1-FDW-800-1000-0.018-C1: C1, cool type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10B1-FDW-800-1000-0.018
+!R32-10B1-FDW-800-1000-0.018-C2  # R32-10B1-FDW-800-1000-0.018-C2: C2, cool type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10B1-FDW-800-1000-0.018
+!R32-10B1-FDW-800-1000-0.018-Q1  # R32-10B1-FDW-800-1000-0.018-Q1: Q1, ball spacers, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10B1-FDW-800-1000-0.018
+!R32-10B1-FDW-M  # R32-10B1-FDW-M: M, stainless steel, upon request, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10B1-FDW
+!R32-10B2-FDW  # R32-10B2-FDW: two nuts are printed for model 32-10B2: diameter 74, length 182 and flange 108 (HIWIN S99TE22-2009 p.64) and diameter 74, length 190 and flange 108 in the finished screw with machined ends of the same code (p.123)
+!R36-10B2-FDW  # R36-10B2-FDW: two nuts are printed for model 36-10B2: diameter 75, length 184 and flange 120 (HIWIN S99TE22-2009 p.65) and diameter 75, length 193 and flange 120 in the finished screw with machined ends of the same code (p.124)
+!R40-5B1-FDW  # R40-5B1-FDW: no fit length S is printed for model 40-5B1 (HIWIN S99TE22-2009 p.65 has a dash in that column); the near model is 40-5B2
+!R40-10B2-FDW  # R40-10B2-FDW: two nuts are printed for model 40-10B2: diameter 84, length 192 and flange 125 (HIWIN S99TE22-2009 p.65) and diameter 82, length 193 and flange 124 in the finished screw with machined ends of the same code (p.125)
+!R40-12B2-FDW  # R40-12B2-FDW: two nuts are printed for model 40-12B2: the six bolt holes evenly spaced on the hole circle 106 (HIWIN S99TE22-2009 p.65) and four of them at 45 degrees from the two others in the finished screw with machined ends of the same code (p.126)
+!R40-12B2-FDW-680-969-0.018  # R40-12B2-FDW-680-969-0.018: two nuts are printed for model 40-12B2: the six bolt holes evenly spaced on the hole circle 106 (HIWIN S99TE22-2009 p.65) and four of them at 45 degrees from the two others in the finished screw with machined ends of the same code (p.126)
