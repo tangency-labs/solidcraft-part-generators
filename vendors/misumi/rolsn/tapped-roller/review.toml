@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "8a80f57781e00ba33702c31c3cff8e89444c2b5a"
-sources_hash = "sha256:2cf94d86e922bf42c78ddc4a557c9e7e1b8c06b76debbe902a27867d2c95b2cc"
-method = "Page 1144 rendered at 5 times and read before the generator was opened; the tables written down by the reader and every type, D, d, L and alteration tried against the code reader in Python by script; all recipe rows compared by script; the recipe read command by command. Not checked: nothing was built or measured in this read, the Rhai reader was compared by eye only, and the tap drills have no printed value."
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:ce17709b933959fa0eba23e714c6266732467bbb2d9d7c7ff1e80babe2a240e9"
+method = "Page 1144 rendered at 5 times and read before the generator was opened; the tables written down by the reader and every type, D, d, L and alteration tried against the code reader in Python by script; all recipe rows compared by script; the recipe read command by command. Not checked: nothing was built or measured in this read, the Rhai reader was compared by eye only, and the tap drills have no printed value. Later pass: row 6 compared with 1144 again after the wording was corrected. Nothing was built, run or measured in SolidCraft in this pass."
 
 [[row]]
 id = 1
@@ -34,7 +34,7 @@ note = "1144: d x 2 from each end face, d + 1 between them, cut only when L is a
 [[row]]
 id = 6
 verdict = "agree"
-note = "1144: L 0/-0.2 and d H7 on all drawings, D +-0.2 on the straight drawings only; the crowned drawings give no tolerance for D. The row does not say so; no wrong number results."
+note = "1144: L 0/-0.2 and d H7 on all drawings, D +-0.2 on the straight drawings only. The row in sources.toml now says that the crowned drawings print no tolerance for D."
 
 [[row]]
 id = 7
