@@ -1,10 +1,10 @@
 # One row per V of the standard types, whose flange is 5 mm thick. The other sizes come from the code.
 [[rows]]
 designs = ["tcl-flanged-collar"]
-match = "V(?P<v>\\d+)"
+match = "V(?P<bore>\\d+)"
 data = "sizes.csv"
 key = "{key}"
-find = "{v}"
+find = "{bore}"
 [rows.join.flange]
 data = "limits.csv"
 key = "{key}"

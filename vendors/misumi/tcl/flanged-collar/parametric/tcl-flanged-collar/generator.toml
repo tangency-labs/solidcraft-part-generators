@@ -93,10 +93,10 @@ note = "Printed V and flange thickness 5 of the standard types; the other sizes 
 source = "S1"
 page = "2019 US pp.2330-2331"
 status = "needs_review"
-note = "Printed V and flange thickness 5 of the standard types; the other sizes come from the code"
+note = "V, D, H, T and L come from the code"
 
 [rows."configurable-CC"]
 source = "S1"
 page = "2019 US pp.2330-2331"
 status = "needs_review"
-note = "Printed V and flange thickness 5 of the standard types; the other sizes come from the code"
+note = "V, D, H, T and L come from the code"
