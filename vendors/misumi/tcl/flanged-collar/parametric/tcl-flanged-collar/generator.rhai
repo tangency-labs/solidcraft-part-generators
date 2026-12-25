@@ -187,7 +187,7 @@ fn all_digits(size) {
 }
 fn not_drawn(alt) {
     if alt == "SLC" { return true; }
-    for word in ["WCC", "MC", "WMC", "VM", "VMA"] {
+    for word in ["MC", "WMC", "VM", "VMA"] {
         if !alt.starts_with(word) { continue; }
         let size = alt.sub_string(word.len());
         if size == "" { return false; }
@@ -210,9 +210,14 @@ fn bore_problem(name, bore, d, length) {
     text + " mm or more for D " + shown(d) + " " + page_note()
 }
 fn chamfer_problem(name, v, size) {
-    let wall = (parse_float(v[1]) - parse_float(v[0])) / 2.0;
+    let least = limit("cc_wall");
+    let under = (parse_float(v[1]) - parse_float(v[0])) / 2.0 - least;
+    let most = shown((under * 1000.0).round() / 1000.0);
     let cc = parse_float(size);
-    if cc <= 0.0 || !on_step(cc, 0.5) || cc >= wall { return name + ": CC goes in 0.5 mm steps and stays under (D - V)/2, " + shown(wall) + " mm " + page_note(); }
+    if cc <= 0.0 || !on_step(cc, 0.5) || cc >= under {
+        let text = name + ": CC goes in 0.5 mm steps and stays under (D - V)/2 - " + shown(least);
+        return text + ", " + most + " mm " + page_note();
+    }
     let free = parse_float(v[4]) - parse_float(v[3]);
     if cc < free { return ""; }
     let text = name + ": CC " + shown(cc);

@@ -28,7 +28,7 @@ SIZES = _load("sizes.csv")
 RANGES = _load("ranges.csv")
 ALTERATIONS = _load("alterations.csv")
 LIMITS = {k: float(r["value"]) for k, r in _load("limits.csv").items()}
-NOT_DRAWN = re.compile(r"^(?:WCC|MC|WMC|VMA?)[0-9.]+$|^SLC$")
+NOT_DRAWN = re.compile(r"^(?:MC|WMC|VMA?)[0-9.]+$|^SLC$")
 
 TYPE = re.compile(rf"^({'|'.join(sorted(TYPES, key=len, reverse=True))})[ \-_/.]?(.*)$", re.I)
 NUMBER = re.compile(r"^(?:0|[1-9][0-9]{0,3})(?:\.[0-9]{1,3})?$")
@@ -192,9 +192,9 @@ def _alteration_problem(typ, name, numbers, alt):
         return "" if grade == info["grade"] else f"{name}: {alt} is for the {grade} grade {PAGE}"
     if not chamfer(alt):
         return f"{name}: the alteration {alt} is not printed {PAGE}"
-    size, wall = float(chamfer(alt)), (d - v) / 2
-    if size <= 0 or not on_step(size, .5) or size >= wall:
-        return f"{name}: CC goes in 0.5 mm steps and stays under (D - V)/2, {shown(wall)} mm {PAGE}"
+    size, under = float(chamfer(alt)), (d - v) / 2 - LIMITS["cc_wall"]
+    if size <= 0 or not on_step(size, .5) or size >= under:
+        return f"{name}: CC goes in 0.5 mm steps and stays under (D - V)/2 - {shown(LIMITS['cc_wall'])}, {shown(under)} mm {PAGE}"
     if size >= length - t:
         return f"{name}: CC {shown(size)} does not fit on the {shown(round(length - t, 3))} mm beyond the flange"
     return ""

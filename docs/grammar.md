@@ -2014,9 +2014,9 @@ Source: MISUMI FA catalog 2019 US, pp.2330-2331.
 | V | 2, 2.6, 3 to 55 in 0.5 steps, inside the printed wall conditions; L is at most V x 8 | pp.2330-2331 |
 | D, H | 4 to 20 in 0.5 steps, 21 to 60 in 1 mm steps; H in the range of the D, D + 2 or more | pp.2330-2331 |
 | T, L | 1 to 20 in 1 mm steps (precision grade 0.5), at most L - 1 (FTCLBB L - 2); L 10 to 100 in 0.1 steps | pp.2330-2331 |
-| alteration | TCB, TCC, TCD, TCE (standard grade), TSA to TSE (precision grade), VKC, CC; none for the standard, anodized and hardened types | p.2331 |
+| alteration | TCB, TCC, TCD, TCE (standard grade), TSA to TSE (precision grade), VKC, CC in 0.5 steps under (D - V)/2 - 0.5; none for the standard, anodized and hardened types | p.2331 |
 
-Refused although printed: WCC, VM, VMA, MC, WMC and SLC, which are not drawn, and two alterations in one code.
+Refused although printed: VM, VMA, MC, WMC and SLC, which are not drawn, and two alterations in one code.
 
 ## misumi.fncl.metal-collar
 
