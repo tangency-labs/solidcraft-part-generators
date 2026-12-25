@@ -13,13 +13,17 @@ S99TE22-2009, pp.58-60, 39, 15 and 36. Every row in `data/` cites it. Not made, 
 
 Examples: `R32-10B2-FSW`, `R32-10B2-FSW-800-1000-0.018`. `1R` is the same single start screw. Lengths are whole mm. Accuracy is 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023
 (mm per 300 mm, grades C0 to C6). The longest shaft comes from Table 4.10, by diameter and grade.
+For diameters 50 and 55 in the grades C0 to C3, and from 63 up in C0 to C4, the table asks to consult HIWIN.
 
 Refused, with the reason: models that are not in the table, lengths over Table 4.10, a thread shorter than the nut or longer than the shaft, and
 the printed options and note letters D, M, H, L, DIN, E2, R1, C1, C2 and Q1.
 
 Ten printed models are refused because the pages of the finished screws (p.99 to p.117) print another nut under the same code:
 12-5B1, 14-5B1, 16-5B1, 20-5B2, 25-4B2, 25-5B2, 25-6B2, 28-5B2, 32-5B2, 32-6B2.
-Eight more are printed only as finished screws: 12-10B1, 14-8B1, 15-10B1, 20-4B2, 20-10B1, 20-20A1, 25-10A2, 28-6B2.
+Eight more are not in the nut table and printed only as finished screws, 20-10B1 also as a rolled screw: 12-10B1, 14-8B1, 15-10B1, 20-4B2, 20-10B1, 20-20A1, 25-10A2, 28-6B2.
+
+These 14 models have another nut as a rolled screw (p.158): 12-4B1, 16-4B1, 28-5B1, 28-6A2, 40-12B2, 40-16A2, 40-16B1, 50-6C2, 50-12B2, 63-10B2, 63-10B3, 80-10B3, 80-16B3, 80-20B2.
+Their nut is made only with lengths and a ground accuracy of 0.0035 to 0.018, where the code names the ground nut.
 Diameters 15 and 60 are made as a nut alone: Table 4.10 has no longest shaft for them.
 
 ## What is modeled

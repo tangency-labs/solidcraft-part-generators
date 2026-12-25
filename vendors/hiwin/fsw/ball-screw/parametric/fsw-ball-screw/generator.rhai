@@ -121,7 +121,20 @@ fn lengths_problem(name, size, parts) {
         return text + " mm " + catalog_page(cell("sizes", size, "page"));
     }
     if total > most { return too_long(name, total, most, dia, accuracy); }
+    if accuracy == "0.023" && table("rolled", size, "page") != () {
+        let text = name + ": 0.023 is printed for ground and for rolled screws ";
+        text += catalog_page(15) + ", and model ";
+        text += size + " has another nut as a rolled screw (p.158); a ground accuracy, 0.0035 to 0.018, names the nut of p.";
+        return text + cell("sizes", size, "page").to_string();
+    }
     ""
+}
+fn two_nuts(name, size) {               // the nut alone, when the ground and the rolled screw have different nuts
+    if table("rolled", size, "page") == () { return ""; }
+    let text = name + ": two different nuts are printed for model ";
+    text += size + ", for ground screws ";
+    text += catalog_page(cell("sizes", size, "page"));
+    text + " and for rolled screws (p.158); with lengths and a ground accuracy, 0.0035 to 0.018, the code names the ground nut"
 }
 // Why the catalog does not offer the code, or "" when it does. The checker gives the same words (src/catalogue.py).
 fn problem(start, size, tail) {
@@ -129,7 +142,7 @@ fn problem(start, size, tail) {
     let reason = table("refused", size, "reason");
     if reason != () { return name + ": " + reason; }
     if table("sizes", size, "d") == () { return unknown(name, size); }
-    if tail == "" { return ""; }
+    if tail == "" { return two_nuts(name, size); }
     let option = marked(start, size, tail);
     if option != "" { return option; }
     let parts = tail.split("-");

@@ -31,6 +31,7 @@ RULES = {k: r["value"] for k, r in _load("rules.csv").items()}
 SCALED = _load("scaled.csv")
 OIL = _load("oil.csv", ("designation",))
 REFUSED = _load("refused.csv")
+ROLLED = _load("rolled.csv")          # models whose rolled nut differs from the ground one
 
 # As SolidCraft reads a code: letter case does not matter, one separator may stand after R and after FSW, the other hyphens are part of it.
 SEPARATOR = r"(?:[ \-_/.](?=[A-Z0-9]))?"
@@ -85,6 +86,14 @@ def marked(start, size, tail):
     return ""
 
 
+def two_nuts(name, size):
+    """The refusal of the nut alone when the ground and the rolled screw have different nuts."""
+    if size not in ROLLED:
+        return ""
+    return (f"{name}: two different nuts are printed for model {size}, for ground screws {at_page(SIZES[size]['page'])} and for rolled screws (p.158); "
+            "with lengths and a ground accuracy, 0.0035 to 0.018, the code names the ground nut")
+
+
 def lengths_problem(name, size, parts):
     """What is wrong with <thread length>-<total length>-<accuracy>."""
     d = diameter(size)
@@ -105,6 +114,9 @@ def lengths_problem(name, size, parts):
     most = LENGTHS[d][grade.lower()]
     if total > most:
         return f"{name}: total length {total} mm is above {most} mm, the longest shaft of diameter {d} at {accuracy}, grade {grade} {at_page(36)}"
+    if accuracy == "0.023" and size in ROLLED:
+        return (f"{name}: 0.023 is printed for ground and for rolled screws {at_page(15)}, and model {size} has another nut as a rolled screw "
+                f"(p.158); a ground accuracy, 0.0035 to 0.018, names the nut of p.{SIZES[size]['page']}")
     return ""
 
 
@@ -117,7 +129,7 @@ def problem(start, size, tail):
         d = diameter(size)
         return f"{name}: model {size} is not in the FSW table {at_page(TABLE_PAGES)}; offered for diameter {d}: {', '.join(offered(d)) or 'none'}"
     if not tail:
-        return ""
+        return two_nuts(name, size)
     if text := marked(start, size, tail):
         return text
     parts = tail.split("-")

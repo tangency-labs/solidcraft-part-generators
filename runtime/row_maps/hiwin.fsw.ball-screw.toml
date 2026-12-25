@@ -3,7 +3,7 @@
 designs = ["fsw-ball-screw"]
 data = "sizes.csv"
 key = "{key}"
-codes = ["R{key}-FSW"]
+codes = ["R{key}-FSW", "R{key}-FSW-300-400-0.012"]
 [rows.join.scaled]
 data = "scaled.csv"
 key = "{key}"

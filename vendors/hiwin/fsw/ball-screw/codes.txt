@@ -1,9 +1,9 @@
 # The nut alone, one code for every printed size that is offered this way.
-R12-4B1-FSW
+R12-4B1-FSW-300-400-0.012
 R12-4C1-FSW
 R15-10A1-FSW
 R15-20A1-FSW
-R16-4B1-FSW
+R16-4B1-FSW-300-400-0.012
 R16-5B2-FSW
 R16-5C1-FSW
 R20-5B1-FSW
@@ -15,8 +15,8 @@ R25-6C1-FSW
 R25-10B1-FSW
 R25-10B2-FSW
 R25-12B1-FSW
-R28-5B1-FSW
-R28-6A2-FSW
+R28-5B1-FSW-300-400-0.012
+R28-6A2-FSW-300-400-0.012
 R28-12B2-FSW
 R28-16B1-FSW
 R32-5C1-FSW
@@ -44,16 +44,16 @@ R40-8C1-FSW
 R40-10B2-FSW
 R40-10C1-FSW
 R40-12B1-FSW
-R40-12B2-FSW
-R40-16A2-FSW
-R40-16B1-FSW
+R40-12B2-FSW-300-400-0.012
+R40-16A2-FSW-300-400-0.012
+R40-16B1-FSW-300-400-0.012
 R45-10B1-FSW
 R45-10B2-FSW
 R45-12B2-FSW
 R50-5A2-FSW
 R50-5A3-FSW
 R50-6B2-FSW
-R50-6C2-FSW
+R50-6C2-FSW-300-400-0.012
 R50-6B3-FSW
 R50-8B2-FSW
 R50-8B3-FSW
@@ -61,7 +61,7 @@ R50-10B2-FSW
 R50-10B3-FSW
 R50-10C1-FSW
 R50-12B1-FSW
-R50-12B2-FSW
+R50-12B2-FSW-300-400-0.012
 R50-12C1-FSW
 R50-30A2-FSW
 R55-10B2-FSW
@@ -70,8 +70,8 @@ R55-12B2-FSW
 R60-12B2-FSW
 R63-8A2-FSW
 R63-8A3-FSW
-R63-10B2-FSW
-R63-10B3-FSW
+R63-10B2-FSW-300-400-0.012
+R63-10B3-FSW-300-400-0.012
 R63-12B2-FSW
 R63-16B2-FSW
 R63-20B2-FSW
@@ -80,12 +80,12 @@ R70-10B3-FSW
 R70-12B2-FSW
 R70-12B3-FSW
 R80-10B2-FSW
-R80-10B3-FSW
+R80-10B3-FSW-300-400-0.012
 R80-12B2-FSW
 R80-12B3-FSW
 R80-16B2-FSW
-R80-16B3-FSW
-R80-20B2-FSW
+R80-16B3-FSW-300-400-0.012
+R80-20B2-FSW-300-400-0.012
 R80-20B3-FSW
 R100-12B2-FSW
 R100-12B3-FSW
@@ -168,7 +168,7 @@ R32-10B2-FSW-250-350-0.018
 !R14-8B1-FSW  # R14-8B1-FSW: model 14-8B1 is not in the FSW nut table (HIWIN S99TE22-2009 p.58-60); it is printed only as a finished screw with machined ends (p.102), which is not made here
 !R15-10B1-FSW  # R15-10B1-FSW: model 15-10B1 is not in the FSW nut table (HIWIN S99TE22-2009 p.58-60); it is printed only as a finished screw with machined ends (p.104), which is not made here
 !R20-4B2-FSW  # R20-4B2-FSW: model 20-4B2 is not in the FSW nut table (HIWIN S99TE22-2009 p.58-60); it is printed only as a finished screw with machined ends (p.106), which is not made here
-!R20-10B1-FSW  # R20-10B1-FSW: model 20-10B1 is not in the FSW nut table (HIWIN S99TE22-2009 p.58-60); it is printed only as a finished screw with machined ends (p.108), which is not made here
+!R20-10B1-FSW  # R20-10B1-FSW: model 20-10B1 is not in the FSW nut table (HIWIN S99TE22-2009 p.58-60); it is printed as a finished screw with machined ends (p.108) and as a rolled screw (p.158), which are not made here
 !R20-20A1-FSW  # R20-20A1-FSW: model 20-20A1 is not in the FSW nut table (HIWIN S99TE22-2009 p.58-60); it is printed only as a finished screw with machined ends (p.109), which is not made here
 !R25-10A2-FSW  # R25-10A2-FSW: model 25-10A2 is not in the FSW nut table (HIWIN S99TE22-2009 p.58-60); it is printed only as a finished screw with machined ends (p.113), which is not made here
 !R28-6B2-FSW  # R28-6B2-FSW: model 28-6B2 is not in the FSW nut table (HIWIN S99TE22-2009 p.58-60); it is printed only as a finished screw with machined ends (p.115), which is not made here
@@ -177,3 +177,18 @@ R32-10B2-FSW-250-350-0.018
 !R14-4B1-FSW  # R14-4B1-FSW: model 14-4B1 is not in the FSW table (HIWIN S99TE22-2009 p.58-60); offered for diameter 14: none
 !R15-10A1-FSW-300-400-0.018  # R15-10A1-FSW-300-400-0.018: no longest shaft is printed for diameter 15 (HIWIN S99TE22-2009 p.36), so only the nut alone is made: R15-10A1-FSW
 !R60-12B2-FSW-300-400-0.018  # R60-12B2-FSW-300-400-0.018: no longest shaft is printed for diameter 60 (HIWIN S99TE22-2009 p.36), so only the nut alone is made: R60-12B2-FSW
+!R12-4B1-FSW  # R12-4B1-FSW: two different nuts are printed for model 12-4B1, for ground screws (HIWIN S99TE22-2009 p.58) and for rolled screws (p.158); with lengths and a ground accuracy, 0.0035 to 0.018, the code names the ground nut
+!R16-4B1-FSW  # R16-4B1-FSW: two different nuts are printed for model 16-4B1, for ground screws (HIWIN S99TE22-2009 p.58) and for rolled screws (p.158); with lengths and a ground accuracy, 0.0035 to 0.018, the code names the ground nut
+!R28-5B1-FSW  # R28-5B1-FSW: two different nuts are printed for model 28-5B1, for ground screws (HIWIN S99TE22-2009 p.58) and for rolled screws (p.158); with lengths and a ground accuracy, 0.0035 to 0.018, the code names the ground nut
+!R28-6A2-FSW  # R28-6A2-FSW: two different nuts are printed for model 28-6A2, for ground screws (HIWIN S99TE22-2009 p.58) and for rolled screws (p.158); with lengths and a ground accuracy, 0.0035 to 0.018, the code names the ground nut
+!R40-12B2-FSW  # R40-12B2-FSW: two different nuts are printed for model 40-12B2, for ground screws (HIWIN S99TE22-2009 p.59) and for rolled screws (p.158); with lengths and a ground accuracy, 0.0035 to 0.018, the code names the ground nut
+!R40-16A2-FSW  # R40-16A2-FSW: two different nuts are printed for model 40-16A2, for ground screws (HIWIN S99TE22-2009 p.59) and for rolled screws (p.158); with lengths and a ground accuracy, 0.0035 to 0.018, the code names the ground nut
+!R40-16B1-FSW  # R40-16B1-FSW: two different nuts are printed for model 40-16B1, for ground screws (HIWIN S99TE22-2009 p.59) and for rolled screws (p.158); with lengths and a ground accuracy, 0.0035 to 0.018, the code names the ground nut
+!R50-6C2-FSW  # R50-6C2-FSW: two different nuts are printed for model 50-6C2, for ground screws (HIWIN S99TE22-2009 p.59) and for rolled screws (p.158); with lengths and a ground accuracy, 0.0035 to 0.018, the code names the ground nut
+!R50-12B2-FSW  # R50-12B2-FSW: two different nuts are printed for model 50-12B2, for ground screws (HIWIN S99TE22-2009 p.59) and for rolled screws (p.158); with lengths and a ground accuracy, 0.0035 to 0.018, the code names the ground nut
+!R63-10B2-FSW  # R63-10B2-FSW: two different nuts are printed for model 63-10B2, for ground screws (HIWIN S99TE22-2009 p.60) and for rolled screws (p.158); with lengths and a ground accuracy, 0.0035 to 0.018, the code names the ground nut
+!R63-10B3-FSW  # R63-10B3-FSW: two different nuts are printed for model 63-10B3, for ground screws (HIWIN S99TE22-2009 p.60) and for rolled screws (p.158); with lengths and a ground accuracy, 0.0035 to 0.018, the code names the ground nut
+!R80-10B3-FSW  # R80-10B3-FSW: two different nuts are printed for model 80-10B3, for ground screws (HIWIN S99TE22-2009 p.60) and for rolled screws (p.158); with lengths and a ground accuracy, 0.0035 to 0.018, the code names the ground nut
+!R80-16B3-FSW  # R80-16B3-FSW: two different nuts are printed for model 80-16B3, for ground screws (HIWIN S99TE22-2009 p.60) and for rolled screws (p.158); with lengths and a ground accuracy, 0.0035 to 0.018, the code names the ground nut
+!R80-20B2-FSW  # R80-20B2-FSW: two different nuts are printed for model 80-20B2, for ground screws (HIWIN S99TE22-2009 p.60) and for rolled screws (p.158); with lengths and a ground accuracy, 0.0035 to 0.018, the code names the ground nut
+!R16-4B1-FSW-300-400-0.023  # R16-4B1-FSW-300-400-0.023: 0.023 is printed for ground and for rolled screws (HIWIN S99TE22-2009 p.15), and model 16-4B1 has another nut as a rolled screw (p.158); a ground accuracy, 0.0035 to 0.018, names the nut of p.58

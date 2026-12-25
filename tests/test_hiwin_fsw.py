@@ -80,6 +80,9 @@ TABLE = {
 }
 
 REFUSED_ALONE = {'12-5B1', '14-5B1', '16-5B1', '20-5B2', '25-4B2', '25-5B2', '25-6B2', '28-5B2', '32-5B2', '32-6B2'}           # printed, and refused as a nut alone
+ROLLED = {'12-4B1', '16-4B1', '28-5B1', '28-6A2', '40-12B2', '40-16A2', '40-16B1', '50-6C2', '50-12B2', '63-10B2', '63-10B3', '80-10B3', '80-16B3', '80-20B2'}
+# another nut as a rolled screw (p.158): the nut alone is refused
+REFUSED_ALONE |= ROLLED
 
 
 def python(code):
@@ -317,9 +320,9 @@ class Shape(unittest.TestCase):
         measurement['bodies'] = measurement['bodies'][:1]
         self.fails(code, (measurement, faces, edges, threads), 'closed bodies', 'total length of the shaft')
         self.fails('R32-10B2-FSW', build(code), 'closed bodies')
-        measurement, faces, edges, threads = build('R12-4B1-FSW')
+        measurement, faces, edges, threads = build('R12-4C1-FSW')
         self.assertEqual(len(threads), 1)
-        self.fails('R12-4B1-FSW', (measurement, faces, edges, []), 'threads in the part', 'oil hole thread')
+        self.fails('R12-4C1-FSW', (measurement, faces, edges, []), 'threads in the part', 'oil hole thread')
 
 
 class Codes(unittest.TestCase):
@@ -349,6 +352,11 @@ class Codes(unittest.TestCase):
         for size in TABLE:
             got = self.same(f'R{size}-FSW')
             self.assertEqual(got[1] is None, size not in REFUSED_ALONE, size)
+        self.assertEqual(set(cat.ROLLED), ROLLED)
+        for size in ROLLED:
+            self.assertIn('for rolled screws (p.158)', self.same(f'R{size}-FSW')[1])
+            self.assertIn('another nut as a rolled screw', self.same(f'R{size}-FSW-300-400-0.023')[1])
+            self.assertIsNone(self.same(f'R{size}-FSW-300-400-0.012')[1])
         for size in ('32-7T4', '32-10X9', '40-10', '16-5T'):
             self.assertIn('offered for diameter', self.same(f'R{size}-FSW')[1])
 

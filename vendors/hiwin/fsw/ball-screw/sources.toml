@@ -7,7 +7,7 @@ id = "S1"
 sha256 = "2741777802b68b1f572a614fbf2a2abe1a57ef7ed1a0eccef99d8af9d8247099"
 catalogue = "HIWIN \"Ballscrews Technical Information\", form S99TE22-2009"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Ballscrew-Catalog-1.pdf"
-pages = "p.58-60 (FSW table and drawing), p.39 (nomenclature), p.15 (accuracy), p.36 (longest shafts), p.99 to p.117 (finished screws, for the refusals); printed page numbers, PDF page = printed + 4. The PDF is encrypted without a password for reading"
+pages = "p.58-60 (FSW table and drawing), p.39 (nomenclature), p.15 (accuracy), p.36 (longest shafts), p.158 (rolled FSW), p.99 to p.117 (finished screws, for the refusals); printed page numbers, PDF page = printed + 4. The PDF is encrypted without a password for reading"
 
 [[dimension]]
 id = 1
@@ -98,3 +98,13 @@ source_text = "printed figure"
 page = "p.39 HIWIN Ballscrew Nomenclature; the example of p.35 is written with 1R"
 status = "published"
 note = "data/marks.csv"
+
+[[dimension]]
+id = 10
+item = "Nuts of the rolled screws of the same model names"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "p.158 table"
+status = "published"
+note = "data/rolled.csv holds the 14 models whose rolled nut differs from the ground one; 28-5B2 and 32-6B2 differ too and are refused in data/refused.csv."

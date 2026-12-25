@@ -1,5 +1,5 @@
 """Reader tables of the design, written from data/ (tools/tables): the data columns the code reader looks up, without their citations."""
-from .catalogue import ACCURACY, LENGTHS, MARKS, REFUSED, SIZES, diameter, offered
+from .catalogue import ACCURACY, LENGTHS, MARKS, REFUSED, ROLLED, SIZES, diameter, offered
 
 
 def tables(design):
@@ -16,5 +16,6 @@ def tables(design):
         "accuracy.csv": pick(ACCURACY, "grade"),
         "marks.csv": pick(MARKS, "name"),
         "refused.csv": pick(REFUSED, "reason"),
+        "rolled.csv": pick(ROLLED, "page"),
         "lists.csv": [["key", "items"], ["accuracy", "|".join(ACCURACY)]],
     }

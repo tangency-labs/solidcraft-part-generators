@@ -345,3 +345,68 @@ reason = "citation metadata, not a printed dimension"
 csv = "data/sizes.csv"
 column = "status"
 reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/rolled.csv"
+column = "key"
+reason = "the nuts of the rolled screws are only named in a refusal and never drawn"
+
+[[unchecked]]
+csv = "data/rolled.csv"
+column = "nut_d"
+reason = "the nuts of the rolled screws are only named in a refusal and never drawn"
+
+[[unchecked]]
+csv = "data/rolled.csv"
+column = "nut_l"
+reason = "the nuts of the rolled screws are only named in a refusal and never drawn"
+
+[[unchecked]]
+csv = "data/rolled.csv"
+column = "flange_d"
+reason = "the nuts of the rolled screws are only named in a refusal and never drawn"
+
+[[unchecked]]
+csv = "data/rolled.csv"
+column = "flange_t"
+reason = "the nuts of the rolled screws are only named in a refusal and never drawn"
+
+[[unchecked]]
+csv = "data/rolled.csv"
+column = "pcd"
+reason = "the nuts of the rolled screws are only named in a refusal and never drawn"
+
+[[unchecked]]
+csv = "data/rolled.csv"
+column = "hole_d"
+reason = "the nuts of the rolled screws are only named in a refusal and never drawn"
+
+[[unchecked]]
+csv = "data/rolled.csv"
+column = "cb_d"
+reason = "the nuts of the rolled screws are only named in a refusal and never drawn"
+
+[[unchecked]]
+csv = "data/rolled.csv"
+column = "cb_depth"
+reason = "the nuts of the rolled screws are only named in a refusal and never drawn"
+
+[[unchecked]]
+csv = "data/rolled.csv"
+column = "fit_l"
+reason = "the nuts of the rolled screws are only named in a refusal and never drawn"
+
+[[unchecked]]
+csv = "data/rolled.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/rolled.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/rolled.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
