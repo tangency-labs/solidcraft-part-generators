@@ -1,0 +1,25 @@
+== NA4924
+PASS      closed bodies                                                      spec Inner ring, Outer ring with needle set  got Inner ring, Outer ring with needle set           [S1 SKF catalog pp.644 and 645]
+PASS      first face at x = 0                                                spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.644 and 645]
+PASS      B width of the inner ring, face to face                            spec        45  got    45.0000  +-0.005  [S1 SKF catalog pp.644 and 645]
+PASS      D outside diameter, along Y                                        spec       165  got   165.0000  +-0.005  [S1 SKF catalog pp.644 and 645]
+PASS      D outside diameter, along Z                                        spec       165  got   165.0000  +-0.005  [S1 SKF catalog pp.644 and 645]
+PASS      Inner ring: d bore, at x = 0                                       spec       120  got   120.0000  +-0.005  [S1 SKF catalog pp.644 and 645] circle at x = 1.1
+PASS      Inner ring: r1,2 corner of the bore, at x = 0                      spec     122.2  got   122.2000  +-0.005  [S1 SKF catalog pp.644 and 645] circle at x = 0
+PASS      Inner ring: F raceway of the inner ring, at x = 0                  spec       135  got   135.0000  +-0.005  [S1 SKF catalog pp.644 and 645] circle at x = 0
+PASS      Inner ring: d bore, at x = B                                       spec       120  got   120.0000  +-0.005  [S1 SKF catalog pp.644 and 645] circle at x = 43.9
+PASS      Inner ring: r1,2 corner of the bore, at x = B                      spec     122.2  got   122.2000  +-0.005  [S1 SKF catalog pp.644 and 645] circle at x = 45
+PASS      Inner ring: F raceway of the inner ring, at x = B                  spec       135  got   135.0000  +-0.005  [S1 SKF catalog pp.644 and 645] circle at x = 45
+PASS      Inner ring: circles the page does not draw                         spec         0  got          0           [S1 SKF catalog pp.644 and 645]
+PASS      Outer ring with needle set: D outside, at x = 0                    spec       165  got   165.0000  +-0.005  [S1 SKF catalog pp.644 and 645] circle at x = 1.1
+PASS      Outer ring with needle set: r1,2 outside corner, at x = 0          spec     162.8  got   162.8000  +-0.005  [S1 SKF catalog pp.644 and 645] circle at x = 0
+PASS      Outer ring with needle set: F raceway of the needle set, at x = 0  spec       135  got   135.0000  +-0.005  [S1 SKF catalog pp.644 and 645] circle at x = 0
+PASS      Outer ring with needle set: D outside, at x = B                    spec       165  got   165.0000  +-0.005  [S1 SKF catalog pp.644 and 645] circle at x = 43.9
+PASS      Outer ring with needle set: r1,2 outside corner, at x = B          spec     162.8  got   162.8000  +-0.005  [S1 SKF catalog pp.644 and 645] circle at x = 45
+PASS      Outer ring with needle set: F raceway of the needle set, at x = B  spec       135  got   135.0000  +-0.005  [S1 SKF catalog pp.644 and 645] circle at x = 45
+PASS      Outer ring with needle set: circles the page does not draw         spec         0  got          0           [S1 SKF catalog pp.644 and 645]
+GAP       needles, cage, seals and the inside of the outer ring              spec not printed  got          -           [S1 SKF catalog pp.644 and 645] one solid ring down to F, appearance; never checked
+GAP       lubrication groove and holes                                       spec drawn without a size  got          -           [S1 SKF catalog pp.644 and 645] not modeled; never checked
+GAP       corner shape                                                       spec rounded on the page  got          -           [S1 SKF catalog pp.644 and 645] drawn as a 45 degree chamfer of the printed size; never checked
+GAP       s, axial displacement                                              spec         2  got          -           [S1 SKF catalog pp.644 and 645] how far one ring may shift; the rings are drawn centered; never checked
+19/19 passed, 4 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,7 @@
+NU205	NU205 is no designation the SKF catalog prints; size NU205 (p.516) is printed as NU 205 ECP, NU 205 ECJ, NU 205 ECML, NU 205 ECPH, NU 205 ECPHA
+NU205ECM	NU205-ECM is no designation the SKF catalog prints; size NU205 (p.516) is printed as NU 205 ECP, NU 205 ECJ, NU 205 ECML, NU 205 ECPH, NU 205 ECPHA
+NU2205ECP	NU 2205 ECP (SKF catalog p.516) is not made: it belongs to the wide series 22, and only the series NU 2 and NU 3 are offered
+NU205ECP-C3	NU205-ECPC3 is no designation the SKF catalog prints; size NU205 (p.516) is printed as NU 205 ECP, NU 205 ECJ, NU 205 ECML, NU 205 ECPH, NU 205 ECPHA
+NU299ECP	NU299ECP: not a size made here of SKF series NU 2 (catalog pp.516-545); made: NU202, NU203, NU204, NU205, NU206, NU207, NU208, NU209, NU210, NU211, NU212, NU213, NU214, NU215, NU216, NU217, NU218, NU219, NU220, NU221, NU222, NU224, NU226, NU228, NU230, NU232, NU234, NU236, NU238, NU240, NU244, NU248, NU252, NU256, NU260, NU264
+NJ205ECP	`NJ205ECP` is not a SKF single row cylindrical roller bearings NU 2 and NU 3 ordering code
+NU1005ECP	`NU1005ECP` is not a SKF single row cylindrical roller bearings NU 2 and NU 3 ordering code
