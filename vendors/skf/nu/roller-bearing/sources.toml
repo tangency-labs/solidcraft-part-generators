@@ -63,7 +63,7 @@ note = "data/bearings.csv, columns also and also_designations."
 
 [[dimension]]
 id = 6
-item = "190 designations of the same tables that are read only to be refused"
+item = "196 designations of the same tables that are read only to be refused"
 value = ""
 source = ["S1"]
 source_text = "printed table"

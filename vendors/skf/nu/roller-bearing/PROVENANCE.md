@@ -29,17 +29,17 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 3 | Where the letters stand: d: both rims of the bore of the inner ring, where the corners r3,4 begin; D: both rims of the outside of the outer ring, where the corners r1,2 begin; B: the two faces of the rings; F: the outside of the inner ring, which has no flange; D1: at its two flanges; r1,2: both ends of the outside of the outer ring; r3,4: both ends of the bore of the inner ring; s: how far one ring may shift; stored, not modeled |  | S1 | 516, drawing above the table (repeated on every spread) | published |
 | 4 | r is the smallest chamfer dimension, along the face and along the axis |  | S1 | 37, Chamfer dimensions | published |
 | 5 | Alternative standard cages: the suffix of the standard cage is replaced, NU ECP becomes NU ECML |  | S1 | 516-544, column Designations and note 1 | published |
-| 6 | 190 designations of the same tables that are read only to be refused |  | S1 | 516-546 | published |
+| 6 | 196 designations of the same tables that are read only to be refused |  | S1 | 516-546 | published |
 | 7 | Appearance: the ring that stands for the rollers and the cage stands back a tenth of B from each face |  |  | 516 | approximate |
 
 Data tables (every row cites a source id and page):
 
 - `data/appearance.csv`: 1 rows
 - `data/bearings.csv`: 69 rows
-- `data/not_made.csv`: 190 rows
+- `data/not_made.csv`: 196 rows
 - `data/series.csv`: 2 rows
 
-Sources hash: `sha256:d90c912cbcaa102ba381089f6766a18bdb63e456d672555928c783d7d8af224c` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:e8a7921e6d0d37b749f6c946b9b7bc178f5cc320797828b5410eb126cf1f3411` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -147,7 +147,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "skf.nu.roller-bearing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:d90c912cbcaa102ba381089f6766a18bdb63e456d672555928c783d7d8af224c"
+  "sources_hash": "sha256:e8a7921e6d0d37b749f6c946b9b7bc178f5cc320797828b5410eb126cf1f3411"
 }
 ```
 
