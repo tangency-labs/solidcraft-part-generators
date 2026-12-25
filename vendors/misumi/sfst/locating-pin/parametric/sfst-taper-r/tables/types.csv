@@ -1,0 +1,7 @@
+key,tip,group,D_min,material,hardness
+STST,taper-r,configurable,10,W1-9 tool steel equivalent,50 to 58 HRC min.
+STSS,taper-r,configurable,10,304 stainless steel equivalent,none printed
+STSXC,taper-r,configurable,10,440C or 420 stainless steel,50 to 55 HRC min.
+STPT,taper-r,tolerance,101,W1-9 tool steel equivalent,50 to 58 HRC min.
+STPS,taper-r,tolerance,101,304 stainless steel equivalent,none printed
+STPXC,taper-r,tolerance,101,440C or 420 stainless steel,50 to 55 HRC min.

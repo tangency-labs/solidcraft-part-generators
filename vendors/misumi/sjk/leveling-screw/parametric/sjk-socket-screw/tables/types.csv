@@ -1,0 +1,7 @@
+key,suffix,sizes,mode,sibling,material,surface,washer,page
+LVW,,12|16|20|24|30,selectable,LVFW,1045 carbon steel or equivalent,black oxide,,1714
+LVWM,,12|16|20|24|30,selectable,LVFWM,1045 carbon steel or equivalent,electroless nickel plating,,1714
+LVWS,,12|16|20|24|30,selectable,LVFWS,304 stainless steel,,,1714
+LVFW,,12|16|20|24|30,configurable,,1045 carbon steel or equivalent,black oxide,,1714
+LVFWM,,12|16|20|24|30,configurable,,1045 carbon steel or equivalent,electroless nickel plating,,1714
+LVFWS,,12|16|20|24|30,configurable,,304 stainless steel,,,1714

@@ -1,0 +1,59 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "d9c215b5fffe271d158e467620184b579672ac38eb48c6e5e37e77da954a8b5e"
+catalogue = "MISUMI FA catalog 2019 US: Flanged Linear Bushing, Height Adjusting Spacers / Spacers / Fixing Plates"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0384.pdf"
+pages = "384 (left page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "Outside diameter D, bore d and the L range of No. 3 to 50"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "384 table beside the spacers"
+status = "published"
+note = "data/sizes.csv; the L cells are merged: 5 to 50 for No. 3 to 8, 10 to 100 for No. 10 to 25, 10 to 150 for No. 30 to 50; 1 mm increment."
+
+[[dimension]]
+id = 2
+item = "Limits: L -0.1/-0.2, D -0.1/-0.3, d +0.3/0"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "384 side view of the spacer"
+status = "labelled"
+note = "data/drawing.csv; the nominal L and D lie outside their limits, so the middle of the limits is drawn."
+
+[[dimension]]
+id = 3
+item = "Types, materials and surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "384 table beside the drawing"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 4
+item = "Alteration MC: oil groove of width A and depth B around the outside at L/2, with two holes d1 to the bore"
+value = ""
+source = ["S1"]
+source_text = "printed table and its drawing"
+page = "384 Part Number Alterations"
+status = "published"
+note = "data/sizes.csv, groove_w (A), groove_t (B), oil_hole_d (d1). The table's three rows read No. 3 and 4, 5 to 8, and 10 to 50."
+
+[[dimension]]
+id = 5
+item = "Part number form <type><No.>-<L>, with -MC for the oil groove"
+value = ""
+source = ["S1"]
+source_text = "printed example"
+page = "384 Part Number Example and Part Number Alterations"
+status = "published"
+note = "The example without the alteration heads the length with T; its table and its drawing call it L."

@@ -1,0 +1,159 @@
+# Left page (p.1586): L and B of the P selectable table. The key is D, printed once per row.
+
+[[table]]
+csv = "data/selectable.csv"
+source = "S1"
+page = 1586
+pdf_page = 1
+key_template = "{key}"
+row_pattern = '[0-9]+'
+key_header = "D"
+region = [45, 285, 545, 432]
+header_y = [423, 430]
+body_y = [285, 420]
+key_x = [165, 195]
+body_x = [350, 450]
+anchors = ["Selection", "C"]
+[table.columns]
+"l" = "L"
+"b" = "B"
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "kind"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "no_d"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "material"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "surface"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/types.csv"
+column = "hardness"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/fits.csv"
+column = "form"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/fits.csv"
+column = "fit"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/selectable.csv"
+column = "p"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/selectable.csv"
+column = "guide"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/selectable.csv"
+column = "c"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/configurable.csv"
+column = "p_min"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/configurable.csv"
+column = "p_max"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/configurable.csv"
+column = "l"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/configurable.csv"
+column = "b"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/configurable.csv"
+column = "guide"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/configurable.csv"
+column = "c"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/free.csv"
+column = "p_min"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/free.csv"
+column = "p_max"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/free.csv"
+column = "l_min"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/free.csv"
+column = "l_max"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/free.csv"
+column = "b_min"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/free.csv"
+column = "b_max"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/free.csv"
+column = "guide"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/free.csv"
+column = "c"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/taps.csv"
+column = "m"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/taps.csv"
+column = "depth"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/tap_holes.csv"
+column = "pilot"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."
+
+[[unchecked]]
+csv = "data/limits.csv"
+column = "value"
+reason = "A merged cell, a range cell or printed text; transcribed and tested at its limits."

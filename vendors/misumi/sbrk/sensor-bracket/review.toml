@@ -1,0 +1,105 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:5e6a19e6f0f49be32de719e8ef1431448c43205102717992255c8a30d9b2d5fc"
+method = "Pages 2166 and 2167 rendered large and every printed letter written down with the feature its extension lines end at, and the holes counted, before the generator was opened. Every size in data/ compared by script or by eye with that reading, the disc rows of the recipes by script, the other recipe rows by eye. Later pass, after the slit discs were taken out of the generator with rows 7 and 8: the remaining data compared with what it was before and with the page (no size changed), rows 9 to 12 read again, and the hole counts matched against codes.txt by script (each of the 44 valid codes fits exactly one). Not checked: nothing was built or run by this reader, so no solid, no hole list, no code reader and no spec check was seen working; the tap drills are the usual ones and are not printed."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2166: 48 and 32 end at the outer sides of foot and block, 25 and 14 start at the underside and end at the top and at the thread axis, 5 is the foot, 8 the depth, 40 the two vertical holes of 4.5. The thread runs through the depth. The recipe uses each for that feature."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2166: 75 and 60 start at the underside, 10 ends where the straight sides start to lean in, 50 is the full width, 35 runs from the free end of the foot to the back of the upright, 10 from the free end to the hole axis, R3 is the inside of the bend. The recipe has the foot on the free side and the tapped hole through the upright, as drawn."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2166: none of the three is printed. Measured in the figure: top arc about 15 about the thread axis, foot as thick as the upright. All three are named under not_guaranteed."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2166: all nine rows agree; W is 12 on DGSF16 and 14 on DGMS16. The rod is drawn at nominal D; the printed tolerance 0 to -0.2 is named under not_guaranteed."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2166: L of DGSF ends where the 45 of thread starts; the flats end 5 before that line and are 10 long toward the plain end. S of DGMS runs from one end to the near end of the flats. The recipe has the thread at the end beyond L."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2167: all 16 offered pairs of D with d or M agree. 14 is the overall width, on DMGFS with the flange in it; 1.5 is the flange, 3 its height above the body, 7 runs from the end away from the flange to the set screw axis. C1 on the bore is printed for DSS only and no C for DMGFS. The page marks DMG and DMGFS yellow with the words not applicable and does not say for what; the size tables offer both, so they are accepted."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "2167: +0.1 to +0.2 on d of DSS; drawn at d + 0.15, which not_guaranteed says."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "2409, now cited from the newer file 2019_US_2408_001.pdf: M8 x 1.25, M10 x 1.5 and M12 x 1.75 agree."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "2431: M16 coarse is 16 x 2."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "2166 and 2167: none of these places is printed. The drawings show the holes in the middle; the rod chamfers are drawn without a size. All are named under not_guaranteed."
+
+[[holes]]
+codes = 'SBRK4-(8|12)'
+holes = 3
+source = "S1"
+page = "2166"
+note = "the tapped sensor hole through the block and one through hole in each end of the foot"
+
+[[holes]]
+codes = 'DSB(10|12|16)'
+holes = 3
+source = "S1"
+page = "2166"
+note = "the tapped hole through the upright and two through holes in the foot"
+
+[[holes]]
+codes = 'K?DG(SF|MS?)[0-9]+(-[0-9]+)+'
+holes = 0
+source = "S1"
+page = "2166"
+note = "solid rods with an outside thread; wrench flats are no holes"
+
+[[holes]]
+codes = 'DSS[0-9]+-[0-9]+'
+holes = 3
+source = "S1"
+page = "2167"
+note = "the plain through bore and two tapped set screw holes, one on each side of it"
+
+[[holes]]
+codes = 'DMG(25|30)-8'
+uncounted = "the page shows 3; the two set screw holes are as wide as the tapped bore they meet in (6.8 mm), so SolidCraft lists them as one; each is measured by its own row, set screw hole up and down"
+source = "S1"
+page = "2167"
+
+[[holes]]
+codes = 'DMG(30-10|[45]0-[0-9]+)'
+holes = 3
+source = "S1"
+page = "2167"
+note = "the tapped through bore and two tapped set screw holes, one on each side of it"
+
+[[holes]]
+codes = 'DMGFS[0-9]+-[0-9]+'
+holes = 3
+source = "S1"
+page = "2167"
+note = "the tapped through bore and two tapped set screw holes in the body, one on each side of it"

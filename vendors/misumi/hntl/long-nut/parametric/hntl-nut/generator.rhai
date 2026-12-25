@@ -114,7 +114,7 @@ fn problem(typ, rest) {                 // why the catalog does not offer the co
 }
 fn spot(nut, at) {                      // the place of a hole; a place on the bar for a hole the code does not have
     if at < nut.spots.len() { return parse_float(nut.spots[at].to_string()); }
-    parse_float(cell("limits", "edge", "value"))
+    parse_float(limit("edge").to_string())
 }
 fn row_of(typ, form, nut) {
     let section = cell("types", typ, "section");

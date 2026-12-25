@@ -1,0 +1,4 @@
+key,type,l_min,l_max,upper,lower,source,page,status
+TFZB-short,TFZB,0,8,0,-0.2,S1,464,labelled
+TFZB-long,TFZB,10,30,0,-0.25,S1,464,labelled
+TFZF-short,TFZF,0,8,0,-0.2,S1,464,labelled

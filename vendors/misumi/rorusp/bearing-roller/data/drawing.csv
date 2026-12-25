@@ -1,0 +1,4 @@
+key,value,meaning,source,page,status
+lining,3,thickness of the cover,S1,1156,labelled
+l_tolerance,+-0.3 mm,tolerance of L,S1,1156,labelled
+d_tolerance,+-0.2 mm,tolerance of D,S1,1156,labelled

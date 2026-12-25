@@ -1,0 +1,9 @@
+BSV8	BSV8: did you mean BSV8S?
+BSQ8S	BSQ8S: did you mean BSQ8?
+BSQ08	BSQ08: did you mean BSQ8?
+BSA8	BSA8: No. 8 is not listed for BSA; listed: 10S, 10, 12, 15 (2019 US catalog p.796)
+BSWD8	BSWD8: No. 8 is not listed for BSWD; listed: 1022, 10S, 10, 1223, 12, 1526, 1528, 15, 20, 25 (2019 US catalog p.797)
+BSWD10X	`BSWD10X` is not a MISUMI square support units, fixed side, ordering code
+BSQ20	BSQ20: No. 20 is not listed for BSQ; listed: 8, 10S, 10, 12, 15 (2019 US catalog p.796)
+BSWG30	BSWG30: No. 30 is not listed for BSWG; listed: 8S, 8, 1022, 10S, 10, 1223, 12, 1526, 1528, 15, 20, 25 (2019 US catalog p.797)
+BSVM10R	`BSVM10R` is not a MISUMI square support units, fixed side, ordering code

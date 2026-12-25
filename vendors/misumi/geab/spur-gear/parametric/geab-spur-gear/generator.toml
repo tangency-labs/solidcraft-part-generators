@@ -1,0 +1,430 @@
+format = "solidcraft-generator/2"
+id = "geab-spur-gear"
+name = "MISUMI GEAHB and GEAB spur gears, module 0.8"
+license = "CC0-1.0"
+model = "geab-spur-gear.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["GEAHBN", "GEAHBB", "GEAHBG", "GEAHB", "GEAHBS", "GEABN", "GEABB", "GEABG", "GEAB", "GEABS"] }
+teeth_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+width_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+shape = { type = "choice", values = ["A", "B", "K"] }
+bore_code = { type = "text", min = 1, max = 6, escape = "[0-9.]" }
+extra = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}0.8\-{teeth_code}\-{width_code}\-[{shape}\-]{bore_code}[\-{extra}]'
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."13"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."14"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."17"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."18"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."19"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."21"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."22"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."23"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."24"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."26"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."27"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."28"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."29"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."32"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."33"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."34"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."36"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."38"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."39"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."42"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."44"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."45"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."46"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."48"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."49"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.1474"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."51"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."52"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."54"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."55"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."56"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."57"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."58"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."60"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."62"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."63"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."64"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."65"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."66"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."68"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."69"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."70"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."72"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."75"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."76"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."77"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."78"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."80"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."81"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."84"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."85"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."88"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."90"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."91"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."92"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."95"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."96"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."98"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."99"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."100"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"
+
+[rows."120"]
+source = "S1"
+page = "2019 US p.1475"
+status = "needs_review"
+note = "Printed d, D, G, H and L; involute flank from module 0.8 and 20 degrees"

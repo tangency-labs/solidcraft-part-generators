@@ -1,0 +1,60 @@
+id = "misumi.fxab.cantilever-shaft"
+name = "MISUMI cantilever shafts, threaded, with tapped end"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FXAB12-20-F30-MA6"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Cantilever shaft", "Idler shaft", "Pivot pin", "FXAB", "FXBB", "LXAB"]
+keywords = ["cantilever shaft", "idler shaft", "idler axle", "pivot pin", "fulcrum pin", "threaded mount", "threaded stud shaft", "tapped end"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "fxab-standard"
+generator  = "fxab-standard"
+pattern    = '^(?P<type>FXAB|PFXAB|SFXAB|PHFXAB|FXNAB|PFXNAB|SFXNAB)(?P<rest>\d+A?-\d+-F\d+(?:-N\d+)?-MA\d+(?:-YKC|-WSC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FXAB6-20-F30-MA3", "FXNAB18-30-F35-N18-MA10-YKC-WSC", "FXAB20-20-F20-MA10-YKC"]
+negative_examples = ["FXAB6-20", "FXBB6-20-F30-MA3", "FXAB6-20-F30-MA3-LKC"]
+
+[[declares.matches]]
+id         = "fxab-stepped"
+generator  = "fxab-stepped"
+pattern    = '^(?P<type>FXBB|PFXBB|SFXBB)(?P<rest>\d+A?-\d+-F\d+-MA\d+(?:-YKC|-WSC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SFXBB6-7-F75-MA3", "FXBB17-20-F30-MA6-WSC", "FXBB30A-17-F40-MA20-YKC-WSC"]
+negative_examples = ["SFXBB6-7", "LXAB6-7-F75-MA3", "SFXBB6-7-F75-MA3-LKC"]
+
+[[declares.matches]]
+id         = "fxab-hex"
+generator  = "fxab-hex"
+pattern    = '^(?P<type>LXAB|PLXAB|SLXAB|LXNAB|PLXNAB|SLXNAB)(?P<rest>\d+A?-\d+-F\d+(?:-N\d+)?-MA\d+(?:-YKC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["PLXNAB6-16-F25-N12-MA3", "PLXAB20-60-F10-MA6", "PLXNAB12-15-F25-N12-MA6"]
+negative_examples = ["PLXNAB6-16", "FXAB6-16-F25-N12-MA3", "PLXNAB6-16-F25-N12-MA3-LKC"]
+
+[inputs]
+part_type = { choices = ["FXAB", "PFXAB", "SFXAB", "PHFXAB", "FXNAB", "PFXNAB", "SFXNAB", "FXBB", "PFXBB", "SFXBB", "LXAB", "PLXAB", "SLXAB", "LXNAB", "PLXNAB", "SLXNAB"] }
+
+[guarantee]
+not_guaranteed = [
+  "Stepped types with W smaller than V: the page dimensions the wrench flats only from Y 17. For Y 7 to 16 they run over the whole Y, as on the standard type; no length is printed.",
+  "The threads are cosmetic: no helix is cut. The bores have a tap drill size that the page does not print, and flat bottoms: the drawn drill points have no size.",
+  "The thread undercuts have the middle of the printed g and f ranges; their radius r is left out.",
+  "The drawing shows the drilled hole a little deeper than the thread of a tapped hole and prints no depth for it: the bore ends with the thread, at MA x 2.",
+  "Chamfers and the reliefs drawn at the shoulders have no printed size and are left out, as is the R1max at the boss of the stepped type.",
+  "The page says these types may have center holes, depending on the dimensions, and prints none: no center hole is modeled.",
+  "YKC changes only the Y tolerance. Tolerances, perpendicularity, concentricity, surface finish, hardness, material and mass are stated or left out and never checked."
+]

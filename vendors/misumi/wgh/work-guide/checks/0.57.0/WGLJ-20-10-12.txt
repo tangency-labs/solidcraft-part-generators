@@ -1,0 +1,41 @@
+== WGLJ-20-10-12
+PASS      closed bodies                                                                 spec      Main  got       Main           [S1 2019 US p.1724]
+PASS      envelope X from                                                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.1724]
+PASS      envelope X to                                                                 spec        20  got    20.0000  +-0.005  [S1 2019 US p.1724]
+PASS      envelope Y from                                                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.1724]
+PASS      envelope Y to                                                                 spec        20  got    20.0000  +-0.005  [S1 2019 US p.1724]
+PASS      envelope Z from                                                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.1724]
+PASS      envelope Z to                                                                 spec        10  got    10.0000  +-0.005  [S1 2019 US p.1724]
+PASS      faces toward +X: number of places                                             spec         2  got          2           [S1 2019 US p.1724]
+PASS      faces toward +X: T guiding face, from the outer face                          spec        12  got    12.0000  +-0.005  [S1 2019 US p.1724]
+PASS      faces toward +X: A free end of the leg                                        spec        20  got    20.0000  +-0.005  [S1 2019 US p.1724]
+PASS      faces toward -X: number of places                                             spec         1  got          1           [S1 2019 US p.1724]
+PASS      faces toward -X: outer face                                                   spec         0  got     0.0000  +-0.005  [S1 2019 US p.1724]
+PASS      slope toward +X: flat faces at 30 degrees from the guiding face               spec         1  got          1           [S1 2019 US p.1724]
+PASS      slope toward +X: height where it leaves the guiding face                      spec         5  got     4.9994  +-0.01   [S1 2019 US p.1724]
+PASS      faces toward +Y: number of places                                             spec         2  got          2           [S1 2019 US p.1724]
+PASS      faces toward +Y: T guiding face, from the outer face                          spec        12  got    12.0000  +-0.005  [S1 2019 US p.1724]
+PASS      faces toward +Y: A free end of the leg                                        spec        20  got    20.0000  +-0.005  [S1 2019 US p.1724]
+PASS      faces toward -Y: number of places                                             spec         1  got          1           [S1 2019 US p.1724]
+PASS      faces toward -Y: outer face                                                   spec         0  got     0.0000  +-0.005  [S1 2019 US p.1724]
+PASS      slope toward +Y: flat faces at 30 degrees from the guiding face               spec         1  got          1           [S1 2019 US p.1724]
+PASS      slope toward +Y: height where it leaves the guiding face                      spec         5  got     4.9994  +-0.01   [S1 2019 US p.1724]
+PASS      faces toward +Z: number of places                                             spec         2  got          2           [S1 2019 US p.1724]
+PASS      faces toward +Z: counterbore floors                                           spec       6.5  got     6.5000  +-0.005  [S1 2019 US p.1724]
+PASS      faces toward +Z: H top face                                                   spec        10  got    10.0000  +-0.005  [S1 2019 US p.1724]
+PASS      faces toward -Z: number of places                                             spec         1  got          1           [S1 2019 US p.1724]
+PASS      faces toward -Z: mounting face                                                spec         0  got     0.0000  +-0.005  [S1 2019 US p.1724]
+PASS      hole of the leg along X (X, Y): cylinders on its axis                         spec         2  got          2           [S1 2019 US p.1724] axis at x = 15, y = 5
+PASS      hole of the leg along X (X, Y): d2 through                                    spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.1724]
+PASS      hole of the leg along X (X, Y): d1 counterbore                                spec       6.5  got     6.5000  +-0.005  [S1 2019 US p.1724]
+PASS      hole of the leg along X (X, Y): l from the top face to the counterbore floor  spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.1724]
+PASS      hole of the leg along Y (X, Y): cylinders on its axis                         spec         2  got          2           [S1 2019 US p.1724] axis at x = 5, y = 15
+PASS      hole of the leg along Y (X, Y): d2 through                                    spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.1724]
+PASS      hole of the leg along Y (X, Y): d1 counterbore                                spec       6.5  got     6.5000  +-0.005  [S1 2019 US p.1724]
+PASS      hole of the leg along Y (X, Y): l from the top face to the counterbore floor  spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.1724]
+PASS      cylinders in all                                                              spec         4  got          4           [S1 2019 US p.1724]
+GAP       round relief in the inner corner                                              spec not printed  got          -           [S1 2019 US p.1724] drawn without a size, left out: the guiding faces meet in a sharp corner; never checked
+PASS      volume                                                                        spec      2873  got  2873.2849  +-0.0287328 [S1 2019 US p.1724] from the printed letters: no other material or cut
+GAP       tolerances, roughness, material, hardness and surface treatment               spec not printed  got          -           [S1 2019 US p.1724] stated or left out, not geometry; never checked
+PASS      number of holes, counted on the page                                          spec         2  got          2           [S1 p.1724] the page shows 3, 1 of them not modeled: two counterbored through holes, one in each leg, and the round relief in the inner corner, not modeled: its wall goes about 210 degrees around in the plan view, and its size is not printed
+37/37 passed, 2 declared gaps (GAP rows: shown, not counted)

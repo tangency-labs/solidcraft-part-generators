@@ -1,0 +1,109 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "44f3f62c679072cc7dec78ed3b9dfc18e9c9cbcc6b259846996c012935f338a2"
+catalogue = "MISUMI FA catalog 2019 US: Locating Pins, Straight, Tapered Tip / Tapped and Spherical Tip / Tapped (corrected edition _002)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1612_002.pdf"
+pages = "1612 and 1613 (both pages of the PDF); _002 is the newest edition of this file on the server (_003 does not exist)"
+
+[[dimension]]
+id = 1
+item = "Standard types: D 1 to 10 with the L range and the chamfer C"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1612 and 1613, Standard"
+status = "published"
+note = "data/sizes.csv, rows D; both pages print the same values"
+
+[[dimension]]
+id = 2
+item = "Tapped types: D 5 to 10 with the L range, the thread M and its depth l; chamfer C0.5 from the drawing"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1612 and 1613, Tapped"
+status = "published"
+note = "data/sizes.csv, rows T"
+
+[[dimension]]
+id = 3
+item = "E 0.5 to 10.0 mm, A 15, 30, 45 or 60, and the smallest tip D-2EtanA>=0.73"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1612"
+status = "published"
+note = "data/drawing.csv, data/angles.csv"
+
+[[dimension]]
+id = 4
+item = "Which feature each letter ends at: L back end to the start of the tip, E the tapered tip, A the angle of the tip to the axis, SR D/2 the spherical tip, C the back end, M the back end"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1612 and 1613 drawings"
+status = "labelled"
+note = "The back end is on the left, the tip on the right"
+
+[[dimension]]
+id = 5
+item = "MH: thread and depth l2 in the tip, D 6, 8 and 10, tip at least M+2, L+E at least l2+8"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1612 Part Number Alterations"
+status = "published"
+note = "data/tip-taps.csv, data/drawing.csv"
+
+[[dimension]]
+id = 6
+item = "Limits of D for the letters M, P, G and H"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1612 and 1613, Tolerance Selection"
+status = "published"
+note = "data/tolerances.csv"
+
+[[dimension]]
+id = 7
+item = "Tangent of each printed angle"
+value = ""
+source = ["S1"]
+source_text = "calculated"
+page = "1612"
+status = "derived"
+note = "data/angles.csv"
+
+[[dimension]]
+id = 8
+item = "Tap drill under each thread"
+value = ""
+source = ["S1"]
+source_text = "not printed, a choice"
+page = "1612 and 1613"
+status = "approximate"
+note = "data/tap-drills.csv; usual drill for the coarse thread, appearance only"
+
+[[dimension]]
+id = 9
+item = "Types, materials, surface treatments and hardness"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1612 and 1613 type tables"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 10
+item = "Part number forms <type><tolerance><D>-L<L>-E<E>-A<A>(-MH) and <type><tolerance><D>-L<L>"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1612 and 1613, Part Number Example and Alterations"
+status = "published"
+note = "LPSTAM6-L14.0-E2.5-A30 and LPSQAM6-L14.0. The example BLPSTTAG8-L29.3-38.3-A15 lacks its E and is taken as a misprint"

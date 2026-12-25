@@ -1,0 +1,19 @@
+== SBRK4-12
+PASS      one closed body                                                      spec         1  got          1           [S1 2019 US p.2166]
+PASS      foot 48 wide, low X side                                             spec       -24  got   -24.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      foot 48 wide, high X side                                            spec        24  got    24.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      depth 8, low Y side                                                  spec         0  got     0.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      depth 8, high Y side                                                 spec         8  got     8.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      height 25, low Z side                                                spec         0  got     0.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      height 25, high Z side                                               spec        25  got    25.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      block 32 wide, in the middle of the foot                             spec       yes  got        yes           [S1 2019 US p.2166]
+PASS      foot 5 high, its top looks up                                        spec       yes  got        yes           [S1 2019 US p.2166]
+PASS      two foot holes                                                       spec         2  got          2           [S1 2019 US p.2166]
+PASS      foot hole 4.5 on the left, pitch 40                                  spec       yes  got        yes           [S1 2019 US p.2166]
+PASS      foot hole 4.5 on the right, pitch 40                                 spec       yes  got        yes           [S1 2019 US p.2166]
+GAP       foot holes in the middle of the depth                                spec         4  got     4.0000           [S1 2019 US p.2166] DECLARED GAP: drawn in the middle, not printed; never checked
+PASS      threads                                                              spec         1  got          1           [S1 2019 US p.2166]
+PASS      sensor thread through the block, axis 14 above the underside, M12x1  spec       yes  got        yes           [S1 2019 US p.2166]
+GAP       bore under the sensor thread                                         spec        11  got    11.0000           [S1 2019 US p.2166] DECLARED GAP: tap drill, not printed (nominal minus pitch); never checked
+PASS      number of holes, counted on the page                                 spec         3  got          3           [S1 p.2166] the tapped sensor hole through the block and one through hole in each end of the foot
+15/15 passed, 2 declared gaps (GAP rows: shown, not counted)

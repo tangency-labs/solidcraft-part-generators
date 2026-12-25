@@ -1,0 +1,121 @@
+format = "solidcraft-generator/2"
+id = "anb-flat-screw"
+name = "MISUMI ANS adjusting stopper screws with wrench flats"
+license = "CC0-1.0"
+model = "anb-flat-screw.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["ANS", "SANS", "ANSN", "SANSN"] }
+size_code = { type = "text", min = 1, max = 8, escape = "[0-9]" }
+length_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+
+[[template]]
+pattern = '{part_type}{size_code}[\-{length_code}]'
+
+[rows."3F"]
+source = "S1"
+page = "2019 US p.1694"
+status = "needs_review"
+note = "Printed row of the size table, fine thread; threads are cosmetic"
+
+[rows."4F"]
+source = "S1"
+page = "2019 US p.1694"
+status = "needs_review"
+note = "Printed row of the size table, fine thread; threads are cosmetic"
+
+[rows."5F"]
+source = "S1"
+page = "2019 US p.1694"
+status = "needs_review"
+note = "Printed row of the size table, fine thread; threads are cosmetic"
+
+[rows."6F"]
+source = "S1"
+page = "2019 US p.1694"
+status = "needs_review"
+note = "Printed row of the size table, fine thread; threads are cosmetic"
+
+[rows."8F"]
+source = "S1"
+page = "2019 US p.1694"
+status = "needs_review"
+note = "Printed row of the size table, fine thread; threads are cosmetic"
+
+[rows."10F"]
+source = "S1"
+page = "2019 US p.1694"
+status = "needs_review"
+note = "Printed row of the size table, fine thread; threads are cosmetic"
+
+[rows."12F"]
+source = "S1"
+page = "2019 US p.1694"
+status = "needs_review"
+note = "Printed row of the size table, fine thread; threads are cosmetic"
+
+[rows."16F"]
+source = "S1"
+page = "2019 US p.1694"
+status = "needs_review"
+note = "Printed row of the size table, fine thread; threads are cosmetic"
+
+[rows."20F"]
+source = "S1"
+page = "2019 US p.1694"
+status = "needs_review"
+note = "Printed row of the size table, fine thread; threads are cosmetic"
+
+[rows."3C"]
+source = "S1"
+page = "2019 US p.1694"
+status = "needs_review"
+note = "Printed row of the size table, coarse thread; threads are cosmetic"
+
+[rows."4C"]
+source = "S1"
+page = "2019 US p.1694"
+status = "needs_review"
+note = "Printed row of the size table, coarse thread; threads are cosmetic"
+
+[rows."5C"]
+source = "S1"
+page = "2019 US p.1694"
+status = "needs_review"
+note = "Printed row of the size table, coarse thread; threads are cosmetic"
+
+[rows."6C"]
+source = "S1"
+page = "2019 US p.1694"
+status = "needs_review"
+note = "Printed row of the size table, coarse thread; threads are cosmetic"
+
+[rows."8C"]
+source = "S1"
+page = "2019 US p.1694"
+status = "needs_review"
+note = "Printed row of the size table, coarse thread; threads are cosmetic"
+
+[rows."10C"]
+source = "S1"
+page = "2019 US p.1694"
+status = "needs_review"
+note = "Printed row of the size table, coarse thread; threads are cosmetic"
+
+[rows."12C"]
+source = "S1"
+page = "2019 US p.1694"
+status = "needs_review"
+note = "Printed row of the size table, coarse thread; threads are cosmetic"
+
+[rows."16C"]
+source = "S1"
+page = "2019 US p.1694"
+status = "needs_review"
+note = "Printed row of the size table, coarse thread; threads are cosmetic"
+
+[rows."20C"]
+source = "S1"
+page = "2019 US p.1694"
+status = "needs_review"
+note = "Printed row of the size table, coarse thread; threads are cosmetic"

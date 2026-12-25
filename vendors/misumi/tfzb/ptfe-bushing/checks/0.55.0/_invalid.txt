@@ -1,0 +1,9 @@
+TFZB7-10	TFZB7-10: d 7 mm is not listed (2019 US catalog p.464); listed: 3, 4, 5, 6, 8, 10, 12, 16, 20
+TFZF25-30	TFZF25-30: d 25 mm is not listed (2019 US catalog p.464); listed: 3, 4, 5, 6, 8, 10, 12, 16, 20
+TFZB3-8	TFZB3-8: L 8 mm is not offered for d 3 mm (2019 US catalog p.464); listed: 3, 5
+TFZB20-12	TFZB20-12: L 12 mm is not offered for d 20 mm (2019 US catalog p.464); listed: 15, 20, 25, 30
+TFZF12-8	TFZF12-8: L 8 mm is not offered for d 12 mm (2019 US catalog p.464); listed: 10, 12, 15, 20
+TFZF16-12.5	TFZF16-12.5: L 12.5 mm is not offered for d 16 mm (2019 US catalog p.464); listed: 12, 15, 20, 25
+TFZF8	TFZF8: the length L is missing (2019 US catalog p.464); listed for d 8 mm: 8, 10, 12, 15
+TFZB1212	TFZB1212: did you mean TFZB12-12?
+TFZB12-15-5	`TFZB12-15-5` is not a MISUMI TFZB and TFZF oil-free PTFE bushings ordering code

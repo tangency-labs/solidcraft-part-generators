@@ -1,0 +1,99 @@
+[meta]
+clean_room = "Public 2019 US catalog spread only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "a965887186614e33e174392bc4d3b81c784305e63f5051de25573e331b3ee67d"
+catalogue = "MISUMI FA catalog 2019 US: Oil Free Gibs"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0730.pdf"
+pages = "730 (left page of the PDF) and 731 (right page); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "B, T, the A selection of each B, X, Y, d1, d2, h"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "731 table"
+status = "published"
+note = "data/sizes.csv"
+
+[[dimension]]
+id = 2
+item = "Y is measured from the upper edge of the front view to the hole axis"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "731 front view"
+status = "labelled"
+note = "The dimension lines of Y end at the upper edge and at the center line of the holes."
+
+[[dimension]]
+id = 3
+item = "Counterbores d1, depth h, from the front face"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "731 front view and side view"
+status = "labelled"
+note = "Both circles are solid in the front view, and the side view shows the wide part at the side of the front face."
+
+[[dimension]]
+id = 4
+item = "Number of holes: 3 for A 150 and 200, and for A 120 with B 15; 2 for the others"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "731 drawings"
+status = "published"
+note = "data/sizes.csv column three. The third hole is halfway between the outer two: X + (A - 2X) / 2."
+
+[[dimension]]
+id = 5
+item = "Corner chamfer 4-C0.5 or less, drawn at its largest value"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "731 front view"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 6
+item = "T +/-0.05"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "731 side view"
+status = "labelled"
+note = "data/drawing.csv, not checked"
+
+[[dimension]]
+id = 7
+item = "Plugs of solid lubricant"
+value = ""
+source = ["S1"]
+source_text = "drawing, no number"
+page = "731 front view"
+status = "none"
+note = "No diameter and no place is printed."
+
+[[dimension]]
+id = 8
+item = "Part number form SGRMZ<B>-<T>-<A>"
+value = ""
+source = ["S1"]
+source_text = "printed example"
+page = "731 Part Number Example"
+status = "published"
+note = "Example SGRMZ20-15-120. The page prints no alteration."
+
+[[dimension]]
+id = 9
+item = "Material"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "731"
+status = "published"
+note = "data/types.csv"

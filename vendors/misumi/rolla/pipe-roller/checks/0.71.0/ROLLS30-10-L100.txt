@@ -1,0 +1,32 @@
+== ROLLS30-10-L100
+PASS      closed bodies (pipe, two bushings, and the lining when there is one)  spec         3  got          3           [S1 2019 US p.1157]
+PASS      pipe: first end face at x = 0                                         spec         0  got     0.0000  +-0.002  [S1 2019 US p.1157]
+PASS      pipe: L to the other end face                                         spec       100  got   100.0000  +-0.002  [S1 2019 US p.1157] printed 0/-0.2 mm
+PASS      pipe: walls (d1, D1 and D)                                            spec         3  got          3           [S1 2019 US p.1157]
+PASS      pipe: d1 inside of the pipe                                           spec        18  got    18.0000  +-0.002  [S1 2019 US p.1157]
+PASS      pipe: D1 seats of the bushings                                        spec        22  got    22.0000  +-0.002  [S1 2019 US p.1157]
+PASS      pipe: D outside of the pipe                                           spec        30  got    30.0000  +-0.002  [S1 2019 US p.1157]
+PASS      pipe: D1 opens in the end face at x = 0                               spec       yes  got        yes           [S1 2019 US p.1157]
+PASS      pipe: seat B deep, to x = 10                                          spec       yes  got        yes           [S1 2019 US p.1157]
+PASS      pipe: D1 opens in the end face at x = 100                             spec       yes  got        yes           [S1 2019 US p.1157]
+PASS      pipe: seat B deep, to x = 90                                          spec       yes  got        yes           [S1 2019 US p.1157]
+PASS      bushing at x = 0: one wall inside, one outside                        spec         2  got          2           [S1 2019 US p.1157]
+PASS      bushing at x = 0: d bore, printed H9                                  spec        10  got    10.0000  +-0.002  [S1 2019 US p.1157]
+PASS      bushing at x = 0: D1 in the pipe                                      spec        22  got    22.0000  +-0.002  [S1 2019 US p.1157]
+PASS      bushing at x = 0: starts at                                           spec         0  got     0.0000  +-0.002  [S1 2019 US p.1157]
+PASS      bushing at x = 0: ends at                                             spec        10  got    10.0000  +-0.002  [S1 2019 US p.1157]
+PASS      bushing at x = 0: sharp edges at x = 0                                spec       yes  got        yes           [S1 2019 US p.1157] as drawn
+PASS      bushing at x = 0: sharp edges at x = 10                               spec       yes  got        yes           [S1 2019 US p.1157] as drawn
+PASS      bushing at the far end: one wall inside, one outside                  spec         2  got          2           [S1 2019 US p.1157]
+PASS      bushing at the far end: d bore, printed H9                            spec        10  got    10.0000  +-0.002  [S1 2019 US p.1157]
+PASS      bushing at the far end: D1 in the pipe                                spec        22  got    22.0000  +-0.002  [S1 2019 US p.1157]
+PASS      bushing at the far end: starts at                                     spec        90  got    90.0000  +-0.002  [S1 2019 US p.1157]
+PASS      bushing at the far end: ends at                                       spec       100  got   100.0000  +-0.002  [S1 2019 US p.1157]
+PASS      bushing at the far end: sharp edges at x = 90                         spec       yes  got        yes           [S1 2019 US p.1157] as drawn
+PASS      bushing at the far end: sharp edges at x = 100                        spec       yes  got        yes           [S1 2019 US p.1157] as drawn
+PASS      threads                                                               spec         0  got          0           [S1 2019 US p.1157]
+GAP       roundness of d1                                                       spec         -  got          -           [S1 2019 US p.1157] the page: the inside of the pipe is distorted to some extent; never checked
+GAP       tolerance of D                                                        spec         -  got          -           [S1 2019 US p.1157] not printed; never checked
+GAP       surface roughness 6.3                                                 spec         -  got          -           [S1 2019 US p.1157] not geometry; never checked
+PASS      number of holes, counted on the page                                  spec         3  got          3           [S1 p.1157] the stepped bore of the pipe (D1, d1, D1), which the bushings fill at both ends, and the bore d of each of the two bushings; the tapped holes in the small LC sketch belong to no drawing of this product and are not counted
+27/27 passed, 3 declared gaps (GAP rows: shown, not counted)

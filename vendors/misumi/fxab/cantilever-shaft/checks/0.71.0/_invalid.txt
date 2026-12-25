@@ -1,0 +1,22 @@
+FXAB7-20-F30-MA6	FXAB7: No. 7 is not listed for FXAB (2019 US catalog p.916)
+LXAB12A-20-F30-MA6	LXAB12A: no No. 12A is listed for LXAB (2019 US catalog p.917); did you mean LXAB12?
+FXAB12-61-F30-MA6	FXAB12-61-F30-MA6: Y must be 2 to 60 for FXAB12 (2019 US catalog p.916)
+FXBB12-6-F30-MA6	FXBB12-6-F30-MA6: Y must be 7 to 60 for FXBB12 (2019 US catalog p.916)
+FXAB12-20-F9-MA6	FXAB12-20-F9-MA6: F must be 10 to 150 for FXAB12 (2019 US catalog p.916)
+FXAB12-20-F151-MA6	FXAB12-20-F151-MA6: F must be 10 to 150 for FXAB12 (2019 US catalog p.916)
+FXAB12-20.5-F30-MA6	FXAB12-20.5-F30-MA6: Y takes 1 mm steps (2019 US catalog p.916)
+FXAB12-20-F030-MA6	FXAB12-20-F030-MA6: F is written without a leading zero (2019 US catalog p.916)
+LXAB12-20-F30-MA6-WSC	LXAB12-20-F30-MA6-WSC: WSC applies to the standard and stepped types only (2019 US catalog p.917)
+FXAB12-20-F30-MA6-YKC-YKC	FXAB12-20-F30-MA6-YKC-YKC: duplicate YKC (2019 US catalog p.916)
+FXAB12-20-F30-MA6-LKC	FXAB12-20-F30-MA6-LKC: LKC is not an alteration of FXAB; the page lists YKC and WSC (2019 US catalog p.916)
+FXAB12-20F30-MA6	FXAB12-20F30-MA6: did you mean FXAB12-20-F30-MA6?
+FXAB12	FXAB is ordered as FXAB<No.>-<Y>-F<F>-MA<size> (2019 US catalog p.916)
+FXNAB12-20-F30-MA6	FXNAB12-20-F30-MA6: FXNAB needs the thread length, -N<N> after -F<F> (2019 US catalog p.916)
+FXNAB12-20-F30-N25-MA6	FXNAB12-20-F30-N25-MA6: N must be 12 to 24 for FXNAB12 (2019 US catalog p.916)
+FXAB12-20-F30-N20-MA6	FXAB12-20-F30-N20-MA6: FXAB has the fixed thread length M x 1.5 and takes no N (2019 US catalog p.916); did you mean FXNAB12-20-F30-N20-MA6?
+FXAB12-20-F30-N99-MA6	FXAB12-20-F30-N99-MA6: FXAB has the fixed thread length M x 1.5 and takes no N (2019 US catalog p.916)
+FXBB12-20-F30-N20-MA6	FXBB12-20-F30-N20-MA6: FXBB has the fixed thread length M x 1.5 and takes no N (2019 US catalog p.916)
+FXAB12-20-F30	FXAB is ordered as FXAB<No.>-<Y>-F<F>-MA<size> (2019 US catalog p.916)
+FXAB12-20-F30-MA12	FXAB12-20-F30-MA12: FXAB12 takes the end hole MA 5, 6 or 8 (2019 US catalog p.916)
+FXAB12-20-F30-MA06	FXAB12-20-F30-MA06: MA is a whole size written without a leading zero (2019 US catalog p.916)
+FXAB12-2-F20-MA8	FXAB12-2-F20-MA8: Y + F must be 23.5 or more for MA8, Table 1 (2019 US catalog p.916)

@@ -1,0 +1,3 @@
+key,length,width,thick,corner,hole_w,end,slot_c,step,count,source,page,status
+EYST,200,15,1.2,1,7,9,0,13,15,S1,2179,labelled
+EYSTE,200,15,1.2,1,7,9.5,13,15,7,S1,2179,labelled

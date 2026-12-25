@@ -1,0 +1,42 @@
+format = "solidcraft-generator/2"
+id = "jprm-hex"
+name = "MISUMI tapped height adjusting pins, hex"
+license = "CC0-1.0"
+model = "jprm-hex.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["JPRM", "BJPRM", "HJPRM"] }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.1640"
+status = "needs_review"
+note = "Printed B and thread; L comes from the code"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.1640"
+status = "needs_review"
+note = "Printed B and thread; L comes from the code"
+
+[rows."13"]
+source = "S1"
+page = "2019 US p.1640"
+status = "needs_review"
+note = "Printed B and thread; L comes from the code"
+
+[rows."17"]
+source = "S1"
+page = "2019 US p.1640"
+status = "needs_review"
+note = "Printed B and thread; L comes from the code"
+
+[rows."19"]
+source = "S1"
+page = "2019 US p.1640"
+status = "needs_review"
+note = "Printed B and thread; L comes from the code"

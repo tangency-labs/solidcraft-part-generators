@@ -1,0 +1,27 @@
+# Row names are the chamfer on the back end; for the taper R types the nose radius, with -CC for the larger chamfer.
+[[rows]]
+designs = ["sfst-flat", "sfst-sphere"]
+data = "chamfers.csv"
+key = "{key}"
+[rows.values]
+cham = "C"
+
+[[rows]]
+designs = ["sfst-taper-r"]
+match = '(?P<nose>R[0-9.]+)'
+data = "noses.csv"
+key = "{key}"
+find = "{nose}"
+[rows.values]
+nose_r = "R"
+cham = 'cell("chamfers.csv", "C", "key", "C0.1")'
+
+[[rows]]
+designs = ["sfst-taper-r"]
+match = '(?P<nose>R[0-9.]+)-CC'
+data = "noses.csv"
+key = "{key}"
+find = "{nose}"
+[rows.values]
+nose_r = "R"
+cham = 'cell("chamfers.csv", "C", "key", "C0.3")'

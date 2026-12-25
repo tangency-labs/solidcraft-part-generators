@@ -1,0 +1,84 @@
+format = "solidcraft-generator/2"
+id = "idp-pin"
+name = "MISUMI idler pins (IDP, IDPS)"
+license = "CC0-1.0"
+model = "idp-pin.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["IDP", "IDPS"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."6000S"]
+source = "S1"
+page = "2019 US p.1526"
+status = "needs_review"
+note = "Printed row"
+
+[rows."6000W"]
+source = "S1"
+page = "2019 US p.1526"
+status = "needs_review"
+note = "Printed row"
+
+[rows."6001S"]
+source = "S1"
+page = "2019 US p.1526"
+status = "needs_review"
+note = "Printed row"
+
+[rows."6001W"]
+source = "S1"
+page = "2019 US p.1526"
+status = "needs_review"
+note = "Printed row"
+
+[rows."6201S"]
+source = "S1"
+page = "2019 US p.1526"
+status = "needs_review"
+note = "Printed row"
+
+[rows."6201W"]
+source = "S1"
+page = "2019 US p.1526"
+status = "needs_review"
+note = "Printed row"
+
+[rows."6202S"]
+source = "S1"
+page = "2019 US p.1526"
+status = "needs_review"
+note = "Printed row"
+
+[rows."6202W"]
+source = "S1"
+page = "2019 US p.1526"
+status = "needs_review"
+note = "Printed row"
+
+[rows."6203S"]
+source = "S1"
+page = "2019 US p.1526"
+status = "needs_review"
+note = "Printed row"
+
+[rows."6203W"]
+source = "S1"
+page = "2019 US p.1526"
+status = "needs_review"
+note = "Printed row"
+
+[rows."6204S"]
+source = "S1"
+page = "2019 US p.1526"
+status = "needs_review"
+note = "Printed row"
+
+[rows."6204W"]
+source = "S1"
+page = "2019 US p.1526"
+status = "needs_review"
+note = "Printed row"

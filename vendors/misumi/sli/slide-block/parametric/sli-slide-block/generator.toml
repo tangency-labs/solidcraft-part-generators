@@ -1,0 +1,132 @@
+format = "solidcraft-generator/2"
+id = "sli-slide-block"
+name = "MISUMI slide block"
+license = "CC0-1.0"
+model = "sli-slide-block.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SLI", "SLD"] }
+tail = { type = "text", min = 1, max = 80, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}-A{tail}'
+
+[rows."PLAIN"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"
+
+[rows."TM"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"
+
+[rows."SS-M3"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"
+
+[rows."SS-M4"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"
+
+[rows."SS-M5"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"
+
+[rows."SS-M6"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"
+
+[rows."SS-M8"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"
+
+[rows."SS-M10"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"
+
+[rows."SQ-M3"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"
+
+[rows."SQ-M4"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"
+
+[rows."SQ-M5"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"
+
+[rows."SQ-M6"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"
+
+[rows."SQ-M8"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"
+
+[rows."SQ-M10"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"
+
+[rows."JD-M3"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"
+
+[rows."JD-M4"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"
+
+[rows."JD-M5"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"
+
+[rows."JD-M6"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"
+
+[rows."JD-M8"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"
+
+[rows."JD-M10"]
+source = "S1"
+page = "2019 US p.732"
+status = "needs_review"
+note = "Thread size of the alteration; the sizes of the block come from the code"

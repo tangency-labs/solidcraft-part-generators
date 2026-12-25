@@ -1,0 +1,37 @@
+format = "solidcraft-generator/2"
+id = "dnr-grounding-block"
+name = "MISUMI grounding blocks with one row of holes"
+license = "CC0-1.0"
+model = "dnr-grounding-block.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["ETB3", "ETB6"] }
+size_code = { type = "text", min = 1, max = 8, escape = "[0-9]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._ -]" }
+
+[[template]]    # p.2179: the type, a hyphen and M
+pattern = '{part_type}\-{size_code}'
+
+[[template]]    # the type alone: refused with the codes it stands for
+pattern = '{part_type}'
+
+[[template]]    # anything else after the type: refused, with the right spelling where there is one
+pattern = '{part_type}{joined}'
+
+[rows."ETB6-4"]
+source = "S1"
+page = "2019 US p.2179"
+status = "needs_review"
+note = "Every size printed; tap drill approximate"
+
+[rows."ETB6-5"]
+source = "S1"
+page = "2019 US p.2179"
+status = "needs_review"
+note = "Every size printed; tap drill approximate"
+
+[rows."ETB6-6"]
+source = "S1"
+page = "2019 US p.2179"
+status = "needs_review"
+note = "Every size printed; tap drill approximate"

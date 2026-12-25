@@ -1,0 +1,109 @@
+[meta]
+clean_room = "Public 2019 US catalog spread only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "a965887186614e33e174392bc4d3b81c784305e63f5051de25573e331b3ee67d"
+catalogue = "MISUMI FA catalog 2019 US: Configurable L-Gibs"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0730.pdf"
+pages = "730 (left page of the PDF) and 731 (right page); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "B, T, S, W, Y, d1, d2, h"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "730 table"
+status = "published"
+note = "data/sizes.csv. The table prints S 5 and 8 for B 15; the note \"When B=15 or T=10, 5 is only option for S\" takes S 8 away, so data/ lists S 5 only."
+
+[[dimension]]
+id = 2
+item = "Ranges of A, E, F, G, H and the number of holes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "730 table"
+status = "published"
+note = "data/ranges.csv, one row for each line of the table and each group of types; the values in parentheses are those of GRMZF (\"bronze\")."
+
+[[dimension]]
+id = 3
+item = "Lengths each type is offered in"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "730 Available Types, both tables"
+status = "published"
+note = "GRRF and GRRMF have a dot wherever the size table has a line. The GRMZF table has gaps (95 to 100, 125 to 130, 165 to 170, 195 to 200, 250 to 255): data/types.csv column A. The gaps suggest steps of 5 mm, but the page prints 1 mm."
+
+[[dimension]]
+id = 4
+item = "E, F, G, H are all measured from the left end face"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "730 front views"
+status = "labelled"
+note = "The four dimensions share the left extension line."
+
+[[dimension]]
+id = 5
+item = "Y from the upper edge, W from the lower edge to the dashed ledge"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "730 front view"
+status = "labelled"
+note = ""
+
+[[dimension]]
+id = 6
+item = "Counterbores d1, depth h, from the front face; the relief S from the back face"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "730 front view and side views"
+status = "labelled"
+note = "Both circles are solid in the front view. In the side view the wide part of the hole and the leg are at the side of the front face."
+
+[[dimension]]
+id = 7
+item = "S +0.05/+0.02"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "730 side views"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 8
+item = "Corner chamfer 4-C0.5 or less, drawn at its largest value; R0.3 or less, GRMZF R0.2 or less, left out"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "730 drawings"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 9
+item = "Part number form <type><B>-<T>-<S>-<A>-E<n>-F<n>[-G<n>[-H<n>]]"
+value = ""
+source = ["S1"]
+source_text = "printed example"
+page = "730 Part Number Example"
+status = "published"
+note = "Example GRRF20-20-5-175-E8.0-F95.0-G160.0."
+
+[[dimension]]
+id = 10
+item = "Material, surface treatment and hardness"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "730 type table"
+status = "published"
+note = "data/types.csv"

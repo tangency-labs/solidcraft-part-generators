@@ -1,0 +1,40 @@
+== BALTAN6-30
+PASS      closed bodies                                                 spec Head, Main  got Head, Main           [S1 2019 US p.1717]
+PASS      the body ends between l and the head                          spec       yes  got        yes           [S1 2019 US p.1717]
+GAP       length of the neck                                            spec not printed  got        1.5           [S1 2019 US p.1717] scaled from the drawing, approximate; never checked
+PASS      socket end face                                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.1717]
+PASS      end face of the threaded body                                 spec      25.5  got    25.5000  +-0.005  [S1 2019 US p.1717]
+PASS      M along Y                                                     spec         6  got     6.0000  +-0.005  [S1 2019 US p.1717]
+PASS      Main: centered along Y                                        spec         0  got     0.0000  +-0.005  [S1 2019 US p.1717]
+PASS      M along Z                                                     spec         6  got     6.0000  +-0.005  [S1 2019 US p.1717]
+PASS      Main: centered along Z                                        spec         0  got     0.0000  +-0.005  [S1 2019 US p.1717]
+PASS      socket end face: circles 6                                    spec       yes  got        yes           [S1 2019 US p.1717] measured [6.0] at x = 0
+PASS      l: end of the full thread diameter: circles 6                 spec       yes  got        yes           [S1 2019 US p.1717] measured [6.0] at x = 22.8
+PASS      Main: no circle at another station                            spec       yes  got        yes           [S1 2019 US p.1717] (x, diameter) []
+PASS      hex socket: flats                                             spec         6  got          6           [S1 2019 US p.1717]
+PASS      B, smallest across flats                                      spec         3  got     3.0000  +-0.005  [S1 2019 US p.1717]
+PASS      B, largest across flats                                       spec         3  got     3.0000  +-0.005  [S1 2019 US p.1717]
+PASS      l2 socket depth, from the end face opposite the clamping end  spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.1717]
+PASS      hex socket reaches from x = 0 to its floor                    spec       yes  got        yes           [S1 2019 US p.1717]
+PASS      the body tapers from M at l to a smaller end face             spec       yes  got        yes           [S1 2019 US p.1717]
+GAP       diameter of the neck and of the body's end face               spec not printed  got        2.3           [S1 2019 US p.1717] scaled from the drawing, approximate; never checked
+PASS      Main: volume                                                  spec     656.3  got   656.3158  +-0.0656316 [S1 2019 US p.1717] from the printed letters: no other material or cut
+PASS      the neck starts at the end face of the body                   spec      25.5  got    25.5000  +-0.005  [S1 2019 US p.1717]
+PASS      L: flat of the head                                           spec        30  got    30.0000  +-0.005  [S1 2019 US p.1717]
+PASS      d1 along Y                                                    spec         4  got     4.0000  +-0.005  [S1 2019 US p.1717]
+PASS      Head: centered along Y                                        spec         0  got     0.0000  +-0.005  [S1 2019 US p.1717]
+PASS      d1 along Z                                                    spec         4  got     4.0000  +-0.005  [S1 2019 US p.1717]
+PASS      Head: centered along Z                                        spec         0  got     0.0000  +-0.005  [S1 2019 US p.1717]
+PASS      h: rear face of the head                                      spec       yes  got        yes           [S1 2019 US p.1717] x = 27
+PASS      the head's flat looks to +X                                   spec       yes  got        yes           [S1 2019 US p.1717]
+PASS      neck at the threaded body: circles 2.3                        spec       yes  got        yes           [S1 2019 US p.1717] measured [2.3] at x = 25.5
+PASS      rear face of the head: circles 2.3, 4                         spec       yes  got        yes           [S1 2019 US p.1717] measured [2.3, 4.0] at x = 27
+PASS      end of the head's cylinder: circles 4                         spec       yes  got        yes           [S1 2019 US p.1717] measured [4.0] at x = 30
+PASS      Head: no circle at another station                            spec       yes  got        yes           [S1 2019 US p.1717] (x, diameter) []
+PASS      Head: volume                                                  spec     43.93  got    43.9312  +-0.00439312 [S1 2019 US p.1717] from the printed letters: no other material or cut
+GAP       the ball and the shank inside the body                        spec not printed  got          -           [S1 2019 US p.1717] drawn without a size, left out; never checked
+GAP       the loose polyacetal cap                                      spec not printed  got          -           [S1 2019 US p.1717] the diameter of its recess is not printed, left out; never checked
+GAP       thread pitch and helix, end chamfers of the thread            spec not printed  got          -           [S1 2019 US p.1717] the thread is a plain cylinder at M; never checked
+GAP       drill cone and corner rounds of the hex socket                spec not printed  got          -           [S1 2019 US p.1717] drawn without a size, left out; never checked
+GAP       number of holes, counted on the page                          spec         0  got          -           [S1 p.1717] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+31/31 passed, 7 declared gaps (GAP rows: shown, not counted)

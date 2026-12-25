@@ -1,0 +1,34 @@
+== RORLM50-25-L300
+PASS      closed bodies (pipe, two bearings, and the lining when there is one)  spec         3  got          3           [S1 2019 US p.1158-1159]
+PASS      pipe: first end face at x = 0                                         spec         0  got     0.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      pipe: L to the other end face                                         spec       300  got   300.0000  +-0.002  [S1 2019 US p.1158-1159] printed 0/-0.2 mm
+PASS      pipe: walls (d1, D1 and D)                                            spec         3  got          3           [S1 2019 US p.1158-1159]
+PASS      pipe: d1 inside of the pipe                                           spec        30  got    30.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      pipe: D1 seats of the bearings                                        spec        42  got    42.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      pipe: D outside of the pipe                                           spec        50  got    50.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      pipe: D1 opens in the end face at x = 0                               spec       yes  got        yes           [S1 2019 US p.1158-1159]
+PASS      pipe: seat B deep, to x = 9                                           spec       yes  got        yes           [S1 2019 US p.1158-1159]
+PASS      pipe: D1 opens in the end face at x = 300                             spec       yes  got        yes           [S1 2019 US p.1158-1159]
+PASS      pipe: seat B deep, to x = 291                                         spec       yes  got        yes           [S1 2019 US p.1158-1159]
+PASS      bearing at x = 0: one wall inside, one outside                        spec         2  got          2           [S1 2019 US p.1158-1159]
+PASS      bearing at x = 0: d bore                                              spec        25  got    25.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at x = 0: D1 in the pipe                                      spec        42  got    42.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at x = 0: starts at                                           spec         0  got     0.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at x = 0: ends at                                             spec         9  got     9.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at x = 0: sharp edges at x = 0                                spec       yes  got        yes           [S1 2019 US p.1158-1159] as drawn
+PASS      bearing at x = 0: sharp edges at x = 9                                spec       yes  got        yes           [S1 2019 US p.1158-1159] as drawn
+PASS      bearing at the far end: one wall inside, one outside                  spec         2  got          2           [S1 2019 US p.1158-1159]
+PASS      bearing at the far end: d bore                                        spec        25  got    25.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at the far end: D1 in the pipe                                spec        42  got    42.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at the far end: starts at                                     spec       291  got   291.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at the far end: ends at                                       spec       300  got   300.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at the far end: sharp edges at x = 291                        spec       yes  got        yes           [S1 2019 US p.1158-1159] as drawn
+PASS      bearing at the far end: sharp edges at x = 300                        spec       yes  got        yes           [S1 2019 US p.1158-1159] as drawn
+PASS      threads                                                               spec         0  got          0           [S1 2019 US p.1158-1159]
+GAP       roundness of d1                                                       spec         -  got          -           [S1 2019 US p.1158-1159] the page: the inside of the pipe is distorted to some extent; never checked
+GAP       tolerance of D                                                        spec         -  got          -           [S1 2019 US p.1158-1159] not printed; never checked
+GAP       rings, balls and shields of the bearings                              spec         -  got          -           [S1 2019 US p.1158-1159] drawn as one plain ring; never checked
+GAP       relief at the end faces                                               spec         -  got          -           [S1 2019 US p.1158-1159] no size printed, not drawn; never checked
+GAP       surface roughness 6.3                                                 spec         -  got          -           [S1 2019 US p.1158-1159] not geometry; never checked
+GAP       number of holes, counted on the page                                  spec         3  got          -           [S1 p.1158] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+26/26 passed, 6 declared gaps (GAP rows: shown, not counted)

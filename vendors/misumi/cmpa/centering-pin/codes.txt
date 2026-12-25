@@ -1,0 +1,47 @@
+# The ends of every size class.
+CMPA-D2.0-P3.0-L5.0-B1.0
+BCMPA-D2.0-P3.0-L10.0-B15.0
+SCMPA-D9.0-P10.0-L20.0-B20.0
+CMPA-D9.0-P10.1-L5.0-B1.5
+BCMPA-D24.0-P25.0-L20.0-B20.0
+SCMPA-D15.0-P25.1-L5.0-B2.0
+CMPA-D39.0-P40.0-L20.0-B20.0
+# The NTP tap at both ends of its printed D range, in every class it can stand in; short pins are tapped through.
+BCMPA-D6.0-P7.0-L5.0-B1.0-NTP
+SCMPA-D9.0-P10.0-L20.0-B10.0-NTP
+CMPA-D9.0-P10.1-L5.0-B4.0-NTP
+BCMPA-D10.0-P11.0-L8.0-B1.5-NTP
+SCMPA-D10.1-P11.1-L12.0-B1.5-NTP
+CMPA-D15.0-P16.0-L5.0-B5.0-NTP
+BCMPA-D15.1-P25.0-L20.0-B3.0-NTP
+SCMPA-D20.0-P21.0-L10.0-B5.0-NTP
+CMPA-D20.1-P21.1-L20.0-B20.0-NTP
+BCMPA-D24.0-P25.0-L5.0-B1.5-NTP
+SCMPA-D15.0-P25.1-L15.0-B2.0-NTP
+CMPA-D15.1-P30.0-L20.0-B2.0-NTP
+BCMPA-D20.0-P40.0-L6.0-B3.0-NTP
+SCMPA-D20.1-P25.1-L16.0-B4.0-NTP
+CMPA-D28.0-P29.0-L5.0-B20.0-NTP
+BCMPA-D28.1-P29.1-L20.0-B10.0-NTP
+SCMPA-D39.0-P40.0-L5.0-B2.0-NTP
+# The catalog's own part number examples (2019 US p.1634).
+CMPA-D5.0-P7.0-L9.0-B1.5
+CMPA-D6.0-P7.0-L9.0-B1.5-NTP
+# The preview.
+CMPA-D12.0-P20.0-L15.0-B6.0-NTP
+# Refused, with the reason both readers give.
+!CMPA-D5.0-P2.9-L9.0-B1.5  # CMPA-D5.0-P2.9-L9.0-B1.5: P 2.9 is not offered: 3.0 to 40.0 in 0.1 mm steps (2019 US catalog p.1634)
+!CMPA-D5.0-P40.1-L9.0-B1.5  # CMPA-D5.0-P40.1-L9.0-B1.5: P 40.1 is not offered: 3.0 to 40.0 in 0.1 mm steps (2019 US catalog p.1634)
+!CMPA-D6.1-P7.0-L9.0-B1.5  # CMPA-D6.1-P7.0-L9.0-B1.5: D 6.1 is not offered for P 7.0: 2.0 to 6.0 in 0.1 mm steps (2019 US catalog p.1634)
+!CMPA-D8.9-P12.0-L9.0-B1.5  # CMPA-D8.9-P12.0-L9.0-B1.5: D 8.9 is not offered for P 12.0: 9.0 to 11.0 in 0.1 mm steps (2019 US catalog p.1634)
+!CMPA-D14.9-P30.0-L9.0-B2.0  # CMPA-D14.9-P30.0-L9.0-B2.0: D 14.9 is not offered for P 30.0: 15.0 to 29.0 in 0.1 mm steps (2019 US catalog p.1634)
+!CMPA-D2.0-P4.0-L10.1-B1.5  # CMPA-D2.0-P4.0-L10.1-B1.5: L 10.1 is not offered for D 2.0: 5.0 to 10.0 in 0.1 mm steps (2019 US catalog p.1634)
+!CMPA-D5.0-P7.0-L4.9-B1.5  # CMPA-D5.0-P7.0-L4.9-B1.5: L 4.9 is not offered for D 5.0: 5.0 to 20.0 in 0.1 mm steps (2019 US catalog p.1634)
+!CMPA-D2.0-P3.0-L9.0-B15.1  # CMPA-D2.0-P3.0-L9.0-B15.1: B 15.1 is not offered for P 3.0: 1.0 to 15.0 in 0.1 mm steps (2019 US catalog p.1634)
+!CMPA-D10.0-P12.0-L9.0-B1.4  # CMPA-D10.0-P12.0-L9.0-B1.4: B 1.4 is not offered for P 12.0: 1.5 to 20.0 in 0.1 mm steps (2019 US catalog p.1634)
+!CMPA-D5.0-P7.0-L9.05-B1.5  # CMPA-D5.0-P7.0-L9.05-B1.5: L 9.05 is not offered for D 5.0: 5.0 to 20.0 in 0.1 mm steps (2019 US catalog p.1634)
+!CMPA-D5.9-P7.0-L9.0-B1.5-NTP  # CMPA-D5.9-P7.0-L9.0-B1.5-NTP: the NTP tap is printed for D 6.0 and more (2019 US catalog p.1634)
+!CMPA-D5.0-P7.0-L9.0  # CMPA-D5.0-P7.0-L9.0: not written as the catalog prints it, such as CMPA-D5.0-P7.0-L9.0-B1.5 or, tapped, CMPA-D6.0-P7.0-L9.0-B1.5-NTP (2019 US catalog p.1634)
+!CMPA-D5.0P7.0-L9.0-B1.5  # CMPA-D5.0P7.0-L9.0-B1.5: did you mean CMPA-D5.0-P7.0-L9.0-B1.5?
+!CMPA-P7.0-D5.0-L9.0-B1.5  # CMPA-P7.0-D5.0-L9.0-B1.5: not written as the catalog prints it, such as CMPA-D5.0-P7.0-L9.0-B1.5 or, tapped, CMPA-D6.0-P7.0-L9.0-B1.5-NTP (2019 US catalog p.1634)
+!CMPA-D6.0-P7.0-L9.0-B1.5-NTC  # CMPA-D6.0-P7.0-L9.0-B1.5-NTC: not written as the catalog prints it, such as CMPA-D5.0-P7.0-L9.0-B1.5 or, tapped, CMPA-D6.0-P7.0-L9.0-B1.5-NTP (2019 US catalog p.1634)

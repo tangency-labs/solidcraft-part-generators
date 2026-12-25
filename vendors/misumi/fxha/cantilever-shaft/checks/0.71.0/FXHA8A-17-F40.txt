@@ -1,0 +1,30 @@
+== FXHA8A-17-F40
+PASS      one closed body                                              spec         1  got          1           [S1 2019 US p.926]
+PASS      mount end (0, or -5 with the APC pilot)                      spec         0  got     0.0000  +-0.002  [S1 2019 US p.926] x = 0 is the collar face on the mount side
+PASS      end face (Y + F + n)                                         spec        60  got    60.0000  +-0.002  [S1 2019 US p.926]
+PASS      axis Y                                                       spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      axis Z                                                       spec         0  got    -0.0000  +-0.002  [recipe convention]
+PASS      bore: a bore smaller than M4                                 spec       yes  got        yes           [S1 2019 US p.926] the page prints no tap drill
+PASS      face at x = 0 looking -X                                     spec       182  got   182.0446  +-0.01   [S1 2019 US p.926] mm2
+PASS      the drilled hole ends M x 1.5 + a = 11 deep                  spec       yes  got        yes           [S1 2019 US p.926]
+PASS      face at x = 15 looking -X                                    spec     10.46  got    10.4644  +-0.01   [S1 2019 US p.926] mm2
+PASS      face at x = 17 looking +X                                    spec     150.8  got   150.7964  +-0.01   [S1 2019 US p.926] mm2
+PASS      face at x = 57 looking +X                                    spec     11.78  got    11.7810  +-0.01   [S1 2019 US p.926] mm2
+PASS      face at x = 57.9 looking -X                                  spec     11.78  got    11.7810  +-0.01   [S1 2019 US p.926] mm2
+PASS      face at x = 60 looking +X                                    spec     50.27  got    50.2655  +-0.01   [S1 2019 US p.926] mm2
+PASS      no other faces across the axis                               spec         7  got          7           [S1 2019 US p.926]
+PASS      wrench flats: sides                                          spec [(0.0, -1.0), (0.0, 1.0)]  got [(0.0, -1.0), (0.0, 1.0)]           [S1 2019 US p.926]
+PASS      W/2 flat (0.0, 1.0)                                          spec         7  got     7.0000  +-0.002  [S1 2019 US p.926]
+PASS      flat (0.0, 1.0) length x chord                               spec     116.2  got   116.1895  +-0.01   [S1 2019 US p.926] mm2
+PASS      W/2 flat (0.0, -1.0)                                         spec         7  got     7.0000  +-0.002  [S1 2019 US p.926]
+PASS      flat (0.0, -1.0) length x chord                              spec     116.2  got   116.1895  +-0.01   [S1 2019 US p.926] mm2
+PASS      volume                                                       spec      5318  got  5317.8172  +-0.00531782 [derived from the printed values] with the bores as read
+PASS      threads, and no other                                        spec         1  got          1           [S1 2019 US p.926]
+PASS      tapped hole M4 in the mount face                             spec         1  got          1           [S1 2019 US p.926]
+PASS      tapped hole M4 in the mount face: length                     spec         6  got     6.0000  +-0.01   [S1 2019 US p.926]
+GAP       D g6 limits                                                  spec -0.005 / -0.014  got          -           [S1 2019 US p.926] the model has the nominal diameter
+GAP       d limits                                                     spec +0.09 / +0  got          -           [S1 2019 US p.926] the model has the nominal diameter
+GAP       tap drill bores and their flat bottoms                       spec not printed  got          -           [S1 2019 US p.926] appearance, approximate; never checked
+GAP       thread helix, chamfers, reliefs, drill points, center holes  spec not printed  got          -           [S1 2019 US p.926] not modeled
+PASS      number of holes, counted on the page                         spec         1  got          1           [S1 p.926-927] one tapped hole M in the mount face, in all three shapes, blind or through by the two notes; the groove end is solid; the possible centering holes are not drawn
+24/24 passed, 4 declared gaps (GAP rows: shown, not counted)

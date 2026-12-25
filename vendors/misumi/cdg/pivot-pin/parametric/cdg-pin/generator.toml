@@ -1,0 +1,114 @@
+format = "solidcraft-generator/2"
+id = "cdg-pin"
+name = "MISUMI precision pivot pin, straight, retaining ring"
+license = "CC0-1.0"
+model = "cdg-pin.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CDG", "CDGH", "SCDG", "CCG", "CCGH", "PCCG", "PCCGH", "GCCG", "SCCG", "SCCGH", "GSCCGH"] }
+rest = { type = "text", min = 1, max = 48, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."2"]
+source = "S1"
+page = "2019 US p.939"
+status = "needs_review"
+note = "Printed diameter, grooves and their places; the end chamfer is printed as C0.5 or less and left out"
+
+[rows."3"]
+source = "S1"
+page = "2019 US p.939"
+status = "needs_review"
+note = "Printed diameter, grooves and their places; the end chamfer is printed as C0.5 or less and left out"
+
+[rows."4"]
+source = "S1"
+page = "2019 US p.939"
+status = "needs_review"
+note = "Printed diameter, grooves and their places; the end chamfer is printed as C0.5 or less and left out"
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.939"
+status = "needs_review"
+note = "Printed diameter, grooves and their places; the end chamfer is printed as C0.5 or less and left out"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.939"
+status = "needs_review"
+note = "Printed diameter, grooves and their places; the end chamfer is printed as C0.5 or less and left out"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.939"
+status = "needs_review"
+note = "Printed diameter, grooves and their places; the end chamfer is printed as C0.5 or less and left out"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.939"
+status = "needs_review"
+note = "Printed diameter, grooves and their places; the end chamfer is printed as C0.5 or less and left out"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.939"
+status = "needs_review"
+note = "Printed diameter, grooves and their places; the end chamfer is printed as C0.5 or less and left out"
+
+[rows."13"]
+source = "S1"
+page = "2019 US p.939"
+status = "needs_review"
+note = "Printed diameter, grooves and their places; the end chamfer is printed as C0.5 or less and left out"
+
+[rows."14"]
+source = "S1"
+page = "2019 US p.939"
+status = "needs_review"
+note = "Printed diameter, grooves and their places; the end chamfer is printed as C0.5 or less and left out"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.939"
+status = "needs_review"
+note = "Printed diameter, grooves and their places; the end chamfer is printed as C0.5 or less and left out"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.939"
+status = "needs_review"
+note = "Printed diameter, grooves and their places; the end chamfer is printed as C0.5 or less and left out"
+
+[rows."17"]
+source = "S1"
+page = "2019 US p.939"
+status = "needs_review"
+note = "Printed diameter, grooves and their places; the end chamfer is printed as C0.5 or less and left out"
+
+[rows."18"]
+source = "S1"
+page = "2019 US p.939"
+status = "needs_review"
+note = "Printed diameter, grooves and their places; the end chamfer is printed as C0.5 or less and left out"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.939"
+status = "needs_review"
+note = "Printed diameter, grooves and their places; the end chamfer is printed as C0.5 or less and left out"
+
+[rows."22"]
+source = "S1"
+page = "2019 US p.939"
+status = "needs_review"
+note = "Printed diameter, grooves and their places; the end chamfer is printed as C0.5 or less and left out"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.939"
+status = "needs_review"
+note = "Printed diameter, grooves and their places; the end chamfer is printed as C0.5 or less and left out"

@@ -1,0 +1,92 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = computed from printed values and the drawing; approximate = appearance.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "cae401ebf1d97bf600874c6ad3f2e4e85c92dc0c6bc54083b90da7f722955be9"
+catalogue = "MISUMI FA catalog 2019 US: Guides, Straight / L-Shaped Type; Guides, Height Adjusting / Pedestal / Angle Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1724.pdf"
+pages = "1724 and 1725 (one spread, one PDF page)"
+
+[[dimension]]
+id = 1
+item = "Straight type WGH, compact and standard: A, H, T, h, X, Y, d1, d2 and l"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1724 Straight Type table"
+status = "published"
+note = "data/straight.csv. T runs from the back face to the guiding face, Y from the back face to the hole axes, X from each end to a hole axis, h from the mounting face to the start of the slope (H-3 compact, H-5 standard; the column rise holds the 3 and the 5)."
+
+[[dimension]]
+id = 2
+item = "L-shaped type WGL, compact and standard: A, H, T, h, X, Y, d1, d2 and l"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1724 L-Shaped Type table"
+status = "published"
+note = "data/l-shaped.csv. A is the outer length of both legs, T the thickness of both, Y from a leg's outer face and X from its free end to the hole axis. The page's part number example WGLMC-15-8-10 has an A of 15, which the table does not list for any T; it is refused."
+
+[[dimension]]
+id = 3
+item = "Height adjusting type WGDL: A, H, T, B, W, F, X, d1, d2, l and b"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1725 Height Adjusting Type table"
+status = "published"
+note = "data/height-adjusting.csv. H is the shelf, B the top, b the start of the slope, W a wall from its outer face to the guiding face, T from the guiding face to the outer face of the shelf, F from the free end and X from the outer face of a wall to its hole axis."
+
+[[dimension]]
+id = 4
+item = "Pedestal type WGD: A, H, T, B, W, X, Y, d1, d2 and l"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1725 Pedestal Type table"
+status = "published"
+note = "data/pedestal.csv. H is the top of the foot, T from the guiding face to the end of the foot, W from the back face to the guiding face, Y from the back face and X from each end to a hole axis."
+
+[[dimension]]
+id = 5
+item = "Lead-in slope: 30 degrees from the guiding face; pedestal type: it starts at B-5"
+value = ""
+source = ["S1"]
+source_text = "printed on the drawings"
+page = "1724 and 1725 drawings"
+status = "labelled"
+note = "data/drawing.csv. On both guiding faces of the L-shaped and height adjusting types, on the one guiding face of the others."
+
+[[dimension]]
+id = 6
+item = "Types, materials, hardness and surface treatment, and which T a compact or standard type is offered in"
+value = ""
+source = ["S1"]
+source_text = "printed tables"
+page = "1724 and 1725 type tables beside the drawings; T by type on 1724"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 7
+item = "Part number form <type>-<A>-<H>-<T>"
+value = ""
+source = ["S1"]
+source_text = "printed examples"
+page = "1724 and 1725 Part Number examples (WGHJ-40-10-20, WGDLJ-20-10-3, WGDM-30-10-10)"
+status = "published"
+note = "The catalog reader."
+
+[[dimension]]
+id = 8
+item = "Angle type WGN: not made"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing"
+page = "1725 Angle Type"
+status = "published"
+note = "data/not-made.csv. T is dimensioned at the foot only. The upright has no thickness on the page, and the side view and the plan view draw it with two different thicknesses."

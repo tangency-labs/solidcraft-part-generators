@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "rng-guide"
+name = "MISUMI return guides (RNG)"
+license = "CC0-1.0"
+model = "rng-guide.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["RNG"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."3"]
+source = "S1"
+page = "2019 US p.1522"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."4"]
+source = "S1"
+page = "2019 US p.1522"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.1522"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"

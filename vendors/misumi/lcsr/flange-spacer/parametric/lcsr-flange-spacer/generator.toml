@@ -1,0 +1,179 @@
+format = "solidcraft-generator/2"
+id = "lcsr-flange-spacer"
+name = "MISUMI LCSR, LCSS and LCSC height adjusting spacers"
+license = "CC0-1.0"
+model = "lcsr-flange-spacer.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["LCSR", "LCSS", "LCSC"] }
+nominal = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+t_code = { type = "text", min = 1, max = 4, escape = "[0-9.]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{nominal}\-{t_code}'
+
+[[template]]    # the hyphen or the thickness is missing: refused, with the codes it stands for
+pattern = '{part_type}{joined}'
+
+[rows."round-6"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."round-8"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."round-10"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."round-12"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."round-13"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."round-16"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."round-20"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."round-25"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."round-30"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."square-6"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."square-8"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."square-10"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."square-12"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."square-13"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."square-16"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."square-20"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."square-25"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."square-30"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."compact-6"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."compact-8"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."compact-10"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."compact-12"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."compact-13"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."compact-16"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."compact-20"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."compact-25"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"
+
+[rows."compact-30"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D, d, H, P.C.D., W, F and A; T comes from the code"

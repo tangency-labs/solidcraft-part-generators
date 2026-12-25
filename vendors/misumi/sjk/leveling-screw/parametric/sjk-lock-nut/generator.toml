@@ -1,0 +1,55 @@
+format = "solidcraft-generator/2"
+id = "sjk-lock-nut"
+name = "MISUMI LVN lock nuts"
+license = "CC0-1.0"
+model = "sjk-lock-nut.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["LVN", "LVNM", "LVNS", "LNV", "LNVM"] }
+size_code = { type = "text", min = 1, max = 8, escape = "[0-9]" }
+length_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+
+[[template]]
+pattern = '{part_type}{size_code}[\-{length_code}]'
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.1715"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.1715"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.1715"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.1715"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.1715"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"
+
+[rows."24"]
+source = "S1"
+page = "2019 US p.1715"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.1715"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"

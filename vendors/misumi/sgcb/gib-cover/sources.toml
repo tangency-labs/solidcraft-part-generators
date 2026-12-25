@@ -1,0 +1,69 @@
+[meta]
+clean_room = "Public 2019 US catalog spread only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "fc2488a3defb52979917e4b1f01b697fdbf34c98905a85bdbe12df2304a6c761"
+catalogue = "MISUMI FA catalog 2019 US: Gib Covers"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0736.pdf"
+pages = "736 (left page of the PDF) and 737 (right page); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "B, the A selections of each B, T 5, 9 and 12 for every size, X, Y and N"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "737 table Gib Covers"
+status = "published"
+note = "data/sizes.csv; T is one cell merged over the whole table, N 5.5 one cell for B 50 and 60."
+
+[[dimension]]
+id = 2
+item = "A, B, T, X at both ends, Y between the hole rows, 4-N through"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "737 drawing SGCB"
+status = "labelled"
+note = "The front view shows the four holes as plain circles, the side view as pairs of dashed lines through T."
+
+[[dimension]]
+id = 3
+item = "ZC: four counterbored holes d1, d2, h; not applicable to T 5"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "737 Part Number Alterations, Mounting Hole"
+status = "published"
+note = "data/sizes.csv columns zc_d1, zc_d2, zc_h and data/drawing.csv. Both circles are drawn solid in the front view, so the counterbores are open to the face you look at."
+
+[[dimension]]
+id = 4
+item = "Corner chamfer 4-C0.5 or less, drawn at its largest value"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "737 drawing SGCB"
+status = "labelled"
+note = "data/drawing.csv; at the four corners of the front view."
+
+[[dimension]]
+id = 5
+item = "Part number form SGCB<B>-<A>-<T>, with -ZC"
+value = ""
+source = ["S1"]
+source_text = "printed example"
+page = "737 Part Number Example and Part Number Alterations"
+status = "published"
+note = "Examples SGCB40-50-5 and SGCB50-60-9-ZC."
+
+[[dimension]]
+id = 6
+item = "Material, surface treatment and hardness"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "737 beside the drawing"
+status = "published"
+note = "data/types.csv"

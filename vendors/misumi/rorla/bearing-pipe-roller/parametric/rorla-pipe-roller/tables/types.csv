@@ -1,0 +1,11 @@
+key,prefix,column,lined,sizes,core,surface,hardness,page
+RORLA,A,aluminum,no,20|30|40|50|60|80,aluminum alloy,clear anodize,none printed,1158-1159
+RORLAK,U,aluminum,yes,20|30|40|50|60|80,aluminum alloy,"urethane lining, natural color",Shore A95,1158-1159
+RORLAU,U,aluminum,yes,20|30|40|50|60|80,aluminum alloy,"urethane lining, natural color",Shore A90,1158-1159
+RORLAG,U,aluminum,yes,20|30|40|50|60|80,aluminum alloy,"urethane lining, natural color",Shore A70,1158-1159
+RORLAH,U,aluminum,yes,none,aluminum alloy,"urethane lining, natural color",Shore A50,1158-1159
+RORLM,M,steel,no,20|30|35|40|50,steel,electroless nickel plating,none printed,1158-1159
+RORLS,S,stainless,no,20|30|35|40|50,304 stainless steel,none printed,none printed,1158-1159
+RORLSU,V,stainless,yes,20|30|40|50,304 stainless steel,"urethane lining, natural color",Shore A90,1158-1159
+RORLSG,V,stainless,yes,20|30|40|50,304 stainless steel,"urethane lining, natural color",Shore A70,1158-1159
+RORLSH,V,stainless,yes,20|30|40|50,304 stainless steel,"urethane lining, natural color",Shore A50,1158-1159

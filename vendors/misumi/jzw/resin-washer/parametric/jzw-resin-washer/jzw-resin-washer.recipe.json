@@ -1,0 +1,17 @@
+{"commands": [
+{"command": "parameters.add", "params": {"name": "size_code", "expression": "10", "unit": "text", "comment": "Printed No. as written in the code"}},
+{"command": "parameters.add", "params": {"name": "thickness", "expression": "2", "unit": "mm", "comment": "Printed T; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "hole_d", "expression": "10.5", "unit": "mm", "comment": "Printed d: hole; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "outer_d", "expression": "24", "unit": "mm", "comment": "Printed D: outside diameter; see sources.toml"}},
+{"command": "component.create", "params": {"name": "Resin washer"}},
+{"command": "solid.cylinder", "params": {"name": "WasherDisc", "diameter": "outer_d", "height": "thickness", "axis": "X", "base": [0, 0, 0], "operation": "new", "body_name": "Washer"}},
+{"command": "solid.cylinder", "params": {"name": "WasherHole", "diameter": "hole_d", "height": "thickness+2", "axis": "X", "base": [-1, 0, 0], "operation": "cut", "targets": ["Washer"]}},
+{"command": "config.configure", "params": {"params": ["size_code", "thickness", "hole_d", "outer_d"], "features": []}},
+{"command": "config.row", "params": {"name": "8", "values": {"param:thickness": "1.5", "param:hole_d": "8.5", "param:outer_d": "17"}}},
+{"command": "config.row", "params": {"name": "10", "values": {"param:thickness": "2", "param:hole_d": "10.5", "param:outer_d": "24"}}},
+{"command": "config.row", "params": {"name": "12", "values": {"param:thickness": "2", "param:hole_d": "12.5", "param:outer_d": "28"}}},
+{"command": "config.row", "params": {"name": "17", "values": {"param:thickness": "2", "param:hole_d": "17", "param:outer_d": "30"}}},
+{"command": "config.row", "params": {"name": "21", "values": {"param:thickness": "2", "param:hole_d": "21", "param:outer_d": "37"}}},
+{"command": "config.row", "params": {"name": "23", "values": {"param:thickness": "2", "param:hole_d": "23", "param:outer_d": "39"}}},
+{"command": "config.activate", "params": {"row": "10"}}
+]}

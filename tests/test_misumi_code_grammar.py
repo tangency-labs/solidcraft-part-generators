@@ -99,6 +99,9 @@ class Grammar(unittest.TestCase):
                 ('misumi.sfrhp.stepped-rotary-shaft', 'SFRHP25-200F25-P15', 'SFRHP25-200-F25-P15'),
 
                 ('misumi.hnfjn.compact-mounts', 'HFDANK6SET', 'HFDANK6-SET'),
+                ('misumi.anb.stopper-screw', 'ANB840', 'ANB8-40'),
+                ('misumi.sjk.leveling-screw', 'LVW1220', 'LVW12-20'),
+                ('misumi.sjk.leveling-screw', 'SJKS24-10NR', 'SJKS24-10-NR'),
                 ('misumi.afbd.idler', 'AFBD920', 'AFBD9-20'),
                 ('misumi.afbd.idler', 'AFDF11.525', 'AFDF11.5-25'),
                 ('misumi.afbd.idler', 'AFDF2640W', 'AFDF26-40W'),
@@ -124,10 +127,15 @@ class Grammar(unittest.TestCase):
                 ('misumi.shsp.bottom-mount-support', 'SHSPB1025', 'SHSPB10-25'),
                 ('misumi.shsp.bottom-mount-support', 'SHSWB20HC41.5', 'SHSWB20-HC41.5'),
 
+                ('misumi.dnr.din-rail', 'ETB64', 'ETB6-4'),
+                ('misumi.dnr.din-rail', 'SERCC200', 'SERCC-200'),
+
                 ('misumi.hinge.leaf-hinge', 'HHPNLK845', 'HHPNLK8-45'),
                 ('misumi.hinge.leaf-hinge', 'HHPNRK8-S', 'HHPNRK-S8'),
 
                 ('misumi.nhxc.countersunk-magnet', 'NHXCC83', 'NHXCC8-3'),
+                ('misumi.kncl.metal-collar', 'NCLB35-10', 'NCLB3-5-10'),
+                ('misumi.kncl.metal-collar', 'NCLCH6-12-25.5', 'NCLCH-V6-D12-L25.5'),
 
                 ('misumi.mts.lead-screw', 'MTSRK16456-F37-R10-T20-Q12-S10-E9', 'MTSRK16-456-F37-R10-T20-Q12-S10-E9'),
                 ('misumi.mts.lead-screw', 'MTSWKA16-456-F37-R10-T20-Q12-S10E9-X150', 'MTSWKA16-456-F37-R10-T20-Q12-S10-E9-X150'),

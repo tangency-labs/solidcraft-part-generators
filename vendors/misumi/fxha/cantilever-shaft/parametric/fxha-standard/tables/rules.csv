@@ -1,0 +1,7 @@
+key,value
+thread_factor,1.5
+flats_from,17
+flats_length,15
+step_collar,5
+apc_length,5
+apc_chamfer,0.5

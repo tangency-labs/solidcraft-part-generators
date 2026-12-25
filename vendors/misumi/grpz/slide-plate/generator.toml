@@ -1,0 +1,41 @@
+id = "misumi.grpz.slide-plate"
+name = "MISUMI configurable oil free slide plates (GRPZ)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "GRPZ4H-150-100-10-Z6"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Slide plate", "Oil free slide plate", "Configurable slide plate", "GRPZ2H", "GRPZ3H", "GRPZ2HA", "GRPZ2HB", "GRPZ4H", "GRPZ6H"]
+keywords = ["slide plate", "oil free plate", "wear plate", "bronze plate", "configurable plate"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "grpz-slide-plate"
+generator  = "grpz-slide-plate"
+pattern    = '^(?P<type>GRPZ(?:2H[AB]?|[346]H))-(?P<rest>\d{2,3}-\d{2,3}-(?:5|10)-(?:P[56]|Z[68]))$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["GRPZ4H-150-100-10-Z6", "GRPZ2HA-80-60-10-P6", "GRPZ2H-50-28-5-P5"]
+negative_examples = ["GRPZ4H-150-100-10", "GRPZ-150-100-10-Z6"]
+
+[inputs]
+part_type = { choices = ["GRPZ2H", "GRPZ3H", "GRPZ2HA", "GRPZ2HB", "GRPZ4H", "GRPZ6H"] }
+length = { min = 50, max = 200 }
+width = { min = 28, max = 120 }
+thickness = { choices = ["5", "10"] }
+
+[guarantee]
+not_guaranteed = [
+  "The edges around the two faces, printed C1 and C0.5, are drawn sharp: the page does not say clearly which face has which. The four corners C1 of the front view are drawn and checked.",
+  "GRPZ2HA and GRPZ2HB with B over 80 and GRPZ6H with B over 120 are refused: the page prints the row distance for them with a condition that contradicts itself (60 for B <= 81 beside 30 for B <= 80, and 100 for B <= 121 beside 80 for B <= 120).",
+  "The page prints the distances between the holes, not to the ends. The columns are centered in A and two rows in B, as drawn. The single row of 2H and 3H at B/2 is printed.",
+  "The plugs of solid lubricant are drawn on the page without sizes or places, so they are left out. The included screws are not part of the model.",
+  "Tolerances (T +/-0.025, X and Y +/-0.2), surface roughness and material are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."
+]

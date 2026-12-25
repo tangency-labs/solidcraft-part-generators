@@ -1,0 +1,7 @@
+key,value,meaning,source,page,status
+leg,20.0,HS types: height of the base; VS types: thickness of the upright leg,S1;S2;S3,1895-1898,labelled
+hole_line,10.0,"middle of that 20.0 leg: A less 60 to A less 50 (HS), B less 30 to B less 20 (VS)",S1;S2;S3,1895-1898,labelled
+selection,15.00,first dowel hole of the upright leg to its selection hole,S1;S2;S3,1895-1898,labelled
+dowel_2,30.000,first dowel hole of the upright leg to its second dowel hole,S1;S2;S3,1895-1898,labelled
+selection_2,45.00,first dowel hole of the upright leg to its second selection hole (four holes),S2;S3,1897-1898,labelled
+chamfer,1.5,at 45 degrees on the outer lower corner,S1;S2;S3,1895-1898,labelled

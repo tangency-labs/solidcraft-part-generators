@@ -1,0 +1,9 @@
+key,rest,nut,material,surface,loads
+PXSAN,0,0,1213 carbon steel,black oxide,load
+PXSAS,0,0,303 stainless steel,none printed,load
+PXSKN,0,1,1213 carbon steel,black oxide,load
+PXSKS,0,1,303 stainless steel,none printed,load
+PXRAN,1,0,1213 carbon steel,black oxide,load
+PXRAS,1,0,303 stainless steel,none printed,load
+PXRKN,1,1,1213 carbon steel,black oxide,load
+PXRKS,1,1,303 stainless steel,none printed,load

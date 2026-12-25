@@ -1,0 +1,6 @@
+key,value,meaning,source,page,status
+end_wall,6,A is at least L plus the hole plus this,S1,1449,published
+between,3,hole to hole along the belt is at least the hole plus this,S1,1449,published
+side_wall,4,B is at least P plus the hole plus this,S1,1449,published
+tooth_gap,1,P is at least W plus the hole plus this,S1,1449,published
+P_step,0.5,increment of P,S1,1449,published

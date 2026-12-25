@@ -1,0 +1,50 @@
+[[rows]]
+designs = ["wgh-straight"]
+data = "straight.csv"
+key = "{key}"
+[rows.values]
+slope_h = 'rise'
+hole_x = 'X'
+hole_y = 'Y'
+cbore_d = 'd1'
+hole_d = 'd2'
+cbore_l = 'l'
+
+[[rows]]
+designs = ["wgh-l-shaped"]
+data = "l-shaped.csv"
+key = "{key}"
+[rows.values]
+slope_h = 'rise'
+hole_x = 'X'
+hole_y = 'Y'
+cbore_d = 'd1'
+hole_d = 'd2'
+cbore_l = 'l'
+
+[[rows]]
+designs = ["wgh-height-adjusting"]
+data = "height-adjusting.csv"
+key = "{key}"
+[rows.values]
+top_b = 'B'
+wall_w = 'W'
+slope_from = 'b'
+hole_f = 'F'
+hole_x = 'X'
+cbore_d = 'd1'
+hole_d = 'd2'
+cbore_l = 'l'
+
+[[rows]]
+designs = ["wgh-pedestal"]
+data = "pedestal.csv"
+key = "{key}"
+[rows.values]
+top_b = 'B'
+wall_w = 'W'
+hole_x = 'X'
+hole_y = 'Y'
+cbore_d = 'd1'
+hole_d = 'd2'
+cbore_l = 'l'

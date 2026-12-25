@@ -1,0 +1,102 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository. No _001, _002 or _003 edition of this file is published."
+
+[[source]]
+id = "S1"
+sha256 = "03ebe904b507f7aa1c631b6848afce88dc6526fc41ec8eb12f82afc781e29719"
+catalogue = "MISUMI FA catalog 2019 US: Cantilever Shafts (Threaded with Retaining Ring Groove), standard, stepped and hex"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0914.pdf"
+pages = "914 (left page of the PDF) and 915 (right page)"
+
+[[dimension]]
+id = 1
+item = "Standard: D with its g6 limits, M, d with its limits, m, n, H, W, the Y and F and N ranges by No."
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "914 upper table"
+status = "published"
+note = "data/standard.csv; merged cells read by their borders."
+
+[[dimension]]
+id = 2
+item = "Stepped: D with its g6 limits, M, d with its limits, m, n, V, H, W, the Y and F ranges by No."
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "914 lower table"
+status = "published"
+note = "data/stepped.csv."
+
+[[dimension]]
+id = 3
+item = "Hex: D with its g6 limits, M, d with its limits, m, n, B, (C), the Y and F and N ranges by No."
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "915 table"
+status = "published"
+note = "data/hex.csv. (C) is a reference value."
+
+[[dimension]]
+id = 4
+item = "Types: material, surface treatment, fixed or configurable thread length"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "914 and 915 type tables"
+status = "published"
+note = "data/types.csv."
+
+[[dimension]]
+id = 5
+item = "Mount thread: M x 1.5, or N, from the thread end face to the collar face, the undercut inside it"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "914 and 915 drawings"
+status = "published"
+note = "data/rules.csv thread_factor."
+
+[[dimension]]
+id = 6
+item = "Thread undercut g, r, f by thread size"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "915 table"
+status = "published"
+note = "data/undercut.csv. The model takes the middle of each g and f range."
+
+[[dimension]]
+id = 7
+item = "Lengths: Y from the mount-side collar face to the shoulder, F from the shoulder to the near wall of the groove, m the groove width, n from the near wall of the groove to the end face"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "914 and 915 drawings"
+status = "published"
+note = "F and n share the extension line at the groove wall on the collar side."
+
+[[dimension]]
+id = 8
+item = "Wrench flats: over the collar, 15 long from the mount-side face when Y is 17 or more; stepped: 5 long H collar, the flats reach the V boss when W is less than V"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "914 drawings and footnote"
+status = "published"
+note = "data/rules.csv flats_from, flats_length, step_collar."
+
+[[dimension]]
+id = 9
+item = "WSC: four wrench flats, standard and stepped; YKC: Y tolerance only"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "915 alteration table"
+status = "published"
+note = "The figure shows W in both directions."

@@ -1,0 +1,102 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = computed from printed values and the drawing; approximate = appearance.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "bbf3f98cd49d1ecd33eeaae4b20520b0ddb527c7813caa3e46955829b8e9ead7"
+catalogue = "MISUMI FA catalog 2019 US: Clamping Screws Ball / Angle Type; Clamping Screws / Long-Lock Screws Non-Reverse / Serrations"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1716.pdf"
+pages = "1716 and 1717 (one spread, one PDF page)"
+
+[[dimension]]
+id = 1
+item = "Ball type RSM, RSU: L, ball diameter d1, hex socket B, socket depth l and protrusion S for M3 to M16"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1716 Ball Type table"
+status = "published"
+note = "data/ball.csv. On the drawing L runs from the socket end face to the top of the ball, S from the end face of the threaded body to the top of the ball, l from the socket end face to the end of the full hexagon."
+
+[[dimension]]
+id = 2
+item = "Angle type FSM, FSU: L, d2, B, l and S1 for M4 to M16; FSU not in M16"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1716 Angle Type table and its Available Types columns"
+status = "published"
+note = "data/flat.csv, group angle. L and S1 end at the flat of the ball; d2 is the diameter of that flat."
+
+[[dimension]]
+id = 3
+item = "Non-reverse type FSMB, FSUB and serration type FSMG, FSUG: L, d2, B, l and S2 for M6 to M16"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1717 upper table"
+status = "published"
+note = "data/flat.csv, group limited. Non-reverse: L and S2 end at the flat. Serration: their extension line ends at the tooth roots, the teeth stand beyond it."
+
+[[dimension]]
+id = 4
+item = "Socket depth l of the lengths marked with an asterisk: 2.5, 3.5, 3 and 3 mm for M8, M10, M12 and M16"
+value = ""
+source = ["S1"]
+source_text = "printed table and its note"
+page = "1716 and 1717, the values in parentheses and the note under each table"
+status = "published"
+note = "The rows whose key ends in -short."
+
+[[dimension]]
+id = 5
+item = "Long-lock screws BALTAR, SALTAR: L, B, d, SR, (F), l and l2 for M6, M8 and M10"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1717 lower table, Available Types columns"
+status = "published"
+note = "data/long-lock.csv. l ends where the full thread diameter ends, (F) starts at the end face of the body; between the two the body tapers. (F) is a reference dimension."
+
+[[dimension]]
+id = 6
+item = "Long-lock screw BALTAN: L, B, d1, h, l, l2 and the cap D and S for M6, M8 and M10"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1717 lower table, Available Types columns"
+status = "published"
+note = "data/long-lock-flat.csv. h runs from the rear face of the head to its flat, where L ends. The cap is a separate part that comes with the screw; its recess is printed 3 mm deep without a diameter, so it is not modeled."
+
+[[dimension]]
+id = 7
+item = "Types, materials, surface treatments and hardness"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1716 and 1717 type tables beside the drawings"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 8
+item = "Part number form <type><M>-<L>"
+value = ""
+source = ["S1"]
+source_text = "printed examples"
+page = "1716 and 1717 Part Number Examples (RSM4-10.5, FSMB6-16, BALTAR6-30)"
+status = "published"
+note = "The catalog reader."
+
+[[dimension]]
+id = 9
+item = "Long-lock screws: neck diameter, head length (SR head) and neck length (flat head)"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "1717 SR Shape and Flat Shape drawings"
+status = "derived"
+note = "data/scaled.csv from data/figure.csv: against every printed length of the same figure in that direction, the smallest result, rounded down to 0.1 mm. Not printed; appearance, approximate."

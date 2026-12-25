@@ -1,0 +1,8 @@
+key,value,meaning,source,page,status
+thick,5,plate thickness 5 +/-0.025,S1,735,labelled
+d,10,through hole,S1,735,labelled
+d1,18,90 degree countersink where it meets the top face,S1,735,labelled
+land,1,length of the through hole below the countersink,S1,735,labelled
+end,15,"end face to the first hole, printed for three columns",S1,735,labelled
+edge_r,1,R1 (Circumference): the four edges of the face with the screw heads,S1,735,labelled
+edge_c,0.5,C0.5 (Circumference): the four edges of the other face,S1,735,labelled

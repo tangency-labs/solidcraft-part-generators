@@ -1,0 +1,64 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "42d2e065ada9df6a5941a41e8172bc0ae7a7fb66"
+sources_hash = "sha256:a4d8f8ba34e50aad8698073419adb42eca8d0f62b5d16b020c3f01476e410f62"
+method = "Independent second reading. The cited PDF was downloaded (its sha256 equals the pinned one), pp.922 and 923 were rendered large, and the drawings, the merged cells, the feature each extension line ends at and the number of holes were read before data, recipe, reader and checker were opened. The size tables and Table 1 were then transcribed again from the page and compared with data/ by script (990 cells, 0 differences), the type table by eye, and every recipe row with data/ by a second script (288 values, 0 differences). Recipe features, code reader and checker were read as text. Not done: no build in SolidCraft, no test, lint or spec check was run, and the preview picture was not used."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "922 upper table: all 20 rows agree: Y 2-60 to No. 18, 4-60 from No. 20; F 5-100 to No. 10A, 10-120 above; G to 10, 15 (No. 12 to 16) and 20; N 12-24 to No. 18, 20-40 above. The only dashes are SFXNCB as No. 6A, 8A and 10A."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "922 lower table: all 20 rows agree, V, H and W in the printed order V, H, W; Y 7-60 in one cell, F 10-100 from No. 12, no N column. The only dashes are SFXDB as No. 6A, 8A and 10A. W is less than V in No. 10A to 16, 18 and 22 to 30A."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "923 table: all 17 rows agree: F to 150, B 17 for No. 13 and 15, 19 for No. 16 and 17, 24 for No. 18 to 22A. Each (C) is the across-corners size of a regular hexagon of the printed B, to 0.1. The page gives no availability columns for this shape."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "922 and 923: 12 types with material and surface treatment; only FXNCB, PFXNCB and SFXNCB have the configurable thread length."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "922 and 923: M x 1.5, or N, runs from the thread end face to the end of the full thread, G from there to the mount-side collar face; the small relief drawn at the collar is inside G. Recipe: pilot from -(G + thread length) to 0, thread from its outer end over the thread length only."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "922 and 923: Y mount-side collar face to shoulder, F shoulder to the free end face. MA x 2 runs from the free end face to the end of the full thread; the drill hole goes a little deeper with a cone and has no size. Recipe: bore and thread from y_len+f_len inward, 2 x MA long. The mount thread is an outside thread on the left, the tapped hole opens on the right, as drawn."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "922 and 923: the same nine values in all three Table 1; the reader compares Y + F with them."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "922: 15 from the mount-side collar face when Y is 17 or more; the H collar of the stepped type is 5 long on the mount side, V after it. The flats of a stepped shaft with W less than V are dimensioned only from Y 17; for Y 7 to 16 the design runs them over the whole Y, which is not printed and is not named under not_guaranteed."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "923: WSC adds a second pair of flats at the same W, standard and stepped only; YKC changes the Y tolerance to +/-0.05, all types. (YKC / WSC) is printed with one example of one code; the generator also takes both together, which the page neither shows nor excludes. The table is on 923, but refusals of the standard and stepped types about it name only p.922."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Tap drill size is not printed, so approximate is right. The nine bores of the recipe are 2.5, 3.3, 4.2, 5, 6.8, 8.5, 10.2, 14 and 17.5 with flat bottoms; both facts are named under not_guaranteed."
+
+[[holes]]
+codes = '.+'
+holes = 1
+source = "S1"
+page = "922-923"
+note = "one blind tapped hole MA in the free end face, in all three shapes; the thread at the mount end is an outside thread; the possible centering holes are mentioned in a note and not drawn"

@@ -1,0 +1,95 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "6f73463fce9f14ce7df7746ccab1a46539212698"
+sources_hash = "sha256:c99a41d6f080d01c9001bc6392eab29abb59cb6fe483ca0c011a0de90a7d1b06"
+method = "The cited PDF was fetched again (its sha256 equals the one in sources.toml), rendered large and read first; the feature at the end of every letter's extension lines, the tables and the hole counts were noted before the generator was opened. A script then compared that reading with data/, and the recipe features, its configuration rows, the code reader, the row map and the checker's parser were read in words. Remarks: the Y column is one cell for 4H and 6H, so 6H with B 100 gets 60 by the printed conditions; the page does not repeat it for 6H. The refusal of 2HA and 2HB over B 80 is careful: for the same widths 4H prints 60 (B up to 100) without a contradiction. The edge chamfers C1 and C0.5 are printed sizes that the part leaves out, because the page does not tell which of them belongs to the face with the screw heads. Not checked: no SolidCraft build, no spec check, no other repository check was run for this review, so whether SolidCraft lists the same number of holes is open; no person has read it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "734: all A ranges and X agree; 65 x 2 and 80 x 2 are two equal pitches, as the 3H and 6H views show."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "734: B 28-80 is one cell for 2H and 3H, 50-100 for 2HA and 2HB, 50-100 for 4H, 100-150 for 6H. T 5 takes P5, or P6 with 3H and 6H; T 10 takes P6 or Z6, and P6 or Z8 with 3H and 6H."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "734: 30, 60, 80 and 100 stand with the conditions named in the note. The last condition of both cells contradicts the line above it; the widths that hang on it are refused and named, the others agree."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "734: the first note below the drawings."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "734: P5, P6, Z6 and Z8 agree. In both details d1 ends at the wide mouth in the upper face, d at the straight bore, h at the upper face and at the counterbore floor or the end of the cone."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "734: 2HA lower left and upper right, 2HB upper left and lower right. The recipe's places A1 with B2 and B1 with A2 are the same corners."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "734: two solid circles at every hole of all six front views; the recipe cuts the wide part from the face looked at. h 3.5 in T 5 and 5.5 in T 10 leave a straight bore below."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "734: 4-C1 with the leader at the lower right corner of each front view; the recipe cuts all four corners with legs of 1."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "734: C1 at the left face of the side view (1.6), C0.5 at the right face (6.3). The front views do not show which face that is. Left out and named, with both sizes."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "734: B/2 is printed for the single row; no end distance for the columns and none for the two rows. Drawn in the middle, named."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "734: GRPZ4H-150-100-10-Z6."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "734: CAC304, special solid lubricant embedded. The screws are accessories and are named as not part of the model."
+
+[[holes]]
+codes = 'GRPZ2H[AB]?-.+'
+holes = 2
+source = "S1"
+page = "734"
+note = "2 holes, counterbored or countersunk; the filled lubricant places have no number and are not counted"
+
+[[holes]]
+codes = 'GRPZ3H-.+'
+holes = 3
+source = "S1"
+page = "734"
+note = "3 holes, counterbored or countersunk; the filled lubricant places have no number and are not counted"
+
+[[holes]]
+codes = 'GRPZ4H-.+'
+holes = 4
+source = "S1"
+page = "734"
+note = "4 holes, counterbored or countersunk; the filled lubricant places have no number and are not counted"
+
+[[holes]]
+codes = 'GRPZ6H-.+'
+holes = 6
+source = "S1"
+page = "734"
+note = "6 holes in 2 rows of 3, counterbored or countersunk; the filled lubricant places have no number and are not counted"

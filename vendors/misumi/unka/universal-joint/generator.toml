@@ -1,6 +1,6 @@
 id = "misumi.unka.universal-joint"
 name = "MISUMI universal joints, single and double (UNKA, UNKW)"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "UNKA16"

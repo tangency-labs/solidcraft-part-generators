@@ -1,0 +1,69 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "ff4dd4c12e3bfbab2c3ccb5a57572998c59b5961"
+sources_hash = "sha256:3e5ea0a7dbce81b9cb448b27632ee7c1373afd19d506e6d970a5f414d1271f83"
+method = "Independent second reading. The cited PDF was downloaded (its sha256 equals the pinned one), pp.928 and 929 were rendered large, and the values, the merged cells and the feature each extension line ends at were written down before data, recipe, reader and checker were opened. Then a script compared 625 cells of the size tables with that transcription (0 differences), and a second script compared the design tables and every recipe row with data/. Recipe features, code reader and checker were read as text. Not done: no build in SolidCraft, no test, lint or spec check was run, no later edition of the page was looked for, and the preview picture was not used. One error outside the dimension rows: generator.toml line 58 (not_guaranteed) says the page mentions possible center holes; pp.928 and 929 print no such note (914 to 919, 926 and 927 do)."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "928 upper table: all 20 rows agree: Y 2-60 and 4-75, F 5-100 and 10-150; M 20 M12, 20A M8, 22 M16, 22A M12, 25 M16, 25A M12, 30 M20, 30A M16; MA by painted cells."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "928 lower table: all 20 rows agree: Y 7-60 in both cells, F to 100; M 22 M12 and 22A M8, unlike the upper table; No. 22 and 22A have MA 6 8 10 12."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "929: all 15 rows agree; no 20A or 22A; Y 4-60 from No. 20, F to 150."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "928 and 929: ten types with material and surface; PHFXHB is 4137 with electroless nickel."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "928 and 929: M x 1.5 from the mount face to the end of the full thread; the drill hole is drawn deeper and has no size. The shorter pilot hole is named under not_guaranteed."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "928 and 929: t runs from the mount face to the inner end of the MA x 2 thread, so t = Y + F - 2 MA. The eight values by M agree with all three t tables, and the text says t cannot be lower. The t table of 928 prints, for D 20 with M12, t 25. The part number example of 929 prints FXHB20 - 17 - F25 - MA10 and no t; t works out as 17 + 25 - 20 = 22. So the example breaks the page's own table. The generator follows the table and refuses the example; README.md and codes.txt say so, not_guaranteed does not. The tables name no A size: standard 22A (M12) is held to 25 where the row D 22 has M16 and 31; applying t by M is an assumption, named under not_guaranteed."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "928 and 929: Y mount face to shoulder, F shoulder to the free end face, MA x 2 from the free end face to the end of the full thread. M is the hole in the collar face, MA the hole in the shaft end, as in the recipe."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "928: 15 from the mount face when Y is 17 or more, H flange 5 long on the mount side. The length of the flats for W less than V and Y 7 to 16 is not printed; the design uses the whole Y. It would be good to name that under not_guaranteed."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "929: WSC second pair of flats at the same W, standard and stepped only; YKC Y tolerance +/-0.05. The example FXHB25-50-F32-MA10-YKC-APC shows that alterations are combined."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "929: the 15 rows of the APC table agree, with M18 printed for 30A (size tables: M16). Pilot of diameter D, 5 long, C0.5. The generator refuses APC where the two M differ: 30A in all shapes, standard 20A and 22, stepped 20A and 22A. The 2 mm pilot for 8A stands on 927 only, not here. The hole is drawn from the pilot face and that reading is named."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Tap drill size is not printed, so approximate is right; the bores and their flat bottoms are named under not_guaranteed."
+
+[[holes]]
+codes = '.+'
+holes = 2
+source = "S1"
+page = "928-929"
+note = "two blind tapped holes on the axis, M in the mount face and MA in the free end face, in all three shapes; they do not meet at the printed t"

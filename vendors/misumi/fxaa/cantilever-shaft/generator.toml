@@ -1,0 +1,60 @@
+id = "misumi.fxaa.cantilever-shaft"
+name = "MISUMI cantilever shafts, threaded, with retaining ring groove"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FXAA12-20-F30"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Cantilever shaft", "Idler shaft", "Pivot pin", "FXAA", "FXBA", "LXAA"]
+keywords = ["cantilever shaft", "idler shaft", "idler axle", "pivot pin", "fulcrum pin", "threaded mount", "threaded stud shaft", "retaining ring groove"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "fxaa-standard"
+generator  = "fxaa-standard"
+pattern    = '^(?P<type>FXAA|PFXAA|SFXAA|HFXAA|FXNAA|PFXNAA|SFXNAA)(?P<rest>\d+A?-\d+-F\d+(?:-N\d+)?(?:-YKC|-WSC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FXAA3-20-F30", "FXAA15-2-F150", "FXAA20-20-F20-YKC"]
+negative_examples = ["FXAA3-20", "FXBA3-20-F30", "FXAA3-20-F30-LKC"]
+
+[[declares.matches]]
+id         = "fxaa-stepped"
+generator  = "fxaa-stepped"
+pattern    = '^(?P<type>FXBA|PFXBA|SFXBA|PHFXBA)(?P<rest>\d+A?-\d+-F\d+(?:-YKC|-WSC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SFXBA3-7-F50-WSC", "PHFXBA13-17-F40-YKC-WSC", "PHFXBA30A-17-F40-WSC"]
+negative_examples = ["SFXBA3-7", "LXAA3-7-F50-WSC", "SFXBA3-7-F50-WSC-LKC"]
+
+[[declares.matches]]
+id         = "fxaa-hex"
+generator  = "fxaa-hex"
+pattern    = '^(?P<type>LXAA|PLXAA|SLXAA|LXNAA|PLXNAA|SLXNAA)(?P<rest>\d+A?-\d+-F\d+(?:-N\d+)?(?:-YKC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["PLXNAA3-16-F25-N6", "SLXAA17-2-F150", "PLXNAA12-15-F25-N12"]
+negative_examples = ["PLXNAA3-16", "FXAA3-16-F25-N6", "PLXNAA3-16-F25-N6-LKC"]
+
+[inputs]
+part_type = { choices = ["FXAA", "PFXAA", "SFXAA", "HFXAA", "FXNAA", "PFXNAA", "SFXNAA", "FXBA", "PFXBA", "SFXBA", "PHFXBA", "LXAA", "PLXAA", "SLXAA", "LXNAA", "PLXNAA", "SLXNAA"] }
+
+[guarantee]
+not_guaranteed = [
+  "Stepped types with W smaller than V: the page dimensions the wrench flats only from Y 17. For Y 7 to 16 they run over the whole Y, as on the standard type; no length is printed.",
+  "The threads are cosmetic: no helix is cut.",
+  "The thread undercuts have the middle of the printed g and f ranges; their radius r is left out.",
+  "Chamfers and the reliefs drawn at the shoulders have no printed size and are left out, as is the R1max at the boss of the stepped type.",
+  "The page says these types may have center holes, depending on the dimensions, and prints none: no center hole is modeled.",
+  "The retaining ring is not included, and the SET alteration is refused.",
+  "YKC changes only the Y tolerance. Tolerances, perpendicularity, concentricity, surface finish, hardness, material and mass are stated or left out and never checked."
+]

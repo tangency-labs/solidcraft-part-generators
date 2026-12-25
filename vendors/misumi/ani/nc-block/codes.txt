@@ -1,0 +1,51 @@
+# Every printed specification number: three holes on p.1922, four holes on p.1923.
+ANI-080
+ANI-081
+ANI-082
+ANI-083
+ANI-084
+ANI-085
+ANI-086
+ANI-087
+ANI-120
+ANI-121
+ANI-122
+ANI-123
+ANI-126
+ANI-127
+ANI-128
+ANI-129
+ANI-201
+ANI-202
+ANI-203
+ANI-204
+ANI-206
+ANI-207
+ANI-208
+ANI-209
+ANI-211
+ANI-212
+ANI-213
+ANI-214
+ANI-216
+ANI-217
+ANI-218
+ANI-219
+ANI-384
+ANI-385
+ANI-386
+ANI-387
+ANI-426
+ANI-427
+ANI-428
+ANI-429
+
+# Refused, with the words both readers give.
+!ANI-80  # ANI-80: specification 80 is not printed (2019 US catalog pp.1922-1923); did you mean ANI-080?
+!ANI-0084  # ANI-0084: specification 0084 is not printed (2019 US catalog pp.1922-1923); did you mean ANI-084?
+!ANI-088  # ANI-088: specification 088 is not printed (2019 US catalog pp.1922-1923)
+!ANI-124  # ANI-124: specification 124 is not printed (2019 US catalog pp.1922-1923)
+!ANI-205  # ANI-205: specification 205 is not printed (2019 US catalog pp.1922-1923)
+!ANI-130  # ANI-130: specification 130 is not printed (2019 US catalog pp.1922-1923)
+!ANI-O80  # `ANI-O80` is not a MISUMI ANI NC block ordering code
+!ANI-080M  # `ANI-080M` is not a MISUMI ANI NC block ordering code

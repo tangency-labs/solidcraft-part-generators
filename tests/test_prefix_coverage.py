@@ -92,12 +92,28 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.mbwac.round-belt-pulley':
         # MBWA and MBXA stand only in an alteration example and are read only so that they reach their refusal, which names the listed type.
         return prefixes - set(generator.module('catalogue').NOT_OFFERED)
+    if generator.id == 'misumi.grr.l-gib':
+        # The gib with an oil groove is read only so that it reaches its refusal, which names the gib without the groove.
+        return prefixes - set(generator.module('catalogue').NOT_MODELED)
+    if generator.id == 'misumi.wgh.work-guide':
+        # The angle type WGN of the facing page is read only so that it reaches its refusal, which says what the page does not print.
+        return prefixes - set(generator.module('catalogue').NOT_MADE)
     if generator.id == 'misumi.jln.lock-nut':
         # The sets with the tooth lock washer are read only so that they reach their refusal, which names the nut alone.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
+    if generator.id == 'misumi.sjk.leveling-screw':
+        # LNV and LNVM, the misprinted head of the lock nut table, are read only so that they reach their refusal, which names LVN.
+        return prefixes - set(generator.module('catalogue').NOT_OFFERED)
+    if generator.id == 'misumi.rorla.bearing-pipe-roller':
+        # RORLAH stands in the type table but in no availability table and is read only so that it reaches its refusal, which says so.
+        return prefixes - {r['key'] for r in read_csv(generator.dir / 'data/types.csv') if r['sizes'] == 'none'}
     if generator.id == 'misumi.lhbb.bushing-block':
         # The clamp-lever blocks are read only to be refused.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
+
+    if generator.id == 'misumi.pxa.indexing-plunger':
+        # SXYA, which the page prints as a dash, is read only so that it reaches its refusal, which names SXYK.
+        return prefixes - set(generator.module('catalogue').NOT_PRINTED)
 
     if generator.id == 'misumi.mts.lead-screw-nut':
         # The tapped, anti-backlash, renamed and unlisted left-hand types are read only so that they reach their refusal.
@@ -190,6 +206,10 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.hsca.slot-cover':
         # The seal and protection covers and the panel clamps of the same pages are read only so that they reach their "not modeled" refusal.
         return prefixes - set(generator.module('catalogue').NOT_MODELED)
+
+    if generator.id == 'misumi.dnr.din-rail':
+        # The page prints no thickness for the ETB3 block: it is read only so that it reaches its "not made" refusal.
+        return prefixes - {'ETB3'}
     return prefixes
 
 

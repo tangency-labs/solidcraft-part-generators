@@ -1,0 +1,25 @@
+== SJPNA20-30.00-SC27
+PASS      one closed body                                                           spec         1  got          1           [S1 2019 US p.1548]
+PASS      from X                                                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.1548]
+PASS      to X                                                                      spec        60  got    60.0000  +-0.005  [S1 2019 US p.1548]
+PASS      from Y                                                                    spec       -15  got   -15.0000  +-0.005  [S1 2019 US p.1548]
+PASS      to Y                                                                      spec        15  got    15.0000  +-0.005  [S1 2019 US p.1548]
+PASS      from Z                                                                    spec       -15  got   -15.0000  +-0.005  [S1 2019 US p.1548]
+PASS      to Z                                                                      spec        15  got    15.0000  +-0.005  [S1 2019 US p.1548]
+PASS      volume of the nominal shape                                               spec 2.613e+04  got 26132.9989  +-0.52466 [S1 2019 US p.1548] derived from the code's sizes; mm3
+PASS      shank D at the threaded end                                               spec       yes  got        yes           [S1 2019 US p.1548]
+PASS      shoulder at ML+L                                                          spec       yes  got        yes           [S1 2019 US p.1548]
+PASS      taper starts at B from the shoulder, on P                                 spec       yes  got        yes           [S1 2019 US p.1548]
+PASS      flat tip at m from there, 15 degrees to the axis                          spec       yes  got        yes           [S1 2019 US p.1548]
+PASS      wrench flat +Y starts at the shoulder                                     spec       yes  got        yes           [S1 2019 US p.1548]
+PASS      wrench flat +Y ends 10 mm from the shoulder                               spec       yes  got        yes           [S1 2019 US p.1548]
+PASS      wrench flat -Y starts at the shoulder                                     spec       yes  got        yes           [S1 2019 US p.1548]
+PASS      wrench flat -Y ends 10 mm from the shoulder                               spec       yes  got        yes           [S1 2019 US p.1548]
+GAP       relief at the shoulder, end chamfer, center holes, identification groove  spec not printed  got          -           [S1 2019 US p.1548] no size on the page: not drawn, never checked
+PASS      threads                                                                   spec         1  got          1           [S1 2019 US p.1548]
+PASS      thread size                                                               spec       M20  got        M20           [S1 2019 US p.1548]
+PASS      thread on the pin axis                                                    spec       yes  got        yes           [S1 2019 US p.1548]
+PASS      thread starts at the threaded end                                         spec         0  got     0.0000  +-0.01   [S1 2019 US p.1548]
+PASS      end of the complete thread                                                spec        30  got    30.0000  +-0.01   [S1 2019 US p.1548] ML, less two pitches when L is under two pitches
+PASS      number of holes, counted on the page                                      spec         0  got          0           [S1 p.1548-1549] the page shows 1, 1 of them not modeled: round head: only the conical center hole in the head tip, drawn without a size; the threaded end shows none; not modeled: the center hole. The LAC cross hole is refused, so no code has it.
+22/22 passed, 1 declared gap (GAP rows: shown, not counted)

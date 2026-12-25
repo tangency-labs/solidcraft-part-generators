@@ -1,0 +1,99 @@
+[meta]
+clean_room = "Public 2019 US catalog spread only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "67f82aed2391ddb66baadab7c089de7b04bc4ef170bb139d8bb1909e8a1b092c"
+catalogue = "MISUMI FA catalog 2019 US: Oil-Free Slide Plates"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0732.pdf"
+pages = "732 (left page of the PDF) and 733 (right page); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "W, L, number of holes, X, l1, Y, l2"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "733 table"
+status = "published"
+note = "data/layout.csv. 2X + (n - 1) l1 = L for every size with more than one column, and 2Y + l2 = W. Column star: the L marked * for STRLT."
+
+[[dimension]]
+id = 2
+item = "d, d1, t of each type and W, and the included screw"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "733 Hole Machining Details"
+status = "published"
+note = "data/holes.csv. Every countersink works out to 90 degrees. The STRLT table also gives holes for W 40, but no L of W 40 is marked for STRLT, so that size is not offered."
+
+[[dimension]]
+id = 3
+item = "Plate thickness 10, 5, 5, 3"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "733 type drawings and table"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 4
+item = "STRLUP in W 20 only, STRLT in the L marked * only"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "733 table and the notes below it"
+status = "published"
+note = "data/types.csv columns W and L"
+
+[[dimension]]
+id = 5
+item = "R1 around the face with the screw heads, C1 around the other face"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "733 side views"
+status = "labelled"
+note = "Circumference-R1 points at the upper edge, where d1 is; Circumference-C1 at the lower edge."
+
+[[dimension]]
+id = 6
+item = "Single row centered in W; single hole in the middle of L"
+value = ""
+source = ["S1"]
+source_text = "drawing, no number"
+page = "733 plan views"
+status = "measured"
+note = "Declared as gaps in the check."
+
+[[dimension]]
+id = 7
+item = "Plugs of solid lubricant"
+value = ""
+source = ["S1"]
+source_text = "drawing, no number"
+page = "733 plan views"
+status = "none"
+note = "No diameter and no place is printed."
+
+[[dimension]]
+id = 8
+item = "Part number form <type><W>-<L>"
+value = ""
+source = ["S1"]
+source_text = "printed example"
+page = "733 Part Number Example"
+status = "published"
+note = "Examples STRLU30-150 and STRLT20-60."
+
+[[dimension]]
+id = 9
+item = "Material"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "733"
+status = "published"
+note = "data/types.csv"

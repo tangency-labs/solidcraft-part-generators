@@ -1,0 +1,5 @@
+key,holes,page,material,coating,widths,t_min,t_max,a_min,a_max,b_min,b_max,b_open,n_b_min
+ALB33HS,3,1895,A-36 steel,black oxide,20|25,10,20,65,120,50,120,,
+SALB33HS,3,1895,303/304 stainless steel,none,20|25,10,20,65,120,50,120,,
+ALB44HS,4,1897,A-36 steel,black oxide,20|25,10,20,80,120,65,120,,
+SALB44HS,4,1897,303/304 stainless steel,none,20|25,10,20,80,120,65,120,,

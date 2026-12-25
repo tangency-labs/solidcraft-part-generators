@@ -1,0 +1,3 @@
+key,edge_x,thickness,side_depth,meaning,source,page,status
+25,12.5,25.0,25.0,hole line to the right edge; thickness; depth of the side holes (M10 and 8F7),S1;S2;S3,1927-1930,labelled
+20,10.0,20.0,20.0,hole line to the right edge; thickness; depth of the side holes (M8 and 6F7 or 8F7),S1;S2;S3,1927-1930,labelled

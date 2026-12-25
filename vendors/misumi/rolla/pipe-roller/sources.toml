@@ -1,0 +1,99 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "34ba9ceaebcd43c099ab1898942cd23383d1494dd1d4509c6af6928ac74118c0"
+catalogue = "MISUMI FA catalog 2019 US: Aluminum Rollers / Pipe Rollers, Straight Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1156_001.pdf"
+pages = "1157 (right page of the PDF); this is the edition _001 of the file, no later one (_002) is published"
+
+[[dimension]]
+id = 1
+item = "D, d, d1 by pipe material, D1 and B of the 17 pairs of D and d"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1157 size table"
+status = "published"
+note = "data/sizes.csv; d1 and D1 cells are merged over several rows, read by the painted cell lines. A dash for d1 (steel and stainless steel, D 60 and 80) is an empty cell: not offered."
+
+[[dimension]]
+id = 2
+item = "L 100, 150 and 200 mm for D 20, 100 to 500 mm in 50 mm steps for the other D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1157 size table and both availability tables"
+status = "published"
+note = "data/sizes.csv column lengths"
+
+[[dimension]]
+id = 3
+item = "ROLLM and ROLLS only with D 20 to 50"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1157 availability table Core Only"
+status = "published"
+note = "The same D have a d1 for steel and stainless steel."
+
+[[dimension]]
+id = 4
+item = "Urethane thickness T 3, 5 or 10 mm; the outside diameter is D + 2T"
+value = ""
+source = ["S1"]
+source_text = "printed table and note"
+page = "1157 size table, drawing Urethane Baked and the note below it"
+status = "published"
+note = "data/drawing.csv; the note says that this differs from the other rollers."
+
+[[dimension]]
+id = 5
+item = "Pipe with a seat D1 of depth B at both ends, a press-fit bushing D1 x d x B in each"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1157 drawings Core Only and Urethane Baked"
+status = "labelled"
+note = "The bushing is flush with the end face and fills the seat."
+
+[[dimension]]
+id = 6
+item = "Tolerances d H9, L 0/-0.2, 0/-0.3 when L is over 300 mm"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1157 drawings"
+status = "labelled"
+note = "data/drawing.csv; the nominal values are drawn."
+
+[[dimension]]
+id = 7
+item = "Types, core materials, surface treatments, lining and hardness"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1157 type table"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 8
+item = "LC: any length of 50 to 499 mm in 1 mm steps"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1157 Part Number Alterations"
+status = "published"
+note = "data/drawing.csv. LC is drawn as a cut from a listed L, so it is accepted only below the longest L of its D."
+
+[[dimension]]
+id = 9
+item = "Part number form <type><D>-T<T>-<d>-L<L> or -LC<LC>"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1157 Part Number Alterations example and the heads of the availability tables"
+status = "published"
+note = "The example is ROLAU30 T3 - 8 - LC253; the boxes above it are joined by hyphens, so a hyphen is written before T, and the code is read with or without it. T is left out for the types without a lining."

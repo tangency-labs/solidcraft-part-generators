@@ -1,0 +1,182 @@
+# Every D and d once without a lining, straight: the types in turn, L in turn the shortest, the longest and one between.
+ROLB20-8-15
+ROLM25-8-50
+ROLS25-10-30
+ROLA25-12-15
+ROLB30-8-50
+ROLM30-10-30
+ROLS30-12-15
+ROLA30-15-50
+ROLB35-10-30
+ROLM35-12-20
+ROLS35-15-50
+ROLA35-20-30
+ROLB40-10-20
+ROLM40-12-50
+ROLS40-15-30
+ROLA40-20-20
+ROLB50-12-100
+ROLM50-15-40
+ROLS50-20-25
+ROLA50-25-100
+ROLB60-12-50
+ROLM60-15-30
+ROLS60-20-100
+ROLA60-25-50
+ROLB60-30-30
+ROLM80-15-100
+ROLS80-20-50
+ROLA80-25-40
+ROLB80-30-100
+# Every D and d once with a lining, straight: the types in turn, L in turn the shortest, the longest and one between.
+ROKS20-8-15
+ROKA25-8-50
+ROUS25-10-30
+ROUA25-12-15
+ROGS30-8-50
+ROGA30-10-30
+ROHS30-12-15
+ROHA30-15-50
+ROMS35-10-30
+ROMA35-12-20
+ROSS35-15-50
+ROSA35-20-30
+ROJA40-10-20
+ROTS40-12-50
+ROTA40-15-30
+RONA40-20-20
+ROFUS50-12-99
+ROFUA50-15-62
+ROFGA50-20-26
+ROFHS50-25-99
+ROFSS35-15-49
+ROFHA60-12-65
+ROKS60-15-30
+ROKA60-20-100
+ROUS60-25-50
+ROUA60-30-30
+ROGS80-15-100
+ROGA80-20-50
+ROHS80-25-40
+ROHA80-30-100
+# Every D and d once without a lining, crowned: the types in turn, L in turn the shortest, the longest and one between.
+ROCS20-8-15
+ROCA25-8-50
+ROCS25-10-30
+ROCA25-12-15
+ROCS30-8-50
+ROCA30-10-30
+ROCS30-12-15
+ROCA30-15-50
+ROCS35-10-30
+ROCA35-12-20
+ROCS35-15-50
+ROCA35-20-30
+ROCS40-10-20
+ROCA40-12-50
+ROCS40-15-30
+ROCA40-20-20
+ROCS50-12-100
+ROCA50-15-40
+ROCS50-20-25
+ROCA50-25-100
+ROCS60-12-50
+ROCA60-15-30
+ROCS60-20-100
+ROCA60-25-50
+ROCS60-30-30
+ROCA80-15-100
+ROCS80-20-50
+ROCA80-25-40
+ROCS80-30-100
+# Every D and d once with a lining, crowned: the types in turn, L in turn the shortest, the longest and one between.
+ROCUS20-8-15
+ROCUA25-8-50
+ROCGS25-10-30
+ROCGA25-12-15
+ROCHS30-8-50
+ROCHA30-10-30
+ROCSS30-12-15
+ROFCUA30-15-49
+ROCUS35-10-30
+ROCUA35-12-20
+ROCGS35-15-50
+ROCGA35-20-30
+ROCHS40-10-20
+ROCHA40-12-50
+ROCSS40-15-30
+ROFCUA40-20-21
+ROCUS50-12-100
+ROCUA50-15-40
+ROCGS50-20-25
+ROCGA50-25-100
+ROCHS60-12-50
+ROCHA60-15-30
+ROFCUA60-20-99
+ROCUS60-25-50
+ROCUA60-30-30
+ROCGS80-15-100
+ROCGA80-20-50
+ROCHS80-25-40
+ROCHA80-30-100
+# Two tapped holes (MC): every thread size in every shape of roller.
+ROLB20-8-15-MC
+ROLM30-10-50-MC
+ROLS35-15-30-MC
+ROLA40-20-20-MC
+ROLB60-12-100-MC
+ROLM80-15-50-MC
+ROKA25-8-15-MC
+ROUS30-12-50-MC
+ROUA35-20-30-MC
+ROGS50-12-25-MC
+ROGA60-15-100-MC
+ROHS80-20-50-MC
+ROCS25-10-15-MC
+ROCA30-15-50-MC
+ROCS40-10-30-MC
+ROCA50-15-25-MC
+ROCS60-20-100-MC
+ROCA80-25-50-MC
+ROCGA25-12-15-MC
+ROCHS35-10-50-MC
+ROCHA40-12-30-MC
+ROFCUA50-20-26-MC
+ROCUS60-25-100-MC
+ROCUA80-30-50-MC
+# The catalog's own part number examples (2019 US p.1143), and the antistatic lining on every kind of type it is printed for.
+ROKS20-8-30
+ROUS20-8-30-UDC
+ROUA40-15-50-UDC
+ROFUA60-30-77-UDC
+ROCUS25-12-40-UDC
+ROFCUA50-25-61-UDC
+ROUS50-12-30-MC
+# Refused, with the reason both readers give.
+!ROUS22-8-30  # ROUS22-8-30: D 22 mm is not listed (2019 US catalog p.1142); listed: 20, 25, 30, 35, 40, 50, 60, 80
+!ROSS60-12-50  # ROSS60-12-50: D 60 mm is not offered for ROSS (2019 US catalog p.1142); offered: 20, 25, 30, 35, 40, 50
+!ROFSS80-15-60  # ROFSS80-15-60: D 80 mm is not offered for ROFSS (2019 US catalog p.1142); offered: 20, 25, 30, 35, 40, 50
+!ROUS25-9-30  # ROUS25-9-30: d 9 mm is not listed for D 25 mm (2019 US catalog p.1142); listed: 8, 10, 12
+!ROUS20-10-30  # ROUS20-10-30: d 10 mm is not listed for D 20 mm (2019 US catalog p.1142); listed: 8
+!ROUS20-8-27  # ROUS20-8-27: L 27 mm is not listed for D 20 mm (2019 US catalog p.1142); listed: 15, 20, 25, 30, 40, 50; offered: ROFUS20-8-27
+!ROKS20-8-27  # ROKS20-8-27: L 27 mm is not listed for D 20 mm (2019 US catalog p.1142); listed: 15, 20, 25, 30, 40, 50
+!ROUS35-10-15  # ROUS35-10-15: L 15 mm is not listed for D 35 mm (2019 US catalog p.1142); listed: 20, 25, 30, 40, 50
+!ROFUS20-8-15  # ROFUS20-8-15: L 15 mm is outside the printed range 16 to 49 mm for D 20 mm (2019 US catalog p.1142); offered: ROUS20-8-15
+!ROFUS20-8-14  # ROFUS20-8-14: L 14 mm is outside the printed range 16 to 49 mm for D 20 mm (2019 US catalog p.1142)
+!ROFUS50-12-100  # ROFUS50-12-100: L 100 mm is outside the printed range 26 to 99 mm for D 50 mm (2019 US catalog p.1142); offered: ROUS50-12-100
+!ROCUA30-10-31  # ROCUA30-10-31: L 31 mm is not listed for D 30 mm (2019 US catalog p.1142); listed: 15, 20, 25, 30, 40, 50; offered: ROFCUA30-10-31
+!ROUS20-8-27-UDC  # ROUS20-8-27-UDC: L 27 mm is not listed for D 20 mm (2019 US catalog p.1142); listed: 15, 20, 25, 30, 40, 50; offered: ROFUS20-8-27-UDC
+!ROUS20-8-30-XX  # ROUS20-8-30-XX: alteration XX is not printed (2019 US catalog p.1143); printed, one per code: MC, UDC
+!ROUS20-8-30-MC-UDC  # ROUS20-8-30-MC-UDC: alteration MC-UDC is not printed (2019 US catalog p.1143); printed, one per code: MC, UDC
+!ROSS20-8-30-MC  # ROSS20-8-30-MC: MC is not offered for ROSS (2019 US catalog p.1143); offered for: ROLB, ROLM, ROLS, ROLA, ROKS, ROKA, ROUS, ROUA, ROGS, ROGA, ROHS, ROHA, ROMS, ROMA, ROTS, ROTA, ROCS, ROCA, ROCUS, ROCUA, ROCGS, ROCGA, ROCHS, ROCHA, ROFUS, ROFUA, ROFGA, ROFHS, ROFHA, ROFCUA
+!RONA20-8-30-MC  # RONA20-8-30-MC: MC is not offered for RONA (2019 US catalog p.1143); offered for: ROLB, ROLM, ROLS, ROLA, ROKS, ROKA, ROUS, ROUA, ROGS, ROGA, ROHS, ROHA, ROMS, ROMA, ROTS, ROTA, ROCS, ROCA, ROCUS, ROCUA, ROCGS, ROCGA, ROCHS, ROCHA, ROFUS, ROFUA, ROFGA, ROFHS, ROFHA, ROFCUA
+!ROKS20-8-30-UDC  # ROKS20-8-30-UDC: UDC is not offered for ROKS (2019 US catalog p.1143); offered for: ROUS, ROUA, ROFUS, ROFUA, ROCUS, ROCUA, ROFCUA
+!ROMS20-8-30-UDC  # ROMS20-8-30-UDC: UDC is not offered for ROMS (2019 US catalog p.1143); offered for: ROUS, ROUA, ROFUS, ROFUA, ROCUS, ROCUA, ROFCUA
+!ROLS20-8-30-UDC  # ROLS20-8-30-UDC: UDC is not offered for ROLS (2019 US catalog p.1143); offered for: ROUS, ROUA, ROFUS, ROFUA, ROCUS, ROCUA, ROFCUA
+!ROUS208-30  # ROUS208-30: did you mean ROUS20-8-30?
+!ROUS20-830  # ROUS20-830: did you mean ROUS20-8-30?
+!ROUS308-30-UDC  # ROUS308-30-UDC: did you mean ROUS30-8-30-UDC?
+!ROUS20-8-30UDC  # ROUS20-8-30UDC: did you mean ROUS20-8-30-UDC?
+!ROLS20-8-30MC  # ROLS20-8-30MC: did you mean ROLS20-8-30-MC?
+!ROUS20-8  # `ROUS20-8` is not a MISUMI ROLS roller ordering code
+!ROUS20-8-030  # `ROUS20-8-030` is not a MISUMI ROLS roller ordering code

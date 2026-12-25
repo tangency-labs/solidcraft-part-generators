@@ -1,0 +1,4 @@
+key,value,source,page,status
+apc_length,5,S1,935,published
+apc_chamfer,0.5,S1,935,published
+thread_factor,1.5,S1,935,published

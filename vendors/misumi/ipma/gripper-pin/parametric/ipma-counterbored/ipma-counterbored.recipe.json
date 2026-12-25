@@ -1,0 +1,21 @@
+{"commands": [
+{"command": "parameters.add", "params": {"name": "part_type", "expression": "IPZA", "unit": "text", "comment": "Ordering type"}},
+{"command": "parameters.add", "params": {"name": "order_code", "expression": "4-D17.0-L7.0", "unit": "text", "comment": "The rest of the ordering code, as the catalog writes it"}},
+{"command": "parameters.add", "params": {"name": "outer_d", "expression": "17", "unit": "mm", "comment": "Printed D; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "length", "expression": "7", "unit": "mm", "comment": "Printed L, end face to end face"}},
+{"command": "parameters.add", "params": {"name": "hole_d", "expression": "4.5", "unit": "mm", "comment": "Printed d1, the through hole"}},
+{"command": "parameters.add", "params": {"name": "cb_d", "expression": "8", "unit": "mm", "comment": "Printed d2, the counterbore"}},
+{"command": "parameters.add", "params": {"name": "cb_l", "expression": "4.5", "unit": "mm", "comment": "Printed H, depth of the counterbore from the right end"}},
+{"command": "parameters.add", "params": {"name": "cham_l", "expression": "1", "unit": "mm", "comment": "Printed chamfer on the left end"}},
+{"command": "parameters.add", "params": {"name": "cham_r", "expression": "0.2", "unit": "mm", "comment": "Printed chamfer on the right end"}},
+{"command": "component.create", "params": {"name": "Locating pin for grippers"}},
+{"command": "sketch.create", "params": {"plane": "XY", "name": "PinProfile"}},
+{"command": "sketch.line", "params": {"points": [[0, "hole_d/2"], [0, "outer_d/2-cham_l"], ["cham_l", "outer_d/2"], ["length-cham_r", "outer_d/2"], ["length", "outer_d/2-cham_r"], ["length", "cb_d/2"], ["length-cb_l", "cb_d/2"], ["length-cb_l", "hole_d/2"]], "closed": true}},
+{"command": "sketch.finish", "params": {}},
+{"command": "solid.revolve", "params": {"sketch": "PinProfile", "axis": "X", "angle": "360 deg", "operation": "new", "name": "PinRevolve", "body_name": "Main"}},
+{"command": "config.configure", "params": {"params": ["hole_d", "cb_d", "cb_l"], "features": []}},
+{"command": "config.row", "params": {"name": "3", "values": {"param:hole_d": "3.5", "param:cb_d": "6.5", "param:cb_l": "3.5"}}},
+{"command": "config.row", "params": {"name": "4", "values": {"param:hole_d": "4.5", "param:cb_d": "8", "param:cb_l": "4.5"}}},
+{"command": "config.row", "params": {"name": "5", "values": {"param:hole_d": "5.5", "param:cb_d": "9.5", "param:cb_l": "5.5"}}},
+{"command": "config.activate", "params": {"row": "4"}}
+]}

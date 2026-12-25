@@ -1,0 +1,32 @@
+== ROUSP35-15-30-MC
+PASS      closed bodies (core, and the lining when there is one)  spec         2  got          2           [S1 2019 US p.1155]
+PASS      core: first end face at x = 0                           spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1155]
+PASS      core: L to the other end face                           spec        30  got    30.0000  +-0.002  [S1 2019 US p.1155] printed +-0.3 mm; drawn at the nominal length
+PASS      core: outside, +Y side                                  spec      14.5  got    14.5000  +-0.002  [S1 2019 US p.1155]
+PASS      core: outside, -Z side                                  spec      14.5  got    14.5000  +-0.002  [S1 2019 US p.1155]
+PASS      lining: first end face at x = 0                         spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1155]
+PASS      lining: L to the other end face                         spec        30  got    30.0000  +-0.002  [S1 2019 US p.1155] printed +-0.3 mm; drawn at the nominal length
+PASS      lining: outside, +Y side                                spec      17.5  got    17.5000  +-0.002  [S1 2019 US p.1155]
+PASS      lining: outside, -Z side                                spec      17.5  got    17.5000  +-0.002  [S1 2019 US p.1155]
+PASS      lining thickness at the middle                          spec         3  got     3.0000  +-0.002  [S1 2019 US p.1155]
+PASS      core diameter under the lining, D - 2 x 3               spec        29  got    29.0000  +-0.002  [S1 2019 US p.1155]
+PASS      the lining ends flush with the core at x = 0            spec       yes  got        yes           [S1 2019 US p.1155]
+PASS      the lining ends flush with the core at x = 30           spec       yes  got        yes           [S1 2019 US p.1155]
+PASS      D outside diameter of the straight roller               spec        35  got    35.0000  +-0.002  [S1 2019 US p.1155] printed D +-0.2
+PASS      D reaches the end face at x = 0 with a sharp edge       spec       yes  got        yes           [S1 2019 US p.1155] as drawn
+PASS      D reaches the end face at x = 30 with a sharp edge      spec       yes  got        yes           [S1 2019 US p.1155] as drawn
+PASS      d bore                                                  spec        15  got    15.0000  +-0.002  [S1 2019 US p.1155] printed H7; drawn at the nominal diameter
+PASS      d opens in the end face at x = 0                        spec       yes  got        yes           [S1 2019 US p.1155]
+PASS      d opens in the end face at x = 30                       spec       yes  got        yes           [S1 2019 US p.1155]
+PASS      one bore without relief                                 spec         1  got          1           [S1 2019 US p.1155] the two lengths of 2 x d meet
+PASS      threads                                                 spec     M4 M4  got      M4 M4           [S1 2019 US p.1155]
+PASS      tapped hole at L/2, +Z, up                              spec        15  got    15.0000  +-0.002  [S1 2019 US p.1155] the two holes are 90 degrees apart
+PASS      tapped hole at L/2, -Y, toward the viewer               spec        15  got    15.0000  +-0.002  [S1 2019 US p.1155] the two holes are 90 degrees apart
+PASS      clearance M + 1 through the lining, along Z             spec         5  got     5.0000  +-0.002  [S1 2019 US p.1155]
+PASS      clearance hole opens on the +Z side only                spec       {1}  got        {1}           [S1 2019 US p.1155]
+PASS      clearance M + 1 through the lining, along Y             spec         5  got     5.0000  +-0.002  [S1 2019 US p.1155]
+PASS      clearance hole opens on the -Y side only                spec      {-1}  got       {-1}           [S1 2019 US p.1155]
+GAP       tap drill of M4 (mm)                                    spec       3.3  got          -           [S1 2019 US p.1155] not printed; appearance, approximate; never checked
+GAP       surface roughness 6.3 and 1.6                           spec   printed  got          -           [S1 2019 US p.1155] not geometry; never checked
+PASS      number of holes, counted on the page                    spec         6  got          6           [S1 p.1155] the core bore, the cover bore that the core fills, two tapped holes M through one wall of the core each, and in line with them two holes M + 1 through the cover
+28/28 passed, 2 declared gaps (GAP rows: shown, not counted)

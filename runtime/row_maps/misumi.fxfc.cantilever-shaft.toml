@@ -1,0 +1,13 @@
+[[rows]]
+designs = ["fxfc-round"]
+data = "round.csv"
+[rows.values]
+shaft_d = "D"
+boss = "V"
+flange_d = "H"
+flange_t = "T"
+pcd = "pitch"
+bolt_m = "m1"
+cb_d = "d1"
+cb_h = "h"
+bore_d = "d2"

@@ -80,7 +80,7 @@ fn refuse_loose_set(typ, number, rest) {
         refuse("invalid", number + ": did you mean " + meant + "?");
     }
 }
-fn describe(code) {
+fn summary(code) {
     let desc = "MISUMI " + code + " support unit, round, 2019 US catalog p.802 and pp.808-809.";
     desc += " The pilot end faces the ball screw. Bearings, seal, cover, collar and nut sizes are approximate.";
     desc += " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
@@ -96,7 +96,7 @@ fn answer(typ, no, suffix) {
     let material = table("types", typ, "material");
     let surface = table("types", typ, "surface");
     let params = #{ part_type: typ, size_no: no + suffix };
-    let props = #{ part_number: code, material: material, surface: surface, description: describe(code) };
+    let props = #{ part_number: code, material: material, surface: surface, description: summary(code) };
     #{ configuration: configuration(typ, no, suffix), parameters: params, properties: props }
 }
 fn made(typ, number, no, suffix) {

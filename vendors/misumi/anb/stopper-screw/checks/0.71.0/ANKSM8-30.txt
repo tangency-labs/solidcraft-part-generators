@@ -1,0 +1,30 @@
+== ANKSM8-30
+PASS      closed bodies: the screw and its nut                                            spec         2  got          2           [S1 2019 US p.1695]
+PASS      flat faces square to the axis: outer face of the knob, socket floor, underside  spec         3  got          3           [S1 2019 US p.1695] the tip has none
+PASS      tool end at x = 0                                                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.1695] the tip is at the other end
+PASS      A length of the knob                                                            spec        15  got    15.0000  +-0.005  [S1 2019 US p.1695]
+PASS      L underside of the knob to the top of the tip                                   spec        30  got    30.0000  +-0.005  [S1 2019 US p.1695] without A
+PASS      B2 across the flats of the socket, corners up and down                          spec         5  got     5.0000  +-0.005  [S1 2019 US p.1695]
+PASS      l depth of the socket                                                           spec         5  got     5.0000  +-0.005  [S1 2019 US p.1695]
+PASS      the socket opens at the tool end                                                spec       yes  got        yes           [S1 2019 US p.1695]
+GAP       drill point of the socket                                                       spec   no size  got          -           [S1 2019 US p.1695] DECLARED GAP: drawn without a size, left out: the socket has a flat floor; never checked
+PASS      no flats on the outside                                                         spec         0  got          0           [S1 2019 US p.1695]
+PASS      B1 diameter of the knob                                                         spec        15  got    15.0000  +-0.005  [S1 2019 US p.1695]
+PASS      C1 chamfer of the knob along the axis                                           spec         1  got     1.0000  +-0.005  [S1 2019 US p.1695] on the outer face
+PASS      C1 chamfer of the knob across the axis                                          spec         1  got     1.0000  +-0.005  [S1 2019 US p.1695]
+PASS      no chamfer on the underside of the knob                                         spec        15  got    15.0000  +-0.005  [S1 2019 US p.1695] the page draws one on the outer face only
+PASS      M thread diameter                                                               spec         8  got     8.0000  +-0.005  [S1 2019 US p.1695]
+PASS      SR of the tip                                                                   spec         8  got     8.0000  +-0.005  [S1 2019 US p.1695] from the circle where the sphere starts and the top of the tip
+GAP       crisscross knurl                                                                spec   no size  got          -           [S1 2019 US p.1695] DECLARED GAP: not modeled: the knob is a plain cylinder at B1; never checked
+PASS      B across the flats of the nut, corners up and down                              spec        13  got    13.0000  +-0.005  [S1 2019 US p.1695]
+PASS      (C) across the corners of the nut                                               spec        15  got    15.0111  +-0.0501 [S1 2019 US p.1695] a reference value, printed to 0.1 mm
+PASS      T thickness of the nut                                                          spec       6.5  got     6.5000  +-0.005  [S1 2019 US p.1695]
+PASS      M thread diameter in the nut                                                    spec         8  got     8.0000  +-0.005  [S1 2019 US p.1695]
+PASS      the nut is on the thread                                                        spec       yes  got        yes           [S1 2019 US p.1695]
+GAP       place of the nut along the thread                                               spec   no size  got          -           [S1 2019 US p.1695] DECLARED GAP: chosen: the middle of the thread; never checked
+GAP       (30 degrees) chamfers of the nut                                                spec an angle only  got          -           [S1 2019 US p.1695] DECLARED GAP: left out; never checked
+PASS      fine thread on the screw and in the nut                                         spec ['M8x0.75', 'M8x0.75']  got ['M8x0.75', 'M8x0.75']           [S1 2019 US p.1695]
+PASS      the thread runs from its printed start to the tip, and through the nut          spec       yes  got        yes           [S1 2019 US p.1695] screw: x = 17.5 to 43.9282
+GAP       material, hardness and surface treatment                                        spec 4137 alloy steel  got          -           [S1 2019 US p.1695] DECLARED GAP: stated, not modeled; never checked
+PASS      number of holes, counted on the page                                            spec         1  got          1           [S1 p.1694 and 1695] the tapped hole of the nut that comes with the screw, drawn plain; the screw has none: its hexagon sockets are not holes
+23/23 passed, 5 declared gaps (GAP rows: shown, not counted)

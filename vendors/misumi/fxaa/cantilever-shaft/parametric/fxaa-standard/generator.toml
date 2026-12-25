@@ -1,0 +1,168 @@
+format = "solidcraft-generator/2"
+id = "fxaa-standard"
+name = "MISUMI cantilever shaft, threaded, with retaining ring groove, standard collar"
+license = "CC0-1.0"
+model = "fxaa-standard.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["FXAA", "PFXAA", "SFXAA", "HFXAA", "FXNAA", "PFXNAA", "SFXNAA"] }
+rest = { type = "text", min = 1, max = 48, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."3"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."3A"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."4"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."4A"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."5A"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."6A"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."8A"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."10A"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."13"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."17"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."18"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."20A"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."22"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."22A"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."25A"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"
+
+[rows."30A"]
+source = "S1"
+page = "2019 US p.914"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; undercut sizes inside the printed ranges, chamfers and reliefs are not printed"

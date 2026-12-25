@@ -1,0 +1,89 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "683727fcad631b55cbd6316ff3d6f0c72d59946b5fcbf55024e9a8836ac9d206"
+catalogue = "MISUMI FA catalog 2019 US: Height Adjusting Pins (Tapped), Hex / Round, Width Across Flats (corrected edition _001)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1640_001.pdf"
+pages = "1640 (left page of the PDF); _001 is the newest edition of this file on the server (_002 does not exist)"
+
+[[dimension]]
+id = 1
+item = "Hex: B 8 to 19 with the L range, the thread and its depth"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1640, Hex"
+status = "published"
+note = "data/hex.csv"
+
+[[dimension]]
+id = 2
+item = "Round: D 6 to 20 with the L range, the W range of the wrench flats, the thread and its depth"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1640, Round, Width Across Flats"
+status = "published"
+note = "data/round.csv; M+2<W<D and flats only from D 10, as the notes say"
+
+[[dimension]]
+id = 3
+item = "Which feature each letter ends at: L end face to end face, B across the flats of the hex, D the diameter, W across the wrench flats, M and l in the left end face"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1640 drawings, side and end views"
+status = "labelled"
+note = "The flats are drawn over the whole length"
+
+[[dimension]]
+id = 4
+item = "Chamfer 2-C0.5 or less on both outer edges of the round body"
+value = "0.5"
+source = ["S1"]
+source_text = "drawing label"
+page = "1640 drawing"
+status = "labelled"
+note = "data/drawing.csv; the largest chamfer is drawn"
+
+[[dimension]]
+id = 5
+item = "Chamfer drawn when W is D - 1"
+value = "0.4"
+source = ["S1"]
+source_text = "a choice inside the printed limit"
+page = "1640 drawing"
+status = "approximate"
+note = "a choice inside the printed limit, so that the end circle does not touch the flats"
+
+[[dimension]]
+id = 6
+item = "Tap drill under each thread"
+value = ""
+source = ["S1"]
+source_text = "not printed, a choice"
+page = "1640"
+status = "approximate"
+note = "data/tap-drills.csv; usual drill for the coarse thread, appearance only"
+
+[[dimension]]
+id = 7
+item = "Types, materials, surface treatments and hardness"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1640 type tables"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 8
+item = "Part number forms <type><B or D>-<L> and <type><D>-<L>-W<W>"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1640 Part Number Example"
+status = "published"
+note = "JPRM8-20.00, JPHUF6-20.00 and BJPHUW10-17.00-W8"

@@ -1,0 +1,6 @@
+# The recipe rows of the collar hold the chamfer only: V, D and L come from the code.
+[[rows]]
+designs = ["kncl-metal-collar"]
+data = "chamfers.csv"
+[rows.values]
+chamfer = "drawn"

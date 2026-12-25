@@ -73,7 +73,7 @@ fn refuse_number(typ, number, no) {
     let text = number + ": No. " + no + " is not listed for " + typ + "; listed: ";
     refuse("invalid", text + joined(listed_for(typ), ", ") + " (2019 US catalog p.811)");
 }
-fn describe(code) {
+fn summary(code) {
     let desc = "MISUMI " + code + " motor joint unit for AC servo motors, 2019 US catalog p.811.";
     desc += " The support unit is on the ball screw side; the motor mounts on the other end. The support unit is its envelope only;";
     desc += " the collar and bearing nut come loose and are not modeled.";
@@ -107,7 +107,7 @@ fn answer(typ, no) {
     params["d1"] = parse_float(cell("sizes", no, "d1"));
     let surface = table("types", typ, "surface").to_string() + " frame; " + table("types", typ, "unit_surface").to_string();
     let props = #{ part_number: code, material: table("types", typ, "material"), surface: surface + " support unit",
-        motor_thread: table("sizes", no, "M2"), description: describe(code) };
+        motor_thread: table("sizes", no, "M2"), description: summary(code) };
     #{ configuration: no, parameters: params, properties: props }
 }
 fn resolve(fields) {

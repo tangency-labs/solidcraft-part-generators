@@ -1,0 +1,18 @@
+key,direction,value,letter,meaning,source,page,status
+sr_neck,radial,11.34,,"SR figure: diameter of the neck behind the head, in PDF points",S1,1717,measured
+sr_M,radial,22.675,M,"SR figure: thread size M, in PDF points",S1,1717,measured
+sr_d,radial,17.01,d,"SR figure: head diameter d, in PDF points",S1,1717,measured
+sr_head,axial,15.175,,"SR figure: rear face of the head to its tip, in PDF points",S1,1717,measured
+sr_L,axial,109.855,L,"SR figure: dimension L, in PDF points",S1,1717,measured
+sr_l,axial,86.175,l,"SR figure: dimension l, in PDF points",S1,1717,measured
+sr_F,axial,20.845,F,"SR figure: dimension (F), in PDF points",S1,1717,measured
+sr_l2,axial,17.01,l2,"SR figure: dimension l2, in PDF points",S1,1717,measured
+flat_neck,radial,11.34,,"flat figure: diameter of the neck behind the head, in PDF points",S1,1717,measured
+flat_M,radial,22.675,M,"flat figure: thread size M, in PDF points",S1,1717,measured
+flat_d1,radial,17.01,d1,"flat figure: head diameter d1, in PDF points",S1,1717,measured
+flat_cap_D,radial,22.675,cap_D,"flat figure: cap diameter D, in PDF points",S1,1717,measured
+flat_neck_l,axial,5.67,,"flat figure: length of the neck, in PDF points",S1,1717,measured
+flat_h,axial,11.34,h,"flat figure: dimension h, in PDF points",S1,1717,measured
+flat_cap_S,axial,17.005,cap_S,"flat figure: cap length S, in PDF points",S1,1717,measured
+flat_cap_3,axial,11.335,3,"flat figure: cap recess, printed 3, in PDF points",S1,1717,measured
+flat_cap_bore,radial,17.01,,"flat figure: diameter of the cap recess, in PDF points",S1,1717,measured

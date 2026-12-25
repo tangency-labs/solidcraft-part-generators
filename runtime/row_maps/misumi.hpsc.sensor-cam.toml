@@ -1,0 +1,31 @@
+# One configuration row per form and printed pair of D and P. The angle Z comes from the code reader, t is the same for every size.
+
+[[rows]]
+designs = ["hpsc-sensor-cam"]
+match = "(?P<form>solid|slit|sector)-(?P<pair>.+)"
+data = "bores.csv"
+key = "{key}"
+find = "{pair}"
+codes = ["{'HPSCN' if form == 'solid' else 'HPSC' if form == 'slit' else 'HPSCZ'}{pair}{'-90' if form == 'sector' else ''}"]
+[rows.join.size]
+data = "sizes.csv"
+key = "{key}"
+find = "{D}"
+[rows.join.tap]
+data = "threads.csv"
+key = "{key}"
+find = "{M}"
+[rows.values]
+disc_d = "D"
+hub_d = "size.B"
+hub_a = "size.A"
+bore_d = "mid(P + cell('limits.csv','value','key','bore_low'), P + cell('limits.csv','value','key','bore_high'))"
+slit_w = "size.S"
+slit_c = "size.C"
+pilot = "tap.pilot"
+"suppress:Slit" = "form != 'slit'"
+"suppress:Sector" = "form != 'sector'"
+"suppress:ThreadM4Down" = "M != 'M4'"
+"suppress:ThreadM4Side" = "M != 'M4'"
+"suppress:ThreadM3Down" = "M != 'M3'"
+"suppress:ThreadM3Side" = "M != 'M3'"

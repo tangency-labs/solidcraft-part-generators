@@ -1,0 +1,25 @@
+== LCSS30-3
+PASS      one closed body                            spec         1  got          1           [S1 2019 US p.384]
+PASS      T thickness                                spec         3  got     3.0000  +-0.005  [S1 2019 US p.384] printed limits 2.9 to 3.1 mm
+PASS      W over the flats, Y                        spec        58  got    58.0000  +-0.005  [S1 2019 US p.384]
+PASS      W over the flats, Y: centered on the bore  spec         0  got     0.0000  +-0.005  [S1 2019 US p.384]
+PASS      W over the flats, Z                        spec        58  got    58.0000  +-0.005  [S1 2019 US p.384]
+PASS      W over the flats, Z: centered on the bore  spec         0  got     0.0000  +-0.005  [S1 2019 US p.384]
+PASS      coaxial cylinders (bore and rim)           spec         2  got          2           [S1 2019 US p.384]
+PASS      D bore                                     spec      45.1  got    45.1000  +-0.005  [S1 2019 US p.384] printed limits 45.1 to 45.4 mm
+GAP       H across the rounded corners               spec        74  got    74.0000           [S1 2019 US p.384] DECLARED GAP: H is printed; the form of the corner round is not, and is drawn as one cylinder about the axis
+PASS      mounting holes                             spec         4  got          4           [S1 2019 US p.384]
+PASS      hole 1 at y +21.21 z +21.21: d             spec       6.6  got     6.6000  +-0.005  [S1 2019 US p.384]
+PASS      hole 1 at y +21.21 z +21.21: through       spec       yes  got        yes           [S1 2019 US p.384]
+PASS      hole 2 at y -21.21 z +21.21: d             spec       6.6  got     6.6000  +-0.005  [S1 2019 US p.384]
+PASS      hole 2 at y -21.21 z +21.21: through       spec       yes  got        yes           [S1 2019 US p.384]
+PASS      hole 3 at y -21.21 z -21.21: d             spec       6.6  got     6.6000  +-0.005  [S1 2019 US p.384]
+PASS      hole 3 at y -21.21 z -21.21: through       spec       yes  got        yes           [S1 2019 US p.384]
+PASS      hole 4 at y +21.21 z -21.21: d             spec       6.6  got     6.6000  +-0.005  [S1 2019 US p.384]
+PASS      hole 4 at y +21.21 z -21.21: through       spec       yes  got        yes           [S1 2019 US p.384]
+GAP       area of the face at x = 0                  spec      1563  got  1562.7079           [S1 2019 US p.384] DECLARED GAP: it depends on the corner round, whose form is not printed
+GAP       area of the face at x = T                  spec      1563  got  1562.7079           [S1 2019 US p.384] DECLARED GAP: it depends on the corner round, whose form is not printed
+GAP       parallelism of the faces                   spec      0.01  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
+GAP       material                                   spec 304 stainless steel or equivalent  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
+PASS      number of holes, counted on the page       spec         5  got          5           [S1 p.384] four mounting holes on P.C.D. and the center bore
+18/18 passed, 5 declared gaps (GAP rows: shown, not counted)

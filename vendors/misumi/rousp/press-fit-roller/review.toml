@@ -1,0 +1,66 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "8a80f57781e00ba33702c31c3cff8e89444c2b5a"
+sources_hash = "sha256:ecda65e64a1385d2e97060ef5aa43d9af61fb19066d7954a14246cda74f8249e"
+method = "Page 1155 rendered at 5 times and read before the generator was opened; the table written down by the reader and every type, D, d, L and alteration tried against the code reader in Python by script; all recipe rows compared by script; the recipe read command by command. Not checked: nothing was built or measured in this read, the Rhai reader was compared by eye only, and the tap drills have no printed value."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1155: 6 sizes of D, 20 pairs of D and d and the lengths up to 50 agree; about 99000 combinations tried by script, nothing outside the page is accepted. L 100 is not printed here and is refused."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1155: (25), (30) and (50) are printed in brackets and the note gives them to the chloroprene rubber sponge only."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1155: the 3 runs from the outside to the line under the hatching. Core D - 6 over the full L, flush at both ends, as drawn."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1155 relief drawing: d x 2 from each end face, d + 1 between them; cut when L is above 4 d. The doubt is named in not_guaranteed."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1155: L +-0.3, D +-0.2, d H7. L differs from the baked rollers (0/-0.2) and the data has the right one."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1155 table: four types, only ROUSP has the stainless core; covers and Shore values agree."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1155: thread through one wall of the core, M + 1 through the cover, one hole up and one toward the viewer, drawn at mid-length without a dimension, which not_guaranteed says. M values agree. Refusing MC for ROSAP and allowing it for the foam urethane ROMAP is a reading of the word Urethane on the drawing; it is stated in the README and not in not_guaranteed."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1155: for Shore A90 urethane, so ROUSP and ROUAP; the page excludes ROMAP by name and ROSAP is no urethane."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Not printed on 1155, marked approximate and named in not_guaranteed."
+
+[[holes]]
+codes = 'RO(US|UA|MA|SA)P\d+-\d+-\d+(-UDC)?'
+holes = 2
+source = "S1"
+page = "1155"
+note = "the through bore of the core, with its relief, and the bore of the cover that the core fills"
+
+[[holes]]
+codes = 'RO(US|UA|MA)P\d+-\d+-\d+-MC'
+holes = 6
+source = "S1"
+page = "1155"
+note = "the core bore, the cover bore that the core fills, two tapped holes M through one wall of the core each, and in line with them two holes M + 1 through the cover"

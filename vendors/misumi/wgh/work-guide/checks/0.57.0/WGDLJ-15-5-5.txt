@@ -1,0 +1,42 @@
+== WGDLJ-15-5-5
+PASS      closed bodies                                                                  spec      Main  got       Main           [S1 2019 US p.1725]
+PASS      envelope X from                                                                spec         0  got     0.0000  +-0.005  [S1 2019 US p.1725]
+PASS      envelope X to                                                                  spec        15  got    15.0000  +-0.005  [S1 2019 US p.1725]
+PASS      envelope Y from                                                                spec         0  got     0.0000  +-0.005  [S1 2019 US p.1725]
+PASS      envelope Y to                                                                  spec        15  got    15.0000  +-0.005  [S1 2019 US p.1725]
+PASS      envelope Z from                                                                spec         0  got     0.0000  +-0.005  [S1 2019 US p.1725]
+PASS      envelope Z to                                                                  spec        10  got    10.0000  +-0.005  [S1 2019 US p.1725]
+PASS      faces toward +X: number of places                                              spec         2  got          2           [S1 2019 US p.1725]
+PASS      faces toward +X: W guiding face, from the outer face                           spec        10  got    10.0000  +-0.005  [S1 2019 US p.1725]
+PASS      faces toward +X: A free end of the wall                                        spec        15  got    15.0000  +-0.005  [S1 2019 US p.1725]
+PASS      faces toward -X: number of places                                              spec         1  got          1           [S1 2019 US p.1725]
+PASS      faces toward -X: outer face                                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.1725]
+PASS      slope toward +X: flat faces at 30 degrees from the guiding face                spec         1  got          1           [S1 2019 US p.1725]
+PASS      slope toward +X: height where it leaves the guiding face                       spec         7  got     6.9995  +-0.01   [S1 2019 US p.1725]
+PASS      faces toward +Y: number of places                                              spec         2  got          2           [S1 2019 US p.1725]
+PASS      faces toward +Y: W guiding face, from the outer face                           spec        10  got    10.0000  +-0.005  [S1 2019 US p.1725]
+PASS      faces toward +Y: A free end of the wall                                        spec        15  got    15.0000  +-0.005  [S1 2019 US p.1725]
+PASS      faces toward -Y: number of places                                              spec         1  got          1           [S1 2019 US p.1725]
+PASS      faces toward -Y: outer face                                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.1725]
+PASS      slope toward +Y: flat faces at 30 degrees from the guiding face                spec         1  got          1           [S1 2019 US p.1725]
+PASS      slope toward +Y: height where it leaves the guiding face                       spec         7  got     6.9995  +-0.01   [S1 2019 US p.1725]
+PASS      faces toward +Z: number of places                                              spec         3  got          3           [S1 2019 US p.1725]
+PASS      faces toward +Z: H shelf                                                       spec         5  got     5.0000  +-0.005  [S1 2019 US p.1725]
+PASS      faces toward +Z: counterbore floors                                            spec       7.6  got     7.6000  +-0.005  [S1 2019 US p.1725]
+PASS      faces toward +Z: B top face                                                    spec        10  got    10.0000  +-0.005  [S1 2019 US p.1725]
+PASS      faces toward -Z: number of places                                              spec         1  got          1           [S1 2019 US p.1725]
+PASS      faces toward -Z: mounting face                                                 spec         0  got     0.0000  +-0.005  [S1 2019 US p.1725]
+PASS      hole of the wall along X (F, X): cylinders on its axis                         spec         2  got          2           [S1 2019 US p.1725] axis at x = 11, y = 4
+PASS      hole of the wall along X (F, X): d2 through                                    spec       2.4  got     2.4000  +-0.005  [S1 2019 US p.1725]
+PASS      hole of the wall along X (F, X): d1 counterbore                                spec       4.8  got     4.8000  +-0.005  [S1 2019 US p.1725]
+PASS      hole of the wall along X (F, X): l from the top face to the counterbore floor  spec       2.4  got     2.4000  +-0.005  [S1 2019 US p.1725]
+PASS      hole of the wall along Y (F, X): cylinders on its axis                         spec         2  got          2           [S1 2019 US p.1725] axis at x = 4, y = 11
+PASS      hole of the wall along Y (F, X): d2 through                                    spec       2.4  got     2.4000  +-0.005  [S1 2019 US p.1725]
+PASS      hole of the wall along Y (F, X): d1 counterbore                                spec       4.8  got     4.8000  +-0.005  [S1 2019 US p.1725]
+PASS      hole of the wall along Y (F, X): l from the top face to the counterbore floor  spec       2.4  got     2.4000  +-0.005  [S1 2019 US p.1725]
+PASS      cylinders in all                                                               spec         4  got          4           [S1 2019 US p.1725]
+GAP       round relief in the inner corner                                               spec not printed  got          -           [S1 2019 US p.1725] drawn without a size, left out: the guiding faces meet in a sharp corner; never checked
+PASS      volume                                                                         spec      1940  got  1940.3973  +-0.019404 [S1 2019 US p.1725] from the printed letters: no other material or cut
+GAP       tolerances, roughness, material, hardness and surface treatment                spec not printed  got          -           [S1 2019 US p.1725] stated or left out, not geometry; never checked
+PASS      number of holes, counted on the page                                           spec         2  got          2           [S1 p.1725] the page shows 3, 1 of them not modeled: two counterbored through holes, one in each wall, and the round relief where the guiding faces meet, not modeled: it goes from the top to a little below the shelf (blind), where its wall is closed all around, and its size is not printed
+38/38 passed, 2 declared gaps (GAP rows: shown, not counted)

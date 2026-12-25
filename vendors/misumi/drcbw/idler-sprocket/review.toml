@@ -1,0 +1,54 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:415f6286fc287b65e7e1166429071a4ef934dd92def42ee1f87bd13c0aceac48"
+method = "pp.1527 and 1528 rendered large and read before the generator was opened; all 50 table rows typed from the page images and compared with data/sizes.csv by script (no difference); Dp recomputed from the chain pitch and the tooth number (double pitch: half the tooth number), all within 0.02; the chain drawings and tables on pp.1513, 1514, 1515, 1516 and 1519 read for the roller diameters; pp.1510 and 1520 searched for a 2060 chain. Not checked: the part was not built, no tool or check was run, the code reader was read, not executed. Later pass: the chain drawings and tables on 1513, 1514, 1516 and 1519 read again after row 6 was corrected. Nothing was built, run or measured in SolidCraft in this pass."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1527: 42 rows, every cell. D1 ends at the bearing outside, b at the inner face of each bearing, Dh at the bore between them, T at the two sides of the toothed plate, L over plate and hub, H at the hub outside. Merged cells: L 20 to 21 teeth then 22 (35), 22 to 19 teeth then 25 (40), 25 to 17 teeth then 28 (50), 32 to 17 teeth then 40 (60); T 4.3/7.2/8.7/11.7."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1528: 8 rows, every cell; 2060 has 40 and 45 for L and 83 and 80 for H."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1527: asterisks at 35-10, 35-12, 35-13, 40-10, 40-11, 40-12, 50-12, no others. No groove size on 1527 or 1528. Pages 1513 and 1514, cited here for the rollers, do print a groove diameter GD and a width (4.4 and 5.2) for the plain sprockets SP35B and SP40B of the same tooth number and hub; that is another product, so leaving the groove out is right."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1527 and 1528: plate on the left, hub to the right, one bearing flush at each end; the recipe has the plate at x = 0 and the hub toward +X."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1527: dots for DRCSBW in all rows of 35, 40 and 50, dashes in all rows of 60; 1528 names DRCBW only."
+
+[[row]]
+id = 6
+verdict = "corrected"
+note = "The roller diameters agree: 5.08 (CHE35 on 1513), 7.92 (CHE40 on 1514; the 7.95 there is the inner width between the link plates), 11.91 (CHE60 on 1516), and e on 1519, 7.95 for CHEW40 and 10.16 for CHEW50. All 14 recipe rows 40-10 to 40-26 have 7.92 now. No 2060 chain is printed on these pages: 2060 with the 11.91 of No.60 is marked derived and named under not_guaranteed. The diameters shape the tooth gaps only."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "No tooth form is printed; 30 degrees is marked as chosen and named under not_guaranteed."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1527: DRCBW50-20, DRCSBW40-25; 1528: DRCBW2040-23."
+
+[[holes]]
+codes = 'DRCS?BW.*'
+holes = 3
+source = "S1"
+page = "1527"
+note = "the sprocket's stepped bore (seat D1, Dh, seat D1 on one axis) and the bores d of the two bearings; the same on p.1528; no tapped, cross or wrench holes are drawn"

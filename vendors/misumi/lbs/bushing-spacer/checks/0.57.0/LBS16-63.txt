@@ -1,0 +1,16 @@
+== LBS16-63
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.384]
+PASS      L length                              spec     62.85  got    62.8500  +-0.05   [S1 2019 US p.384] printed limits 62.8 to 62.9 mm
+PASS      D outside diameter (Y)                spec      27.8  got    27.8000  +-0.1    [S1 2019 US p.384] printed limits 27.7 to 27.9 mm
+PASS      D outside diameter (Z)                spec      27.8  got    27.8000  +-0.1    [S1 2019 US p.384] printed limits 27.7 to 27.9 mm
+PASS      coaxial cylinders (bore, outside)     spec         2  got          2           [S1 2019 US p.384]
+PASS      d bore                                spec     17.15  got    17.0000  +-0.15   [S1 2019 US p.384] printed limits 17 to 17.3 mm
+PASS      D outside diameter (cylinder)         spec      27.8  got    27.8000  +-0.1    [S1 2019 US p.384] printed limits 27.7 to 27.9 mm
+PASS      sharp edges, start end                spec       yes  got        yes           [S1 2019 US p.384] as drawn: the end face reaches from the bore to the outside
+PASS      sharp edges, far end                  spec       yes  got        yes           [S1 2019 US p.384] as drawn: the end face reaches from the bore to the outside
+PASS      oil holes                             spec         0  got          0           [S1 2019 US p.384] ordered with MC only
+GAP       surface roughness                     spec 6.3 and 25  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
+GAP       material                              spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
+GAP       surface                               spec black oxide  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
+PASS      number of holes, counted on the page  spec         1  got          1           [S1 p.384] the bore; no cross hole without MC
+11/11 passed, 3 declared gaps (GAP rows: shown, not counted)

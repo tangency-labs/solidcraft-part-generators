@@ -1,0 +1,89 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "b8216ce23c2e8abd8a1cb424d56e7d0d5e06432c313273d9e5144df6038e8abe"
+catalogue = "MISUMI FA catalog 2019 US: Idler Sprockets, Idler Pins"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1526.pdf"
+pages = "1526 (left page of the PDF); no later edition of this file (_001, _002, _003) is published"
+
+[[dimension]]
+id = 1
+item = "Pin body by bearing No.: V (f6), D, d and the width b of the applicable bearing"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1526 table, Pin Body Size and Applicable Bearings"
+status = "published"
+note = "data/pins.csv. Merged cells, read by the painted cell lines."
+
+[[dimension]]
+id = 2
+item = "L = A + 3.8 to A + 20.8 and F by bearing No. and type S or W"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1526 table, Pin Body Size"
+status = "published"
+note = "data/pins.csv (over_a, F). In every row L - F + b/2 = A, as the drawings show A from the middle of the bearing at the shoulder to the far end."
+
+[[dimension]]
+id = 3
+item = "A and the range of B for every A, B in 5 mm steps"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1526 table, A Selection and B Selection"
+status = "published"
+note = "data/lengths.csv"
+
+[[dimension]]
+id = 4
+item = "Type S for one bearing, type W for two; IDPS only as type S"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1526 drawings and Available Types"
+status = "published"
+note = "data/types.csv; the dash under IDPS in every row of type W."
+
+[[dimension]]
+id = 5
+item = "F tolerance 0/-0.1"
+value = "0/-0.1"
+source = ["S1"]
+source_text = "drawing label"
+page = "1526 drawings"
+status = "labelled"
+note = "The part is drawn at the nominal F."
+
+[[dimension]]
+id = 6
+item = "Sides: the bearing seat V is at one end, F long; the thicker part D fills the rest up to the machine base"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1526 drawings of type S and W"
+status = "labelled"
+note = "In the model the bearing end is x = 0 and D is toward +X."
+
+[[dimension]]
+id = 7
+item = "Screw, washers and nut: M, K, H, T, t, t prime, h"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1526 table, Size of Screw / Washer"
+status = "published"
+note = "data/screws.csv (t_flat is the printed t with a prime). Not modeled: the hexagon and the holes of the washers are not printed."
+
+[[dimension]]
+id = 8
+item = "Part number form <type><bearing No.><S or W>-<A>-<B> (IDP6000S-16-35)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1526, Part Number Example"
+status = "published"
+note = "Read by the checker in src/ and by generator.rhai."

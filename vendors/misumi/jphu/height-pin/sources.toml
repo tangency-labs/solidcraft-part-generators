@@ -1,0 +1,59 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "fab797aba4dc0213619abaa47942c5853ed0e93252651b9aac9900aea7a8e351"
+catalogue = "MISUMI FA catalog 2019 US: Height Adjusting Pins, Press-Fit / Counterbore (corrected edition _003)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1638_003.pdf"
+pages = "1639 (right page of the PDF); _003 is the newest edition of this file on the server (_004 does not exist)"
+
+[[dimension]]
+id = 1
+item = "No. 3 to 8: the L range, D of the L configurable types, the D range of the Z types, d1, d2, H and the applicable screw"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1639, the two tables under Height Adjusting Pins - Counterbored"
+status = "published"
+note = "data/sizes.csv; both tables print the same d1, d2, H, L range and screw"
+
+[[dimension]]
+id = 2
+item = "Which feature each letter ends at: L end face to end face, H left end face to the counterbore floor, d2 counterbore, d1 through hole, D outside"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1639 drawing, side and end view"
+status = "labelled"
+note = "The counterbore opens to the left end of the side view; the end view shows d1 solid and d2 dashed, so it is seen from the other end"
+
+[[dimension]]
+id = 3
+item = "Chamfer 2-C0.5 or less on the two outer edges; L +0.01/0; D +-0.1"
+value = "0.5"
+source = ["S1"]
+source_text = "drawing label"
+page = "1639 drawing"
+status = "labelled"
+note = "data/drawing.csv; the largest chamfer is drawn"
+
+[[dimension]]
+id = 4
+item = "Types, materials, surface treatments and hardness"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1639 material table"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 5
+item = "Part number forms <type><No.>-<L> and <Z type><No.>-<L>-<D>"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1639 Part Number Example"
+status = "published"
+note = "JPHU3-10.00 and JPHUZ5-10.00-20"

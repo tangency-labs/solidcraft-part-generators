@@ -1,0 +1,37 @@
+id = "misumi.jiglx.centering-tool"
+name = "MISUMI motor adapter centering tools for LX actuators (JIGLX)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "JIGLX20-20"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Centering tool", "Motor adapter centering tool", "Assembly jig"]
+keywords = ["centering tool", "jig", "motor adapter", "linear actuator", "alignment"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "tool"
+generator  = "jiglx-centering-tool"
+pattern    = '^JIGLX(?P<series>20|26|30|45)-(?P<d>\d{2}(\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "JIGLX", series = "{series}", d_code = "{d}" }
+examples          = ["JIGLX20-20", "JIGLX30-38.1"]
+negative_examples = ["JIGLX20", "LX2001-B1", "JZB20-20"]
+
+[inputs]
+series = { choices = ["20", "26", "30", "45"] }
+d_code = { choices = ["20", "30", "36", "38.1", "50"] }
+
+[guarantee]
+not_guaranteed = [
+  "Every size is drawn at its nominal value. D is printed with the class h7 on pp.528, 532 and 536 and with H7 on p.540, although it is an outside diameter there too; d1 is printed with H7. The model carries no tolerance.",
+  "The drawings show small edge breaks without sizes; the edges are modeled sharp.",
+  "Concentricity (0.01 where the page prints it; its frame is empty for JIGLX20), material and surface treatment are stated as printed or left out and never checked. No weight is printed, so there is no mass check."
+]

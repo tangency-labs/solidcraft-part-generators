@@ -1,0 +1,108 @@
+# Every value of a configuration row is the column of the row list src/catalogue.py merges from data/ (printed values, V drawn at the middle of its limits).
+
+[[rows]]
+designs = ["bvf-standard"]
+data = "python:catalogue.STANDARD_ROWS"
+key = "{row_name}"
+[rows.values]
+flange_d = "flange_d"
+flange_t = "flange_t"
+pilot_d = "pilot_d"
+pilot_h = "pilot_h"
+recess_d = "recess_d"
+bore_d = "bore_d"
+web_t = "web_t"
+pitch_d = "pitch_d"
+hole_d = "hole_d"
+cbore_d = "cbore_d"
+cbore_t = "cbore_t"
+
+[[rows]]
+designs = ["bvf-sealed"]
+data = "python:catalogue.SEALED_ROWS"
+key = "{row_name}"
+[rows.values]
+flange_d = "flange_d"
+flange_t = "flange_t"
+pilot_d = "pilot_d"
+pilot_h = "pilot_h"
+recess_d = "recess_d"
+seat_d = "seat_d"
+seat_t = "seat_t"
+lip_d = "lip_d"
+recess_t = "recess_t"
+groove_in = "groove_in"
+groove_out = "groove_out"
+groove_t = "groove_t"
+gasket_out = "gasket_out"
+gasket_t = "gasket_t"
+pitch_d = "pitch_d"
+hole_d = "hole_d"
+cbore_d = "cbore_d"
+cbore_t = "cbore_t"
+
+[[rows]]
+designs = ["bvf-flat-round"]
+data = "python:catalogue.FLAT_ROUND_ROWS"
+key = "{row_name}"
+[rows.values]
+flange_d = "flange_d"
+flange_t = "flange_t"
+chamfer_c = "chamfer_c"
+bore_d = "bore_d"
+corner_r = "corner_r"
+pitch_d = "pitch_d"
+hole_d = "hole_d"
+cbore_d = "cbore_d"
+cbore_t = "cbore_t"
+
+[[rows]]
+designs = ["bvf-flat-square"]
+data = "python:catalogue.FLAT_SQUARE_ROWS"
+key = "{row_name}"
+[rows.values]
+flange_d = "flange_d"
+flange_t = "flange_t"
+chamfer_c = "chamfer_c"
+bore_d = "bore_d"
+corner_r = "corner_r"
+flat_w = "flat_w"
+pitch_d = "pitch_d"
+hole_d = "hole_d"
+cbore_d = "cbore_d"
+cbore_t = "cbore_t"
+
+[[rows]]
+designs = ["bvf-pilot-round"]
+data = "python:catalogue.PILOT_ROUND_ROWS"
+key = "{row_name}"
+[rows.values]
+flange_d = "flange_d"
+flange_t = "flange_t"
+chamfer_c = "chamfer_c"
+bore_d = "bore_d"
+corner_r = "corner_r"
+pilot_d = "pilot_d"
+pilot_h = "pilot_h"
+pitch_d = "pitch_d"
+hole_d = "hole_d"
+cbore_d = "cbore_d"
+cbore_t = "cbore_t"
+
+[[rows]]
+designs = ["bvf-pilot-square"]
+data = "python:catalogue.PILOT_SQUARE_ROWS"
+key = "{row_name}"
+[rows.values]
+flange_d = "flange_d"
+flange_t = "flange_t"
+chamfer_c = "chamfer_c"
+bore_d = "bore_d"
+corner_r = "corner_r"
+flat_w = "flat_w"
+pilot_d = "pilot_d"
+pilot_h = "pilot_h"
+pitch_d = "pitch_d"
+hole_d = "hole_d"
+cbore_d = "cbore_d"
+cbore_t = "cbore_t"

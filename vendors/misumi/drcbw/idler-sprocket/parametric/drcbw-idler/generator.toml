@@ -1,0 +1,312 @@
+format = "solidcraft-generator/2"
+id = "drcbw-idler"
+name = "MISUMI idler sprockets with hub and two bearings (DRCBW, DRCSBW)"
+license = "CC0-1.0"
+model = "drcbw-idler.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["DRCBW", "DRCSBW"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."35-10"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."35-12"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."35-13"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."35-14"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."35-15"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."35-16"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."35-18"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."35-20"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."35-21"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."35-25"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."35-32"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."40-10"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."40-11"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."40-12"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."40-13"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."40-14"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."40-15"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."40-16"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."40-17"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."40-18"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."40-19"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."40-20"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."40-24"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."40-25"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."40-26"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."50-12"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."50-14"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."50-15"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."50-17"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."50-18"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."50-20"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."50-24"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."50-28"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."60-12"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."60-14"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."60-15"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."60-17"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."60-19"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."60-20"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."60-22"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."60-25"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."60-30"]
+source = "S1"
+page = "2019 US p.1527"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."2040-21"]
+source = "S2"
+page = "2019 US p.1528"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."2040-23"]
+source = "S2"
+page = "2019 US p.1528"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."2040-25"]
+source = "S2"
+page = "2019 US p.1528"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."2050-19"]
+source = "S2"
+page = "2019 US p.1528"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."2050-21"]
+source = "S2"
+page = "2019 US p.1528"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."2050-25"]
+source = "S2"
+page = "2019 US p.1528"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."2060-19"]
+source = "S2"
+page = "2019 US p.1528"
+status = "needs_review"
+note = "Printed row; tooth form approximate"
+
+[rows."2060-25"]
+source = "S2"
+page = "2019 US p.1528"
+status = "needs_review"
+note = "Printed row; tooth form approximate"

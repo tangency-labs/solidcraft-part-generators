@@ -1,0 +1,39 @@
+id = "misumi.tbck.overpressure-clamp"
+name = "MISUMI timing belt fittings, overpressure prevention type (TBCK)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "TBCK-L075"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Timing belt clamp", "Overpressure prevention belt fitting", "TBCK"]
+keywords = ["belt clamp", "belt fitting", "belt holder", "open end belt", "rack", "support plate"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "overpressure-clamp"
+generator  = "tbck-clamp"
+pattern    = '^(?P<type>TBCK)-(?P<rest>(?:XL|L|H|S3M|S5M|S8M|MA3|MA5|MA8|T5|T10|AT5|AT10)\d{3})$'
+flags      = "i"
+confidence = "possible"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["TBCK-XL025", "TBCK-AT10250"]
+negative_examples = ["TBCK-XL", "TBCS-XL025", "TBCK-P5M100"]
+
+[inputs]
+part_type = { choices = ["TBCK"] }
+belt_type = { choices = ["XL", "L", "H", "S3M", "S5M", "S8M", "MA3", "MA5", "MA8", "T5", "T10", "AT5", "AT10"] }
+
+[guarantee]
+not_guaranteed = [
+  "The teeth are not modeled: the page prints no tooth form. The rack has a smooth strip instead, W wide and h high, whose top lies at the tooth tips; it does not grip a belt.",
+  "The support plate is drawn lying on the rack, shoulder on shoulder, as the page describes it. The belt is not drawn.",
+  "The tap drill diameters (M3 2.5, M4 3.3, M5 4.2 mm) are the usual ones for the coarse thread; the page does not print them.",
+  "The screws that come with the fitting are not modeled.",
+  "The limits of h and T3 (0.04 mm to both sides) are stated and never checked; other tolerances are not printed. Material and surface treatment are stated and never checked."
+]

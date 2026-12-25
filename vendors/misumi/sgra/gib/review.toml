@@ -1,0 +1,90 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "6f73463fce9f14ce7df7746ccab1a46539212698"
+sources_hash = "sha256:eaff58871a1ccab6004d4f669fb184783ea1cabeff6f9cd42418ae822160d117"
+method = "The cited PDF was fetched again (its sha256 equals the one in sources.toml), rendered large and read first; the feature at the end of every letter's extension lines, the tables and the hole counts were noted before the generator was opened. A script then compared that reading with data/, and the recipe features, its configuration rows, the code reader, the row map and the checker's parser were read in words. Remarks: the SC table does not tie SC to the ordered S, so a value above S (SC21 with S 15) is accepted as printed, although the figure shows a shallower groove; the NC figure shows no type name, and NC is accepted for both. Not checked: no SolidCraft build, no spec check, no other repository check was run for this review, so whether SolidCraft lists the same number of holes is open; no person has read it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "737: all cells for B 40, 50, 60 and 80 agree, with the A and S selections of each; one table for both types."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "737: the d1 circles are dashed in the front view, which shows the grooved face, and the side view has the wide part at the face away from the groove; the text says from the opposite side. The recipe cuts d1 from the back face, h deep, and d2 through, on the lands Y apart."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "737: four threads M open at the grooved face, on the lands; the Mx2 lines end at the grooved face and at the end of the full thread. The two d2 holes lie on the center line of the groove, wide part next to the groove floor, h counted from that floor. The recipe has the threads at the four land places and the counterbores from the groove floor down."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "737: W ends at the two groove walls, S at the grooved face and the groove floor, both +0.15/+0.05. Drawn at +0.1, named."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "737: C0.5 or less at the four corners of the front view, drawn 0.5; R0.2 or less at the two inner groove corners, left out. Both are named."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "737: SC runs from the grooved face to the new floor; 1 to 21 for B 50 and 60 in one cell, 1 to 28 for B 80, 1 mm steps, not for B 40. No limits are printed for SC."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "737: d H7 is 5, 6, 6, 8; two holes, one on each land, Y apart; dashed through the whole height in the lower figure. H7 is not checked."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "737: measured in the figure, the dowel axis is in the middle of the length within the line width; no number is printed. Named under not_guaranteed."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "737: SGRA40-50-12 and SGRA80-100-25-SC10; the form prints (SC / NC). A code with both is refused."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "737: 1045 carbon steel equivalent, hardened electroless nickel plating after grinding, HV 500~."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "737: no tap drill is printed; 3.3, 4.2 and 5.0 are size less coarse pitch, marked approximate and named."
+
+[[holes]]
+codes = 'SGRA[0-9-]+(-SC[0-9]+)?'
+holes = 4
+source = "S1"
+page = "737"
+note = "four holes d2, counterbored d1 from the back"
+
+[[holes]]
+codes = 'SGRA[0-9-]+-NC'
+holes = 6
+source = "S1"
+page = "737"
+note = "four counterbored holes and two dowel holes through"
+
+[[holes]]
+codes = 'SGRB[0-9-]+(-SC[0-9]+)?'
+holes = 6
+source = "S1"
+page = "737"
+note = "four blind threaded holes M in the lands and two holes d2 in the groove, counterbored from its floor"
+
+[[holes]]
+codes = 'SGRB[0-9-]+-NC'
+holes = 8
+source = "S1"
+page = "737"
+note = "four blind threaded holes, two counterbored holes in the groove and two dowel holes through"

@@ -1,0 +1,19 @@
+== TFZB20-20
+PASS      one closed body                            spec         1  got          1           [S1 2019 US p.464]
+PASS      first end face at x = 0                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.464]
+PASS      coaxial cylinders (bore, outside)          spec         2  got          2           [S1 2019 US p.464]
+PASS      d bore, before press-fit                   spec     20.24  got    20.2430  +-0.06   [S1 2019 US p.464] printed limits 20.183 to 20.303 mm
+PASS      D outside diameter                         spec     26.09  got    26.0850  +-0.025  [S1 2019 US p.464] printed limits 26.06 to 26.11 mm
+PASS      L length                                   spec     19.88  got    20.0000  +-0.125  [S1 2019 US p.464] printed limits 19.75 to 20 mm
+PASS      a chamfer, first end, bore, radial leg     spec       0.8  got     0.8000  +-0.005  [S1 2019 US p.464]
+PASS      a chamfer, first end, bore, axial leg      spec       0.8  got     0.8000  +-0.005  [S1 2019 US p.464]
+PASS      a chamfer, far end, bore, radial leg       spec       0.8  got     0.8000  +-0.005  [S1 2019 US p.464]
+PASS      a chamfer, far end, bore, axial leg        spec       0.8  got     0.8000  +-0.005  [S1 2019 US p.464]
+PASS      a chamfer, far end, outside, radial leg    spec       0.8  got     0.8000  +-0.005  [S1 2019 US p.464]
+PASS      a chamfer, far end, outside, axial leg     spec       0.8  got     0.8000  +-0.005  [S1 2019 US p.464]
+PASS      a chamfer, first end, outside, radial leg  spec       0.8  got     0.8000  +-0.005  [S1 2019 US p.464]
+PASS      a chamfer, first end, outside, axial leg   spec       0.8  got     0.8000  +-0.005  [S1 2019 US p.464]
+GAP       diameter of the bore after press-fit       spec printed as a reference value  got          -           [S1 2019 US p.464] DECLARED GAP: never checked
+GAP       material                                   spec PTFE resin with lubricant and special filler  got          -           [S1 2019 US p.464] DECLARED GAP: never checked
+PASS      number of holes, counted on the page       spec         1  got          1           [S1 p.464] the bore, from end to end
+15/15 passed, 2 declared gaps (GAP rows: shown, not counted)

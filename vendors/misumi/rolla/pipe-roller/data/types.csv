@@ -1,0 +1,6 @@
+key,prefix,column,lined,core,surface,hardness,source,page,status
+ROLLA,A,aluminum,no,aluminum alloy,clear anodize,none printed,S1,1157,published
+ROLAU,U,aluminum,yes,aluminum alloy,"urethane lining, natural color",Shore A90,S1,1157,published
+ROLAG,U,aluminum,yes,aluminum alloy,"urethane lining, natural color",Shore A70,S1,1157,published
+ROLLM,M,steel,no,steel,electroless nickel plating,none printed,S1,1157,published
+ROLLS,S,stainless,no,304 stainless steel,none printed,none printed,S1,1157,published

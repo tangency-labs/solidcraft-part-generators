@@ -1,0 +1,15 @@
+== GEAHB0.8-40-5-A-6
+PASS      one closed gear body                         spec         1  got          1           [S1 2019 US p.1474]
+PASS      toothed zone starts at x = 0                 spec         0  got     0.0000  +-1e-05  [S1 2019 US p.1474]
+PASS      B face width (shape A)                       spec         5  got     5.0000  +-1e-05  [S1 2019 US p.1474]
+PASS      teeth on the x = 0 face                      spec        40  got         40           [S1 2019 US p.1474]
+PASS      tooth thickness on the tip circle D          spec    0.6085  got     0.6085  +-0.005  [S1 2019 US p.1474] involute, no backlash
+GAP       a tooth is centered on the tapped hole (+Y)  spec not printed  got          -           [S1 2019 US p.1474] chosen; never checked
+PASS      tooth flanks on the x = 0 face               spec        80  got         80           [S1 2019 US p.1474]
+PASS      flank distance from the involute             spec         0  got     0.0006  +-0.015  [S1 2019 US p.1474] module 0.8, 20 degrees
+PASS      G root diameter                              spec        30  got    30.0000  +-0.0001 [S1 2019 US p.1474]
+PASS      D tip diameter                               spec      33.6  got    33.6000  +-0.0001 [S1 2019 US p.1474]
+PASS      P bore                                       spec         6  got     6.0000  +-0.0001 [S1 2019 US p.1474]
+PASS      no tapped hole                               spec         0  got          0           [S1 2019 US p.1474]
+PASS      number of holes, counted on the page         spec         1  got          1           [S1 p.1474] the shaft bore; straight bore types have no tapped hole
+12/12 passed, 1 declared gap (GAP rows: shown, not counted)

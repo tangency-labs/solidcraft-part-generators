@@ -1,0 +1,11 @@
+key,form,material,surface,hardness
+JPHU,fixed,O1 tool steel or equivalent,none printed,"treated, 60 to 63 HRC min."
+JPHUZ,configurable,O1 tool steel or equivalent,none printed,"treated, 60 to 63 HRC min."
+BJPHU,fixed,O1 tool steel or equivalent,black oxide,"treated, 60 to 63 HRC min."
+BJPHUZ,configurable,O1 tool steel or equivalent,black oxide,"treated, 60 to 63 HRC min."
+HJPHU,fixed,O1 tool steel or equivalent,hard chrome plating,"treated, 60 to 63 HRC min.; plating 750 HV min."
+HJPHUZ,configurable,O1 tool steel or equivalent,hard chrome plating,"treated, 60 to 63 HRC min.; plating 750 HV min."
+SJPHU,fixed,304 stainless steel,none printed,none printed
+SJPHUZ,configurable,304 stainless steel,none printed,none printed
+CJPHU,fixed,440C or 420 stainless steel,none printed,"treated, 50 to 55 HRC min."
+CJPHUZ,configurable,440C or 420 stainless steel,none printed,"treated, 50 to 55 HRC min."

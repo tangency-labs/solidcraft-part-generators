@@ -1,0 +1,11 @@
+key,tenths
+l_min,100
+l_max,1000
+vkc_d_min,60
+vkc_d_max,400
+vkc_v_min,30
+vkc_l_max,400
+vkc_v_small,50
+vkc_ratio_small,40
+vkc_ratio,30
+v_middle,2

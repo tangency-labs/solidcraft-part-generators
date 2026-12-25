@@ -1,0 +1,89 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "b277e3141a36ae9ad862387e20b63a17b70b00877c66d1b6fbd5011fbc8823ee"
+catalogue = "MISUMI FA catalog 2019 US: Timing Belts Guides"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1446.pdf"
+pages = "1446 (left page of the PDF); no later edition of this file (_001, _002, _003) is published"
+
+[[dimension]]
+id = 1
+item = "A, B, C, D, E and applicable belts of the ten nominal sizes 100 to 500"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1446 table"
+status = "published"
+note = "data/sizes.csv. The cells are merged over several rows and were read by the painted cell lines. D = B + E holds in every row."
+
+[[dimension]]
+id = 2
+item = "Counterbored hole: d, d1 and h for the screws 4, 5 and 6"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1446, Details of Hole Dimensions"
+status = "published"
+note = "data/screws.csv. h is the depth of the counterbore from the channel floor."
+
+[[dimension]]
+id = 3
+item = "L 200 to 1800 mm in 10 mm steps, P 50 to 500 mm in 5 mm steps, H 2 to 10 holes, K 4, 5 or 6"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1446 table"
+status = "published"
+note = "data/ranges.csv and data/screws.csv. The row of nominal 100 has a dash under P, H and K, and the note below the table says that 100 is not available for BTGZ."
+
+[[dimension]]
+id = 4
+item = "Hole row: the first and the last hole lie F = (L - P x (H - 1)) / 2 from the ends, F 8 mm or more; the row lies A/2 from the channel wall"
+value = "8"
+source = ["S1"]
+source_text = "drawing label"
+page = "1446 drawing of BTGZ"
+status = "labelled"
+note = "data/drawing.csv. With the printed steps of L and P, F is a multiple of 2.5 mm, so the smallest F that occurs is 10 mm. The page also asks for 3 mm between a hole and the end face, and A of d1 + 6 or more; every offered code keeps both."
+
+[[dimension]]
+id = 5
+item = "Types BTG (no hole) and BTGZ (one row of counterbored holes), material UHMW"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1446 table and drawings"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 6
+item = "Sides: the channel is open to one side; the counterbores start at the channel floor and the holes go through to the flat back"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1446 end views"
+status = "labelled"
+note = "In the model the flat back is z = 0, the open side of the channel is +Z, the guide runs along X from x = 0 and y = 0 is the middle of the width."
+
+[[dimension]]
+id = 7
+item = "Tolerances: A, B, C, D, E +-0.2; L +-1.0"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1446, Accuracy Standards"
+status = "published"
+note = "data/drawing.csv; the part is drawn at the nominal values."
+
+[[dimension]]
+id = 8
+item = "Part number form BTG<nominal>-<L> (BTG150-300) and BTGZ<nominal>-<L>-P<P>-H<H>-K<K> (BTGZ200A-1200-P160-H8-K5)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1446, Part Number Example"
+status = "published"
+note = "Read by the checker in src/ and by generator.rhai."

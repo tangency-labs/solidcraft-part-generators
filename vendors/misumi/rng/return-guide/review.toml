@@ -1,0 +1,44 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "077a0a7a6440edbd1f853a264e70514cb80b3d10"
+sources_hash = "sha256:33ae2048bbd61e72b0bbb1a0d74cca07fc013b91e7c736d0f9e66a227d3c8cf9"
+method = "p.1522 rendered large and read before the generator was opened; the RNG table compared with data/ and the recipe rows by eye; D = R - r and the height of the threads recomputed; each letter followed through the recipe. Not checked: the part was not built, no tool or check was run, the code reader was read only through its tables."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1522: 30 cells; the drawing carries 25, 3 and R60 where the table has F, G and R, and the table's R 64 for nominal 5 fits D = R - r. A overall width, B groove width, C between the two threads, D groove depth, E from the top edge of the back down to the threads."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1522: the center of both arcs lies 3 behind the back and 3 below the bottom."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1522: the groove is in the middle of A, open on the rounded side; the dashed arc r runs from the back to the bottom about the same center."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1522: 2-M from the flat back, F to the end of the full thread; the drill runs on. The threads are in the back, not in the bottom. At nominal 5 they are 8.9 mm above the bottom, inside the part."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1522: RNG3 and RNG3-SET; SET is offered for all three and is refused as not modeled, which not_guaranteed names. Polyethylene."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1522: no tap drill printed; 5 and 6.8 are marked approximate and named under not_guaranteed."
+
+[[holes]]
+codes = 'RNG[345]'
+holes = 2
+source = "S1"
+page = "1522"
+note = "2-M: two blind tapped holes in the flat back; the bracket set, which has four holes of its own, is not part of these codes"

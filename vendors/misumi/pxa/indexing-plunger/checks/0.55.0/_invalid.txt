@@ -1,0 +1,26 @@
+PXA8	PXA8: M8 is not offered for PXA (2019 US catalog p.1764); offered: M10, M12, M16
+PXK20	PXK20: M20 is not offered for PXK (2019 US catalog p.1764); offered: M10, M12, M16
+SXPA6	SXPA6: M6 is not offered for SXPA (2019 US catalog p.1764); offered: M10, M12, M16
+SXYA10	SXYA10: SXYA is not offered (2019 US catalog p.1764 prints a dash in its place); the stainless steel rest position type is SXYK, with lock nut
+SXYA16	SXYA16: SXYA is not offered (2019 US catalog p.1764 prints a dash in its place); the stainless steel rest position type is SXYK, with lock nut
+PMXA6	PMXA6: 6 is not offered for PMXA (2019 US catalog p.1764); offered: 6M, 8M, 10M, 12M; did you mean PMXA6M?
+PMXYK12	PMXYK12: 12 is not offered for PMXYK (2019 US catalog p.1764); offered: 6M, 8M, 10M, 12M; did you mean PMXYK12M?
+PMXK16M	PMXK16M: 16M is not offered for PMXK (2019 US catalog p.1764); offered: 6M, 8M, 10M, 12M
+FPXA6	FPXA6: M6 is not offered for FPXA (2019 US catalog p.1765); offered: M8, M8L, M10, M10L, M12, M12L, M16, M16L
+FPXR20L	FPXR20L: M20L is not offered for FPXR (2019 US catalog p.1765); offered: M8, M8L, M10, M10L, M12, M12L, M16, M16L
+PXTAB10	PXTAB10: the stroke S is missing (2019 US catalog p.1765); did you mean PXTAB10-5 or PXTAB10-8?
+PXTSS16	PXTSS16: the stroke S is missing (2019 US catalog p.1765); did you mean PXTSS16-7 or PXTSS16-12?
+PXTAB105	PXTAB105: did you mean PXTAB10-5?
+PXTNS1612	PXTNS1612: did you mean PXTNS16-12?
+PXTAB10-6	PXTAB10-6: S 6 is not offered for PXTAB10 (2019 US catalog p.1765); offered: 5, 8; did you mean PXTAB12-6?
+PXTYB12-7	PXTYB12-7: S 7 is not offered for PXTYB12 (2019 US catalog p.1765); offered: 6, 10; did you mean PXTYB16-7?
+PXTSB16-9	PXTSB16-9: S 9 is not offered for PXTSB16 (2019 US catalog p.1765); offered: 7, 12
+PXTAS8-5	PXTAS8-5: M8 is not offered for PXTAS (2019 US catalog p.1765); offered: M10, M12, M16
+PXSAN10	PXSAN10: M10 is not offered for PXSAN (2019 US catalog p.1766); offered: M12, M16
+PXRKS20	PXRKS20: M20 is not offered for PXRKS (2019 US catalog p.1766); offered: M12, M16
+PXSA10	PXSA10: M10 is not offered for PXSA (2019 US catalog p.1766); offered: M12, M16
+PXRK8	PXRK8: M8 is not offered for PXRK (2019 US catalog p.1766); offered: M12, M16
+PMXSB12	PMXSB12: M12 is not offered for PMXSB (2019 US catalog p.1767); offered: M8, M10
+PMXYSM6	PMXYSM6: M6 is not offered for PMXYSM (2019 US catalog p.1767); offered: M8, M10
+PXAL6	PXAL6: M6 is not offered for PXAL (2019 US catalog p.1767); offered: M8, M8L, M10, M10L, M12, M12L, M16, M16L
+SXPKL20L	SXPKL20L: M20L is not offered for SXPKL (2019 US catalog p.1767); offered: M8, M8L, M10, M10L, M12, M12L, M16, M16L

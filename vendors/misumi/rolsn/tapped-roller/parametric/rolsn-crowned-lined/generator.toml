@@ -1,0 +1,198 @@
+format = "solidcraft-generator/2"
+id = "rolsn-crowned-lined"
+name = "MISUMI ROCUSN and ROCUAN tapped rollers, crowned, with a lining"
+license = "CC0-1.0"
+model = "rolsn-crowned-lined.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["ROCUSN", "ROCUAN"] }
+size = { type = "int", min = 1, max = 9999 }
+bore = { type = "int", min = 1, max = 9999 }
+length_mm = { type = "int", min = 1, max = 9999 }
+alt = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9-]" }
+glued = { type = "choice", values = ["UDC"] }
+run_a = { type = "int", min = 1, max = 9999999999 }
+run_b = { type = "int", min = 1, max = 9999999999 }
+
+[[template]]
+pattern = '{part_type}{size}\-{bore}\-{length_mm}[\-{alt}]'
+
+[[template]]    # the hyphen before the alteration is missing: refused, with the code it stands for
+pattern = '{part_type}{size}\-{bore}\-{length_mm}{glued}'
+
+[[template]]    # a hyphen between the numbers is missing: refused, with the codes it can stand for
+pattern = '{part_type}{run_a}\-{run_b}[\-{alt}]'
+
+[rows."U-20-8"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-25-8"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-25-10"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-25-12"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-30-8"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-30-10"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-30-12"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-30-15"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-35-10"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-35-12"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-35-15"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-35-20"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-40-10"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-40-12"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-40-15"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-40-20"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-50-12"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-50-15"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-50-20"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-50-25"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-60-12"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-60-15"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-60-20"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-60-25"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-60-30"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-80-15"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-80-20"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-80-25"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"
+
+[rows."U-80-30"]
+source = "S1"
+page = "2019 US p.1144"
+status = "needs_review"
+note = "Printed D, d and M; core under the lining D - 6"

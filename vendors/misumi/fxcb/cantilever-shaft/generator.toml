@@ -1,0 +1,59 @@
+id = "misumi.fxcb.cantilever-shaft"
+name = "MISUMI cantilever shafts, threaded pilot, with tapped end"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FXCB12-20-F30-G6-MA6"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Cantilever shaft", "Idler shaft", "Pivot pin", "FXCB", "FXDB", "LXCB"]
+keywords = ["cantilever shaft", "idler shaft", "idler axle", "pivot pin", "fulcrum pin", "threaded pilot", "tapped end"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "fxcb-standard"
+generator  = "fxcb-standard"
+pattern    = '^(?P<type>FXCB|PFXCB|SFXCB|FXNCB|PFXNCB|SFXNCB)(?P<rest>\d+A?-\d+-F\d+-G\d+(?:-N\d+)?-MA\d+(?:-YKC|-WSC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FXCB6-20-F30-G5-MA3", "SFXNCB18-30-F35-G12-N18-MA10-YKC-WSC", "FXCB15-10-F21-G7-MA6-WSC"]
+negative_examples = ["FXCB6-20", "FXDB6-20-F30-G5-MA3", "FXCB6-20-F30-G5-MA3-LKC"]
+
+[[declares.matches]]
+id         = "fxcb-stepped"
+generator  = "fxcb-stepped"
+pattern    = '^(?P<type>FXDB|PFXDB|SFXDB)(?P<rest>\d+A?-\d+-F\d+-G\d+-MA\d+(?:-YKC|-WSC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SFXDB6-7-F100-G7-MA3", "FXDB17-20-F30-G5-MA6-WSC", "FXDB30A-17-F40-G5-MA20-YKC-WSC"]
+negative_examples = ["SFXDB6-7", "LXCB6-7-F100-G7-MA3", "SFXDB6-7-F100-G7-MA3-LKC"]
+
+[[declares.matches]]
+id         = "fxcb-hex"
+generator  = "fxcb-hex"
+pattern    = '^(?P<type>LXCB|PLXCB|SLXCB)(?P<rest>\d+A?-\d+-F\d+-G\d+-MA\d+(?:-YKC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["PLXCB6-16-F25-G10-MA3", "LXCB18-20-F30-G5-MA6", "SLXCB30A-4-F150-G12-MA16"]
+negative_examples = ["PLXCB6-16", "FXCB6-16-F25-G10-MA3", "PLXCB6-16-F25-G10-MA3-LKC"]
+
+[inputs]
+part_type = { choices = ["FXCB", "PFXCB", "SFXCB", "FXNCB", "PFXNCB", "SFXNCB", "FXDB", "PFXDB", "SFXDB", "LXCB", "PLXCB", "SLXCB"] }
+
+[guarantee]
+not_guaranteed = [
+  "Stepped types with W smaller than V: the page dimensions the wrench flats only from Y 17. For Y 7 to 16 they run over the whole Y, as on the standard type; no length is printed.",
+  "The threads are cosmetic: no helix is cut. The bores have a tap drill size that the page does not print, and flat bottoms: the drawn drill points have no size.",
+  "The drawing shows the drilled hole a little deeper than the thread of a tapped hole and prints no depth for it: the bore ends with the thread, at MA x 2.",
+  "Chamfers and the reliefs drawn at the shoulders have no printed size and are left out, as is the R1max at the boss of the stepped type.",
+  "The page says these types may have center holes, depending on the dimensions, and prints none: no center hole is modeled.",
+  "YKC changes only the Y tolerance. Tolerances, perpendicularity, concentricity, surface finish, hardness, material and mass are stated or left out and never checked."
+]

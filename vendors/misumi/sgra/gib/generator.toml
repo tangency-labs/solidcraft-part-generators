@@ -1,0 +1,41 @@
+id = "misumi.sgra.gib"
+name = "MISUMI grooved gibs (SGRA and SGRB)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SGRB40-50-12"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Gib", "Grooved gib", "Slide guide", "SGRA", "SGRB"]
+keywords = ["gib", "grooved gib", "slide guide", "keyed guide", "slide rail block", "gib with groove"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "sgra-gib"
+generator  = "sgra-gib"
+pattern    = '^(?P<type>SGR[AB])(?P<rest>\d{2}-\d{2,3}-\d{2}(?:-SC\d{1,2}|-NC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SGRA40-50-12", "SGRB80-100-25-SC10", "SGRA60-80-15-NC"]
+negative_examples = ["SGRA40-50", "SGRA40-50-12-ZC"]
+
+[inputs]
+part_type = { choices = ["SGRA", "SGRB"] }
+length = { min = 40, max = 120 }
+groove_depth = { min = 1, max = 28 }
+
+[guarantee]
+not_guaranteed = [
+  "The printed limits of W and S (+0.05 to +0.15) leave out the nominal value, so both are drawn at the middle of their limits: W + 0.1 and S + 0.1 mm. No limits are printed for SC, which is drawn at its nominal value.",
+  "The two dowel holes of NC have a printed diameter and row (Y), but no printed place along A. They are drawn in the middle of A, where the page shows them.",
+  "The four corners are printed C0.5 or less and drawn C0.5; the check accepts any chamfer above 0 and up to 0.5 mm. The radius in the groove corners, R0.2 or less, is left out.",
+  "Tap drill diameters are not printed (approximate). Threads are cosmetic, ISO coarse. The drill beyond the thread depth M x 2 is drawn without a size and left out, so each threaded bore ends flat at the thread depth.",
+  "The groove and the hole rows are centered in B as the front view shows them, without a number.",
+  "Tolerances other than those of W and S, surface roughness, material, hardness and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."
+]

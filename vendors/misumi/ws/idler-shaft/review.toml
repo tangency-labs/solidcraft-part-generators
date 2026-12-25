@@ -1,0 +1,39 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "077a0a7a6440edbd1f853a264e70514cb80b3d10"
+sources_hash = "sha256:612e4883149f2017bb845e895c7116dbc5ea9d1256bb0d484575a74b8a235dce"
+method = "p.1429 rendered large and read before the generator was opened; all six rows compared with data/ and the recipe rows by eye, L = l2 + A + B + l1 recomputed; each letter followed through the recipe. Not checked: the part was not built, no tool or check was run, the code reader was read only through its tables."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1429: 54 cells including the pitches. l2 is the length of the left thread M2, A of the round seat D, B of the hexagon, l1 of the right thread M1, L over all; E across the flats. Only 010S has M8 x 1.25, on M2. The recipe uses the coarse pitch, which is the printed one in every row."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1429: -0.03 over -0.06 beside D. Drawing D 0.045 mm smaller is the middle of the two limits, and it is named."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1429: from the left M2, D, hexagon, M1. The recipe has the same order from x = 0. Both ends are threaded, the longer thread M1 is next to the hexagon."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1429: the end view has flats left and right at E and corners at the top and bottom."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1429: WS222S; the material and the accessories as printed."
+
+[[holes]]
+codes = 'WS\d{3}S'
+holes = 0
+source = "S1"
+page = "1429"
+note = "a solid shaft with two outside threads; no center holes and no cross holes are drawn"

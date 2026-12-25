@@ -1,0 +1,10 @@
+# Every configuration row holds the printed row of its No. (p.384). The outside diameter is the middle of the printed limits D -0.1/-0.3.
+[[rows]]
+designs = ["lbs-bushing-spacer"]
+match = "(?P<n>\\d+)(-MC)?"
+data = "sizes.csv"
+key = "{key}"
+find = "{n}"
+same = true
+[rows.values]
+outer_drawn = 'outer_d - 0.2'

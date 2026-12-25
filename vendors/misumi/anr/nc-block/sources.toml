@@ -1,0 +1,103 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "ae791e72d2fcd99dd478d46ae643f3ca4a6465676220ae7009694b70a8b059f4"
+catalogue = "MISUMI FA catalog 2019 US: NAAMS Components, NC Blocks - Rectangular"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1926.pdf"
+pages = "1927 (right page of the PDF); no later edition of this file (_001, _002) is published"
+
+[[source]]
+id = "S2"
+sha256 = "c87437fc11c6b921e3306e0577a1380ec9dc44145d73f5f96f649d43b6e78024"
+catalogue = "MISUMI FA catalog 2019 US: NAAMS Components, NC Blocks - Rectangular"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1928.pdf"
+pages = "1928 (left page) and 1929 (right page); no later edition is published"
+
+[[source]]
+id = "S3"
+sha256 = "030844ff9e14861c9e9670339cd9de4f38d100e2a4b9a5866bda59e47e36fb77"
+catalogue = "MISUMI FA catalog 2019 US: NAAMS Components, NC Blocks - Rectangular"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1930.pdf"
+pages = "1930 (left page); no later edition is published"
+
+[[dimension]]
+id = 1
+item = "The 60 specification numbers with series, A, selection hole, dowel hole and material"
+value = ""
+source = ["S1", "S2", "S3"]
+source_text = "printed table"
+page = "1927 to 1930 specification tables"
+status = "published"
+note = "data/specs.csv; the second table heading of p.1927 names an L-shaped block, its drawing and codes are the rectangular block. The example code ANR-320 on p.1927 is listed on p.1928."
+
+[[dimension]]
+id = 2
+item = "Hole line to the right edge 12.5 / 10.0, thickness 25.0 / 20.0, side hole depth 25.0 / 20.0"
+value = ""
+source = ["S1", "S2", "S3"]
+source_text = "drawing label"
+page = "1927 to 1930 drawings"
+status = "labelled"
+note = "data/series.csv"
+
+[[dimension]]
+id = 3
+item = "Long side 100.0"
+value = "100.0"
+source = ["S1", "S2", "S3"]
+source_text = "drawing label"
+page = "1927 to 1930 drawings"
+status = "labelled"
+note = "data/drawing.csv; across the front view for the through holes, front to back for the side holes"
+
+[[dimension]]
+id = 4
+item = "Hole places: 9.0 from the bottom edge, then 15.00, 30.000 and 45.00 from the first dowel hole"
+value = ""
+source = ["S1", "S2", "S3"]
+source_text = "drawing label"
+page = "1927 to 1930 front views"
+status = "labelled"
+note = "data/drawing.csv; 45.00 on pp.1929 and 1930 only"
+
+[[dimension]]
+id = 5
+item = "Dowel hole limits: 8F7 +0.013/+0.028, 6F7 +0.010/+0.022"
+value = ""
+source = ["S1", "S2", "S3"]
+source_text = "printed table"
+page = "1927 to 1930 dowel hole tables"
+status = "published"
+note = "data/dowels.csv; drawn at the middle of the limits"
+
+[[dimension]]
+id = 6
+item = "Selection holes: M10x1.5, M8x1.25, diameter 11 and 9 through"
+value = ""
+source = ["S1", "S2", "S3"]
+source_text = "printed table"
+page = "1927 to 1930 hole selection tables"
+status = "published"
+note = "data/selection.csv"
+
+[[dimension]]
+id = 7
+item = "Tap drill of M10 and M8: 8.5 and 6.8 mm"
+value = ""
+source = ["S1"]
+source_text = "not printed"
+page = "1927 to 1930 print the thread only"
+status = "approximate"
+note = "data/selection.csv; shown by the check, never counted as a pass"
+
+[[dimension]]
+id = 8
+item = "Materials and coatings: 4140 alloy steel with black oxide, 304 stainless steel"
+value = ""
+source = ["S1", "S2", "S3"]
+source_text = "printed table"
+page = "1927 to 1930 material tables"
+status = "published"
+note = "data/materials.csv"

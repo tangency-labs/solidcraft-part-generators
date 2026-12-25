@@ -1,0 +1,72 @@
+format = "solidcraft-generator/2"
+id = "lmst-fixing-plate"
+name = "MISUMI LMST linear bushing fixing plate"
+license = "CC0-1.0"
+model = "lmst-fixing-plate.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["LMST"] }
+size_code = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D1, W, H, B, t, d, P and h"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D1, W, H, B, t, d, P and h"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D1, W, H, B, t, d, P and h"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D1, W, H, B, t, d, P and h"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D1, W, H, B, t, d, P and h"
+
+[rows."13"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D1, W, H, B, t, d, P and h"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D1, W, H, B, t, d, P and h"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D1, W, H, B, t, d, P and h"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D1, W, H, B, t, d, P and h"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.384"
+status = "needs_review"
+note = "Printed D1, W, H, B, t, d, P and h"

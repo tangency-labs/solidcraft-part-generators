@@ -1,0 +1,12 @@
+key,design,name,material,surface,hardness,tip_material,tip_hardness,sizes,near,source,page,status
+RSM,ball,"clamping screw, ball type",4137 alloy steel,black oxide,38 to 43 HRC,52100 bearing steel,55 to 60 HRC,3|4|5|6|8|10|12|16,,S1,1716,published
+RSU,ball,"stainless clamping screw, ball type",302HQ stainless steel,none printed,none printed,440C stainless steel,55 HRC or more,3|4|5|6|8|10|12|16,,S1,1716,published
+FSM,flat,"clamping screw, angle type",4137 alloy steel,black oxide,38 to 43 HRC,52100 bearing steel,55 to 60 HRC,4|5|6|8|10|12|16,FSU,S1,1716,published
+FSU,flat,"stainless clamping screw, angle type",302HQ stainless steel,none printed,none printed,440C stainless steel,55 HRC or more,4|5|6|8|10|12,FSM,S1,1716,published
+FSMB,flat,"clamping screw, non-reverse type",4137 alloy steel,black oxide,none printed,52100 bearing steel,55 to 60 HRC,6|8|10|12|16,FSM,S1,1717,published
+FSUB,flat,"stainless clamping screw, non-reverse type",304 stainless steel,none printed,none printed,440C stainless steel,55 to 60 HRC,6|8|10|12|16,FSU,S1,1717,published
+FSMG,flat,"clamping screw, serration type",4137 alloy steel,black oxide,none printed,52100 bearing steel,55 to 60 HRC,6|8|10|12|16,FSM,S1,1717,published
+FSUG,flat,"stainless clamping screw, serration type",304 stainless steel,none printed,none printed,440C stainless steel,55 to 60 HRC,6|8|10|12|16,FSU,S1,1717,published
+BALTAR,long,"long-lock screw, SR head",1045 carbon steel or equivalent,black oxide,none printed,440C stainless steel,55 to 60 HRC,6|8|10,SALTAR|BALTAN,S1,1717,published
+SALTAR,long,"stainless long-lock screw, SR head",304 stainless steel,none printed,none printed,440C stainless steel,55 to 60 HRC,6|8|10,BALTAR|BALTAN,S1,1717,published
+BALTAN,long-flat,"stainless long-lock screw, flat head",304 stainless steel,none printed,none printed,440C stainless steel,55 to 60 HRC,6|8|10,SALTAR|BALTAR,S1,1717,published

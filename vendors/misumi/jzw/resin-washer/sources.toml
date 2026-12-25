@@ -1,0 +1,29 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "f887d50fb748b9f1a7a8766c1286e7d75c80d205089ecdba9f61e9c5a498393c"
+catalogue = "MISUMI FA catalog 2019 US: Oil-Free Resin Washers"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0464.pdf"
+pages = "465 (right page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "T, d and D of the numbers 8 to 23"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "465 table beside the drawing"
+status = "published"
+note = "data/sizes.csv; the T cell 2 is merged over the numbers 10 to 23. The number is smaller than the hole for 8, 10 and 12 and equal to it for 17, 21 and 23."
+
+[[dimension]]
+id = 2
+item = "Limits: T +/-0.1, d +/-0.3, D +/-0.3"
+value = ""
+source = ["S1"]
+source_text = "drawing labels"
+page = "465 side view"
+status = "labelled"
+note = "data/drawing.csv"

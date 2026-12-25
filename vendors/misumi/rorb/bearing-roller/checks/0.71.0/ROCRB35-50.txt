@@ -1,0 +1,36 @@
+== ROCRB35-50
+PASS      closed bodies (core, two bearings, and the lining when there is one)  spec         3  got          3           [S1 2019 US p.1148]
+PASS      core: first end face at x = 0                                         spec         0  got     0.0000  +-0.002  [S1 2019 US p.1148]
+PASS      core: L to the other end face                                         spec        50  got    50.0000  +-0.002  [S1 2019 US p.1148] printed 0/-0.2 mm
+PASS      core: walls inside (dh and D1)                                        spec         2  got          2           [S1 2019 US p.1148]
+PASS      core: dh between the bearings                                         spec        18  got    18.0000  +-0.002  [S1 2019 US p.1148]
+PASS      core: D1 seats of the bearings                                        spec        22  got    22.0000  +-0.002  [S1 2019 US p.1148] printed H7
+PASS      core: D1 opens in the end face at x = 0                               spec       yes  got        yes           [S1 2019 US p.1148]
+PASS      core: seat B deep, to x = 6                                           spec       yes  got        yes           [S1 2019 US p.1148]
+PASS      core: D1 opens in the end face at x = 50                              spec       yes  got        yes           [S1 2019 US p.1148]
+PASS      core: seat B deep, to x = 44                                          spec       yes  got        yes           [S1 2019 US p.1148]
+PASS      bearing at x = 0: one wall inside, one outside                        spec         2  got          2           [S1 2019 US p.1148]
+PASS      bearing at x = 0: d bore                                              spec        10  got    10.0000  +-0.002  [S1 2019 US p.1148]
+PASS      bearing at x = 0: D1 in the core                                      spec        22  got    22.0000  +-0.002  [S1 2019 US p.1148]
+PASS      bearing at x = 0: starts at                                           spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1148]
+PASS      bearing at x = 0: ends at                                             spec         6  got     6.0000  +-0.002  [S1 2019 US p.1148]
+PASS      bearing at x = 0: sharp edges at x = 0                                spec       yes  got        yes           [S1 2019 US p.1148] as drawn
+PASS      bearing at x = 0: sharp edges at x = 6                                spec       yes  got        yes           [S1 2019 US p.1148] as drawn
+PASS      bearing at the far end: one wall inside, one outside                  spec         2  got          2           [S1 2019 US p.1148]
+PASS      bearing at the far end: d bore                                        spec        10  got    10.0000  +-0.002  [S1 2019 US p.1148]
+PASS      bearing at the far end: D1 in the core                                spec        22  got    22.0000  +-0.002  [S1 2019 US p.1148]
+PASS      bearing at the far end: starts at                                     spec        44  got    44.0000  +-0.002  [S1 2019 US p.1148]
+PASS      bearing at the far end: ends at                                       spec        50  got    50.0000  +-0.002  [S1 2019 US p.1148]
+PASS      bearing at the far end: sharp edges at x = 44                         spec       yes  got        yes           [S1 2019 US p.1148] as drawn
+PASS      bearing at the far end: sharp edges at x = 50                         spec       yes  got        yes           [S1 2019 US p.1148] as drawn
+PASS      core: D across, +Y side                                               spec      17.5  got    17.5000  +-0.002  [S1 2019 US p.1148] at the middle of a crowned roller
+PASS      core: D across, -Z side                                               spec      17.5  got    17.5000  +-0.002  [S1 2019 US p.1148]
+PASS      crown: the end face at x = 0 is 0.3 lower on the radius than D        spec       yes  got        yes           [S1 2019 US p.1148]
+PASS      crown: the end face at x = 50 is 0.3 lower on the radius than D       spec       yes  got        yes           [S1 2019 US p.1148]
+PASS      crowned: no straight wall on the outside                              spec         0  got          0           [S1 2019 US p.1148]
+PASS      threads                                                               spec         0  got          0           [S1 2019 US p.1148]
+GAP       shape of the crown                                                    spec a circular arc  got          -           [S1 2019 US p.1148] drawn as an arc without a radius; never checked
+GAP       rings, balls and shields of the bearings                              spec         -  got          -           [S1 2019 US p.1148] drawn as one plain ring; never checked
+GAP       surface roughness                                                     spec         -  got          -           [S1 2019 US p.1148] not geometry; never checked
+PASS      number of holes, counted on the page                                  spec         3  got          3           [S1 p.1148] the stepped bore of the core (D1, dh, D1), which the bearings fill at both ends, and the bore d of each of the two bearings
+31/31 passed, 3 declared gaps (GAP rows: shown, not counted)

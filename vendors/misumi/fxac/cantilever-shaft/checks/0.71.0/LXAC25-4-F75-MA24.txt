@@ -1,0 +1,40 @@
+== LXAC25-4-F75-MA24
+PASS      one closed body                                                 spec         1  got          1           [S1 2019 US p.919]
+PASS      mount thread end face                                           spec       -30  got   -30.0000  +-0.002  [S1 2019 US p.919] x = 0 is the collar face on the mount side
+PASS      end face (Y + F + MA x 1.5)                                     spec       115  got   115.0000  +-0.002  [S1 2019 US p.919]
+PASS      axis Y                                                          spec         0  got    -0.0000  +-0.002  [recipe convention]
+PASS      axis Z                                                          spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      mount thread: undercut g within the printed 1.5 to 4            spec       yes  got        yes           [S1 2019 US p.919] read 2.750
+PASS      mount thread: undercut f within the printed 17 to 17.2          spec       yes  got        yes           [S1 2019 US p.919] read 17.100
+PASS      end thread: undercut g within the printed 2.5 to 5              spec       yes  got        yes           [S1 2019 US p.919] read 3.750
+PASS      end thread: undercut f within the printed 20.2 to 20.7          spec       yes  got        yes           [S1 2019 US p.919] read 20.450
+PASS      face at x = -30 looking -X                                      spec     314.2  got   314.1593  +-0.01   [S1 2019 US p.919] mm2
+PASS      face at x = 0 looking -X                                        spec     401.7  got   401.6742  +-0.01   [S1 2019 US p.919] mm2
+PASS      face at x = 4 looking +X                                        spec     140.5  got   140.4587  +-0.01   [S1 2019 US p.919] mm2
+PASS      face at x = 82.75 looking -X                                    spec     123.9  got   123.9339  +-0.01   [S1 2019 US p.919] mm2
+PASS      face at x = 115 looking +X                                      spec     452.4  got   452.3893  +-0.01   [S1 2019 US p.919] mm2
+PASS      no other faces across the axis                                  spec         7  got          7           [S1 2019 US p.919]
+PASS      hex: two faces across Z, four at 60 degrees                     spec [(-0.866, -0.5), (-0.866, 0.5), (0.0, -1.0), (0.0, 1.0), (0.866, -0.5), (0.866, 0.5)]  got [(-0.866, -0.5), (-0.866, 0.5), (0.0, -1.0), (0.0, 1.0), (0.866, -0.5), (0.866, 0.5)]           [S1 2019 US p.919]
+PASS      B/2 face (0.0, 1.0)                                             spec      13.5  got    13.5000  +-0.002  [S1 2019 US p.919]
+PASS      Y x side of face (0.0, 1.0)                                     spec     62.35  got    62.3538  +-0.01   [S1 2019 US p.919] mm2
+PASS      B/2 face (0.0, -1.0)                                            spec      13.5  got    13.5000  +-0.002  [S1 2019 US p.919]
+PASS      Y x side of face (0.0, -1.0)                                    spec     62.35  got    62.3538  +-0.01   [S1 2019 US p.919] mm2
+PASS      B/2 face (0.866, 0.5)                                           spec      13.5  got    13.5000  +-0.002  [S1 2019 US p.919]
+PASS      Y x side of face (0.866, 0.5)                                   spec     62.35  got    62.3538  +-0.01   [S1 2019 US p.919] mm2
+PASS      B/2 face (0.866, -0.5)                                          spec      13.5  got    13.5000  +-0.002  [S1 2019 US p.919]
+PASS      Y x side of face (0.866, -0.5)                                  spec     62.35  got    62.3538  +-0.01   [S1 2019 US p.919] mm2
+PASS      B/2 face (-0.866, 0.5)                                          spec      13.5  got    13.5000  +-0.002  [S1 2019 US p.919]
+PASS      Y x side of face (-0.866, 0.5)                                  spec     62.35  got    62.3538  +-0.01   [S1 2019 US p.919] mm2
+PASS      B/2 face (-0.866, -0.5)                                         spec      13.5  got    13.5000  +-0.002  [S1 2019 US p.919]
+PASS      Y x side of face (-0.866, -0.5)                                 spec     62.35  got    62.3538  +-0.01   [S1 2019 US p.919] mm2
+GAP       (C) across corners                                              spec      31.2  got     31.177           [S1 2019 US p.919] printed in parentheses as a reference; the collar is a regular hexagon of the printed B
+PASS      volume                                                          spec 6.435e+04  got 64354.5335  +-0.0643545 [derived from the printed values] with the undercuts as read
+PASS      threads, and no other                                           spec         2  got          2           [S1 2019 US p.919]
+PASS      mount thread M20                                                spec         1  got          1           [S1 2019 US p.919]
+PASS      mount thread M20: length                                        spec     27.25  got    27.2500  +-0.01   [S1 2019 US p.919]
+PASS      end thread M24                                                  spec         1  got          1           [S1 2019 US p.919]
+PASS      end thread M24: length                                          spec     32.25  got    32.2500  +-0.01   [S1 2019 US p.919]
+GAP       D g6 limits                                                     spec -0.007 / -0.02  got          -           [S1 2019 US p.919] the model has the nominal diameter
+GAP       thread helix, chamfers, undercut radius, reliefs, center holes  spec not printed  got          -           [S1 2019 US p.919] not modeled
+PASS      number of holes, counted on the page                            spec         0  got          0           [S1 p.918-919] solid pin with outside threads at both ends and wrench flats only, in all three shapes; the possible centering holes are mentioned in a note and not drawn
+35/35 passed, 3 declared gaps (GAP rows: shown, not counted)

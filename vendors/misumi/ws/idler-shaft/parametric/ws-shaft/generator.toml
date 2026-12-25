@@ -1,0 +1,48 @@
+format = "solidcraft-generator/2"
+id = "ws-shaft"
+name = "MISUMI idler shafts (WS)"
+license = "CC0-1.0"
+model = "ws-shaft.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["WS"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."010S"]
+source = "S1"
+page = "2019 US p.1429"
+status = "needs_review"
+note = "Printed row; D drawn at the middle of its limits"
+
+[rows."112S"]
+source = "S1"
+page = "2019 US p.1429"
+status = "needs_review"
+note = "Printed row; D drawn at the middle of its limits"
+
+[rows."116S"]
+source = "S1"
+page = "2019 US p.1429"
+status = "needs_review"
+note = "Printed row; D drawn at the middle of its limits"
+
+[rows."122S"]
+source = "S1"
+page = "2019 US p.1429"
+status = "needs_review"
+note = "Printed row; D drawn at the middle of its limits"
+
+[rows."216S"]
+source = "S1"
+page = "2019 US p.1429"
+status = "needs_review"
+note = "Printed row; D drawn at the middle of its limits"
+
+[rows."222S"]
+source = "S1"
+page = "2019 US p.1429"
+status = "needs_review"
+note = "Printed row; D drawn at the middle of its limits"

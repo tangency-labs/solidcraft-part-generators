@@ -1,0 +1,39 @@
+id = "misumi.sdrch.small-idler"
+name = "MISUMI small idlers for roller chain (SDRCH)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SDRCH40-60"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Small idler", "Chain idler roller", "SDRCH"]
+keywords = ["idler", "roller chain", "chain roller", "ball bearing", "35B", "40B", "50B", "60B", "tensioner roller"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "small-idler"
+generator  = "sdrch-idler"
+pattern    = '^(?P<type>SDRCH)(?P<rest>(?:35-[345]0|40-[456]0|50-[567]0|60-[67]0))$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["SDRCH40-60", "SDRCH35-30"]
+negative_examples = ["SDRCH40", "SDRCH60-50", "DRCH40-60"]
+
+[inputs]
+part_type = { choices = ["SDRCH"] }
+chain_no = { choices = ["35", "40", "50", "60"] }
+outside = { choices = ["30", "40", "50", "60", "70"] }
+
+[guarantee]
+not_guaranteed = [
+  "The bearing is a plain ring with the printed bore, outside diameter and width: balls, cage, shields and edge radii are left out.",
+  "The retaining ring that holds the bearing and its groove are drawn without a size and left out. The page names the ring (RTWN17 to RTWN35).",
+  "The land T is drawn in the middle of L, without a number for its place.",
+  "No tolerances are printed; every size is drawn at its nominal value. Material, hardness and surface treatment are stated and never checked."
+]

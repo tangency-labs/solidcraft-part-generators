@@ -1,0 +1,6 @@
+key,value,meaning,source,page,status
+corner_max,0.5,4-C0.5 or less: the largest corner chamfer,S1,737,labelled
+fit_lower,0.05,lower deviation of W and of S,S1,737,labelled
+fit_upper,0.15,upper deviation of W and of S,S1,737,labelled
+tap_factor,2,Mx2: thread depth of SGRB in thread sizes,S1,737,labelled
+sc_min,1,smallest SC,S1,737,published

@@ -1,0 +1,18 @@
+GRFZ-39-39-1	GRFZ-39-39-1: A must be 40 to 500 mm in 1 mm steps (2019 US catalog p.736)
+GRFZ-501-80-1	GRFZ-501-80-1: A must be 40 to 500 mm in 1 mm steps (2019 US catalog p.736)
+GRFZ-150-81-1	GRFZ-150-81-1: B must be 40 to 80 mm in 1 mm steps for T 1 (2019 US catalog p.736)
+GRFZ-150-101-2.5	GRFZ-150-101-2.5: B must be 40 to 100 mm in 1 mm steps for T 2.5 (2019 US catalog p.736)
+GRFZ-50-60-1	GRFZ-50-60-1: A must be B or more (2019 US catalog p.736)
+GRFZ-150-50-2	GRFZ-150-50-2: T 2 mm is not listed (2019 US catalog p.736); listed: 1, 2.5
+GRFZ-150.5-50-1	GRFZ-150.5-50-1: A must be 40 to 500 mm in 1 mm steps (2019 US catalog p.736)
+GRFZ2H-100-50-1-X80-Y25-P3	GRFZ2H-100-50-1-X80-Y25-P3: the screw hole P3 is not listed for T 1 (2019 US catalog p.736); listed: N3, N4, N5, N6, N8
+GRFZ2H-100-50-2.5-X80-Y25-P5	GRFZ2H-100-50-2.5-X80-Y25-P5: the screw hole P5 is not listed for T 2.5 (2019 US catalog p.736); listed: N3, N4, N5, N6, N8, P3
+GRFZ2H-100-50-1-X90-Y25-N5	GRFZ2H-100-50-1-X90-Y25-N5: X must be 10.5 to 89.5 mm for this plate and screw (2019 US catalog p.736)
+GRFZ2H-100-50-1-X80-Y5-N5	GRFZ2H-100-50-1-X80-Y5-N5: Y must be 5.25 to 44.75 mm for this plate and screw (2019 US catalog p.736)
+GRFZ4H-100-50-1-X80-Y40-N5	GRFZ4H-100-50-1-X80-Y40-N5: Y must be 10.5 to 39.5 mm for this plate and screw (2019 US catalog p.736)
+GRFZ6H-150-80-1-X70-Y50-N5	GRFZ6H-150-80-1-X70-Y50-N5: X must be 10.5 to 69.75 mm for this plate and screw (2019 US catalog p.736)
+GRFZ6H-500-100-2.5-X246-Y50-N3	GRFZ6H-500-100-2.5-X246-Y50-N3: X must be 9 to 245 mm in 1 mm steps (2019 US catalog p.736)
+GRFZ2H-100-50-1	`GRFZ2H-100-50-1` is not a MISUMI multi-layer slide plate ordering code
+GRFZ-100-50-1-X80-Y25-N5	`GRFZ-100-50-1-X80-Y25-N5` is not a MISUMI multi-layer slide plate ordering code
+GRFZ8H-100-50-1-X20-Y25-N5	`GRFZ-8H-100-50-1-X20-Y25-N5` is not a MISUMI multi-layer slide plate ordering code
+GRFZ2H-100-50-1-X80Y25-N5	GRFZ2H-100-50-1-X80Y25-N5: did you mean GRFZ2H-100-50-1-X80-Y25-N5?

@@ -1,0 +1,21 @@
+ROLLA25-8-L100	ROLLA25-8-L100: D 25 mm is not listed (2019 US catalog p.1157); listed: 20, 30, 40, 50, 60, 80
+ROLLM60-20-L100	ROLLM60-20-L100: D 60 mm is not offered for ROLLM (2019 US catalog p.1157); offered: 20, 30, 40, 50
+ROLLS80-25-L100	ROLLS80-25-L100: D 80 mm is not offered for ROLLS (2019 US catalog p.1157); offered: 20, 30, 40, 50
+ROLLA30-15-L100	ROLLA30-15-L100: d 15 mm is not listed for D 30 mm (2019 US catalog p.1157); listed: 8, 10, 12
+ROLLA30-8-L120	ROLLA30-8-L120: L 120 mm is not listed for D 30 mm (2019 US catalog p.1157); listed: 100, 150, 200, 250, 300, 350, 400, 450, 500; order ROLLA30-8-LC120
+ROLLA20-8-L250	ROLLA20-8-L250: L 250 mm is not listed for D 20 mm (2019 US catalog p.1157); listed: 100, 150, 200
+ROLLA30-8-L550	ROLLA30-8-L550: L 550 mm is not listed for D 30 mm (2019 US catalog p.1157); listed: 100, 150, 200, 250, 300, 350, 400, 450, 500
+ROLAU30-8-L100	ROLAU30-8-L100: the lining thickness T is missing (2019 US catalog p.1157); order ROLAU30-T3-8-L100 or ROLAU30-T5-8-L100 or ROLAU30-T10-8-L100
+ROLAG50-20-LC333	ROLAG50-20-LC333: the lining thickness T is missing (2019 US catalog p.1157); order ROLAG50-T3-20-LC333 or ROLAG50-T5-20-LC333 or ROLAG50-T10-20-LC333
+ROLAU30-T4-8-L100	ROLAU30-T4-8-L100: T 4 mm is not listed (2019 US catalog p.1157); listed: 3, 5, 10
+ROLLA30-T3-8-L100	ROLLA30-T3-8-L100: T is not part of the code of ROLLA, which has no lining (2019 US catalog p.1157); order ROLLA30-8-L100
+ROLAU30-8-L120	ROLAU30-8-L120: L 120 mm is not listed for D 30 mm (2019 US catalog p.1157); listed: 100, 150, 200, 250, 300, 350, 400, 450, 500
+ROLLA30-8-LC49	ROLLA30-8-LC49: LC 49 mm is outside the printed range 50 to 499 mm (2019 US catalog p.1157)
+ROLLA30-8-LC500	ROLLA30-8-LC500: LC 500 mm is outside the printed range 50 to 499 mm (2019 US catalog p.1157)
+ROLLA20-8-LC200	ROLLA20-8-LC200: LC 200 mm is not shorter than 200 mm, the longest L of D 20 mm (2019 US catalog p.1157)
+ROLLA20-8-LC250	ROLLA20-8-LC250: LC 250 mm is not shorter than 200 mm, the longest L of D 20 mm (2019 US catalog p.1157)
+ROLLA30-8-100	ROLLA30-8-100: did you mean ROLLA30-8-L100?
+ROLAU30-T3-8-253	ROLAU30-T3-8-253: did you mean ROLAU30-T3-8-LC253?
+ROLLA30-8	`ROLLA30-8` is not a MISUMI ROLLA pipe rollers, straight type ordering code
+ROLLA30-8-X100	`ROLLA30-8-X100` is not a MISUMI ROLLA pipe rollers, straight type ordering code
+ROLLA308-L100	`ROLLA308-L100` is not a MISUMI ROLLA pipe rollers, straight type ordering code

@@ -1,0 +1,50 @@
+id = "misumi.fxfa.cantilever-shaft"
+name = "MISUMI flanged cantilever shafts, with retaining ring groove"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FXFA12-20-F30"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Cantilever shaft", "Flanged shaft", "Idler shaft", "FXFA", "FXEA"]
+keywords = ["cantilever shaft", "flanged cantilever shaft", "flange mount shaft", "idler shaft", "idler axle", "fulcrum pin", "stub shaft", "retaining ring groove"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "fxfa-round"
+generator  = "fxfa-round"
+pattern    = '^(?P<type>FXFA|PFXFA|SFXFA)(?P<rest>\d+A?-\d+-F\d+(?:-(?:YKC|APC))*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FXFA6-25-F30", "PFXFA8A-12-F100", "FXFA12-27-F35"]
+negative_examples = ["FXFA12-20", "FXEA12-20-F30", "FXFA12-20-F30-WSC"]
+
+[[declares.matches]]
+id         = "fxfa-compact"
+generator  = "fxfa-compact"
+pattern    = '^(?P<type>FXEA|PFXEA|SFXEA)(?P<rest>\d+A?-\d+-F\d+(?:-(?:YKC|APC))*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SFXEA6-30-F45-YKC", "FXEA12-25-F30-YKC", "SFXEA20-30-F45-APC"]
+negative_examples = ["FXEA12-20", "FXFA12-20-F30", "FXEA12-20-F30-WSC"]
+
+[inputs]
+part_type = { choices = ["FXFA", "PFXFA", "SFXFA", "FXEA", "PFXEA", "SFXEA"] }
+
+[guarantee]
+not_guaranteed = [
+  "The R0.5 (max.) at the foot of the pilot has no exact size and is left out.",
+  "The threads are cosmetic: no helix is cut.",
+  "Chamfers, R0.2 and R1max at the two steps and the relief groove have no complete printed size and are left out.",
+  "The page says that this type may have centering holes, depending on the dimensions, and prints none: no center hole is modeled.",
+  "The retaining ring is not included, and the SET alteration is refused.",
+  "YKC changes only the Y tolerance.",
+  "Tolerances, perpendicularity, surface finish, material and mass are stated or left out and never checked."
+]

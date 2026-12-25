@@ -1,0 +1,10 @@
+key,bore_d,bore_upper,bore_lower,hole_d,flange_h,pitch_d,square_w,hole_f,hole_a,source,page,status
+6,12.1,0.2,0,3.5,28,20,22,,20,S1,384,published
+8,15.1,0.2,0,3.5,32,24,25,,24,S1,384,published
+10,19.1,0.2,0,4.5,40,29,30,,29,S1,384,published
+12,21.1,0.2,0,4.5,42,32,32,,32,S1,384,published
+13,23.1,0.2,0,4.5,43,33,34,,33,S1,384,published
+16,28.1,0.2,0,4.5,48,38,37,22,31,S1,384,published
+20,32.1,0.3,0,5.5,54,43,42,24,36,S1,384,published
+25,40.1,0.3,0,5.5,62,51,50,32,40,S1,384,published
+30,45.1,0.3,0,6.6,74,60,58,35,49,S1,384,published

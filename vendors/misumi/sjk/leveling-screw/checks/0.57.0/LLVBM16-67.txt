@@ -1,0 +1,19 @@
+== LLVBM16-67
+PASS      closed bodies                                                        spec         1  got          1           [S1 2019 US p.1715]
+PASS      flat faces square to the axis: top of the head, underside, far face  spec         3  got          3           [S1 2019 US p.1715]
+PASS      top of the head at x = 0                                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1715] the thread is at the other end
+PASS      T thickness of the head                                              spec        20  got    20.0000  +-0.005  [S1 2019 US p.1715]
+PASS      L underside of the head to the far face                              spec        67  got    67.0000  +-0.005  [S1 2019 US p.1715] without T
+PASS      B across the flats of the head, corners up and down                  spec        22  got    22.0000  +-0.005  [S1 2019 US p.1715]
+PASS      the hexagon is the head                                              spec       yes  got        yes           [S1 2019 US p.1715]
+PASS      d bore                                                               spec         9  got     9.0000  +-0.005  [S1 2019 US p.1715]
+PASS      the bore runs through                                                spec       yes  got        yes           [S1 2019 US p.1715]
+PASS      M thread diameter                                                    spec        16  got    16.0000  +-0.005  [S1 2019 US p.1715]
+PASS      threads M16x1.5, fine pitch                                          spec ['M16x1.5']  got ['M16x1.5']           [S1 2019 US p.1715]
+PASS      each thread runs over its whole printed length                       spec       yes  got        yes           [S1 2019 US p.1715] from and to x = 20..87
+GAP       neck between the head and the thread                                 spec   no size  got          -           [S1 2019 US p.1715] DECLARED GAP: drawn without a size, left out: the thread is drawn up to the head; never checked
+GAP       chamfers of the head and the thread end                              spec   no size  got          -           [S1 2019 US p.1715] DECLARED GAP: left out; never checked
+GAP       applicable bolts                                                     spec        M8  got          -           [S1 2019 US p.1715] DECLARED GAP: not geometry; never checked
+GAP       surface treatment and material                                       spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.1715] DECLARED GAP: stated, not modeled; never checked
+PASS      number of holes, counted on the page                                 spec         1  got          1           [S1 p.1715] the bore d through head and thread
+13/13 passed, 4 declared gaps (GAP rows: shown, not counted)

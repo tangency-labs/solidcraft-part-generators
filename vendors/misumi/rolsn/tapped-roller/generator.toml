@@ -1,0 +1,91 @@
+id = "misumi.rolsn.tapped-roller"
+name = "MISUMI tapped rollers, straight and crowned (ROLSN, ROUSN, ROCSN and 9 other types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "ROUSN50-12-50"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Tapped roller", "Roller with tapped holes", "Urethane roller", "Conveyor roller"]
+keywords = ["roller", "tapped roller", "set screw roller", "conveyor roller", "urethane roller", "crowned roller"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "rolsn-straight-roller"
+generator  = "rolsn-straight-roller"
+pattern    = '^(?P<type>ROLSN|ROLAN|ROUSN|ROUAN|ROGSN|ROGAN|ROHSN|ROHAN)(?P<size>\d{2})-(?P<bore>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}" }
+examples          = ["ROLAN30-8-30", "ROUSN80-30-100"]
+negative_examples = ["ROLAN30-8", "ROLA30-8-30", "ROCSN30-8-30"]
+
+[[declares.matches]]
+id         = "rolsn-straight-roller-altered"
+generator  = "rolsn-straight-roller"
+pattern    = '^(?P<type>ROLSN|ROLAN|ROUSN|ROUAN|ROGSN|ROGAN|ROHSN|ROHAN)(?P<size>\d{2})-(?P<bore>\d{1,2})-(?P<length>\d{2,3})-(?P<alt>UDC)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}", alt = "{alt}" }
+examples          = ["ROUSN50-12-50-UDC"]
+negative_examples = ["ROUSN50-12-50", "ROUSN50-12-50-MC", "ROUS50-12-50-UDC"]
+
+[[declares.matches]]
+id         = "rolsn-crowned-core"
+generator  = "rolsn-crowned-core"
+pattern    = '^(?P<type>ROCSN|ROCAN)(?P<size>\d{2})-(?P<bore>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}" }
+examples          = ["ROCSN20-8-30", "ROCAN80-30-100"]
+negative_examples = ["ROCSN20-8", "ROCS20-8-30", "ROCUSN20-8-30"]
+
+[[declares.matches]]
+id         = "rolsn-crowned-core-altered"
+generator  = "rolsn-crowned-core"
+pattern    = '^(?P<type>ROCSN|ROCAN)(?P<size>\d{2})-(?P<bore>\d{1,2})-(?P<length>\d{2,3})-(?P<alt>UDC)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}", alt = "{alt}" }
+examples          = ["ROCSN20-8-30-UDC"]
+negative_examples = ["ROCSN20-8-30", "ROCS20-8-30-UDC"]
+
+[[declares.matches]]
+id         = "rolsn-crowned-lined"
+generator  = "rolsn-crowned-lined"
+pattern    = '^(?P<type>ROCUSN|ROCUAN)(?P<size>\d{2})-(?P<bore>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}" }
+examples          = ["ROCUSN20-8-30", "ROCUAN80-30-100"]
+negative_examples = ["ROCUSN20-8", "ROCUS20-8-30", "ROCSN20-8-30"]
+
+[[declares.matches]]
+id         = "rolsn-crowned-lined-altered"
+generator  = "rolsn-crowned-lined"
+pattern    = '^(?P<type>ROCUSN|ROCUAN)(?P<size>\d{2})-(?P<bore>\d{1,2})-(?P<length>\d{2,3})-(?P<alt>UDC)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}", alt = "{alt}" }
+examples          = ["ROCUSN20-8-30-UDC"]
+negative_examples = ["ROCUSN20-8-30", "ROCUS20-8-30-UDC"]
+
+[inputs]
+part_type = { choices = ["ROLSN", "ROLAN", "ROUSN", "ROUAN", "ROGSN", "ROGAN", "ROHSN", "ROHAN", "ROCSN", "ROCAN", "ROCUSN", "ROCUAN"] }
+length_mm = { min = 15, max = 100 }
+alt = { choices = ["UDC"] }
+
+[guarantee]
+not_guaranteed = [
+  "D, d and L are drawn at their nominal values. The printed tolerances (D +-0.2, not printed for the crowned types, d H7, L 0/-0.2) are stated in the part properties or in the README and are not geometry.",
+  "The crown is drawn as one circular arc through the full D at mid-length and 0.3 mm less on the radius at both ends. The catalog prints the 0.3 and draws a curve, but gives no radius and no name for it.",
+  "A roller longer than 4 x d is drawn with the relief of diameter d + 1 between the two H7 lengths of 2 x d. The catalog says that there is no relief in some cases and does not say which, so a real roller may have a plain bore.",
+  "Tap drill diameters are not printed. The usual drill for the coarse thread is drawn (M3 2.5, M4 3.3, M5 4.2); it is never checked.",
+  "Edges are drawn sharp, as on the page: no chamfer is printed.",
+  "The lining is a body of its own with the printed thickness. Hardness, color, material, surface treatment and roughness are stated as printed or left out and are never checked. No weight is printed, so there is no mass check."
+]

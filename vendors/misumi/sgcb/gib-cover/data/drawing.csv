@@ -1,0 +1,3 @@
+key,value,meaning,source,page,status
+corner_max,0.5,4-C0.5 or less: the largest corner chamfer,S1,737,labelled
+zc_not_t,5,ZC is not applicable to T 5,S1,737,published

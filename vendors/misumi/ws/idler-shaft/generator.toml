@@ -1,0 +1,38 @@
+id = "misumi.ws.idler-shaft"
+name = "MISUMI idler shafts (WS)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "WS116S"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Idler shaft", "Threaded idler shaft", "WS"]
+keywords = ["idler", "stud", "hexagon", "bearing pin", "timing belt", "tensioner", "M8", "M10"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "idler-shaft"
+generator  = "ws-shaft"
+pattern    = '^(?P<type>WS)(?P<rest>(?:010|112|116|122|216|222)S)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["WS222S", "WS010S"]
+negative_examples = ["WS222", "WS210S", "AWS222S"]
+
+[inputs]
+part_type = { choices = ["WS"] }
+size = { choices = ["010S", "112S", "116S", "122S", "216S", "222S"] }
+
+[guarantee]
+not_guaranteed = [
+  "The chamfers at both ends of the shaft and the run-out of the threads are drawn without a size and left out: the threads run over the whole length of their sections.",
+  "The bearing seat D is drawn at the middle of its printed limits, 0.045 mm below the nominal diameter.",
+  "The two nuts and two spring washers that come with the shaft are not modeled.",
+  "No other tolerances are printed. Material and surface treatment are stated and never checked."
+]

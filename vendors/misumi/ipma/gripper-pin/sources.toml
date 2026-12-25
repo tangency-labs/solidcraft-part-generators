@@ -1,0 +1,89 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "1774ad865f7267eaddbcc7e54fdf7aeea1d7bcef58eb44a2c35b0d9402b87aec"
+catalogue = "MISUMI FA catalog 2019 US: Locating Pins for Grippers, Stepped / Counterbored / Tapped (corrected edition _003)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1634_003.pdf"
+pages = "1634 (left page of the PDF); _003 is the newest edition of this file on the server (_004 does not exist)"
+
+[[dimension]]
+id = 1
+item = "Stepped: D 5 to 12 with the ranges of P, L and B"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1634, Stepped"
+status = "published"
+note = "data/stepped.csv"
+
+[[dimension]]
+id = 2
+item = "Counterbored: No. 3 to 5 with the ranges of D and L, and d1, d2, H"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1634, Counterbored"
+status = "published"
+note = "data/counterbored.csv"
+
+[[dimension]]
+id = 3
+item = "Tapped: M 3 to 5 with the ranges of D and L"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1634, Tapped"
+status = "published"
+note = "data/tapped.csv; the thread is taken as the coarse one, which the page does not say"
+
+[[dimension]]
+id = 4
+item = "Which feature each letter ends at: stepped L shank end to the underside of the head, B the head; counterbored H right end face to the counterbore floor; tapped Mx2 from the left end face"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1634 drawings, side and end views"
+status = "labelled"
+note = "The end view of the counterbored pin shows d1 and d2 solid, so it is seen from the counterbored right end"
+
+[[dimension]]
+id = 5
+item = "Chamfers: stepped C0.5 on the shank end and C0.2 on the outer edge of the head; the others C1 on the left end and C0.2 on the right"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1634 drawings"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 6
+item = "Tap drill under each thread"
+value = ""
+source = ["S1"]
+source_text = "not printed, a choice"
+page = "1634"
+status = "approximate"
+note = "data/tap-drills.csv; usual drill for the coarse thread, appearance only"
+
+[[dimension]]
+id = 7
+item = "Types, materials and surface treatments"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1634 type table"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 8
+item = "Part number forms"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1634 Part Number Example"
+status = "published"
+note = "IPMA8-P13.0-L9.0-B1.5, IPZA4-D17.0-L7.0 and IPTA4-D17.0-L7.0"

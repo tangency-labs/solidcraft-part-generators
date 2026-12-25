@@ -1,0 +1,7 @@
+key,value,meaning,source,page,status
+linings,3|5|10,urethane thickness T of ROLAU and ROLAG,S1,1157,published
+cut_min,50,"shortest LC, in 1 mm steps",S1,1157,published
+cut_max,499,longest LC,S1,1157,published
+long_over,300,L above which the wider tolerance holds,S1,1157,labelled
+l_tolerance,0/-0.2 mm,tolerance of L up to 300 mm,S1,1157,labelled
+l_tolerance_long,0/-0.3 mm,tolerance of L above 300 mm,S1,1157,labelled

@@ -1,0 +1,124 @@
+# The printed examples, both ends of every D row of every table, and every alteration.
+JPDA8-12
+SJPDPC10-14.01
+CFPDC12-P15.97-L12-B3.5
+JPDPC12-14.01-MH
+BFPDC6-P8.00-L9-B5.0-CN
+JPDA1-2
+GJPDPA1-2
+GJPDPA2-3
+BJPDA2-3
+BJPDA3-5
+SJPDPA3-5
+SJPDPA4-6
+HJPDA4-8
+HJPDA5-8
+CJPDPA5-8
+CJPDPA6-8
+JPDA6-10
+GJPDPA8-12
+GJPDPA10-12
+BJPDA10-14
+BJPDA12-16
+SJPDPA12-16
+HJPDPA13-18
+HJPDA13-18
+HJPDA16-25
+CJPDPA16-25
+JPDPA20-30
+JPDA20-30
+JPDC1-1.50
+GJPDPC1-2.50
+GJPDC2-2.50
+BJPDPC2-4.00
+BJPDC3-3.50
+SJPDPC3-6.00
+SJPDC4-4.50
+HJPDPC4-7.00
+HJPDC5-5.50
+CJPDPC5-8.00
+CJPDC6-6.50
+JPDPC6-10.00
+JPDPC8-9.00
+GJPDC8-13.00
+GJPDPC10-11.00
+BJPDC10-15.00
+BJPDPC12-13.00
+SJPDC12-16.00
+SJPDPC13-14.00
+HJPDC13-18.00
+HJPDPC16-17.00
+CJPDC16-25.00
+CJPDPC20-22.00
+JPDC20-30.00
+FPDC1-P1.50-L2-B2.0
+GFPDPC1-P3.00-L3-B5.0
+GFPDC2-P2.50-L2-B2.0
+BFPDPC2-P6.00-L6-B15.0
+BFPDC3-P3.50-L3-B2.0
+SFPDPC3-P8.00-L10-B15.0
+SFPDC4-P4.50-L3-B2.0
+HFPDPC4-P8.00-L14-B15.0
+HFPDC5-P5.50-L5-B2.0
+CFPDPC5-P10.00-L15-B15.0
+CFPDC6-P6.50-L5-B2.0
+FPDPC6-P10.00-L15-B30.0
+FPDPC8-P8.50-L5-B2.0
+GFPDC8-P15.00-L16-B30.0
+GFPDPC10-P11.00-L5-B3.0
+BFPDC10-P17.00-L20-B30.0
+BFPDPC12-P13.00-L6-B3.0
+SFPDC12-P18.00-L24-B30.0
+SFPDPC13-P14.00-L7-B5.0
+HFPDC13-P20.00-L26-B30.0
+HFPDPC16-P17.00-L8-B5.0
+CFPDC16-P27.00-L32-B30.0
+CFPDPC20-P22.00-L10-B5.0
+FPDC20-P30.00-L40-B30.0
+JPDA12-16-MH
+GJPDPA13-18-MH
+JPDC16-20.00-MH
+CJPDC20-22.00-MH
+FPDC12-P13.00-L6-B10.0-MH
+HFPDPC16-P17.00-L8-B13.0-MH
+JPDA3-5-RC
+JPDPC4-6.00-RC
+FPDC1-P3.00-L2-B2.0-RC
+BFPDC20-P22.00-L10-B5.0-RC
+JPDC3-3.50-CN
+CJPDA16-25-CN
+SFPDC20-P30.00-L40-B30.0-CN
+# Refused, with the message both readers give.
+!FPDA8-12  # FPDA8-12: DA and DPA, with P from the list, are printed for the JP types only, not FP; FP takes DC and DPC (2019 US catalog p.1586)
+!CFPDPA8-P12.00-L10-B5.0  # CFPDPA8-P12.00-L10-B5.0: DA and DPA, with P from the list, are printed for the JP types only, not CFP; CFP takes DC and DPC (2019 US catalog p.1586)
+!JPDC12-P14.01  # JPDC12-P14.01: P is written without its letter for JP; write it as JPDC12-14.01 (2019 US catalog p.1586)
+!JPDC12-P15.97-L12-B3.5  # JPDC12-P15.97-L12-B3.5: L and B are fixed by D for JP; write it as JPDC12-15.97 (2019 US catalog p.1586)
+!CFPDC12-15.97  # CFPDC12-15.97: CFP needs P, L and B, as in CFPDC12-P15.97-L12-B3.5 (2019 US catalog p.1587)
+!JPDA7-10  # JPDA7-10: D 7 is not listed for JPDA; listed: 1, 2, 3, 4, 5, 6, 8, 10, 12, 13, 16, 20 (2019 US catalog p.1586)
+!FPDC14-P16.00-L12-B3.5  # FPDC14-P16.00-L12-B3.5: D 14 is not listed for FPDC; listed: 1, 2, 3, 4, 5, 6, 8, 10, 12, 13, 16, 20 (2019 US catalog p.1587)
+!SJPDA13-18  # SJPDA13-18: D 13 is not available for SJPDA: the page prints a dash (2019 US catalog p.1587)
+!SJPDPA20-30  # SJPDPA20-30: D 20 is not available for SJPDPA: the page prints a dash (2019 US catalog p.1587)
+!CJPDA20-30  # CJPDA20-30: D 20 is not available for CJPDA: the page prints a dash (2019 US catalog p.1587)
+!JPDA4-7  # JPDA4-7: P 7 is not listed for JPDA4; listed: 6, 8 (2019 US catalog p.1586)
+!JPDA8-12.5  # JPDA8-12.5: P 12.5 is not listed for JPDA8; listed: 12 (2019 US catalog p.1586)
+!JPDC10-10.99  # JPDC10-10.99: P 10.99 is not offered for D 10: 11.00 to 15.00 in 0.01 steps (2019 US catalog p.1586)
+!JPDC10-15.01  # JPDC10-15.01: P 15.01 is not offered for D 10: 11.00 to 15.00 in 0.01 steps (2019 US catalog p.1586)
+!JPDC10-14.015  # JPDC10-14.015: P 14.015 is not offered for D 10: 11.00 to 15.00 in 0.01 steps (2019 US catalog p.1586)
+!FPDC10-P17.01-L12-B3.5  # FPDC10-P17.01-L12-B3.5: P 17.01 is not offered for D 10: 11.00 to 17.00 in 0.01 steps (2019 US catalog p.1587)
+!FPDC12-P15.97-L5-B3.5  # FPDC12-P15.97-L5-B3.5: L 5 is not offered for D 12: 6 to 24 in 1 mm steps (2019 US catalog p.1587)
+!FPDC12-P15.97-L25-B3.5  # FPDC12-P15.97-L25-B3.5: L 25 is not offered for D 12: 6 to 24 in 1 mm steps (2019 US catalog p.1587)
+!FPDC12-P15.97-L12.5-B3.5  # FPDC12-P15.97-L12.5-B3.5: L 12.5 is not offered for D 12: 6 to 24 in 1 mm steps (2019 US catalog p.1587)
+!FPDC12-P15.97-L12-B2.9  # FPDC12-P15.97-L12-B2.9: B 2.9 is not offered for D 12: 3.0 to 30.0 in 0.1 steps (2019 US catalog p.1587)
+!FPDC12-P15.97-L12-B30.1  # FPDC12-P15.97-L12-B30.1: B 30.1 is not offered for D 12: 3.0 to 30.0 in 0.1 steps (2019 US catalog p.1587)
+!FPDC12-P15.97-L12-B3.55  # FPDC12-P15.97-L12-B3.55: B 3.55 is not offered for D 12: 3.0 to 30.0 in 0.1 steps (2019 US catalog p.1587)
+!JPDC12-14.01-XX  # JPDC12-14.01-XX: alteration XX is not printed; printed: MH, RC, CN (2019 US catalog p.1587)
+!JPDC12-14.01-MH-RC  # JPDC12-14.01-MH-RC: only one alteration is made on a pin; the page shows no code with two (2019 US catalog p.1587)
+!JPDC10-14.01-MH  # JPDC10-14.01-MH: MH is printed for D 12, 13, 16, 20 only (2019 US catalog p.1587)
+!FPDC12-P15.97-L12-B9.9-MH  # FPDC12-P15.97-L12-B9.9-MH: MH needs B 10 or more for D 12 (2019 US catalog p.1587)
+!FPDC16-P20.00-L12-B12.9-MH  # FPDC16-P20.00-L12-B12.9-MH: MH needs B 13 or more for D 16 (2019 US catalog p.1587)
+!JPDC10-11.99-RC  # JPDC10-11.99-RC: RC needs P-D 2 or more (2019 US catalog p.1587)
+!JPDC2-3.00-CN  # JPDC2-3.00-CN: CN is printed for D 3 or more (2019 US catalog p.1587)
+!JPDA8  # not a MISUMI flat head locating pin ordering code; write it as JPDA8-12, SJPDPC10-14.01 or CFPDC12-P15.97-L12-B3.5 (2019 US catalog pp.1586-1587)
+!JPDC10-14.01-L12-B3.5  # not a MISUMI flat head locating pin ordering code; write it as JPDA8-12, SJPDPC10-14.01 or CFPDC12-P15.97-L12-B3.5 (2019 US catalog pp.1586-1587)
+!FPDC12-15.97-L12-B3.5  # not a MISUMI flat head locating pin ordering code; write it as JPDA8-12, SJPDPC10-14.01 or CFPDC12-P15.97-L12-B3.5 (2019 US catalog pp.1586-1587)
+!JPDA8-12-RC5  # not a MISUMI flat head locating pin ordering code; write it as JPDA8-12, SJPDPC10-14.01 or CFPDC12-P15.97-L12-B3.5 (2019 US catalog pp.1586-1587)

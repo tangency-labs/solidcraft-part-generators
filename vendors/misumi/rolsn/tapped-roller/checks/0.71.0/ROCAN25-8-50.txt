@@ -1,0 +1,24 @@
+== ROCAN25-8-50
+PASS      closed bodies (core, and the lining when there is one)           spec         1  got          1           [S1 2019 US p.1144]
+PASS      core: first end face at x = 0                                    spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1144]
+PASS      core: L to the other end face                                    spec        50  got    50.0000  +-0.002  [S1 2019 US p.1144] printed 0/-0.2 mm; drawn at the nominal length
+PASS      core: outside, +Y side                                           spec      12.5  got    12.5000  +-0.002  [S1 2019 US p.1144]
+PASS      core: outside, -Z side                                           spec      12.5  got    12.5000  +-0.002  [S1 2019 US p.1144]
+PASS      crown: the end face at x = 0 is 0.3 lower on the radius than D   spec       yes  got        yes           [S1 2019 US p.1144]
+PASS      crown: the end face at x = 50 is 0.3 lower on the radius than D  spec       yes  got        yes           [S1 2019 US p.1144]
+PASS      crowned: no straight wall on the outside                         spec         0  got          0           [S1 2019 US p.1144]
+PASS      d bore                                                           spec         8  got     8.0000  +-0.002  [S1 2019 US p.1144] printed H7; drawn at the nominal diameter
+PASS      d opens in the end face at x = 0                                 spec       yes  got        yes           [S1 2019 US p.1144]
+PASS      d opens in the end face at x = 50                                spec       yes  got        yes           [S1 2019 US p.1144]
+PASS      relief diameter d + 1                                            spec         9  got     9.0000  +-0.002  [S1 2019 US p.1144]
+PASS      relief ends at x = 16, 2 x d from the end face                   spec       yes  got        yes           [S1 2019 US p.1144]
+PASS      relief ends at x = 34, 2 x d from the end face                   spec       yes  got        yes           [S1 2019 US p.1144]
+PASS      threads                                                          spec     M3 M3  got      M3 M3           [S1 2019 US p.1144]
+PASS      tapped hole at L/2, +Z, up                                       spec        25  got    25.0000  +-0.002  [S1 2019 US p.1144] the two holes are 90 degrees apart
+PASS      tapped hole at L/2, -Y, toward the viewer                        spec        25  got    25.0000  +-0.002  [S1 2019 US p.1144] the two holes are 90 degrees apart
+GAP       tap drill of M3 (mm)                                             spec       2.5  got          -           [S1 2019 US p.1144] not printed; appearance, approximate; never checked
+GAP       shape of the crown                                               spec a circular arc  got          -           [S1 2019 US p.1144] drawn as an arc without a radius; never checked
+GAP       whether this roller has the relief                               spec     drawn  got          -           [S1 2019 US p.1144] the page: there is no relief in some cases; never checked
+GAP       surface roughness 6.3 and 1.6                                    spec   printed  got          -           [S1 2019 US p.1144] not geometry; never checked
+PASS      number of holes, counted on the page                             spec         3  got          3           [S1 p.1144] one through bore, with its relief, and two tapped holes at L/2, 90 degrees apart, each through one wall into the bore
+18/18 passed, 4 declared gaps (GAP rows: shown, not counted)

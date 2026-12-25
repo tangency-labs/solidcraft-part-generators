@@ -1,0 +1,11 @@
+# Row names are belt type and belt width. The holes, L and P come from the code reader.
+[[rows]]
+designs = ["tbcf-rack"]
+data = "sizes.csv"
+key = "{key}"
+[rows.values]
+belt_w = 'W'
+plate_a = 'A'
+plate_b = 'B'
+rack_t = 'T1'
+tooth_h = 'h'

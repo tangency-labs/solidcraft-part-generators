@@ -1,0 +1,108 @@
+format = "solidcraft-generator/2"
+id = "pxa-coarse"
+name = "MISUMI PMXA, PMXK, PMXYA and PMXYK indexing plungers, coarse thread"
+license = "CC0-1.0"
+model = "pxa-coarse.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["PMXA", "PMXK", "PMXYA", "PMXYK"] }
+size = { type = "text", min = 1, max = 4, escape = "[0-9Mm]" }
+
+[[template]]
+pattern = '{part_type}{size}'
+
+[rows."6M"]
+source = "S1"
+page = "2019 US p.1764"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."6M-K"]
+source = "S1"
+page = "2019 US p.1764"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."6M-Y"]
+source = "S1"
+page = "2019 US p.1764"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."6M-Y-K"]
+source = "S1"
+page = "2019 US p.1764"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."8M"]
+source = "S1"
+page = "2019 US p.1764"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."8M-K"]
+source = "S1"
+page = "2019 US p.1764"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."8M-Y"]
+source = "S1"
+page = "2019 US p.1764"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."8M-Y-K"]
+source = "S1"
+page = "2019 US p.1764"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."10M"]
+source = "S1"
+page = "2019 US p.1764"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."10M-K"]
+source = "S1"
+page = "2019 US p.1764"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."10M-Y"]
+source = "S1"
+page = "2019 US p.1764"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."10M-Y-K"]
+source = "S1"
+page = "2019 US p.1764"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."12M"]
+source = "S1"
+page = "2019 US p.1764"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."12M-K"]
+source = "S1"
+page = "2019 US p.1764"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."12M-Y"]
+source = "S1"
+page = "2019 US p.1764"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"
+
+[rows."12M-Y-K"]
+source = "S1"
+page = "2019 US p.1764"
+status = "needs_review"
+note = "Printed sizes; the scaled and chosen ones are listed in the generator's not_guaranteed"

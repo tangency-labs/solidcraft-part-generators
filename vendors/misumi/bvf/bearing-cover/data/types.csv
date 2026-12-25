@@ -1,0 +1,16 @@
+key,design,square,round_type,material,surface,source,page,status
+BVFCC,standard,0,,1045 carbon steel or equivalent,black oxide,S1,2019 US p.1058,published
+BVFCCM,standard,0,,1045 carbon steel or equivalent,electroless nickel plating,S1,2019 US p.1058,published
+BVFCCS,standard,0,,304 stainless steel,none printed,S1,2019 US p.1058,published
+BVFPC,sealed,0,,1045 carbon steel or equivalent,black oxide,S1,2019 US p.1058,published
+BVFPCM,sealed,0,,1045 carbon steel or equivalent,electroless nickel plating,S1,2019 US p.1058,published
+BVFPCS,sealed,0,,304 stainless steel,none printed,S1,2019 US p.1058,published
+BVFCM,flat_round,0,,1045 carbon steel or equivalent,electroless nickel plating,S1,2019 US p.1059,published
+BVFCS,flat_round,0,,304 stainless steel,none printed,S1,2019 US p.1059,published
+BVFS,flat_square,1,,1045 carbon steel or equivalent,none printed,S1,2019 US p.1059,published
+BVFSM,flat_square,1,BVFCM,1045 carbon steel or equivalent,electroless nickel plating,S1,2019 US p.1059,published
+BVICM,pilot_round,0,,1045 carbon steel or equivalent,electroless nickel plating,S1,2019 US p.1059,published
+BVICA,pilot_round,0,,5052 aluminum alloy,clear anodize,S1,2019 US p.1059,published
+BVIS,pilot_square,1,,1045 carbon steel or equivalent,none printed,S1,2019 US p.1059,published
+BVISM,pilot_square,1,BVICM,1045 carbon steel or equivalent,electroless nickel plating,S1,2019 US p.1059,published
+BVISA,pilot_square,1,BVICA,5052 aluminum alloy,clear anodize,S1,2019 US p.1059,published

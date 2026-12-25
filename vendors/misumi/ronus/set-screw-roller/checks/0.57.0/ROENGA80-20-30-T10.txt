@@ -1,0 +1,30 @@
+== ROENGA80-20-30-T10
+PASS      two closed bodies, core and lining                                 spec         2  got          2           [S1 2019 US p.1154]
+PASS      core: first end face at x = 0                                      spec         0  got     0.0000  +-0.002  [S1 2019 US p.1154]
+PASS      core: total length L + 2B                                          spec        54  got    54.0000  +-0.002  [S1 2019 US p.1154] printed 0/-0.2
+PASS      core diameter D - 2T                                               spec        60  got    60.0000  +-0.002  [S1 2019 US p.1154]
+PASS      core: outside, +Y side                                             spec        30  got    30.0000  +-0.002  [S1 2019 US p.1154]
+PASS      core: outside, -Z side                                             spec        30  got    30.0000  +-0.002  [S1 2019 US p.1154]
+PASS      core: sharp outer edge at x = 0                                    spec       yes  got        yes           [S1 2019 US p.1154] as drawn
+PASS      core: sharp outer edge at x = 54                                   spec       yes  got        yes           [S1 2019 US p.1154] as drawn
+PASS      lining starts at B                                                 spec        12  got    12.0000  +-0.002  [S1 2019 US p.1154] the bare end with the set screw holes
+PASS      L length of the lining                                             spec        30  got    30.0000  +-0.002  [S1 2019 US p.1154] printed +2/0; drawn at the nominal length
+PASS      far end of the lining                                              spec        42  got    42.0000  +-0.002  [S1 2019 US p.1154] B from the far end
+PASS      lining: one wall inside, one outside                               spec         2  got          2           [S1 2019 US p.1154]
+PASS      D over the lining                                                  spec        80  got    80.0000  +-0.002  [S1 2019 US p.1154] printed D +-0.2
+PASS      T thickness of the lining                                          spec        10  got    10.0000  +-0.002  [S1 2019 US p.1154]
+PASS      lining: sharp edges at x = 12                                      spec       yes  got        yes           [S1 2019 US p.1154] as drawn
+PASS      lining: sharp edges at x = 42                                      spec       yes  got        yes           [S1 2019 US p.1154] as drawn
+PASS      d bore                                                             spec        20  got    20.0000  +-0.002  [S1 2019 US p.1154] printed H7; drawn at the nominal diameter
+PASS      d opens in the end face at x = 0                                   spec       yes  got        yes           [S1 2019 US p.1154]
+PASS      d opens in the end face at x = 54                                  spec       yes  got        yes           [S1 2019 US p.1154]
+PASS      one bore without relief                                            spec         1  got          1           [S1 2019 US p.1154] the two lengths of 2 x d meet
+PASS      threads                                                            spec M6 M6 M6 M6  got M6 M6 M6 M6           [S1 2019 US p.1154] 4-M
+PASS      set screw hole at x = 6, B/2 from its end, +Z, up                  spec         6  got     6.0000  +-0.002  [S1 2019 US p.1154]
+PASS      set screw hole at x = 6, B/2 from its end, -Y, toward the viewer   spec         6  got     6.0000  +-0.002  [S1 2019 US p.1154]
+PASS      set screw hole at x = 48, B/2 from its end, +Z, up                 spec        48  got    48.0000  +-0.002  [S1 2019 US p.1154]
+PASS      set screw hole at x = 48, B/2 from its end, -Y, toward the viewer  spec        48  got    48.0000  +-0.002  [S1 2019 US p.1154]
+GAP       tap drill of M6 (mm)                                               spec         5  got          -           [S1 2019 US p.1154] not printed; appearance, approximate; never checked
+GAP       surface roughness 6.3 and 1.6                                      spec   printed  got          -           [S1 2019 US p.1154] not geometry; never checked
+PASS      number of holes, counted on the page                               spec         6  got          6           [S1 p.1154] the core bore, with its relief, the lining bore that the core fills, and four tapped holes: two at each bare end, each through one wall of the core
+26/26 passed, 2 declared gaps (GAP rows: shown, not counted)

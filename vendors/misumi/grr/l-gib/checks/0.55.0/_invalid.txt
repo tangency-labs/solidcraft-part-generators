@@ -1,0 +1,17 @@
+GRR18-60-5	GRR18-60-5: B 18 mm is not listed (2019 US catalog p.729); listed: 12.5, 15, 20, 25, 30
+GRR12.5-150-5	GRR12.5-150-5: A 150 mm is not listed for B 12.5 (2019 US catalog p.729); listed: 30, 40, 60, 80, 100, 120
+GRR20-60-5	GRR20-60-5: S 5 mm is not listed for B 20 (2019 US catalog p.729); listed: 8, 10
+GRMZ12.5-60-5	GRMZ12.5-60-5: GRMZ is not offered in B 12.5 (2019 US catalog p.729)
+GRRP12.5-60-5	GRRP12.5-60-5: GRRP is not offered in B 12.5 (2019 US catalog p.729)
+GRRP15-150-5	GRRP15-150-5: GRRP is not offered in B 15 with A 150 (2019 US catalog p.729)
+GRRP25-250-10	GRRP25-250-10: GRRP is not offered in B 25 with A 250 (2019 US catalog p.729)
+GRRP30-300-12	GRRP30-300-12: GRRP is not offered in B 30 with A 300 (2019 US catalog p.729)
+GRR20-100-8-SC14	GRR20-100-8-SC14: SC must be 1 to 13 mm in 1 mm steps for B 20 (2019 US catalog p.729)
+GRR20-100-8-SC0	GRR20-100-8-SC0: the alteration SC0 is not printed for GRR (2019 US catalog p.729); printed: SC<whole mm>
+GRR20-100-8-SC5.5	`GRR20-100-8-SC5.5` is not a MISUMI L-gib ordering code
+GRR20-100-8-NC	GRR20-100-8-NC: the alteration NC is not printed for GRR (2019 US catalog p.729); printed: SC<whole mm>
+GRR20-100-8-SC5-SC6	GRR20-100-8-SC5-SC6: the alteration SC5-SC6 is not printed for GRR (2019 US catalog p.729); printed: SC<whole mm>
+GRRMG30-150-20	GRRMG30-150-20: GRRMG is not modeled (2019 US catalog p.729): the page gives the pitch of its oil groove, but not where the zigzag starts and ends for every A; near code: GRRM30-150-20
+GRR20-1008	GRR20-1008: did you mean GRR20-100-8?
+GRR20-100-8SC5	GRR20-100-8SC5: did you mean GRR20-100-8-SC5?
+GRR20-100	`GRR20-100` is not a MISUMI L-gib ordering code

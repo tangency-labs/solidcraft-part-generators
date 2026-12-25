@@ -1,0 +1,21 @@
+# Row names are <No.>-<number of teeth>.
+[[rows]]
+designs = ["drcbw-idler"]
+data = "sizes.csv"
+key = "{key}"
+[rows.join.chain]
+data = "rollers.csv"
+key = "{key}"
+find = "{no}"
+[rows.values]
+teeth = 'teeth'
+bore_d = 'd'
+ref_d = 'Dp'
+tip_d = 'Do'
+mid_d = 'Dh'
+hub_d = 'H'
+total_l = 'L'
+tooth_w = 'T'
+seat_d = 'D1'
+bear_b = 'b'
+roller_d = 'chain.roller_d'

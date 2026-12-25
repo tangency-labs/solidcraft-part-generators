@@ -1,0 +1,109 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "6603882b092249c73b8dd14413ec092db9cf6684673c03fa7cc654f65c99a693"
+catalogue = "MISUMI FA catalog 2019 US: Rollers, Straight Type / Crowned Type (L=15-100)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1142.pdf"
+pages = "1142 (left page of the PDF) and 1143 (right page); no later edition of this file (_001) is published"
+
+[[dimension]]
+id = 1
+item = "Outer diameter D, bore d and length L of the 29 pairs of D and d, L selectable and L configurable (1 mm steps)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1142 tables L Selectable and L Configurable"
+status = "published"
+note = "data/sizes.csv; the last configurable range of each D is one below the longest selectable L, as printed."
+
+[[dimension]]
+id = 2
+item = "Lining thickness 3 mm, crowned type: 3 mm at mid-length"
+value = "3"
+source = ["S1"]
+source_text = "drawing label"
+page = "1142 drawings Straight Type and Crowned Type, lined rollers"
+status = "labelled"
+note = "data/drawing.csv; the core under the lining is a straight cylinder of D - 6, as drawn."
+
+[[dimension]]
+id = 3
+item = "Crown: the outside is 0.3 mm lower at both ends than at mid-length, on the radius"
+value = "0.3"
+source = ["S1"]
+source_text = "drawing label"
+page = "1142 drawing Crowned Type"
+status = "labelled"
+note = "data/drawing.csv; the extension lines run from the highest line of the outside and from the corner of the end face."
+
+[[dimension]]
+id = 4
+item = "Bore relief: d H7 over a length of 2 x d at each end, d + 1 between them"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1142 relief drawings and the note on L and d x 3"
+status = "labelled"
+note = "data/drawing.csv; drawn when L is longer than 4 x d. The page says that there is no relief in some cases."
+
+[[dimension]]
+id = 5
+item = "Tolerances D +-0.2 (straight types; the crowned drawings print none for D), d H7, L 0/-0.2"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1142 drawings"
+status = "labelled"
+note = "data/drawing.csv; the nominal values are drawn."
+
+[[dimension]]
+id = 6
+item = "Types, core materials, surface treatments, linings and hardness"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1142 table above the drawings"
+status = "published"
+note = "data/types.csv; pair names the type of the same table line with the other choice of L."
+
+[[dimension]]
+id = 7
+item = "D 60 and D 80 are not offered for ROSS, ROSA, ROJA, ROCSS, RONA and ROFSS"
+value = ""
+source = ["S1"]
+source_text = "printed note and table"
+page = "1142 notes below both size tables; 1143 availability tables"
+status = "published"
+note = "data/types.csv column sizes."
+
+[[dimension]]
+id = 8
+item = "MC: two tapped holes at 90 degrees at L/2, M3 for D 20 to 30, M4 for D 35 and 40, M5 for D 50 to 80; clearance hole M + 1 through the lining"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing label"
+page = "1143 Alterations, Tapping"
+status = "published"
+note = "data/sizes.csv column tap and data/drawing.csv. The drawing names the lining Urethane, so the rollers with a silicone rubber or NBR lining are refused."
+
+[[dimension]]
+id = 9
+item = "UDC: the urethane Shore A90 lining becomes antistatic"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1143 Alterations, Change to Antistatic Urethane"
+status = "published"
+note = "data/alterations.csv. The text names ROUSN, ROCUSN, ROUAN and ROCUAN, the tapped types of p.1144, but its example is ROUS20-8-30-UDC; the natural color Shore A90 types of p.1142 are accepted."
+
+[[dimension]]
+id = 10
+item = "Tap drill diameters M3 2.5, M4 3.3, M5 4.2"
+value = ""
+source = ["S1"]
+source_text = "not printed; the usual drill for the printed coarse thread"
+page = "1143 Tapping table"
+status = "approximate"
+note = "data/drills.csv; appearance, approximate."

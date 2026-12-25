@@ -1,0 +1,59 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "ff4dd4c12e3bfbab2c3ccb5a57572998c59b5961"
+sources_hash = "sha256:fb648cc89a05a803e57453be3a63de6b8f607a8c340fcd8215f92b5ace592030"
+method = "Independent second reading. The cited PDF was downloaded (its sha256 equals the pinned one), pp.914 and 915 were rendered large, and the values, the merged cells and the feature each extension line ends at were written down before data, recipe, reader and checker were opened. Then a script compared 1198 cells of the size tables with that transcription (0 differences), and a second script compared the design tables and every recipe row with data/. Recipe features, code reader and checker were read as text. Not done: no build in SolidCraft, no test, lint or spec check was run, no later edition of the page was looked for, and the preview picture was not used."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "914 upper table: all 26 rows agree, merged cells by their borders: Y 2-30 to No. 5A, 2-60 to No. 18, 4-60 from No. 20; m 1.15 to No. 17, 1.35 to No. 25A; n 4 to No. 20A, 5 from No. 22; W 24 for No. 20 to 22A."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "914 lower table: all 26 rows agree, V, H and W in the printed order V, H, W; Y 7-30 to No. 5A, 7-60 above; no N column. W is less than V in No. 10A to 18 and 22 to 30A."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "915: all 20 rows agree. Y changes to 4-60 already at No. 18, N to 20-40 only at No. 20; the d tolerance 0/-0.110 includes No. 18; B 24 for No. 18 to 22A."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "914 and 915: 17 types with material and surface. HFXAA (black oxide) and PHFXBA (electroless nickel) are 4137 and from D 6; HFXAA and the four stepped types have no configurable thread."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "914 and 915: M x 1.5, or N, runs from the thread end face to the mount-side collar face; the undercut lies inside it. Recipe: stud from -mount_len to -neck_len, neck from there to 0, thread over the stud."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "915: the nine rows of g, r and f agree. g is measured from the collar face, f is the undercut diameter. The model takes the middle of each range and leaves r out; both are named under not_guaranteed."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "914 and 915: Y mount-side collar face to shoulder; F shoulder to the collar-side groove wall; m between the groove walls; n from the same collar-side wall to the free end, so it contains m. Recipe: groove floor from y_len+f_len, m wide, then a land of n - m. The thread is on the collar side, the groove at the free end."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "914: 15 from the mount-side collar face when Y is 17 or more; H flange 5 long on the mount side, V after it. The page dimensions the flats of a stepped shaft with W less than V only from Y 17; for Y 7 to 16 the design runs them over the whole Y, which follows from the footnote and the standard figure but is not printed. It would be good to name that under not_guaranteed."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "915: WSC adds a second pair of flats at the same W, standard and stepped only; YKC changes the Y tolerance to +/-0.05, all types; SET (retaining ring) is refused. The page prints (YKC / WSC / SET) with one example of one code; the generator also takes YKC and WSC together, which the page neither shows nor excludes."
+
+[[holes]]
+codes = '.+'
+holes = 0
+source = "S1"
+page = "914-915"
+note = "solid pin with outside thread, groove and wrench flats only, in all three shapes; the possible centering holes are mentioned in a note and not drawn"

@@ -1,0 +1,50 @@
+format = "solidcraft-generator/2"
+id = "aroe-aluminum-roller"
+name = "MISUMI AROE aluminum rollers"
+license = "CC0-1.0"
+model = "aroe-aluminum-roller.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["AROE"] }
+size = { type = "int", min = 1, max = 9999 }
+length_mm = { type = "int", min = 1, max = 9999 }
+bore = { type = "int", min = 1, max = 9999 }
+seat = { type = "int", min = 1, max = 9999 }
+through = { type = "int", min = 1, max = 9999 }
+plain_b = { type = "int", min = 1, max = 9999 }
+plain_p = { type = "int", min = 1, max = 9999 }
+loose_b = { type = "int", min = 1, max = 9999 }
+loose_p = { type = "int", min = 1, max = 9999 }
+
+[[template]]
+pattern = '{part_type}{size}\-{length_mm}\-{bore}\-B{seat}\-P{through}'
+
+[[template]]    # the letters B and P are missing: refused, with the code it stands for
+pattern = '{part_type}{size}\-{length_mm}\-{bore}\-{plain_b}\-{plain_p}'
+
+[[template]]    # a hyphen before B or P is missing: refused, with the code it stands for
+pattern = '{part_type}{size}\-{length_mm}\-{bore}B{loose_b}P{loose_p}'
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.1156"
+status = "needs_review"
+note = "Printed D; L, d, B and P come from the ordering code inside their printed ranges"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.1156"
+status = "needs_review"
+note = "Printed D; L, d, B and P come from the ordering code inside their printed ranges"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.1156"
+status = "needs_review"
+note = "Printed D; L, d, B and P come from the ordering code inside their printed ranges"
+
+[rows."60"]
+source = "S1"
+page = "2019 US p.1156"
+status = "needs_review"
+note = "Printed D; L, d, B and P come from the ordering code inside their printed ranges"
