@@ -1,0 +1,88 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "47db345842250d6eca3ae5adcba414b75ae3d976"
+sources_hash = "sha256:cdf1a0c8e5a182b119cbff35d2379d562cd48738a7959be61b6c01adeaf7e307"
+method = "The page was rendered large and the feature each letter ends at was written down before the generator was opened (the drawing of 1613 only after the data and recipes had been seen). Every value in data/ was compared by script with a transcription typed from the page images (typed after data/ had been seen, so not blind), and the recipe's configuration rows with those values; the code reader and the profile were followed by reading. Not checked: no build, no code run through the readers, no check, lint or test run, no measured part. No person review."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1612 and 1613 Standard: all eight rows agree in L and C, with the changed limits printed in red (D 4 to 25.0, D 5 from 4.0, D 6 to 40.0)."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1612 and 1613 Tapped: all four rows agree: M2 x 3, M3 x 5, M5 x 8, M5 x 8, coarse; C0.5 from the drawing."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1612: E 0.5 to 10.0, four angles, D-2EtanA>=0.73. The longest E of all 32 pairs of D and A was worked out again from this note and agrees with the reader's table, also with MH."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1612 and 1613: back end left, tip right. L ends where the tip starts, so the pin is L+E or L+D/2 long. A lies between the side of the cone and the axis. C and M are at the back end. The profiles match."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1612: M3 x 4 for D 6, M4 x 6 for D 8 and 10, coarse, in the tip; D-2EtanA>=M+2 and L+E>=l2+8 are both applied. The table on 1613 has no MH, so its refusal for the spherical tip is right."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1612 and 1613: all four grades agree in the three D groups."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The four tangents are right."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1612 and 1613: no drill is printed. Appearance only and named in not_guaranteed."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "1612 and 1613: all 24 types agree in material, treatment and hardness."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "1612 and 1613: LPSTAM6-L14.0-E2.5-A30, LPSQAM6-L14.0 and BLPSQTAG8-L29.3 are printed and accepted. BLPSTTAG8-L29.3-38.3-A15 is a misprint: it has no E, and 38.3 lies outside the printed E range and would leave no tip. The refusal of GDC, AC and the DK codes says that the alteration is printed but not modeled. Not mentioned by the generator: the printed alteration example LPSTAP6-L18.5-E4.0-A45-AC breaks the page's own note (6 - 2 x 4 is below 0.73), so it is refused for its E, not for AC; codes.txt line 79 has it with E1.0."
+
+[[holes]]
+codes = '[GBSHC]?LPS[TQ]A.+(?<!-MH)'
+holes = 2
+not_modeled = 2
+source = "S1"
+page = "1612, 1613"
+note = "a conical center hole in the back end and one in the tip, drawn without a size; not modeled: both center holes"
+
+[[holes]]
+codes = '[GBSHC]?LPS[TQ]TA.+(?<!-MH)'
+holes = 2
+not_modeled = 1
+source = "S1"
+page = "1612, 1613"
+note = "the tapped hole in the back end and the conical center hole in the tip, drawn without a size; not modeled: the center hole"
+
+[[holes]]
+codes = '[GBSHC]?LPSTA.+-MH'
+holes = 2
+not_modeled = 1
+source = "S1"
+page = "1612"
+note = "the tapped hole in the tip and the conical center hole in the back end, drawn without a size; not modeled: the center hole"
+
+[[holes]]
+codes = '[GBSHC]?LPSTTA.+-MH'
+holes = 2
+source = "S1"
+page = "1612"
+note = "the tapped hole in the back end and the MH tapped hole in the tip; the page draws the two taps in separate figures, not together"
