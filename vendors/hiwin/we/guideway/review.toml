@@ -1029,7 +1029,7 @@ note = "p.74 table (2) WEW-CC, row WEW50CC: 15.5. Rail weight, kg/m."
 [[row]]
 id = 205
 verdict = "agree"
-note = "p.72 Table 2-3-20, column WER17: 110, 190, 310, 390, 470, 550. every printed length obeys L = (n-1)P + 2E with its printed hole count n."
+note = "p.72 Table 2-3-20, column WER17: 110, 190, 310, 390, 470, 550. every printed length obeys L = (n-1)P + 2E with its printed hole count n. Read again for the end holes: the text above the figure on p.72 gives a non-standard length only an upper limit, E no greater than P/2, and no smallest E is printed on the page. P 40, 50, 60, 80, 80 and E 15, 15, 20, 20, 20 of Table 2-3-20 equal pp.73-75, and all 44 printed lengths of the five sizes (39 standard, 5 maximum standard) keep their printed number of hole pairs under the whole-hole rule, from the top and from the bottom; it uses D 7.5, 7.5, 7.5, 11, 14 (pp.73-74) and the threads M4, M4, M5, M6, M8 (p.75). Nothing else on p.72 forbids a longer E, but the sentence after the limit warns that the rail ends become unstable above it, and note 3 sends other E values to HIWIN; the generator's note names P/2 and HIWIN, not that it is a maximum or the warning."
 
 [[row]]
 id = 206
@@ -2476,3 +2476,17 @@ not_modeled = 4
 source = "S1"
 page = "73"
 note = "one rail with 3 mounting holes in 2 rows (L 103, P 40, E 11.5, equal ends, E<=P/2) plus 2 block(s) x 4; plus per block 4 lube ports (2 in each side face; no top ports at size 17), filled by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'WER17R121C'
+holes = 6
+source = "S1"
+page = "72"
+note = "rail only: 3 mounting holes in 2 rows, 6 in all (L 121, P 40, D 7.5 on p.73). The most the pitch allows is 4 per row: 3 x 40 = 120, E = (121 - 120) / 2 = 0.5, less than D/2 = 3.75, so the end holes would cross the end faces. One fewer: 2 x 40 = 80, E = (121 - 80) / 2 = 20.5, above P/2 = 20"
+
+[[holes]]
+codes = 'WER17T121C'
+holes = 6
+source = "S1"
+page = "75"
+note = "rail only: 3 threaded mounting holes in 2 rows, 6 in all (L 121, P 40, thread M4). The most the pitch allows is 4 per row: 3 x 40 = 120, E = (121 - 120) / 2 = 0.5, less than half the thread, 2, so the end holes would cross the end faces. One fewer: 2 x 40 = 80, E = (121 - 80) / 2 = 20.5, above P/2 = 20"

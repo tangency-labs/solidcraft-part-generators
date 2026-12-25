@@ -14,14 +14,15 @@ Sizes are 17, 21, 27 and 35. Standalone `WER` rails belong to `hiwin.we.guideway
 this generator refuses them. Shared rail geometry and citations remain for blocks and assemblies.
 
 Refused, with the rule named in the message: special blocks and rails (`E`), bottom-mounted rails (`T`, no hole
-dimensions are printed), lengths outside 100-4000 mm (pp.121,128), lengths whose end hole would touch or break out of the rail,
+dimensions are printed), lengths outside 100-4000 mm (pp.121,128),
 dust protection on a rail, `RC` on a block, `SP`/`UP`/`ZB` on interchangeable parts, and more blocks than fit on
 the rail.
 
 ## What the model holds
 
 - Rail: the drawn end section (bottom relief, chamfers, ball grooves) and the printed counterbored holes at pitch P,
-  two rows WB apart, with equal end distances (p.128, Eq. 2.3).
+  two rows WB apart, with equal end distances (p.128, Eq. 2.3). Where an end hole would touch or cross the end face, the rail gets
+  one hole fewer and a note with its E, which is then above the P/2 of p.128.
 - Block: the drawn end outline, the mounting holes (nominal diameter and square thread depth l; side height T and flange underside T1
   and a clearance for bolts from below on flange blocks), end-cap joints L1 apart, top ports (K1, except size 17), side screw holes (K2, H3) and the
   grease fitting stub (G, H2). Seen from the grease nipple end, only the left side wall steps in below T (-X of the

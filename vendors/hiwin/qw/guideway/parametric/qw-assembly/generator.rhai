@@ -25,6 +25,23 @@ fn check_rail(mounting, special, length_value) {
         refuse("invalid", "pp.121,128: the rail length must be 100 to 4000 mm");
     }
 }
+// The pitch would leave an end hole open at the end face: one hole fewer, with a note (p.128 limits E to P/2, but prints no smallest E).
+// Every length from 100 mm has room for two whole holes. src/catalogue.py does the same with the same words.
+fn shown(value) {
+    let whole = (value * 1000.0 + 0.5).floor();
+    let text = (whole / 1000.0).to_string();
+    if text.ends_with(".0") { text = text.sub_string(0, text.len() - 2); }
+    text
+}
+fn whole_holes(diameter, pitch, count, ending) {
+    if ending > diameter / 2.0 { return #{ count: count, ending: ending, note: "" }; }
+    let half = pitch / 2.0;
+    let farther = ending + half;
+    let note = "One hole fewer than the pitch allows, so that both end holes stay whole: E = " + shown(farther);
+    note += " mm, above the " + shown(half);
+    note += " mm (P/2) that p.128 gives as the maximum for a non-standard rail; HIWIN warns of unstable rail ends above it, so ask HIWIN for another E";
+    #{ count: count - 1, ending: farther, note: note }
+}
 fn holes(size, length_value) {
     let pitch_value = table("rails", size, "pitch");
     let end_value = table("rails", size, "standard_end");
@@ -33,10 +50,7 @@ fn holes(size, length_value) {
         count = (length_value - 1) / pitch_value + 1;
         end_value = (length_value - (count - 1) * pitch_value) / 2.0;
     }
-    if end_value * 2.0 <= table("rails", size, "counterbore_d") {
-        refuse("invalid", "p.128: this length leaves the end hole breaking out of the rail; a custom E is needed");
-    }
-    #{count: count.to_string(), end_value: end_value.to_string()}
+    whole_holes(table("rails", size, "counterbore_d") * 1.0, pitch_value * 1.0, count, end_value * 1.0)
 }
 fn option_of(fields) {
     if "protection" in fields { fields.protection } else { "SS" }
@@ -87,8 +101,8 @@ fn resolve(fields) {
     params.block_count = count.to_string();
     params.block_pitch = (gap + block_length).to_string();
     params.rail_length = fields.rail_length.to_string();
-    params.end_distance = layout.end_value;
-    params.hole_count = layout.count;
+    params.end_distance = layout.ending.to_string();
+    params.hole_count = layout.count.to_string();
     for column in ["rail_width", "rail_height", "counterbore_d", "counterbore_depth", "rail_hole_d", "pitch",
         "r_s", "r_t", "r_x0", "r_z0", "r_x1", "r_z1", "r_x2", "r_z2", "r_x3", "r_z3",
         "r_x4", "r_z4", "r_x5", "r_z5", "r_x6", "r_z6"] {
@@ -99,5 +113,7 @@ fn resolve(fields) {
     if "protection" in fields { pn += "+" + fields.protection; }
     if fields.rc { pn += "+RC"; }
     let text = "HIWIN QW rail with blocks, printed envelope and holes (pp.129-130). Sections drawn-only, approximate; block spacing is a display choice. One rail of a matched set. Not made, endorsed or checked by HIWIN." + center_note(model_code);
-    #{configuration: model_code, parameters: params, properties: #{part_number: pn, description: text}}
+    let props = #{part_number: pn, description: text};
+    if layout.note != "" { props.rail_end_note = layout.note; }
+    #{configuration: model_code, parameters: params, properties: props}
 }

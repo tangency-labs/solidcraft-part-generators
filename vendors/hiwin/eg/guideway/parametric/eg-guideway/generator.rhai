@@ -19,6 +19,24 @@ fn fields(configuration, parameters) {
     refuse("not_modelled", "Formatting an EG ordering code from geometry alone cannot recover precision, preload or material; retain the original part_number property")
 }
 
+// The pitch would leave an end hole open at the end face: one hole fewer, with a note (p.56 limits E to P/2, but prints no smallest E).
+// Every length from 100 mm has room for two whole holes. src/catalogue.py does the same with the same words.
+fn shown(value) {
+    let whole = (value * 1000.0 + 0.5).floor();
+    let text = (whole / 1000.0).to_string();
+    if text.ends_with(".0") { text = text.sub_string(0, text.len() - 2); }
+    text
+}
+fn whole_holes(diameter, pitch, count, ending) {
+    if ending > diameter / 2.0 { return #{ count: count, ending: ending, note: "" }; }
+    let half = pitch / 2.0;
+    let farther = ending + half;
+    let note = "One hole fewer than the pitch allows, so that both end holes stay whole: E = " + shown(farther);
+    note += " mm, above the " + shown(half);
+    note += " mm (P/2) that p.56 gives as the maximum for a non-standard rail; HIWIN warns of unstable rail ends above it, so ask HIWIN for another E";
+    #{ count: count - 1, ending: farther, note: note }
+}
+
 // Printed ordering grammar pp.45-46 and length rule p.56, Eq.2.2.
 fn rail(code) {
     let size = code.sub_string(3, 2);
@@ -61,23 +79,21 @@ fn rail(code) {
     let step = tnum("rails", size, "P");
     let count = (length/step).ceil().to_int();
     let end_distance = (length-(count-1).to_float()*step)/2.0;
-    let counterbore = tnum("rails", size, "D");
-    if end_distance <= counterbore/2.0 {
-        refuse("not_modelled", "End distance cannot contain the printed counterbore (pp.56-59); an end-breaking mounting hole is not modeled");
-    }
+    let placed = whole_holes(tnum("rails", size, "D"), step, count, end_distance);
     let base = "EGR"+size+"R";
     if size == "15" { base += "160"; }
     if size == "20" || size == "30" { base += "1000"; }
     if size == "25" { base += "640"; }
     if size == "35" { base += "840"; }
     let params = #{ rail_length: length.to_string()+" mm",
-                   rail_end: end_distance.to_string()+" mm", rail_count: count.to_string(),
+                   rail_end: placed.ending.to_string()+" mm", rail_count: placed.count.to_string(),
                    shape_revision: "2" };       // the newest shape (docs/designs.md "Shape revisions"); a part saved before it keeps the recipe's 1
     // Size 20 has its own rail drawing (p.46); the other sizes keep the waist of the scaled p.58 profile.
     let waist = table("rail_waist", size, "waist");
     if waist != () { params.rail_waist = waist.to_string()+" mm"; }
-    #{ configuration: base.to_string(), parameters: params,
-       properties: #{ part_number: code, description: "HIWIN EG rail, printed dimensions pp.56-59. Raceway profile not modeled. Not made, endorsed or checked by HIWIN." } }
+    let props = #{ part_number: code, description: "HIWIN EG rail, printed dimensions pp.56-59. Raceway profile not modeled. Not made, endorsed or checked by HIWIN." };
+    if placed.note != "" { props.rail_end_note = placed.note; }
+    #{ configuration: base.to_string(), parameters: params, properties: props }
 }
 
 // Distance between neighboring block centers: the gap is the fitting length G plus 5 mm where the rail has room, otherwise the room there is.
@@ -225,6 +241,7 @@ fn block_or_set(code) {
     let offset = (count-1).to_float()*step/2.0;
     params.centre1 = (center-offset).to_string()+" mm";
     params.centre2 = (center+offset).to_string()+" mm";
-    #{ configuration: base.to_string(), parameters: params,
-       properties: #{ part_number: code, description: "HIWIN EG catalog envelope, pp.57-59. Nominal mounting bores; EGH steel top and bottom corners drawn-only, not printed dimensions (p.57). EGW straight walls drawn-only; corner connectors appearance, approximate; raceways not modeled; end caps, lubrication fitting shape and block spacing appearance, approximate. Not made, endorsed or checked by HIWIN." } }
+    let props = #{ part_number: code, description: "HIWIN EG catalog envelope, pp.57-59. Nominal mounting bores; EGH steel top and bottom corners drawn-only, not printed dimensions (p.57). EGW straight walls drawn-only; corner connectors appearance, approximate; raceways not modeled; end caps, lubrication fitting shape and block spacing appearance, approximate. Not made, endorsed or checked by HIWIN." };
+    if assembled && "rail_end_note" in rail_result.properties { props.rail_end_note = rail_result.properties.rail_end_note; }
+    #{ configuration: base.to_string(), parameters: params, properties: props }
 }
