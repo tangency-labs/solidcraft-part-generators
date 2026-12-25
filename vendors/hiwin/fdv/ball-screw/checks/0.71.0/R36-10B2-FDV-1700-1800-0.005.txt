@@ -60,4 +60,5 @@ GAP       thread length and accuracy                                            
 GAP       neck behind the flange, edge chamfers, wiper recesses                                     spec drawn without a size  got          -           [S1 p.61] left out
 GAP       ball groove, balls and ball return                                                        spec appearance  got          -           [S1 p.61] left out; screw and nut meet in a plain cylinder
 GAP       groove between the two nuts                                                               spec drawn without a size  got          -           [S1 p.61] left out: one body
-51/51 passed, 10 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                                      spec         7  got          7           [S1 p.61] end view: five counterbored bolt holes at 60, 120, 180, 240 and 300 degrees, the oil hole in the rim at 0 degrees, and the bore of the nut. The screws of the tube covers are not holes.
+52/52 passed, 10 declared gaps (GAP rows: shown, not counted)

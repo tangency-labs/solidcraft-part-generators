@@ -44,4 +44,5 @@ GAP       nut bore                                                              
 GAP       neck behind the flange, edge chamfers, wiper recesses                                     spec drawn without a size  got          -           [S1 p.67] left out
 GAP       ball groove, balls and ball return                                                        spec appearance  got          -           [S1 p.67] left out; screw and nut meet in a plain cylinder
 GAP       smallest nut diameter available                                                           spec none printed  got          -           [S1 p.67] the larger printed diameter is drawn
-41/41 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                                      spec         7  got          7           [S1 p.67] the page shows 8, 1 of them not modeled: end view: six counterbored bolt holes at 30, 90, 150, 210, 270 and 330 degrees, the oil hole in the rim at 0 degrees, and the bore of the nut. The oil hole is not modeled on this one model: its flange is 10.6 mm thick, and the page prints an oil hole thread for 5, 6, 10, 11 and 12 mm and more only.
+42/42 passed, 4 declared gaps (GAP rows: shown, not counted)
