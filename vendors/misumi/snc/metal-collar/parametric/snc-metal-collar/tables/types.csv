@@ -1,0 +1,9 @@
+key,form,grade,l_min,alterations,material,surface
+SNCC,all,standard,10,LCB|LCC|LCD|LCE,1045 carbon steel or equivalent,none printed
+SNCB,all,standard,10,LCB|LCC|LCD|LCE,1045 carbon steel or equivalent,black oxide
+SNCM,all,standard,10,LCB|LCC|LCD|LCE,1045 carbon steel or equivalent,electroless nickel plating
+SNCS,all,standard,10,LCB|LCC|LCD|LCE,304 stainless steel,none printed
+SNMC,all,precision,10,LSB|LSC|LSD|LSE,1045 carbon steel or equivalent,none printed
+SNMB,all,precision,10,LSB|LSC|LSD|LSE,1045 carbon steel or equivalent,black oxide
+SNMM,all,precision,10,LSB|LSC|LSD|LSE,1045 carbon steel or equivalent,electroless nickel plating
+SNMS,all,precision,10,LSB|LSC|LSD|LSE,304 stainless steel,none printed

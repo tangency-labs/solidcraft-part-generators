@@ -1625,3 +1625,17 @@ Refused although printed: WCC, VM, VMA, MC, WMC and SLC, which are not drawn, an
 | VKC, DKC, HKC, VKC-DKC, VKC-HKC | tolerances of the bore and the outside | p.2327 |
 
 Refused although printed: VM, VMA, MC, WMC and SLC, and VKC where it adds a relief to the bore. They are not drawn.
+
+## misumi.snc.metal-collar
+
+`{type}-{tolerance of D}{tolerance of V}-V{V}-D{D}-L{L}[-{alteration}]`, for example `SNCS-GH-V10-D25-L50.5` or `SNCS-GH-V10-D25-L50-LCB`. Source: MISUMI FA catalog 2019 US, pp.2328-2329.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SNCC, SNCB, SNCM, SNCS (standard grade), SNMC, SNMB, SNMM, SNMS (precision grade) | p.2328 |
+| tolerance of D | G, H, N, X | p.2328 |
+| tolerance of V | H, N, X | p.2328 |
+| V | 3 to 58 in 0.5 steps, at most D - 2; with G or H at most D - 6 (D 9 to 30) or D - 12 (D 31 to 60) | p.2328 |
+| D | 5 to 20 in 0.5 steps, 21 to 60 in 1 mm steps; with G or H from 9 | p.2328 |
+| L | 10 to 100 in 0.5 steps, at most 64 for D up to 10 and at most V x 8 | p.2328-2329 |
+| alteration | LCB, LCC, LCD, LCE (standard grade), LSB, LSC, LSD, LSE (precision grade): another tolerance of L | p.2329 |

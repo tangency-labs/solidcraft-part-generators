@@ -1,0 +1,42 @@
+id = "misumi.snc.metal-collar"
+name = "MISUMI metal collars with configurable tolerances (SNC, SNM types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SNCS-NN-V10-D25-L20"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Metal collar", "Spacer sleeve", "SNCS"]
+keywords = ["collar", "spacer", "sleeve", "spacer tube", "precision collar", "tolerance"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "metal-collar"
+generator  = "snc-metal-collar"
+pattern    = '^(?P<type>SN[CM][CBMS])(?P<rest>-[GHNX][HNX]-V[0-9.]+-D[0-9.]+-L[0-9.]+(?:-L[CS][B-E])?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SNCS-GH-V10-D25-L50.5", "SNCS-GH-V10-D25-L50-LCB"]
+negative_examples = ["SNCS-V10-D25-L50.5", "SNCS-HG-V10-D25-L50.5", "FNCLB-V10.5-D19.5-L50.5"]
+
+[inputs]
+part_type = { choices = ["SNCC", "SNCB", "SNCM", "SNCS", "SNMC", "SNMB", "SNMM", "SNMS"] }
+v = { min = 3, max = 58 }
+d = { min = 5, max = 60 }
+l = { min = 10, max = 100 }
+
+[guarantee]
+not_guaranteed = [
+  "The small chamfers of all edges are not drawn. The page prints C0.1 to 0.2 for D up to 16 and C0.5 or less above.",
+  "The letters after the type choose the tolerances of D (G is g6, H is h7, N is -0.1 / -0.3, X is 0 / -0.2) and of V (H is H7, N is +0.3 / +0.1, X is +0.2 / 0). They are kept in the part number; D, V and L are drawn at their nominal values.",
+  "LCB to LCE (standard grade) and LSB to LSE (precision grade) change the tolerance of L only.",
+  "The page prints a least D of 9 and least walls for G or H as the tolerance values of D and V. They are applied as soon as one of the two has such a letter.",
+  "With the tolerance H for V, V of 8 or more and L of V x 4 or more, the page adds a middle relief to the bore: V +0.1 to +0.5 between two ends of V x 2. It has no exact size and is not drawn; the design's description says so for such a code.",
+  "Surface roughness, material and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."
+]

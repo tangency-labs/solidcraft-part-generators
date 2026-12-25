@@ -1,0 +1,18 @@
+format = "solidcraft-generator/2"
+id = "snc-metal-collar"
+name = "MISUMI metal collars with configurable tolerances"
+license = "CC0-1.0"
+model = "snc-metal-collar.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SNCC", "SNCB", "SNCM", "SNCS", "SNMC", "SNMB", "SNMM", "SNMS"] }
+rest = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."plain"]
+source = "S1"
+page = "2019 US pp.2328-2329"
+status = "needs_review"
+note = "One row; V, D and L come from the code"

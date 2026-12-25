@@ -1,0 +1,13 @@
+{"commands": [
+  {"command": "parameters.add", "params": {"name": "part_type", "expression": "SNCC", "unit": "text", "comment": "Ordering type"}},
+  {"command": "parameters.add", "params": {"name": "rest", "expression": "-NN-V40-D60-L100", "unit": "text", "comment": "Ordering code after the type"}},
+  {"command": "parameters.add", "params": {"name": "v", "expression": "40", "unit": "mm", "comment": "V, diameter of the bore"}},
+  {"command": "parameters.add", "params": {"name": "d", "expression": "60", "unit": "mm", "comment": "D, outside diameter"}},
+  {"command": "parameters.add", "params": {"name": "length", "expression": "100", "unit": "mm", "comment": "L, end to end"}},
+  {"command": "component.create", "params": {"name": "Metal collar"}},
+  {"command": "solid.cylinder", "params": {"name": "Outside", "diameter": "d", "height": "length", "base": [0, 0, 0], "axis": "Z", "operation": "new", "body_name": "Main"}},
+  {"command": "solid.cylinder", "params": {"name": "Bore", "diameter": "v", "height": "length", "base": [0, 0, 0], "axis": "Z", "operation": "cut", "targets": ["Main"]}},
+  {"command": "config.configure", "params": {"params": ["part_type", "rest", "v", "d", "length"], "features": []}},
+  {"command": "config.row", "params": {"name": "plain", "values": {"param:v": "40", "param:d": "60", "param:length": "100"}}},
+  {"command": "config.activate", "params": {"row": "plain"}}
+]}

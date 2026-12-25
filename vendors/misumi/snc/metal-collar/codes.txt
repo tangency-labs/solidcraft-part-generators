@@ -1,0 +1,63 @@
+# The examples of the page, then every type with the free tolerances N and X at the limits of V, D and L.
+SNCS-GH-V10-D25-L50.5
+SNCS-GH-V10-D25-L50-LCB
+SNCC-NN-V3-D5-L24
+SNCB-XX-V8-D10-L64
+SNCM-NX-V3.5-D5.5-L28
+SNCS-XN-V6.5-D8.5-L52
+SNMC-NN-V8.5-D10.5-L68
+SNMB-XX-V18-D20-L100
+SNMM-NX-V19-D21-L99.5
+SNMS-XN-V58-D60-L100
+SNCC-XX-V28-D31-L12.5
+SNCS-NN-V38-D40-L10
+SNMB-NN-V48-D50-L45
+SNMM-XX-V12.5-D51-L100
+# The fits G and H at their narrower limits, then every tolerance of L.
+SNCC-GH-V3-D9-L24
+SNCB-HH-V4-D10-L32
+SNCM-GN-V4.5-D10.5-L36
+SNCS-HX-V14-D20-L100
+SNMC-NH-V15-D21-L59.5
+SNMB-XH-V24-D30-L95.5
+SNMM-GH-V19-D31-L75.5
+SNMS-HH-V28-D40-L100
+SNCC-HN-V38-D50-L80
+SNCB-GX-V39-D51-L60
+SNMS-GH-V48-D60-L100
+SNMC-HH-V7.5-D25-L60
+SNMM-HH-V8-D25-L32
+SNCC-NN-V12-D20-L30-LCB
+SNCB-NN-V12-D20-L30-LCC
+SNCM-NN-V12-D20-L30-LCD
+SNCS-NN-V12-D20-L30-LCE
+SNMC-NN-V12-D20-L30-LSB
+SNMB-NN-V12-D20-L30-LSC
+SNMM-NN-V12-D20-L30-LSD
+SNMS-NN-V12-D20-L30-LSE
+# Refused, with the reason both readers give.
+!SNCC-HG-V10-D25-L20  # SNCC-HG-V10-D25-L20: G is not a tolerance letter of V (2019 US catalog p.2328-2329); printed: H, N, X
+!SNCC-AH-V10-D25-L20  # SNCC-AH-V10-D25-L20: A is not a tolerance letter of D (2019 US catalog p.2328-2329); printed: G, H, N, X
+!SNCC-NN-V2.5-D25-L20  # SNCC-NN-V2.5-D25-L20: V 2.5 is not listed (2019 US catalog p.2328-2329); listed: 3 to 58 in 0.5 mm steps
+!SNCC-NN-V10-D25.5-L20  # SNCC-NN-V10-D25.5-L20: D 25.5 is not listed (2019 US catalog p.2328-2329); listed: 5 to 20 in 0.5 mm steps, 21 to 60 in 1 mm steps
+!SNCC-NN-V10-D61-L20  # SNCC-NN-V10-D61-L20: D 61 is not listed (2019 US catalog p.2328-2329); listed: 5 to 20 in 0.5 mm steps, 21 to 60 in 1 mm steps
+!SNCC-NN-V10-D25-L9.5  # SNCC-NN-V10-D25-L9.5: L 9.5 is not listed (2019 US catalog p.2328-2329); listed: 10 to 100 in 0.5 mm steps
+!SNCC-NN-V10-D25-L20.2  # SNCC-NN-V10-D25-L20.2: L 20.2 is not listed (2019 US catalog p.2328-2329); listed: 10 to 100 in 0.5 mm steps
+!SNCC-NN-V10-D25-L100.5  # SNCC-NN-V10-D25-L100.5: L 100.5 is not listed (2019 US catalog p.2328-2329); listed: 10 to 100 in 0.5 mm steps
+!SNCC-NN-V8-D10-L64.5  # SNCC-NN-V8-D10-L64.5: L is at most 64 for D up to 10 (2019 US catalog p.2328-2329)
+!SNCC-NN-V3-D25-L24.5  # SNCC-NN-V3-D25-L24.5: L must be at most V x 8, 24 mm (2019 US catalog p.2328-2329)
+!SNCC-NN-V18.5-D20-L20  # SNCC-NN-V18.5-D20-L20: V is at most D - 2, 18 mm (2019 US catalog p.2328-2329)
+!SNCC-GN-V3-D8.5-L20  # SNCC-GN-V3-D8.5-L20: the tolerances G and H need D 9 or more (2019 US catalog p.2328-2329); take N or X
+!SNCC-NH-V3-D8.5-L20  # SNCC-NH-V3-D8.5-L20: the tolerances G and H need D 9 or more (2019 US catalog p.2328-2329); take N or X
+!SNCC-GN-V14.5-D20-L20  # SNCC-GN-V14.5-D20-L20: with the tolerance G or H and D 20, V is at most 14 (2019 US catalog p.2328-2329)
+!SNCS-NH-V20-D31-L20  # SNCS-NH-V20-D31-L20: with the tolerance G or H and D 31, V is at most 19 (2019 US catalog p.2328-2329)
+!SNMS-HH-V48.5-D60-L20  # SNMS-HH-V48.5-D60-L20: with the tolerance G or H and D 60, V is at most 48 (2019 US catalog p.2328-2329)
+!SNCC-NN-V10-D25-L20-LSB  # SNCC-NN-V10-D25-L20-LSB: LSB is not an alteration of SNCC (2019 US catalog p.2328-2329); printed: LCB, LCC, LCD, LCE
+!SNMC-NN-V10-D25-L20-LCB  # SNMC-NN-V10-D25-L20-LCB: LCB is not an alteration of SNMC (2019 US catalog p.2328-2329); printed: LSB, LSC, LSD, LSE
+!SNCC-NN-V10-D25-L20-LCA  # SNCC-NN-V10-D25-L20-LCA: LCA is not an alteration of SNCC (2019 US catalog p.2328-2329); printed: LCB, LCC, LCD, LCE
+!SNCC-NN-V10-D25-L20-LCB-LCC  # SNCC-NN-V10-D25-L20-LCB-LCC: LCB-LCC is not an alteration of SNCC (2019 US catalog p.2328-2329); printed: LCB, LCC, LCD, LCE
+!SNCS-V10-D25-L50.5  # `SNCS-V10-D25-L50.5` is not a MISUMI metal collar ordering code; written as in SNCS-GH-V10-D25-L50.5
+!SNCS-GHV10-D25-L50.5  # SNCS-GHV10-D25-L50.5: did you mean SNCS-GH-V10-D25-L50.5?
+!SNCS-G9-V10-D25-L50.5  # `SNCS-G9-V10-D25-L50.5` is not a MISUMI metal collar ordering code; written as in SNCS-GH-V10-D25-L50.5
+!SNCS-GH-V10-D25  # `SNCS-GH-V10-D25` is not a MISUMI metal collar ordering code; written as in SNCS-GH-V10-D25-L50.5
+!SNCS-GH-D25-V10-L50.5  # `SNCS-GH-D25-V10-L50.5` is not a MISUMI metal collar ordering code; written as in SNCS-GH-V10-D25-L50.5
