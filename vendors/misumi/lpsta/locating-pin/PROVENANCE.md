@@ -51,7 +51,7 @@ Sources hash: `sha256:cdf1a0c8e5a182b119cbff35d2379d562cd48738a7959be61b6c01adea
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 1418 of 1418 dimension rows match, over 58 codes.
+   - SolidCraft 0.71.0: 1471 of 1471 dimension rows match, over 60 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
@@ -73,6 +73,7 @@ Sources hash: `sha256:cdf1a0c8e5a182b119cbff35d2379d562cd48738a7959be61b6c01adea
    | `GLPSTAH10-L5.0-E0.5-A60` | - | 24/24 | `checks/0.71.0/GLPSTAH10-L5.0-E0.5-A60.txt` |
    | `BLPSTAM10-L40.0-E10.0-A15` | - | 24/24 | `checks/0.71.0/BLPSTAM10-L40.0-E10.0-A15.txt` |
    | `BLPSTTAM5-L10.0-E0.5-A15` | - | 28/28 | `checks/0.71.0/BLPSTTAM5-L10.0-E0.5-A15.txt` |
+   | `GLPSTTAP5-L10.0-E0.5-A15` | - | 28/28 | `checks/0.71.0/GLPSTTAP5-L10.0-E0.5-A15.txt` |
    | `SLPSTTAP5-L30.0-E3.6-A30` | - | 28/28 | `checks/0.71.0/SLPSTTAP5-L30.0-E3.6-A30.txt` |
    | `SLPSTTAP6-L10.0-E0.5-A30` | - | 28/28 | `checks/0.71.0/SLPSTTAP6-L10.0-E0.5-A30.txt` |
    | `HLPSTTAG6-L40.0-E2.6-A45` | - | 28/28 | `checks/0.71.0/HLPSTTAG6-L40.0-E2.6-A45.txt` |
@@ -103,6 +104,7 @@ Sources hash: `sha256:cdf1a0c8e5a182b119cbff35d2379d562cd48738a7959be61b6c01adea
    | `SLPSQAP10-L5.0` | - | 21/21 | `checks/0.71.0/SLPSQAP10-L5.0.txt` |
    | `HLPSQAG10-L40.0` | - | 21/21 | `checks/0.71.0/HLPSQAG10-L40.0.txt` |
    | `HLPSQTAG5-L10.0` | - | 25/25 | `checks/0.71.0/HLPSQTAG5-L10.0.txt` |
+   | `SLPSQTAG5-L10.0` | - | 25/25 | `checks/0.71.0/SLPSQTAG5-L10.0.txt` |
    | `CLPSQTAH5-L30.0` | - | 25/25 | `checks/0.71.0/CLPSQTAH5-L30.0.txt` |
    | `CLPSQTAH6-L10.0` | - | 25/25 | `checks/0.71.0/CLPSQTAH6-L10.0.txt` |
    | `LPSQTAM6-L40.0` | - | 25/25 | `checks/0.71.0/LPSQTAM6-L40.0.txt` |

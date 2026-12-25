@@ -204,7 +204,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI US compact and double flanged linear bushings](vendors/misumi/lhrk/flanged-bushing/) | misumi.lhrk.flanged-bushing | 0.1.0 | Reviewed | 67 | LHZCW, LHFCW-N, LHFCW, LHFCWF, LHFCWR, … |
 | [MISUMI fixing plates for linear bushings (LMST)](vendors/misumi/lmst/fixing-plate/) | misumi.lmst.fixing-plate | 0.1.0 | Reviewed | 10 | LMST |
 | [MISUMI LMU single and LMUW double standard linear bushings](vendors/misumi/lmu/linear-bushing/) | misumi.lmu.linear-bushing | 0.1.2 | Reviewed | 8 | LMU, LMUW |
-| [MISUMI straight locating pins with a tapered or spherical tip, standard and tapped (LPSTA, LPSTTA, LPSQA, LPSQTA)](vendors/misumi/lpsta/locating-pin/) | misumi.lpsta.locating-pin | 0.1.0 | Reviewed | 58 | LPSQA, GLPSQA, BLPSQA, SLPSQA, HLPSQA, … |
+| [MISUMI straight locating pins with a tapered or spherical tip, standard and tapped (LPSTA, LPSTTA, LPSQA, LPSQTA)](vendors/misumi/lpsta/locating-pin/) | misumi.lpsta.locating-pin | 0.1.0 | Reviewed | 60 | LPSQA, GLPSQA, BLPSQA, SLPSQA, HLPSQA, … |
 | [MISUMI round belt pulleys and idlers, double groove (MBWAC, MBWS, MBXAC, MBXS)](vendors/misumi/mbwac/round-belt-pulley/) | misumi.mbwac.round-belt-pulley | 0.1.0 | Reviewed | 95 | MBXAC, MBXS, MBXA, MBWAC, MBWS, … |
 | [MISUMI toggle clamps MC01, MC01H and MC04: horizontal and vertical handle](vendors/misumi/mc01/toggle-clamp/) | misumi.mc01.toggle-clamp | 0.1.0 | Reviewed | 23 | MC01, MC01H, MC04 |
 | [MISUMI large bore Oldham couplings (MFJ, MFJC and keyed and high rigidity types)](vendors/misumi/mfj/oldham-coupling/) | misumi.mfj.oldham-coupling | 0.2.0 | Reviewed | 76 | MFJC, MFJCLK, MFJCRK, MFJCWK, MFJCGWK, … |
