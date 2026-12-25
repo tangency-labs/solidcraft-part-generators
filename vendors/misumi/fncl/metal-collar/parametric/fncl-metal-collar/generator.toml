@@ -28,3 +28,9 @@ source = "S1"
 page = "2019 US pp.2326-2327"
 status = "needs_review"
 note = "Feature switches only; V, D, L and the alteration come from the code"
+
+[rows."relief"]
+source = "S1"
+page = "2019 US p.2327"
+status = "needs_review"
+note = "The bore with the relief between two ends of V x 2; every size comes from the code"

@@ -56,7 +56,7 @@ source = ["S1"]
 source_text = "printed tables"
 page = "2327 Alterations"
 status = "published"
-note = "data/ranges.csv, column fit_gap, and data/limits.csv; both tables print the same D - V."
+note = "data/ranges.csv, column fit_gap, and data/limits.csv; both tables print the same D - V. The relief that VKC adds from V 8 and L of V x 5 on has V +0.1 to +0.5 between two ends of V x 2 (relief_* of limits.csv)."
 
 [[dimension]]
 id = 6

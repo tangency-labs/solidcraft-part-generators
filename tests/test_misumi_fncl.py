@@ -45,7 +45,7 @@ def built(code):
 
 
 def replies(part):
-    """(bodies, faces, edges, threads) of the collar: the straight outside, the cones at its ends and the bore."""
+    """(bodies, faces, edges, threads) of the collar: the straight outside, the cones at its ends, the bore and its relief."""
     middle, upper, lower, bore = (part.solids.get(name) for name in ('Outside', 'UpperEnd', 'LowerEnd', 'Bore'))
     at, r = [0.0, 0.0], middle['r']
     low, high = lower['low'] if lower else middle['low'], upper['high'] if upper else middle['high']
@@ -54,7 +54,8 @@ def replies(part):
         if cone:
             edges.append(recipe_replies.ring(2, at, cone[radius], z))
             faces.append({'surface_type': 'cone', 'plane_normal': None, 'centroid': [0.0, 0.0, (cone['low'] + cone['high']) / 2]})
-    more = recipe_replies.coaxial(2, at, [(bore['low'], bore['high'], bore['r'])], low, high, hole=True)
+    cuts = [(s['low'], s['high'], s['r']) for s in (bore, part.solids.get('Relief')) if s]
+    more = recipe_replies.coaxial(2, at, cuts, low, high, hole=True)
     return [{'name': 'Main', 'closed': True, 'bbox': {'min': [-r, -r, low], 'max': [r, r, high]}}], faces + more[0], edges + more[1], part.thread_replies()
 
 
@@ -179,7 +180,7 @@ class Readers(unittest.TestCase):
                            ('FNCLC-V8-D20-L40-DKC', True), ('FNCLC-V7.5-D20-L60-VKC', True)):
             self.offered(code, fits)
 
-    def test_the_relief_that_is_left_out_is_named(self):
+    def test_which_long_bores_have_the_relief(self):
         for code, relief in (('FNCLC-V8-D20-L40-VKC', True), ('FNCLC-V8-D20-L39.9-VKC', False), ('FNCLC-V8-D20-L40-VKC-DKC', True), ('FNCLC-V8-D20-L40-DKC', False), ('FNCLC-V7.5-D20-L60-VKC', False)):
             self.assertEqual(GEN.parse(code).relief, relief, code)
             self.assertEqual('relief_note' in READER.parse(code)[0]['properties'], relief, code)
@@ -208,6 +209,17 @@ class Readers(unittest.TestCase):
 
 
 class Shape(unittest.TestCase):
+    def test_the_relief(self):          # 2019 US p.2327: V +0.1 to +0.5 between two ends of V x 2
+        part = built('FSASC-V10.5-D45-L70.5-VKC')
+        cut = part.solids['Relief']
+        self.assertEqual([round(v, 3) for v in (2 * cut['r'], cut['low'], cut['high'])], [10.8, 21, 49.5])
+        for key, change in (('low', .1), ('high', -.1), ('r', .11), ('r', -.11)):
+            other = copy.deepcopy(part)
+            other.solids['Relief'][key] += change
+            self.assertTrue(failed('FSASC-V10.5-D45-L70.5-VKC', replies(other)), (key, change))
+        for code, other in (('FNCLC-V10-D30-L50-VKC', 'FNCLC-V10-D30-L50'), ('FNCLC-V10-D30-L50', 'FNCLC-V10-D30-L50-VKC')):
+            self.assertTrue(failed(code, replies(built(other))), code)
+
     def test_every_sample_code_passes_its_check(self):
         for line in lines(True):
             self.assertEqual(failed(line.code, replies(built(line.code))), set(), line.code)

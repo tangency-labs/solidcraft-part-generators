@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-24); not reviewed by a person.
+**Verified by:** no automatic check yet.
 
 ## Ordering codes
 
@@ -36,12 +36,12 @@ Data tables (every row cites a source id and page):
 
 - `data/fields.csv`: 5 rows
 - `data/forms.csv`: 1 rows
-- `data/limits.csv`: 14 rows
+- `data/limits.csv`: 17 rows
 - `data/ranges.csv`: 10 rows
 - `data/tapers.csv`: 4 rows
 - `data/types.csv`: 18 rows
 
-Sources hash: `sha256:245cf58379aa984fad1f156a7812d2ff9fbc5fe335d89494e1735b625d2a30c7` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:a671129c64a4a3fabc6289f77767a2d3512ec3e366a4d1a2da07bd8a43990af1` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -50,7 +50,7 @@ Sources hash: `sha256:245cf58379aa984fad1f156a7812d2ff9fbc5fe335d89494e1735b625d
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 33.
 
-2. **Independent review:** `review.toml`, by independent second reader on 2026-12-24 (7 rows agree, 0 corrected). Valid for the current sources.
+2. **Independent review:** `review.toml`, by independent second reader on 2026-12-24 (7 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -61,7 +61,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - D (0 / -0.2), V (+0.3 / +0.1) and L (0 / -0.1, or +-0.01 for the precision grade) are drawn at their nominal values. VKC, DKC and HKC change a tolerance only and are kept in the part number.
 - The page prints L - CC <= 5 and L - (WCC x 2) <= 5, which would forbid a small chamfer on a long collar. They are read as 5 mm or more, like the rule of the taper next to them, AC <= L - 5.
 - WAC cuts both ends; the page prints AC <= L - 5 only. Here both tapers together leave 5 mm of the length.
-- VKC on a V of 8 or more with L of V x 5 or more adds a relief in the middle of the bore, printed as V +0.1 to +0.5. It has no exact size and is not drawn; a note on the part says so.
+- VKC on a V of 8 or more with L of V x 5 or more adds a relief in the middle of the bore, between two ends of V x 2. Its diameter is printed as V +0.1 to +0.5 and drawn at V + 0.3, the middle; a real relief may lie anywhere inside. A note on the part says so.
 - The wall rule by D for aluminum alloy and brass is applied together with the general one by L.
 - The printed alterations VM, VMA, MC, WMC and SLC are refused: they are not drawn. Shape and tolerance alterations in one code are refused too.
 - Surface roughness, concentricity, material and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check.
@@ -73,7 +73,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.fncl.metal-collar",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:245cf58379aa984fad1f156a7812d2ff9fbc5fe335d89494e1735b625d2a30c7"
+  "sources_hash": "sha256:a671129c64a4a3fabc6289f77767a2d3512ec3e366a4d1a2da07bd8a43990af1"
 }
 ```
 

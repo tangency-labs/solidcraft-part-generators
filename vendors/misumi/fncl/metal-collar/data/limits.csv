@@ -10,6 +10,9 @@ fit_d,6,"VKC, DKC, HKC: least D",S1,2327,published
 fit_v,3,VKC: least V,S1,2327,published
 relief_v,8,"VKC: from this V and L of V x 5 on, a relief is added",S1,2327,published
 relief_l,5,VKC: the relief comes at L of V x 5 or more,S1,2327,published
+relief_ends,2,length of the bore V left at each end of the relief: V x 2,S1,2327,published
+relief_lower,0.1,diameter of the relief: V and at least this,S1,2327,published
+relief_upper,0.5,diameter of the relief: V and at most this,S1,2327,published
 chamfer_max,10,largest CC and WCC,S1,2327,published
 straight_min,5,L without the chamfers or the taper; printed L - CC <= 5 and AC <= L - 5,S1,2327,published
 taper_wall,0.5,least wall left at the end of a taper,S1,2327,published

@@ -1,1 +1,6 @@
 # The recipe rows of the collar hold feature switches only: V, D, L and the chamfer or taper come from the code.
+
+[[rows]]
+designs = ["fncl-metal-collar"]
+[rows.unchecked]
+"relief_*" = "starting sizes only; the code reader sends V and the relief from limits.csv for every code"

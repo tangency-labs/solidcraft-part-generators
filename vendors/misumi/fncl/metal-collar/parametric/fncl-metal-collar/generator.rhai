@@ -317,6 +317,10 @@ fn shape_text(shape) {
     if shape.word.ends_with("AC") { text += "-Q" + shown(parse_float(shape.angle)); }
     text
 }
+fn relief_sizes(bore, length) {          // the relief between two ends of V x 2, drawn at the middle of its printed diameter
+    let ends = bore * limit("relief_ends");
+    #{ d: bore + (limit("relief_lower") + limit("relief_upper")) / 2.0, at: ends, len: length - 2.0 * ends }
+}
 fn resolve(fields) {
     let typ = fields.part_type.to_string().to_upper();
     let rest = separated(fields.rest.to_string().to_upper());
@@ -331,6 +335,9 @@ fn resolve(fields) {
     let straight = length;
     let cut = 1.0;                       // without a chamfer both cones are switched off; 1 mm only keeps their sizes above zero
     let drop = 1.0;
+    let bore = parse_float(v[0]);
+    let relief = code.alt.starts_with("VKC") && bore >= limit("relief_v") && length >= bore * limit("relief_l") - 0.000001;
+    if relief { row = "relief"; }
     let shape = shape_of(code.alt);
     if shape != () {
         cut = parse_float(shape.size);
@@ -348,11 +355,15 @@ fn resolve(fields) {
     let tolerance = "0 / -0.1";
     if cell("types", typ, "grade") == "precision" { tolerance = "+-0.01"; }
     let params = #{ part_type: typ, rest: tail, v: parse_float(v[0]), d: parse_float(v[1]), length: length, lower: lower, straight: straight, cut: cut, drop: drop };
+    if relief {
+        let middle = relief_sizes(bore, length);
+        params.relief_d = middle.d;
+        params.relief_at = middle.at;
+        params.relief_len = middle.len;
+    }
     let props = #{ part_number: number, material: cell("types", typ, "material"), surface_treatment: cell("types", typ, "surface"),
         l_tolerance: tolerance, description: summary(number) };
-    if code.alt.starts_with("VKC") && parse_float(v[0]) >= limit("relief_v") && length >= parse_float(v[0]) * limit("relief_l") - 0.000001 {
-        props.relief_note = "The page adds a relief in the middle of this bore, V +0.1 to +0.5 mm. It has no exact size, so it is not drawn.";
-    }
+    if relief { props.relief_note = "The relief in the middle of this bore is printed as V +0.1 to +0.5 mm; it is drawn at V + 0.3. Measure yours before you rely on it."; }
     #{ configuration: row, parameters: params, properties: props }
 }
 

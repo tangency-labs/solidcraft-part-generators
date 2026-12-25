@@ -24,7 +24,7 @@ One alteration may follow:
 
 - `-CC<size>` chamfers one end, `-WCC<size>` both ends.
 - `-AC<length>-Q<angle>` tapers one end, `-WAC<length>-Q<angle>` both ends, with Q 15, 20, 30 or 60 degrees.
-- `-VKC`, `-DKC`, `-HKC`, `-VKC-DKC` and `-VKC-HKC` change tolerances, not the model.
+- `-VKC`, `-DKC`, `-HKC`, `-VKC-DKC` and `-VKC-HKC` change tolerances, not the model; only on a long bore does `VKC` add the relief below.
 
 A code that the page does not offer is refused with the reason, in the same words from SolidCraft and the checker.
 
@@ -35,7 +35,7 @@ A sleeve that stands on z = 0 along the Z axis. A chamfer or taper at one end is
 - **Printed and checked:** V, D, L, the chamfers and the tapers, at their nominal values.
 - **Read against the print:** the page writes L - CC <= 5. It is read as 5 mm or more, like the rule AC <= L - 5 beside it.
 - **Refused although printed:** `VM`, `VMA`, `MC`, `WMC`, `SLC`.
-- **Left out:** the relief that `VKC` adds to the middle of a long bore (V from 8, L from V x 5), printed as V +0.1 to +0.5. A note on the part says so.
+- **Drawn at the middle of its limits:** the relief that `VKC` adds to a long bore (V from 8, L from V x 5) between two ends of V x 2. The page prints V +0.1 to +0.5; the part has V + 0.3, and a note says so.
 - **Left out:** the small edge chamfers, C0.5 or less.
 - **Not checked:** tolerances, surface roughness, concentricity, material and surface treatment.
 

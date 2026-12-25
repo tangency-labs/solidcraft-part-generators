@@ -18,7 +18,7 @@ vendor   = "MISUMI"
 [[declares.matches]]
 id         = "metal-collar"
 generator  = "fncl-metal-collar"
-pattern    = '^(?P<type>FNCL(?:SSR|SS|BB|AB|[CBMRA])?|FACS?|F[ABMR]{1,2}SC|FSASCR?)(?P<rest>-V[0-9.]+-D[0-9.]+-L[0-9.]+(?:-(?:W?CC[0-9.]+|W?AC[0-9.]+-Q[0-9]+|VKC-[DH]KC|[VDH]KC))?)$'
+pattern    = '^(?P<type>FNCL(?:SSR|SS|BB|AB|[CBMRA])?|FACS?|FA[ABMR]SC|FSASCR?)(?P<rest>-V[0-9.]+-D[0-9.]+-L[0-9.]+(?:-(?:W?CC[0-9.]+|W?AC[0-9.]+-Q[0-9]+|VKC-[DH]KC|[VDH]KC))?)$'
 flags      = "i"
 confidence = "exact"
 params     = { part_type = "{type}", rest = "{rest}" }
@@ -37,7 +37,7 @@ not_guaranteed = [
   "D (0 / -0.2), V (+0.3 / +0.1) and L (0 / -0.1, or +-0.01 for the precision grade) are drawn at their nominal values. VKC, DKC and HKC change a tolerance only and are kept in the part number.",
   "The page prints L - CC <= 5 and L - (WCC x 2) <= 5, which would forbid a small chamfer on a long collar. They are read as 5 mm or more, like the rule of the taper next to them, AC <= L - 5.",
   "WAC cuts both ends; the page prints AC <= L - 5 only. Here both tapers together leave 5 mm of the length.",
-  "VKC on a V of 8 or more with L of V x 5 or more adds a relief in the middle of the bore, printed as V +0.1 to +0.5. It has no exact size and is not drawn; a note on the part says so.",
+  "VKC on a V of 8 or more with L of V x 5 or more adds a relief in the middle of the bore, between two ends of V x 2. Its diameter is printed as V +0.1 to +0.5 and drawn at V + 0.3, the middle; a real relief may lie anywhere inside. A note on the part says so.",
   "The wall rule by D for aluminum alloy and brass is applied together with the general one by L.",
   "The printed alterations VM, VMA, MC, WMC and SLC are refused: they are not drawn. Shape and tolerance alterations in one code are refused too.",
   "Surface roughness, concentricity, material and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."

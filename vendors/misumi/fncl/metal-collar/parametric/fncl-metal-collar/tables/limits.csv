@@ -10,6 +10,9 @@ fit_d,6
 fit_v,3
 relief_v,8
 relief_l,5
+relief_ends,2
+relief_lower,0.1
+relief_upper,0.5
 chamfer_max,10
 straight_min,5
 taper_wall,0.5

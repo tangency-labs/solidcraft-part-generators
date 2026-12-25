@@ -53,7 +53,7 @@ class Collar:
     alteration: str
     material: str
     surface: str
-    relief: bool            # the page adds a relief to the middle of the bore; it has no exact size and is not drawn
+    relief: bool            # the page adds a relief to the middle of the bore, drawn at the middle of its printed diameter
     page: str = "2326-2327"
     source: str = "S1"
 
