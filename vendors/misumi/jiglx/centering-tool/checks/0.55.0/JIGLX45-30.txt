@@ -19,4 +19,5 @@ PASS      d1 hole: ends at x                    spec        62  got    62.0000  
 GAP       tolerance classes of D and d1         spec drawn at nominal size  got          -           [S4 2019 US p.540] DECLARED GAP: never checked
 GAP       edge breaks                           spec sizes not printed  got          -           [S4 2019 US p.540] DECLARED GAP: never checked
 GAP       material                              spec 5056 aluminum alloy, white anodized  got          -           [S4 2019 US p.540] DECLARED GAP: never checked
-17/17 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page  spec         1  got          -           [S4 p.540] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+17/17 passed, 4 declared gaps (GAP rows: shown, not counted)

@@ -29,4 +29,5 @@ GAP       S length of the resin bushing inside                          spec    
 GAP       seats of the two O-ring seals                                 spec sizes not printed  got          -           [S1 2019 US p.465] DECLARED GAP: not modeled; never checked
 GAP       groove at the flange and rounds at the far end                spec sizes not printed  got          -           [S1 2019 US p.465] DECLARED GAP: not modeled; never checked
 GAP       material                                                      spec aluminum alloy housing, clear anodized, with a polyacetal resin bushing  got          -           [S1 2019 US p.465] DECLARED GAP: not modeled; never checked
-26/26 passed, 4 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                          spec         3  got          -           [S1 p.465] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+26/26 passed, 5 declared gaps (GAP rows: shown, not counted)

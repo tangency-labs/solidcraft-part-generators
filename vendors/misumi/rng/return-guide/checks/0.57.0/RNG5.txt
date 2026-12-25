@@ -24,4 +24,5 @@ GAP       thread at y = 10, E below the top edge of the back: tap drill of M8   
 PASS      thread at y = 10, E below the top edge of the back: M                                   spec    ['M8']  got     ['M8']           [S1 2019 US p.1522]
 PASS      thread at y = 10, E below the top edge of the back: starts at the back                  spec         0  got     0.0000  +-0.001  [S1 2019 US p.1522]
 PASS      thread at y = 10, E below the top edge of the back: ends at the depth F                 spec        25  got    25.0000  +-0.001  [S1 2019 US p.1522]
-23/23 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                                    spec         2  got          2           [S1 p.1522] 2-M: two blind tapped holes in the flat back; the bracket set, which has four holes of its own, is not part of these codes
+24/24 passed, 2 declared gaps (GAP rows: shown, not counted)

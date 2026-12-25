@@ -16,4 +16,5 @@ PASS      tapped hole at L/2, +Z, up                              spec        25
 PASS      tapped hole at L/2, -Y, toward the viewer               spec        25  got    25.0000  +-0.002  [S1 2019 US p.1144] the two holes are 90 degrees apart
 GAP       tap drill of M5 (mm)                                    spec       4.2  got          -           [S1 2019 US p.1144] not printed; appearance, approximate; never checked
 GAP       surface roughness 6.3 and 1.6                           spec   printed  got          -           [S1 2019 US p.1144] not geometry; never checked
-15/15 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                    spec         3  got          3           [S1 p.1144] one through bore, with its relief, and two tapped holes at L/2, 90 degrees apart, each through one wall into the bore
+16/16 passed, 2 declared gaps (GAP rows: shown, not counted)

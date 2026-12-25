@@ -24,4 +24,5 @@ PASS      relief ends at x = 30, 2 x d from the end face          spec       yes
 PASS      threads                                                 spec      none  got       none           [S1 2019 US p.1155]
 GAP       whether this roller has the relief                      spec     drawn  got          -           [S1 2019 US p.1155] the page: there is no relief in some cases; never checked
 GAP       surface roughness 6.3 and 1.6                           spec   printed  got          -           [S1 2019 US p.1155] not geometry; never checked
-23/23 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                    spec         2  got          2           [S1 p.1155] the through bore of the core, with its relief, and the bore of the cover that the core fills
+24/24 passed, 2 declared gaps (GAP rows: shown, not counted)

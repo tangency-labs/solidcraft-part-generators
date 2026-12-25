@@ -52,4 +52,5 @@ PASS      volume                                                                
 GAP       material                                                                    spec         -  got          -           [S1 2019 US p.733] stated or left out, not geometry; never checked
 GAP       surface treatment                                                           spec         -  got          -           [S1 2019 US p.733] stated or left out, not geometry; never checked
 GAP       surface roughness                                                           spec         -  got          -           [S1 2019 US p.733] stated or left out, not geometry; never checked
-47/47 passed, 6 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                        spec         4  got          4           [S1 p.733] 4-hole views: one row, or 2 x 2 for W 80; the filled lubricant places have no number and are not counted
+48/48 passed, 6 declared gaps (GAP rows: shown, not counted)

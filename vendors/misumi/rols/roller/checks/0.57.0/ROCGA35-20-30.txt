@@ -22,4 +22,5 @@ PASS      one bore without relief                                          spec 
 PASS      threads                                                          spec      none  got       none           [S1 2019 US p.1142]
 GAP       shape of the crown                                               spec a circular arc  got          -           [S1 2019 US p.1142] drawn as an arc without a radius; never checked
 GAP       surface roughness 6.3 and 1.6                                    spec   printed  got          -           [S1 2019 US p.1142] not geometry; never checked
-21/21 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                             spec         2  got          2           [S1 p.1142] the through bore of the core and the bore of the lining that the core fills; the relief is part of the core bore
+22/22 passed, 2 declared gaps (GAP rows: shown, not counted)

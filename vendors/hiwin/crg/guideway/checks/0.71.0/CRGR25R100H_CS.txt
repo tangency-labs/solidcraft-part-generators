@@ -1,0 +1,27 @@
+== CRGR25R100H+CS
+PASS      body count                            spec         2  got          2           [S183, G99TE24-2410 (2024), printed p.183]
+PASS      every expected body is present        spec       yes  got        yes           [S183, G99TE24-2410 (2024), printed p.183]
+PASS      every body is closed                  spec       yes  got        yes           [S183, G99TE24-2410 (2024), printed p.183]
+PASS      rail length                           spec       100  got   100.0000  +-0.005  [S173/S174, printed pp.173-174]
+PASS      WR                                    spec        23  got    23.0000  +-0.005  [S183, G99TE24-2410 (2024), printed p.183]
+PASS      HR                                    spec      23.6  got    23.6000  +-0.005  [S183, G99TE24-2410 (2024), printed p.183]
+PASS      rail base datum                       spec         0  got    -0.0000  +-0.005  [S183, G99TE24-2410 (2024), printed p.183]
+PASS      HC                                    spec      23.8  got    23.8000  +-0.005  [S183, G99TE24-2410 (2024), printed p.183; with cover strip]
+PASS      rail cylindrical surface count        spec         6  got          6           [S183, G99TE24-2410 (2024), printed p.183]
+PASS      rail D hole count                     spec         3  got          3           [S183, G99TE24-2410 (2024), printed p.183]
+PASS      D                                     spec        11  got    11.0000  +-0.005  [S183, G99TE24-2410 (2024), printed p.183]
+PASS      E first (D)                           spec        20  got    20.0000  +-0.005  [S183, G99TE24-2410 (2024), printed p.183]
+PASS      E last (D)                            spec        20  got    20.0000  +-0.005  [S183, G99TE24-2410 (2024), printed p.183]
+PASS      P (D, worst step)                     spec        30  got    30.0000  +-0.005  [S183, G99TE24-2410 (2024), printed p.183]
+PASS      rail holes on the center line (D)     spec         0  got     0.0000  +-0.005  [S183, G99TE24-2410 (2024), printed p.183]
+PASS      rail d hole count                     spec         3  got          3           [S183, G99TE24-2410 (2024), printed p.183]
+PASS      d                                     spec         7  got     7.0000  +-0.005  [S183, G99TE24-2410 (2024), printed p.183]
+PASS      E first (d)                           spec        20  got    20.0000  +-0.005  [S183, G99TE24-2410 (2024), printed p.183]
+PASS      E last (d)                            spec        20  got    20.0000  +-0.005  [S183, G99TE24-2410 (2024), printed p.183]
+PASS      P (d, worst step)                     spec        30  got    30.0000  +-0.005  [S183, G99TE24-2410 (2024), printed p.183]
+PASS      rail holes on the center line (d)     spec         0  got     0.0000  +-0.005  [S183, G99TE24-2410 (2024), printed p.183]
+PASS      counterbore floors                    spec         3  got          3           [S183, G99TE24-2410 (2024), printed p.183]
+PASS      h                                     spec         9  got     9.0000  +-0.005  [S183, G99TE24-2410 (2024), printed p.183]
+GAP       rail mass kg/m                        spec      3.08  got          -           [S183, G99TE24-2410 (2024), printed p.183] DECLARED GAP: the catalog states no density; the section profile is drawn-only
+PASS      number of holes, counted on the page  spec         3  got          3           [S183 p.183] rail only: 3 mounting holes (L 100, P 30, E 20, standard E)
+24/24 passed, 1 declared gap (GAP rows: shown, not counted)

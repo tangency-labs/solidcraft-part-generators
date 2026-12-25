@@ -1,0 +1,12 @@
+BJS15B	BJS15B: not made here: p.811 prints the width W1 70 for No. 15B, equal to its pilot bore D1 70, which leaves the motor wall no sides (every other No. has W1 = K, here 82); ask MISUMI for W1
+BJSM15B	BJSM15B: not made here: p.811 prints the width W1 70 for No. 15B, equal to its pilot bore D1 70, which leaves the motor wall no sides (every other No. has W1 = K, here 82); ask MISUMI for W1
+BJSM8A	BJSM8A: No. 8A is marked * on p.811 and sold as BJS only; the same dimensions: BJS8A
+BJSM8B	BJSM8B: No. 8B is marked * on p.811 and sold as BJS only; the same dimensions: BJS8B
+BJSM10A	BJSM10A: No. 10A is marked * on p.811 and sold as BJS only; the same dimensions: BJS10A
+BJSM12A	BJSM12A: No. 12A is marked * on p.811 and sold as BJS only; the same dimensions: BJS12A
+BJS8	BJS8: did you mean BJS8A or BJS8B?
+BJS12	BJS12: did you mean BJS12A or BJS12B or BJS12C?
+BJS-M10B	BJSM10B: did you mean BJSM10B?
+BJS08A	BJS08A: did you mean BJS8A?
+BJS25A	BJS25A: No. 25A is not listed for BJS; listed: 8A, 8B, 10A, 10B, 12A, 12B, 12C, 15A, 20A, 20B (2019 US catalog p.811)
+BJSM6A	BJSM6A: No. 6A is not listed for BJSM; listed: 10B, 12B, 12C, 15A, 20A, 20B (2019 US catalog p.811)

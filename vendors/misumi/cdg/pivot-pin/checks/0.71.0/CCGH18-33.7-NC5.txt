@@ -20,4 +20,5 @@ GAP       d limits                                       spec +0 / -0.11  got   
 GAP       m limits                                       spec +0.14 / 0  got          -           [S1 2019 US p.939] the model has the nominal width
 GAP       end chamfers                                   spec C0.5 or less  got          -           [S1 2019 US p.939] no size printed, left out
 GAP       identification grooves, center holes           spec no size printed  got          -           [S1 2019 US p.939] left out
-16/16 passed, 5 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page           spec         0  got          0           [S1 p.939] solid round pin with two outside grooves; the dashed circle in the end view is the groove floor; the possible centering holes are mentioned in a note and not drawn
+17/17 passed, 5 declared gaps (GAP rows: shown, not counted)

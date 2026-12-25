@@ -15,4 +15,5 @@ PASS      sharp edge, first end outside, radial    spec         0  got     0.000
 PASS      sharp edge, first end outside, axial     spec         0  got     0.0000  +-0.005  [S1 2019 US p.463]
 GAP       diameter of the bore before press-fit    spec not printed  got          -           [S1 2019 US p.463] DECLARED GAP: never checked
 GAP       material                                 spec polyacetal resin with lubricant and special filler  got          -           [S1 2019 US p.463] DECLARED GAP: never checked
-14/14 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page     spec         1  got          -           [S1 p.463] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+14/14 passed, 3 declared gaps (GAP rows: shown, not counted)

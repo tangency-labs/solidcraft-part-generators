@@ -27,4 +27,5 @@ PASS      set screw hole at x = 5, B/2 from its end, -Y, toward the viewer  spec
 GAP       tap drill of M5 (mm)                                              spec       4.2  got          -           [S1 2019 US p.1154] not printed; appearance, approximate; never checked
 GAP       whether this roller has the relief                                spec     drawn  got          -           [S1 2019 US p.1154] the page: there may be no relief in some cases; never checked
 GAP       surface roughness 6.3 and 1.6                                     spec   printed  got          -           [S1 2019 US p.1154] not geometry; never checked
-25/25 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                              spec         4  got          -           [S1 p.1154] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+25/25 passed, 4 declared gaps (GAP rows: shown, not counted)

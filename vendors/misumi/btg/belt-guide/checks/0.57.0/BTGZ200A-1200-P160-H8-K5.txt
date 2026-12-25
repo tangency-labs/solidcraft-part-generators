@@ -35,4 +35,5 @@ PASS      hole 8: d from the back to the counterbore floor           spec [0.0, 
 PASS      hole 8: d1, h deep from the channel floor                  spec [3.0, 9.0]  got [3.0, 9.0]           [S1 2019 US p.1446] x = 1160, F + 7 x P
 PASS      F from the last hole to the far end                        spec        40  got    40.0000  +-0.001  [S1 2019 US p.1446]
 GAP       lead-in slope at both ends of the channel floor            spec not printed  got          -           [S1 2019 US p.1446] drawn without a size; left out; never checked
-35/35 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                       spec         8  got          8           [S1 p.1446] 8 counterbored through holes in one row; the number is the ordered H
+36/36 passed, 1 declared gap (GAP rows: shown, not counted)

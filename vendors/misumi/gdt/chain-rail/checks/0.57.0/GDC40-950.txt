@@ -28,4 +28,5 @@ PASS      level faces that look down                                   spec     
 PASS      flat base                                                    spec         1  got          1           [S1 2019 US p.1533] at z = 0
 PASS      underside of the lips at the depth B, one on each side       spec         2  got          2           [S1 2019 US p.1533] at z = 22.6
 GAP       mass per meter                                               spec      0.58  got          -           [S1 2019 US p.1533] the page prints no density; never checked
-28/28 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                         spec         0  got          0           [S1 p.1533] plain rails; the page shows no hole in GDT or GDC
+29/29 passed, 1 declared gap (GAP rows: shown, not counted)

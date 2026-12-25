@@ -65,4 +65,5 @@ PASS      volume                                                        spec  1.
 GAP       material                                                      spec         -  got          -           [S1 2019 US p.737] stated or left out, not geometry; never checked
 GAP       surface treatment                                             spec         -  got          -           [S1 2019 US p.737] stated or left out, not geometry; never checked
 GAP       surface roughness                                             spec         -  got          -           [S1 2019 US p.737] stated or left out, not geometry; never checked
-58/58 passed, 8 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                          spec         6  got          6           [S1 p.737] four blind threaded holes M in the lands and two holes d2 in the groove, counterbored from its floor
+59/59 passed, 8 declared gaps (GAP rows: shown, not counted)

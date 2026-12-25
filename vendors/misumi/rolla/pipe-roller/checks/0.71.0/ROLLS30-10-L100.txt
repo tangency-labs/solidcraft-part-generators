@@ -28,4 +28,5 @@ PASS      threads                                                               
 GAP       roundness of d1                                                       spec         -  got          -           [S1 2019 US p.1157] the page: the inside of the pipe is distorted to some extent; never checked
 GAP       tolerance of D                                                        spec         -  got          -           [S1 2019 US p.1157] not printed; never checked
 GAP       surface roughness 6.3                                                 spec         -  got          -           [S1 2019 US p.1157] not geometry; never checked
-26/26 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                  spec         3  got          3           [S1 p.1157] the stepped bore of the pipe (D1, d1, D1), which the bushings fill at both ends, and the bore d of each of the two bushings; the tapped holes in the small LC sketch belong to no drawing of this product and are not counted
+27/27 passed, 3 declared gaps (GAP rows: shown, not counted)

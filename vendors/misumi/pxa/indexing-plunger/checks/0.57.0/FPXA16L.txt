@@ -36,4 +36,5 @@ PASS      M flange bore on the body                             spec        16  
 PASS      flange between the body face and the upper hexagon    spec       yes  got        yes           [S1 2019 US p.1765]
 GAP       place of the flange along the thread                  spec not printed  got          -           [S1 2019 US p.1765] adjustable; read from the drawing, never checked
 GAP       spring and inside of the body, spring load, mass      spec not printed  got          -           [S1 2019 US p.1765] not modeled; never checked
-34/34 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                  spec         3  got          3           [S1 p.1765] in the flange: two holes d and the tapped hole that holds the plunger, drawn plain
+35/35 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -16,4 +16,5 @@ PASS      D and d reach the end face at x = 50 with sharp edges  spec       yes 
 PASS      B: the seat at x = 50 ends at x = 35, on P             spec       yes  got        yes           [S1 2019 US p.1156]
 PASS      threads                                                spec         0  got          0           [S1 2019 US p.1156]
 GAP       tolerances of D, L, B and P                            spec not printed  got          -           [S1 2019 US p.1156] the page prints H7 for d only; never checked
-16/16 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                   spec         1  got          1           [S1 p.1156] one stepped bore on the axis: seat d, bore P, seat d
+17/17 passed, 1 declared gap (GAP rows: shown, not counted)

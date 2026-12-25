@@ -39,4 +39,5 @@ GAP       S length of the resin bushing inside                        spec      
 GAP       seats of the two O-ring seals                               spec sizes not printed  got          -           [S1 2019 US p.465] DECLARED GAP: not modeled; never checked
 GAP       groove at the flange and rounds at the far end              spec sizes not printed  got          -           [S1 2019 US p.465] DECLARED GAP: not modeled; never checked
 GAP       material                                                    spec aluminum alloy housing, clear anodized, with a polyacetal resin bushing  got          -           [S1 2019 US p.465] DECLARED GAP: not modeled; never checked
-36/36 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                        spec         5  got          5           [S1 p.465] four counterbored mounting holes and the shaft bore, which is one hole with its seal grooves
+37/37 passed, 4 declared gaps (GAP rows: shown, not counted)

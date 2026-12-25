@@ -17,4 +17,5 @@ PASS      each thread runs over its whole printed length               spec     
 GAP       thread end chamfers                                          spec   no size  got          -           [S1 2019 US p.1714] DECLARED GAP: drawn on both ends without a size, left out; never checked
 GAP       applicable bolts                                             spec        M4  got          -           [S1 2019 US p.1714] DECLARED GAP: not geometry; never checked
 GAP       surface treatment and material                               spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.1714] DECLARED GAP: stated, not modeled; never checked
-15/15 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                         spec         1  got          -           [S1 p.1714] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+15/15 passed, 4 declared gaps (GAP rows: shown, not counted)

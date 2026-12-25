@@ -25,4 +25,5 @@ PASS      volume                                             spec  1.21e+05  got
 GAP       material                                           spec         -  got          -           [S1 2019 US p.736] stated or left out, not geometry; never checked
 GAP       surface treatment                                  spec         -  got          -           [S1 2019 US p.736] stated or left out, not geometry; never checked
 GAP       surface roughness                                  spec         -  got          -           [S1 2019 US p.736] stated or left out, not geometry; never checked
-22/22 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page               spec         0  got          0           [S1 p.736] the standard plate has no hole
+23/23 passed, 4 declared gaps (GAP rows: shown, not counted)

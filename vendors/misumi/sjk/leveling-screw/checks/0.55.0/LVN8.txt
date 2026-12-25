@@ -13,4 +13,5 @@ PASS      the thread bore runs through                                        sp
 PASS      threads M8x0.75, fine pitch                                         spec ['M8x0.75']  got ['M8x0.75']           [S1 2019 US p.1715]
 PASS      each thread runs over its whole printed length                      spec       yes  got        yes           [S1 2019 US p.1715] from and to x = 0..6
 GAP       surface treatment and material                                      spec 1045 carbon steel  got          -           [S1 2019 US p.1715] DECLARED GAP: stated, not modeled; never checked
-13/13 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                spec         1  got          -           [S1 p.1715] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+13/13 passed, 2 declared gaps (GAP rows: shown, not counted)

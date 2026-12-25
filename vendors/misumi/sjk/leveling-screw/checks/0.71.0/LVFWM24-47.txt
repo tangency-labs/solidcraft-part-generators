@@ -17,4 +17,5 @@ PASS      each thread runs over its whole printed length               spec     
 GAP       thread end chamfers                                          spec   no size  got          -           [S1 2019 US p.1714] DECLARED GAP: drawn on both ends without a size, left out; never checked
 GAP       applicable bolts                                             spec        M6  got          -           [S1 2019 US p.1714] DECLARED GAP: not geometry; never checked
 GAP       surface treatment and material                               spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.1714] DECLARED GAP: stated, not modeled; never checked
-15/15 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                         spec         1  got          1           [S1 p.1714] the bore d with its wider round part is one stepped hole; the hexagon socket is not a hole
+16/16 passed, 3 declared gaps (GAP rows: shown, not counted)

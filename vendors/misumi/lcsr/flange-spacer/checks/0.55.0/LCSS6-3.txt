@@ -21,4 +21,5 @@ GAP       area of the face at x = 0                  spec     320.4  got   320.4
 GAP       area of the face at x = T                  spec     320.4  got   320.4427           [S1 2019 US p.384] DECLARED GAP: it depends on the corner round, whose form is not printed
 GAP       parallelism of the faces                   spec      0.01  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
 GAP       material                                   spec 304 stainless steel or equivalent  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
-17/17 passed, 5 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page       spec         5  got          -           [S1 p.384] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+17/17 passed, 6 declared gaps (GAP rows: shown, not counted)

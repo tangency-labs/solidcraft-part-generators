@@ -32,4 +32,5 @@ PASS      hole 3 at x = 350: thread                                   spec    ['
 PASS      hole 3 at x = 350: thread starts at the mouth               spec         0  got     0.0000  +-0.001  [S1 2019 US p.1534]
 PASS      hole 3 at x = 350: thread depth M x 1.5                     spec         9  got     9.0000  +-0.001  [S1 2019 US p.1534]
 GAP       back tapped holes in the middle of A                        spec not printed  got          -           [S1 2019 US p.1534] drawn on the center line; never checked against a number
-29/29 passed, 4 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                        spec         3  got          -           [S1 p.1534] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+29/29 passed, 5 declared gaps (GAP rows: shown, not counted)

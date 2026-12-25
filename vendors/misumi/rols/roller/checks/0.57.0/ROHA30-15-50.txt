@@ -21,4 +21,5 @@ PASS      d opens in the end face at x = 50                       spec       yes
 PASS      one bore without relief                                 spec         1  got          1           [S1 2019 US p.1142] the two lengths of 2 x d meet
 PASS      threads                                                 spec      none  got       none           [S1 2019 US p.1142]
 GAP       surface roughness 6.3 and 1.6                           spec   printed  got          -           [S1 2019 US p.1142] not geometry; never checked
-21/21 passed, 1 declared gap (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                    spec         2  got          2           [S1 p.1142] the through bore of the core and the bore of the lining that the core fills; the relief is part of the core bore
+22/22 passed, 1 declared gap (GAP rows: shown, not counted)

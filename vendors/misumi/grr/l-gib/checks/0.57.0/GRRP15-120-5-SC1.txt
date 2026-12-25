@@ -44,4 +44,5 @@ PASS      volume                                                                
 GAP       material                                                                spec         -  got          -           [S1 2019 US p.729] stated or left out, not geometry; never checked
 GAP       surface treatment                                                       spec         -  got          -           [S1 2019 US p.729] stated or left out, not geometry; never checked
 GAP       surface roughness                                                       spec         -  got          -           [S1 2019 US p.729] stated or left out, not geometry; never checked
-41/41 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                    spec         3  got          3           [S1 p.729] 3-d2, counterbored d1 from the front; the filled lubricant places of GRMZ have no number and are not counted
+42/42 passed, 4 declared gaps (GAP rows: shown, not counted)

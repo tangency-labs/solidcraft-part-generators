@@ -29,4 +29,5 @@ PASS      bearing at the far end: sharp edges at x = 30         spec       yes  
 PASS      threads                                               spec         0  got          0           [S1 2019 US p.1152]
 GAP       rings, balls and shields of the bearings              spec         -  got          -           [S1 2019 US p.1152] drawn as one plain ring; never checked
 GAP       tolerances                                            spec         -  got          -           [S1 2019 US p.1152] none printed; never checked
-28/28 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                  spec         3  got          3           [S1 p.1152] the stepped bore of the plastic body (D1, dh, D1), which the bearings fill at both ends, and the bore d of each of the two bearings
+29/29 passed, 2 declared gaps (GAP rows: shown, not counted)

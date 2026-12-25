@@ -11,4 +11,5 @@ PASS      cylinders: d, V, D                                              spec [
 PASS      A from the middle of the bearing at the shoulder to the +X end  spec        20  got    20.0000  +-0.001  [S1 2019 US p.1526] bearing width b = 12
 GAP       chamfers of the bore and the outer edges                        spec not modeled  got          -           [S1 2019 US p.1526] drawn without a size; left out; never checked
 GAP       screw M10 x 70, washers, spring washer and nut                  spec not modeled  got          -           [S1 2019 US p.1526] accessories; not modeled; never checked
-10/10 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                            spec         1  got          -           [S1 p.1526] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+10/10 passed, 3 declared gaps (GAP rows: shown, not counted)

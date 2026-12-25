@@ -20,4 +20,5 @@ PASS      hole 1 at x = 100: d2 counterbore, Z1 deep from the -Y side        spe
 PASS      hole 1 at x = 100: d1 from the counterbore through to the +Y side  spec [1.5, 3.0]  got [1.5, 3.0]           [S1 2019 US p.1534]
 PASS      hole 2 at x = 200: d2 counterbore, Z1 deep from the -Y side        spec [-3.0, 1.5]  got [-3.0, 1.5]           [S1 2019 US p.1534]
 PASS      hole 2 at x = 200: d1 from the counterbore through to the +Y side  spec [1.5, 3.0]  got [1.5, 3.0]           [S1 2019 US p.1534]
-21/21 passed
+PASS      number of holes, counted on the page                               spec         2  got          2           [S1 p.1534] Mounting Holes table: 2 holes for L 300; tapped in the side (ST), tapped in the back (HT) or counterbored through the side (Z)
+22/22 passed

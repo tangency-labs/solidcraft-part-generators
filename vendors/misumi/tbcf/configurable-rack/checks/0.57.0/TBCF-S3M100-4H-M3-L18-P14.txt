@@ -34,4 +34,5 @@ PASS      hole at x = 9, y = 7: thread M                spec    ['M3']  got     
 PASS      hole at x = 9, y = 7: thread starts           spec         0  got     0.0000  +-0.001  [S1 2019 US p.1449]
 PASS      hole at x = 9, y = 7: thread ends             spec      2.75  got     2.7500  +-0.001  [S1 2019 US p.1449]
 GAP       teeth                                         spec not printed  got          -           [S1 2019 US p.1449] no tooth form is printed; a smooth strip at the tooth tips instead; never checked
-30/30 passed, 5 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page          spec         4  got          4           [S1 p.1449] 4H is the number of holes: 2 columns in two rows. Through or tapped, each is one hole.
+31/31 passed, 5 declared gaps (GAP rows: shown, not counted)

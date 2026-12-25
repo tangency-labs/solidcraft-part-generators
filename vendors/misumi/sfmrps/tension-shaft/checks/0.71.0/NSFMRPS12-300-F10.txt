@@ -31,4 +31,5 @@ PASS      threads                                                   spec        
 PASS      volume                                                    spec 3.586e+04  got 35855.9734  +-0.35856 [derived from the printed values]
 GAP       D h9 limits                                               spec +0 / -0.043  got          -           [S1 2019 US p.896] the model has the nominal diameter
 GAP       W limits                                                  spec +0 / -0.1  got          -           [S1 2019 US p.896] the model has the nominal size
-30/30 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                      spec         0  got          0           [S1 p.896] push type: round shaft with two flats at each end, no hole drawn
+31/31 passed, 2 declared gaps (GAP rows: shown, not counted)

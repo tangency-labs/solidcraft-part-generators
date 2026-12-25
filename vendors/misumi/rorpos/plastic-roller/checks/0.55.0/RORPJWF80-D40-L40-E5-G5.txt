@@ -34,4 +34,5 @@ PASS      bearing at the far end: sharp edges at x = 50         spec       yes  
 PASS      threads                                               spec         0  got          0           [S1 2019 US p.1152]
 GAP       rings, balls and shields of the bearings              spec         -  got          -           [S1 2019 US p.1152] drawn as one plain ring; never checked
 GAP       tolerances                                            spec         -  got          -           [S1 2019 US p.1152] none printed; never checked
-33/33 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                  spec         3  got          -           [S1 p.1152] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+33/33 passed, 3 declared gaps (GAP rows: shown, not counted)

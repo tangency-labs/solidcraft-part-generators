@@ -15,4 +15,5 @@ GAP       neck between the head and the thread                                 s
 GAP       chamfers of the head and the thread end                              spec   no size  got          -           [S1 2019 US p.1715] DECLARED GAP: left out; never checked
 GAP       applicable bolts                                                     spec        M8  got          -           [S1 2019 US p.1715] DECLARED GAP: not geometry; never checked
 GAP       surface treatment and material                                       spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.1715] DECLARED GAP: stated, not modeled; never checked
-12/12 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                 spec         1  got          1           [S1 p.1715] the bore d through head and thread
+13/13 passed, 4 declared gaps (GAP rows: shown, not counted)

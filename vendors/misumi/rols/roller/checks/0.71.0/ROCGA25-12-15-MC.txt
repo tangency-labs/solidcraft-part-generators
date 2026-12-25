@@ -29,4 +29,5 @@ PASS      clearance hole opens on the -Y side only                         spec 
 GAP       tap drill of M3 (mm)                                             spec       2.5  got          -           [S1 2019 US p.1142] not printed; appearance, approximate; never checked
 GAP       shape of the crown                                               spec a circular arc  got          -           [S1 2019 US p.1142] drawn as an arc without a radius; never checked
 GAP       surface roughness 6.3 and 1.6                                    spec   printed  got          -           [S1 2019 US p.1142] not geometry; never checked
-27/27 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                             spec         6  got          6           [S1 p.1142-1143] the core bore, the lining bore that the core fills, two tapped holes M through one wall of the core each, and in line with them two holes M + 1 through the lining
+28/28 passed, 3 declared gaps (GAP rows: shown, not counted)

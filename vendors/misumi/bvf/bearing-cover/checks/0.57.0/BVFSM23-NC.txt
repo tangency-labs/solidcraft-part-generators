@@ -30,4 +30,5 @@ PASS      d through holes: circles at x = 7                    spec         4  g
 PASS      NC no counterbores                                   spec         0  got          0           [S1 2019 US p.1059]
 PASS      round walls that the page does not draw              spec         0  got          0           [S1 2019 US p.1059]
 GAP       material, surface, roughness                         spec not modeled  got          -           [S1 2019 US p.1059] stated as printed; never checked
-29/29 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                 spec         5  got          5           [S1 p.1059] four through holes d, with a counterbore d1 unless NC is ordered, and the center bore V, through or blind with FC
+30/30 passed, 2 declared gaps (GAP rows: shown, not counted)

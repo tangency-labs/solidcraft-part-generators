@@ -1,14 +1,17 @@
 == ECRK15
-PASS      one closed body                            spec         1  got          1           [S1 2019 US p.1537]
-PASS      narrow end at x = 0                        spec         0  got    -0.0000  +-0.001  [S1 2019 US p.1537]
-PASS      H height                                   spec         8  got     8.0000  +-0.001  [S1 2019 US p.1537]
-PASS      D wide end (Y)                             spec        15  got    15.0000  +-0.001  [S1 2019 US p.1537]
-PASS      D wide end (Z)                             spec        15  got    15.0000  +-0.001  [S1 2019 US p.1537]
-PASS      D at the wide end x = H                    spec     [8.0]  got      [8.0]           [S1 2019 US p.1537]
-PASS      D1 at the narrow end x = 0                 spec     [0.0]  got      [0.0]           [S1 2019 US p.1537]
-PASS      d1 large hole, h deep from the narrow end  spec [0.0, 5.0]  got [0.0, 5.0]           [S1 2019 US p.1537]
-PASS      d hole from h to the wide end              spec [5.0, 8.0]  got [5.0, 8.0]           [S1 2019 US p.1537]
-PASS      cylinders: d, d1                           spec [3.0, 6.0]  got [3.0, 6.0]           [S1 2019 US p.1537]
-GAP       rounded edge at the narrow end             spec not printed  got          -           [S1 2019 US p.1537] drawn without a size; left out; never checked
-GAP       washer                                     spec not printed  got          -           [S1 2019 US p.1537] flange and wall drawn without a size; not a separate body; never checked
-10/10 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      one closed body                                                   spec         1  got          1           [S1 2019 US p.1537]
+PASS      narrow end at x = 0                                               spec         0  got     0.0000  +-0.001  [S1 2019 US p.1537]
+PASS      H height                                                          spec         8  got     8.0000  +-0.001  [S1 2019 US p.1537]
+PASS      D wide end (Y)                                                    spec        15  got    15.0000  +-0.001  [S1 2019 US p.1537]
+PASS      D wide end (Z)                                                    spec        15  got    15.0000  +-0.001  [S1 2019 US p.1537]
+PASS      D at the wide end x = H                                           spec     [8.0]  got      [8.0]           [S1 2019 US p.1537]
+PASS      D1 on the slanted side, where the rounded edge starts             spec        14  got    13.9999  +-0.001  [S1 2019 US p.1537]
+PASS      d1 large hole from the narrow end to the near side of the washer  spec [0.0, 4.4]  got [0.0, 4.4]           [S1 2019 US p.1537]
+PASS      d hole from there to the wide end                                 spec [4.4, 8.0]  got [4.4, 8.0]           [S1 2019 US p.1537]
+PASS      cylinders: d, d1                                                  spec [3.0, 6.0]  got [3.0, 6.0]           [S1 2019 US p.1537]
+GAP       place of D1 from the narrow face                                  spec         1  got          -           [S1 2019 US p.1537] not printed; scaled from the section drawing, rounded down to 0.1 mm; never checked
+GAP       thickness of the washer inside h                                  spec       0.6  got          -           [S1 2019 US p.1537] not printed; scaled from the section drawing, rounded down to 0.1 mm; never checked
+GAP       rounded edge at the narrow end                                    spec not printed  got          -           [S1 2019 US p.1537] drawn without a size; left out; never checked
+GAP       washer                                                            spec not printed  got          -           [S1 2019 US p.1537] flange and wall drawn without a size; not a separate body; never checked
+GAP       number of holes, counted on the page                              spec         1  got          -           [S1 p.1537] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+10/10 passed, 5 declared gaps (GAP rows: shown, not counted)

@@ -42,4 +42,5 @@ PASS      volume                                                             spe
 GAP       D h9 limits                                                        spec +0 / -0.052  got          -           [S1 2019 US p.896] the model has the nominal diameter
 GAP       W limits                                                           spec +0 / -0.1  got          -           [S1 2019 US p.896] the model has the nominal size
 GAP       tap drill bores                                                    spec not printed  got          -           [S1 2019 US p.896] appearance, approximate; never checked
-40/40 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                               spec         2  got          2           [S1 p.896] pull type: 2-M, one tapped through hole across each end, T from the end face; each crosses solid metal once; for D 6 the generator makes plain bores
+41/41 passed, 3 declared gaps (GAP rows: shown, not counted)

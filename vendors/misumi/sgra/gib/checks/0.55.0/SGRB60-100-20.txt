@@ -65,4 +65,5 @@ PASS      volume                                                        spec 1.1
 GAP       material                                                      spec         -  got          -           [S1 2019 US p.737] stated or left out, not geometry; never checked
 GAP       surface treatment                                             spec         -  got          -           [S1 2019 US p.737] stated or left out, not geometry; never checked
 GAP       surface roughness                                             spec         -  got          -           [S1 2019 US p.737] stated or left out, not geometry; never checked
-58/58 passed, 8 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                          spec         6  got          -           [S1 p.737] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+58/58 passed, 9 declared gaps (GAP rows: shown, not counted)

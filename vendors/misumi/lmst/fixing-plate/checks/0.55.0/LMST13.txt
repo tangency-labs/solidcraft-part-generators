@@ -24,4 +24,5 @@ GAP       F (reference)                                       spec      26.2  go
 GAP       G (reference)                                       spec       5.8  got          -           [S1 2019 US p.384] DECLARED GAP: reference dimension of the bushing in its housing; not on the plate
 GAP       mass                                                spec     1.1 g  got          -           [S1 2019 US p.384] DECLARED GAP: printed once for several sizes; never checked
 GAP       material and surface roughness                      spec 304 stainless steel, 6.3  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
-20/20 passed, 5 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                spec         2  got          -           [S1 p.384] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+20/20 passed, 6 declared gaps (GAP rows: shown, not counted)

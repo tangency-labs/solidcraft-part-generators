@@ -18,4 +18,5 @@ PASS      shoulders at D - B, one on each side        spec         2  got       
 PASS      level faces that look down                  spec         1  got          1           [S1 2019 US p.1533]
 PASS      flat base                                   spec         1  got          1           [S1 2019 US p.1533] at z = 0
 GAP       mass per meter                              spec      0.16  got          -           [S1 2019 US p.1533] the page prints no density; never checked
-18/18 passed, 1 declared gap (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page        spec         0  got          -           [S1 p.1533] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+18/18 passed, 2 declared gaps (GAP rows: shown, not counted)

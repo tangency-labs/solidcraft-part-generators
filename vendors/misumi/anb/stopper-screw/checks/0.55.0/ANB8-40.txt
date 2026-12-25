@@ -21,4 +21,5 @@ GAP       (30 degrees) chamfers of the nut                                      
 PASS      fine thread on the screw and in the nut                                 spec ['M8x0.75', 'M8x0.75']  got ['M8x0.75', 'M8x0.75']           [S1 2019 US p.1694]
 PASS      the thread runs from its printed start to the tip, and through the nut  spec       yes  got        yes           [S1 2019 US p.1694] screw: x = 0 to 38.9282
 GAP       material, hardness and surface treatment                                spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.1694] DECLARED GAP: stated, not modeled; never checked
-17/17 passed, 5 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                    spec         1  got          -           [S1 p.1694 and 1695] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+17/17 passed, 6 declared gaps (GAP rows: shown, not counted)

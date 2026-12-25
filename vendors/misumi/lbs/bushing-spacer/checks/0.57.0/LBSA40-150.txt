@@ -1,15 +1,16 @@
 == LBSA40-150
-PASS      one closed body                    spec         1  got          1           [S1 2019 US p.384]
-PASS      L length                           spec     149.9  got   149.8500  +-0.05   [S1 2019 US p.384] printed limits 149.8 to 149.9 mm
-PASS      D outside diameter (Y)             spec      59.8  got    59.8000  +-0.1    [S1 2019 US p.384] printed limits 59.7 to 59.9 mm
-PASS      D outside diameter (Z)             spec      59.8  got    59.8000  +-0.1    [S1 2019 US p.384] printed limits 59.7 to 59.9 mm
-PASS      coaxial cylinders (bore, outside)  spec         2  got          2           [S1 2019 US p.384]
-PASS      d bore                             spec     42.15  got    42.0000  +-0.15   [S1 2019 US p.384] printed limits 42 to 42.3 mm
-PASS      D outside diameter (cylinder)      spec      59.8  got    59.8000  +-0.1    [S1 2019 US p.384] printed limits 59.7 to 59.9 mm
-PASS      sharp edges, start end             spec       yes  got        yes           [S1 2019 US p.384] as drawn: the end face reaches from the bore to the outside
-PASS      sharp edges, far end               spec       yes  got        yes           [S1 2019 US p.384] as drawn: the end face reaches from the bore to the outside
-PASS      oil holes                          spec         0  got          0           [S1 2019 US p.384] ordered with MC only
-GAP       surface roughness                  spec 6.3 and 25  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
-GAP       material                           spec 5052 aluminum alloy  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
-GAP       surface                            spec none printed  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
-10/10 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.384]
+PASS      L length                              spec     149.9  got   149.8500  +-0.05   [S1 2019 US p.384] printed limits 149.8 to 149.9 mm
+PASS      D outside diameter (Y)                spec      59.8  got    59.8000  +-0.1    [S1 2019 US p.384] printed limits 59.7 to 59.9 mm
+PASS      D outside diameter (Z)                spec      59.8  got    59.8000  +-0.1    [S1 2019 US p.384] printed limits 59.7 to 59.9 mm
+PASS      coaxial cylinders (bore, outside)     spec         2  got          2           [S1 2019 US p.384]
+PASS      d bore                                spec     42.15  got    42.0000  +-0.15   [S1 2019 US p.384] printed limits 42 to 42.3 mm
+PASS      D outside diameter (cylinder)         spec      59.8  got    59.8000  +-0.1    [S1 2019 US p.384] printed limits 59.7 to 59.9 mm
+PASS      sharp edges, start end                spec       yes  got        yes           [S1 2019 US p.384] as drawn: the end face reaches from the bore to the outside
+PASS      sharp edges, far end                  spec       yes  got        yes           [S1 2019 US p.384] as drawn: the end face reaches from the bore to the outside
+PASS      oil holes                             spec         0  got          0           [S1 2019 US p.384] ordered with MC only
+GAP       surface roughness                     spec 6.3 and 25  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
+GAP       material                              spec 5052 aluminum alloy  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
+GAP       surface                               spec none printed  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
+PASS      number of holes, counted on the page  spec         1  got          1           [S1 p.384] the bore; no cross hole without MC
+11/11 passed, 3 declared gaps (GAP rows: shown, not counted)

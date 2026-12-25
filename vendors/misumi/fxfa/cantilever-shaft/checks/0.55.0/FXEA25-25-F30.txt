@@ -33,4 +33,5 @@ PASS      mounting hole at Y 0, Z -21: thread M6: length                        
 GAP       D g6 limits                                                                    spec -0.007 / -0.02  got          -           [S1 2019 US p.934] the model has the nominal diameter
 GAP       d limits                                                                       spec +0 / -0.21  got          -           [S1 2019 US p.934] the model has the nominal diameter
 GAP       thread helix, chamfers, R0.2, R1max, relief groove, center holes               spec not printed or not drawn  got          -           [S1 2019 US p.934] not modeled
-31/31 passed, 3 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                                           spec         2  got          -           [S1 p.934] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+31/31 passed, 4 declared gaps (GAP rows: shown, not counted)

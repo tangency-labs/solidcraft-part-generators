@@ -18,4 +18,5 @@ GAP       washer to the wrench end                                       spec   
 GAP       corners of the wrench end                                      spec   no size  got          -           [S1 2019 US p.1714] DECLARED GAP: drawn at M; the page draws them at the root of the thread; never checked
 GAP       applicable bolts                                               spec        M6  got          -           [S1 2019 US p.1714] DECLARED GAP: not geometry; never checked
 GAP       surface treatment and material                                 spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.1714] DECLARED GAP: stated, not modeled; never checked
-15/15 passed, 4 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                           spec         2  got          -           [S1 p.1714] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+15/15 passed, 5 declared gaps (GAP rows: shown, not counted)

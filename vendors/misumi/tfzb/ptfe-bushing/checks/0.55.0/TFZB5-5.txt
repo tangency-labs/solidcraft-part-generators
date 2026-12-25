@@ -15,4 +15,5 @@ PASS      a chamfer, first end, outside, radial leg  spec       0.3  got     0.3
 PASS      a chamfer, first end, outside, axial leg   spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.464]
 GAP       diameter of the bore after press-fit       spec printed as a reference value  got          -           [S1 2019 US p.464] DECLARED GAP: never checked
 GAP       material                                   spec PTFE resin with lubricant and special filler  got          -           [S1 2019 US p.464] DECLARED GAP: never checked
-14/14 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page       spec         1  got          -           [S1 p.464] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+14/14 passed, 3 declared gaps (GAP rows: shown, not counted)

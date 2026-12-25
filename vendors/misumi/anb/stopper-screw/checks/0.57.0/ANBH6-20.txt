@@ -21,4 +21,5 @@ GAP       (30 degrees) chamfers of the nut                                      
 PASS      fine thread on the screw and in the nut                                 spec ['M6x0.75', 'M6x0.75']  got ['M6x0.75', 'M6x0.75']           [S1 2019 US p.1694]
 PASS      the thread runs from its printed start to the tip, and through the nut  spec       yes  got        yes           [S1 2019 US p.1694] screw: x = 0 to 19.1962
 GAP       material, hardness and surface treatment                                spec 4137 alloy steel  got          -           [S1 2019 US p.1694] DECLARED GAP: stated, not modeled; never checked
-17/17 passed, 5 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                    spec         1  got          1           [S1 p.1694 and 1695] the tapped hole of the nut that comes with the screw, drawn plain; the screw has none: its hexagon sockets are not holes
+18/18 passed, 5 declared gaps (GAP rows: shown, not counted)

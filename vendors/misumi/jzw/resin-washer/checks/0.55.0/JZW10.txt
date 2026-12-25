@@ -11,4 +11,5 @@ PASS      first end face flat from the hole to the outside  spec       yes  got 
 PASS      far end face flat from the hole to the outside    spec       yes  got        yes           [S1 2019 US p.465] no chamfer is drawn
 GAP       gate cut on the outside                           spec 0.5 mm or less; its place and width are not printed  got          -           [S1 2019 US p.465] DECLARED GAP: never checked
 GAP       material                                          spec polyacetal resin with lubricant and special filler  got          -           [S1 2019 US p.465] DECLARED GAP: never checked
-10/10 passed, 2 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page              spec         1  got          -           [S1 p.465] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+10/10 passed, 3 declared gaps (GAP rows: shown, not counted)

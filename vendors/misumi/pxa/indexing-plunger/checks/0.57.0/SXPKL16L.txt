@@ -27,4 +27,5 @@ PASS      M lock nut bore on the body                           spec        16  
 PASS      lock nut between the body face and the upper hexagon  spec       yes  got        yes           [S2 2019 US p.1767]
 GAP       place of the lock nut along the thread                spec not printed  got          -           [S2 2019 US p.1767] adjustable; read from the drawing, never checked
 GAP       spring and inside of the body, spring load, mass      spec not printed  got          -           [S2 2019 US p.1767] not modeled; never checked
-24/24 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                  spec         1  got          1           [S2 p.1767] the tapped hole of the lock nut, drawn plain
+25/25 passed, 4 declared gaps (GAP rows: shown, not counted)

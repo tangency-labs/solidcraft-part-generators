@@ -42,4 +42,5 @@ PASS      flange between the body face and the upper hexagon    spec       yes  
 PASS      flange on the lock nut's face toward the knob         spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1765] the nut is on the side of the pin
 GAP       place of the flange along the thread                  spec not printed  got          -           [S1 2019 US p.1765] adjustable; read from the drawing, never checked
 GAP       spring and inside of the body, spring load, mass      spec not printed  got          -           [S1 2019 US p.1765] not modeled; never checked
-39/39 passed, 4 declared gaps (GAP rows: shown, not counted)
+GAP       number of holes, counted on the page                  spec         4  got          -           [S1 p.1765] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+39/39 passed, 5 declared gaps (GAP rows: shown, not counted)

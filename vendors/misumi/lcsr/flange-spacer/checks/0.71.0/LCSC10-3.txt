@@ -17,4 +17,5 @@ PASS      area of the face at x = 0                       spec     612.1  got   
 PASS      area of the face at x = T                       spec     612.1  got   612.0879  +-0.05   [S1 2019 US p.384] worked out from the printed sizes
 GAP       parallelism of the faces                        spec      0.01  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
 GAP       material                                        spec 304 stainless steel or equivalent  got          -           [S1 2019 US p.384] DECLARED GAP: not geometry; never checked
-16/16 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page            spec         3  got          3           [S1 p.384] view dr 6 to 13: two mounting holes and the center bore
+17/17 passed, 2 declared gaps (GAP rows: shown, not counted)

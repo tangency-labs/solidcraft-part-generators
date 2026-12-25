@@ -32,4 +32,5 @@ PASS      threads                                                               
 GAP       shape of the crown                                                    spec a circular arc  got          -           [S1 2019 US p.1148] drawn as an arc without a radius; never checked
 GAP       rings, balls and shields of the bearings                              spec         -  got          -           [S1 2019 US p.1148] drawn as one plain ring; never checked
 GAP       surface roughness                                                     spec         -  got          -           [S1 2019 US p.1148] not geometry; never checked
-30/30 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                  spec         3  got          3           [S1 p.1148] the stepped bore of the core (D1, dh, D1), which the bearings fill at both ends, and the bore d of each of the two bearings
+31/31 passed, 3 declared gaps (GAP rows: shown, not counted)

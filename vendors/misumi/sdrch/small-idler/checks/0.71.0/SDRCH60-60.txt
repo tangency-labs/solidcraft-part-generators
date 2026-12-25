@@ -17,4 +17,5 @@ PASS      B bearing width                                                       
 PASS      bearing: bore d and outside D1                                                     spec [12.0, 32.0]  got [12.0, 32.0]           [S1 2019 US p.1528]
 GAP       retaining ring RTWN32 and its groove                                               spec not printed  got          -           [S1 2019 US p.1528] drawn without a size; left out; never checked
 GAP       balls, cage, shields and edge radii of the bearing                                 spec not printed  got          -           [S1 2019 US p.1528] left out; the bearing is a plain ring; never checked
-15/15 passed, 3 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page                                               spec         2  got          2           [S1 p.1528] the idler's stepped bore (seat D1 and opening dh, one axis) and the bore d of the bearing in it; no cross, tapped or wrench holes are drawn
+16/16 passed, 3 declared gaps (GAP rows: shown, not counted)
