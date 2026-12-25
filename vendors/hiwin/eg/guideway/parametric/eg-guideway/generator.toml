@@ -23,7 +23,7 @@ corner_drop = { type = "decimal", min = 0.1, max = 5, unit = "mm" }
 series = { type = "choice", values = ["EGH", "EGW", "EGR"] }
 ordering_code = { type = "text", min = 1, max = 125, escape = "[A-Za-z0-9.+]" }
 rail_length = { type = "decimal", min = 100, max = 4000, unit = "mm" }
-rail_end = { type = "decimal", min = 0, max = 40, unit = "mm" }
+rail_end = { type = "decimal", min = 0, max = 47, unit = "mm" }   # P/2 + D/2 of size 35: one hole fewer
 rail_count = { type = "int", min = 1, max = 67 }
 rail_w = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 rail_h = { type = "decimal", min = 0, max = 4000, unit = "mm" }

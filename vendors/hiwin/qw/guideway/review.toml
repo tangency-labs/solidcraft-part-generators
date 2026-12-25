@@ -114,7 +114,7 @@ note = "QWH17CA d = 4.5 mm, p.129: through-hole diameter of the rail hole. Cell 
 [[row]]
 id = 23
 verdict = "agree"
-note = "QWH17CA P = 40 mm, p.129: rail hole pitch. Cell typed from the page image."
+note = "QWH17CA P = 40 mm, p.129: rail hole pitch. Cell typed from the page image. Read again for the end holes: the text above the figure on p.128 gives a non-standard length only an upper limit, E no greater than P/2, and no smallest E is printed on the page. P 40, 50, 60, 80 and E 15, 15, 20, 20 of Table 2-7-18 equal pp.129-130, and all 34 printed lengths of the four sizes (30 standard, 4 maximum standard) keep their printed number of hole pairs under the whole-hole rule; D 7.5, 7.5, 7.5, 11 on pp.129-130 are the diameters it uses. Nothing else on p.128 forbids a longer E, but the sentence after the limit warns that the rail ends become unstable above it, and note 3 sends other E values to HIWIN; the generator's note names P/2 and HIWIN, not that it is a maximum or the warning."
 
 [[row]]
 id = 24
@@ -2740,3 +2740,11 @@ not_modeled = 6
 source = "S130"
 page = "130"
 note = "one rail with 13 mounting holes in 2 rows (L 1000, P 80, E 20, standard E) plus 3 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"
+
+[[holes]]
+codes = 'QWH35CA1R171ZAC'
+holes = 18
+not_modeled = 2
+source = "S129"
+page = "129"
+note = "one rail with 2 mounting holes in 2 rows, 4 in all (L 171, P 80, D 11), plus 1 block(s) x 6; plus per block 6 lube ports (2 in the top, 2 in each side face), filled by plugs or screws. Rail: the most the pitch allows is 3 per row: 2 x 80 = 160, E = (171 - 160) / 2 = 5.5, equal to D/2 = 5.5, so the end holes would touch the end faces. One fewer: 1 x 80 = 80, E = (171 - 80) / 2 = 45.5, above P/2 = 40. Sum: 4 + 6 + 6 + 2 = 18; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: the ports of the other face are counted as its mirror image"

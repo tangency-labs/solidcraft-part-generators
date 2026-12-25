@@ -49,7 +49,7 @@ class QWCatalogueTests(unittest.TestCase):
         self.assertEqual(qw.parse('QWW27CC2R1600ZAPII+KK+RC').axis_rails, 'II')
         for code, rule in [('QWH17CAEZ0C', 'special block'), ('QWH17CA1T310ZAC', 'bottom-mounted'),
                            ('QWH27CA1R460EZAC', 'special rail'), ('QWH35CA9R600ZAC', 'do not fit'),
-                           ('QWH17CA1R121ZAC', 'breaking out'), ('QWH27CAZAC+RC', 'RC is a rail')]:
+                           ('QWH27CAZAC+RC', 'RC is a rail')]:
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, rule):
                 qw.parse(code)
 
@@ -129,9 +129,8 @@ class QWCatalogueTests(unittest.TestCase):
                 end = int(r['end'])
                 if (length - 2*end) % pitch:
                     end = (length - (length-1)//pitch * pitch) / 2
-                if 2*end <= counterbore:
-                    with self.assertRaisesRegex(ValueError, 'breaking out'):
-                        qw.parse(f'QWH{size}CA1R{length}ZAC')
+                if 2*end <= counterbore:            # tests/test_rail_end_holes.py: one hole fewer
+                    self.assertTrue(qw.recognize(f'QWH{size}CA1R{length}ZAC').rail_layout()[2])
                     continue
                 p = qw.recognize(f'QWH{size}CA1R{length}ZAC')
                 holes = p.rail_holes()
@@ -139,10 +138,9 @@ class QWCatalogueTests(unittest.TestCase):
                 self.assertLessEqual(holes[0], int(r['pitch'])/2)
                 self.assertEqual(holes[0], length-holes[-1])
 
-    def test_end_hole_touching_rail_end_is_refused(self):
-        # Size 35: P=80, D=11; length 171 gives E=5.5=D/2.
-        with self.assertRaisesRegex(ValueError, 'breaking out'):
-            qw.parse('QWH35CA1R171ZAC')
+    def test_end_hole_touching_rail_end_costs_one_hole(self):
+        # Size 35: P=80, D=11; length 171 gives E=5.5=D/2 with three holes.
+        self.assertEqual(qw.parse('QWH35CA1R171ZAC').rail_holes(), (45.5, 125.5))
         self.assertGreater(qw.parse('QWH35CA1R172ZAC').rail_holes()[0], 5.5)
 
     def test_refusals_name_rules(self):

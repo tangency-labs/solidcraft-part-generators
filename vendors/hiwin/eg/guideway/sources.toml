@@ -111,7 +111,7 @@ source = ["S15"]
 source_text = "S15 p.56 Table 2-2-22, Eq. 2.2"
 page = "p.56 Table 2-2-22, Eq. 2.2"
 status = "published"
-note = "published; Es is the standard-length end distance, not a minimum for nonstandard lengths. Nonstandard lengths use Eq. 2.2 with E no greater than P/2; end-breaking counterbores are refused."
+note = "published; Es is the standard-length end distance, not a minimum for nonstandard lengths. Nonstandard lengths use Eq. 2.2 with E no greater than P/2; where an end counterbore would be open at the end face, the rail gets one hole fewer and a note."
 
 [[dimension]]
 id = 1210

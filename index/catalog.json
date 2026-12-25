@@ -222,7 +222,7 @@
   {
    "id": "hiwin.eg.guideway",
    "name": "HIWIN EG low-profile linear guideway: rail, block or rail with blocks",
-   "version": "0.2.6",
+   "version": "0.3.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -247,7 +247,7 @@
     "EGW",
     "EGR"
    ],
-   "valid_codes": 22,
+   "valid_codes": 23,
    "matches": [
     {
      "id": "eg-set",
@@ -322,7 +322,7 @@
    ],
    "path": "vendors/hiwin/eg/guideway",
    "level": "Reviewed",
-   "sources_hash": "sha256:1045e32ffff9c997dfe4658bf645b5e691a9f43ab33f9987ce20db2a6553d231"
+   "sources_hash": "sha256:f039c578acc5d885dc415fc7b5881ede227ab3b36c9acf0a3322608f1c303004"
   },
   {
    "id": "hiwin.hg.guideway",
@@ -676,7 +676,7 @@
   {
    "id": "hiwin.qw.guideway",
    "name": "HIWIN QW quiet wide-rail guideway",
-   "version": "0.2.5",
+   "version": "0.3.0",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -693,7 +693,7 @@
     "QWH",
     "QWW"
    ],
-   "valid_codes": 21,
+   "valid_codes": 22,
    "matches": [
     {
      "id": "qw-block",
@@ -735,7 +735,7 @@
   {
    "id": "hiwin.rg.guideway",
    "name": "HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks",
-   "version": "0.3.1",
+   "version": "0.3.2",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -846,7 +846,7 @@
   {
    "id": "hiwin.we.guideway",
    "name": "HIWIN WE wide linear guideway: rail, block or rail with blocks",
-   "version": "0.2.3",
+   "version": "0.3.0",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -868,7 +868,7 @@
     "WEH",
     "WEW"
    ],
-   "valid_codes": 45,
+   "valid_codes": 47,
    "matches": [
     {
      "id": "we-rail",

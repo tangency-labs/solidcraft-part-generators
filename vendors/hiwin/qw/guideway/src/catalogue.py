@@ -1,6 +1,7 @@
 """Independent QW catalogue reader; no design-table or geometry imports."""
 from dataclasses import dataclass
 from pathlib import Path
+import math
 import csv
 import re
 
@@ -17,6 +18,25 @@ DIMENSIONS = read('dimensions.csv')
 BLOCK_PATTERNS = {r['model']: r for r in read('block-patterns.csv')}
 PROTECTION = {(r['size'], r['option']): r for r in read('protection.csv')}
 MOUNTING = {r['size']: r for r in read('mounting.csv')}
+
+
+def _mm(value: float) -> str:
+    """A length in a message, to 0.001 mm, without a trailing .0; generator.rhai shown() writes the same."""
+    return str(math.floor(value * 1000.0 + 0.5) / 1000.0).removesuffix(".0")
+
+
+def whole_holes(diameter: float, pitch: float, count: int, end: float) -> tuple[int, float, str]:
+    """Holes, E and note of a rail whose end holes are whole.
+
+    p.128 limits E of a non-standard rail to P/2, but prints no smallest E. Where the most holes would leave an end hole open at the
+    end face, the rail gets one hole fewer and says so. Every length from 100 mm has room for two whole holes.
+    """
+    if end > diameter / 2:
+        return count, end, ""
+    half = pitch / 2
+    return count - 1, end + half, (f"One hole fewer than the pitch allows, so that both end holes stay whole: E = {_mm(end + half)} mm, above the "
+                                   f"{_mm(half)} mm (P/2) that p.128 gives as the maximum for a non-standard rail; "
+                                   "HIWIN warns of unstable rail ends above it, so ask HIWIN for another E")
 
 
 @dataclass(frozen=True)
@@ -47,8 +67,8 @@ class Part:
         option = next((o for o in self.options if o in ('ZZ', 'DD', 'KK')), 'SS')
         return PROTECTION[self.size, option]
 
-    def rail_holes(self):
-        """Equal end distances, Eq.2.3; non-standard E cannot exceed P/2."""
+    def rail_layout(self):
+        """Number of holes, E and the note (whole_holes): equal end distances, Eq.2.3; non-standard E up to P/2."""
         if not self.length:
             raise ValueError('block has no rail length')
         pitch = int(RAILS[self.size]['pitch'])
@@ -62,9 +82,12 @@ class Part:
             raise ValueError('p.128 Eq.2.3 requires positive E <= P/2')
         counterbore = float(next(r['value'] for r in DIMENSIONS
                                  if r['model'] == 'QWH' + self.size + 'CA' and r['label'] == 'D'))
-        if 2 * end <= counterbore:
-            raise ValueError('p.128: this length leaves the end hole breaking out of the rail; a custom E is needed')
-        return tuple(end + pitch * i for i in range(count))
+        return whole_holes(counterbore, pitch, count, end)
+
+    def rail_holes(self):
+        """Place of every hole from the rail end."""
+        count, end, _ = self.rail_layout()
+        return tuple(end + int(RAILS[self.size]['pitch']) * i for i in range(count))
 
     @property
     def block_length(self):

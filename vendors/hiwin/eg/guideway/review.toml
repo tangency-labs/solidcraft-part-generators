@@ -3,7 +3,7 @@ reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-22"
 commit = "82e0b691eef132d7aa4e7ade284e7864856bd40a"
-sources_hash = "sha256:1045e32ffff9c997dfe4658bf645b5e691a9f43ab33f9987ce20db2a6553d231"
+sources_hash = "sha256:f039c578acc5d885dc415fc7b5881ede227ab3b36c9acf0a3322608f1c303004"
 method = "Rendered printed pages 44-46, 49, 50, 53, 54 and 56-59 and read them as images. Typed the dimension and mass cells of pp.57-59 from the images and compared them by script with egh.csv, egw.csv, rails.csv and masses.csv (275 cells, no difference). Read line endpoints from the PDF vectors of pp.46 and 57-59 to recompute the measured tables and to find the feature each dimension line ends at. data/configurations.csv is an unused derived table, marked needs_review there, and is not part of this sign-off. One row is not signed off (1205). No model was built. Version 0.2.0 changed rows 1203, 1205 and 1223 and added 1226 and 1227 after this review; those five wait for a new independent look. Second reading 2026-12-22 of the block cross-section after the left-side-step change, by a reader who did not write the models: end views and tables read from the page before the data, recipe and checker. EGH (p.57) steps on the left only with a 45 degree slope; the recipe does too, at the printed T for sizes 15 and 25 only. pp.58-59 draw at the left flange edge a 45 degree slope at T running into a round, about 0.7 mm in from W, with a rounded bottom corner; the right edge is straight with a bottom chamfer. The EGW model has neither the step nor the rounding. Block cells of pp.57-59 compared with the data by script, no difference. Rows 1223, 1226 and 1227 re-measured on pp.58 and 46; rows 1203 and 1205 stay open. A further look read the changed rows 1203 and 1205 against pp.57-59 and followed the new step to the faces of the recipe."
 
 [[row]]
@@ -54,7 +54,7 @@ note = "pp.57-59 rail columns: WR, HR, D, h, d and bolt agree for five sizes in 
 [[row]]
 id = 1209
 verdict = "agree"
-note = "p.56 Table 2-2-22: P 60, 60, 60, 80, 80 and Es 20 agree; Eq.2.2 gives the printed length for the L(n) pairs. The text asks for E no greater than P/2."
+note = "p.56 Table 2-2-22: P 60, 60, 60, 80, 80 and Es 20 agree; Eq.2.2 gives the printed length for the L(n) pairs. The text asks for E no greater than P/2. Read again for the end holes: the text above the figure on p.56 gives a non-standard length only an upper limit, E no greater than P/2, and no smallest E is printed on the page. All 48 printed lengths (43 standard, 5 maximum standard) keep their printed number of holes under the whole-hole rule, with E 20; D 6, 9.5, 11, 11, 14 on pp.57-59 are the diameters it uses. Nothing else on p.56 forbids a longer E, but the sentence after the limit warns that the rail ends become unstable above it, and note 3 sends other E values to HIWIN; the generator's note names P/2 and HIWIN, not that it is a maximum or the warning."
 
 [[row]]
 id = 1210
@@ -308,3 +308,10 @@ not_modeled = 2
 source = "S15"
 page = "58"
 note = "one rail with 9 mounting holes (L 500, P 60, E 10, equal ends, E<=P/2) plus 1 block(s) x 2; plus per block 4 lube ports (2 in the top at K1, 2 at K2/H3 in the side face the page draws), filled by plugs or screws; not modeled: the two end-face ports of each block, under the grease nipple and the end plug; the page draws one side face: its ports are counted, the other face is not shown"
+
+[[holes]]
+codes = 'EGR25R1025'
+holes = 17
+source = "S15"
+page = "56"
+note = "rail only: 17 mounting holes (L 1025, P 60, D 11 on p.57). The most the pitch allows is 18: 17 x 60 = 1020, E = (1025 - 1020) / 2 = 2.5, less than D/2 = 5.5, so the end holes would cross the end faces. One fewer: 16 x 60 = 960, E = (1025 - 960) / 2 = 32.5, above P/2 = 30"

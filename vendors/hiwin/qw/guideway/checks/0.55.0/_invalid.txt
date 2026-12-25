@@ -11,4 +11,3 @@ QWH35CA9R600ZAC	p.120: that many blocks with their grease fittings do not fit on
 QWH17CA0R310ZAC	p.120: the number of blocks per rail is at least 1
 WER21R130P	`WER21R130P` is not a HIWIN QW rails with blocks ordering code
 QWR27R220H	`QWR27R220H` is not a HIWIN QW rails with blocks ordering code
-QWH35CA1R171ZAC	p.128: this length leaves the end hole breaking out of the rail; a custom E is needed

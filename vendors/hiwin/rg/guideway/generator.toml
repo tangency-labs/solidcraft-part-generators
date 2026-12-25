@@ -1,6 +1,6 @@
 id = "hiwin.rg.guideway"
 name = "HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks"
-version = "0.3.1"
+version = "0.3.2"
 kind = "generator"
 min_host_version = "0.57.0"
 preview_code = "RGW25CC2R640ZAP"

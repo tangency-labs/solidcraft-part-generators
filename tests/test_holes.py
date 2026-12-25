@@ -21,7 +21,7 @@ NOT_MODELED_AT_MOST = {
     "hiwin.hg.guideway": 186,
     "hiwin.qh.guideway": 70,
     "hiwin.qr.guideway": 94,
-    "hiwin.qw.guideway": 50,
+    "hiwin.qw.guideway": 52,
     "hiwin.rg.guideway": 176,
     "hiwin.we.guideway": 50,
     "misumi.abg.angular-housing": 33,
