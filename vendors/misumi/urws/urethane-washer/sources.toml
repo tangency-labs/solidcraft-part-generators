@@ -1,0 +1,69 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "75589f142be88ae1b83c6715b32f8be88b8a69ea8b82ec891baaf375fe2482a3"
+catalogue = "MISUMI FA catalog 2019 US: Urethane Washers / Antistatic, Abrasion Resistant and Heat-Resistant Urethane Washers"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2570.pdf"
+pages = "2570, 2571 (one double page); no later edition of this file was found"
+
+[[dimension]]
+id = 1
+item = "V and T of the 12 selectable D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2570 and 2571, Standard"
+status = "published"
+note = "data/sizes.csv; both pages print the same sizes"
+
+[[dimension]]
+id = 2
+item = "Ranges of D, V and T of the configurable types, V at most D - 4, V0 no hole"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2570 and 2571, Configurable"
+status = "published"
+note = "data/bands.csv, data/types.csv"
+
+[[dimension]]
+id = 3
+item = "Vulkollan only for D 6 to 45 and T from 3.0; ceramic urethane from T 5.0"
+value = ""
+source = ["S1"]
+source_text = "printed note"
+page = "2571, below the examples"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 4
+item = "Letters: D outside, V hole, T between the flat faces"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2570 and 2571 drawings"
+status = "labelled"
+note = "src/check.py measures each on that feature"
+
+[[dimension]]
+id = 5
+item = "Types, materials, hardness and colors"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2570 and 2571, type tables"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 6
+item = "Hardness of UREWH and UREWM"
+value = ""
+source = ["S1"]
+source_text = "printed twice, differently"
+page = "2571: type table A70 and A90, size table A90 and A70"
+status = "published"
+note = "both values are named; no effect on the shape"

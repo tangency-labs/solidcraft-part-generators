@@ -1573,3 +1573,17 @@ Refused: `SPGCC-6-3`, an example on the page that lacks H.
 | load type | A, B | p.2523 size table |
 
 Refused: every other D, with the printed ones named.
+
+## misumi.urws.urethane-washer
+
+`{type}{D}-{V}-{T}` or `{type}-D{D}-V{V}-T{T}`: `URWL20-10-5`, `URFM-D19-V3-T4.5`. Source: MISUMI FA catalog 2019 US, pp.2570 and 2571.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, first form | URWS, URWH, URWM, URWL, UAWS, UAWH, UAWM, URHWH, UREWH, UREWM | type tables |
+| type, second form | URFS, URFH, URFM, URFL, URFY, URFHE, URFME, URFLE, UAFSN, UAFH, UAFM, URHFH, VULFH, VULFM, UREFH, UREFM, URCES, URCEH, URCEM | type tables |
+| D | 6 to 60, the sizes of the table; second form 6 to 100 in 1 mm steps, VULFH and VULFM to 45 | size tables |
+| V | the holes printed for D; second form 0 (no hole) or 2 to 41, 10 to 70 or 20 to 80 by D, at most D - 4 | size tables |
+| T | 1, 2, 3, 5 or 10 as printed for D; second form 1.0 to 10.0 in 0.5 mm steps, from 3.0 for VULFH and VULFM, from 5.0 for URCES, URCEH and URCEM | size tables and notes |
+
+Refused: the adhesive types URWHS and URWMS.
