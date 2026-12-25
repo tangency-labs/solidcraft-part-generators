@@ -1,0 +1,42 @@
+# One row per model. L3 and the nut's place come from the code and are in no row.
+[[rows]]
+designs = ["fsi-miniature-ball-screw"]
+data = "sizes.csv"
+key = "{key}"
+codes = ["R{key}-FSI-65-105-0.008", "R{key}-FSI-110-168-0.008", "R{key}-FSI-150-208-0.008", "R{key}-FSI-160-230-0.008", "R{key}-FSI-135-216-0.008", "R{key}-FSI-148-230-0.008"]
+[rows.join.screw]
+data = "screw.csv"
+key = "{key}"
+[rows.join.nut]
+data = "nut.csv"
+key = "{key}"
+[rows.values]
+d = 'd'
+left_d = 'screw.left_d'
+left_l = 'screw.left_l'
+left_c = 'screw.left_c if screw.left_c else 0.3'
+seat_d = 'screw.seat_d'
+seat_l = 'screw.seat_l'
+fine_face = 'screw.fine_l - screw.fine_c if screw.fine_c else screw.fine_l'
+collar_d = 'screw.collar_d'
+collar_l = 'screw.collar_l'
+collar_c = 'screw.collar_c'
+collar_cr = 'screw.collar_cr'
+flats_w = 'screw.flats_w'
+flats_l = 'screw.flats_l'
+neck_d = 'screw.neck_d if screw.neck_d else 5'
+ball_x = 'screw.left_l + screw.seat_l + screw.neck_l if screw.neck_d else screw.left_l + screw.seat_l + 1'
+right_c = 'screw.right_c if screw.right_c else 0.2'
+right_l = 'screw.right_l'
+right_d = 'screw.right_d if screw.right_d else 6'
+groove_far = 'screw.groove_far if screw.groove_far else 6.8'
+groove_w = 'screw.groove_w if screw.groove_w else 0.8'
+groove_d = 'screw.groove_d if screw.groove_d else 5.7'
+tail_l = 'screw.right_l - screw.groove_far if screw.groove_far else 2.2'
+nut_d = 'nut.nut_d'
+nut_l = 'nut.nut_l'
+flange_d = 'nut.flange_d'
+flange_t = 'nut.flange_t'
+flange_w = 'nut.flange_w'
+hole_d = 'nut.hole_d'
+pcd = 'nut.pcd'

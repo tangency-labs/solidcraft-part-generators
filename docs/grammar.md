@@ -99,6 +99,20 @@ printed page numbers.
 Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
 C2, Q1) and every other start type.
 
+## hiwin.fsi.miniature-ball-screw
+
+`{start}{model}-FSI-{thread length}-{total length}-0.008`, for example `R8-2T3-FSI-110-168-0.008`. Source: HIWIN S99TE22-2009, printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39 |
+| model | 6-1.0T3, 8-1.0T3, 8-1.5T3, 8-2T3, 10-2T3, 10-2.5T3, 12-2T3, 12-2.5T3, 14-2T3, 14-4T3 | p.88-97 |
+| thread length, total length | only the pairs of the model's own code table | p.88-97 |
+| accuracy | 0.008 | p.88-97 |
+
+The lengths are required: these screws are printed only complete, with both ends machined. Refused: 6-1T3 and 8-1T3 with the printed spelling
+named, and the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1, C2, Q1).
+
 ## misumi.spj.hollow-shaft
 
 `{type}{D}-{L}[-M{thread}][-SC{n}][-DKC][-LKC]`, for example `SPJ20-350` or `SPTR30-730-M20-SC8`. Source: MISUMI FA catalog 2019 US, pp.276 and 277.
