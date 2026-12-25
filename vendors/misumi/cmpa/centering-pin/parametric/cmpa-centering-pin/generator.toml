@@ -1,6 +1,6 @@
 format = "solidcraft-generator/2"
 id = "cmpa-centering-pin"
-name = "MISUMI flanged centering pins"
+name = "MISUMI plate centering pins"
 license = "CC0-1.0"
 model = "cmpa-centering-pin.sc"
 

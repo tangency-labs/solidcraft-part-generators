@@ -1,5 +1,5 @@
 id = "misumi.cmpa.centering-pin"
-name = "MISUMI flanged centering pins (CMPA, BCMPA, SCMPA)"
+name = "MISUMI plate centering pins (CMPA, BCMPA, SCMPA)"
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.55.0"
@@ -11,7 +11,7 @@ check  = "check:check"
 shots  = "shots"
 
 [declares]
-labels   = ["Centering pin", "Flanged centering pin", "Flanged pin", "CMPA", "BCMPA", "SCMPA"]
+labels   = ["Centering pin", "Plate centering pin", "Flanged pin", "CMPA", "BCMPA", "SCMPA"]
 keywords = ["centering pin", "flanged pin", "locating pin", "center alignment", "fixture"]
 vendor   = "MISUMI"
 

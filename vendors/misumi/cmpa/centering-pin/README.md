@@ -1,4 +1,4 @@
-# MISUMI flanged centering pins
+# MISUMI plate centering pins
 
 `misumi.cmpa.centering-pin` 0.1.0, from the MISUMI FA catalog 2019 US, p.1634 (lower half). Every data row in `data/` cites it. Not made,
 endorsed or checked by MISUMI.

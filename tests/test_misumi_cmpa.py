@@ -1,4 +1,4 @@
-"""MISUMI flanged centering pins: the printed values, the check, the recipe rows and the two code readers."""
+"""MISUMI plate centering pins: the printed values, the check, the recipe rows and the two code readers."""
 import csv
 import json
 import math

@@ -1,4 +1,4 @@
-// MISUMI flanged centering pins (CMPA, BCMPA, SCMPA): 2019 US catalog p.1634, one row per printed C and NTP thread.
+// MISUMI plate centering pins (CMPA, BCMPA, SCMPA): 2019 US catalog p.1634, one row per printed C and NTP thread.
 fn digits(text) {
     if text == "" { return false; }
     for c in text.split("") { if c != "" && !("0123456789".contains(c)) { return false; } }
@@ -152,7 +152,7 @@ fn resolve(fields) {
         if total <= bore { bore = total + 1.0; }          // the thread is as long as the pin: the bore runs out of the shank end
     }
     let number = whole(typ, order);
-    let desc = "MISUMI " + number + " flanged centering pin, 2019 US catalog p.1634.";
+    let desc = "MISUMI " + number + " plate centering pin, 2019 US catalog p.1634.";
     desc += " All sizes are drawn at their nominal values.";
     desc += " The relief groove under the head and the center holes have no printed size and are not drawn.";
     if tap != "none" { desc += " The tap drill of the thread is a chosen value."; }

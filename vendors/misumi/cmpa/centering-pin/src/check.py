@@ -1,4 +1,4 @@
-"""Spec check of an inserted flanged centering pin against MISUMI 2019 US p.1634, read from data/ (never the design's tables).
+"""Spec check of an inserted plate centering pin against MISUMI 2019 US p.1634, read from data/ (never the design's tables).
 
 The pin lies along X as the page draws it: the shank to the left (-X), the head to the right with its outer face at x = 0. Each printed
 letter is measured on the feature its lines end at:

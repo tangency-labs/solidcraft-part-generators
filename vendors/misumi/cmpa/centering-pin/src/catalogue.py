@@ -1,4 +1,4 @@
-"""MISUMI flanged centering pins (CMPA, BCMPA, SCMPA): ordering-code parser and catalog dimensions.
+"""MISUMI plate centering pins (CMPA, BCMPA, SCMPA): ordering-code parser and catalog dimensions.
 
 Source (every number is in data/*.csv, each row citing sources.toml): S1, MISUMI FA catalog 2019 US, p.1634, lower half.
 Code: <type>-D<D>-P<P>-L<L>-B<B>, with -NTP for the tap in the head. Public catalog page only; no MISUMI CAD.
@@ -146,7 +146,7 @@ def _pin(typ, read):
 
 def parse(code: str, **opts) -> Pin:
     if opts:
-        raise ValueError("MISUMI flanged centering pins have no order options")
+        raise ValueError("MISUMI plate centering pins have no order options")
     text = code.strip()
     if not (m := CODE.match(text)):
         raise NotPrinted(unprinted(text.upper()))
