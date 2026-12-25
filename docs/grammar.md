@@ -942,6 +942,20 @@ GEH series and the sealed versions.
 Refused: every designation the table does not print; the refusal lists what is printed in that size. Printed designations that are
 not made are refused with their page and the reason. Clearance, tolerance, grease and heat treatment suffixes (C3, P6, MT33, S1
 ...) do not change the drawn shape and are refused: the tables print the designation without them.
+## skf.acbb.ball-bearing
+
+`{series}{bore}[-{suffix}]`, SKF's designation with or without its blanks, for example `7205BEP`, `7205BECBP`, `7205BE-2RZP`,
+`7324BCBM`. Source: SKF catalog "Rolling bearings" (2018), product table 3.1.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | 72, 73 | series 72 pp.406-423; series 73 pp.406-423 |
+| bore | the size number as printed, only the sizes of the table | the product table |
+| suffix | BEP, BECBP, BE2RZP, ACCBM, BECBM, BEY, BECBPH, BECBY, BEGAPH, BEM, DECBM, BM, BCBM, only where the table prints it for that size | the product table |
+
+Refused: every designation the table does not print; the refusal lists what is printed in that size. Clearance, tolerance, grease
+and heat treatment suffixes (C3, P6, MT33, S1 ...) do not change the drawn shape and are refused: the tables print the designation
+without them.
 
 ## misumi.sbpp.set-screw
 
