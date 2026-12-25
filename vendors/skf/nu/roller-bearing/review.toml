@@ -3,7 +3,7 @@ reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-25"
 commit = "ddd15334f0b4c168f44ae9cd434a5efa6261b5d4"
-sources_hash = "sha256:8ce6521f8d5abc0a77b528c4b93d8410ceea2e8e690db1d5713d7ecce8cd769c"
+sources_hash = "sha256:d90c912cbcaa102ba381089f6766a18bdb63e456d672555928c783d7d8af224c"
 method = "Read the cited PDF (sha256 equal to sources.toml): the product table page by page from its text layer with a parser of its own that joins the left and the right page by line order (equal line counts on every spread), the drawings and the odd lines from rendered images. Sizes were noted across the whole table before the generator was opened. Then every row of data/ was compared by script, cell by cell, with that reading, every designation looked up in the table, and the recipe, the code reader and src/check.py read against the drawings. Nothing was built, no hole list was made and no test was run: the hole counts are the page's."
 
 [[row]]
