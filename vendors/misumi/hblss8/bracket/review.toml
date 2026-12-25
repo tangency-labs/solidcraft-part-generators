@@ -106,7 +106,13 @@ page = "2749"
 note = "4-Z1 counterbored in the front and 4-Z2 counterbored in the back, all through"
 
 [[holes]]
-codes = 'HBLPL6-(5050|6060)-DC\d+'
+codes = 'HBLPL6-5050-DC20'
+uncounted = "nine holes on the page; the 20 mm center hole cuts into four of the others, and SolidCraft's hole list then leaves it out. The rows that measure it: 'DC center hole, diameter' and 'no other round face'; every other hole has its own rows"
+source = "S1"
+page = "2749"
+
+[[holes]]
+codes = 'HBLPL6-(5050-DC1\d|6060-DC\d+)'
 holes = 9
 source = "S1"
 page = "2749"

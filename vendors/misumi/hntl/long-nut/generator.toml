@@ -51,7 +51,7 @@ part_type = { choices = ["HNTLF6", "SHNTLF6", "HNTLP6", "SHNTLP6", "HNTLS6", "SH
 [guarantee]
 not_guaranteed = [
   "The width of the back between the two slanted flanks is not printed: scaled from the section drawing, 7.8 mm for the HNTL types and 6.0 mm for the HNTAL types (approximate). With it the slope of the flanks is approximate. The drawing is one schematic figure for both sections.",
-  "Tapped holes are through holes at the nominal size M, without a thread helix; the thread pitch is not printed.",
+  "Tapped holes are through holes at the nominal size M, without a thread helix; the thread pitch is not printed. An M6 hole is as wide as the scaled back of the HNTAL types and cuts it from edge to edge.",
   "That two holes must be more than M apart is not printed: codes whose holes would run into each other are refused.",
   "Edges are drawn sharp and modeled sharp.",
   "Not made, because the height of the flange is not printed: HNTK6, HNTLG6, SHNTLG6, HNTK8, HNTLG8 and SHNTLG8.",

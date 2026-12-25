@@ -51,6 +51,11 @@ class LongNut:
     page: str
     source: str
 
+    @property
+    def back_w(self):
+        """Width of the back between the flanks: scaled from the drawing, not printed."""
+        return SCALED[self.section]["bottom_w"]
+
 
 def page_of(typ):
     return f"(2019 US catalog p.{TYPES[typ]['page']})"

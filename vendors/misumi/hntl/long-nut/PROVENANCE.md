@@ -59,7 +59,7 @@ Sources hash: `sha256:9592a7de6843f790d652330ee35afe467f75736d30c95b4bb2ce7da0cd
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - The width of the back between the two slanted flanks is not printed: scaled from the section drawing, 7.8 mm for the HNTL types and 6.0 mm for the HNTAL types (approximate). With it the slope of the flanks is approximate. The drawing is one schematic figure for both sections.
-- Tapped holes are through holes at the nominal size M, without a thread helix; the thread pitch is not printed.
+- Tapped holes are through holes at the nominal size M, without a thread helix; the thread pitch is not printed. An M6 hole is as wide as the scaled back of the HNTAL types and cuts it from edge to edge.
 - That two holes must be more than M apart is not printed: codes whose holes would run into each other are refused.
 - Edges are drawn sharp and modeled sharp.
 - Not made, because the height of the flange is not printed: HNTK6, HNTLG6, SHNTLG6, HNTK8, HNTLG8 and SHNTLG8.

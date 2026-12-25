@@ -58,6 +58,12 @@ def built(code, change=None):
         faces += [{'surface_type': 'cylinder', 'cylinder': {'radius': at(p['diameter']) / 2, 'origin': [base[0] + i * numbers['pitch'], *base[1:]],
                                                             'axis': [0, 0, 1]}} for i in range(count)]
     ys, zs = [p[0] for p in points], [p[1] for p in points]
+    back = max(y for y, z in points if z == 0) - min(y for y, z in points if z == 0)
+    drilled = [f['cylinder'] for f in faces if f['surface_type'] == 'cylinder']
+    if drilled and 2 * drilled[0]['radius'] >= back:       # every hole cuts the back from edge to edge
+        i = next(i for i, f in enumerate(faces) if f['surface_type'] == 'plane' and f['centroid'][2] == 0 and abs(f['plane_normal'][2]) == 1)
+        whole, spots = faces.pop(i), sorted(h['origin'][0] for h in drilled)
+        faces += [{**whole, 'centroid': [(a + b) / 2, 0, 0]} for a, b in zip([0, *spots], [*spots, length])]
     return {'bodies': [{'closed': True, 'bbox': {'min': [0, min(ys), min(zs)], 'max': [length, max(ys), max(zs)]}}]}, faces
 
 

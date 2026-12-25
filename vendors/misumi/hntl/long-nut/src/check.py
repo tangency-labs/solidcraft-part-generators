@@ -44,7 +44,9 @@ def section(rows, faces, part, source):
         rows.true(f"A, neck {side} face", has_face(faces, 1, (middle, sign * a, (part.flange_h + part.plate_t) / 2)), source, f"y = {sign * a:g}")
         rows.true(f"E, {side} shoulder from the neck to the edge", has_face(faces, 2, (middle, sign * (a + b) / 2, part.flange_h)), source, f"z = {part.flange_h:g}")
     backs = [c for n, c in flats(faces) if abs(abs(n[2]) - 1) < 1e-6 and abs(c[2]) < TOL]
-    rows.eq("flat back: faces at z = 0", 1, len(backs), source)
+    # a hole as wide as the back cuts it from edge to edge: M6 in the 6.0 mm back of the HNTAL types
+    pieces = 1 + (len(part.holes) if part.thread >= part.back_w else 0)
+    rows.eq("flat back: faces at z = 0", pieces, len(backs), source)
     sloped = [c for n, c in flats(faces) if abs(n[0]) < 1e-6 and min(abs(n[1]), abs(n[2])) > 1e-3]
     rows.eq("slanted flanks: count", 2, len(sloped), source)
     rows.rows.append((GAP, "width of the back between the flanks", "not printed", "-", "", source, "scaled from the drawing; never checked"))
