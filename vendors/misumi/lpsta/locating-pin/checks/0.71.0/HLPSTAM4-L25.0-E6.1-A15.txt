@@ -1,0 +1,28 @@
+== HLPSTAM4-L25.0-E6.1-A15
+PASS      one closed body                                      spec         1  got          1           [S1 2019 US p.1612]
+PASS      from X                                               spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1612]
+PASS      to X                                                 spec      31.1  got    31.1000  +-0.005  [S1 2019 US p.1612]
+PASS      from Y                                               spec        -2  got    -2.0000  +-0.005  [S1 2019 US p.1612]
+PASS      to Y                                                 spec         2  got     2.0000  +-0.005  [S1 2019 US p.1612]
+PASS      from Z                                               spec        -2  got    -2.0000  +-0.005  [S1 2019 US p.1612]
+PASS      to Z                                                 spec         2  got     2.0000  +-0.005  [S1 2019 US p.1612]
+PASS      circular edges of the outline                        spec         4  got          4           [S1 2019 US p.1612]
+PASS      back end, inner circle of the chamfer: x             spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1612]
+PASS      back end, inner circle of the chamfer: radius        spec         1  got     1.0000  +-0.005  [S1 2019 US p.1612]
+PASS      back end, outer circle of the chamfer: x             spec         1  got     1.0000  +-0.005  [S1 2019 US p.1612]
+PASS      back end, outer circle of the chamfer: radius        spec         2  got     2.0000  +-0.005  [S1 2019 US p.1612]
+PASS      start of the tip: x                                  spec        25  got    25.0000  +-0.005  [S1 2019 US p.1612]
+PASS      start of the tip: radius                             spec         2  got     2.0000  +-0.005  [S1 2019 US p.1612]
+PASS      end of the tip: x                                    spec      31.1  got    31.1000  +-0.005  [S1 2019 US p.1612]
+PASS      end of the tip: radius                               spec    0.3655  got     0.3655  +-0.005  [S1 2019 US p.1612]
+PASS      L back end to the start of the tip                   spec        25  got    25.0000  +-0.005  [S1 2019 US p.1612]
+PASS      D diameter                                           spec         4  got     4.0000  +-0.005  [S1 2019 US p.1612] nominal; the printed m6 limits lie beside it
+PASS      C chamfer on the back end                            spec         1  got     1.0000  +-0.005  [S1 2019 US p.1612]
+PASS      E start of the tip to its end face                   spec       6.1  got     6.1000  +-0.005  [S1 2019 US p.1612]
+PASS      A angle of the tip to the axis                       spec        15  got    15.0000  +-0.02   [S1 2019 US p.1612] degrees
+PASS      threads                                              spec         0  got          0           [S1 2019 US p.1612]
+PASS      volume from the printed letters                      spec       340  got   339.9980  +-0.00679996 [S1 2019 US p.1612] mm3; a bore with its measured radius
+GAP       center holes                                         spec not checked  got          -           [S1 2019 US p.1612] drawn without a size, not modeled
+GAP       material, surface treatment, hardness and roughness  spec not checked  got          -           [S1 2019 US p.1612] stated on the page, not geometry
+PASS      number of holes, counted on the page                 spec         0  got          0           [S1 p.1612, 1613] the page shows 2, 2 of them not modeled: a conical center hole in the back end and one in the tip, drawn without a size; not modeled: both center holes
+24/24 passed, 2 declared gaps (GAP rows: shown, not counted)

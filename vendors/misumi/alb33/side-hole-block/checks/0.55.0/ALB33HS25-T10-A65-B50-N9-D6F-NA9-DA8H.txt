@@ -1,0 +1,46 @@
+== ALB33HS25-T10-A65-B50-N9-D6F-NA9-DA8H
+PASS      closed bodies                                                      spec      Main  got       Main           [S1 2019 US p.1895]
+PASS      W, across the block                                                spec        25  got    25.0000  +-0.002  [S1 2019 US p.1895]
+PASS      T, thickness of the upright leg                                    spec        10  got    10.0000  +-0.002  [S1 2019 US p.1895]
+PASS      A, bottom to the top of the upright leg                            spec        65  got    65.0000  +-0.002  [S1 2019 US p.1895]
+PASS      B, toe to the outer face of the upright leg                        spec        50  got    50.0000  +-0.002  [S1 2019 US p.1895]
+PASS      20.0, height of the base                                           spec        20  got    20.0000  +-0.002  [S1 2019 US p.1895]
+PASS      flat faces that look to -X, X                                      spec 0.000, 40.000  got 0.000, 40.000           [S1 2019 US p.1895]
+PASS      flat faces that look to +X, X                                      spec    50.000  got     50.000           [S1 2019 US p.1895]
+PASS      flat faces that look to -Y, Y                                      spec   -12.500  got    -12.500           [S1 2019 US p.1895]
+PASS      flat faces that look to +Y, Y                                      spec    12.500  got     12.500           [S1 2019 US p.1895]
+PASS      flat faces that look to -Z, Z                                      spec     0.000  got      0.000           [S1 2019 US p.1895]
+PASS      flat faces that look to +Z, Z                                      spec 20.000, 65.000  got 20.000, 65.000           [S1 2019 US p.1895]
+PASS      slanted flat faces                                                 spec         1  got          1           [S1 2019 US p.1895]
+PASS      1.5 x 45 degrees at the outer lower corner                         spec     34.29  got    34.2947  +-0.002  [S1 2019 US p.1895] distance of the slanted face from the origin
+PASS      bores                                                              spec         6  got          6           [S1 2019 US p.1895] one at every printed place, no other round wall
+PASS      base: dowel hole 10 from the toe: X of its axis                    spec        10  got    10.0000  +-0.002  [S1 2019 US p.1895]
+PASS      base: dowel hole 10 from the toe: Z of its axis                    spec        10  got    10.0000  +-0.002  [S1 2019 US p.1895]
+PASS      base: dowel hole 10 from the toe: diameter                         spec     6.016  got     6.0160  +-0.006  [S1 2019 US p.1895] printed limits 6.01 to 6.022 mm
+PASS      base: dowel hole 10 from the toe: ends of the bore, Y              spec -12.500, 12.500  got -12.500, 12.500           [S1 2019 US p.1895] open at both ends
+PASS      base: selection hole 25 from the toe: X of its axis                spec        25  got    25.0000  +-0.002  [S1 2019 US p.1895]
+PASS      base: selection hole 25 from the toe: Z of its axis                spec        10  got    10.0000  +-0.002  [S1 2019 US p.1895]
+PASS      base: selection hole 25 from the toe: diameter                     spec         9  got     9.0000  +-0.002  [S1 2019 US p.1895] printed diameter
+PASS      base: selection hole 25 from the toe: ends of the bore, Y          spec -12.500, 12.500  got -12.500, 12.500           [S1 2019 US p.1895] open at both ends
+PASS      base: dowel hole 40 from the toe: X of its axis                    spec        40  got    40.0000  +-0.002  [S1 2019 US p.1895]
+PASS      base: dowel hole 40 from the toe: Z of its axis                    spec        10  got    10.0000  +-0.002  [S1 2019 US p.1895]
+PASS      base: dowel hole 40 from the toe: diameter                         spec     6.016  got     6.0160  +-0.006  [S1 2019 US p.1895] printed limits 6.01 to 6.022 mm
+PASS      base: dowel hole 40 from the toe: ends of the bore, Y              spec -12.500, 12.500  got -12.500, 12.500           [S1 2019 US p.1895] open at both ends
+PASS      upright leg: dowel hole 40 below the top: Y of its axis            spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1895]
+PASS      upright leg: dowel hole 40 below the top: Z of its axis            spec        25  got    25.0000  +-0.002  [S1 2019 US p.1895]
+PASS      upright leg: dowel hole 40 below the top: diameter                 spec     8.005  got     8.0045  +-0.0045 [S1 2019 US p.1895] printed limits 8 to 8.009 mm
+PASS      upright leg: dowel hole 40 below the top: ends of the bore, X      spec 40.000, 50.000  got 40.000, 50.000           [S1 2019 US p.1895] open at both ends
+PASS      upright leg: selection hole 25 below the top: Y of its axis        spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1895]
+PASS      upright leg: selection hole 25 below the top: Z of its axis        spec        40  got    40.0000  +-0.002  [S1 2019 US p.1895]
+PASS      upright leg: selection hole 25 below the top: diameter             spec         9  got     9.0000  +-0.002  [S1 2019 US p.1895] printed diameter
+PASS      upright leg: selection hole 25 below the top: ends of the bore, X  spec 40.000, 50.000  got 40.000, 50.000           [S1 2019 US p.1895] open at both ends
+PASS      upright leg: dowel hole 10 below the top: Y of its axis            spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1895]
+PASS      upright leg: dowel hole 10 below the top: Z of its axis            spec        55  got    55.0000  +-0.002  [S1 2019 US p.1895]
+PASS      upright leg: dowel hole 10 below the top: diameter                 spec     8.005  got     8.0045  +-0.0045 [S1 2019 US p.1895] printed limits 8 to 8.009 mm
+PASS      upright leg: dowel hole 10 below the top: ends of the bore, X      spec 40.000, 50.000  got 40.000, 50.000           [S1 2019 US p.1895] open at both ends
+PASS      threads                                                            spec         0  got          0           [S1 2019 US p.1895]
+PASS      volume                                                             spec 3.157e+04  got 31567.5637  +-3.15676 [S1 2019 US p.1895] the printed outline less the bores as measured
+GAP       inner corner radius                                                spec not drawn  got          -           [S1 2019 US p.1895] printed R 0.50 max., drawn sharp; never checked
+GAP       surface roughness                                                  spec not drawn  got          -           [S1 2019 US p.1895] not geometry; never checked
+GAP       number of holes, counted on the page                               spec         6  got          -           [S1 p.1895] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+41/41 passed, 3 declared gaps (GAP rows: shown, not counted)

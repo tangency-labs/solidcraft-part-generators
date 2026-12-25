@@ -1,0 +1,14 @@
+JPHU7-10.00	JPHU7-10.00: No. 7 is not listed; listed: 3, 4, 5, 6, 8 (2019 US catalog p.1639)
+JPHU3-5.99	JPHU3-5.99: L 5.99 is not offered for No. 3: 6.00 to 15.00 in 0.01 mm steps (2019 US catalog p.1639)
+JPHU3-15.01	JPHU3-15.01: L 15.01 is not offered for No. 3: 6.00 to 15.00 in 0.01 mm steps (2019 US catalog p.1639)
+JPHU3-10.005	JPHU3-10.005: L 10.005 is not offered for No. 3: 6.00 to 15.00 in 0.01 mm steps (2019 US catalog p.1639)
+JPHUZ5-10.00-14	JPHUZ5-10.00-14: D 14 is not offered for No. 5: 15 to 20 in 1 mm steps (2019 US catalog p.1639)
+JPHUZ5-10.00-21	JPHUZ5-10.00-21: D 21 is not offered for No. 5: 15 to 20 in 1 mm steps (2019 US catalog p.1639)
+JPHUZ5-10.00-17.5	JPHUZ5-10.00-17.5: D 17.5 is not offered for No. 5: 15 to 20 in 1 mm steps (2019 US catalog p.1639)
+JPHU3-10.00-12	JPHU3-10.00-12: not written as the catalog prints it, such as JPHU3-10.00 or, with D, JPHUZ5-10.00-20 (2019 US catalog p.1639)
+JPHUZ5-10.00	JPHUZ5-10.00: not written as the catalog prints it, such as JPHU3-10.00 or, with D, JPHUZ5-10.00-20 (2019 US catalog p.1639)
+JPHU3	JPHU3: not written as the catalog prints it, such as JPHU3-10.00 or, with D, JPHUZ5-10.00-20 (2019 US catalog p.1639)
+JPHUZ310-12	JPHUZ310-12: did you mean JPHUZ3-10-12?
+JPHUZ5-10.0020	JPHUZ5-10.0020: did you mean JPHUZ5-10.00-20?
+JPHU3-1O.00	JPHU3-1O.00: not written as the catalog prints it, such as JPHU3-10.00 or, with D, JPHUZ5-10.00-20 (2019 US catalog p.1639)
+JPHU3-L10.00	JPHU3-L10.00: not written as the catalog prints it, such as JPHU3-10.00 or, with D, JPHUZ5-10.00-20 (2019 US catalog p.1639)

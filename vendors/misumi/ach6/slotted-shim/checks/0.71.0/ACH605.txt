@@ -1,0 +1,25 @@
+== ACH605
+PASS      closed bodies                                                spec      Main  got       Main           [S1 2019 US p.1899]
+PASS      flat faces that look to -X, X                                spec 0.000, 25.300, 95.300  got 0.000, 25.300, 95.300           [S1 2019 US p.1899]
+PASS      flat faces that look to +X, X                                spec 14.700, 84.700, 110.000  got 14.700, 84.700, 110.000           [S1 2019 US p.1899]
+PASS      flat faces that look to -Y, Y                                spec     0.000  got      0.000           [S1 2019 US p.1899]
+PASS      flat faces that look to +Y, Y                                spec   110.000  got    110.000           [S1 2019 US p.1899]
+PASS      flat faces that look to -Z, Z                                spec     0.000  got      0.000           [S1 2019 US p.1899]
+PASS      flat faces that look to +Z, Z                                spec     0.500  got      0.500           [S1 2019 US p.1899]
+PASS      slanted flat faces                                           spec         0  got          0           [S1 2019 US p.1899]
+PASS      A, thickness                                                 spec       0.5  got     0.5000  +-0.002  [S1 2019 US p.1899] printed tolerance 0.03 mm either way
+PASS      110.0, left edge to right edge                               spec       110  got   110.0000  +-0.002  [S1 2019 US p.1899]
+PASS      110.0, lower edge to the open edge                           spec       110  got   110.0000  +-0.002  [S1 2019 US p.1899]
+PASS      round faces                                                  spec         2  got          2           [S1 2019 US p.1899] the end of each slot
+PASS      left slot: 10.6, width                                       spec      10.6  got    10.6000  +-0.002  [S1 2019 US p.1899]
+PASS      left slot: radius of the round end                           spec       5.3  got     5.3000  +-0.002  [S1 2019 US p.1899] half the width
+PASS      left slot: 20.0, lower edge to the center of the round end   spec        20  got    20.0000  +-0.002  [S1 2019 US p.1899]
+PASS      right slot: 10.6, width                                      spec      10.6  got    10.6000  +-0.002  [S1 2019 US p.1899]
+PASS      right slot: radius of the round end                          spec       5.3  got     5.3000  +-0.002  [S1 2019 US p.1899] half the width
+PASS      right slot: 20.0, lower edge to the center of the round end  spec        20  got    20.0000  +-0.002  [S1 2019 US p.1899]
+PASS      20.0, left edge to the left slot                             spec        20  got    20.0000  +-0.002  [S1 2019 US p.1899]
+PASS      70.0, left slot to right slot                                spec        70  got    70.0000  +-0.002  [S1 2019 US p.1899]
+PASS      volume                                                       spec      5052  got  5051.8763  +-0.505188 [S1 2019 US p.1899] the printed outline times A
+GAP       edge breaks and coating thickness                            spec not drawn  got          -           [S1 2019 US p.1899] not on the page; never checked
+PASS      number of holes, counted on the page                         spec         0  got          0           [S1 p.1899] two slots that are open at the upper edge, no round hole; each round end is exactly half a circle, so it is no hole
+22/22 passed, 1 declared gap (GAP rows: shown, not counted)

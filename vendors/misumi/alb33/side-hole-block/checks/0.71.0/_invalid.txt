@@ -1,0 +1,21 @@
+ALB33HS30-T15-A100-B100-M8-D8F-MA8-DA8F	ALB33HS30-T15-A100-B100-M8-D8F-MA8-DA8F: W 30 mm is not printed (2019 US catalog p.1895); printed: 20, 25
+ALB33HS25-T9-A100-B100-M8-D8F-MA8-DA8F	ALB33HS25-T9-A100-B100-M8-D8F-MA8-DA8F: T 9 mm is outside the printed range 10 to 20 mm (2019 US catalog p.1895)
+ALB33HS25-T21-A100-B100-M8-D8F-MA8-DA8F	ALB33HS25-T21-A100-B100-M8-D8F-MA8-DA8F: T 21 mm is outside the printed range 10 to 20 mm (2019 US catalog p.1895)
+ALB33HS25-T15-A64-B100-M8-D8F-MA8-DA8F	ALB33HS25-T15-A64-B100-M8-D8F-MA8-DA8F: A 64 mm is outside the printed range 65 to 120 mm (2019 US catalog p.1895)
+ALB33HS25-T15-A100-B49-M8-D8F-MA8-DA8F	ALB33HS25-T15-A100-B49-M8-D8F-MA8-DA8F: B 49 mm is outside the printed range 50 to 120 mm (2019 US catalog p.1895)
+ALB33VS25-T15-A100-B50-M8-D8F-MA8-DA8F	ALB33VS25-T15-A100-B50-M8-D8F-MA8-DA8F: B 50 mm is printed, but the last hole of the base would lie under the upright leg and the page prints no depth for it (2019 US catalog p.1896)
+ALB33VS25-T15-A100-B64-M8-D8F-MA8-DA8F	ALB33VS25-T15-A100-B64-M8-D8F-MA8-DA8F: B 64 mm is outside the printed range 65 to 120 mm (2019 US catalog p.1896)
+ALB44HS25-T15-A79-B100-M8-D8F-MA8-DA8F	ALB44HS25-T15-A79-B100-M8-D8F-MA8-DA8F: A 79 mm is outside the printed range 80 to 120 mm (2019 US catalog p.1897)
+ALB44HS25-T15-A100-B121-M8-D8F-MA8-DA8F	ALB44HS25-T15-A100-B121-M8-D8F-MA8-DA8F: B 121 mm is outside the printed range 65 to 120 mm (2019 US catalog p.1897)
+SALB44VS25-T17-A80-B65-M10-D8F-MA8-DA8F	SALB44VS25-T17-A80-B65-M10-D8F-MA8-DA8F: B 65 mm is printed, but the last hole of the base would lie under the upright leg and the page prints no depth for it (2019 US catalog p.1898)
+ALB44VS25-T15-A100-B84-N9-D8F-MA8-DA8F	ALB44VS25-T15-A100-B84-N9-D8F-MA8-DA8F: with N9 the page offers B 85 to 120 mm (2019 US catalog p.1898)
+ALB44VS25-T15-A100-B79-M8-D8F-MA8-DA8F	ALB44VS25-T15-A100-B79-M8-D8F-MA8-DA8F: B 79 mm is outside the printed range 80 to 120 mm (2019 US catalog p.1898)
+ALB33HS25-T15-A100-B100-M6-D8F-MA8-DA8F	ALB33HS25-T15-A100-B100-M6-D8F-MA8-DA8F: M6 is not a printed hole of the base (2019 US catalog p.1895); printed: N9, N11, M8, M10
+ALB33HS25-T15-A100-B100-MA8-D8F-M8-DA8F	ALB33HS25-T15-A100-B100-MA8-D8F-M8-DA8F: MA8 is not a printed hole of the base (2019 US catalog p.1895); printed: N9, N11, M8, M10
+ALB33HS25-T15-A100-B100-M8-D10F-MA8-DA8F	ALB33HS25-T15-A100-B100-M8-D10F-MA8-DA8F: D10F is not a printed dowel hole of the base (2019 US catalog p.1895); printed: D6F, D6H, D8F, D8H
+ALB33HS25-T15-A100-B100-M8-D8F-M8-DA8F	ALB33HS25-T15-A100-B100-M8-D8F-M8-DA8F: M8 is not a printed hole of the upright leg (2019 US catalog p.1895); printed: NA9, NA11, MA8, MA10
+ALB33HS25-T15-A100-B100-M8-D8F-MA8-D8F	ALB33HS25-T15-A100-B100-M8-D8F-MA8-D8F: D8F is not a printed dowel hole of the upright leg (2019 US catalog p.1895); printed: DA6F, DA6H, DA8F, DA8H
+ALB33HS25-T15-A100-B100-M8-D8F	`ALB33HS25-T15-A100-B100-M8-D8F` is not a MISUMI ALB33 and ALB44 L block ordering code
+ALB33HS25-A100-T15-B100-M8-D8F-MA8-DA8F	`ALB33HS25-A100-T15-B100-M8-D8F-MA8-DA8F` is not a MISUMI ALB33 and ALB44 L block ordering code
+ALB33HS25-T1O-A100-B100-M8-D8F-MA8-DA8F	`ALB33HS25-T1O-A100-B100-M8-D8F-MA8-DA8F` is not a MISUMI ALB33 and ALB44 L block ordering code
+ALB34HS25-T15-A100-B100-M8-D8F-MA8-DA8F	`ALB34HS25-T15-A100-B100-M8-D8F-MA8-DA8F` is not a MISUMI ALB33HS and ALB44HS configurable L blocks ordering code
