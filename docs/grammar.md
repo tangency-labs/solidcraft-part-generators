@@ -918,6 +918,21 @@ Refused as not modeled, with the page: GE .. ES above d 40, ES-2RS, ES-2LS, ESL 
 Refused: any size the catalog does not print for that suffix (the refusal names the printed list), including `GE5C`, the heavy-duty
 GEH series and the sealed versions.
 
+## skf.nu.roller-bearing
+
+`NU{series}{bore}[-{suffix}]`, SKF's designation with or without its blanks, for example `NU205ECP`, `NU310ECML`, `NU248MA`,
+`NU205ECPHA`. Source: SKF catalog "Rolling bearings" (2018), product table 6.1.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | NU 2, NU 3 | series NU 2 pp.516-545; series NU 3 pp.516-543 |
+| bore | the size number as printed, only the sizes of the table | the product table |
+| suffix | ECP, ECPHA, ECML, ECJ, ECPH, ECM, M, MA, ECMA, only where the table prints it for that size | the product table |
+
+Refused: every designation the table does not print; the refusal lists what is printed in that size. Printed designations that are
+not made are refused with their page and the reason. Clearance, tolerance, grease and heat treatment suffixes (C3, P6, S1 ...) do
+not change the drawn shape and are refused: the tables print the designation without them.
+
 ## misumi.sbpp.set-screw
 
 `{type}{M}-{L}` for a screw, `{type}{M}` for a crush pad, for example `SBPP10-50`, `CBPP3-10` or `SEPN5`. Source: MISUMI FA catalog

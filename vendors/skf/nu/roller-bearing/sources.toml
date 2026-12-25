@@ -1,0 +1,82 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = scaled from the drawing; approximate = appearance, not printed by SKF.
+
+[meta]
+clean_room = "Clean-room: only SKF's public catalog Rolling bearings (text, printed product tables and dimension drawings). No SKF CAD, logos or photos were used and nothing was compared against SKF CAD."
+
+[[source]]
+id = "S1"
+sha256 = "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2"
+catalogue = "SKF catalogue: Rolling bearings, PUB BU/P1 17000/1 EN, October 2018 (copyright SKF Group 2018), product table 6.1"
+url = "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf"
+pages = "printed pp.516-545 (the PDF page is the printed page plus 2) and p.37"
+
+[[dimension]]
+id = 1
+item = "Principal dimensions d, D and B (mm) and the designation of all 69 data rows, for example NU 202 ECP 15 x 35 x 11, NU 319 ECP 95 x 200 x 45, NU 264 ECM 320 x 580 x 92"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "516-544, left-hand pages (d, D, B, Designation)"
+status = "labelled"
+note = "data/bearings.csv, columns designation, d, D, B; the page of every row is in column page."
+
+[[dimension]]
+id = 2
+item = "Ring sizes D1, F, r1,2, r3,4, s (mm) of the same rows"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "517-545, right-hand pages (Dimensions)"
+status = "labelled"
+note = "data/bearings.csv, columns D1, F, r12, r34, s; the page of every row is in column dim_page. An empty cell is a dash in the table."
+
+[[dimension]]
+id = 3
+item = "Where the letters stand: d: both rims of the bore of the inner ring, where the corners r3,4 begin; D: both rims of the outside of the outer ring, where the corners r1,2 begin; B: the two faces of the rings; F: the outside of the inner ring, which has no flange; D1: at its two flanges; r1,2: both ends of the outside of the outer ring; r3,4: both ends of the bore of the inner ring; s: how far one ring may shift; stored, not modeled"
+value = ""
+source = ["S1"]
+source_text = "dimension drawing"
+page = "516, drawing above the table (repeated on every spread)"
+status = "published"
+note = "Read from the ends of the extension lines."
+
+[[dimension]]
+id = 4
+item = "r is the smallest chamfer dimension, along the face and along the axis"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "37, Chamfer dimensions"
+status = "published"
+note = "Drawn as a 45 degree chamfer of exactly this size."
+
+[[dimension]]
+id = 5
+item = "Alternative standard cages: the suffix of the standard cage is replaced, NU ECP becomes NU ECML"
+value = ""
+source = ["S1"]
+source_text = "note 1 below the table"
+page = "516-544, column Designations and note 1"
+status = "published"
+note = "data/bearings.csv, columns also and also_designations."
+
+[[dimension]]
+id = 6
+item = "190 designations of the same tables that are read only to be refused"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "516-546"
+status = "published"
+note = "data/not_made.csv, with the page and the reason of each."
+
+[[dimension]]
+id = 7
+item = "Appearance: the ring that stands for the rollers and the cage stands back a tenth of B from each face"
+value = ""
+source = []
+source_text = "chosen"
+page = "516"
+status = "approximate"
+note = "data/appearance.csv gap_rollers; never checked."
