@@ -1611,3 +1611,14 @@ extrusion number; two set codes in one part number.
 | SET | the set screws come with the stand | alteration table |
 
 HFTANK6, HFTANK8, HFTANM6 and HFTANM8 without a printed extrusion number are refused.
+
+## misumi.lcsa.post-holder
+
+`{type}-{D}`, for example `LCSA6-10`. Source: MISUMI FA catalog 2019 US, p.2914.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | LCSA5, LCSA6: post across the extrusion; LCSBN5, LCSBN6: post along it | part tables |
+| D | 6, 8 or 10 on No. 5; 8, 10 or 12 on No. 6 | part tables |
+
+LCSB5 and LCSB6 are refused with the present name, LCSBN5 and LCSBN6.
