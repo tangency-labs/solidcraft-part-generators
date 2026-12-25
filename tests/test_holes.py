@@ -14,6 +14,7 @@ ENTRY = '[[holes]]\ncodes = "AB[12](-SET)?"\nholes = 4\nsource = "S1"\npage = "1
 LIMITS = {"since": 13, "uncounted": 7, "list_splits": 17}
 # holes left out on purpose, summed over each generator's entries: raising one is a change to this table
 NOT_MODELED_AT_MOST = {
+    "hiwin.fsi.ball-screw": 1,              # the oil hole of 14-2.54T3
     "hiwin.ofsw.ball-screw": 1,             # the oil hole of six models, which its scaled place would move out of the flange
     "hiwin.ag.guideway": 42,
     "hiwin.cg.guideway": 88,
