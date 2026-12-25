@@ -2,14 +2,14 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
-sources_hash = "sha256:96f67778003ca39797b411d30d545b33afe4cd9d23f790461b8ce4fba1daa84b"
-method = "Pages 1548 and 1549 rendered large and every printed letter written down with the feature its extension lines end at, and the holes counted, before the generator was opened. Every size of the four tables compared by script with that reading, the types and dashes by eye with the page and its text; letters followed by eye through the code reader into the recipe. Not checked: nothing was built or run, so no solid, no hole list, no code reader and no spec check was seen working. Later pass: rows 1, 9 and 11 read again on the pages after the generator was corrected. Nothing was built, run or measured in SolidCraft in this pass."
+commit = "77869bae2073e4112994deb40a0223a7fa97c821"
+sources_hash = "sha256:cfcc438bbf511273120b3f772e257fb86f198571db2d1b275caa002096dc8e7d"
+method = "Pages 1548 and 1549 rendered large and every printed letter written down with the feature its extension lines end at, and the holes counted, before the generator was opened. Every size of the four tables compared by script with that reading, the types and dashes by eye with the page and its text; letters followed by eye through the code reader into the recipe. Not checked: nothing was built or run, so no solid, no hole list, no code reader and no spec check was seen working. Later pass: rows 1, 9 and 11 read again on the pages after the generator was corrected. Nothing was built, run or measured in SolidCraft in this pass. Last pass: the material table of 1548 rendered and read again for row 1 after the plating hardness was corrected; the PDF has the sha256 of sources.toml. Nothing was built or run."
 
 [[row]]
 id = 1
-verdict = "disagree"
-note = "1548: all 15 types, materials, surface treatments and shapes agree; BB is printed for JPN, SJPN and CJPN only. The hardness of GJPN, GFPN and GFPNL is complete now. Still wrong: the page prints Plating Hardness 750 HV min. for the 304 types with hard chrome too, and data/types.csv line 5 (HJPN) and line 11 (HFPN) say plating 750 HV without min. No size depends on it. 1548 prints SKS3 for BFPN, the table on 1549 calls the same number (3) O1 tool steel; the data has SKS3."
+verdict = "corrected"
+note = "1548: all 15 types, materials, surface treatments, hardnesses and shapes agree; BB is printed for JPN, SJPN and CJPN only. Corrected: the page prints Plating Hardness 750 HV min. for material (5), 304 stainless with hard chrome, and data/types.csv says plating 750 HV min. for HJPN and HFPN now, as it does for GJPN, GFPN and GFPNL. No size depends on it. 1548 prints SKS3 for BFPN, the table on 1549 calls the same number (3) O1 tool steel; the data has SKS3."
 
 [[row]]
 id = 2
