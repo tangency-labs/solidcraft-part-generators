@@ -163,7 +163,7 @@ for no data value. It also lists the rows no code of `codes.txt` builds, each wi
 `tools/row-check-allow.toml` with both values, the date and the reason; the entry must be deleted with the fix, or the check fails.
 
 If generated files are stale, run `tools/tables`, `tools/provenance` and `tools/build-index` as needed, then check again.
-The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.71.0.
+The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.72.1.
 Each night `tools/nightly-plan` chooses the generators: those that changed since the last nightly that passed (their own files, or shared
 code their spec check runs), plus the seventh of the others whose turn it is that day. A night that failed, was canceled or did not
 start is made up for by the next one. When `main` has not moved since a pass, the generated-files and held-part jobs are skipped and only
