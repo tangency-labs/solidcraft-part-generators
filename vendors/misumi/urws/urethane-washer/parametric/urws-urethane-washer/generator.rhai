@@ -104,14 +104,24 @@ fn check_configurable(typ, found, number) {
     if !thick.ends_with(".0") && !thick.ends_with(".5") {
         refuse("invalid", start + " mm is not in the printed steps of 0.5 mm " + page(typ));
     }
-    let low = table("types", typ, "t_min");
-    let high = table("types", typ, "t_max");
+    let low = cell("types", typ, "t_min");
+    let high = cell("types", typ, "t_max");
     let value = parse_float(thick);
-    if value < low || value > high {
-        let text = start + " mm is outside the printed range " + low.to_string();
-        text += " to " + high.to_string();
+    if value < parse_float(low) || value > parse_float(high) {
+        let text = start + " mm is outside the printed range " + low;
+        text += " to " + high;
         refuse("invalid", text + " mm for " + typ + " " + page(typ));
     }
+}
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
 }
 fn summary(typ, number) {
     let text = "MISUMI " + number + " urethane washer, " + table("types", typ, "grade");

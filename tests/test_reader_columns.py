@@ -17,7 +17,7 @@ OPTIONAL = {"void_r", "max_len_carbon", "below"}
 # columns of a nut size table that only one form of code reads
 NUT_COLUMNS = {"L_min", "L_max", "H"}
 # readers that call parse_float only on the code's own text and have no cell() helper: excused while they turn no table cell into a number
-CODE_TEXT_ONLY = ("vendors/misumi/hdh/bearing-unit/",)
+CODE_TEXT_ONLY = ("vendors/misumi/hdh/bearing-unit/", "vendors/misumi/piss/pipe/", "vendors/misumi/srbn/disk-spring/", "vendors/misumi/sswa/washer/")
 # columns numbers are read from and the tables they live in, found in the reader by this test (others: params rows, checked separately)
 PAT = [re.compile(r'tnum\(\s*"(\w+)"\s*,\s*\w+\s*,\s*"(\w+)"\s*\)'), re.compile(r'num\(\s*table\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)'),
        re.compile(r'parse_float\(\s*cell\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)'),

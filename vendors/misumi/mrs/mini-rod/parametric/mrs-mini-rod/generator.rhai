@@ -53,24 +53,34 @@ fn check_size(typ, size, number) {
     text += " mm is not offered for " + typ;
     refuse("invalid", text + " " + page(typ) + "; offered: 0.5 to 5.0 mm in steps of 0.1 mm");
 }
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
 fn check_length(typ, size, length, number) {
-    let high = table("sizes", "d" + size, "l_max");
+    let high = cell("sizes", "d" + size, "l_max");
     let value = parse_float(length);
-    if value >= 5.0 && value <= high { return; }
+    if value >= 5.0 && value <= parse_float(high) { return; }
     let text = number + ": L " + length;
-    text += " mm is outside the printed range 5 to " + high.to_string();
+    text += " mm is outside the printed range 5 to " + high;
     text += " mm for D " + size;
     refuse("invalid", text + " mm " + page(typ));
 }
 fn check_point(typ, size, length, point, number) {
     if point == "" { return; }
-    let high = table("sizes", "d" + size, "ac_max");
+    let most = cell("sizes", "d" + size, "ac_max");
     let value = parse_float(point);
-    if value < 0.5 || value > parse_float(high.sub_string(2)) {
+    if value < 0.5 || value > parse_float(most.sub_string(2)) {
         let text = number + ": AC " + point;
         text += " mm is outside the range for D " + size;
         text += " mm " + page(typ);
-        text += ": 0.5 to " + high.sub_string(2);
+        text += ": 0.5 to " + most.sub_string(2);
         refuse("invalid", text + " mm, so that the tip keeps 0.2 mm");
     }
     if value >= parse_float(length) {

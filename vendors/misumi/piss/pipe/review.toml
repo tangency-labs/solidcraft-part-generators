@@ -3,8 +3,8 @@ reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
 commit = "dcc144dadc61b027dbee950036fbffbef1614c2c"
-sources_hash = "sha256:361a910f26a9cc03ce870ab5bbdce9e63abd48d8170bb7d22467770003818f4b"
-method = "Read the catalog page first, rendered large, and wrote down for every letter the feature its extension lines end at and the number of holes; only then opened the generator. A script compared a separate transcription of the printed tables with every row of data/ and with what the Python code reader accepts and refuses (62000 codes; the only differences are the refused PIPS wall of 0.5 mm and the refused MC and WMC). The recipe and the SolidCraft code reader were read line by line. NOT checked: nothing was built, no check, table, lint or test tool was run, the SolidCraft code reader was not executed, and no person has reviewed this."
+sources_hash = "sha256:7b2434422ccf3fd6ca5285f3c815de2fa5a09e3a6b5959909055b3925acefdc7"
+method = "Read the catalog page first, rendered large, and wrote down for every letter the feature its extension lines end at and the number of holes; only then opened the generator. A script compared a separate transcription of the printed tables with every row of data/ and with what the Python code reader accepts and refuses (62000 codes; the only differences are the refused PIPS wall of 0.5 mm and the refused MC and WMC). The recipe and the SolidCraft code reader were read line by line. NOT checked: nothing was built, no check, table, lint or test tool was run, the SolidCraft code reader was not executed, and no person has reviewed this. After the author corrected the reason for refusing tapped ends, another independent reader read p.2497 again and compared row 7 with every file."
 
 [[row]]
 id = 1
@@ -38,8 +38,8 @@ note = "LKC: 100-300 +/-0.05, 301-500 +/-0.10, not applicable above 500. Printed
 
 [[row]]
 id = 7
-verdict = "disagree"
-note = "2497 offers MC and WMC for PISS, PISK and PISN: a thread size for each D and V, the thread length M x 2 dimensioned from the end face, and the example PISS20-8-400-MC. Only the tap drill is not printed, and nothing is said for a pipe shorter than the thread. The note, the README and both refusals say that no thread length for a short pipe is printed and refuse every length for it. That is no reason for a long pipe such as the 400 mm of the printed example. The refusal itself is named; its reason must be corrected, or the tapped ends modeled."
+verdict = "agree"
+note = "2497 prints a thread size for each D and V and the thread length M x 2, but no tap drill, so MC and WMC are refused for that reason. The reason now stands the same in the data, the refusals, the README and the generator (corrected after the first reading, read again on the page)."
 
 [[row]]
 id = 8
