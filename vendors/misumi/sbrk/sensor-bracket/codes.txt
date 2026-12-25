@@ -1,4 +1,4 @@
-# Every bracket and disc of the page, every rod size at both ends of L. MISUMI 2019 US catalog p.2166 and p.2167.
+# Every bracket of the page, the discs without a slit, every rod size at both ends of L. MISUMI 2019 US catalog p.2166 and p.2167.
 SBRK4-8
 SBRK4-12
 DSB10
