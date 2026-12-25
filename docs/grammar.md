@@ -1637,3 +1637,15 @@ Whole numbers get their decimal: `MRS2-60` is read as `MRS2.0-60.0`.
 | t | 1.0, 2.0, 3.0, 4.0, 5.0 | p.2547 size table |
 
 Refused: every other size, with the printed ones named.
+
+## misumi.wsgc.sponge-washer
+
+`{type}{D}-{V}-{T}` or `{type}{T}-D{D}-V{V}`: `WSGPA15-6-5`, `WSGNA3-D12-V6`. Source: MISUMI FA catalog 2019 US, p.2573.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, first form | WSGC, WSGP, WSGB, WSEA, WSGA, WSGF, each also with A for adhesive | p.2573 type table |
+| type, second form | WSGNC, WSGNP, WSGNB, WSEPA, WSGNA, WSGNF, each also with A for adhesive | p.2573 type table |
+| D | 6 to 60, the sizes of the table; second form 10 to 100 in 1 mm steps, from 21 or 41 for T 10 | p.2573 size tables |
+| V | the holes printed for D; second form 0 (no hole) or 5 to 80, at most D - 5 up to D 40 and D - 8 above | p.2573 size tables |
+| T | 3, 5 or 10 as printed for D; second form 3, 5, 8, 10, for WSGNF and WSGNFA 2, 3, 5, 10 | p.2573 size tables |
