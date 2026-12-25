@@ -3,8 +3,8 @@ reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
 date = "2026-12-25"
 commit = "ddd15334f0b4c168f44ae9cd434a5efa6261b5d4"
-sources_hash = "sha256:13f6ddd562bef546a884b207e06de1c6ca84e9d557c336d6f1d37defcd739cca"
-method = "Read the cited PDF (sha256 equal to sources.toml): the product table page by page from its text layer with a parser of its own that joins the left and the right page by line order (equal line counts on every spread), the drawings and the odd lines from rendered images. Sizes were noted across the whole table before the generator was opened. Then every row of data/ was compared by script, cell by cell, with that reading, every designation looked up in the table, and the recipe, the code reader and src/check.py read against the drawings. Nothing was built, no hole list was made and no test was run: the hole counts are the page's."
+sources_hash = "sha256:01df5185b1748802033860263705f89492e566909ee9a61ffb6410a6b13e9dfd"
+method = "Read the cited PDF (sha256 equal to sources.toml): the product table page by page from its text layer with a parser of its own that joins the left and the right page by line order (equal line counts on every spread), the drawings and the odd lines from rendered images. Sizes were noted across the whole table before the generator was opened. Then every row of data/ was compared by script, cell by cell, with that reading, every designation looked up in the table, and the recipe, the code reader and src/check.py read against the drawings. Nothing was built, no hole list was made and no test was run: the hole counts are the page's. After the correction of row 5, its reason was read again against p.304, and every 618 and 619 designation with a slash on pp.260-306 was looked up in data/ once more."
 
 [[row]]
 id = 1
@@ -28,8 +28,8 @@ note = "p.37, Minimum chamfer dimensions: the tables list the smallest radial (r
 
 [[row]]
 id = 5
-verdict = "disagree"
-note = "Two of the three reasons are true. 61808-2RS1: p.268 prints it last under d 15 with D 52, B 7, and p.269 d2 42.1, D2 49.3 and da 42; the other 61808 lines (p.276) stand under d 40 with the same D, B and D2, so the line contradicts its place. 61922 MA: p.293 prints D2 81.5 under d 110 with d1 122, which is impossible; 61922 open has D1 138 there. The third is wrong: data/not_made.csv line 4 (also README.md line 44, generator.toml line 38) says these pages do not print the size of the locating slot of 619/630 N1MA. p.304 prints it in the table beside the drawing: h 25, b 20.5, r0 3, cut at 45 degrees. That small table spells the bearing 619/630 N1MAS, the product table 619/630 N1MA."
+verdict = "agree"
+note = "All three reasons are true. 61808-2RS1: p.268 prints it last under d 15 with D 52, B 7, and p.269 d2 42.1, D2 49.3 and da 42; the other 61808 lines (p.276) stand under d 40 with the same D, B and D2, so the line contradicts its place. 61922 MA: p.293 prints D2 81.5 under d 110 with d1 122, which is impossible; 61922 open has D1 138 there. 619/630 N1MA: p.304 draws the locating slot and prints its size in the table beside the drawing (h 25, b 20.5, r0 3, cut at 45 degrees); the reason now says that the catalog draws the slot and this generator does not model it. That small table spells the bearing 619/630 N1MAS, the product table 619/630 N1MA."
 
 [[row]]
 id = 6
