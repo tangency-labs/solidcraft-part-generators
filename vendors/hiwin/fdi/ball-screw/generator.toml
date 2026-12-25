@@ -1,0 +1,56 @@
+id = "hiwin.fdi.ball-screw"
+name = "HIWIN FDI ball screws, ground double nut with flange and internal ball return"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.57.0"
+preview_code = "R32-10T4-FDI-250-350-0.018"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Ball screw", "FDI ball screw", "FDI"]
+keywords = ["ball screw", "ground ball screw", "double nut", "preloaded ball nut", "flanged ball nut", "linear motion"]
+vendor   = "HIWIN"
+
+[[declares.matches]]
+id         = "nut"
+generator  = "fdi-ball-screw"
+pattern    = '^(?P<start>1?R)(?P<dia>16|20|25|28|32|40|45|50|63|80|100)-(?P<turns>[0-9.]+T[0-9])-FDI$'
+flags      = "i"
+confidence = "exact"
+params     = { start = "{start}", dia = "{dia}", turns = "{turns}" }
+examples          = ["R32-10T4-FDI", "1R32-10T4-FDI"]
+negative_examples = ["R32-10T4-FSI", "2R32-10T4-FDI"]
+
+[[declares.matches]]
+id         = "nut-on-shaft"
+generator  = "fdi-ball-screw"
+pattern    = '^(?P<start>1?R)(?P<dia>16|20|25|28|32|40|45|50|63|80|100)-(?P<turns>[0-9.]+T[0-9])-FDI-(?P<tail>[0-9]+-[0-9]+-0\.0[0-9]+)$'
+flags      = "i"
+confidence = "exact"
+params     = { start = "{start}", dia = "{dia}", turns = "{turns}", tail = "{tail}" }
+examples          = ["R32-10T4-FDI-800-1000-0.018"]
+negative_examples = ["R32-10T4-FDI-1000", "R32-10T4-FDI-800-1000-0.018-M"]
+
+[inputs]
+start = { choices = ["R", "1R"] }
+dia = { choices = ["16", "20", "25", "28", "32", "40", "45", "50", "63", "80", "100"] }
+
+[guarantee]
+not_guaranteed = [
+  "The shaft is a plain cylinder at the nominal diameter (appearance, approximate) over the whole total length. Its ends are machined to the customer's drawing; none is printed for FDI on p.72-73, so none is drawn. The thread length is stated on the part and not drawn, and the catalog does not say where along the shaft it lies.",
+  "The bore of the nut is drawn at the nominal diameter of the shaft (appearance, approximate). Screw and nut touch there and do not overlap. Ball groove, balls, ball return and wipers are left out.",
+  "The nut stands in the middle of the shaft: a chosen place, not a catalog dimension. The flange is on the left.",
+  "Longest shafts are those of Table 4.10 for the accuracy grade; longer ones are available upon request and are refused here.",
+  "Where the table prints two nut diameters, the larger one is drawn. The catalog calls the smaller one the minimum nut diameter available and prints no code for it; the smaller value is named in the part description.",
+  "Oil hole: thread by flange thickness is printed; its distance from the flange face and its depth are scaled from the drawing (the smallest result over every printed length of the same view, rounded down to 0.1 mm). Its passage to the balls has no size and is left out.",
+  "1/8PT oil holes (flange 12 mm and thicker) are a plain blind bore of 8.566 mm (approximate); the taper thread is not modeled. M6 oil holes are tapped, their bore is the thread less its printed pitch.",
+  "Behind the fit length the barrel is printed D -0.1/-0.3 and is drawn at D -0.2, the middle. The fit diameter D g6 is drawn at its nominal size.",
+  "The neck behind the flange, the edge chamfers and the recesses at the nut ends are drawn without a size and are left out.",
+  "The two nuts and the spacer between them are one body; the groove between them has no printed size and is left out. L is printed +-1.5 mm and drawn at its nominal value.",
+  "The table prints P.C.D. 20.6 for 25-5T4, which has a nominal diameter of 25; the ball circle is not drawn, so nothing uses it.",
+  "Options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1, C2, Q1), left hand threads and more than one start are refused. Load ratings, preload, mass, material and accuracy are stated or left out and never checked."
+]

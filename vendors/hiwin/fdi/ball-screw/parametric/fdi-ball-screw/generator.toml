@@ -1,0 +1,450 @@
+format = "solidcraft-generator/2"
+id = "fdi-ball-screw"
+name = "HIWIN FDI ball screws"
+license = "CC0-1.0"
+min_solidcraft = "0.57.0"
+model = "fdi-ball-screw.sc"
+
+[parameters]
+start = { type = "choice", values = ["R", "1R"] }
+dia = { type = "choice", values = ["16", "20", "25", "28", "32", "40", "45", "50", "63", "80", "100"] }
+turns = { type = "text", min = 1, max = 24, escape = "[A-Za-z0-9.]" }
+tail = { type = "text", min = 1, max = 80, escape = "[A-Za-z0-9.-]" }
+
+[[template]]    # the nut alone, or -<thread length>-<total length>-<accuracy> after it; the code reader refuses the rest with its reason
+pattern = '{start}{dia}\-{turns}\-FDI[\-{tail}]'
+
+[[template]]    # an option written right after the type, as p.39 writes E2
+pattern = '{start}{dia}\-{turns}\-FDI{tail}'
+
+[rows."16-5T3"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."16-5T4"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."20-5T3"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."20-5T4"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."20-6T3"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."20-6T4"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."25-2.5T5"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."25-5T3"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."25-5T4"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."25-6T3"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."25-6T4"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."25-10T3"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."28-5T5"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."28-10T4"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."32-2.5T6"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."32-5T3"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."32-5T4"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."32-5T6"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."32-5.08T4"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."32-6T3"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."32-6T4"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."32-6T6"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."32-8T3"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."32-8T4"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."32-10T3"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."32-10T4"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."40-5T4"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."40-5T6"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."40-6T4"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."40-6T6"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."40-8T4"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."40-8T6"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."40-10T3"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."40-10T4"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."40-10T5"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."40-12T3"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."40-12T4"]
+source = "S1"
+page = "p.72"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."45-10T4"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."45-12T3"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."45-16T3"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."50-5T4"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."50-5T6"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."50-6T4"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."50-6T6"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."50-8T4"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."50-8T6"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."50-10T3"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."50-10T4"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."50-10T6"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."50-12T3"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."50-12T4"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."63-6T4"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."63-6T6"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."63-8T4"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."63-8T6"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."63-10T4"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."63-10T6"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."63-12T4"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."63-12T6"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."80-10T4"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."80-10T6"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."80-12T4"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."80-12T6"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."80-16T3"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."80-16T4"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."80-20T3"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."80-20T4"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."100-12T4"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."100-12T6"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."100-16T4"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."100-16T6"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
+
+[rows."100-20T4"]
+source = "S1"
+page = "p.73"
+status = "needs_review"
+note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
