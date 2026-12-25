@@ -928,6 +928,16 @@ GEH series and the sealed versions.
 | series | 60, 62, 63 | series 60 pp.260-307; series 62 pp.260-303; series 63 pp.260-301 |
 | bore | the size number as printed (with a slash where SKF prints one, `62/22-2RS1`), only the sizes of the table | the product table |
 | suffix | 2RS1, 2Z, ETN9, M, MA, MB, only where the table prints it for that size | the product table |
+## skf.thin.ball-bearing
+
+`{series}{bore}[-{suffix}]`, SKF's designation with or without its blanks, for example `61804`, `61804-2RS1`, `61902-2Z`,
+`618/500MA`. Source: SKF catalog "Rolling bearings" (2018), product table 1.1.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | 618, 619 | series 618 pp.260-307; series 619 pp.260-307 |
+| bore | the size number as printed (with a slash where SKF prints one, `618/4`), only the sizes of the table | the product table |
+| suffix | 2Z, 2RS1, 2RZ, MA, MB, TN, only where the table prints it for that size | the product table |
 
 Refused: every designation the table does not print; the refusal lists what is printed in that size. Printed designations that are
 not made are refused with their page and the reason. Clearance, tolerance, grease and heat treatment suffixes (C3, P6, MT33, S1
