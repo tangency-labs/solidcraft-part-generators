@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.71.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-24); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.71.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-25); not reviewed by a person.
 
 ## Ordering codes
 
@@ -18,7 +18,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 
 | Id | Document | URL | Pages used |
 |----|----------|-----|-----------|
-| S1 | MISUMI FA catalog 2019 US: Metal Washers, Counterbored | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2316.pdf | 2316-2317 (both pages of the PDF); no edition _002 is published |
+| S1 | MISUMI FA catalog 2019 US: Metal Washers, Counterbored | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2316_001.pdf | 2316-2317 (both pages of the PDF); newest edition: _001 |
 
 6 cited rows (6 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
@@ -40,7 +40,7 @@ Data tables (every row cites a source id and page):
 - `data/types.csv`: 30 rows
 - `data/walls.csv`: 7 rows
 
-Sources hash: `sha256:daed2e40208820af68c69421e0eb37324b8e830777c15b6722f2d540a68b1c67` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:a7158cc5ba3d219b5b7b5d84d38d30d410411c664b358c82ce4db4a475c174ea` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -114,7 +114,7 @@ Sources hash: `sha256:daed2e40208820af68c69421e0eb37324b8e830777c15b6722f2d540a6
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 30.
 
-2. **Independent review:** `review.toml`, by independent second reader on 2026-12-24 (6 rows agree, 0 corrected). Valid for the current sources.
+2. **Independent review:** `review.toml`, by independent second reader on 2026-12-25 (6 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -134,7 +134,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.wz.counterbored-washer",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:daed2e40208820af68c69421e0eb37324b8e830777c15b6722f2d540a68b1c67"
+  "sources_hash": "sha256:a7158cc5ba3d219b5b7b5d84d38d30d410411c664b358c82ce4db4a475c174ea"
 }
 ```
 

@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-22"
-commit = "aa1eac7d129c967ba7cbc042068bec94dbf0939e"
-sources_hash = "sha256:e6f12bddd3c188981e720c0a639530bbeadb6291a8d720f9e8f6d2d2f43a5c36"
-method = "Rendered pages 2429, 2434 and 2346 (three cited PDFs, pinned sha256 match), read every table cell and drawing label as images, and compared all cells of the six files in data/ with them, following merged cells to their ruled edges. No geometry was built."
+date = "2026-12-25"
+commit = "e4abadcb8b0fa2be62c4244ece1a8de754e9cac6"
+sources_hash = "sha256:3141356d16c36016ac38be672ba9f3385c8225a65b3a4f4900c3c10b3f45c895"
+method = "Rendered pages 2429, 2434 and 2346 (three cited PDFs, pinned sha256 match), read every table cell and drawing label as images, and compared all cells of the six files in data/ with them, following merged cells to their ruled edges. No geometry was built. On 2026-12-25 the newest editions 2428_001, 2434_002 and 2346_001 were read by another reader, who had seen sources.toml and this file before: pages 2429, 2434 and 2346 were rendered large and compared cell by cell with data/, and the text of each PDF with that of the first edition; the sha256 of all three match, 2428_002, 2434_003 and 2346_002 and the numbers after them do not exist, no value of an offered part changed, and nothing was built or run."
 
 [[row]]
 id = 1
@@ -19,7 +19,7 @@ note = "p.2429 Available Types table and size notes read dot by dot. The dots an
 [[row]]
 id = 3
 verdict = "agree"
-note = "p.2429: SWCH Carbon Steel or Equivalent with Trivalent Chromate Plating for LBNR and KNTR, 304 Stainless Steel or Equivalent for SLBNR and SKNTR. 1018 belongs to ANN, not modeled."
+note = "p.2429: SWCH Carbon Steel or Equivalent with Trivalent Chromate Plating for LBNR and KNTR, 304 Stainless Steel or Equivalent for SLBNR and SKNTR. The only change of edition _001 is the material of ANN, now [Steel] Steel, not modeled."
 
 [[row]]
 id = 4
@@ -34,7 +34,7 @@ note = "p.2434 type table: PWF Low Carbon Steel Equivalent, Trivalent Chromate, 
 [[row]]
 id = 6
 verdict = "agree"
-note = "p.2346 304H table: the D list of all 19 values of d read by column position, joining the two sub-rows of d 2, 3 and 4, and the nine T values in one merged cell. All match."
+note = "p.2346 304H table: the D list of all 19 values of d read by column position, joining the two sub-rows of d 2, 3 and 4, and the nine T values in one merged cell. All match. The T 0.15 that edition _001 adds stands on p.2347, for the packages and the configurable rings, not for CIMRS."
 
 [[row]]
 id = 7
