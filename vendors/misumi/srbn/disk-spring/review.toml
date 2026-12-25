@@ -27,15 +27,7 @@ verdict = "agree"
 note = "Both types agree, and the note that D 45 and 50 of SRBN are not treated. The page also prints a hardness (SRBN 42-50 HRC, SSRBN 37-46 HRC); not_guaranteed calls it stated, but the generator gives it nowhere."
 
 [[holes]]
-codes = 'SRBN\d.*'
-holes = 1
+codes = 'S?SRBN\d.*'
+uncounted = "the page shows one opening through the middle of the ring; its wall is slanted, and SolidCraft's hole list leaves out a hole without a straight wall. The rows that measure it: 'd lower corner of the inner edge' and 'circular edges, one at each corner of the section'"
 source = "S1"
 page = "2523"
-note = "the open middle of the ring, one opening through the spring with slanted walls"
-
-[[holes]]
-codes = 'SSRBN\d.*'
-holes = 1
-source = "S1"
-page = "2523"
-note = "the open middle of the ring, one opening through the spring with slanted walls"

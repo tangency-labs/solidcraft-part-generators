@@ -99,14 +99,20 @@ def evaluate(part, measurement, edges, faces=(), threads=()):
     L, B, tip = part.length, part.B, part.B / math.sqrt(3)
     body = envelope(rows, measurement, (("X", 0, L), ("Y", -B / 2, B / 2), ("Z", -tip, tip)), src)
     found = flats(faces)
-    rows.eq("flat faces: two ends and six sides", 8, len(found), src)
+    # a tapped hole that does not go through ends in a flat floor, which looks the same way as the end face it starts from
+    floors = [(-1, -high) if low < TOL else (1, low) for _, low, high in part.bores if not (low < TOL and high > L - TOL)]
+    rows.eq("flat faces: two ends, six sides and the floors of the blind holes", 8 + len(floors), len(found), src)
     wanted = [("left end face", (-1, 0, 0), 0), ("right end face", (1, 0, 0), L)]
     wanted += [(f"side at {60 * k} degrees from Y", (0, math.cos(k * math.pi / 3), math.sin(k * math.pi / 3)), B / 2) for k in range(6)]
     place = {}
     for name, normal, distance in wanted:
         same = [d for n, d in found if math.dist(n, normal) < 1e-4]
-        place[name] = same[0] if len(same) == 1 else None
+        inner = [d for side, d in floors if normal[0] == side]
+        place[name] = max(same) if len(same) == 1 + len(inner) else None
         rows.num(name, distance, place[name], TOL, src, "distance from the origin")
+    for side, distance in floors:
+        name = f"floor of the {'left' if side < 0 else 'right'} hole at x = {abs(distance):g}"
+        rows.true(name, any(math.dist(n, (side, 0, 0)) < 1e-4 and abs(d - distance) < .02 for n, d in found), src)
     left, right = place["left end face"], place["right end face"]
     letter(rows, "L end face to end face", L, None if None in (left, right) else left + right, src)
     for k in range(3):

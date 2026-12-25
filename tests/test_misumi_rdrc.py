@@ -93,6 +93,10 @@ def built(code, **change):
         faces.append({'surface_type': 'plane', 'plane_normal': [0, (z1 - z0) / size, (y0 - y1) / size], 'centroid': [length / 2, (y0 + y1) / 2, (z0 + z1) / 2]})
         edges += [{'start': [x, y0, z0], 'mid': [x, (y0 + y1) / 2, (z0 + z1) / 2], 'end': [x, y1, z1]} for x in (0, length)]
     cut, rims, threads = tapped(numbers, off)
+    for t in threads:                                      # the flat floor of a hole that does not go through, looking back at its open end
+        if t['start'] > 0 or t['end'] < length:
+            normal, x = (-1.0, t['end']) if t['start'] <= 0 else (1.0, t['start'])
+            faces.append({'surface_type': 'plane', 'plane_normal': [normal, 0, 0], 'centroid': [x, 0, 0]})
     ys, zs = [y for y, _ in corners], [z for _, z in corners]
     box = {'min': [0, min(ys), min(zs)], 'max': [length, max(ys), max(zs)]}
     return {'bodies': [{'closed': True, 'volume_mm3': area * length - cut, 'bbox': box}]}, edges + rims, faces, threads
@@ -104,6 +108,7 @@ def mirrored(shape):
     total = measurement['bodies'][0]['bbox']['max'][0]
     edges = [{k: [total - p[0], p[1], p[2]] for k, p in edge.items()} for edge in edges]
     threads = [{**t, 'start': total - t['end'], 'end': total - t['start']} for t in threads]
+    faces = [{**f, 'plane_normal': [-f['plane_normal'][0], *f['plane_normal'][1:]], 'centroid': [total - f['centroid'][0], *f['centroid'][1:]]} for f in faces]
     return measurement, edges, faces, threads
 
 
