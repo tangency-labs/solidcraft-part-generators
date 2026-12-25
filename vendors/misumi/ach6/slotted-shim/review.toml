@@ -1,0 +1,34 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "0add1fe893691639ab5cc461dd09644ea955ad79"
+sources_hash = "sha256:77754c5be6d371d9de82fe9ec22a0b96f057d4b698ac91ba9b9938a94c1ca55b"
+method = "Page 1899 was rendered large and every printed size written down with the feature its extension lines end at before the generator was opened; then data/, the code reader and the recipe were read line by line against that list, for the thinnest and the thickest shim. The PDF read is the file named in sources.toml (same sha256). Not checked: nothing was built, measured or previewed, no tool of the repository except the hash and hole-count rules was run, and no person has reviewed it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1899: ACH602 0.25 none, 2 pieces; ACH605 0.50 yellow zinc dichromate, 3; ACH610 1.00 black oxide, 1; ACH620 2.00 none, 1. Same in data/specs.csv, the reader's table and the four configuration rows. The quantities give seven pieces and 5.00 mm. ACH6 (bulk) and ACH6-KIT (kits) are packs and are refused. Nothing the page does not print is accepted."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1899 front view: the upper 110.0 ends at the left and right edges, the 110.0 at the right at the upper and lower edges. The recipe uses them so."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1899 front view: 10.6 ends at both walls of the left slot; the lower 20.0 runs from the left edge to the middle of the left slot, 70.0 from there to the middle of the right slot, so 20.0 is left at the right; the 20.0 at the left runs from the lower edge to the center mark of the round end, not to its deepest point (14.7). Both slots open at the upper edge. The recipe has walls at 14.7, 25.3, 84.7 and 95.3 and end centers at Y 20."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1899 material table: S.A.E. 1010 cold rolled steel."
+
+[[holes]]
+codes = "ACH6(02|05|10|20)"
+holes = 0
+source = "S1"
+page = "1899"
+note = "two slots that are open at the upper edge, no round hole; each round end is exactly half a circle, so it is no hole"
