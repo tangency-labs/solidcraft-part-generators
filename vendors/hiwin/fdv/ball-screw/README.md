@@ -13,6 +13,7 @@ S99TE22-2009, pp.61-63, 39, 15 and 36. Every row in `data/` cites it. Not made, 
 
 Examples: `R32-10B1-FDV`, `R32-10B1-FDV-800-1000-0.018`. `1R` is the same single start screw. Lengths are whole mm. Accuracy is 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023
 (mm per 300 mm, grades C0 to C6). The longest shaft comes from Table 4.10, by diameter and grade.
+For diameters 50 and 55 in the grades C0 to C3, and from 63 up in C0 to C4, the table asks to consult HIWIN.
 
 Refused, with the reason: models that are not in the table, lengths over Table 4.10, a thread shorter than the nut or longer than the shaft, and
 the printed options and note letters D, M, H, L, DIN, E2, R1, C1, C2 and Q1.
