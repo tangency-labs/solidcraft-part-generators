@@ -1,8 +1,8 @@
 key,design,shape,material,surface,mass_g,screw,screw_qty,nut,nut_qty,set_screw,panel_screw,set,source,page,status
-HCBV5,bent,"bent angle, 2 holes",low carbon steel,bright chromate plating,23,CBM5-8,2,HNTT5-5,2,CBM5-8,HCBM5-10,yes,S1,2899,published
-HCBV6,bent,"bent angle, 2 slots",low carbon steel,bright chromate plating,60,CBM6-12,2,HNTT6-6,2,CBM6-12,HCBM5-10,yes,S1,2899,published
-HCBV8,bent,"bent angle, 2 slots",low carbon steel,bright chromate plating,94,CBM6-15,2,HNTT8-6,2,CBM6-15,HCBM5-10,yes,S1,2899,published
-HCBV8-45,bent,"bent angle, 2 slots",low carbon steel,bright chromate plating,94,CBM6-15,2,HNTT8-6,2,CBM6-15,HCBM5-10,yes,S1,2899,published
+HCBV5,bent,"bent angle, 2 holes",low carbon steel,trivalent chromate,23,CBM5-8,2,HNTT5-5,2,CBM5-8,HCBM5-10,yes,S1,2899,published
+HCBV6,bent,"bent angle, 2 slots",low carbon steel,trivalent chromate,60,CBM6-12,2,HNTT6-6,2,CBM6-12,HCBM5-10,yes,S1,2899,published
+HCBV8,bent,"bent angle, 2 slots",low carbon steel,trivalent chromate,94,CBM6-15,2,HNTT8-6,2,CBM6-15,HCBM5-10,yes,S1,2899,published
+HCBV8-45,bent,"bent angle, 2 slots",low carbon steel,trivalent chromate,94,CBM6-15,2,HNTT8-6,2,CBM6-15,HCBM5-10,yes,S1,2899,published
 SHCBV5,bent,"bent angle, 2 holes",304 stainless steel,none printed,18.5,SCBM5-6,2,HNTTSN5-5,2,SCB5-6,SHCBM5-10,yes,S1,2899,published
 SHCBV6,bent,"bent angle, 2 slots",304 stainless steel,none printed,50,SCBM6-10,2,HNTTSN6-6,2,SCB6-10,SHCBM5-10,yes,S1,2899,published
 SHCBV8,bent,"bent angle, 2 slots",304 stainless steel,none printed,85.5,SCBM6-15,2,HNTTSN8-6,2,SCB6-15,SHCBM5-10,yes,S1,2899,published

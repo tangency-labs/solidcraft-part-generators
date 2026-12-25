@@ -17,10 +17,10 @@ pages = "2803 (right page of the PDF), read only for the refusals"
 
 [[source]]
 id = "S3"
-sha256 = "785cf170c1f132f932f25d7e9cd91fb50c7f1f752b609757886d89110297a30c"
+sha256 = "aa9d6afd1d1479627095cf7a25f1822c0c3027f17992739153998c41f5be3d36"
 catalogue = "MISUMI FA catalog 2019 US: Long Nuts, HFS8-45 Series"
-url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2838.pdf"
-pages = "2838 (left page of the PDF), read only for the refusals"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2838_001.pdf"
+pages = "2838 (left page of the PDF, newest edition: _001), read only for the refusals"
 
 [[dimension]]
 id = 1

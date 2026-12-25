@@ -48,7 +48,8 @@ fn resolve(fields) {
     }
     let desc = "MISUMI " + number + " panel bracket, " + table("types", typ, "shape").to_string();
     desc += ", 2019 US catalog p." + table("types", typ, "page").to_string() + ".";
-    if set_code == "SET" { desc += " The screws and nuts of the set are not modeled; with them the order is not RoHS compliant."; }
+    if set_code == "SET" { desc += " The screws and nuts of the set are not modeled."; }
+    if set_code == "SET" && table("types", typ, "design") != "bent" { desc += " With them the order is not RoHS compliant."; }
     if table("types", typ, "design") == "bent" { desc += " The bend is drawn from the picture, approximate."; }
     desc += " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
     let params = #{ part_type: typ, set_code: set_code };

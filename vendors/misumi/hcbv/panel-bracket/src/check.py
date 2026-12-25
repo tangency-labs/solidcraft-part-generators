@@ -2,7 +2,8 @@
 
 The foot lies on z = 0 and runs along +Y, the upright stands on y = 0 and runs along +Z: both outside faces meet in the edge y = z = 0. Brackets with
 fixed sizes have their width about x = 0; a bracket cut to length runs from x = 0 to x = L. The foot has the round holes or the slots, the upright the
-M5 hole for the panel, so a part with the legs exchanged fails. Every hole is compared by its leg, place and diameter, both legs by their thickness.
+M5 hole for the panel, so a part with the legs exchanged fails. Every hole is compared by its leg, place and diameter, both legs of the steel brackets by their thickness
+(the aluminum brackets print it at the upright only: a GAP row for the foot).
 A bracket that is mirrored end to end is the same part. The bend radii, the place of the slots across the width and the thread are GAP rows.
 """
 import math

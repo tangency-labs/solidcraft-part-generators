@@ -188,7 +188,7 @@ class Printed(unittest.TestCase):
 
     def test_materials(self):
         for key, kind in cat.TYPES.items():
-            want = ('304 stainless steel', 'none printed') if key.startswith('S') else ('low carbon steel', 'bright chromate plating') if key in STEEL else \
+            want = ('304 stainless steel', 'none printed') if key.startswith('S') else ('low carbon steel', 'trivalent chromate') if key in STEEL else \
                 ('6063-T5 aluminum alloy', 'black anodize' if key.startswith('HCBAB') else 'anodize')
             self.assertEqual((kind['material'], kind['surface']), want, key)
 

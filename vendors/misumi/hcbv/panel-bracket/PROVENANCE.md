@@ -23,7 +23,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 
 | Id | Document | URL | Pages used |
 |----|----------|-----|-----------|
-| S1 | MISUMI FA catalog 2019 US: Panel Brackets, Resin / Steel / Stainless Steel Brackets | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2898.pdf | 2899 (right page of the PDF); no red-corrected file (_002) is published |
+| S1 | MISUMI FA catalog 2019 US: Panel Brackets, Resin / Steel / Stainless Steel Brackets | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2898_001.pdf | 2899 (right page of the PDF); newest edition: _001 |
 | S2 | MISUMI FA catalog 2019 US: Panel Brackets, Aluminum / Aluminum with Configurable Length | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2900.pdf | 2900 (left page of the PDF); no red-corrected file (_002) is published |
 
 8 cited rows (3 labelled, 1 measured, 4 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
@@ -48,7 +48,7 @@ Data tables (every row cites a source id and page):
 - `data/refused.csv`: 23 rows
 - `data/types.csv`: 17 rows
 
-Sources hash: `sha256:fdffd8c4ef2adfff1f367024ba30a6eadeee49a73934c542e8172a5d9cfa215e` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:d420266ff177c438b16dc46355a98d7b27141032b1b401a234c1ea17729a3877` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -99,7 +99,7 @@ Sources hash: `sha256:fdffd8c4ef2adfff1f367024ba30a6eadeee49a73934c542e8172a5d9c
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 39.
 
-2. **Independent review:** `review.toml`, by independent second reader on 2026-12-24 (5 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review; rows not signed off: 3, 4, 5.
+2. **Independent review:** `review.toml`, by independent second reader on 2026-12-24 (7 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review; rows not signed off: 3.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -123,7 +123,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hcbv.panel-bracket",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:fdffd8c4ef2adfff1f367024ba30a6eadeee49a73934c542e8172a5d9cfa215e"
+  "sources_hash": "sha256:d420266ff177c438b16dc46355a98d7b27141032b1b401a234c1ea17729a3877"
 }
 ```
 
