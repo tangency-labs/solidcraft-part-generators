@@ -62,7 +62,7 @@ length = { min = 5.2, max = 70 }
 
 [guarantee]
 not_guaranteed = [
-  "Threads are a plain cylinder at the thread size M: the page prints no pitch, so no pitch, helix or thread callout is modeled. The end chamfers of the threaded body are drawn without a size and are left out (the long-lock body's cone from l to (F) is modeled).",
+  "Threads are a plain cylinder at the thread size M: the page prints no pitch, so no pitch, helix or thread callout is modeled. The end chamfers of the threaded body are drawn without a size and are left out (the long-lock body's cone from l to (F), or on BALTAN to its cap, is modeled).",
   "Hex sockets have a flat floor at the printed depth: the drill cone below it and the corner rounds are not modeled.",
   "Ball type: the seat in the body is modeled at the ball's own size; the lip that holds the ball and its clearance are not printed.",
   "Angle, non-reverse and serration types: only the part of the ball that stands out of the body is modeled, as a cylinder d2 by S1 or S2. The ball inside the body and its seat, the rounded side beside d2 and the tilting are not modeled.",
