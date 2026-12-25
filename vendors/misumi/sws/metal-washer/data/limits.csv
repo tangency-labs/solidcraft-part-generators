@@ -2,3 +2,8 @@ key,value,meaning,source,page,status
 wall,2,V is at most D - 2,S1,2312,published
 fit_d,9,least D with the tolerance G or H,S1,2312,published
 fit_large,31,from this D the second row of fits.csv holds,S1,2312,published
+chamfer_d,20,"CC, WCC, CV, WCV: largest D",S1,2313,published
+chamfer_left,5,T without the chamfers,S1,2313,published
+chamfer_small_d,16,up to this D the chamfer stays under (D - V)/2 - 0.7,S1,2313,published
+chamfer_wall_small,0.7,taken off (D - V)/2 up to D 16,S1,2313,published
+chamfer_wall_large,1,taken off (D - V)/2 from D 16.5,S1,2313,published

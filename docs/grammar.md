@@ -2062,6 +2062,9 @@ Refused although printed: VM, VMA, MC, WMC and SLC, and VKC where it adds a reli
 | D | 5 to 20 in 0.5 steps, 21 to 60 in 1 mm steps; with G or H from 9 | p.2312 |
 | T | 1 to 10 in 0.1 steps; from 3 in 304 stainless steel, from 2 with G or H and D 31 or more | p.2312-2313 |
 | alteration | TCB, TCC, TCD, TCE (standard grade), TSB, TSC, TSD, TSE (precision grade): another tolerance of T | p.2313 |
+| CC, WCC, CV, WCV | chamfer on the outside or on the bore, at one end or both, in 0.5 steps; D up to 20, 5 mm of T left, under (D - V)/2 - 0.7 (D up to 16) or - 1 | p.2313 |
+
+Refused although printed: WVE, another bore in 0.1 mm steps; the page does not say which V goes with it.
 
 ## misumi.pxa.indexing-plunger
 

@@ -15,4 +15,28 @@ pattern = '{part_type}{rest}'
 source = "S1"
 page = "2019 US pp.2312-2313"
 status = "needs_review"
-note = "One row; V, D and T come from the code"
+note = "Feature switches only; V, D and T come from the code"
+
+[rows."one-end"]
+source = "S1"
+page = "2019 US p.2313"
+status = "needs_review"
+note = "CC on the outside at the upper end; every size comes from the code"
+
+[rows."both-ends"]
+source = "S1"
+page = "2019 US p.2313"
+status = "needs_review"
+note = "WCC on the outside at both ends; every size comes from the code"
+
+[rows."bore-one-end"]
+source = "S1"
+page = "2019 US p.2313"
+status = "needs_review"
+note = "CV on the bore at the upper end; every size comes from the code"
+
+[rows."bore-both-ends"]
+source = "S1"
+page = "2019 US p.2313"
+status = "needs_review"
+note = "WCV on the bore at both ends; every size comes from the code"
