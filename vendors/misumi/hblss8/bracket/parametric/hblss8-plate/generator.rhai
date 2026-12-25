@@ -21,14 +21,20 @@ fn check_tail(typ, tail) {              // refuses everything after the part num
     if size >= 0 { refuse("invalid", code + ": DC " + size.to_string() + " mm is outside DC10 to DC20 in 1 mm steps " + page_of(typ)); }
     refuse("invalid", code + ": " + tail + " is not a printed alteration; printed: DC10 to DC20 in 1 mm steps " + page_of(typ));
 }
+fn refuse_joined(typ, rest) {           // something behind the part number, but no hyphen between them
+    if in_range(size_of(rest)) { refuse("invalid", typ + rest + ": did you mean " + typ + "-" + rest + "?"); }
+    refuse("invalid", "`" + typ + rest + "` is not an ordering code of these MISUMI thin, block and plate brackets");
+}
+fn split_number(typ, tail) {            // HBLPL6-5050DC12 is read as HBLPL6 and 5050DC12: refuses it as HBLPL6-5050 and DC12
+    if tail.len() < 5 { return; }
+    let plate = typ + "-" + tail.sub_string(0, 4);
+    if table("types", plate, "page") != () { refuse_joined(plate, tail.sub_string(4)); }
+}
 fn resolve(fields) {
     let typ = fields.part_type.to_string().to_upper();
+    if fields.tail != () { split_number(typ, fields.tail.to_string().to_upper()); }
     not_made(typ);
-    if fields.joined != () {
-        let rest = fields.joined.to_string().to_upper();
-        if in_range(size_of(rest)) { refuse("invalid", typ + rest + ": did you mean " + typ + "-" + rest + "?"); }
-        refuse("invalid", "`" + typ + rest + "` is not an ordering code of these MISUMI thin, block and plate brackets");
-    }
+    if fields.joined != () { refuse_joined(typ, fields.joined.to_string().to_upper()); }
     let number = typ;
     let row = typ;
     let center_d = 10;

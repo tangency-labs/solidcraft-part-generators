@@ -116,6 +116,8 @@ def parse(code: str, **opts) -> Bracket:
     if not (m := printed or JOINED.match(text)):
         raise ValueError(f"`{text}` is not an ordering code of {NAME}")
     typ, rest = m[1], m[2] or ""
+    if printed and len(rest) > 4 and (plate := f"{typ}-{rest[:4]}") in TYPES:       # HBLPL6-5050DC12 is read as HBLPL6 and 5050DC12
+        refuse_joined(plate, rest[4:])
     if typ in REFUSED:
         raise ValueError(f"{typ}: {REFUSED[typ]['why']}")
     if not printed:

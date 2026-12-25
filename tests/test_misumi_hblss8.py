@@ -368,7 +368,7 @@ class Codes(unittest.TestCase):
 
     def test_a_hyphen_that_is_missing_or_moved_names_the_listed_code(self):
         for code, listed in {'HBLSS8SET': 'HBLSS8-SET', 'HBLSS845': 'HBLSS8-45', 'HBLSD8 45': 'HBLSD8-45', 'HBLSS845-SEP': 'HBLSS8-45-SEP', 'HBLSD8-45SET': 'HBLSD8-45-SET',
-                             'HBLBL6SST': 'HBLBL6-SST', 'HBLPL8-8080DC12': 'HBLPL8-8080-DC12'}.items():
+                             'HBLBL6SST': 'HBLBL6-SST', 'HBLPL8-8080DC12': 'HBLPL8-8080-DC12', 'HBLPL6-6060DC20': 'HBLPL6-6060-DC20'}.items():
             self.assertIn(f': did you mean {listed}?', self.same(code)[1], code)
 
     def test_both_readers_agree_on_garbled_codes(self):

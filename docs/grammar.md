@@ -1599,3 +1599,15 @@ MISUMI FA catalog 2019 US, pp.2748, 2749, 2786, 2787, 2788, 2824 and 2825.
 
 Refused: HBLSD8-P, because the places of its foot holes are not printed; HBLPL8-9090, because its printed lengths disagree; HBLPL6 and HBLPL8 without a printed
 extrusion number; two set codes in one part number.
+
+## misumi.hftank.anchor-stand
+
+`{type}[-SET]`, for example `HFTANK6-3030-SET`. Source: MISUMI FA catalog 2019 US, p.2934.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, 4 anchor holes | HFTANK6-3030, HFTANK6-3060, HFTANK8-4040, HFTANK8-4080 | part table |
+| type, 2 anchor holes | HFTANM6-3030, HFTANM6-3060, HFTANM8-4040, HFTANM8-4080 | part table |
+| SET | the set screws come with the stand | alteration table |
+
+HFTANK6, HFTANK8, HFTANM6 and HFTANM8 without a printed extrusion number are refused.

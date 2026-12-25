@@ -1,0 +1,37 @@
+id = "misumi.hftank.anchor-stand"
+name = "MISUMI anchor stands for aluminum extrusions (HFTANK, HFTANM)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HFTANK6-3030"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Anchor stand", "HFTANK", "HFTANM", "HFTANK6-3030", "HFTANK6-3060", "HFTANK8-4040", "HFTANK8-4080", "HFTANM6-3030", "HFTANM6-3060", "HFTANM8-4040", "HFTANM8-4080"]
+keywords = ["anchor stand", "floor anchor", "aluminum frame", "extrusion foot", "post base", "safety fence", "30 series", "40 series"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "stand"
+generator  = "hftank-stand"
+pattern    = '^HFTAN[KM](?:6-30[36]0|8-40[48]0)(?:-SET)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HFTANK6-3030", "HFTANM8-4080-SET"]
+negative_examples = ["HFTANK6", "HFTANK6-4040", "HFTANK6-3030-SST"]
+
+[inputs]
+part_type = { choices = ["HFTANK6-3030", "HFTANK6-3060", "HFTANK8-4040", "HFTANK8-4080", "HFTANM6-3030", "HFTANM6-3060", "HFTANM8-4040", "HFTANM8-4080"] }
+
+[guarantee]
+not_guaranteed = [
+  "The M6 holes are through holes at the nominal size, without a thread helix; the thread pitch is not printed.",
+  "The weld beads between tube and base of HFTANK are drawn without a size and are not modeled. The edges of the tube are sharp, as drawn.",
+  "Mass is printed but never checked: the page gives no density, and against the printed sizes in steel some printed masses are up to about 14 percent low, others up to about 12 percent high.",
+  "The set screws of -SET are named in the properties and are not modeled. Material and surface treatment are stated as printed and are not checked."
+]
