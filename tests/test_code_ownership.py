@@ -58,6 +58,14 @@ EXPECTED_CLASHES = {
                     "WTAS16-5-5", "WTAB16-6-8", "WTAM16-8-10", "WTAS16-5-15", "WTAB20-6-8", "WTAM20-8-10", "WTAS20-10-15",
                     "WTAB20-6-20", "WTAM30-8-10", "WTAS30-10-15", "WTAB30-12-20", "WTAM40-10-10", "WTAS40-12-15", "WTAB40-16-20",
                     "WTAM50-16-15", "WTAS50-20-20", "WTAB60-16-15", "WTAM60-20-20", "WTAB12-6-5")},
+    **{("misumi.wsr.countersunk-washer", code, "vendors/misumi/fws/metal-washer/parametric/metal-washer"):
+       "FWS is a metal washer type and a text field also takes letters, so the template reads this washer code; its reader always refuses it."
+       for code in ("FWSRC-D10-V2-E2-T2", "FWSRB-D10-V2-E2-T10", "FWSRM-D11-V2.6-E2-T3.5", "FWSRA-D12.5-V2.6-E2-T2.5",
+                    "FWSRS-D20-V3-E6.5-T10", "FWSRC-D12-V3-E2.5-T4", "FWSRB-D21-V3.5-E5-T5", "FWSRM-D31-V7-E10-T10",
+                    "FWSRA-D40-V16-E10-T10", "FWSRS-D41-V30-E3.5-T4", "FWSRC-D54-V30-E10-T10", "FWSRB-D60-V30-E10-T10",
+                    "FWSRM-D60-V2-E2-T2.5", "FWSRA-D38-V30-E2-T9.5", "FWSRS-D18.5-V5.5-E4.5-T6", "FWSRS-D17.5-V6.5-E3-T7.5",
+                    "FWSRB-D17.5-V5-E3-T3-TKC", "FWSRC-D20-V5-E3-T5-TKC", "FWSRM-D21-V5-E3-T5-TKC", "FWSRA-D22-V5-E3-T5-TKC",
+                    "FWSRS-D23-V5-E3-T5-TKC")},
 }
 
 

@@ -1,9 +1,9 @@
-"""What SolidCraft would answer about a part made of boxes, cylinders, revolved outlines and threads, worked out from the recipe alone. No SolidCraft, no geometry kernel.
+"""What SolidCraft would answer about a part made of boxes, cylinders, cones, revolved outlines and threads, worked out from the recipe alone. No SolidCraft, no geometry kernel.
 
 `Part(commands, reply)` takes the commands of a recipe and the code reader's answer (`configuration`, `parameters`) and applies them as SolidCraft
 does: the parameters of the recipe, then the configuration row, then the reader's values. `solids` holds the boxes and cylinders that stay
 switched on, as numbers a test can change before it asks for the replies; `threads` holds the threads with the cylinder each was picked on.
-An outline revolved about X keeps its `points`, each as [x, radius].
+An outline revolved about X keeps its `points`, each as [x, radius]; a cone has its radius `r` at `low` and `top` at `high`.
 Any other solid is an error, never a guess.
 """
 import json
@@ -49,6 +49,11 @@ def _solid(command, values, sketches=None):
         base = [number(v, values) for v in p['base']]
         out.update(axis=axis, at=[v for i, v in enumerate(base) if i != axis], low=base[axis],
                    high=base[axis] + number(p['height'], values), r=number(p['diameter'], values) / 2)
+    elif command['command'] == 'solid.cone':
+        axis = AXES[p['axis']]
+        base = [number(v, values) for v in p['base']]
+        out.update(axis=axis, at=[v for i, v in enumerate(base) if i != axis], low=base[axis],
+                   high=base[axis] + number(p['height'], values), r=number(p['diameter'], values) / 2, top=number(p['top_diameter'], values) / 2)
     else:
         raise ValueError('not evaluated here: ' + command['command'])
     return out

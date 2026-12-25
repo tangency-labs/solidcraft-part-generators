@@ -1566,3 +1566,16 @@ Source: MISUMI FA catalog 2019 US, pp.2316-2317.
 | D | 6 to 20 in 0.5 steps, 21 to 100 in 1 mm steps, at least M + 4 | p.2318 |
 | M, T | 2, 2.6, 3 to 30, each with its own range of T, 3 to 50 in 0.5 steps | p.2318 |
 | WSC | two flats, whole mm from M + 4 to under D; D above 8, all configurable only | p.2318 |
+
+## misumi.wsr.countersunk-washer
+
+`{type}{D}-{T}` or `{type}-D{D}-V{V}-E{E}-T{T}[-TKC]`, for example `WSRM14-2.5` or `FWSRS-D17.5-V6.5-E3-T7.5`. Source: MISUMI FA catalog 2019 US, p.2319.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, fixed T | WSRB, WSRM, WSRS: D 14, 16, 20, 25, 30 with two or three T each | p.2319 |
+| type, all configurable | FWSRC, FWSRB, FWSRM, FWSRA, FWSRS | p.2319 |
+| D | 10 to 20 in 0.5 steps, 21 to 60 in 1 mm steps; (D - V)/2 - E is 2 or more | p.2319 |
+| V | 2, 2.6, 3 to 30 in 0.5 steps | p.2319 |
+| E, T | 2 to 10 in 0.5 steps, E at most T | p.2319 |
+| TKC | T +-0.01, all configurable only | p.2319 |

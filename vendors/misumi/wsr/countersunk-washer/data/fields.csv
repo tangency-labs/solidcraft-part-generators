@@ -1,0 +1,6 @@
+key,items,source,page,status
+fixed-D,14|16|20|25|30,S1,2319,published
+conf-D,10:20:0.5|21:60:1,S1,2319,published
+conf-V,2|2.6|3:30:0.5,S1,2319,published
+conf-E,2:10:0.5,S1,2319,published
+conf-T,2:10:0.5,S1,2319,published
