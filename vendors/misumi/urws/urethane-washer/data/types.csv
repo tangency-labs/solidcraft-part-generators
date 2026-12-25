@@ -1,0 +1,30 @@
+key,kind,grade,material,hardness,color,d_max,t_min,t_max,source,page,status
+URWS,selectable,standard,general urethane (ether polyurethane),Shore A95,natural,,,,S1,2570,published
+URWH,selectable,standard,general urethane (ether polyurethane),Shore A90,natural,,,,S1,2570,published
+URWM,selectable,standard,general urethane (ester polyurethane),Shore A70,natural,,,,S1,2570,published
+URWL,selectable,standard,general urethane (ester polyurethane),Shore A50,natural,,,,S1,2570,published
+UAWS,selectable,precision,general urethane (ether polyurethane),Shore A95,natural,,,,S1,2570,published
+UAWH,selectable,precision,general urethane (ether polyurethane),Shore A90,natural,,,,S1,2570,published
+UAWM,selectable,precision,general urethane (ester polyurethane),Shore A70,natural,,,,S1,2570,published
+URHWH,selectable,standard,heat-resistant urethane,Shore A90,brown,,,,S1,2571,published
+UREWH,selectable,standard,abrasion-resistant urethane,hardness printed both as Shore A70 and A90,dark brown,,,,S1,2571,published
+UREWM,selectable,standard,abrasion-resistant urethane,hardness printed both as Shore A70 and A90,dark brown,,,,S1,2571,published
+URFS,configurable,standard,general urethane (ester polyurethane),Shore A95,natural,100,1,10,S1,2570,published
+URFH,configurable,standard,general urethane (ester polyurethane),Shore A90,natural,100,1,10,S1,2570,published
+URFM,configurable,standard,general urethane (ether polyurethane),Shore A70,natural,100,1,10,S1,2570,published
+URFL,configurable,standard,general urethane (ether polyurethane),Shore A50,natural,100,1,10,S1,2570,published
+URFY,configurable,standard,general urethane (ether polyurethane),Shore A30,natural,100,1,10,S1,2570,published
+URFHE,configurable,standard,antistatic polyurethane,Shore A90,gray,100,1,10,S1,2570,published
+URFME,configurable,standard,antistatic polyurethane,Shore A70,gray,100,1,10,S1,2570,published
+URFLE,configurable,standard,antistatic polyurethane,Shore A50,gray,100,1,10,S1,2570,published
+UAFSN,configurable,precision,general urethane (ester polyurethane),Shore A95,natural,100,1,10,S1,2570,published
+UAFH,configurable,precision,general urethane (ester polyurethane),Shore A90,natural,100,1,10,S1,2570,published
+UAFM,configurable,precision,general urethane (ether polyurethane),Shore A70,natural,100,1,10,S1,2570,published
+URHFH,configurable,standard,heat-resistant urethane,Shore A90,brown,100,1,10,S1,2571,published
+VULFH,configurable,standard,"Vulkollan, super abrasion-resistant urethane",Shore A92,beige,45,3,10,S1,2571,published
+VULFM,configurable,standard,"Vulkollan, super abrasion-resistant urethane",Shore A68,beige,45,3,10,S1,2571,published
+UREFH,configurable,standard,abrasion-resistant urethane,Shore A90,dark brown,100,1,10,S1,2571,published
+UREFM,configurable,standard,abrasion-resistant urethane,Shore A70,dark brown,100,1,10,S1,2571,published
+URCES,configurable,standard,ceramic urethane,Shore A95,gray,100,5,10,S1,2571,published
+URCEH,configurable,standard,ceramic urethane,Shore A90,gray,100,5,10,S1,2571,published
+URCEM,configurable,standard,ceramic urethane,Shore A70,gray,100,5,10,S1,2571,published

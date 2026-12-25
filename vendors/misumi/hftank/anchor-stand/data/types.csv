@@ -1,0 +1,9 @@
+key,shape,material,surface,mass_g,extrusion,screws,alts,source,page,status
+HFTANK6-3030,"anchor stand, 4 anchor holes",low carbon steel,trivalent chromate,1350,HFS6-3030,MSSF6-12 x 4,SET,S1,2934,published
+HFTANK6-3060,"anchor stand, 4 anchor holes",low carbon steel,trivalent chromate,1650,"2 of HFS6-3030, or HFS6-3060",MSSF6-12 x 6,SET,S1,2934,published
+HFTANK8-4040,"anchor stand, 4 anchor holes",low carbon steel,trivalent chromate,1900,HFS8-4040,MSSF6-16 x 4,SET,S1,2934,published
+HFTANK8-4080,"anchor stand, 4 anchor holes",low carbon steel,trivalent chromate,2210,"2 of HFS8-4040, or HFS8-4080",MSSF6-16 x 6,SET,S1,2934,published
+HFTANM6-3030,"anchor stand, 2 anchor holes",low carbon steel,trivalent chromate,800,HFS6-3030,MSSF6-12 x 4,SET,S1,2934,published
+HFTANM6-3060,"anchor stand, 2 anchor holes",low carbon steel,trivalent chromate,1000,"2 of HFS6-3030, or HFS6-3060",MSSF6-12 x 6,SET,S1,2934,published
+HFTANM8-4040,"anchor stand, 2 anchor holes",low carbon steel,trivalent chromate,1100,HFS8-4040,MSSF6-16 x 4,SET,S1,2934,published
+HFTANM8-4080,"anchor stand, 2 anchor holes",low carbon steel,trivalent chromate,1400,"2 of HFS8-4040, or HFS8-4080",MSSF6-16 x 6,SET,S1,2934,published

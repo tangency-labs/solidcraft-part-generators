@@ -1,0 +1,10 @@
+HFTANK6	HFTANK6: a printed extrusion number must follow, 3030 or 3060, for example HFTANK6-3030 (2019 US catalog p.2934)
+HFTANK8	HFTANK8: a printed extrusion number must follow, 4040 or 4080, for example HFTANK8-4040 (2019 US catalog p.2934)
+HFTANM6	HFTANM6: a printed extrusion number must follow, 3030 or 3060, for example HFTANM6-3030 (2019 US catalog p.2934)
+HFTANM8	HFTANM8: a printed extrusion number must follow, 4040 or 4080, for example HFTANM8-4040 (2019 US catalog p.2934)
+HFTANK6-4040	HFTANK6: a printed extrusion number must follow, 3030 or 3060, for example HFTANK6-3030 (2019 US catalog p.2934)
+HFTANM8-3030	HFTANM8: a printed extrusion number must follow, 4040 or 4080, for example HFTANM8-4040 (2019 US catalog p.2934)
+HFTANK6-3030-SST	HFTANK6-3030-SST: SST is not a printed alteration; printed: SET, the set screws (2019 US catalog p.2934)
+HFTANM8-4080-SET-SET	HFTANM8-4080-SET-SET: SET-SET is not a printed alteration; printed: SET, the set screws (2019 US catalog p.2934)
+HFTANK8-4080SET	HFTANK8-4080SET: did you mean HFTANK8-4080-SET?
+HFTANM6-3060X	`HFTANM6-3060X` is not an ordering code of these MISUMI anchor stands

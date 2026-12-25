@@ -1,0 +1,14 @@
+# Row names are the tapped ends of the code: PLAIN, MC<M> (one end) and WMC<M> (both ends).
+[[rows]]
+designs = ["rgoc-precision-rod"]
+match = "W?MC[0-9]+"
+data = "taps.csv"
+key = "{key}"
+[rows.values]
+tap_d = "drill"
+
+[[rows]]
+designs = ["rgoc-precision-rod"]
+match = "PLAIN"
+[rows.unchecked]
+tap_d = "no tapped end: the bores are suppressed, the start value reaches no part"

@@ -1,0 +1,30 @@
+== HFTANK6-3030-SET
+PASS      one closed body                                                        spec         1  got          1           [S1 2019 US p.2934]
+PASS      base, A: side -X                                                       spec       -75  got   -75.0000  +-0.005  [S1 2019 US p.2934]
+PASS      base, A: side +X                                                       spec        75  got    75.0000  +-0.005  [S1 2019 US p.2934]
+PASS      base, A: side -Y                                                       spec       -75  got   -75.0000  +-0.005  [S1 2019 US p.2934]
+PASS      base, A: side +Y                                                       spec        75  got    75.0000  +-0.005  [S1 2019 US p.2934]
+PASS      underside                                                              spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2934]
+PASS      overall height                                                         spec       146  got   146.0000  +-0.005  [S1 2019 US p.2934]
+PASS      base thickness: top face                                               spec       yes  got        yes           [S1 2019 US p.2934]
+PASS      the base closes the tube: faces about the axis at the top of the base  spec         2  got          2           [S1 2019 US p.2934]
+PASS      C5 on the corners +X+Y and -X-Y                                        spec       yes  got        yes           [S1 2019 US p.2934]
+PASS      C5 on the corners +X-Y and -X+Y                                        spec       yes  got        yes           [S1 2019 US p.2934]
+PASS      tube inside, W: face at -15.5                                          spec       yes  got        yes           [S1 2019 US p.2934]
+PASS      tube outside, W + 3.2: face at -18.7                                   spec       yes  got        yes           [S1 2019 US p.2934]
+PASS      tube inside, W: face at 15.5                                           spec       yes  got        yes           [S1 2019 US p.2934]
+PASS      tube outside, W + 3.2: face at 18.7                                    spec       yes  got        yes           [S1 2019 US p.2934]
+PASS      tube inside, W, other direction: face at -15.5                         spec       yes  got        yes           [S1 2019 US p.2934]
+PASS      tube outside, W, other direction + 3.2: face at -18.7                  spec       yes  got        yes           [S1 2019 US p.2934]
+PASS      tube inside, W, other direction: face at 15.5                          spec       yes  got        yes           [S1 2019 US p.2934]
+PASS      tube outside, W, other direction + 3.2: face at 18.7                   spec       yes  got        yes           [S1 2019 US p.2934]
+PASS      anchor holes of dia 13: count                                          spec         4  got          4           [S1 2019 US p.2934]
+PASS      anchor holes 20 from the edges of the base                             spec       yes  got        yes           [S1 2019 US p.2934]
+PASS      M6 holes: count                                                        spec         4  got          4           [S1 2019 US p.2934]
+PASS      M6 holes in the walls -X and +X, on the center line, 30 under the top  spec       yes  got        yes           [S1 2019 US p.2934]
+PASS      M6 holes in the walls -Y and +Y, on the center line, 30 under the top  spec       yes  got        yes           [S1 2019 US p.2934]
+PASS      no other round face                                                    spec         6  got          6           [S1 2019 US p.2934]
+GAP       thread                                                                 spec        M6  got          -           [S1 2019 US p.2934] holes are drawn at the nominal size, without a helix; the pitch is not printed
+GAP       mass                                                                   spec    1350 g  got          -           [S1 2019 US p.2934] the page gives no density, and the printed masses do not follow the printed sizes; never checked
+PASS      number of holes, counted on the page                                   spec         8  got          8           [S1 p.2934] 4-dia 13 through the base and 4-M6, one through each wall of the tube
+26/26 passed, 2 declared gaps (GAP rows: shown, not counted)

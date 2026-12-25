@@ -1,0 +1,64 @@
+format = "solidcraft-generator/2"
+id = "hftank-stand"
+name = "MISUMI anchor stands for aluminum extrusions"
+license = "CC0-1.0"
+model = "hftank-stand.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HFTANK6-3030", "HFTANK6-3060", "HFTANK8-4040", "HFTANK8-4080", "HFTANM6-3030", "HFTANM6-3060", "HFTANM8-4040", "HFTANM8-4080", "HFTANK6", "HFTANK8", "HFTANM6", "HFTANM8"] }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."HFTANK6-3030"]
+source = "S1"
+page = "2019 US p.2934"
+status = "needs_review"
+note = "Printed base, tube and holes"
+
+[rows."HFTANK6-3060"]
+source = "S1"
+page = "2019 US p.2934"
+status = "needs_review"
+note = "Printed base, tube and holes"
+
+[rows."HFTANK8-4040"]
+source = "S1"
+page = "2019 US p.2934"
+status = "needs_review"
+note = "Printed base, tube and holes"
+
+[rows."HFTANK8-4080"]
+source = "S1"
+page = "2019 US p.2934"
+status = "needs_review"
+note = "Printed base, tube and holes"
+
+[rows."HFTANM6-3030"]
+source = "S1"
+page = "2019 US p.2934"
+status = "needs_review"
+note = "Printed base, tube and holes"
+
+[rows."HFTANM6-3060"]
+source = "S1"
+page = "2019 US p.2934"
+status = "needs_review"
+note = "Printed base, tube and holes"
+
+[rows."HFTANM8-4040"]
+source = "S1"
+page = "2019 US p.2934"
+status = "needs_review"
+note = "Printed base, tube and holes"
+
+[rows."HFTANM8-4080"]
+source = "S1"
+page = "2019 US p.2934"
+status = "needs_review"
+note = "Printed base, tube and holes"

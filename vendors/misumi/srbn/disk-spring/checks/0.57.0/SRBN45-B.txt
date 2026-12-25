@@ -1,0 +1,22 @@
+== SRBN45-B
+PASS      one closed body                                        spec         1  got          1           [S1 2019 US p.2523]
+PASS      from X                                                 spec         0  got     0.0000  +-0.005  [S1 2019 US p.2523]
+PASS      to X                                                   spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.2523]
+PASS      from Y                                                 spec     -22.5  got   -22.5000  +-0.005  [S1 2019 US p.2523]
+PASS      to Y                                                   spec      22.5  got    22.5000  +-0.005  [S1 2019 US p.2523]
+PASS      from Z                                                 spec     -22.5  got   -22.5000  +-0.005  [S1 2019 US p.2523]
+PASS      to Z                                                   spec      22.5  got    22.5000  +-0.005  [S1 2019 US p.2523]
+PASS      circular edges, one at each corner of the section      spec         4  got          4           [S1 2019 US p.2523]
+PASS      the four corners are different ones                    spec         4  got          4           [S1 2019 US p.2523]
+PASS      the wide side is at x = 0                              spec       yes  got        yes           [S1 2019 US p.2523]
+PASS      D upper corner of the outer edge                       spec        45  got    45.0000  +-0.005  [S1 2019 US p.2523] nominal
+PASS      d lower corner of the inner edge                       spec      22.4  got    22.4000  +-0.005  [S1 2019 US p.2523] nominal
+PASS      H free height                                          spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.2523] nominal
+PASS      t along the outer edge                                 spec       2.5  got     2.5000  +-0.005  [S1 2019 US p.2523]
+PASS      t along the inner edge                                 spec       2.5  got     2.5000  +-0.005  [S1 2019 US p.2523]
+PASS      angle between the outer edge and the slanted face      spec        90  got    90.0000  +-0.05   [S1 2019 US p.2523] degrees; the section is drawn as a rectangle
+PASS      h lowest corner to the lower corner of the inner edge  spec         1  got     1.0103  +-0.02   [S1 2019 US p.2523] the page rounds H = h + t, which leaves out the tilt of the edge
+PASS      volume from the four corners                           spec      2943  got  2942.9223  +-0.294292 [S1 2019 US p.2523] mm3
+GAP       material, hardness, surface treatment and load         spec not checked  got          -           [S1 2019 US p.2523] stated on the page, not geometry
+GAP       number of holes, counted on the page                   spec         -  got          -           [S1 p.2523] the page shows one opening through the middle of the ring; its wall is slanted, and SolidCraft's hole list leaves out a hole without a straight wall. The rows that measure it: 'd lower corner of the inner edge' and 'circular edges, one at each corner of the section'
+18/18 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,52 @@
+format = "solidcraft-generator/2"
+id = "lcsa-along"
+name = "MISUMI post holders for aluminum extrusions, post along the extrusion"
+license = "CC0-1.0"
+model = "lcsa-along.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["LCSBN5", "LCSBN6", "LCSB5", "LCSB6"] }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."LCSBN5-6"]
+source = "S1"
+page = "2019 US p.2914"
+status = "needs_review"
+note = "Printed table row"
+
+[rows."LCSBN5-8"]
+source = "S1"
+page = "2019 US p.2914"
+status = "needs_review"
+note = "Printed table row"
+
+[rows."LCSBN5-10"]
+source = "S1"
+page = "2019 US p.2914"
+status = "needs_review"
+note = "Printed table row"
+
+[rows."LCSBN6-8"]
+source = "S1"
+page = "2019 US p.2914"
+status = "needs_review"
+note = "Printed table row"
+
+[rows."LCSBN6-10"]
+source = "S1"
+page = "2019 US p.2914"
+status = "needs_review"
+note = "Printed table row"
+
+[rows."LCSBN6-12"]
+source = "S1"
+page = "2019 US p.2914"
+status = "needs_review"
+note = "Printed table row"

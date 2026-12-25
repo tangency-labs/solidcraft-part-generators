@@ -1,0 +1,7 @@
+key,value
+edge,5
+pitch_per_m,2
+holes_min,2
+holes_max,20
+spots_max,5
+threads,M3|M4|M5|M6

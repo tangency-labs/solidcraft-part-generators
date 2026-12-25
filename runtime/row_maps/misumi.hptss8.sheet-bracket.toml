@@ -1,0 +1,37 @@
+# One row per printed part number; a parameter has the name of its data column.
+[[rows]]
+designs = ["hptss8-strip"]
+data = "strip.csv"
+same = true
+
+[[rows]]
+designs = ["hptss8-corner"]
+data = "corner.csv"
+same = true
+[rows.values]
+end_at = "end"
+[rows.blank]
+cross = "HPTLS8 has one line of holes on each leg"
+
+[[rows]]
+designs = ["hptss8-gusset"]
+data = "gusset.csv"
+same = true
+
+[[rows]]
+designs = ["hptss8-angle"]
+data = "angle.csv"
+same = true
+[rows.values]
+bend_ro = 'cell("scaled.csv", "value", "name", "bend_ro")'
+bend_ri = 'cell("scaled.csv", "value", "name", "bend_ri")'
+[rows.blank]
+hole_d = "HPTBDW8 has no round holes"
+hole_at = "HPTBDW8 has no round holes"
+hole_pitch = "HPTBDW8 has no round holes"
+up_gap = "only HPTBDW8 has two slots in line"
+up_second = "only HPTBDW8 has two slots in line"
+foot_start = "only HPTBDW8 has slots in the foot"
+foot_long = "only HPTBDW8 has slots in the foot"
+foot_gap = "only HPTBDW8 has slots in the foot"
+foot_second = "only HPTBDW8 has slots in the foot"

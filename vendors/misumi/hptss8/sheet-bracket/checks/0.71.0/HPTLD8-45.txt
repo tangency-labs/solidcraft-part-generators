@@ -1,0 +1,32 @@
+== HPTLD8-45
+PASS      one closed bracket body                              spec         1  got          1           [S2 2019 US p.2828]
+PASS      back at z                                            spec         0  got     0.0000  +-0.005  [S2 2019 US p.2828]
+PASS      T plate thickness, front at z                        spec       3.2  got     3.2000  +-0.005  [S2 2019 US p.2828]
+PASS      heel, left                                           spec         0  got    -0.0000  +-0.005  [S2 2019 US p.2828]
+PASS      foot end                                             spec       180  got   180.0000  +-0.005  [S2 2019 US p.2828]
+PASS      heel, below                                          spec         0  got     0.0000  +-0.005  [S2 2019 US p.2828]
+PASS      upright end                                          spec       180  got   180.0000  +-0.005  [S2 2019 US p.2828]
+PASS      foot underside                                       spec       yes  got        yes           [S2 2019 US p.2828] side face at (90, 0)
+PASS      C5 foot end, lower                                   spec       yes  got        yes           [S2 2019 US p.2828] side face at (177.5, 2.5)
+PASS      foot end edge                                        spec       yes  got        yes           [S2 2019 US p.2828] side face at (180, 44)
+PASS      C5 foot end, upper                                   spec       yes  got        yes           [S2 2019 US p.2828] side face at (177.5, 85.5)
+PASS      foot top edge (foot width)                           spec       yes  got        yes           [S2 2019 US p.2828] side face at (131.5, 88)
+PASS      upright inner edge (upright width)                   spec       yes  got        yes           [S2 2019 US p.2828] side face at (88, 131.5)
+PASS      C5 upright end, inner                                spec       yes  got        yes           [S2 2019 US p.2828] side face at (85.5, 177.5)
+PASS      upright end edge                                     spec       yes  got        yes           [S2 2019 US p.2828] side face at (44, 180)
+PASS      C5 upright end, outer                                spec       yes  got        yes           [S2 2019 US p.2828] side face at (2.5, 177.5)
+PASS      upright back edge                                    spec       yes  got        yes           [S2 2019 US p.2828] side face at (0, 90)
+PASS      C5 heel                                              spec       yes  got        yes           [S2 2019 US p.2828] side face at (2.5, 2.5)
+PASS      outline edges: count                                 spec        11  got         11           [S2 2019 US p.2828]
+PASS      holes: count                                         spec         8  got          8           [S2 2019 US p.2828]
+PASS      upright end hole, column 1 at (21.5, 158.5)          spec       yes  got        yes           [S2 2019 US p.2828] nearest found (21.5, 158.5)
+PASS      foot end hole, row 1 at (158.5, 21.5)                spec       yes  got        yes           [S2 2019 US p.2828] nearest found (158.5, 21.5)
+PASS      upright next hole, column 1 at (21.5, 113.5)         spec       yes  got        yes           [S2 2019 US p.2828] nearest found (21.5, 113.5)
+PASS      foot next hole, row 1 at (113.5, 21.5)               spec       yes  got        yes           [S2 2019 US p.2828] nearest found (113.5, 21.5)
+PASS      upright end hole, column 2 at (66.5, 158.5)          spec       yes  got        yes           [S2 2019 US p.2828] nearest found (66.5, 158.5)
+PASS      foot end hole, row 2 at (158.5, 66.5)                spec       yes  got        yes           [S2 2019 US p.2828] nearest found (158.5, 66.5)
+PASS      upright next hole, column 2 at (66.5, 113.5)         spec       yes  got        yes           [S2 2019 US p.2828] nearest found (66.5, 113.5)
+PASS      foot next hole, row 2 at (113.5, 66.5)               spec       yes  got        yes           [S2 2019 US p.2828] nearest found (113.5, 66.5)
+PASS      openings along Z go through the plate: floors found  spec         0  got          0           [S2 2019 US p.2828]
+GAP       mass                                                 spec     535 g  got          -           [S2 2019 US p.2828] one printed mass for steel and stainless steel, and no density on the page; never checked
+29/29 passed, 1 declared gap (GAP rows: shown, not counted)

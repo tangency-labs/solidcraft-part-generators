@@ -1,0 +1,11 @@
+key,design,shape,material,surface,mass_g,screw,screw_qty,nut,nut_qty,alts,source,page,status
+HBLSS8,thin,"thin bracket, 1 hole in each leg",A6N01SS-T5 aluminum alloy,anodize,34,CBM8-15,2,HNTT8-8,2,SET|SST|SEU|SSU|SEP|SSP|SEC,S2,2786,published
+HBLSSB8,thin,"thin bracket, 1 hole in each leg",A6N01SS-T5 aluminum alloy,black anodize,34,CBM8-15,2,HNTT8-8,2,SET|SST|SEU|SSU|SEP|SSP|SEC,S2,2786,published
+HBLSD8,thin,"thin bracket, 2 holes in each leg",A6N01SS-T5 aluminum alloy,anodize,80,CBM8-15,4,HNTT8-8,4,SET|SST|SEU|SSU|SEP|SSP|SEC,S2,2786,published
+HBLSS8-45,thin,"thin bracket, 1 hole in each leg",A6N01SS-T5 aluminum alloy,anodize,52,CBM8-25,2,HNTT8-8,2,SET|SST|SEU|SSU|SEP|SSP,S4,2824,published
+HBLSD8-45,thin,"thin bracket, 2 holes in each leg",A6N01SS-T5 aluminum alloy,anodize,175,CBM8-25,4,HNTT8-8,4,SET|SST|SEU|SSU|SEP|SSP,S4,2824,published
+HBLBL6,block,"block bracket, 2 crossing counterbored holes",A6N01SS-T5 aluminum alloy,anodize,31,CBM6-12,2,HNTT6-6,2,SET|SST|SEU|SSU|SEP|SSP,S1,2748,published
+HBLBL8,block,"block bracket, 2 crossing counterbored holes",A6N01SS-T5 aluminum alloy,anodize,79,CBM8-15,2,HNTT8-8,2,SET|SST|SEU|SSU|SEP|SSP,S2,2787,published
+HBLPL6-5050,plate,"plate bracket, 8 counterbored holes",1018 carbon steel or equivalent,electroless nickel plating,350,4 of M8 and 4 of M6,8,,,DC,S1,2749,published
+HBLPL6-6060,plate,"plate bracket, 8 counterbored holes",1018 carbon steel or equivalent,electroless nickel plating,470,4 of M8 and 4 of M6,8,,,DC,S1,2749,published
+HBLPL8-8080,plate,"plate bracket, 8 counterbored holes",1018 carbon steel or equivalent,electroless nickel plating,1240,M8,8,,,DC,S3,2788,published

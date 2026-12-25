@@ -1,0 +1,37 @@
+id = "misumi.sswa.washer"
+name = "MISUMI washers for coil springs (SSWA)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SSWA15-2.0"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Washer for coil springs", "Flat washer", "SSWA"]
+keywords = ["spring seat", "steel washer", "coil spring", "compression spring", "spacer"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "washer"
+generator  = "sswa-washer"
+pattern    = '^(?P<type>SSWA)(?P<rest>[1-9]\d?(?:\.5)?-[1-5](?:\.0)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["SSWA15-2.0", "SSWA11.5-1.0"]
+negative_examples = ["SSWA15", "SSWA15-1.5"]
+
+[inputs]
+part_type = { choices = ["SSWA"] }
+D = { choices = ["5", "7", "9", "11.5", "13", "15", "17", "19", "21", "24", "26", "29", "34", "39"] }
+t = { choices = ["1.0", "2.0", "3.0", "4.0", "5.0"] }
+
+[guarantee]
+not_guaranteed = [
+  "D, d and t are drawn at the middle of their printed limits; a real part lies anywhere within them.",
+  "Material is stated as printed and never checked. The printed roughness is not given."
+]

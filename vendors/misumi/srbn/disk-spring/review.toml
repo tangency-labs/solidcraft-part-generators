@@ -1,0 +1,33 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "dcc144dadc61b027dbee950036fbffbef1614c2c"
+sources_hash = "sha256:acdfabd31f077b7e77011795f267a744ffd6ac80d4fe9d0152e6da983ccdc9ec"
+method = "The page was rendered large; its drawings, size tables and holes were read, and the size tables written down, before the generator was opened. The loads were written down after it was opened. The tilt of the section was worked out again for all 30 sizes from the printed D, d, t and H. All size rows of data/, the numbers of the recipe rows and the design's tables were then compared with that reading by script; the materials were compared by eye. The recipe, the code reader, src/catalogue.py and src/check.py were read against the page. Not done: no part was built or measured, no test, lint or check was run, the code reader was read and not run, and no person has reviewed this."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2523: 15 D with load types A and B agree: d, t, H, h, the limits of D, d and H with their merged cells, and both loads. The stars that mark sizes different from JIS are not carried over; they change no value."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "D ends at the upper corner of the outer edge, the largest diameter. d ends at the lower corner of the inner edge, the smallest. H runs from the lowest corner, at the outside, to the highest, at the inside. h runs from the plane of the lowest corner up to the lower corner of the inner edge. The lines of t run along the two slanted faces and its arrow is square to them. The recipe puts the same four corners there."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Worked out again to within 0.000002 mm for all 30 sizes. The printed h is H - t in every row; the drawn h is larger by 0.002 mm (8-B) to 0.014 mm (50-A). Named under not_guaranteed."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Both types agree, and the note that D 45 and 50 of SRBN are not treated. The page also prints a hardness (SRBN 42-50 HRC, SSRBN 37-46 HRC); not_guaranteed calls it stated, but the generator gives it nowhere."
+
+[[holes]]
+codes = 'S?SRBN\d.*'
+uncounted = "the page shows one opening through the middle of the ring; its wall is slanted, and SolidCraft's hole list leaves out a hole without a straight wall. The rows that measure it: 'd lower corner of the inner edge' and 'circular edges, one at each corner of the section'"
+source = "S1"
+page = "2523"

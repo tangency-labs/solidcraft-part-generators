@@ -1,0 +1,37 @@
+== SPGRC30-25-6
+PASS      one closed body                                           spec         1  got          1           [S1 2019 US p.2547]
+PASS      from X                                                    spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2547]
+PASS      to X                                                      spec        10  got    10.0000  +-0.005  [S1 2019 US p.2547]
+PASS      from Y                                                    spec    -14.95  got   -14.9500  +-0.005  [S1 2019 US p.2547]
+PASS      to Y                                                      spec     14.95  got    14.9500  +-0.005  [S1 2019 US p.2547]
+PASS      from Z                                                    spec    -14.95  got   -14.9500  +-0.005  [S1 2019 US p.2547]
+PASS      to Z                                                      spec     14.95  got    14.9500  +-0.005  [S1 2019 US p.2547]
+PASS      tapped bore through the whole part                        spec       yes  got        yes           [S1 2019 US p.2547]
+PASS      circular edges of the outline                             spec         5  got          5           [S1 2019 US p.2547]
+PASS      free end of the hub, inner circle of the chamfer: x       spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2547]
+PASS      free end of the hub, inner circle of the chamfer: radius  spec     11.45  got    11.4500  +-0.005  [S1 2019 US p.2547]
+PASS      free end of the hub, outer circle of the chamfer: x       spec         1  got     1.0000  +-0.005  [S1 2019 US p.2547]
+PASS      free end of the hub, outer circle of the chamfer: radius  spec     12.45  got    12.4500  +-0.005  [S1 2019 US p.2547]
+PASS      hub at the flange: x                                      spec         5  got     5.0000  +-0.005  [S1 2019 US p.2547]
+PASS      hub at the flange: radius                                 spec     12.45  got    12.4500  +-0.005  [S1 2019 US p.2547]
+PASS      flange, face at the hub: x                                spec         5  got     5.0000  +-0.005  [S1 2019 US p.2547]
+PASS      flange, face at the hub: radius                           spec     14.95  got    14.9500  +-0.005  [S1 2019 US p.2547]
+PASS      flange, outer face: x                                     spec        10  got    10.0000  +-0.005  [S1 2019 US p.2547]
+PASS      flange, outer face: radius                                spec     14.95  got    14.9500  +-0.005  [S1 2019 US p.2547]
+PASS      L free end of the hub to the outer face of the flange     spec        10  got    10.0000  +-0.005  [S1 2019 US p.2547]
+PASS      T flange                                                  spec         5  got     5.0000  +-0.005  [S1 2019 US p.2547]
+PASS      H flange diameter, middle of the printed limits 0/-0.2    spec      29.9  got    29.9000  +-0.005  [S1 2019 US p.2547]
+PASS      D hub diameter, middle of the printed limits 0/-0.2       spec      24.9  got    24.9000  +-0.005  [S1 2019 US p.2547]
+PASS      C1 on the free end of the hub                             spec         1  got     1.0000  +-0.005  [S1 2019 US p.2547]
+PASS      threads                                                   spec         1  got          1           [S1 2019 US p.2547]
+PASS      M: size                                                   spec        M6  got         M6           [S1 2019 US p.2547]
+PASS      M: from x                                                 spec         0  got     0.0000  +-0.01   [S1 2019 US p.2547]
+PASS      M: to x                                                   spec        10  got    10.0000  +-0.01   [S1 2019 US p.2547]
+PASS      flats on the flange                                       spec         0  got          0           [S1 2019 US p.2547]
+GAP       tap drill                                                 spec not checked  got          -           [S1 2019 US p.2547] not printed; a usual drill for the coarse thread
+PASS      volume from the printed letters                           spec      5711  got  5711.1275  +-0.114223 [S1 2019 US p.2547] mm3; a tapped bore with its measured radius
+GAP       knurling on the flange                                    spec not checked  got          -           [S1 2019 US p.2547] no pitch or depth printed; the flange is drawn smooth at H
+GAP       corner between hub and flange                             spec not checked  got          -           [S1 2019 US p.2547] printed as a limit, R0.5 or less; drawn sharp
+GAP       material, surface treatment, color and roughness          spec not checked  got          -           [S1 2019 US p.2547] stated on the page, not geometry
+PASS      number of holes, counted on the page                      spec         1  got          1           [S1 p.2547] one tapped hole M, through hub and flange; the two circles of the front view are its thread, not a second hole
+31/31 passed, 4 declared gaps (GAP rows: shown, not counted)

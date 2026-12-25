@@ -1,0 +1,108 @@
+format = "solidcraft-generator/2"
+id = "hfhl-flat"
+name = "MISUMI aluminum extrusions HFHF, flat bar"
+license = "CC0-1.0"
+model = "hfhl-flat.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HFHF"] }
+rest = { type = "text", min = 1, max = 110, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."10-3"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."15-2"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."15-3"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."20-2"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."20-3"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."20-5"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."25-2"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."25-3"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."25-5"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."30-2"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."30-3"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."30-5"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."40-3"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."40-5"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."50-3"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."50-5"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"

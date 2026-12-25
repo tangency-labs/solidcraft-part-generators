@@ -1,0 +1,60 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "24ca6df6c5dcfe546fef8a53f44499402705c1d7"
+sources_hash = "sha256:fea6b7d84f781a373b3b0be3cf70243c2d83e50440c96e921492bc74d139dab7"
+method = "Read the cited page rendered large before opening the generator, wrote down the feature each printed size ends at, then compared. Every data cell of the size tables was compared by script with values typed from the rendered page. Drawn-only sizes were recomputed from the vector coordinates of the PDF. The recipe was followed by hand from the data to each face, with left and right, front and back in words. The page has no newer edition (_001 and _002 answer 404). Not checked: the built part (nothing was built, no tool of the repository was run except the hash), the wording and the refusals of the code readers in SolidCraft, the facing pages, other editions of the catalog in other regions."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2934: A, W, V, mass, extrusion and set screws of all 8 part numbers agree. W and V end at the inner walls of the tube, V only on 3060 and 4080."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2934: base 6 thick, C5 on the four corners, dia 13 holes 20 from the edges. The base of HFTANM is really W + 6.4 wide: printed in the side view and again in the plan view, W/2 + 3.2 leads to the hole line, and the tube is drawn flush with both sides. On 3060 and 4080 the wide side of the tube lies across the base, A lies along V; the recipe has the same. The printed masses are no evidence against it: in steel (7.85) the sizes give 728, 1165, 984 and 1600 g for the printed 800, 1000, 1100 and 1400 g, so two are 12 to 14 percent low and the other two 10 to 12 percent high."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2934: wall 3.2 on each side outside W and V, tube 140 from the top of the base, 146 overall. The inside ends at the top of the base."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2934: 30 from the open end and 110 over the base. 4-M6 is one hole in the middle of each wall; 6-M6 is two in each wide wall, W/4 from its inside corner and W/2 apart, and one in the middle of each narrow wall."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2934: SET is printed for all 8 stands. The heading of the table says that the set screws are included, the note under it that they are not; SET orders them."
+
+[[holes]]
+codes = 'HFTANK(6-3030|8-4040)(-SET)?'
+holes = 8
+source = "S1"
+page = "2934"
+note = "4-dia 13 through the base and 4-M6, one through each wall of the tube"
+
+[[holes]]
+codes = 'HFTANK(6-3060|8-4080)(-SET)?'
+holes = 10
+source = "S1"
+page = "2934"
+note = "4-dia 13 through the base and 6-M6: two through each wide wall, one through each narrow wall"
+
+[[holes]]
+codes = 'HFTANM(6-3030|8-4040)(-SET)?'
+holes = 6
+source = "S1"
+page = "2934"
+note = "2-dia 13 through the base and 4-M6, one through each wall of the tube"
+
+[[holes]]
+codes = 'HFTANM(6-3060|8-4080)(-SET)?'
+holes = 8
+source = "S1"
+page = "2934"
+note = "2-dia 13 through the base and 6-M6: two through each wide wall, one through each narrow wall"

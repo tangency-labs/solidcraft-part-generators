@@ -1,0 +1,48 @@
+format = "solidcraft-generator/2"
+id = "hfhl-channel"
+name = "MISUMI aluminum extrusions HFHC, channel"
+license = "CC0-1.0"
+model = "hfhl-channel.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HFHC"] }
+rest = { type = "text", min = 1, max = 110, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."1515-2"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."1530-2"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."2020-2"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."2040-2"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."2525-2"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."2550-3"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"

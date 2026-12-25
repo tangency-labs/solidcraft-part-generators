@@ -1,0 +1,23 @@
+== HBLSSB8-SET
+PASS      one closed body                                  spec         1  got          1           [S2 2019 US p.2786]
+PASS      one end face, -X                                 spec       -15  got   -15.0000  +-0.005  [S2 2019 US p.2786]
+PASS      other end face, +X                               spec        15  got    15.0000  +-0.005  [S2 2019 US p.2786]
+PASS      back of the upright, -Y                          spec         0  got     0.0000  +-0.005  [S2 2019 US p.2786]
+PASS      foot tip, +Y                                     spec        40  got    40.0000  +-0.005  [S2 2019 US p.2786]
+PASS      underside of the foot, -Z                        spec         0  got    -0.0000  +-0.005  [S2 2019 US p.2786]
+PASS      upright tip, +Z                                  spec        40  got    40.0000  +-0.005  [S2 2019 US p.2786]
+PASS      foot thickness 6: inner face over the underside  spec       yes  got        yes           [S2 2019 US p.2786]
+PASS      upright thickness: one inner face                spec       yes  got        yes           [S2 2019 US p.2786]
+GAP       upright thickness                                spec       5.8  got     5.8000           [S2 2019 US p.2786] DECLARED GAP: scaled from the drawing, not printed; never checked
+PASS      foot holes of dia 9: count                       spec         1  got          1           [S2 2019 US p.2786]
+PASS      foot hole 1 from the end face                    spec        15  got    15.0000  +-0.005  [S2 2019 US p.2786]
+PASS      foot hole 1 from the back of the upright         spec        30  got    30.0000  +-0.005  [S2 2019 US p.2786]
+PASS      upright holes of dia 9: count                    spec         1  got          1           [S2 2019 US p.2786]
+PASS      upright hole 1 from the end face                 spec        15  got    15.0000  +-0.005  [S2 2019 US p.2786]
+PASS      upright hole 1 over the underside                spec        20  got    20.0000  +-0.005  [S2 2019 US p.2786]
+PASS      foot holes go through: floors found              spec         0  got          0           [S2 2019 US p.2786]
+PASS      upright holes go through: floors found           spec         0  got          0           [S2 2019 US p.2786]
+PASS      no other round face                              spec         2  got          2           [S2 2019 US p.2786]
+GAP       mass                                             spec      34 g  got          -           [S2 2019 US p.2786] the page gives no density; never checked
+GAP       number of holes, counted on the page             spec         2  got          -           [S2 p.2786] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+18/18 passed, 3 declared gaps (GAP rows: shown, not counted)

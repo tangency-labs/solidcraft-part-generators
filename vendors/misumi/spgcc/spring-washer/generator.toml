@@ -1,0 +1,51 @@
+id = "misumi.spgcc.spring-washer"
+name = "MISUMI washers for coil springs (SPGCC, SPGCS, SPGCJ, SPGCK, SPGCM, SPGCW, SPGMC, SPGMS, SPGRC, SPGRS)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SPGMC20-16-6"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Washer for coil springs", "Spring washer", "Spring seat", "SPGCC"]
+keywords = ["spring retainer", "spring guide", "flanged washer", "coil spring", "compression spring"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "standard"
+generator  = "spgcc-spring-washer"
+pattern    = '^(?P<type>SPGC[CSJKMW])(?P<rest>[1-9]\d?-[1-9]\d?-[1-9]\d?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["SPGCS20-9-6", "SPGCC8-6-3"]
+negative_examples = ["SPGCC-6-3", "SPGCC20-9"]
+
+[[declares.matches]]
+id         = "tapped"
+generator  = "spgcc-tapped-spring-washer"
+pattern    = '^(?P<type>SPG[MR][CS])(?P<rest>[1-9]\d?-[1-9]\d?-[1-9]\d?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["SPGMC20-16-6", "SPGRS25-20-12"]
+negative_examples = ["SPGMC20-16", "SPGMC20-16-M6"]
+
+[inputs]
+part_type = { choices = ["SPGCC", "SPGCS", "SPGCJ", "SPGCK", "SPGCM", "SPGCW", "SPGMC", "SPGMS", "SPGRC", "SPGRS"] }
+H = { choices = ["8", "10", "12", "15", "20", "25", "30"] }
+D = { min = 6, max = 25 }
+N = { choices = ["3", "4", "5", "6", "8", "10", "12", "16"] }
+M = { choices = ["4", "6", "8", "10", "12", "16"] }
+
+[guarantee]
+not_guaranteed = [
+  "H, D and N are drawn at the middle of their printed limits; a real part lies anywhere within them.",
+  "The corner between hub and flange is drawn sharp: the page prints only \"R0.5 or less\".",
+  "The knurling of SPGRC and SPGRS is left out, and the tap drill is a usual one for the coarse thread: neither is printed.",
+  "Material, surface treatment and color are stated as printed and never checked. The printed roughness is not given."
+]

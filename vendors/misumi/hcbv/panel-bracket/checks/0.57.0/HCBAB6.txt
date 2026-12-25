@@ -1,0 +1,22 @@
+== HCBAB6
+PASS      one closed bracket body                                                         spec         1  got          1           [S2 2019 US p.2900]
+PASS      one end at x                                                                    spec     -17.5  got   -17.5000  +-0.005  [S2 2019 US p.2900]
+PASS      other end at x                                                                  spec      17.5  got    17.5000  +-0.005  [S2 2019 US p.2900]
+PASS      upright outside face at y                                                       spec         0  got     0.0000  +-0.005  [S2 2019 US p.2900]
+PASS      foot, free end at y                                                             spec        25  got    25.0000  +-0.005  [S2 2019 US p.2900]
+PASS      foot underside at z                                                             spec         0  got     0.0000  +-0.005  [S2 2019 US p.2900]
+PASS      upright, free end at z                                                          spec        25  got    25.0000  +-0.005  [S2 2019 US p.2900]
+GAP       T of the foot                                                                   spec         4  got          4           [S2 2019 US p.2900] printed at the upright only, drawn as thick here; never checked
+PASS      T of the upright: inside face at y                                              spec       yes  got        yes           [S2 2019 US p.2900]
+PASS      M5 holes of the upright (x, z): count                                           spec         1  got          1           [S2 2019 US p.2900]
+PASS      M5 hole, 17.5 from the side and 12 from the underside at (0, 12)                spec       yes  got        yes           [S2 2019 US p.2900] nearest found (0.0, 12.0)
+PASS      holes of the upright go through: floors found                                   spec         0  got          0           [S2 2019 US p.2900]
+GAP       thread of the M5 hole                                                           spec        M5  got          -           [S2 2019 US p.2900] drawn at the nominal size, without a helix; the pitch is not printed
+PASS      round holes of the foot (x, distance S from the upright's outside face): count  spec         2  got          2           [S2 2019 US p.2900]
+PASS      left hole at (-10, 10)                                                          spec       yes  got        yes           [S2 2019 US p.2900] nearest found (-10.0, 10.0)
+PASS      right hole at (10, 10)                                                          spec       yes  got        yes           [S2 2019 US p.2900] nearest found (10.0, 10.0)
+PASS      holes of the foot go through: floors found                                      spec         0  got          0           [S2 2019 US p.2900]
+PASS      round faces across both legs: count                                             spec         3  got          3           [S2 2019 US p.2900]
+GAP       mass                                                                            spec      17 g  got          -           [S2 2019 US p.2900] the page gives no density; never checked
+PASS      number of holes, counted on the page                                            spec         3  got          3           [S2 p.2900] two holes in the foot and the M5 hole in the upright
+17/17 passed, 3 declared gaps (GAP rows: shown, not counted)

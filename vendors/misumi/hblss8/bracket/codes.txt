@@ -1,0 +1,59 @@
+# Every bracket, with every printed set on two of them and one set on the others.
+HBLSS8
+HBLSS8-SET
+HBLSS8-SST
+HBLSS8-SEU
+HBLSS8-SSU
+HBLSS8-SEP
+HBLSS8-SSP
+HBLSS8-SEC
+HBLSSB8
+HBLSSB8-SET
+HBLSD8
+HBLSD8-SET
+HBLSS8-45
+HBLSS8-45-SET
+HBLSD8-45
+HBLSD8-45-SET
+HBLBL6
+HBLBL6-SET
+HBLBL8
+HBLBL8-SET
+HBLBL8-SST
+HBLBL8-SEU
+HBLBL8-SSU
+HBLBL8-SEP
+HBLBL8-SSP
+HBLPL6-5050
+HBLPL6-5050-DC10
+HBLPL6-5050-DC12
+HBLPL6-5050-DC14
+HBLPL6-5050-DC15
+HBLPL6-5050-DC17
+HBLPL6-5050-DC20
+HBLPL6-6060
+HBLPL6-6060-DC12
+HBLPL6-6060-DC20
+HBLPL8-8080
+HBLPL8-8080-DC12
+HBLPL8-8080-DC20
+# Refused.
+!HBLSD8-P  # HBLSD8-P: the places of the two foot holes along the width are not printed (2019 US catalog p.2786), so the part is not made; did you mean HBLSD8?
+!HBLPL6  # HBLPL6: a printed extrusion number must follow, 5050 or 6060, for example HBLPL6-5050 (2019 US catalog p.2749)
+!HBLPL8  # HBLPL8: the printed extrusion number 8080 must follow, HBLPL8-8080 (2019 US catalog p.2788)
+!HBLPL8-9090  # HBLPL8-9090: the printed sizes along its length add up to 145 mm, the printed length is 140 mm (2019 US catalog p.2825), so the part is not made
+!HBLSS8-P  # HBLSS8-P: P is not a printed alteration; printed, one per part number: SET, SST, SEU, SSU, SEP, SSP, SEC (2019 US catalog p.2786)
+!HBLBL8-SEC  # HBLBL8-SEC: SEC is not a printed alteration; printed, one per part number: SET, SST, SEU, SSU, SEP, SSP (2019 US catalog p.2787)
+!HBLSS8-45-SEC  # HBLSS8-45-SEC: SEC is not a printed alteration; printed, one per part number: SET, SST, SEU, SSU, SEP, SSP (2019 US catalog p.2824)
+!HBLBL6-DC12  # HBLBL6-DC12: DC12 is not a printed alteration; printed, one per part number: SET, SST, SEU, SSU, SEP, SSP (2019 US catalog p.2748)
+!HBLBL8-45  # HBLBL8-45: 45 is not a printed alteration; printed, one per part number: SET, SST, SEU, SSU, SEP, SSP (2019 US catalog p.2787)
+!HBLSD8-SET-SST  # HBLSD8-SET-SST: SET-SST is not a printed alteration; printed, one per part number: SET, SST, SEU, SSU, SEP, SSP, SEC (2019 US catalog p.2786)
+!HBLSS8SET  # HBLSS8SET: did you mean HBLSS8-SET?
+!HBLSD845  # HBLSD845: did you mean HBLSD8-45?
+!HBLSS845-SET  # HBLSS845-SET: did you mean HBLSS8-45-SET?
+!HBLPL6-5050-DC9  # HBLPL6-5050-DC9: DC 9 mm is outside DC10 to DC20 in 1 mm steps (2019 US catalog p.2749)
+!HBLPL8-8080-DC21  # HBLPL8-8080-DC21: DC 21 mm is outside DC10 to DC20 in 1 mm steps (2019 US catalog p.2788)
+!HBLPL6-6060-SET  # HBLPL6-6060-SET: SET is not a printed alteration; printed: DC10 to DC20 in 1 mm steps (2019 US catalog p.2749)
+!HBLPL8-8080-DC  # HBLPL8-8080-DC: DC is not a printed alteration; printed: DC10 to DC20 in 1 mm steps (2019 US catalog p.2788)
+!HBLPL8-8080-DC012  # HBLPL8-8080-DC012: DC012 is not a printed alteration; printed: DC10 to DC20 in 1 mm steps (2019 US catalog p.2788)
+!HBLPL6-5050DC12  # HBLPL6-5050DC12: did you mean HBLPL6-5050-DC12?

@@ -1,0 +1,15 @@
+[[rows]]
+designs = ["hfafst-key"]
+data = "sliders.csv"
+same = true
+[rows.values]
+hole_d = "thread_m"
+
+# The chamfer of the web corners is printed for HFAFSTA only.
+[[rows]]
+designs = ["hfafst-tee"]
+data = "sliders.csv"
+same = true
+[rows.values]
+hole_d = "thread_m"
+key_c = 'cell("scaled.csv", "value", "shape", key, "name", "key_c")'

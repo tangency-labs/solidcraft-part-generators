@@ -1,0 +1,49 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "136091f2af7e40b9c40e9b6f4eb27cc2567b4a2abbb518657c476d87b40d5fee"
+catalogue = "MISUMI FA catalog 2019 US: Washers for Coil Springs, Washer"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2546_001.pdf"
+pages = "2547 (right page of the PDF); the newer edition of 2019_US_2546.pdf"
+
+[[dimension]]
+id = 1
+item = "D, d and the spring each size is for"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2547, SSWA"
+status = "published"
+note = "data/sizes.csv"
+
+[[dimension]]
+id = 2
+item = "t 1.0 to 5.0"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2547, SSWA"
+status = "published"
+note = "data/types.csv; one list for all D"
+
+[[dimension]]
+id = 3
+item = "Limits D -0.1/-0.3, d +0.1/+0.3, t 0/-0.1"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2547, SSWA drawing"
+status = "published"
+note = "data/sizes.csv, data/types.csv; drawn at the middle"
+
+[[dimension]]
+id = 4
+item = "Letters: D outside, d hole, t between the flat faces"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2547, SSWA drawing"
+status = "labelled"
+note = "src/check.py measures each on that feature"

@@ -1,0 +1,7 @@
+key,shape,name,value,drawn_low,drawn_high,what,source,page,status
+HFAFSTB5-key_c,HFAFSTB5,key_c,1,1.06,1.20,chamfer of the four upright corners of the web; 4-C2 is printed for HFAFSTA only,S1,2909,derived
+HFAFSTB5L-key_c,HFAFSTB5L,key_c,1,1.06,1.20,chamfer of the four upright corners of the web; 4-C2 is printed for HFAFSTA only,S1,2909,derived
+HFAFSTB6-key_c,HFAFSTB6,key_c,1.4,1.49,1.61,chamfer of the four upright corners of the web; 4-C2 is printed for HFAFSTA only,S1,2909,derived
+HFAFSTB6L-key_c,HFAFSTB6L,key_c,1.4,1.49,1.61,chamfer of the four upright corners of the web; 4-C2 is printed for HFAFSTA only,S1,2909,derived
+HFAFSTB8-key_c,HFAFSTB8,key_c,2,2.01,2.01,chamfer of the four upright corners of the web; 4-C2 is printed for HFAFSTA only,S1,2909,derived
+HFAFSTB8L-key_c,HFAFSTB8L,key_c,2,2.01,2.01,chamfer of the four upright corners of the web; 4-C2 is printed for HFAFSTA only,S1,2909,derived

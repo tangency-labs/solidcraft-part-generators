@@ -1,0 +1,36 @@
+== HPTBD6-SET
+PASS      one closed bracket body                                                    spec         1  got          1           [S1 2019 US p.2755]
+PASS      left side                                                                  spec     -27.5  got   -27.5000  +-0.005  [S1 2019 US p.2755]
+PASS      right side                                                                 spec      27.5  got    27.5000  +-0.005  [S1 2019 US p.2755]
+PASS      upright outside face                                                       spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2755]
+PASS      foot end                                                                   spec        30  got    30.0000  +-0.005  [S1 2019 US p.2755]
+PASS      foot underside                                                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.2755]
+PASS      upright end                                                                spec        30  got    30.0000  +-0.005  [S1 2019 US p.2755]
+PASS      T of the foot: top face at z                                               spec       yes  got        yes           [S1 2019 US p.2755]
+PASS      T of the upright: inside face at y                                         spec       yes  got        yes           [S1 2019 US p.2755]
+PASS      R2 corners of the foot: count                                              spec         2  got          2           [S1 2019 US p.2755]
+PASS      foot corner round left at (-25.5, 28)                                      spec       yes  got        yes           [S1 2019 US p.2755] nearest found (-25.5, 28.0)
+PASS      foot corner round right at (25.5, 28)                                      spec       yes  got        yes           [S1 2019 US p.2755] nearest found (25.5, 28.0)
+PASS      R2 corners of the upright: count                                           spec         2  got          2           [S1 2019 US p.2755]
+PASS      upright corner round left at (-25.5, 28)                                   spec       yes  got        yes           [S1 2019 US p.2755] nearest found (-25.5, 28.0)
+PASS      upright corner round right at (25.5, 28)                                   spec       yes  got        yes           [S1 2019 US p.2755] nearest found (25.5, 28.0)
+PASS      openings along Y go through the plate: floors found                        spec         0  got          0           [S1 2019 US p.2755]
+PASS      upright slot left, left wall                                               spec       yes  got        yes           [S1 2019 US p.2755] slot width and direction
+PASS      upright slot left, right wall                                              spec       yes  got        yes           [S1 2019 US p.2755] slot width and direction
+PASS      upright slot right, left wall                                              spec       yes  got        yes           [S1 2019 US p.2755] slot width and direction
+PASS      upright slot right, right wall                                             spec       yes  got        yes           [S1 2019 US p.2755] slot width and direction
+PASS      upright slot arcs: count                                                   spec         4  got          4           [S1 2019 US p.2755]
+PASS      upright slot left, arc near the bend at (-15, 15)                          spec       yes  got        yes           [S1 2019 US p.2755] nearest found (-15.0, 15.0)
+PASS      upright slot left, arc far from the bend at (-15, 20)                      spec       yes  got        yes           [S1 2019 US p.2755] nearest found (-15.0, 20.0)
+PASS      upright slot right, arc near the bend at (15, 15)                          spec       yes  got        yes           [S1 2019 US p.2755] nearest found (15.0, 15.0)
+PASS      upright slot right, arc far from the bend at (15, 20)                      spec       yes  got        yes           [S1 2019 US p.2755] nearest found (15.0, 20.0)
+GAP       upright slots across the width                                             spec not printed  got          -           [S1 2019 US p.2755] drawn in the middle without a number
+GAP       foot holes across the width                                                spec not printed  got          -           [S1 2019 US p.2755] drawn in the middle without a number
+PASS      round holes of the foot: count                                             spec         2  got          2           [S1 2019 US p.2755]
+PASS      foot hole left (x, distance from the upright's outside face) at (-15, 20)  spec       yes  got        yes           [S1 2019 US p.2755] nearest found (-15.0, 20.0)
+PASS      foot hole right (x, distance from the upright's outside face) at (15, 20)  spec       yes  got        yes           [S1 2019 US p.2755] nearest found (15.0, 20.0)
+PASS      openings along Z go through the plate: floors found                        spec         0  got          0           [S1 2019 US p.2755]
+GAP       bend radii, inside and outside                                             spec not printed  got [0.9, 1.9]           [S1 2019 US p.2755] scaled from the side view; never checked
+GAP       mass                                                                       spec      69 g  got          -           [S1 2019 US p.2755] one printed mass for steel and stainless steel, and no density on the page; never checked
+GAP       number of holes, counted on the page                                       spec         2  got          -           [S1 p.2755] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+29/29 passed, 5 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,39 @@
+HCBCV5	HCBCV5: the places of its two mounting holes along the edges A are not printed (2019 US catalog p.2899), so the part is not made; HCBV5 is the bracket for middle mounting
+HCBCV6	HCBCV6: the places of its two mounting holes along the edges A are not printed (2019 US catalog p.2899), so the part is not made; HCBV6 is the bracket for middle mounting
+HCBCV8	HCBCV8: the places of its two mounting holes along the edges A are not printed (2019 US catalog p.2899), so the part is not made; HCBV8 is the bracket for middle mounting
+HCBCV8-45	HCBCV8-45: the places of its two mounting holes along the edges A are not printed (2019 US catalog p.2899), so the part is not made; HCBV8-45 is the bracket for middle mounting
+SHCBCV5	SHCBCV5: the places of its two mounting holes along the edges A are not printed (2019 US catalog p.2899), so the part is not made; SHCBV5 is the bracket for middle mounting
+SHCBCV6	SHCBCV6: the places of its two mounting holes along the edges A are not printed (2019 US catalog p.2899), so the part is not made; SHCBV6 is the bracket for middle mounting
+SHCBCV8	SHCBCV8: the places of its two mounting holes along the edges A are not printed (2019 US catalog p.2899), so the part is not made; SHCBV8 is the bracket for middle mounting
+SHCBCV8-45	SHCBCV8-45: the places of its two mounting holes along the edges A are not printed (2019 US catalog p.2899), so the part is not made; SHCBV8-45 is the bracket for middle mounting
+HCBR5	HCBR5: the size of the T-shaped foot that turns in the slot is not printed (2019 US catalog p.2899), so the part is not made
+HCBR6	HCBR6: the size of the T-shaped foot that turns in the slot is not printed (2019 US catalog p.2899), so the part is not made
+HCBR6S	HCBR6S: the size of the T-shaped foot that turns in the slot is not printed (2019 US catalog p.2899), so the part is not made
+HCBR8	HCBR8: the size of the T-shaped foot that turns in the slot is not printed (2019 US catalog p.2899), so the part is not made
+HCBR8-45	HCBR8-45: the size of the T-shaped foot that turns in the slot is not printed (2019 US catalog p.2899), so the part is not made
+HCBRB5	HCBRB5: the size of the T-shaped foot that turns in the slot is not printed (2019 US catalog p.2899), so the part is not made
+HCBRB6	HCBRB6: the size of the T-shaped foot that turns in the slot is not printed (2019 US catalog p.2899), so the part is not made
+HCBRB6S	HCBRB6S: the size of the T-shaped foot that turns in the slot is not printed (2019 US catalog p.2899), so the part is not made
+HCBRB8	HCBRB8: the size of the T-shaped foot that turns in the slot is not printed (2019 US catalog p.2899), so the part is not made
+HCBRB8-45	HCBRB8-45: the size of the T-shaped foot that turns in the slot is not printed (2019 US catalog p.2899), so the part is not made
+HCBA5	HCBA5: the sizes of the two counterbored holes for M5 are not printed (2019 US catalog p.2900), so the part is not made
+HCBAB5	HCBAB5: the sizes of the two counterbored holes for M5 are not printed (2019 US catalog p.2900), so the part is not made
+HCBAN6	HCBAN6: the countersink for M6 and its place along the 35 mm side are not printed (2019 US catalog p.2900), so the part is not made
+HCBAN8	HCBAN8: the countersink for M6 and its place along the 35 mm side are not printed (2019 US catalog p.2900), so the part is not made
+HCBAL5	HCBAL5: the size table prints No. 5, the drawing and the ordering examples print HCBAL6 (2019 US catalog p.2900); did you mean HCBAL6?
+HCBV6SET	HCBV6SET: did you mean HCBV6-SET?
+HCBV845	HCBV845: did you mean HCBV8-45?
+HCBA6SET	HCBA6SET: did you mean HCBA6-SET?
+SHCBV845-SET	SHCBV845-SET: did you mean SHCBV8-45-SET?
+HCBV6-SST	HCBV6-SST: SST is not a printed alteration; printed: SET (2019 US catalog p.2899)
+HCBA8-45	HCBA8-45: 45 is not a printed alteration; printed: SET (2019 US catalog p.2900)
+HCBAB6-MH	HCBAB6-MH: MH is not a printed alteration; printed: SET (2019 US catalog p.2900)
+HCBAL6	HCBAL6: the code is HCBAL6-<L>, with -CTW45 or -MH after it, for example HCBAL6-500-CTW45 (2019 US catalog p.2900)
+HCBAL61000	HCBAL61000: the code is HCBAL6-<L>, with -CTW45 or -MH after it, for example HCBAL6-500-CTW45 (2019 US catalog p.2900)
+HCBAL6S-CTW45	HCBAL6S-CTW45: the code is HCBAL6S-<L>, with -CTW45 or -MH after it, for example HCBAL6S-500-CTW45 (2019 US catalog p.2900)
+HCBAL6-49	HCBAL6-49: L 49 is outside 50 to 2000 mm (2019 US catalog p.2900)
+HCBAL6-2001	HCBAL6-2001: L 2001 is outside 50 to 2000 mm (2019 US catalog p.2900)
+HCBAL8-700-MW	HCBAL8-700-MW: did you mean HCBAL8-700-MH?
+HCBAL6-500-CTW45-MH	HCBAL6-500-CTW45-MH: the page prints CTW45 or MH, not both (2019 US catalog p.2900)
+HCBAL6-500-SET	HCBAL6-500-SET: the screw and nut set is not listed for HCBAL6 (2019 US catalog p.2900); order HCBAL6-500 and the screws and nuts on their own
+HCBAL6-500-LTC	HCBAL6-500-LTC: LTC is not a printed alteration; printed: CTW45, MH (2019 US catalog p.2900)

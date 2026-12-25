@@ -159,19 +159,28 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI tabbed brackets for 5 series extrusions (HBLFSNF5, HBLFSN5, HBLFSR5, HBLFSSW5, HBLFSD5, HBLFSDW5)](vendors/misumi/hblfsn5/tabbed-bracket/) | misumi.hblfsn5.tabbed-bracket | 0.1.0 | Reviewed | 19 | HBLFSNF5, HBLFSN5, HBLFSNB5, HBLFSNM5, CHBLFSN5, … |
 | [MISUMI thin, block and plate brackets and struts for 5 series (HBLSS5, HBLSD5, HBLST5, HBLBL5, HBLPL5, HFBL5)](vendors/misumi/hblss/bracket/) | misumi.hblss.bracket | 0.1.0 | Reviewed | 30 | HBLBL5, HBLPL5, HFBL5, HBLSSB5, HBLSS5, … |
 | [MISUMI brackets for 6 series extrusions: thin, one-slot, triangle and large (HBLSS6, HBLSD6, HBLST6, HBLTH6, HBLTF6, HBLTT6)](vendors/misumi/hblss6/bracket/) | misumi.hblss6.bracket | 0.1.0 | Reviewed | 36 | HBLTT6, NBLTT6, HBLTH6, HBLTF6, HBLTSW6, … |
+| [MISUMI thin, block and plate brackets for 8, 8-45 and 6 series (HBLSS8, HBLSD8, HBLSS8-45, HBLSD8-45, HBLBL6, HBLBL8, HBLPL)](vendors/misumi/hblss8/bracket/) | misumi.hblss8.bracket | 0.1.0 | Reviewed | 38 | HBLBL6, HBLBL8, HBLPL6-5050, HBLPL6-6060, HBLPL8-8080, … |
 | [MISUMI extruded brackets for 8-45 extrusions (HBLTSW8, HBLDSWT8-45, HBLTS845, NBLTD8-45, HBLTD8-45, HBLUD8-45)](vendors/misumi/hblts845/extruded-bracket/) | misumi.hblts845.extruded-bracket | 0.1.1 | Reviewed | 11 | HBLTSW8, HBLTS845, NBLTD8, HBLUD8, HBLTD8, … |
+| [MISUMI panel brackets for aluminum extrusions, steel, stainless steel and aluminum (HCBV, SHCBV, HCBA, HCBAB, HCBAL)](vendors/misumi/hcbv/panel-bracket/) | misumi.hcbv.panel-bracket | 0.1.0 | Reviewed | 38 | HCBAB6S, HCBA6S, HCBAB6, HCBAB8, HCBAB5, … |
 | [MISUMI cast bearing units (HDH, HDF, HDHCP, HDMC and HDTKP)](vendors/misumi/hdh/bearing-unit/) | misumi.hdh.bearing-unit | 0.2.0 | Reviewed | 46 | HDH, HDHCP, HDMC, HDF, HDTKP |
+| [MISUMI tapped sliders for aluminum extrusions (HFAFSTA, HFAFSTB)](vendors/misumi/hfafst/slider/) | misumi.hfafst.slider | 0.1.0 | Reviewed | 12 | HFAFSTA5L, HFAFSTA6L, HFAFSTA8L, HFAFSTA5, HFAFSTA6, … |
 | [MISUMI screws for aluminum extrusions: HFBCM flat head, HBCBM button head and HCBM truss head screws](vendors/misumi/hfbcm/extrusion-screw/) | misumi.hfbcm.extrusion-screw | 0.1.0 | Reviewed | 92 | HBCBM, SBCB, HFBCM, SHFBS, HFBMB, … |
 | [MISUMI press-in extrusion end caps, 5 series (HFC5, HFC30A5, HFC45A5, HFC60A5, HFCR5)](vendors/misumi/hfc/end-cap/) | misumi.hfc.end-cap | 0.1.2 | Reviewed | 24 | HFC5, HFCR5, HFC30A5, HFC45A5, HFC60A5 |
 | [MISUMI gas springs HFGSS and FRGSS, and HFGSS brackets](vendors/misumi/hfgss/gas-spring/) | misumi.hfgss.gas-spring | 0.1.0 | Reviewed | 29 | FRGSSA, FRGSSB, HFBRA, HFBRB, HFGSSA, … |
+| [MISUMI aluminum angles, channels, flat bars and rectangular tubes cut to length (HFHL, HFHC, HFHF, HFHQ)](vendors/misumi/hfhl/aluminum-profile/) | misumi.hfhl.aluminum-profile | 0.1.0 | Reviewed | 53 | HFHL, HFHC, HFHF, HFHQ |
+| [MISUMI L-shaped anchor stands for aluminum extrusions (HFLANK, HFLANB)](vendors/misumi/hflank/anchor-stand/) | misumi.hflank.anchor-stand | 0.1.0 | Reviewed | 16 | HFLANK6-3030, HFLANK6-3060, HFLANK8-4040, HFLANK8-4080, HFLANB6-3030, … |
 | [MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10](vendors/misumi/hfs/extrusion/) | misumi.hfs.extrusion | 0.20.4 | Reviewed | 552 | CAF5, HFS5, HFSB5, HFSP5, HFSY5, … |
+| [MISUMI anchor stands for aluminum extrusions (HFTANK, HFTANM)](vendors/misumi/hftank/anchor-stand/) | misumi.hftank.anchor-stand | 0.1.0 | Reviewed | 16 | HFTANK6-3030, HFTANK6-3060, HFTANK8-4040, HFTANK8-4080, HFTANM6-3030, … |
 | [MISUMI hinges: offset holes HHSOY, stepped HHPSSD and HHSD, spring HHSP, torque HHPT and HHPTF](vendors/misumi/hhsoy/hinge/) | misumi.hhsoy.hinge | 0.1.0 | Reviewed | 22 | HHPTF, HHPTFB, HHSD, HHSOY, HHSP, … |
 | [MISUMI hinges for aluminum extrusions: SHPSNA, SHHPSZ and detachable HHPNL/R, HHPNLK/RK, HHPNDLK/DRK](vendors/misumi/hinge/leaf-hinge/) | misumi.hinge.leaf-hinge | 0.1.0 | Reviewed | 46 | HHPNL, HHPNR, HHPNLK, HHPNLK-B, HHPNLK-S, … |
 | [MISUMI compact swivel leveling mounts, door caster kits and anchor feet (HNFJN, HNFJR, SQCM, HFDANK)](vendors/misumi/hnfjn/compact-mounts/) | misumi.hnfjn.compact-mounts | 0.1.0 | Reviewed | 44 | HFDANK, HFSANKW, HFSANK, SQCM, HNFJN, … |
 | [MISUMI HNTT, HNTA, HNTP, SHNTE and HNTASN8 insertion nuts and HNST stoppers](vendors/misumi/hnt/nut/) | misumi.hnt.nut | 0.8.0 | Reviewed | 213 | HNST6, HNST8, HNST5, SHNST5, SHNST6, … |
+| [MISUMI long nuts for HFS6 aluminum extrusions (HNTLF6, HNTLP6, HNTLS6, HNTALF6, HNTALP6, HNTALS6)](vendors/misumi/hntl/long-nut/) | misumi.hntl.long-nut | 0.1.0 | Reviewed | 25 | HNTLF6, SHNTLF6, HNTLP6, SHNTLP6, HNTLS6, … |
 | [MISUMI knurled handwheels and knurled knobs (HOK, HBK, HOKP, NOB, NKB, NOBA, NKBA and their types)](vendors/misumi/hok/knurled-knob/) | misumi.hok.knurled-knob | 0.1.0 | Reviewed | 176 | HOK, HBK, HOKW, HBKW, HOKS, … |
 | [MISUMI photo sensor cams (HPSC): solid, slit and open sector](vendors/misumi/hpsc/sensor-cam/) | misumi.hpsc.sensor-cam | 0.1.0 | Reviewed | 121 | HPSCN, HPSCWN, HPSC, HPSCW, HPSCZ, … |
 | [MISUMI sheet metal brackets for HFS5 extrusions (HPTSS, HPTLS, HPTCUL, HPTTS, HPTBS, HPTGS and more)](vendors/misumi/hptss/sheet-bracket/) | misumi.hptss.sheet-bracket | 0.1.0 | Reviewed | 38 | HPTBS5, SHPTBS5, HPTBD5, SHPTBD5, HPTBDW5, … |
+| [MISUMI sheet metal plates and brackets for HFS6 extrusions (HPTSS6, HPTLS6, HPTCUL6, HPTTS6, HPTPS6, HPTBS6, HPTGS6 and more)](vendors/misumi/hptss6/sheet-bracket/) | misumi.hptss6.sheet-bracket | 0.1.0 | Reviewed | 42 | HPTBS6, SHPTBS6, HPTBD6, SHPTBD6, HPTBD6-50, … |
+| [MISUMI sheet metal plates and brackets for HFS8 and HFS8-45 (HPTSS8, HPTSSL8, HPTLS8, HPTLD8, HPTCUL8, HPTBD8, HPTBDW8)](vendors/misumi/hptss8/sheet-bracket/) | misumi.hptss8.sheet-bracket | 0.1.0 | Reviewed | 34 | HPTBD8, HPTBDW8, SHPTBDW8, HPTLS8, SHPTLS8, … |
 | [MISUMI sheet metal brackets for HFS8-45 extrusions (HPTTS, HPTTD, HPTPS, HPTBS, SHPTBD, HPTGS)](vendors/misumi/hptts8/sheet-bracket/) | misumi.hptts8.sheet-bracket | 0.1.0 | Reviewed | 16 | HPTBS8, SHPTBS8, SHPTBD8-45, HPTBD8-45, SHPTBD8, … |
 | [MISUMI panel slide rails, rail connectors, sheet holders and sliding door extrusions](vendors/misumi/hrlflj/panel-profile/) | misumi.hrlflj.panel-profile | 0.1.0 | Reviewed | 25 | HRLFLJ2, HRLFLJ3, HRLCN5, HRLCN6, HRLCN8, … |
 | [MISUMI slot covers for aluminum extrusions (HSCZ, HSCM, HSCA, HSCL, HSCB, HSCV, HSCJ)](vendors/misumi/hsca/slot-cover/) | misumi.hsca.slot-cover | 0.1.0 | Reviewed | 54 | HSCZ, HSCM, HSCA, HSCAS, HSCL, … |
@@ -199,6 +208,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI US straight and flanged linear bushings](vendors/misumi/lb/linear-bushing/) | misumi.lb.linear-bushing | 0.1.8 | Reviewed | 1162 | LMK, LMKW, LHFR, SLHFR, LMUT, … |
 | [MISUMI hex nuts, flat washers and shim rings](vendors/misumi/lbnr/nut-washer-shim/) | misumi.lbnr.nut-washer-shim | 0.1.3 | Reviewed | 31 | PWF, SPWF, LBNR, SLBNR, KNTR, … |
 | [MISUMI spacers for linear bushings (LBS and LBSA, with the oil groove alteration MC)](vendors/misumi/lbs/bushing-spacer/) | misumi.lbs.bushing-spacer | 0.1.0 | Reviewed | 33 | LBSA, LBS |
+| [MISUMI post holders for aluminum extrusions (LCSA, LCSBN)](vendors/misumi/lcsa/post-holder/) | misumi.lcsa.post-holder | 0.1.0 | Reviewed | 12 | LCSBN5, LCSBN6, LCSB5, LCSB6, LCSA5, … |
 | [MISUMI height adjusting spacers for flanged linear bushings (LCSR, LCSS and LCSC)](vendors/misumi/lcsr/flange-spacer/) | misumi.lcsr.flange-spacer | 0.1.0 | Reviewed | 30 | LCSR, LCSS, LCSC |
 | [MISUMI wide linear bushing blocks (LHBBW, LHBBS, LHBBL and their variants)](vendors/misumi/lhbb/bushing-block/) | misumi.lhbb.bushing-block | 0.1.0 | Reviewed | 53 | LHSSC, LHSLC, LHSSWC, LHSLWC, LHBBW, … |
 | [MISUMI US compact and double flanged linear bushings](vendors/misumi/lhrk/flanged-bushing/) | misumi.lhrk.flanged-bushing | 0.1.0 | Reviewed | 67 | LHZCW, LHFCW-N, LHFCW, LHFCWF, LHFCWR, … |
@@ -209,6 +219,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI toggle clamps MC01, MC01H and MC04: horizontal and vertical handle](vendors/misumi/mc01/toggle-clamp/) | misumi.mc01.toggle-clamp | 0.1.0 | Reviewed | 23 | MC01, MC01H, MC04 |
 | [MISUMI large bore Oldham couplings (MFJ, MFJC and keyed and high rigidity types)](vendors/misumi/mfj/oldham-coupling/) | misumi.mfj.oldham-coupling | 0.2.0 | Reviewed | 76 | MFJC, MFJCLK, MFJCRK, MFJCWK, MFJCGWK, … |
 | [MISUMI oil-free bushing pillow blocks (MPRA, MPSA, MPCA, MPBA, MHCTS, MHCTW, MHCAS, MHCAW)](vendors/misumi/mpra/pillow-block/) | misumi.mpra.pillow-block | 0.1.0 | Reviewed | 84 | MPCA, MPRA, MPSA, MPBA, MHCTS, … |
+| [MISUMI mini rods (MRS, MRSB, MRSM, MRSK, MRSD, MRSS, MRSG, MRSF, MRSC)](vendors/misumi/mrs/mini-rod/) | misumi.mrs.mini-rod | 0.1.0 | Reviewed | 66 | MRS, MRSB, MRSM, MRSK, MRSD, … |
 | [MISUMI miniature slide screws with resin nut (MSSRA, MSSRW, MSSR, MSSRN) and the nut bracket MSSRH](vendors/misumi/mssr/slide-screw/) | misumi.mssr.slide-screw | 0.1.0 | Reviewed | 78 | MSSRW, MSSRN, MSSRH, MSSRA, MSSR |
 | [MISUMI dowel pins (MSV, MSTP, MST, THS and MTT types)](vendors/misumi/msv/dowel-pin/) | misumi.msv.dowel-pin | 0.1.0 | Reviewed | 69 | THS, THSS, MSTP, MSTPC, MSTPCS, … |
 | [MISUMI lead screws with stepped ends (MTSRK, MTSLK, MTSWK and MTSYK, with their finishes)](vendors/misumi/mts/lead-screw/) | misumi.mts.lead-screw | 0.1.0 | Reviewed | 94 | MTSRK, MTSBRK, RMTSRK, MTSTRK, MTSLK, … |
@@ -221,11 +232,15 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI US oil-free bushings](vendors/misumi/ofb/oil-free-bushing/) | misumi.ofb.oil-free-bushing | 0.1.5 | Checked | 189 | SHFZ, MPGZ, SHBZ, SHBR, SHTNZ, … |
 | [MISUMI cast pillow blocks and diamond flange units (PBT, PBR, HBT, HBR, PDR, PDB and PDRCP)](vendors/misumi/pbt/pillow-block/) | misumi.pbt.pillow-block | 0.1.0 | Reviewed | 81 | HBT, HBR, HBRS, HBRSX, PBT, … |
 | [MISUMI clamp plates (PCWN, PCW, PCWJ), shims (CPWC) and grub screw sets with a swivel pad (SGBS, SGTS, SGTP, SGKS, SGKG, SGKA)](vendors/misumi/pcwn/clamp-plate/) | misumi.pcwn.clamp-plate | 0.1.0 | Reviewed | 96 | SGBS, SGBSN, PCWN, PCW, PCWJ, … |
+| [MISUMI pipes (PISS, PISK, PISN, PIPS)](vendors/misumi/piss/pipe/) | misumi.piss.pipe | 0.1.0 | Reviewed | 103 | PISS, PISK, PISN, PIPS |
 | [MISUMI micro spring pins and spring plungers, JJPPN and PJ types](vendors/misumi/pjl/spring-plunger/) | misumi.pjl.spring-plunger | 0.1.1 | Reviewed | 42 | JJPPN, PJLH, PJLR, PJHR, PJLTP, … |
 | [MISUMI precision lock nuts (PLN and PLNY)](vendors/misumi/pln/precision-lock-nut/) | misumi.pln.precision-lock-nut | 0.1.0 | Reviewed | 28 | PLN, PLNY |
 | [MISUMI indexing plungers: lever, switch lever, push button and plate mounted (PMXRB, PXVB, PMXSR, PMXPB, PXSP)](vendors/misumi/pmxrb/indexing-plunger/) | misumi.pmxrb.indexing-plunger | 0.1.0 | Reviewed | 42 | PXVB, PXVBK, SPXVB, SPXVBK, PMXRB, … |
 | [MISUMI indexing plungers with knob: PXA, PMXA, FPXA, PXT, PXSA, PXSAN, PMXSB and PXAL types](vendors/misumi/pxa/indexing-plunger/) | misumi.pxa.indexing-plunger | 0.1.0 | Reviewed | 132 | PMXA, PMXK, PMXYA, PMXYK, PMXSB, … |
+| [MISUMI rods with selectable or configurable outer diameter (RDOC, RDOS, FRDOC and their other materials)](vendors/misumi/rdoc/rod/) | misumi.rdoc.rod | 0.1.0 | Reviewed | 51 | RDOC, RDOB, RDOM, RDSS, RDSSB, … |
+| [MISUMI hexagonal rods (RDRC, RDRF, RDRS, RDRG, RDRA)](vendors/misumi/rdrc/hexagonal-rod/) | misumi.rdrc.hexagonal-rod | 0.1.0 | Reviewed | 46 | RDRC, RDRF, RDRS, RDRG, RDRA |
 | [MISUMI rack gears (RGEA standard lengths, RGEAL and LRGEA configurable lengths)](vendors/misumi/rgea/rack-gear/) | misumi.rgea.rack-gear | 0.1.0 | Reviewed | 90 | RGEA, RGEAR, RGEAS, RGEAB, RGEAM, … |
+| [MISUMI precision rods (RGOC, RGOB, RGOM, RGOF, RGOS, RGOCG, RGOFG)](vendors/misumi/rgoc/precision-rod/) | misumi.rgoc.precision-rod | 0.1.0 | Reviewed | 43 | RGOC, RGOB, RGOM, RGOF, RGOS, … |
 | [MISUMI return guides for double speed chain extrusions (RNG)](vendors/misumi/rng/return-guide/) | misumi.rng.return-guide | 0.1.0 | Reviewed | 3 | RNG |
 | [MISUMI pipe rollers, straight type (ROLLA, ROLLM, ROLLS, ROLAU, ROLAG)](vendors/misumi/rolla/pipe-roller/) | misumi.rolla.pipe-roller | 0.1.0 | Reviewed | 97 | ROLLA, ROLAU, ROLAG, ROLLM, ROLLS |
 | [MISUMI rollers, straight and crowned (ROLS, ROUS, ROCS and 33 other types)](vendors/misumi/rols/roller/) | misumi.rols.roller | 0.1.0 | Reviewed | 148 | ROCS, ROCA, ROCUS, ROCUA, ROCGS, … |
@@ -271,9 +286,12 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI spacers, thin and hollow collars, slotted and shaped washers (SMKB, TASC, SGP, STPG, WL, KWS)](vendors/misumi/smkb/spacer-washer/) | misumi.smkb.spacer-washer | 0.1.0 | Reviewed | 84 | SGP, SGPBB, STPG, STPGB, STPGH, … |
 | [MISUMI nuts: compact, domed, tall, knurled, flanged, cylindrical and round (SNTRC, FNT, NT, FRNT, FRNUT, RBNT, RNSB, CRNT)](vendors/misumi/sntrc/nut/) | misumi.sntrc.nut | 0.1.0 | Reviewed | 122 | FNT, RBNT, FRNUT, FRSNUT, SNTRC, … |
 | [MISUMI roller chain sprockets 25B and 35B (SP25B, SSP25B, SP35B, BSP35B, SSP35B)](vendors/misumi/sp25b/sprocket/) | misumi.sp25b.sprocket | 0.1.0 | Reviewed | 119 | SP25B, SSP25B, SP35B, BSP35B, SSP35B |
+| [MISUMI washers for coil springs (SPGCC, SPGCS, SPGCJ, SPGCK, SPGCM, SPGCW, SPGMC, SPGMS, SPGRC, SPGRS)](vendors/misumi/spgcc/spring-washer/) | misumi.spgcc.spring-washer | 0.1.0 | Reviewed | 113 | SPGCC, SPGCS, SPGCJ, SPGCK, SPGCM, … |
 | [MISUMI hollow linear shafts, plain and one end tapped](vendors/misumi/spj/hollow-shaft/) | misumi.spj.hollow-shaft | 0.1.0 | Reviewed | 67 | SPJ, SSPJ, PSPJ, RSPJ, SPJT, … |
+| [MISUMI disk springs (SRBN, SSRBN)](vendors/misumi/srbn/disk-spring/) | misumi.srbn.disk-spring | 0.1.0 | Reviewed | 60 | SRBN, SSRBN |
 | [MISUMI miniature linear guides with standard, short and wide blocks (SSEB, SSEBS, SSEBM and their 2-block and L types)](vendors/misumi/sseb/miniature-guide/) | misumi.sseb.miniature-guide | 0.1.1 | Reviewed | 155 | SSEB, SSEBV, SSEBZ, SSEBL, SSEBLV, … |
 | [MISUMI miniature linear guides with long blocks (SSELB, SSEL2B, SSELBL, SSEL2BL, with their V and Z grades)](vendors/misumi/sselb/miniature-guide/) | misumi.sselb.miniature-guide | 0.1.0 | Reviewed | 61 | SSELB, SSELBV, SSELBZ, SSELBL, SSELBLV, … |
+| [MISUMI washers for coil springs (SSWA)](vendors/misumi/sswa/washer/) | misumi.sswa.washer | 0.1.0 | Reviewed | 70 | SSWA |
 | [MISUMI US flanged shaft supports](vendors/misumi/sth/flanged-shaft-support/) | misumi.sth.flanged-shaft-support | 0.1.2 | Reviewed | 113 | STHRB, STHRBL, STHR, STHRL, SSTHR, … |
 | [MISUMI stopper bolts, stopper screws and locating bolts (STRCB, STRB, STRC, STSCC, STCB, STBB, STCA, STBA)](vendors/misumi/strcb/stopper-bolt/) | misumi.strcb.stopper-bolt | 0.1.0 | Reviewed | 78 | STCB, STCBM, SSTCB, STBB, STBBM, … |
 | [MISUMI oil free slide plates (STRL, STRLU, STRLUP, STRLT)](vendors/misumi/strl/slide-plate/) | misumi.strl.slide-plate | 0.1.0 | Reviewed | 129 | STRL, STRLU, STRLUP, STRLT |
@@ -288,11 +306,14 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI UL and UTT stainless round wire springs](vendors/misumi/ul/round-wire-spring/) | misumi.ul.round-wire-spring | 0.1.0 | Reviewed | 60 | UL, UTT |
 | [MISUMI crowned mold bearings, urethane or silicone rubber tire (UMBBR, UMBWR, UMSBR, UMSWR, SUMBBR)](vendors/misumi/umbbr/mold-bearing/) | misumi.umbbr.mold-bearing | 0.1.0 | Reviewed | 64 | UMBBR, UMBWR, UMSBR, UMSWR, SUMBBR |
 | [MISUMI universal joints, single and double (UNKA, UNKW)](vendors/misumi/unka/universal-joint/) | misumi.unka.universal-joint | 0.1.1 | Reviewed | 10 | UNKA, UNKW, CSC |
+| [MISUMI urethane washers (URWS, URFS, UAWS, URHWH, UREWH, VULFH, URCES and others)](vendors/misumi/urws/urethane-washer/) | misumi.urws.urethane-washer | 0.1.0 | Reviewed | 115 | URWS, URWH, URWM, URWL, UAWS, … |
 | [MISUMI oil free slide plates, 5 mm (UTW)](vendors/misumi/utw/slide-plate/) | misumi.utw.slide-plate | 0.1.0 | Reviewed | 19 | UTW |
 | [MISUMI round bar handles (UGFN, UWASN, UWASNB, UWANSS, UWANG, UWANSG, USAST, USASTS)](vendors/misumi/uwasn/round-bar-handle/) | misumi.uwasn.round-bar-handle | 0.2.0 | Reviewed | 49 | USAST, USASTS, UWANG, UWANSG, UGFN, … |
 | [MISUMI WF, WL, WT and WM round wire compression springs, outside diameter selectable](vendors/misumi/wfspring/round-wire-spring/) | misumi.wfspring.round-wire-spring | 0.1.0 | Reviewed | 136 | WF, WL, WT, WM |
 | [MISUMI work guides (straight WGH, L-shaped WGL, height adjusting WGDL, pedestal WGD)](vendors/misumi/wgh/work-guide/) | misumi.wgh.work-guide | 0.1.0 | Reviewed | 50 | WGDLJ, WGDLN, WGDLNE, WGLBC, WGLMC, … |
+| [MISUMI rubber washers (WRBN, WRBC, WRBP, WUNS, WRBS, WRBA, WRBF, WRBR, WRBW, with adhesive and configurable)](vendors/misumi/wrbn/rubber-washer/) | misumi.wrbn.rubber-washer | 0.1.0 | Reviewed | 92 | WRBN, WRBC, WRBP, WUNS, WRBS, … |
 | [MISUMI idler shafts (WS)](vendors/misumi/ws/idler-shaft/) | misumi.ws.idler-shaft | 0.1.0 | Reviewed | 6 | WS |
+| [MISUMI sponge washers (WSGC, WSGP, WSGB, WSEA, WSGA, WSGF, with adhesive and configurable)](vendors/misumi/wsgc/sponge-washer/) | misumi.wsgc.sponge-washer | 0.1.0 | Reviewed | 116 | WSGC, WSGP, WSGB, WSEA, WSGA, … |
 | [SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2](vendors/skf/ge/radial-bearing/) | skf.ge.radial-bearing | 0.1.4 | Reviewed | 11 | GE |
 
 <!-- generators:end -->

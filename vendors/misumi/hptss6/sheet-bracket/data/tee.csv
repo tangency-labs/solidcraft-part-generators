@@ -1,0 +1,4 @@
+key,plate_t,bar_l,bar_w,total,stem_w,half,chamfer,hole_d,bar_end,bar_side,bar_pitch,stem_side,stem_cross,stem_end,stem_pitch,source,page,status
+HPTTS6,3.2,100,28,90,28,50,5,6.6,10,14,,,,10,30,S1,2755,labelled
+SHPTTS6,3,100,28,90,28,50,5,6.6,10,14,,,,10,30,S1,2755,labelled
+HPTTD6,3.2,150,58,120,58,,5,6.6,14,14,30,14,30,10,30,S1,2755,labelled

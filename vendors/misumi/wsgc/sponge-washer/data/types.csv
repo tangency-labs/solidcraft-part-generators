@@ -1,0 +1,25 @@
+key,kind,adhesive,material,hardness,color,series,source,page,status
+WSGC,selectable,no,chloroprene rubber sponge,Asker C25,black,,S1,2573,published
+WSGP,selectable,no,EPDM synthetic rubber sponge,Asker 80,black,,S1,2573,published
+WSGB,selectable,no,NBR sponge,Asker C30,black,,S1,2573,published
+WSEA,selectable,no,EPT Sealer,Asker C5 or less,black,,S1,2573,published
+WSGA,selectable,no,silicone rubber sponge,Asker C35,orange,,S1,2573,published
+WSGF,selectable,no,fluoro rubber sponge,Asker C35,black,,S1,2573,published
+WSGCA,selectable,yes,chloroprene rubber sponge,Asker C25,black,,S1,2573,published
+WSGPA,selectable,yes,EPDM synthetic rubber sponge,Asker 80,black,,S1,2573,published
+WSGBA,selectable,yes,NBR sponge,Asker C30,black,,S1,2573,published
+WSEAA,selectable,yes,EPT Sealer,Asker C5 or less,black,,S1,2573,published
+WSGAA,selectable,yes,silicone rubber sponge,Asker C35,orange,,S1,2573,published
+WSGFA,selectable,yes,fluoro rubber sponge,Asker C35,black,,S1,2573,published
+WSGNC,configurable,no,chloroprene rubber sponge,Asker C25,black,common,S1,2573,published
+WSGNP,configurable,no,EPDM synthetic rubber sponge,Asker 80,black,common,S1,2573,published
+WSGNB,configurable,no,NBR sponge,Asker C30,black,common,S1,2573,published
+WSEPA,configurable,no,EPT Sealer,Asker C5 or less,black,common,S1,2573,published
+WSGNA,configurable,no,silicone rubber sponge,Asker C35,orange,common,S1,2573,published
+WSGNF,configurable,no,fluoro rubber sponge,Asker C35,black,fluoro,S1,2573,published
+WSGNCA,configurable,yes,chloroprene rubber sponge,Asker C25,black,common,S1,2573,published
+WSGNPA,configurable,yes,EPDM synthetic rubber sponge,Asker 80,black,common,S1,2573,published
+WSGNBA,configurable,yes,NBR sponge,Asker C30,black,common,S1,2573,published
+WSEPAA,configurable,yes,EPT Sealer,Asker C5 or less,black,common,S1,2573,published
+WSGNAA,configurable,yes,silicone rubber sponge,Asker C35,orange,common,S1,2573,published
+WSGNFA,configurable,yes,fluoro rubber sponge,Asker C35,black,fluoro,S1,2573,published

@@ -1,0 +1,82 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "24ca6df6c5dcfe546fef8a53f44499402705c1d7"
+sources_hash = "sha256:37a9036a6deb6ec0973e4e8fe0dcdcfd64b3ca299d8ea450d17a4376d777a323"
+method = "Pages 2899 and 2900 rendered large and read, with a written list of every printed size and the feature its extension lines end at, before the generator was opened. That list was then compared by script with data/bent.csv, data/angle.csv, data/long.csv and data/types.csv and with the size rows of the recipes, and by reading with data/bends.csv, data/refused.csv, the recipes, the three code readers, the checker and the row map. The bends and the thickness of the feet measured again from the line art of the pages. Not checked: nothing was built or measured in SolidCraft, no test, linter or gate was run, and no manufacturer CAD was compared. Read again on 2026-12-25 after a correction: rows 3, 4 and 5 on pages 2899 and 2900, with the bends and legs measured again from the line art, and page 2899 also in the newer edition 2019_US_2898_001.pdf; rows 4 and 5 are settled. Read once more on 2026-12-25 by another reader: page 2899 in 2019_US_2898_001.pdf (no _002 is published) and page 2900 against every row of data/, the design tables, the size rows of the recipes, the descriptions of the code readers and the checker, with the bends measured again; row 7 and source S1 are settled, row 3 stays open for one number of its note, so sources_hash is not renewed."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2899: 30/40/50/50, 18/25/35/35 and 10/10/15/17.5, the same for steel and stainless steel; no difference. S runs from the outside face of the upright to the arc center of the slot that lies near the upright."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2899: 2.3 (2) for No. 5 and 3.2 (3) for the others; M5 at A/2 from the side and from the underside; two holes of 5.5 at 7.5 and 15; slots 6.6 wide, 5 between the arc centers, A - 20 apart. The distance of the slots from the sides is not printed; the drawing has them in the middle, and not_guaranteed says so."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2899: not printed, scaled from the pictures over every size printed along the same direction. Outside 2.03 to 6.3, inside 1.02 to 3.2, No. 5 inside 0.76 to 1.4; the smallest results, rounded down, are 2.0, 1.0 and 0.7, as the data, the recipe and the generator say. The last range is corrected as this reading measured it. Appearance only; no hole or fit depends on it."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2900: 35, 25, 25, 7.5, 20, dia 6.6, M5 at 17.5 and 12 and S 10/12/15 agree. The arrows of the 4 end at the two faces of the upright; the foot has no thickness on HCBA and HCBAB, only on HCBAN beside it. The foot is drawn 4.0 thick against the printed 25. generator.toml, README.md and sources.toml now say that the 4 stands at the upright only, and the checker has T of the foot as a GAP row for the aluminum brackets and as a real row for the steel ones. The small round in the inside corner is named in generator.toml and README.md."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2900: 25, 25, dia 6.6 at 20, M5 at 12 from the end and 12 up, S 10/12/15 and L 50 to 2000 agree. The arrows of the 4 end at the upright; the foot has no thickness, and the note, generator.toml, README.md and the GAP row of the checker now say so. The picture is not to scale, so 4 for the foot rests on both legs being drawn alike. The first row of the table prints No. 5 where the drawing and the examples print HCBAL6, as noted."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2900: 45 degrees on both ends, M5 at 20 mm from the end with CTW45, one more M5 in the middle of L with MH. The picture shows the upright cut at 45 degrees and shortest at its free edge, the foot square across its depth; the recipe cuts the same. Where L is measured is not printed and is named. The ordering form prints CTW45 / MW with a slash and each example has one of them: nothing on the page orders both together, and nothing forbids it in words."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "2899 in the newer edition and 2900: 17 rows of masses, screws, nuts, materials and set screws, no difference. The newer edition prints Trivalent Chromate for the steel type, and its SET field has no RoHS remark; 2900 prints that remark for the aluminum types only. data/types.csv, the design tables and the descriptions of the code readers say the same. HCBAL prints no mass and no set."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "Each named size is missing on the page. HCBCV and SHCBCV: S gives the distance of the two mounting holes from the outside face of the panel plate and 5 the slot length; A/2 is printed twice, both times to the M5 hole. No number places the mounting holes along the edges A."
+
+[[holes]]
+codes = 'S?HCBV5(-SET)?'
+holes = 3
+source = "S1"
+page = "2899"
+note = "two holes in the foot and the M5 hole in the upright"
+
+[[holes]]
+codes = 'S?HCBV(6|8|8-45)(-SET)?'
+holes = 1
+source = "S1"
+page = "2899"
+note = "the M5 hole in the upright; the two openings of the foot are slots"
+
+[[holes]]
+codes = 'HCBAB?(6|6S|8)(-SET)?'
+holes = 3
+source = "S2"
+page = "2900"
+note = "two holes in the foot and the M5 hole in the upright"
+
+[[holes]]
+codes = 'HCBAL(6|6S|8)-\d+(-CTW45)?'
+holes = 4
+source = "S2"
+page = "2900"
+note = "two holes in the foot and two M5 holes in the upright; the page prints 2-M5, and dia 6.6 without a count but draws two"
+
+[[holes]]
+codes = 'HCBAL(6|6S|8)-\d+-MH'
+holes = 5
+source = "S2"
+page = "2900"
+note = "the four holes of the plain bracket and one M5 hole in the middle of L"

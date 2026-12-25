@@ -1,0 +1,7 @@
+key,shape,name,value,drawn_low,drawn_high,what,source,page,status
+HBLSS8-upright_t,HBLSS8,upright_t,5.8,5.84,6.15,thickness of the upright; the 6 is printed at the foot only,S2,2786,derived
+HBLSSB8-upright_t,HBLSSB8,upright_t,5.8,5.84,6.15,thickness of the upright; the 6 is printed at the foot only,S2,2786,derived
+HBLSD8-upright_t,HBLSD8,upright_t,6,6.00,6.00,thickness of the upright; the 6 is printed at the foot only,S2,2786,derived
+HBLPL8-8080-back_hole_d,HBLPL8-8080,back_hole_d,9,9.00,12.81,diameter of the four holes with the counterbore in the back; printed at a front one only,S3,2788,derived
+HBLPL8-8080-back_cb_d,HBLPL8-8080,back_cb_d,14,14.00,19.79,counterbore diameter of the four holes with the counterbore in the back; printed at a front one only,S3,2788,derived
+HBLPL8-8080-back_depth,HBLPL8-8080,back_depth,9,9.00,9.81,counterbore depth of the four holes with the counterbore in the back; printed at a front one only,S3,2788,derived

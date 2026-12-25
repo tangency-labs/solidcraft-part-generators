@@ -1,0 +1,59 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "5ea74b1ad8f4a16d6cca03711fb332b4dbf5ce9aaef1a9155c1d67462dc86f2f"
+catalogue = "MISUMI FA catalog 2019 US: Mini Rods"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2492.pdf"
+pages = "2493 (right page of the PDF); no later edition of this file was found on 2026-12-24"
+
+[[dimension]]
+id = 1
+item = "46 diameters and the range of L"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2493, size table"
+status = "published"
+note = "data/sizes.csv"
+
+[[dimension]]
+id = 2
+item = "AC 0.5 to 10 with D - 2(AC tan 15) at least 0.2"
+value = ""
+source = ["S1"]
+source_text = "printed note"
+page = "2493, Part Number Alterations"
+status = "published"
+note = "data/sizes.csv, ac_max: the longest AC in 0.1 mm steps that keeps the printed tip"
+
+[[dimension]]
+id = 3
+item = "Letters: D ground outside, L end face to end face, AC left end face to the full diameter, 15 degrees a side"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2493 drawing and Point Taper"
+status = "labelled"
+note = "src/check.py measures each on that feature"
+
+[[dimension]]
+id = 4
+item = "2-Deburring"
+value = ""
+source = ["S1"]
+source_text = "drawing label without a size"
+page = "2493 drawing"
+status = "approximate"
+note = "left out: drawn sharp"
+
+[[dimension]]
+id = 5
+item = "Types, materials, hardness and surface treatments"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2493, type table"
+status = "published"
+note = "data/types.csv"

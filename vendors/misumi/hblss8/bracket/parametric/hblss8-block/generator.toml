@@ -1,0 +1,28 @@
+format = "solidcraft-generator/2"
+id = "hblss8-block"
+name = "MISUMI block brackets for 6 and 8 series extrusions"
+license = "CC0-1.0"
+model = "hblss8-block.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HBLBL6", "HBLBL8"] }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."HBLBL6"]
+source = "S1"
+page = "2019 US p.2748"
+status = "needs_review"
+note = "Printed block and bores"
+
+[rows."HBLBL8"]
+source = "S2"
+page = "2019 US p.2787"
+status = "needs_review"
+note = "Printed block and bores"

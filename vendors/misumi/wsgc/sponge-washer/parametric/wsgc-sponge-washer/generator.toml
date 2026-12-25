@@ -1,0 +1,28 @@
+format = "solidcraft-generator/2"
+id = "wsgc-sponge-washer"
+name = "MISUMI sponge washers (WSGC, WSGP, WSGB, WSEA, WSGA, WSGF, with adhesive and configurable)"
+license = "CC0-1.0"
+model = "wsgc-sponge-washer.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["WSGC", "WSGP", "WSGB", "WSEA", "WSGA", "WSGF", "WSGCA", "WSGPA", "WSGBA", "WSEAA", "WSGAA", "WSGFA", "WSGNC", "WSGNP", "WSGNB", "WSEPA", "WSGNA", "WSGNF", "WSGNCA", "WSGNPA", "WSGNBA", "WSEPAA", "WSGNAA", "WSGNFA"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}\-{code}'
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."RING"]
+source = "S1"
+page = "2019 US p.2573"
+status = "needs_review"
+note = "Printed D, V and T, nominal"
+
+[rows."DISC"]
+source = "S1"
+page = "2019 US p.2573"
+status = "needs_review"
+note = "V0: no hole"

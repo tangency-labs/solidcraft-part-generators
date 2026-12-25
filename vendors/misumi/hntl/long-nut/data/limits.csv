@@ -1,0 +1,7 @@
+name,value,meaning,source,page,status
+edge,5,smallest N and XA; the last hole is at most L - 5,S1,2763,published
+pitch_per_m,2,P is at least 2M and at most L - 2M,S1,2763,published
+holes_min,2,smallest S,S1,2763,published
+holes_max,20,largest S,S1,2763,published
+spots_max,5,number of tapped holes of the types with configurable hole positions,S1,2763,published
+threads,M3|M4|M5|M6,sizes M of the tapped holes,S1,2763,published

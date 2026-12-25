@@ -1,0 +1,49 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "bbcc786ec0fcef7b81d275989eceee3c672f120a1afd2cf5adeb2f3b9036c9fc"
+catalogue = "MISUMI FA catalog 2019 US: Anchor Stands for Aluminum Extrusions"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2932.pdf"
+pages = "2933 (right page of the PDF); no red-corrected file (_002) is published"
+
+[[dimension]]
+id = 1
+item = "Outline: width, upright, foot, thickness"
+value = "30, 60, 40, 80; 200; 70; 6"
+source = ["S1"]
+source_text = "drawing label"
+page = "2933 drawings"
+status = "labelled"
+note = "200 and 70 are both measured over the outside of the corner."
+
+[[dimension]]
+id = 2
+item = "Anchor hole"
+value = "dia 13, 45 from the back of the upright, on the center line"
+source = ["S1"]
+source_text = "drawing label"
+page = "2933 drawings"
+status = "labelled"
+note = "15, 30, 20 and 40 from the side are half the width."
+
+[[dimension]]
+id = 3
+item = "Slots"
+value = "7 or 9 wide, 50 between the arc centers; lower one from 50, upper one from 130 over the underside; pitch 30 or 40"
+source = ["S1"]
+source_text = "drawing label"
+page = "2933 drawings"
+status = "labelled"
+note = "The extension lines of 50 and 130 end at the arc centers, not at the ends of the slots. The two columns lie evenly about the center line: drawn 15.0 of 60 and 20.0 of 80 mm from the side."
+
+[[dimension]]
+id = 4
+item = "Material, surface treatment, mass, screws, nuts, SET"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2933 tables"
+status = "published"
+note = "data/types.csv. HFLANB is HFLANK with black oxide."

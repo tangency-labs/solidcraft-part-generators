@@ -1,0 +1,100 @@
+format = "solidcraft-generator/2"
+id = "hntl-nut"
+name = "MISUMI long nuts HNTL and HNTAL, HFS6 series"
+license = "CC0-1.0"
+model = "hntl-nut.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HNTLF6", "SHNTLF6", "HNTLP6", "SHNTLP6", "HNTLS6", "SHNTLS6", "HNTALF6", "HNTALP6", "SHNTALP6", "HNTALS6", "SHNTALS6", "SHNTALF6", "HNTK6", "HNTLG6", "SHNTLG6", "HNTK8", "HNTLG8", "SHNTLG8", "HNTLF8", "SHNTLF8", "HNTLP8", "SHNTLP8", "HNTLS8", "SHNTLS8", "HNTALF8", "HNTALP8", "SHNTALP8", "HNTALS8", "SHNTALS8"] }
+rest = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}[\-{rest}]'
+
+[[template]]    # the hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."pre-plain"]
+source = "S1"
+page = "2019 US p.2763"
+status = "needs_review"
+note = "Printed section; width of the back scaled from the drawing"
+
+[rows."pre-pitch"]
+source = "S1"
+page = "2019 US p.2763"
+status = "needs_review"
+note = "Printed section; width of the back scaled from the drawing"
+
+[rows."pre-1"]
+source = "S1"
+page = "2019 US p.2763"
+status = "needs_review"
+note = "Printed section; width of the back scaled from the drawing"
+
+[rows."pre-2"]
+source = "S1"
+page = "2019 US p.2763"
+status = "needs_review"
+note = "Printed section; width of the back scaled from the drawing"
+
+[rows."pre-3"]
+source = "S1"
+page = "2019 US p.2763"
+status = "needs_review"
+note = "Printed section; width of the back scaled from the drawing"
+
+[rows."pre-4"]
+source = "S1"
+page = "2019 US p.2763"
+status = "needs_review"
+note = "Printed section; width of the back scaled from the drawing"
+
+[rows."pre-5"]
+source = "S1"
+page = "2019 US p.2763"
+status = "needs_review"
+note = "Printed section; width of the back scaled from the drawing"
+
+[rows."post-plain"]
+source = "S1"
+page = "2019 US p.2763"
+status = "needs_review"
+note = "Printed section; width of the back scaled from the drawing"
+
+[rows."post-pitch"]
+source = "S1"
+page = "2019 US p.2763"
+status = "needs_review"
+note = "Printed section; width of the back scaled from the drawing"
+
+[rows."post-1"]
+source = "S1"
+page = "2019 US p.2763"
+status = "needs_review"
+note = "Printed section; width of the back scaled from the drawing"
+
+[rows."post-2"]
+source = "S1"
+page = "2019 US p.2763"
+status = "needs_review"
+note = "Printed section; width of the back scaled from the drawing"
+
+[rows."post-3"]
+source = "S1"
+page = "2019 US p.2763"
+status = "needs_review"
+note = "Printed section; width of the back scaled from the drawing"
+
+[rows."post-4"]
+source = "S1"
+page = "2019 US p.2763"
+status = "needs_review"
+note = "Printed section; width of the back scaled from the drawing"
+
+[rows."post-5"]
+source = "S1"
+page = "2019 US p.2763"
+status = "needs_review"
+note = "Printed section; width of the back scaled from the drawing"

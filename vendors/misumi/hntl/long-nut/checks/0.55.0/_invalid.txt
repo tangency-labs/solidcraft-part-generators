@@ -1,0 +1,38 @@
+SHNTALF6-400	SHNTALF6: not listed in stainless steel (2019 US catalog p.2763); did you mean HNTALF6?
+HNTK6	HNTK6: the height of the flange is not printed (2019 US catalog p.2763), so the part is not made
+HNTLG6	HNTLG6: the height of the flange is not printed (2019 US catalog p.2763), so the part is not made
+SHNTLG6	SHNTLG6: the height of the flange is not printed (2019 US catalog p.2763), so the part is not made
+HNTK8	HNTK8: the height of the flange is not printed (2019 US catalog pp.2803 and 2838), so the part is not made
+HNTLG8	HNTLG8: the height of the flange is not printed (2019 US catalog pp.2803 and 2838), so the part is not made
+SHNTLG8	SHNTLG8: the height of the flange is not printed (2019 US catalog pp.2803 and 2838), so the part is not made
+HNTLF8-400	HNTLF8: the pages that print the section of this part number differ: A 5.8, B 10, E 3.5, T 4.1 on p.2803 and A 9.8, B 17, E 6, T 9 on p.2838 (2019 US catalog), so the part is not made
+SHNTLF8-400	SHNTLF8: the pages that print the section of this part number differ: A 5.8, B 10, E 3.5, T 4.1 on p.2803 and A 9.8, B 17, E 6, T 9 on p.2838 (2019 US catalog), so the part is not made
+HNTLP8-400	HNTLP8: the pages that print the section of this part number differ: A 5.8, B 10, E 3.5, T 4.1 on p.2803 and A 9.8, B 17, E 6, T 9 on p.2838 (2019 US catalog), so the part is not made
+SHNTLP8-400	SHNTLP8: the pages that print the section of this part number differ: A 5.8, B 10, E 3.5, T 4.1 on p.2803 and A 9.8, B 17, E 6, T 9 on p.2838 (2019 US catalog), so the part is not made
+HNTLS8-400	HNTLS8: the pages that print the section of this part number differ: A 5.8, B 10, E 3.5, T 4.1 on p.2803 and A 9.8, B 17, E 6, T 9 on p.2838 (2019 US catalog), so the part is not made
+SHNTLS8-400	SHNTLS8: the pages that print the section of this part number differ: A 5.8, B 10, E 3.5, T 4.1 on p.2803 and A 9.8, B 17, E 6, T 9 on p.2838 (2019 US catalog), so the part is not made
+HNTALF8-400	HNTALF8: the pages that print the section of this part number differ: A 5.8, B 8, E 2.5, T 3.2 on p.2803 and A 9.8, B 14.5, E 4.5, T 6.5 on p.2838 (2019 US catalog), so the part is not made
+HNTALP8-400	HNTALP8: the pages that print the section of this part number differ: A 5.8, B 8, E 2.5, T 3.2 on p.2803 and A 9.8, B 14.5, E 4.5, T 6.5 on p.2838 (2019 US catalog), so the part is not made
+SHNTALP8-400	SHNTALP8: the pages that print the section of this part number differ: A 5.8, B 8, E 2.5, T 3.2 on p.2803 and A 9.8, B 14.5, E 4.5, T 6.5 on p.2838 (2019 US catalog), so the part is not made
+HNTALS8-400	HNTALS8: the pages that print the section of this part number differ: A 5.8, B 8, E 2.5, T 3.2 on p.2803 and A 9.8, B 14.5, E 4.5, T 6.5 on p.2838 (2019 US catalog), so the part is not made
+SHNTALS8-400	SHNTALS8: the pages that print the section of this part number differ: A 5.8, B 8, E 2.5, T 3.2 on p.2803 and A 9.8, B 14.5, E 4.5, T 6.5 on p.2838 (2019 US catalog), so the part is not made
+HNTLF6-49	HNTLF6-49: L 49 is outside 50 to 2000 mm (2019 US catalog p.2763)
+HNTLF6-2001	HNTLF6-2001: L 2001 is outside 50 to 2000 mm (2019 US catalog p.2763)
+HNTALF6-1001	HNTALF6-1001: L 1001 is outside 50 to 1000 mm (2019 US catalog p.2763)
+HNTLP6-200-M8-N10-P30-7	HNTLP6-200-M8-N10-P30-7: M8 is not listed, listed: M3, M4, M5, M6 (2019 US catalog p.2763)
+HNTLP6-200-M3-N4-P30-6	HNTLP6-200-M3-N4-P30-6: N 4 is outside 5 to 195 mm (2019 US catalog p.2763)
+HNTLP6-200-M6-N10-P11-7	HNTLP6-200-M6-N10-P11-7: P 11 is outside 12 to 188 mm (2019 US catalog p.2763)
+HNTLP6-200-M3-N10-P30-1	HNTLP6-200-M3-N10-P30-1: S 1 is outside 2 to 20 tapped holes (2019 US catalog p.2763)
+HNTLP6-400-M3-N10-P10-21	HNTLP6-400-M3-N10-P10-21: S 21 is outside 2 to 20 tapped holes (2019 US catalog p.2763)
+HNTLP6-200-M3-N10-P31-7	HNTLP6-200-M3-N10-P31-7: the last hole would be at 196 mm, past L - 5 = 195 mm (2019 US catalog p.2763)
+HNTLS6-1050-M5-XA4	HNTLS6-1050-M5-XA4: XA 4 is outside 5 to 1045 mm (2019 US catalog p.2763)
+HNTLS6-1050-M5-XA20-XB1046	HNTLS6-1050-M5-XA20-XB1046: XB 1046 is outside 5 to 1045 mm (2019 US catalog p.2763)
+HNTLS6-1050-M5-XA105-XB20	HNTLS6-1050-M5-XA105-XB20: XB must be larger than XA, as drawn (2019 US catalog p.2763)
+HNTLS6-1050-M5-XA20-XB25	HNTLS6-1050-M5-XA20-XB25: the holes XA and XB would run into each other (2019 US catalog p.2763)
+HNTLF6	HNTLF6: the code is HNTLF6-<L>, for example HNTLF6-1800 (2019 US catalog p.2763)
+HNTLF6-400.5	HNTLF6-400.5: the code is HNTLF6-<L>, for example HNTLF6-1800 (2019 US catalog p.2763)
+HNTLP6-200	HNTLP6-200: the code is HNTLP6-<L>-M<M>-N<N>-P<P>-<S>, for example HNTLP6-200-M3-N10-P30-7 (2019 US catalog p.2763)
+HNTLP6-200-M3-P30-N10-7	HNTLP6-200-M3-P30-N10-7: the code is HNTLP6-<L>-M<M>-N<N>-P<P>-<S>, for example HNTLP6-200-M3-N10-P30-7 (2019 US catalog p.2763)
+HNTLS6-1050-M5-XB105	HNTLS6-1050-M5-XB105: the code is HNTLS6-<L>-M<M>-XA<XA> to XE<XE>, for example HNTLS6-1050-M5-XA20-XB105 (2019 US catalog p.2763)
+HNTALS6-1000-M5	HNTALS6-1000-M5: the code is HNTALS6-<L>-M<M>-XA<XA> to XE<XE>, for example HNTALS6-1000-M5-XA25-XB55-XC78-XD975-XE992 (2019 US catalog p.2763)
+HNTLF61800	HNTLF61800: did you mean HNTLF6-1800?

@@ -1,0 +1,141 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "24ca6df6c5dcfe546fef8a53f44499402705c1d7"
+sources_hash = "sha256:3ac14d48f01c63515f85299011cf4f4b9fe7ef95ea3963491ee80f4a822ce65b"
+method = "Pages 2754 and 2755 rendered large and read, with a written list of every printed length and the feature its extension lines end at, before the generator was opened. That list was then compared by script with every cell of data/*.csv, and by reading with the seven recipes, the reader, the checker and the row map. Bend radii measured again from the line art of the page. Not checked: nothing was built or measured in SolidCraft, no test, linter or gate was run, and no manufacturer CAD was compared."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2754: 55 and 115 end at the short edges, 25 at the long edges, 30 between hole axes, 2 or 4 of dia 7, 4-R2 at the outline corners. The place of the hole row across the 25 is not printed; the recipe puts it in the middle and not_guaranteed says so."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2754: legs 85 and 120, leg widths 28, 48 and 58, five C5 (both free ends and the heel, not the inner corner). HPTLS6 holes 10 and 28 from each free end, 14 from the outer edge in the upright and 14 from the upper edge in the foot, which is the middle of 28. HPTLD6 14 and 30, HPTLD6-50 14 and 20, both ways, from the free ends and the outer edges."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2754: 120 on both edges, 26 at both ends, three C2 (not at the slanted edge), holes 13 from the edge, first hole 13 + 25 from the square corner and the next 69 further; no hole in the square corner."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2755: HPTTS6 bar 100 x 28, total 90, stem 28 with its axis 50 from the right end, bar holes 10 from the ends and 14 from the top, stem holes 10 and 30 from the stem end. HPTTD6 bar 150 x 58, total 120, stem 58, bar holes 14 from the ends and 14 and 30 from the top, stem holes 14 and 30 across, 10 and 30 from the stem end. Six C5 each."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2755: 100 across, 150 upright, both arms 28, eight C5, bar holes 10 from the ends, upright holes 10 and 25 from both ends. Where the bar crosses the upright arm is not printed; named in not_guaranteed."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2755: round holes in the foot 20 from the outside face of the upright; the upright has the slots, 7 wide, arc centers 15 and 15 + 5 from the outside face of the foot. HPTBDW6 has two such slots in line on each leg with 25 between them, and no round hole. 55 and 45 wide parts have pitch 30 and 20 in both legs. 4-R2 is two corners on each leg."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "2755: 205 and 150 run to the corner of the two outside faces, 150 ends at the outside bend points, holes 12.5 and 30 from the bend point on both tabs, width 28 with 14 to the holes at the top tab, C3 at the two free corners of each tab."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "2754 and 2755 tables: T, mass, material, surface, screws and nuts of all 22 modeled part numbers compared by script, no difference. The set lists leave out HPTBDW6 and SHPTBDW6 only."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "2755: no radius is printed. Measured again: outside 2.05, 1.97 and 2.01, inside 1.04, 0.98 and 1.00 for HPTBS6, HPTBD6 and HPTBDW6; the smallest results rounded down are 1.9 and 0.9. HPTBD6-50 and HPTGS6 are drawn sharp. Named as scaled in not_guaranteed."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "HPTSD6 prints 30 for one direction only, HPTLN6 prints no place for the hole in the foot, HPTUL6 and HPTWUL6 print no end width, and the 8 mm flange height and its side view stand at HPTWUL6 only. Stainless forms not listed: HPTLD6, HPTLD6-50, HPTTD6, HPTPS6, HPTBD6-50, HPTGS6."
+
+[[holes]]
+codes = 'S?HPTSS6(-SET)?'
+holes = 2
+source = "S1"
+page = "2754"
+note = "two screw holes in line, 2-dia 7"
+
+[[holes]]
+codes = 'S?HPTSSL6(-SET)?'
+holes = 4
+source = "S1"
+page = "2754"
+note = "four screw holes in line, 4-dia 7"
+
+[[holes]]
+codes = 'S?HPTLS6(-SET)?'
+holes = 4
+source = "S1"
+page = "2754"
+note = "two screw holes in each leg, none in the heel, 4-dia 6.6"
+
+[[holes]]
+codes = 'HPTLD6(-50)?(-SET)?'
+holes = 8
+source = "S1"
+page = "2754"
+note = "four screw holes at the free end of each leg, 8-dia 6.6"
+
+[[holes]]
+codes = 'S?HPTCUL6(-SET)?'
+holes = 4
+source = "S1"
+page = "2754"
+note = "two screw holes along each straight edge, 4-dia 7"
+
+[[holes]]
+codes = 'S?HPTTS6(-SET)?'
+holes = 4
+source = "S1"
+page = "2755"
+note = "one screw hole at each end of the bar and two in the stem, 4-dia 6.6"
+
+[[holes]]
+codes = 'HPTTD6(-SET)?'
+holes = 8
+source = "S1"
+page = "2755"
+note = "two screw holes at each end of the bar and four in the stem, 8-dia 6.6"
+
+[[holes]]
+codes = 'HPTPS6(-SET)?'
+holes = 6
+source = "S1"
+page = "2755"
+note = "two screw holes at each end of the upright arm and one at each end of the bar, 6-dia 6.6"
+
+[[holes]]
+codes = 'S?HPTBS6(-SET)?'
+holes = 1
+source = "S1"
+page = "2755"
+note = "one round hole in the foot; the opening of the upright is a slot and not counted"
+
+[[holes]]
+codes = 'S?HPTBD6(-SET)?|HPTBD6-50(-SET)?'
+holes = 2
+source = "S1"
+page = "2755"
+note = "two round holes in the foot, 2-dia 7; the two openings of the upright are slots and not counted"
+
+[[holes]]
+codes = 'S?HPTBDW6'
+holes = 0
+source = "S1"
+page = "2755"
+note = "no round hole: four slots in each leg"
+
+[[holes]]
+codes = 'HPTGS6(-SET)?'
+holes = 4
+source = "S1"
+page = "2755"
+note = "two screw holes in each tab, 4-dia 7"
