@@ -3,8 +3,8 @@ reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
 commit = "dcc144dadc61b027dbee950036fbffbef1614c2c"
-sources_hash = "sha256:54413d0653b5ff97b80ad9a90b2e758f9ade6df30e92769f393cb9aba6bca6e8"
-method = "The page was rendered large; its drawings, size tables and holes were read, and the size tables written down, before the generator was opened. The type tables were written down after it was opened. All size rows of data/, the numbers of the recipe rows and the design's tables were then compared with that reading by script; the materials were compared by eye. The recipe, the code reader, src/catalogue.py and src/check.py were read against the page. Not done: no part was built or measured, no test, lint or check was run, the code reader was read and not run, and no person has reviewed this."
+sources_hash = "sha256:d0f16f885b71197e478e6625804cf0046e26005f77181f57620b0a277bc09101"
+method = "The page was rendered large; its drawings, size tables and holes were read, and the size tables written down, before the generator was opened. The type tables were written down after it was opened. All size rows of data/, the numbers of the recipe rows and the design's tables were then compared with that reading by script; the materials were compared by eye. The recipe, the code reader, src/catalogue.py and src/check.py were read against the page. Not done: no part was built or measured, no test, lint or check was run, the code reader was read and not run, and no person has reviewed this. After the author corrected where the adhesive film lies, another independent reader measured the figures of p.2573 and p.2572 again and compared rows 4 and 5 with every file."
 
 [[row]]
 id = 1
@@ -23,13 +23,13 @@ note = "V 0 for no hole or 5-80; D - V at least 5 up to D 40, at least 8 above. 
 
 [[row]]
 id = 4
-verdict = "disagree"
-note = "D and V are right. T is not: in the adhesive figure of p.2573 the right line of T ends at the outer face of the film, so T is sponge and film together. The rubber figure of p.2572 is drawn the other way. Without adhesive T is the sponge. The body is drawn T thick, which is the whole washer with its film, but the generator says the film comes on top of it."
+verdict = "agree"
+note = "D and V agree. T ends at the outer face of the film on the adhesive types, so it is sponge and film together; without adhesive it is the sponge. The body is drawn T thick and every text now says so (corrected after the first reading, read again on the page)."
 
 [[row]]
 id = 5
-verdict = "disagree"
-note = "0.14-0.2 mm on one face is right. That it is outside T and left out is not: the printed T includes it, so the body already has its thickness and only the line between sponge and film is missing."
+verdict = "agree"
+note = "0.14 to 0.2 mm on one face, inside T; not drawn as a layer of its own, and the files now say so (corrected after the first reading, read again on the page)."
 
 [[row]]
 id = 6

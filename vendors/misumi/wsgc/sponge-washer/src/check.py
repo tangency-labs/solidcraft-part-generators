@@ -1,6 +1,6 @@
 """Spec check of an inserted sponge washer against MISUMI 2019 US p.2573, read from data/ (never the design's tables).
 
-The washer lies on the X axis, one flat face at x = 0. D ends at the outside, V at the hole, T at the two flat faces of the sponge. V0 is a disc without a hole.
+The washer lies on the X axis, one flat face at x = 0. D ends at the outside, V at the hole, T at the two flat faces of the washer. V0 is a disc without a hole.
 """
 import math
 
