@@ -1,0 +1,54 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-25"
+commit = "ddd15334f0b4c168f44ae9cd434a5efa6261b5d4"
+sources_hash = "sha256:2b8542be018927c3d569ac33e65673a9921a7feeb61608cc7f4ff5b129ceae6e"
+method = "Read the cited PDF (sha256 equal to sources.toml): the product table page by page from its text layer with a parser of its own that joins the left and the right page by line order (equal line counts on every spread), the drawings and the odd lines from rendered images. Sizes were noted across the whole table before the generator was opened. Then every row of data/ was compared by script, cell by cell, with that reading, every designation looked up in the table, and the recipe, the code reader and src/check.py read against the drawings. Nothing was built, no hole list was made and no test was run: the hole counts are the page's."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 261 rows, 269 designations in both columns: d, D, B and the page equal the left pages 406 to 422; no value differs. The table's only other lines are the 11 bearings 70 .. BGM of another series."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All 261 rows: d1, d2, D1 or D2, D5, r1,2, r3,4, a, their dashes and the page equal the right pages 407 to 423; no value differs. The page has one column 'D1, D2'; it is D2 exactly on the 2RZ lines, which alone have a D5. Sample from the page, d/D/B/d1/d2/D1 or D2/D5/r1,2/r3,4/a: 7200 BECBP (p.406) 10/30/9/18.3/14.5/22.9/-/0.6/0.3/13; 7204 ACCBM (p.406) 20/47/14/30.7/25.7/36.7/-/1/0.6/14; 7305 ACCBM (p.408) 25/62/17/39.5/32.2/48.1/-/1.1/0.6/18; 7307 BECBY (p.410) 35/80/21/52.5/43.6/63.5/-/1.5/1/35; 7309 BE-2RZP (p.412) 45/100/25/66.5/55.2/81.4/90.8/1.5/1/43; 7211 BECBPH (p.414) 55/100/21/72.4/63.6/83.7/-/1.5/1/43; 7213 BECBY (p.416) 65/120/23/86.3/75.4/99.5/-/1.5/1/50; 7215 BEP (p.416) 75/130/25/96.3/85.2/111/-/1.5/1/56; 7217 BECBY (p.418) 85/150/28/110/97/127/-/2/1/63; 7319 BEM (p.420) 95/200/45/136/114/162/-/3/1.1/84; 7322 BEM (p.420) 110/240/50/160/134/194/-/3/1.1/99; 7260 BCBM (p.422) 300/540/85/395/351/450/-/5/2/219."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.406, seen from the side. Left face: D1, d2 and the outer ring's r1, r2; on 2RZ D2. Right face: d1 and the outer ring's r3, r4; on 2RZ D5. The inner ring has r1, r2 at both ends. a runs from the left face to the point where the contact lines meet, beyond the right face. The recipe puts the left face at x = 0 with D1 or D2, d2 and r1,2, and the right face at x = B with d1, D5 and r3,4, as the README says. In every row d2 is smaller than d1, so a part turned back to front fails the d2 and d1 rows of src/check.py."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.37, Minimum chamfer dimensions: the tables list the smallest radial (r1, r3) and axial (r2, r4) sizes, so r is a minimum in both directions. The recipe's 45 degree corner of exactly r and the note that the real corner is rounded and may be larger say so."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "The left column is the bearing for universal matching, the right one the basic design; on the 8 lines with both, d, D, B and all ring sizes are printed once for both. The other lines have a dash in one of the two columns."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "The page prints no size of the balls and the cage. Named as appearance; a GAP row, never a passed one. The bore of the outer ring on the open bearings' right face is not printed either; it is named and is a GAP row too."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The page prints no size of the seal itself. Named as appearance; a GAP row, never a passed one."
+
+[[holes]]
+codes = '7[23]\d\d[A-Z]+'
+uncounted = "the page shows 3 bores: inner ring, outer ring and cage; the ring that stands for balls and cage is conical inside, with no straight wall for SolidCraft's hole list; the rows that measure the other two: 'Inner ring: d bore, at x = 0'; 'Inner ring: d bore, at x = B'; 'Outer ring: D1 bore of the ring, at x = 0'; the cage is appearance and not measured"
+source = "S1"
+page = "406"
+
+[[holes]]
+codes = '7[23]\d\dBE-2RZP'
+uncounted = "the page shows 3 bores: inner ring, outer ring and cage; the bore of the outer ring runs from D2 to D5 and the ring for balls and cage is conical too, with no straight wall for SolidCraft's hole list; the rows that measure the first two: 'Inner ring: d bore, at x = 0'; 'Inner ring: d bore, at x = B'; 'Outer ring: D2 bore of the ring, at x = 0'; 'Outer ring: D5 bore of the ring, at x = B'; the cage is appearance and not measured"
+source = "S1"
+page = "406"

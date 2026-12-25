@@ -1,0 +1,48 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-25"
+commit = "ddd15334f0b4c168f44ae9cd434a5efa6261b5d4"
+sources_hash = "sha256:8e7dafe3c70e36e0bf14cc365e713e382e58e7258875a9b008820ace0be3b5cc"
+method = "Read the cited PDF (sha256 equal to sources.toml): the product table page by page from its text layer with a parser of its own that joins the left and the right page by line order (equal line counts on every spread), the drawings and the odd lines from rendered images. Sizes were noted across the whole table before the generator was opened. Then every row of data/ was compared by script, cell by cell, with that reading, every designation looked up in the table, and the recipe, the code reader and src/check.py read against the drawings. Nothing was built, no hole list was made and no test was run: the hole counts are the page's."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 39 rows: designation, d, D, B, C and the page equal the left pages 636 to 644; no value differs. C is printed on the .2RS lines only, up to NA 4910.2RS, and is a dash on all others."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All 39 rows: F, r1,2, s and the page equal the right pages 637 to 645; no value differs. Sample from the page, d/D/B/C/F/r/s: NA 4900 (p.636) 10/22/13/-/14/0.3/0.5; NA 4901.2RS (p.636) 12/24/14/13/16/0.3/0.5; NA 4903.2RS (p.636) 17/30/14/13/22/0.3/0.5; NA 49/22 (p.638) 22/39/17/-/28/0.3/0.8; NA 4906 (p.638) 30/47/17/-/35/0.3/0.8; NA 4907 (p.640) 35/55/20/-/42/0.6/0.8; NA 4909 (p.640) 45/68/22/-/52/0.6/1; NA 4910.2RS (p.640) 50/72/23/22/58/0.6/0.5; NA 4914 (p.642) 70/100/30/-/80/1/1.5; NA 4917 (p.642) 85/120/35/-/100/1.1/1; NA 4922 (p.644) 110/150/40/-/125/1.1/2; NA 4928 (p.644) 140/190/50/-/160/1.5/1.5."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.636, and pp.640 and 644 where NA 49 has the view with the letters: d and F at the inner ring, D at the outside, B at both faces, r1, r2 at one bore corner and one outside corner; the 2RS view has C at the outer ring and B at the wider inner ring. Both sides alike, no side to turn. One remark: on the open bearings F ends in short tapers toward both faces; the part carries F to the faces and src/check.py passes it there, but not_guaranteed does not name the tapers, as the NU generator does."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.37, Minimum chamfer dimensions: the tables list the smallest radial (r1, r3) and axial (r2, r4) sizes, so r is a minimum in both directions. The recipe's 45 degree corner of exactly r and the note that the real corner is rounded and may be larger say so."
+
+[[row]]
+id = 5
+verdict = "disagree"
+note = "The page prints no size inside the outer ring, as the item says, and not_guaranteed names the solid ring as appearance. But src/check.py line 42 measures the inside of that ring against F at both faces ('F raceway of the needle set') with an empty reason, so two rows per code pass for a surface the page does not have there: it draws the flange, the cage or the seal at the faces, with a gap to the inner ring. The item says the ring is never checked. These two rows have to be GAP rows."
+
+[[holes]]
+codes = 'NA49[^.]+'
+holes = 4
+not_modeled = 2
+source = "S1"
+page = "636"
+note = "bore of the inner ring, bore of the outer ring, bore of the cage and the one lubrication hole the section shows in the outer ring; p.596 says one or more by size, without a number for each. not modeled: the lubrication hole and the cage's own bore (needles and cage are one with the outer ring). The needle pockets cannot be counted"
+
+[[holes]]
+codes = 'NA49.+\.2RS'
+holes = 5
+not_modeled = 3
+source = "S1"
+page = "636"
+note = "bore of the inner ring, bore of the outer ring, bore of the cage, the lubrication hole in the outer ring and the one in the inner ring; p.596 says one or more in the outer ring by size, without a number for each. not modeled: the two lubrication holes and the cage's own bore (needles and cage are one with the outer ring). The needle pockets cannot be counted"
