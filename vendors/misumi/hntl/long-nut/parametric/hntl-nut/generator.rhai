@@ -1,7 +1,11 @@
 // MISUMI long nuts for HFS6 aluminum extrusions, 2019 US catalog p.2763. The checker gives the same words (src/catalogue.py).
 fn cell(name, row, column) {            // a table value as text
     let value = table(name, row, column);
-    if value == () { refuse("invalid", "a table value the reader needs is missing: " + name + "/" + row + "/" + column); }
+    if value == () {
+        let place = name + "/" + row;
+        place += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + place);
+    }
     value.to_string()
 }
 fn limit(name) { parse_int(cell("limits", name, "value")) }

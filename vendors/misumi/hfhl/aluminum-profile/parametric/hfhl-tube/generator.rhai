@@ -2,7 +2,11 @@
 fn planes() { ["X", "Y", "Z", "Q"] }              // the machining planes the page prints for this shape, in its order
 fn cell(name, row, column) {            // a table value as text
     let value = table(name, row, column);
-    if value == () { refuse("invalid", "a table value the reader needs is missing: " + name + "/" + row + "/" + column); }
+    if value == () {
+        let place = name + "/" + row;
+        place += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + place);
+    }
     value.to_string()
 }
 fn listed(items, wanted) {
