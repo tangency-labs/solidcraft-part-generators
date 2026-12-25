@@ -159,8 +159,8 @@ def drawn_prefixes(generator, prefixes):
         # The forms p.2830 does not list are read only so that they reach their refusal, which names the listed part.
         return prefixes - set(generator.module('catalogue').REFUSED)
 
-    if generator.id == 'misumi.hptss6.sheet-bracket':
-        # The parts with a size p.2754 does not print and the stainless forms it does not list are read only to be refused.
+    if generator.id in ('misumi.hptss6.sheet-bracket', 'misumi.hptss8.sheet-bracket'):
+        # The parts with a size pp.2754 and 2794 do not print and the stainless forms they do not list are read only to be refused.
         return prefixes - set(generator.module('catalogue').REFUSED)
 
     if generator.id == 'misumi.hsca.slot-cover':

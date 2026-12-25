@@ -1518,3 +1518,16 @@ size of its grooves is not printed), the JBHUF types (only in an older edition o
 
 Refused: HPTSD6, HPTLN6, HPTUL6 and HPTWUL6 with their stainless forms, because the page leaves out a size they need (the refusal names it);
 the stainless forms the page does not list (the refusal names the steel part); SET on HPTBDW6 and SHPTBDW6; any other alteration.
+
+## misumi.hptss8.sheet-bracket
+
+`{type}[-SET]`, for example `HPTSS8` or `HPTBDW8-SET`. Source: MISUMI FA catalog 2019 US, pp.2794 and 2795.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | steel: HPTSS8, HPTSSL8, HPTLS8, HPTLD8, HPTCUL8, HPTBD8, HPTBDW8; stainless steel: SHPTSS8, SHPTSSL8, SHPTLS8, SHPTCUL8 | part tables |
+| SET | the screws and nuts for the part come with it; the shape is the same | alteration tables of both pages |
+
+Refused: HPTSD8, HPTLN8, HPTUL8 and HPTWUL8 with their stainless forms, because the page leaves out a size they need (the refusal names it);
+SHPTLD8 and SHPTBDW8, which the page does not list; any other alteration. The other part numbers of p.2795 are read by
+misumi.hptts8.sheet-bracket.

@@ -1,0 +1,11 @@
+key,design,why,source,page,status
+HPTSD8,strip,"the hole pitch across the plate is not printed (2019 US catalog p.2794), so the part is not made",S1,2794,published
+SHPTSD8,strip,"the hole pitch across the plate is not printed (2019 US catalog p.2794), so the part is not made",S1,2794,published
+HPTLN8,corner,"the places of the holes in the foot are not printed (2019 US catalog p.2794), so the part is not made",S1,2794,published
+SHPTLN8,corner,"the places of the holes in the foot are not printed (2019 US catalog p.2794), so the part is not made",S1,2794,published
+SHPTLD8,corner,not listed in stainless steel (2019 US catalog p.2794); did you mean HPTLD8?,S1,2794,published
+HPTUL8,gusset,"the end widths beside the slanted edge are not printed (2019 US catalog p.2794), so the part is not made",S1,2794,published
+SHPTUL8,gusset,"the end widths beside the slanted edge are not printed (2019 US catalog p.2794), so the part is not made",S1,2794,published
+HPTWUL8,gusset,"the end widths beside the slanted edge are not printed (2019 US catalog p.2794), so the part is not made",S1,2794,published
+SHPTWUL8,gusset,"the end widths beside the slanted edge are not printed (2019 US catalog p.2794), so the part is not made",S1,2794,published
+SHPTBDW8,angle,not listed in stainless steel (2019 US catalog p.2795); did you mean HPTBDW8?,S1,2795,published

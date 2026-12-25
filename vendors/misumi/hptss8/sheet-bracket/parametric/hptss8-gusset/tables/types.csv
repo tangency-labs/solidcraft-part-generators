@@ -1,0 +1,12 @@
+key,design,shape,material,surface,page,screws,nuts
+HPTSS8,strip,strip with 2 holes,low carbon steel,bright chromate plating,2794,"M8-15 x 2, CBM in the set","M8 x 2, HNTT in the set"
+SHPTSS8,strip,strip with 2 holes,304 stainless steel,none printed,2794,"M8-15 x 2, SCB in the set","M8 x 2, HNTTSN in the set"
+HPTSSL8,strip,strip with 4 holes,low carbon steel,bright chromate plating,2794,"M8-15 x 4, CBM in the set","M8 x 4, HNTT in the set"
+SHPTSSL8,strip,strip with 4 holes,304 stainless steel,none printed,2794,"M8-15 x 4, SCB in the set","M8 x 4, HNTTSN in the set"
+HPTLS8,corner,L plate with 4 holes,low carbon steel,bright chromate plating,2794,"M8-15 x 4, CBM in the set","M8 x 4, HNTT in the set"
+SHPTLS8,corner,L plate with 4 holes,304 stainless steel,none printed,2794,"M8-15 x 4, SCB in the set","M8 x 4, HNTTSN in the set"
+HPTLD8,corner,wide L plate with 8 holes,low carbon steel,bright chromate plating,2794,"M8-15 x 8, CBM in the set","M8 x 8, HNTT in the set"
+HPTCUL8,gusset,gusset plate with 4 holes,low carbon steel,trivalent chromate,2794,"M8-15 x 4, CBM in the set","M8 x 4, HNTT in the set"
+SHPTCUL8,gusset,gusset plate with 4 holes,304 stainless steel,none printed,2794,"M8-15 x 4, SCB in the set","M8 x 4, HNTTSN in the set"
+HPTBD8,angle,"bent angle, 2 holes and 2 slots",low carbon steel,bright chromate plating,2795,"M8-15 x 4, CBM in the set","M8 x 4, HNTT in the set"
+HPTBDW8,angle,"bent angle, 8 slots",low carbon steel,bright chromate plating,2795,"M8-15 x 8, CBM in the set","M8 x 8, HNTT in the set"

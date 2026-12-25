@@ -1,0 +1,12 @@
+key,design,shape,material,surface,mass_g,screw,screw_qty,nut,nut_qty,set_screw,set_nut,set,source,page,status
+HPTSS8,strip,strip with 2 holes,low carbon steel,bright chromate plating,61,M8-15,2,M8,2,CBM,HNTT,yes,S1,2794,published
+SHPTSS8,strip,strip with 2 holes,304 stainless steel,none printed,61,M8-15,2,M8,2,SCB,HNTTSN,yes,S1,2794,published
+HPTSSL8,strip,strip with 4 holes,low carbon steel,bright chromate plating,122,M8-15,4,M8,4,CBM,HNTT,yes,S1,2794,published
+SHPTSSL8,strip,strip with 4 holes,304 stainless steel,none printed,122,M8-15,4,M8,4,SCB,HNTTSN,yes,S1,2794,published
+HPTLS8,corner,L plate with 4 holes,low carbon steel,bright chromate plating,89,M8-15,4,M8,4,CBM,HNTT,yes,S1,2794,published
+SHPTLS8,corner,L plate with 4 holes,304 stainless steel,none printed,89,M8-15,4,M8,4,SCB,HNTTSN,yes,S1,2794,published
+HPTLD8,corner,wide L plate with 8 holes,low carbon steel,bright chromate plating,445,M8-15,8,M8,8,CBM,HNTT,yes,S1,2794,published
+HPTCUL8,gusset,gusset plate with 4 holes,low carbon steel,trivalent chromate,360,M8-15,4,M8,4,CBM,HNTT,yes,S1,2794,published
+SHPTCUL8,gusset,gusset plate with 4 holes,304 stainless steel,none printed,360,M8-15,4,M8,4,SCB,HNTTSN,yes,S1,2794,published
+HPTBD8,angle,"bent angle, 2 holes and 2 slots",low carbon steel,bright chromate plating,179,M8-15,4,M8,4,CBM,HNTT,yes,S1,2795,published
+HPTBDW8,angle,"bent angle, 8 slots",low carbon steel,bright chromate plating,461,M8-15,8,M8,8,CBM,HNTT,yes,S1,2795,published
