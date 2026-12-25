@@ -1,0 +1,62 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = scaled from the drawing; approximate = appearance, not printed by SKF.
+
+[meta]
+clean_room = "Clean-room: only SKF's public catalog Rolling bearings (text, printed product tables and dimension drawings). No SKF CAD, logos or photos were used and nothing was compared against SKF CAD."
+
+[[source]]
+id = "S1"
+sha256 = "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2"
+catalogue = "SKF catalogue: Rolling bearings, PUB BU/P1 17000/1 EN, October 2018 (copyright SKF Group 2018), product table 7.4"
+url = "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf"
+pages = "printed pp.636-645 (the PDF page is the printed page plus 2) and p.37"
+
+[[dimension]]
+id = 1
+item = "Principal dimensions d, D and B (mm) and the designation of all 39 data rows, for example NA 4900 10 x 22 x 13, NA 4908 40 x 62 x 22, NA 4928 140 x 190 x 50"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "636-644, left-hand pages (d, D, B, C, Designation)"
+status = "labelled"
+note = "data/bearings.csv, columns designation, d, D, B, C; the page of every row is in column page."
+
+[[dimension]]
+id = 2
+item = "Ring sizes F, r1,2, s (mm) of the same rows"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "637-645, right-hand pages (Dimensions)"
+status = "labelled"
+note = "data/bearings.csv, columns F, r, s; the page of every row is in column dim_page. An empty cell is a dash in the table."
+
+[[dimension]]
+id = 3
+item = "Where the letters stand: d: both rims of the bore of the inner ring, where the corners r1,2 begin; D: both rims of the outside of the outer ring, where the corners r1,2 begin; B: the two faces of the inner ring; C: its two faces; printed for the sealed bearings only; F: the outside of the inner ring; r1,2: both ends of the bore and both ends of the outside; s: how far the inner ring may shift; stored, not modeled"
+value = ""
+source = ["S1"]
+source_text = "dimension drawing"
+page = "636, drawing above the table (repeated on every spread)"
+status = "published"
+note = "Read from the ends of the extension lines."
+
+[[dimension]]
+id = 4
+item = "r is the smallest chamfer dimension, along the face and along the axis"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "37, Chamfer dimensions"
+status = "published"
+note = "Drawn as a 45 degree chamfer of exactly this size."
+
+[[dimension]]
+id = 5
+item = "Appearance: the outer ring, its flanges, the needles, the cage and the seals are one solid ring down to the raceway F; the page prints no size inside the outer ring"
+value = ""
+source = []
+source_text = "chosen"
+page = "636"
+status = "approximate"
+note = "data/appearance.csv needle_set; never checked."

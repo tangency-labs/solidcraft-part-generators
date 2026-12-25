@@ -984,6 +984,20 @@ them.
 Refused: every designation the table does not print; the refusal lists what is printed in that size. Printed designations that are
 not made are refused with their page and the reason. Clearance, tolerance, grease and heat treatment suffixes (C3, P6, S1 ...) do
 not change the drawn shape and are refused: the tables print the designation without them.
+## skf.na.needle-bearing
+
+`NA{series}{bore}[-{suffix}]`, SKF's designation with or without its blanks, for example `NA4905`, `NA4905.2RS`, `NA49/22`,
+`NA4913`. Source: SKF catalog "Rolling bearings" (2018), product table 7.4.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | NA 49 | series NA 49 pp.636-645 |
+| bore | the size number as printed (with a slash where SKF prints one, `NA49/22`), only the sizes of the table | the product table |
+| suffix | 2RS, only where the table prints it for that size | the product table |
+
+Refused: every designation the table does not print; the refusal lists what is printed in that size. Clearance, tolerance, grease
+and heat treatment suffixes (C3, P6, S1 ...) do not change the drawn shape and are refused: the tables print the designation
+without them.
 
 ## misumi.sbpp.set-screw
 
