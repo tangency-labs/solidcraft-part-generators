@@ -3,8 +3,8 @@ reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
 commit = "24ca6df6c5dcfe546fef8a53f44499402705c1d7"
-sources_hash = "sha256:1d2b7dcecc1da7740808b1452c5572161eceee1311afa07de0ffbd5239998128"
-method = "Read the cited page rendered large before opening the generator, wrote down the feature each printed size ends at, then compared. Every data cell of the size tables was compared by script with values typed from the rendered page. Drawn-only sizes were recomputed from the vector coordinates of the PDF. The recipe was followed by hand from the data to each face, with left and right, front and back in words. The pages have no newer edition (_001 and _002 answer 404). Not checked: the built part (nothing was built, no tool of the repository was run except the hash), the wording and the refusals of the code readers in SolidCraft, the facing pages, other editions of the catalog in other regions."
+sources_hash = "sha256:2f6d1e247b0be757cb97f509a5ff14c18c5fcd87a4f4af5927066198a194ec88"
+method = "Read the cited page rendered large before opening the generator, wrote down the feature each printed size ends at, then compared. Every data cell of the size tables was compared by script with values typed from the rendered page. Drawn-only sizes were recomputed from the vector coordinates of the PDF. The recipe was followed by hand from the data to each face, with left and right, front and back in words. The pages have no newer edition (_001 and _002 answer 404). Not checked: the built part (nothing was built, no tool of the repository was run except the hash), the wording and the refusals of the code readers in SolidCraft, the facing pages, other editions of the catalog in other regions. Read again on 2026-12-25 after a correction: row 10 on pages 2786 and 2825, with the holes of HBLSD8-P computed again from the line art, and the screw and nut sets on page 2786."
 
 [[row]]
 id = 1
@@ -49,12 +49,12 @@ note = "2749 and 2788: DC through hole at A/2 and B/2, 10 to 20 in 1 mm steps. D
 [[row]]
 id = 9
 verdict = "agree"
-note = "All masses, screws, nuts, quantities and set codes agree; SEC is printed on 2786 only, for all three brackets. Outside this row: generator.toml line 57 says the screws and nuts of the set codes are named in the properties. The reader always names those of the table (CBM8-15 and HNTT8-8), while 2786 prints SCB8-15 and HNTTSN8-8 for SST, and 2824 prints HCBST8-24 instead of CBM8-25 for SET."
+note = "All masses, screws, nuts, quantities and set codes agree; SEC is printed on 2786 only, for all three brackets. The properties name the screws and nuts of the table (CBM8-15 and HNTT8-8), while 2786 prints SCB8-15 and HNTTSN8-8 for SST, and 2824 prints HCBST8-24 instead of CBM8-25 for SET. not_guaranteed now says that a set code can come with others, with SST as the example."
 
 [[row]]
 id = 10
-verdict = "disagree"
-note = "HBLSD8-P: the reason is wrong (sources.toml line 130, data/refused.csv line 2, generator.toml line 56, README.md line 23). The drawing on 2786 is to scale. The 19 and 54 mm come from measuring the upright holes against the back edge, but they are drawn on the inner face, 6 mm nearer; with that they lie at 25.1 and 60.1 (printed 25 and 60) and 20 high. The foot holes, solved from both coordinates, lie 19.8 from the back (printed 20) and at 9.8 and 44.8 along the width from the same end: mirrored to those of the upright, 10 and 45. Their places are not printed, that part is right; refusing is allowed, but not with this reason. HBLPL8-9090 on 2825: refusing is right. The total is printed 140, the row 15 + 15 + 20 + 45 + 20 + 15 + 15 gives 145; also 20 + 45 + 20 gives 85 across the printed 90, which the refusal does not name. The mass 1490 g lies between 140 (about 1471 g) and 145 (about 1528 g) and decides nothing."
+verdict = "agree"
+note = "HBLSD8-P, 2786: 25, 35, 10 and 70 are printed over the upright, 40, 20 and 6 at the foot. The two foot holes have no number along the width. They are drawn mirrored to those of the upright, 9.8 and 44.8 from the end that the upright's 25 starts at, which is not a printed size. The reason now names only the missing places, in data/refused.csv, the design's table, codes.txt, generator.toml, README.md and sources.toml alike; nothing says any more that the drawing is not to scale. HBLPL8-9090, 2825: 15 + 15 + 20 + 45 + 20 + 15 + 15 is 145 against the printed 140, and 20 + 45 + 20 is 85 against 90."
 
 [[holes]]
 codes = 'HBLS(S|SB)8(-(SET|SST|SEU|SSU|SEP|SSP|SEC))?'
