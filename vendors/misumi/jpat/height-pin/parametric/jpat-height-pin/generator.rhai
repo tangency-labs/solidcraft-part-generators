@@ -28,8 +28,17 @@ fn written(value, places) {             // 1250 with 2 places is 12.50
     let cut = text.len() - places;
     text.sub_string(0, cut) + "." + text.sub_string(cut)
 }
-fn num(name, key, col) { table(name, key, col).to_int() }
-fn real(name, key, col) { table(name, key, col).to_float() }
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
+fn num(tbl, key, column) { parse_float(cell(tbl, key, column)) }
 fn said(code, why, page) {
     let text = code + ": " + why;
     text += " (2019 US catalog p." + page;
@@ -63,13 +72,13 @@ fn problem(typ, rest, read) {
         return said(code, why, "1639");
     }
     let of = " for d " + size;
-    let low = num("sizes", size, "l_min");
-    let high = num("sizes", size, "l_max");
+    let low = num("sizes", size, "l_min").to_int();
+    let high = num("sizes", size, "l_max").to_int();
     let length = units(read[1], 2);
     if length < low || length > high { return said(code, outside("L", read[1], of, low, high, 2, "0.01"), "1639"); }
     if read.len() == 2 { return ""; }
-    low = num("sizes", size, "D_min");
-    high = num("sizes", size, "D_max");
+    low = num("sizes", size, "D_min").to_int();
+    high = num("sizes", size, "D_max").to_int();
     let outer = units(read[2], 0);
     if outer < low || outer > high { return said(code, outside("D", read[2], of, low, high, 0, "1"), "1639"); }
     ""
@@ -106,13 +115,13 @@ fn resolve(fields) {
     let size = read[0];
     let length = units(read[1], 2);
     let order = size + "-" + written(length, 2);
-    let outer = num("sizes", size, "D");
+    let outer = num("sizes", size, "D").to_int();
     if read.len() == 3 {
         outer = units(read[2], 0);
         order += "-" + outer.to_string();
     }
-    let cham = real("drawing", "chamfer", "value");
-    if outer - parse_int(size) == 1 { cham = real("drawing", "chamfer_small", "value"); }
+    let cham = num("drawing", "chamfer", "value");
+    if outer - parse_int(size) == 1 { cham = num("drawing", "chamfer_small", "value"); }
     let number = typ + order;
     let desc = "MISUMI " + number + " height adjusting pin, press fit, 2019 US catalog p.1639.";
     desc += " All sizes are drawn at their nominal values; the chamfers are printed as C0.5 or less.";

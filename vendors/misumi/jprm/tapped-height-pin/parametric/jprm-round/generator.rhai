@@ -28,8 +28,17 @@ fn written(value, places) {             // 1250 with 2 places is 12.50
     let cut = text.len() - places;
     text.sub_string(0, cut) + "." + text.sub_string(cut)
 }
-fn num(name, key, col) { table(name, key, col).to_int() }
-fn real(name, key, col) { table(name, key, col).to_float() }
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
+fn num(tbl, key, column) { parse_float(cell(tbl, key, column)) }
 fn said(code, why, page) {
     let text = code + ": " + why;
     text += " (2019 US catalog p." + page;
@@ -79,13 +88,13 @@ fn problem(typ, rest, read) {
         return said(code, why, "1640");
     }
     of = " for " + of;
-    let low = num("sizes", row, "L_min");
-    let high = num("sizes", row, "L_max");
+    let low = num("sizes", row, "L_min").to_int();
+    let high = num("sizes", row, "L_max").to_int();
     let length = units(read[1], 2);
     if length < low || length > high { return said(code, outside("L", read[1], of, low, high, 2, "0.01"), "1640"); }
     if read[2] == "" { return ""; }
-    low = num("sizes", row, "W_min");
-    high = num("sizes", row, "W_max");
+    low = num("sizes", row, "W_min").to_int();
+    high = num("sizes", row, "W_max").to_int();
     let width = units(read[2], 0);
     if width < low || width > high { return said(code, outside("W", read[2], of, low, high, 0, "1"), "1640"); }
     ""
@@ -125,11 +134,11 @@ fn resolve(fields) {
     order += written(length, 2);
     let outer = parse_int(read[0]);
     let width = outer;                  // without wrench flats their cuts are suppressed
-    let cham = real("drawing", "chamfer", "value");
+    let cham = num("drawing", "chamfer", "value");
     if read[2] != "" {
         width = units(read[2], 0);
         order += "-W" + width.to_string();
-        if width == outer - 1 { cham = real("drawing", "chamfer_small", "value"); }
+        if width == outer - 1 { cham = num("drawing", "chamfer_small", "value"); }
     }
     let number = whole(typ, order);
     let desc = "MISUMI " + number + " height adjusting pin, tapped, round, 2019 US catalog p.1640.";

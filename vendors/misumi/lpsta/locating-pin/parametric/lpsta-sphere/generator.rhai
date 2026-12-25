@@ -28,8 +28,17 @@ fn written(value, places) {             // 1250 with 2 places is 12.50
     let cut = text.len() - places;
     text.sub_string(0, cut) + "." + text.sub_string(cut)
 }
-fn num(name, key, col) { table(name, key, col).to_int() }
-fn real(name, key, col) { table(name, key, col).to_float() }
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
+fn num(tbl, key, column) { parse_float(cell(tbl, key, column)) }
 fn said(code, why, page) {
     let text = code + ": " + why;
     text += " (2019 US catalog p." + page;
@@ -101,8 +110,8 @@ fn problem(typ, rest, read) {
         return said(code, why, "1613");
     }
     let of = " for D " + size;
-    let low = num("sizes", row, "L_min");
-    let high = num("sizes", row, "L_max");
+    let low = num("sizes", row, "L_min").to_int();
+    let high = num("sizes", row, "L_max").to_int();
     let length = units(read[2], 1);
     if length < low || length > high { return said(code, outside("L", read[2], of, low, high, 1, "0.1"), "1613"); }
     if read[5] != "" { return said(code, "MH, the tap in the tip, is printed for the tapered tip only", "1613"); }

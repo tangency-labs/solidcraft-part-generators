@@ -28,8 +28,17 @@ fn written(value, places) {             // 1250 with 2 places is 12.50
     let cut = text.len() - places;
     text.sub_string(0, cut) + "." + text.sub_string(cut)
 }
-fn num(name, key, col) { table(name, key, col).to_int() }
-fn real(name, key, col) { table(name, key, col).to_float() }
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
+fn num(tbl, key, column) { parse_float(cell(tbl, key, column)) }
 fn said(code, why, page) {
     let text = code + ": " + why;
     text += " (2019 US catalog p." + page;
@@ -71,7 +80,7 @@ fn listed(name, list, letter, value) {  // the row of a table whose range holds 
     let low = letter + "_min";
     let high = letter + "_max";
     for key in table("lists", list, "items").split(", ") {
-        if value >= num(name, key, low) && value <= num(name, key, high) { return key; }
+        if value >= num(name, key, low).to_int() && value <= num(name, key, high).to_int() { return key; }
     }
     ""
 }
@@ -85,20 +94,20 @@ fn problem(typ, rest, read) {
     let flange = units(read[3], 1);
     let row = listed("classes", "classes", "P", head);
     if row == "" {
-        let first = num("classes", "C0.2", "P_min");
-        let last = num("classes", "C1", "P_max");
+        let first = num("classes", "C0.2", "P_min").to_int();
+        let last = num("classes", "C1", "P_max").to_int();
         return said(code, outside("P", read[1], "", first, last, 1, "0.1"), "1634");
     }
     let of = " for P " + read[1];
-    let low = num("classes", row, "D_min");
-    let high = least(num("classes", row, "D_max"), head - 10);
+    let low = num("classes", row, "D_min").to_int();
+    let high = least(num("classes", row, "D_max").to_int(), head - 10);
     if shank < low || shank > high { return said(code, outside("D", read[0], of, low, high, 1, "0.1"), "1634"); }
-    low = num("classes", row, "L_min");
-    high = least(num("classes", row, "L_max"), 5 * shank);
+    low = num("classes", row, "L_min").to_int();
+    high = least(num("classes", row, "L_max").to_int(), 5 * shank);
     let by = " for D " + read[0];
     if length < low || length > high { return said(code, outside("L", read[2], by, low, high, 1, "0.1"), "1634"); }
-    low = num("classes", row, "B_min");
-    high = least(num("classes", row, "B_max"), 5 * head);
+    low = num("classes", row, "B_min").to_int();
+    high = least(num("classes", row, "B_max").to_int(), 5 * head);
     if flange < low || flange > high { return said(code, outside("B", read[3], of, low, high, 1, "0.1"), "1634"); }
     if read.len() == 5 && listed("taps", "taps", "D", shank) == "" {
         return said(code, "the NTP tap is printed for D 6.0 and more", "1634");
@@ -147,7 +156,7 @@ fn resolve(fields) {
         order += "-NTP";
         tap = listed("taps", "taps", "D", shank);
         row += "-" + tap;
-        bore = num("taps", tap, "depth").to_float();
+        bore = num("taps", tap, "depth");
         let total = (length + flange).to_float() / 10.0;
         if total <= bore { bore = total + 1.0; }          // the thread is as long as the pin: the bore runs out of the shank end
     }
