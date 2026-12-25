@@ -1,0 +1,34 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "dcc144dadc61b027dbee950036fbffbef1614c2c"
+sources_hash = "sha256:b8449b229d1f50e2b7578f353a6d9ee26f17860ce9b0f787cdfc9ec2bbc08bf3"
+method = "The page was rendered large; its drawings, size tables and holes were read, and the size tables written down, before the generator was opened. All size rows of data/, the numbers of the recipe rows and the design's tables were then compared with that reading by script; the materials were compared by eye. The recipe, the code reader, src/catalogue.py and src/check.py were read against the page. Not done: no part was built or measured, no test, lint or check was run, the code reader was read and not run, and no person has reviewed this."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2547: 14 rows of D, d and applicable spring agree; d is 12.0 for both D 19 and D 21."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "One cell of t, 1.0 to 5.0 in steps of 1.0, spans all D."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Printed as D -0.1/-0.3, d +0.3/+0.1, t 0/-0.1. All 14 recipe rows draw the middle: D - 0.2, d + 0.2, t - 0.05. Named under not_guaranteed."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "D ends at the outside, d at the hole, t at the two flat faces. No chamfer is drawn. Roughness is printed on the page but given nowhere in the generator, though not_guaranteed calls it stated."
+
+[[holes]]
+codes = 'SSWA\d.*'
+holes = 1
+source = "S1"
+page = "2547"
+note = "one plain hole d, through both flat faces"
