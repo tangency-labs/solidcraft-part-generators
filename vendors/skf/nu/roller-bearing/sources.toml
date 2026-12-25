@@ -9,7 +9,7 @@ id = "S1"
 sha256 = "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2"
 catalogue = "SKF catalogue: Rolling bearings, PUB BU/P1 17000/1 EN, October 2018 (copyright SKF Group 2018), product table 6.1"
 url = "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf"
-pages = "printed pp.516-545 (the PDF page is the printed page plus 2) and p.37"
+pages = "printed pp.516-546 (the PDF page is the printed page plus 2) and p.37"
 
 [[dimension]]
 id = 1
