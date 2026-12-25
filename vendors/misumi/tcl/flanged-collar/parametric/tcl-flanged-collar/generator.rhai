@@ -181,15 +181,17 @@ fn sized(alt, word) {                    // the number of CC1.5 as text, "" when
     if !number_shaped(size) { return ""; }
     size
 }
+fn all_digits(size) {
+    for c in size.split("") { if c != "" && !("0123456789.".contains(c)) { return false; } }
+    true
+}
 fn not_drawn(alt) {
     if alt == "SLC" { return true; }
     for word in ["WCC", "MC", "WMC", "VM", "VMA"] {
         if !alt.starts_with(word) { continue; }
         let size = alt.sub_string(word.len());
         if size == "" { return false; }
-        let plain = true;
-        for c in size.split("") { if c != "" && !("0123456789.".contains(c)) { plain = false; } }
-        if plain { return true; }
+        if all_digits(size) { return true; }
     }
     false
 }
