@@ -1,0 +1,69 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "47db345842250d6eca3ae5adcba414b75ae3d976"
+sources_hash = "sha256:3166fd1f3dfb45852032c017b8f20a5c7518ba3809430d949bca3bff0661b948"
+method = "The page was rendered large and the feature each letter ends at was written down before the generator was opened. Every value in data/ was compared by script with a transcription typed from the page images (typed after data/ had been seen, so not blind), and the recipe's configuration rows with those values; the code reader and the profile were followed by reading. Not checked: no build, no code run through the readers, no check, lint or test run, no measured part. No person review."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1634 Stepped: all five rows agree, L 5.0 to 10.0 and B 1.0 to 10.0 for every D."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1634 Counterbored: all three rows agree in D, L, d1, d2 and H."
+
+[[row]]
+id = 3
+verdict = "disagree"
+note = "1634 Tapped: M, D and L agree in all three rows. Open: the drawing and the table say only M, nowhere coarse (the word stands on this page only in the NTP table of the centering pins). The generator takes the coarse thread, and sources.toml says so, but not_guaranteed in generator.toml (lines 52 to 57) does not name the assumption. Add it there; no number changes."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1634: stepped: shank left, head right, L from the shank end to the underside, B the head. Counterbored: d1 opens to the left end, d2 to the right end, H is measured from the right end face. Tapped: Mx2 is the full thread from the left end face. The three profiles match. For L below Mx4 the page says the tapped or pilot hole may go through: between Mx2 and Mx4 the hole is drawn blind, and not_guaranteed says so."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1634: C0.5 on the shank end and C0.2 on the outer edge of the head only; C1 left and C0.2 right on the two others. Used on those ends."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1634: no drill is printed. Appearance only and named in not_guaranteed."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1634: six types, 1045 nickel plated and 304 without a treatment."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1634: IPMA8-P13.0-L9.0-B1.5, IPZA4-D17.0-L7.0 and IPTA4-D17.0-L7.0 are printed and accepted."
+
+[[holes]]
+codes = 'S?IPMA.+'
+holes = 2
+not_modeled = 2
+source = "S1"
+page = "1634"
+note = "a conical center hole in the shank end and one in the head, drawn without a size; the page says they may disappear depending on B; not modeled: both center holes"
+
+[[holes]]
+codes = 'S?IPZA.+'
+holes = 1
+source = "S1"
+page = "1634"
+note = "one stepped hole on the axis: d1 with the counterbore d2"
+
+[[holes]]
+codes = 'S?IPTA.+'
+holes = 1
+source = "S1"
+page = "1634"
+note = "one tapped hole in the left end; blind in the drawing, through in a pin not longer than Mx2"
