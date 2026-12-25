@@ -1,0 +1,33 @@
+# One configuration row per specification number, against data/specs.csv and the series, selection and dowel tables. A bore that runs through is
+# cut 1 mm past the back face.
+
+[[rows]]
+designs = ["anr-nc-block"]
+data = "specs.csv"
+key = "{spec}"
+codes = ["ANR-{spec}"]
+[rows.join.band]
+data = "series.csv"
+key = "{key}"
+find = "{series}"
+[rows.join.chosen]
+data = "selection.csv"
+key = "{key}"
+find = "{selection}"
+[rows.join.pin]
+data = "dowels.csv"
+key = "{key}"
+find = "{dowel}"
+[rows.values]
+height_a = "A"
+left_x = "cell('drawing.csv', 'value', 'key', 'long') - band.edge_x if form == 'through' else band.edge_x"
+right_x = "band.edge_x"
+depth_y = "band.thickness if form == 'through' else cell('drawing.csv', 'value', 'key', 'long')"
+bore_y = "band.thickness + 1 if form == 'through' else band.side_depth"
+sel_d = "chosen.diameter"
+dowel_d = "pin.nominal + mid(pin.lower, pin.upper)"
+"suppress:Selection2" = "holes != 4"
+"suppress:TapM10First" = "selection != 'M10'"
+"suppress:TapM10Second" = "selection != 'M10' or holes != 4"
+"suppress:TapM8First" = "selection != 'M8'"
+"suppress:TapM8Second" = "selection != 'M8' or holes != 4"

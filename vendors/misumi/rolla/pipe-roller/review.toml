@@ -1,0 +1,66 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "8a80f57781e00ba33702c31c3cff8e89444c2b5a"
+sources_hash = "sha256:5c3d9f8b2ef8a6257540ee56cebcef6ce6db0c7e6d899afb386265cd8e888c5e"
+method = "Page 1157 (file _001) rendered at 4 to 7 times and read before the generator was opened; the merged cells written down by the reader from the cell lines and every type, D, T, d, L (10 mm steps) and eight LC values tried against the code reader in Python by script; all recipe rows compared by script; the recipe read command by command. Not checked: nothing was built or measured in this read, and the Rhai reader was compared by eye only."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1157: 17 pairs of D and d. The aluminum d1 changes inside one D (40: 17, 17, 22; 50: 17, 27, 27; 60: 22, 32, 32), steel and stainless do not; D1 15, 22, 33, 40, 45, 55 and B 10, for D 80 15. All cells agree."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1157: D 20 with 100, 150, 200; the others 100 to 500 in 50 mm steps; the availability dots agree."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1157: ROLLM and ROLLS stop at D 50 in the availability table, and d1 is a dash for D 60 and 80."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1157: in this drawing D ends at the outside of the pipe, under the hatching, and T lies outside it; the note prints D+2T. So this lining is outside D, unlike the short rollers. The recipe cuts the lining from D to D + 2T."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1157: the short parts at both ends are labeled Press Fit Bushings and drawn without balls: plain rings, outside D1, bore d, width B, flush with the end faces. d1 is the inside of the pipe between them. Both ends are the same. The generator calls them pipe and bushings, as the page does. No end cap and no bearing is drawn or modeled."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1157: d H9 at the bushing; L 0/-0.2, and 0/-0.3 when L is over 300. No tolerance is printed for D, D1 or d1."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1157 table: ROLLA, ROLAU and ROLAG aluminum alloy, ROLLM steel with electroless nickel plating, ROLLS 304 stainless; Shore A90 and A70."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1157: 50 to 499 in 1 mm steps, example LC151. The bound below the longest L of the D follows from the sketch and is named in not_guaranteed. The sketch draws tapped holes in both bushings; no drawing of the product has them and no thread is printed, so leaving them out is right, and it is named."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "1157: the example reads ROLAU30 T3 - 8 - LC253 under boxes joined by hyphens. Both spellings are read. The form L100 is taken from the column heads and named in not_guaranteed."
+
+[[holes]]
+codes = 'ROLL[AMS].+'
+holes = 3
+source = "S1"
+page = "1157"
+note = "the stepped bore of the pipe (D1, d1, D1), which the bushings fill at both ends, and the bore d of each of the two bushings; the tapped holes in the small LC sketch belong to no drawing of this product and are not counted"
+
+[[holes]]
+codes = 'ROLA[UG].+'
+holes = 4
+source = "S1"
+page = "1157"
+note = "the stepped bore of the pipe, the bore d of each of the two bushings and the bore of the lining that the pipe fills; the tapped holes in the small LC sketch belong to no drawing of this product and are not counted"

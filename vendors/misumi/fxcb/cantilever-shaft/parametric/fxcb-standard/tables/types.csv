@@ -1,0 +1,7 @@
+key,thread,material,surface
+FXCB,fixed,1045 carbon steel or equivalent,black oxide
+PFXCB,fixed,1045 carbon steel or equivalent,electroless nickel plating
+SFXCB,fixed,304 stainless steel,none
+FXNCB,configurable,1045 carbon steel or equivalent,black oxide
+PFXNCB,configurable,1045 carbon steel or equivalent,electroless nickel plating
+SFXNCB,configurable,304 stainless steel,none

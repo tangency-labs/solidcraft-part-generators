@@ -1,0 +1,41 @@
+# Every nominal in every flange shape once; the thicknesses 1, 3 and 5 mm take turns.
+LCSR6-1
+LCSS6-3
+LCSC6-5
+LCSR8-3
+LCSS8-5
+LCSC8-1
+LCSR10-5
+LCSS10-1
+LCSC10-3
+LCSR12-1
+LCSS12-3
+LCSC12-5
+LCSR13-3
+LCSS13-5
+LCSC13-1
+LCSR16-5
+LCSS16-1
+LCSC16-3
+LCSR20-1
+LCSS20-3
+LCSC20-5
+LCSR25-3
+LCSS25-5
+LCSC25-1
+LCSR30-5
+LCSS30-1
+LCSC30-3
+# The part number examples of the page (2019 US p.384), and one more.
+LCSR12-5
+LCSC25-3
+LCSS30-3
+# Refused, with the reason both readers give.
+!LCSR9-3  # LCSR9-3: nominal 9 is not listed (2019 US catalog p.384); listed: 6, 8, 10, 12, 13, 16, 20, 25, 30
+!LCSC35-5  # LCSC35-5: nominal 35 is not listed (2019 US catalog p.384); listed: 6, 8, 10, 12, 13, 16, 20, 25, 30
+!LCSR12-4  # LCSR12-4: T 4 mm is not offered (2019 US catalog p.384); listed: 1, 3, 5
+!LCSS16-3.5  # LCSS16-3.5: T 3.5 mm is not offered (2019 US catalog p.384); listed: 1, 3, 5
+!LCSR12  # LCSR12: the thickness T is missing; write LCSR12-1, LCSR12-3 or LCSR12-5 (2019 US catalog p.384)
+!LCSC255  # LCSC255: did you mean LCSC25-5?
+!LCSS83  # LCSS83: did you mean LCSS8-3?
+!LCSR12-5-MC  # `LCSR12-5-MC` is not a MISUMI LCSR, LCSS and LCSC height adjusting spacers ordering code

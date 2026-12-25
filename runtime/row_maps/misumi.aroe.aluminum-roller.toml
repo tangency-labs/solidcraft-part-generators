@@ -1,0 +1,7 @@
+# L, d, B and P are always sent by the code reader; only D is a configuration.
+[[rows]]
+designs = ["aroe-aluminum-roller"]
+data = "sizes.csv"
+key = "{key}"
+[rows.values]
+outer_d = 'D'

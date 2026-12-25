@@ -1,0 +1,83 @@
+id = "misumi.anb.stopper-screw"
+name = "MISUMI adjusting stopper screws: hexagon socket (ANB), wrench flats (ANS, HANS), hexagon bolt (ANH) and knurled knob (ANK)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "ANKB6-20"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Adjusting stopper screw", "Stopper screw", "Stopper bolt", "Set screw with spherical tip", "Knurled stopper screw"]
+keywords = ["stopper screw", "adjusting screw", "stopper bolt", "positioning screw", "hardened tip", "spherical tip", "end stop", "fine thread"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "hex-socket"
+generator  = "anb-socket-screw"
+pattern    = '^(?P<type>ANFBNH|ANFBNS|SANFBN|ANBNH|ANBNM|ANBNS|ANFBH|ANFBN|ANFBS|SANBN|SANFB|ANBH|ANBM|ANBN|ANBS|ANFB|SANB|ANB)(?P<size>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["ANB8-40", "ANBM5-30", "ANFBNH12-37"]
+negative_examples = ["ANB8", "ANB840"]
+
+[[declares.matches]]
+id         = "wrench-flats"
+generator  = "anb-flat-screw"
+pattern    = '^(?P<type>SANSN|ANSN|SANS|ANS)(?P<size>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["ANS6-60", "SANSN16-40"]
+negative_examples = ["ANS6"]
+
+[[declares.matches]]
+id         = "flat-tip"
+generator  = "anb-pilot-screw"
+pattern    = '^(?P<type>SHANB|SHANS|HANB|HANS)(?P<size>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["HANS6-30", "SHANB8-25"]
+negative_examples = ["HANS6"]
+
+[[declares.matches]]
+id         = "hex-bolt"
+generator  = "anb-hex-bolt"
+pattern    = '^(?P<type>ANHNS|SANHN|ANHN|SANH|ANH)(?P<size>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["ANHN3-15", "SANH8-25"]
+negative_examples = ["ANH8"]
+
+[[declares.matches]]
+id         = "knurled-knob"
+generator  = "anb-knob-screw"
+pattern    = '^(?P<type>ANKSB|ANKSM|ANKSS|ANKB|ANKM|ANKS)(?P<size>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_code = "{size}", length_code = "{length}" }
+examples          = ["ANKB6-20", "ANKSS8-30"]
+negative_examples = ["ANKB6"]
+
+[inputs]
+part_type = { choices = ["ANBM", "ANB", "ANFB", "ANBH", "ANFBH", "ANBS", "ANFBS", "SANB", "SANFB", "ANBNM", "ANBN", "ANFBN", "ANBNH", "ANFBNH", "ANBNS", "ANFBNS", "SANBN", "SANFBN", "ANS", "SANS", "ANSN", "SANSN", "HANS", "SHANS", "HANB", "SHANB", "ANH", "SANH", "ANHN", "ANHNS", "SANHN", "ANKSB", "ANKSM", "ANKSS", "ANKB", "ANKM", "ANKS"] }
+length = { min = 10, max = 120 }
+
+[guarantee]
+not_guaranteed = [
+  "The threads are cosmetic, on a cylinder at the printed M: fine thread with the printed pitch, coarse thread as the plain M size.",
+  "The included nut is a second body in the middle of the thread. The page shows it beside the screw; its place is chosen.",
+  "The chamfers at the end of the thread are drawn on the page without a size and are left out. The nut chamfer has only an angle, (30 degrees), and is left out.",
+  "The drill point of the hexagon sockets is drawn without a size. The sockets have a flat floor at the printed depth.",
+  "ANH types: the 30 degree chamfer on the head and the round under it (R1 or less) have no size to draw them with and are left out. The plain part under the head is the printed (l1), a reference value.",
+  "ANH types: the page says the outer hexagon and the socket are not aligned. They are drawn turned by 30 degrees against each other, as in its end view.",
+  "HANS and HANB types: the page gives no angle between the socket and the two flats of the tip end. They are drawn as in its two end views.",
+  "ANK types: the crisscross knurl has no size on the page and is not modeled; the knob is a plain cylinder at the printed B1.",
+  "Materials, hardness of the tip and surface treatments are printed values in the part properties; they are not modeled."
+]

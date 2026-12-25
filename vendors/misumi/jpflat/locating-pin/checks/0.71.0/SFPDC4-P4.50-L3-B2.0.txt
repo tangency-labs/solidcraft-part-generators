@@ -1,0 +1,17 @@
+== SFPDC4-P4.50-L3-B2.0
+PASS      one closed body                                              spec         1  got          1           [S1 2019 US p.1587]
+PASS      from X                                                       spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1587]
+PASS      to X                                                         spec         5  got     5.0000  +-0.005  [S1 2019 US p.1587]
+PASS      from Y                                                       spec     -2.25  got    -2.2500  +-0.005  [S1 2019 US p.1587]
+PASS      to Y                                                         spec      2.25  got     2.2500  +-0.005  [S1 2019 US p.1587]
+PASS      from Z                                                       spec     -2.25  got    -2.2500  +-0.005  [S1 2019 US p.1587]
+PASS      to Z                                                         spec      2.25  got     2.2500  +-0.005  [S1 2019 US p.1587]
+PASS      chamfer C on the shank end                                   spec       yes  got        yes           [S1 2019 US p.1587]
+PASS      shank D meets the shoulder at L                              spec       yes  got        yes           [S1 2019 US p.1587]
+PASS      shoulder at L, on P                                          spec       yes  got        yes           [S1 2019 US p.1587]
+PASS      chamfer C on the head end                                    spec       yes  got        yes           [S1 2019 US p.1587]
+PASS      volume of the nominal shape                                  spec     58.25  got    58.2504  +-0.00316501 [S1 2019 US p.1587] derived from the code's sizes; mm3
+GAP       center holes, identification groove, relief at the shoulder  spec not printed  got          -           [S1 2019 US p.1587] no size on the page: not drawn, never checked
+PASS      threads                                                      spec         0  got          0           [S1 2019 US p.1587]
+PASS      number of holes, counted on the page                         spec         0  got          0           [S1 p.1586] the page shows 2, 2 of them not modeled: a conical center hole in each end, drawn without a size; the page says 304 stainless pins sometimes have none; not modeled: both center holes
+14/14 passed, 1 declared gap (GAP rows: shown, not counted)

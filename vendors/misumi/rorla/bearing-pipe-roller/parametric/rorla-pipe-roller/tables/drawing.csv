@@ -1,0 +1,6 @@
+key,value
+cut_min,50
+cut_max,490
+long_over,300
+l_tolerance,0/-0.2 mm
+l_tolerance_long,0/-0.3 mm

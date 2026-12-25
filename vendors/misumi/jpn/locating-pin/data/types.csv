@@ -1,0 +1,16 @@
+key,kind,selectable,diamond,material,surface,hardness,source,page,status
+JPN,configurable,yes,yes,O1 tool steel or equivalent,None,60-63 HRC min.,S1,1548,published
+GJPN,configurable,no,yes,O1 tool steel or equivalent,Hard chrome plating,50-55 HRC min.; plating 750 HV min.,S1,1548,published
+SJPN,configurable,yes,yes,304 stainless steel or equivalent,None,,S1,1548,published
+HJPN,configurable,no,no,304 stainless steel or equivalent,Hard chrome plating,plating 750 HV min.,S1,1548,published
+CJPN,configurable,yes,no,440C or 420 stainless steel,None,50-55 HRC min.,S1,1548,published
+FPN,free,no,yes,O1 tool steel or equivalent,None,60-63 HRC min.,S1,1548,published
+GFPN,free,no,yes,O1 tool steel or equivalent,Hard chrome plating,50-55 HRC min.; plating 750 HV min.,S1,1548,published
+BFPN,free,no,no,SKS3 tool steel or equivalent,None,,S1,1548,published
+SFPN,free,no,yes,304 stainless steel or equivalent,None,,S1,1548,published
+HFPN,free,no,yes,304 stainless steel or equivalent,Hard chrome plating,plating 750 HV min.,S1,1548,published
+CFPN,free,no,yes,440C or 420 stainless steel,None,50-55 HRC min.,S1,1548,published
+FPNL,free_ml,no,yes,O1 tool steel or equivalent,None,60-63 HRC min.,S1,1548,published
+GFPNL,free_ml,no,yes,O1 tool steel or equivalent,Hard chrome plating,50-55 HRC min.; plating 750 HV min.,S1,1548,published
+SFPNL,free_ml,no,yes,304 stainless steel or equivalent,None,,S1,1548,published
+CFPNL,free_ml,no,no,440C or 420 stainless steel,None,50-55 HRC min.,S1,1548,published

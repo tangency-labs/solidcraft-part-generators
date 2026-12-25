@@ -1,0 +1,59 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "34ba9ceaebcd43c099ab1898942cd23383d1494dd1d4509c6af6928ac74118c0"
+catalogue = "MISUMI FA catalog 2019 US: Aluminum Rollers / Pipe Rollers, Straight Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1156_001.pdf"
+pages = "1156 (left page of the PDF); this is the edition _001 of the file, no later one (_002) is published"
+
+[[dimension]]
+id = 1
+item = "Outside diameter D 30, 40, 50 or 60 mm"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1156 Aluminum Rollers size table"
+status = "published"
+note = "data/sizes.csv. The drawing labels this diameter d, the same letter as the seat; the table has D and the limit d <= D-5, so D is read."
+
+[[dimension]]
+id = 2
+item = "L 50 to 300, d 19 to 55, B 4 to 15 and P 15 to 53 mm, in 1 mm steps"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1156 Aluminum Rollers size table"
+status = "published"
+note = "data/ranges.csv"
+
+[[dimension]]
+id = 3
+item = "Limits d at most D - 5 and P at most d - 2"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1156 size table, below the ranges of d and P"
+status = "published"
+note = "data/ranges.csv columns less and of"
+
+[[dimension]]
+id = 4
+item = "Seat d H7 with the depth B at both ends, bore P between them"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1156 drawing"
+status = "labelled"
+note = "B runs from each end face to the floor of the seat; P is the hidden line between the seats."
+
+[[dimension]]
+id = 5
+item = "Part number form AROE<D>-<L>-<d>-B<B>-P<P>"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1156 Part Number Example"
+status = "published"
+note = "Example AROE30-100-24-B6-P22."

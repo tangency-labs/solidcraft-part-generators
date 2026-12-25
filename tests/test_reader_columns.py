@@ -14,22 +14,41 @@ GUARDED = {("sections", "wrench_h"): ("wrench_modelled", "1"), ("sections", "wre
            ("blocks", "T1"): ("T1", "*"), ("blocks", "C1"): ("C1", "*"), ("blocks", "tap_depth"): ("T1", "")}
 # columns the reader tests for an empty cell itself before reading the number
 OPTIONAL = {"void_r", "max_len_carbon", "below"}
+# (design, table, column) that is empty in some rows, and the line of the reader that keeps it from reading them; the test looks for that line
+GUARD_LINES = {
+    **{(f"anb-{d}", "lengths", c): "    whole(length) && in_range(key, length)" for d in ("flat-screw", "hex-bolt", "knob-screw", "pilot-screw", "socket-screw") for c in ("l_min", "l_max")},
+    **{("sjk-flat-screw", "sizes", c): "    whole(length) && in_range(key, length)" for c in ("l_min", "l_max")},
+    ("aroe-aluminum-roller", "ranges", "less"): 'limit_fault("d", ',
+    **{("grfz-slide-plate", "types", c): 'if found == "" && code.screw != "" { found = hole_problem(' for c in ("X_min", "X_max", "Y_min", "Y_max")},
+    ("grfz-slide-plate", "holes", "d1"): 'if table("holes", code.screw, "d1") != () { head',
+    ("grpz-slide-plate", "types", "B_clear"): 'if table("types", typ, "B_clear") != () {',
+    **{("strl-slide-plate", "layout", c): "if columns > 1.0 { x = " for c in ("X", "l1")},
+    **{("strl-slide-plate", "layout", c): 'if table("layout", size, "Y") != () { y = ' for c in ("Y", "l2")},
+    ("utw-slide-plate", "layout", "l1"): 'if table("layout", size, "l1") != () { across'}
 # columns of a nut size table that only one form of code reads
 NUT_COLUMNS = {"L_min", "L_max", "H"}
 # readers that call parse_float only on the code's own text and have no cell() helper: excused while they turn no table cell into a number
-CODE_TEXT_ONLY = ("vendors/misumi/hdh/bearing-unit/", "vendors/misumi/piss/pipe/", "vendors/misumi/srbn/disk-spring/", "vendors/misumi/sswa/washer/")
+CODE_TEXT_ONLY = ("vendors/misumi/hdh/bearing-unit/", "vendors/misumi/lcsr/flange-spacer/", "vendors/misumi/rorpos/plastic-roller/", "vendors/misumi/tfzb/ptfe-bushing/",
+                  "vendors/misumi/piss/pipe/", "vendors/misumi/srbn/disk-spring/", "vendors/misumi/sswa/washer/")
 # columns numbers are read from and the tables they live in, found in the reader by this test (others: params rows, checked separately)
-PAT = [re.compile(r'tnum\(\s*"(\w+)"\s*,\s*\w+\s*,\s*"(\w+)"\s*\)'), re.compile(r'num\(\s*table\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)'),
+PAT = [re.compile(r'tnum\(\s*"(\w+)"\s*,\s*"?\w+"?\s*,\s*"(\w+)"\s*\)'), re.compile(r'num\(\s*table\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)'),
        re.compile(r'parse_float\(\s*cell\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)'),
        re.compile(r'(?<![\w.])cell\(\s*"(\w+)"\s*,\s*[^,()]+,\s*"(\w+)"\s*\)\s*\.to_float\(\)'),
        # tenths(table, row, column) is tnum in tenths of a millimeter (the stepped and grinding spacers).
        re.compile(r'(?<![\w.])tenths\(\s*"(\w+)"\s*,\s*\w+\s*,\s*"(\w+)"\s*\)')]
 
+# let least = cell("walls", m, "t_min"); ... parse_float(least)
+KEPT = re.compile(r'\blet (\w+) = cell\(\s*"(\w+)"\s*,\s*[^,()]+,\s*"(\w+)"\s*\);')
+# the helper itself: what it turns into a number is counted where it is called
+TNUM = re.compile(r"^fn tnum\(.*?^}\n|^fn num\(tbl, key, column\) \{ parse_float\(cell\(tbl, key, column\)\) \}\n", re.S | re.M)
+
 def reader_cells(src):
-    return {m.groups() for p in PAT for m in p.finditer(src)}
+    kept = {(m[2], m[3]) for m in KEPT.finditer(src) if re.search(rf"\bparse_float\({m[1]}\)", src)}
+    return kept | {m.groups() for p in PAT for m in p.finditer(src)}
 
 def table_numbers(src):
     """True when a parse_float / to_float argument is a table cell, directly or through a `let`."""
+    src = TNUM.sub("", src)
     named = set(re.findall(r"\blet (\w+) = [^;]*\b(?:table|cell)\(", src))
     args = re.findall(r"parse_float\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)", src) + re.findall(r"([\w.\[\]]+(?:\([^()]*\))?)\.to_float\(\)", src)
     return any(re.search(r"\b(?:table|cell)\(", a) or set(re.findall(r"(?<![\w.\"])\w+", a)) & named for a in args)
@@ -57,6 +76,8 @@ class ReaderColumns(unittest.TestCase):
     def test_the_finder_sees_the_known_cells(self):
         src = 'let a = tnum("sections", prof, "wrench_h"); let b = num(table("sections", prof, "tap_depth"));'
         self.assertEqual(reader_cells(src), {("sections", "wrench_h"), ("sections", "tap_depth")})
+        src = 'let least = cell("walls", m, "t_min"); if t < parse_float(least) {} let land = tnum("drawing", "bore_land", "value"); let name = cell("walls", m, "text");'
+        self.assertEqual(reader_cells(src), {("walls", "t_min"), ("drawing", "value")})
 
     def test_a_cell_computed_with_out_of_sight_still_asks_for_the_messages(self):
         path = "vendors/misumi/mts/lead-screw/parametric/lead-screw/generator.rhai"
@@ -78,7 +99,7 @@ class ReaderColumns(unittest.TestCase):
                 continue                      # a lookup-only reader (it turns no cell into a number): nothing to check
             if "fn num(tbl, key, column) { parse_float(cell(" in src_:
                 # The circular posts pick the size table by type (`sheet`), so the table is not a literal.
-                for t, col in re.findall(r'\bnum\(\s*(sheet|"\w+")\s*,\s*[\w.]+\s*,\s*"(\w+)"\s*\)', src_):
+                for t, col in re.findall(r'\bnum\(\s*(sheet|"\w+")\s*,\s*"?[\w.]+"?\s*,\s*"(\w+)"\s*\)', src_):
                     names = ("sizes", "psizes") if t == "sheet" else (t.strip('"'),)
                     cells |= {(x, col) for x in names if os.path.exists(os.path.join(d, "tables", f"{x}.csv"))}
             if not cells and not table_numbers(src_):
@@ -87,8 +108,16 @@ class ReaderColumns(unittest.TestCase):
             for tbl, col in sorted(cells):
                 if tbl == "params":
                     continue
+                guard = GUARD_LINES.get((os.path.basename(d), tbl, col))
+                if guard:
+                    self.assertIn(guard, src_)
+                # read only with written-out keys, like num("drawing", "fit_lower", "value"): only those rows
+                keys = set(re.findall(rf'\b(?:t?num|cell|table)\(\s*"{tbl}"\s*,\s*("?[^,()]+)\s*,\s*"{col}"', src_))
+                named = {k.strip('"') for k in re.findall(rf'\bt?num\(\s*"{tbl}"\s*,\s*("\w+")\s*,\s*"{col}"', src_)} if all(k.startswith('"') for k in keys) else None
                 for r in rows(os.path.join(d, "tables", f"{tbl}.csv")):
                     with self.subTest(design=os.path.basename(d), table=tbl, col=col, row=r.get("key")):
+                        if named and r.get("key") not in named or guard and not r.get(col):
+                            continue
                         self.assertIn(col, r)
                         if col in OPTIONAL and not r[col]:
                             continue

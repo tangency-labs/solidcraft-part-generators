@@ -1,0 +1,9 @@
+key,kind,thread,diameter,meaning,source,page,status
+N9,through,,9,base: diameter 9 through hole,S1;S2;S3,1895-1898,published
+N11,through,,11,base: diameter 11 through hole,S1;S2;S3,1895-1898,published
+M8,tapped,M8,6.8,base: M8x1.25 is printed; the tap drill is not and is an estimate,S1;S2;S3,1895-1898,approximate
+M10,tapped,M10,8.5,base: M10x1.5 is printed; the tap drill is not and is an estimate,S1;S2;S3,1895-1898,approximate
+NA9,through,,9,upright leg: diameter 9 through hole,S1;S2;S3,1895-1898,published
+NA11,through,,11,upright leg: diameter 11 through hole,S1;S2;S3,1895-1898,published
+MA8,tapped,M8,6.8,upright leg: M8x1.25 is printed; the tap drill is not and is an estimate,S1;S2;S3,1895-1898,approximate
+MA10,tapped,M10,8.5,upright leg: M10x1.5 is printed; the tap drill is not and is an estimate,S1;S2;S3,1895-1898,approximate

@@ -1,0 +1,37 @@
+NCLB7-10-20	NCLB7-10-20: V 7 mm is not listed (2019 US catalog p.2324); listed: 2, 3, 4, 5, 6, 8, 10, 12, 15, 16, 20, 25, 30
+KNCLB2-5-10	KNCLB2-5-10: V 2 mm is not listed (2019 US catalog p.2324); listed: 3, 4, 5, 6, 8, 10, 12, 15, 16, 20, 25
+KNCLB3-13-10	KNCLB3-13-10: D 13 mm is not listed for V 3 mm (2019 US catalog p.2324); listed: 5, 6, 8, 10, 12
+NCLB5-6-10	NCLB5-6-10: D 6 mm is not listed for V 5 mm (2019 US catalog p.2324); listed: 8, 10, 12, 13, 14, 15, 16, 20, 25
+ACSC10-10-20	ACSC10-10-20: D 10 mm is not listed for V 10 mm (2019 US catalog p.2324); listed: 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 50, 60
+NCLBH-V20-D20-L30	NCLBH-V20-D20-L30: D 20 mm is not listed for V 20 mm (2019 US catalog p.2325); listed: 25, 30, 35, 40, 50, 60
+NCLA8-40-20	NCLA8-40-20: D 40 mm is not listed for V 8 mm (2019 US catalog p.2324); listed: 10, 12, 13, 14, 15, 16, 20, 25, 30, 35
+KNCLB3-5-11	KNCLB3-5-11: L 11 mm is not listed (2019 US catalog p.2324); listed: 10, 12, 15, 20, 25, 30, 35; NCLB takes L in 0.1 mm steps
+KNCLSS3-5-10.5	KNCLSS3-5-10.5: L 10.5 mm is not listed (2019 US catalog p.2324); listed: 10, 12, 15, 20, 25, 30, 35
+NCLC2-4-16.1	NCLC2-4-16.1: L 16.1 mm is outside the printed range 10 to 16 mm for V 2 mm (2019 US catalog p.2324)
+NCLM6-25-50.1	NCLM6-25-50.1: L 50.1 mm is outside the printed range 10 to 50 mm for V 6 mm (2019 US catalog p.2324)
+SASC8-10-9.9	SASC8-10-9.9: L 9.9 mm is outside the printed range 10 to 100 mm for V 8 mm (2019 US catalog p.2324)
+NCLSS8-10-20.55	NCLSS8-10-20.55: L 20.55 is not a length in 0.1 mm steps, such as 25 or 25.5 (2019 US catalog p.2324)
+FNCLCH-V2.5-D10-L20	FNCLCH-V2.5-D10-L20: V 2.5 mm is not offered: 2, 2.6, or 3 to 90 in 0.5 mm steps (2019 US catalog p.2325)
+FNCLCH-V10-D20.5-L20	FNCLCH-V10-D20.5-L20: D 20.5 mm is not offered: 4 to 20 in 0.5 mm steps, or 21 to 100 in 1 mm steps (2019 US catalog p.2325)
+FAS-V10-D51-L20	FAS-V10-D51-L20: FAS is offered only up to D 50 mm (2019 US catalog p.2325)
+FSASCH-V10-D61-L20	FSASCH-V10-D61-L20: FSASCH is offered only up to D 50 mm (2019 US catalog p.2325)
+FNCSKB-V10-D76-L20	FNCSKB-V10-D76-L20: FNCSKB is offered only up to D 75 mm (2019 US catalog p.2325)
+FNCSK-V7-D10.5-L20	FNCSK-V7-D10.5-L20: V 7 mm leaves too little wall: D 10.5 mm in O1 tool steel takes V up to 6.5 mm (2019 US catalog p.2325)
+FNCLCH-V9.5-D11-L20	FNCLCH-V9.5-D11-L20: the wall (D-V)/2 must be 1 mm or more for L up to 50 mm (2019 US catalog p.2325)
+FNCLBH-V10-D15.5-L50.5	FNCLBH-V10-D15.5-L50.5: the wall (D-V)/2 must be 3 mm or more for L above 50 mm (2019 US catalog p.2325)
+FASK-V8-D10-L60	FASK-V8-D10-L60: the wall (D-V)/2 must be 3 mm or more for L above 50 mm (2019 US catalog p.2325)
+FASC-V10-D20-L100.1	FASC-V10-D20-L100.1: L 100.1 mm is outside the printed range 10 to 100 mm (2019 US catalog p.2325)
+NCLB3-5-10.5-VKC	NCLB3-5-10.5-VKC: VKC is printed for the hardened types only (2019 US catalog p.2325)
+NCLCH-V6-D12-L18-LKC	NCLCH-V6-D12-L18-LKC: alteration LKC is not printed; printed: VKC (2019 US catalog p.2325)
+NCLCH-V3-D5-L10-VKC	NCLCH-V3-D5-L10-VKC: VKC needs D 6 to 40 mm (2019 US catalog p.2325)
+NCLCH-V2-D6-L10-VKC	NCLCH-V2-D6-L10-VKC: VKC needs V 3 mm or more (2019 US catalog p.2325)
+FAS-V20-D40-L40.1-VKC	FAS-V20-D40-L40.1-VKC: VKC needs L 40 mm or less (2019 US catalog p.2325)
+NCLCH-V3-D6-L12.1-VKC	NCLCH-V3-D6-L12.1-VKC: VKC needs L 12 mm or less for V 3 mm (2019 US catalog p.2325)
+NCLCH-V6-D12-L18.1-VKC	NCLCH-V6-D12-L18.1-VKC: VKC needs L 18 mm or less for V 6 mm (2019 US catalog p.2325)
+FNCLCH-V12.5-D15.5-L20-VKC	FNCLCH-V12.5-D15.5-L20-VKC: VKC needs D-V 4 mm or more for D 15.5 mm (2019 US catalog p.2325)
+NCLB-V3-D5-L10	NCLBV3-D5-L10: did you mean NCLB3-5-10?
+NCLCH6-12-25.5	NCLCH6-12-25.5: did you mean NCLCH-V6-D12-L25.5?
+NCLB35-10	NCLB35-10: did you mean NCLB3-5-10?
+FNCLBH-V10.5-D30-L30.5VKC	FNCLBHV10.5-D30-L30.5VKC: did you mean FNCLBH-V10.5-D30-L30.5-VKC?
+NCLCH-V6-D12	not a MISUMI metal collar ordering code; write it as NCLCH-V6-D12-L25.5 (2019 US catalog p.2325)
+NCLB3-5	not a MISUMI metal collar ordering code; write it as NCLB3-5-10.5 (2019 US catalog p.2324)

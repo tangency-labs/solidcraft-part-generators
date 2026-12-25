@@ -1,0 +1,33 @@
+== SLD-A150-B75-C60-T15-L100
+PASS      closed bodies                                  spec     Block  got      Block           [S1 2019 US p.732]
+PASS      envelope X from                                spec         0  got     0.0000  +-0.005  [S1 2019 US p.732]
+PASS      envelope X to                                  spec       150  got   150.0000  +-0.005  [S1 2019 US p.732]
+PASS      envelope Y from                                spec         0  got     0.0000  +-0.005  [S1 2019 US p.732]
+PASS      envelope Y to                                  spec       100  got   100.0000  +-0.005  [S1 2019 US p.732]
+PASS      envelope Z from                                spec         0  got     0.0000  +-0.005  [S1 2019 US p.732]
+PASS      envelope Z to                                  spec        75  got    75.0000  +-0.005  [S1 2019 US p.732]
+PASS      T bottom to the shoulders                      spec     14.93  got    14.9250  +-0.0251 [S1 2019 US p.732] printed limits 14.9 to 14.95 mm
+PASS      faces toward -X: number of flat faces          spec         2  got          2           [S1 2019 US p.732]
+PASS      faces toward -X: C left side of the top part   spec       -60  got   -60.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward -X: left side of the base         spec         0  got     0.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward +X: number of flat faces          spec         2  got          2           [S1 2019 US p.732]
+PASS      faces toward +X: C right side of the top part  spec        90  got    90.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward +X: A right side of the base      spec       150  got   150.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward -Y: number of flat faces          spec         1  got          1           [S1 2019 US p.732]
+PASS      faces toward -Y: front end                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward +Y: number of flat faces          spec         1  got          1           [S1 2019 US p.732]
+PASS      faces toward +Y: L rear end                    spec       100  got   100.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward -Z: number of flat faces          spec         1  got          1           [S1 2019 US p.732]
+PASS      faces toward -Z: bottom                        spec         0  got     0.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward +Z: number of flat faces          spec         2  got          2           [S1 2019 US p.732]
+PASS      faces toward +Z: shoulders                     spec     14.93  got    14.9250  +-0.005  [S1 2019 US p.732]
+PASS      faces toward +Z: B top                         spec        75  got    75.0000  +-0.005  [S1 2019 US p.732]
+GAP       edges chamfered C0.2 to C0.5                   spec         -  got          -           [S1 2019 US p.732] drawn sharp; never checked
+PASS      threads in all                                 spec         0  got          0           [S1 2019 US p.732]
+PASS      cylinders on no printed hole axis              spec         0  got          0           [S1 2019 US p.732]
+PASS      volume                                         spec 4.041e+05  got 404100.0000  +-4.041  [S1 2019 US p.732] from the printed letters and the tapped bores as measured: no other material or cut
+GAP       material                                       spec         -  got          -           [S1 2019 US p.732] stated or left out, not geometry; never checked
+GAP       surface treatment                              spec         -  got          -           [S1 2019 US p.732] stated or left out, not geometry; never checked
+GAP       surface roughness                              spec         -  got          -           [S1 2019 US p.732] stated or left out, not geometry; never checked
+GAP       number of holes, counted on the page           spec         0  got          -           [S1 p.732] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+26/26 passed, 5 declared gaps (GAP rows: shown, not counted)

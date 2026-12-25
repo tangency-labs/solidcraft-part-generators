@@ -1,0 +1,13 @@
+# Every code the page offers. JZW10 is its part number example (2019 US p.465).
+JZW8
+JZW10
+JZW12
+JZW17
+JZW21
+JZW23
+# Refused, with the reason both readers give.
+!JZW6  # JZW6: No. 6 is not listed (2019 US catalog p.465); listed: 8, 10, 12, 17, 21, 23
+!JZW16  # JZW16: No. 16 is not listed (2019 US catalog p.465); listed: 8, 10, 12, 17, 21, 23
+!JZW20  # JZW20: No. 20 is not listed (2019 US catalog p.465); listed: 8, 10, 12, 17, 21, 23
+!JZW10.5  # `JZW10.5` is not a MISUMI JZW oil-free resin washer ordering code
+!JZW10-2  # `JZW10-2` is not a MISUMI JZW oil-free resin washer ordering code

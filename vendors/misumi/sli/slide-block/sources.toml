@@ -1,0 +1,149 @@
+[meta]
+clean_room = "Public 2019 US catalog spread only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "67f82aed2391ddb66baadab7c089de7b04bc4ef170bb139d8bb1909e8a1b092c"
+catalogue = "MISUMI FA catalog 2019 US: Slide Blocks"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0732.pdf"
+pages = "732 (left page of the PDF) and 733 (right page); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "A 50-150, B 20-80, C 5-60, T 5-15, L 50-150 in 1 mm steps"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "732 table"
+status = "published"
+note = "data/ranges.csv"
+
+[[dimension]]
+id = 2
+item = "5 <= B-T <= 60, 20 <= A-2C, L <= 100 when C > 15"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "732 Machining Conditions"
+status = "published"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 3
+item = "T -0.05/-0.1"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "732 front view"
+status = "labelled"
+note = "data/drawing.csv; both limits leave out the nominal value, so the middle is drawn. T ends at the bottom and at the shoulder."
+
+[[dimension]]
+id = 4
+item = "C on both sides, from the side of the base to the side of the top part"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "732 front view"
+status = "labelled"
+note = "The front view shows two dimensions C."
+
+[[dimension]]
+id = 5
+item = "b, smallest wall between holes and between a hole and an edge: 0.8 for M3, M4, M5, 1.0 for M6, M8, M10"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "732 Machining Limits"
+status = "published"
+note = "data/limits.csv"
+
+[[dimension]]
+id = 6
+item = "SS: one thread at A/2, SS above the bottom, depth Mx2"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "732 Tapped Hole Machining"
+status = "labelled"
+note = "On the end face, which the front view shows. The page calls it the side."
+
+[[dimension]]
+id = 7
+item = "SQ: four threads, SQ from both sides, Y above the bottom, G apart, depth Mx2"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "732 Tapped Hole Machining"
+status = "labelled"
+note = "On the same end face. The printed order code SQ12-Y15-G10-M5 fits only a block whose shoulder leaves room for it."
+
+[[dimension]]
+id = 8
+item = "JD: two threads in the top, JD from the left edge of the top part, Y from the front end, G apart, depth Mx2"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "732 Tapped Hole Machining"
+status = "labelled"
+note = "The plan view shows the top part only; the front end is at the bottom of the view."
+
+[[dimension]]
+id = 9
+item = "JQ is refused"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "732 Tapped Hole Machining"
+status = "none"
+note = "The label of its four threads reads Depth Mx and is cut off by the edge of the cell."
+
+[[dimension]]
+id = 10
+item = "TM: two grooves in the bottom, TM from both sides, F wide, 1.5 deep; 2 <= TM and F, TM+F <= A/2 - 2"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "732 Groove Machining"
+status = "published"
+note = "data/drawing.csv. The printed order code TM-F10 has no number for TM; the text prints TM in 1 mm steps, so a code needs one."
+
+[[dimension]]
+id = 11
+item = "Edges chamfered C0.2-C0.5"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "732 beside the drawing"
+status = "labelled"
+note = "Left out: a range, not a size."
+
+[[dimension]]
+id = 12
+item = "Part number form <type>-A<A>-B<B>-C<C>-T<T>-L<L> and one alteration"
+value = ""
+source = ["S1"]
+source_text = "printed example"
+page = "732 Part Number Example and Part Number Alterations"
+status = "published"
+note = "Examples SLI-A120-B50-C20-T10-L100 and SLI-A120-B50-C20-T10-L100-SS15-M5. The page shows no code with two alterations."
+
+[[dimension]]
+id = 13
+item = "Material and surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "732 type table"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 14
+item = "Tap drills of M3 to M10"
+value = ""
+source = ["S1"]
+source_text = "not printed"
+page = "732 Tapped Hole Machining"
+status = "approximate"
+note = "data/taps.csv: thread size less the coarse pitch, for the look of the bore only."

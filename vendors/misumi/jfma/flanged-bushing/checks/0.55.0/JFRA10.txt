@@ -1,0 +1,33 @@
+== JFRA10
+PASS      one closed body                                               spec         1  got          1           [S1 2019 US p.465]
+PASS      free face of the flange at x = 0                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.465]
+PASS      L overall length                                              spec        29  got    29.0000  +-0.005  [S1 2019 US p.465] nominal; printed limits +/-0.3 mm
+PASS      D+6 over the flats, Y                                         spec        25  got    25.0000  +-0.005  [S1 2019 US p.465]
+PASS      D+6 over the flats, Y: centered on the bore                   spec         0  got    -0.0000  +-0.005  [S1 2019 US p.465]
+PASS      H flange diameter over Z                                      spec        40  got    40.0000  +-0.005  [S1 2019 US p.465]
+PASS      H flange diameter over Z: centered on the bore                spec         0  got     0.0000  +-0.005  [S1 2019 US p.465]
+PASS      coaxial cylinders (bore, relief, D, H)                        spec         4  got          4           [S1 2019 US p.465]
+PASS      d bore                                                        spec     10.09  got    10.0900  +-0.03   [S1 2019 US p.465] printed limits 10.06 to 10.12 mm
+PASS      D sleeve next to the flange                                   spec     18.99  got    19.0000  +-0.0105 [S1 2019 US p.465] printed limits 18.979 to 19 mm
+PASS      sleeve relief beyond L1                                       spec      18.8  got    18.8000  +-0.1    [S1 2019 US p.465] printed limits 18.7 to 18.9 mm
+PASS      H flange diameter                                             spec        40  got    40.0000  +-0.005  [S1 2019 US p.465]
+PASS      T flange thickness                                            spec         6  got     6.0000  +-0.005  [S1 2019 US p.465] where D begins
+PASS      L1 length of D behind the flange                              spec         5  got     5.0000  +-0.005  [S1 2019 US p.465]
+PASS      the bore runs from end to end                                 spec       yes  got        yes           [S1 2019 US p.465]
+PASS      mounting holes and counterbores                               spec         4  got          4           [S1 2019 US p.465]
+PASS      hole 1 at y +0 z +14.5: d1                                    spec       4.5  got     4.5000  +-0.005  [S1 2019 US p.465]
+PASS      hole 1 at y +0 z +14.5: d2                                    spec       7.5  got     7.5000  +-0.005  [S1 2019 US p.465]
+PASS      hole 1 at y +0 z +14.5: counterbore opens to the free face    spec       yes  got        yes           [S1 2019 US p.465]
+PASS      hole 1 at y +0 z +14.5: t                                     spec       4.1  got     4.1000  +-0.005  [S1 2019 US p.465]
+PASS      hole 1 at y +0 z +14.5: d1 runs on to the back of the flange  spec       yes  got        yes           [S1 2019 US p.465]
+PASS      hole 2 at y +0 z -14.5: d1                                    spec       4.5  got     4.5000  +-0.005  [S1 2019 US p.465]
+PASS      hole 2 at y +0 z -14.5: d2                                    spec       7.5  got     7.5000  +-0.005  [S1 2019 US p.465]
+PASS      hole 2 at y +0 z -14.5: counterbore opens to the free face    spec       yes  got        yes           [S1 2019 US p.465]
+PASS      hole 2 at y +0 z -14.5: t                                     spec       4.1  got     4.1000  +-0.005  [S1 2019 US p.465]
+PASS      hole 2 at y +0 z -14.5: d1 runs on to the back of the flange  spec       yes  got        yes           [S1 2019 US p.465]
+GAP       S length of the resin bushing inside                          spec        21  got          -           [S1 2019 US p.465] DECLARED GAP: not modeled; never checked
+GAP       seats of the two O-ring seals                                 spec sizes not printed  got          -           [S1 2019 US p.465] DECLARED GAP: not modeled; never checked
+GAP       groove at the flange and rounds at the far end                spec sizes not printed  got          -           [S1 2019 US p.465] DECLARED GAP: not modeled; never checked
+GAP       material                                                      spec aluminum alloy housing, clear anodized, with a polyacetal resin bushing  got          -           [S1 2019 US p.465] DECLARED GAP: not modeled; never checked
+GAP       number of holes, counted on the page                          spec         3  got          -           [S1 p.465] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+26/26 passed, 5 declared gaps (GAP rows: shown, not counted)

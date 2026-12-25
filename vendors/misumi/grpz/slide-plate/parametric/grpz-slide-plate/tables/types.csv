@@ -1,0 +1,7 @@
+key,places,B_min,B_max,B_clear,screws_5,screws_10,reason,material,page
+GRPZ2H,A1|A2,28,80,,P5,P6|Z6,,"CAC304 copper alloy, special solid lubricant embedded",734
+GRPZ3H,A1|A2|A3,28,80,,P6,P6|Z8,,"CAC304 copper alloy, special solid lubricant embedded",734
+GRPZ2HA,A1|B2,50,100,80,P5,P6|Z6,the page prints the hole distance Y for these widths with a condition that contradicts itself,"CAC304 copper alloy, special solid lubricant embedded",734
+GRPZ2HB,B1|A2,50,100,80,P5,P6|Z6,the page prints the hole distance Y for these widths with a condition that contradicts itself,"CAC304 copper alloy, special solid lubricant embedded",734
+GRPZ4H,A1|A2|B1|B2,50,100,,P5,P6|Z6,,"CAC304 copper alloy, special solid lubricant embedded",734
+GRPZ6H,A1|A2|A3|B1|B2|B3,100,150,120,P6,P6|Z8,the page prints the hole distance Y for these widths with a condition that contradicts itself,"CAC304 copper alloy, special solid lubricant embedded",734

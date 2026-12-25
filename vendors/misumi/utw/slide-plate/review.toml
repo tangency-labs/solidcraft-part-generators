@@ -1,0 +1,75 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "6f73463fce9f14ce7df7746ccab1a46539212698"
+sources_hash = "sha256:5b8fe7e29779720956b7589d9edcae6ae617bb532eb2681269ae8d64afcb2b48"
+method = "The cited PDF was fetched again (its sha256 equals the one in sources.toml), rendered large and read first; the feature at the end of every letter's extension lines, the tables and the hole counts were noted before the generator was opened. A script then compared that reading with data/, and the recipe features, its configuration rows, the code reader, the row map and the checker's parser were read in words. STW and STWT on the same page belong to another shape and are not in this generator. Not checked: no SolidCraft build, no spec check, no other repository check was run for this review, so whether SolidCraft lists the same number of holes is open; no person has read it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "735: all 19 rows agree; l runs from hole to hole along L, l1 from row to row, printed for W 75 and 100 only."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "735: in the section the 18 ends at the mouth of the cone in the upper face, the 10 at the straight bore, the 1 at the lower face and the start of the cone, 5 at both faces, 90 degrees. The recipe puts the 10 at 4 mm below the upper face and the 18 in that face."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "735: 15 from the left end to the first axis in the 3-Hole and 6-Hole views only."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "735: the R1 leader ends at the upper corner, on the face with the countersinks (1.6), C0.5 at the lower corner (6.3). The recipe has the same."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "735: no number for the row place in W nor for the end distance with two columns; drawn in the middle, named."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "735: small dots in the plan views, no size; left out and named."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "735: UTW75-100."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "735: CAC304, special solid lubricant embedded. The included screws are named as not part of the model."
+
+[[holes]]
+codes = 'UTW((28|38)-(50|75|100)|48-(75|100|125))'
+holes = 2
+source = "S1"
+page = "735"
+note = "2-Hole view, countersunk; the filled lubricant places have no number and are not counted"
+
+[[holes]]
+codes = 'UTW(28|38|48)-150'
+holes = 3
+source = "S1"
+page = "735"
+note = "3-Hole view, countersunk; the filled lubricant places have no number and are not counted"
+
+[[holes]]
+codes = 'UTW(75-(75|100|125)|100-(100|125))'
+holes = 4
+source = "S1"
+page = "735"
+note = "4-Hole view, countersunk; the filled lubricant places have no number and are not counted"
+
+[[holes]]
+codes = 'UTW(75|100)-150'
+holes = 6
+source = "S1"
+page = "735"
+note = "6-Hole view, countersunk; the filled lubricant places have no number and are not counted"

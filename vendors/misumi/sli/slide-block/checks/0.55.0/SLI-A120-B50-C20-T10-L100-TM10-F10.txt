@@ -1,0 +1,36 @@
+== SLI-A120-B50-C20-T10-L100-TM10-F10
+PASS      closed bodies                                                                            spec     Block  got      Block           [S1 2019 US p.732]
+PASS      envelope X from                                                                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.732]
+PASS      envelope X to                                                                            spec       120  got   120.0000  +-0.005  [S1 2019 US p.732]
+PASS      envelope Y from                                                                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.732]
+PASS      envelope Y to                                                                            spec       100  got   100.0000  +-0.005  [S1 2019 US p.732]
+PASS      envelope Z from                                                                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.732]
+PASS      envelope Z to                                                                            spec        50  got    50.0000  +-0.005  [S1 2019 US p.732]
+PASS      T bottom to the shoulders                                                                spec     9.925  got     9.9250  +-0.0251 [S1 2019 US p.732] printed limits 9.9 to 9.95 mm
+PASS      faces toward -X: number of flat faces                                                    spec         3  got          3           [S1 2019 US p.732]
+PASS      faces toward -X: TM outer wall of the right groove                                       spec      -110  got  -110.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward -X: C left side of the top part and TM + F inner wall of the left groove    spec       -20  got   -20.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward -X: left side of the base                                                   spec         0  got     0.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward +X: number of flat faces                                                    spec         3  got          3           [S1 2019 US p.732]
+PASS      faces toward +X: TM outer wall of the left groove                                        spec        10  got    10.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward +X: C right side of the top part and TM + F inner wall of the right groove  spec       100  got   100.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward +X: A right side of the base                                                spec       120  got   120.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward -Y: number of flat faces                                                    spec         1  got          1           [S1 2019 US p.732]
+PASS      faces toward -Y: front end                                                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward +Y: number of flat faces                                                    spec         1  got          1           [S1 2019 US p.732]
+PASS      faces toward +Y: L rear end                                                              spec       100  got   100.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward -Z: number of flat faces                                                    spec         2  got          2           [S1 2019 US p.732]
+PASS      faces toward -Z: groove floors                                                           spec      -1.5  got    -1.5000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward -Z: bottom                                                                  spec         0  got     0.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward +Z: number of flat faces                                                    spec         2  got          2           [S1 2019 US p.732]
+PASS      faces toward +Z: shoulders                                                               spec     9.925  got     9.9250  +-0.005  [S1 2019 US p.732]
+PASS      faces toward +Z: B top                                                                   spec        50  got    50.0000  +-0.005  [S1 2019 US p.732]
+GAP       edges chamfered C0.2 to C0.5                                                             spec         -  got          -           [S1 2019 US p.732] drawn sharp; never checked
+PASS      threads in all                                                                           spec         0  got          0           [S1 2019 US p.732]
+PASS      cylinders on no printed hole axis                                                        spec         0  got          0           [S1 2019 US p.732]
+PASS      volume                                                                                   spec 4.367e+05  got 436700.0000  +-4.367  [S1 2019 US p.732] from the printed letters and the tapped bores as measured: no other material or cut
+GAP       material                                                                                 spec         -  got          -           [S1 2019 US p.732] stated or left out, not geometry; never checked
+GAP       surface treatment                                                                        spec         -  got          -           [S1 2019 US p.732] stated or left out, not geometry; never checked
+GAP       surface roughness                                                                        spec         -  got          -           [S1 2019 US p.732] stated or left out, not geometry; never checked
+GAP       number of holes, counted on the page                                                     spec         0  got          -           [S1 p.732] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+29/29 passed, 5 declared gaps (GAP rows: shown, not counted)

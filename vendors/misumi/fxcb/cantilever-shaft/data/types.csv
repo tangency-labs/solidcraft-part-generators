@@ -1,0 +1,13 @@
+key,design,thread,material,surface,source,page,status
+FXCB,fxcb-standard,fixed,1045 carbon steel or equivalent,black oxide,S1,922,published
+PFXCB,fxcb-standard,fixed,1045 carbon steel or equivalent,electroless nickel plating,S1,922,published
+SFXCB,fxcb-standard,fixed,304 stainless steel,none,S1,922,published
+FXNCB,fxcb-standard,configurable,1045 carbon steel or equivalent,black oxide,S1,922,published
+PFXNCB,fxcb-standard,configurable,1045 carbon steel or equivalent,electroless nickel plating,S1,922,published
+SFXNCB,fxcb-standard,configurable,304 stainless steel,none,S1,922,published
+FXDB,fxcb-stepped,fixed,1045 carbon steel or equivalent,black oxide,S1,922,published
+PFXDB,fxcb-stepped,fixed,1045 carbon steel or equivalent,electroless nickel plating,S1,922,published
+SFXDB,fxcb-stepped,fixed,304 stainless steel,none,S1,922,published
+LXCB,fxcb-hex,fixed,1045 carbon steel or equivalent,black oxide,S1,923,published
+PLXCB,fxcb-hex,fixed,1045 carbon steel or equivalent,electroless nickel plating,S1,923,published
+SLXCB,fxcb-hex,fixed,304 stainless steel,none,S1,923,published

@@ -1,0 +1,69 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "d9c215b5fffe271d158e467620184b579672ac38eb48c6e5e37e77da954a8b5e"
+catalogue = "MISUMI FA catalog 2019 US: Flanged Linear Bushing, Height Adjusting Spacers / Spacers / Fixing Plates"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0384.pdf"
+pages = "384 (left page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "Bore D with its limits, mounting hole d, outside diameter H, P.C.D., W, F and A of the nominals 6 to 30"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "384 table under the height adjusting spacers"
+status = "published"
+note = "data/sizes.csv; the tolerance and d cells are merged over several rows. F is a dash for nominal 6 to 13: those compact flanges have two holes."
+
+[[dimension]]
+id = 2
+item = "Thickness T 1, 3 or 5 mm, +-0.1 mm"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing label"
+page = "384 table, T; the tolerance is on the side view"
+status = "published"
+note = "data/thicknesses.csv"
+
+[[dimension]]
+id = 3
+item = "Distance between the flats of the compact flange: D + 5.9 mm"
+value = "5.9"
+source = ["S1"]
+source_text = "drawing label"
+page = "384 compact flange views"
+status = "labelled"
+note = "data/drawing.csv; D is the bore of the spacer, not the outside diameter of the bushing."
+
+[[dimension]]
+id = 4
+item = "Hole patterns: round and square flange 4 holes on P.C.D.; compact flange 2 holes A apart (6 to 13) or 4 holes F by A (16 to 30)"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "384 front views"
+status = "labelled"
+note = "The square flange is drawn with its corners on the center lines and one hole toward each corner."
+
+[[dimension]]
+id = 5
+item = "Types and material"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "384 table above the drawings"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 6
+item = "Form of the rounded corners of the square flange"
+value = ""
+source = ["S1"]
+source_text = "drawn without a dimension"
+page = "384 square flange view"
+status = "approximate"
+note = "Drawn as one cylinder of diameter H about the axis, so that the size over the corners is the printed H. The view shows a tighter round."

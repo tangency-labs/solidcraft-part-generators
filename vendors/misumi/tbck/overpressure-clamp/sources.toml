@@ -1,0 +1,89 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "11946eee74891431dfbd367365ff28619bd253bc2ee8fcac450756c415f90a58"
+catalogue = "MISUMI FA catalog 2019 US: Metal Fittings for Timing Belts, Overpressure Prevention Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1448.pdf"
+pages = "1448 (left page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "The sizes per belt type and belt width: W, A, B, T1, T2, T3, h, L, P, M, d, included screw, number of holes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1448 table"
+status = "published"
+note = "data/sizes.csv, 38 rows. Merged cells read by the painted cell lines."
+
+[[dimension]]
+id = 2
+item = "Four belt widths that are refused"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1448 table; 1449 table for MA5250"
+status = "published"
+note = "data/withheld.csv. MA5100 (P 7), MA5250 (B 37 against 42 on p.1449), T10100 (W 20) and T10200 (not printed)."
+
+[[dimension]]
+id = 3
+item = "Rack: a plate A x B with a toothed strip W wide in the middle. T1 is the whole thickness up to the tooth tips, h the height of the teeth over the shoulders on both sides"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1448, drawing 1 (Rack), side view"
+status = "labelled"
+note = "So the shoulders are T1 - h thick. In the model the back is z = 0."
+
+[[dimension]]
+id = 4
+item = "Support plate: T2 thick, with a channel W+1 wide and T3 deep in the side toward the rack"
+value = "W+1"
+source = ["S1"]
+source_text = "drawing label"
+page = "1448, drawing 2 (Support Plate), side view"
+status = "labelled"
+note = "data/drawing.csv (channel_more)."
+
+[[dimension]]
+id = 5
+item = "Holes: threads M through the rack, holes d through the support plate, in two rows P apart; 6 holes stand L/2 apart, 8 holes L/3"
+value = "L/2; L/3"
+source = ["S1"]
+source_text = "drawing label"
+page = "1448, both drawings"
+status = "labelled"
+note = "The pattern lies in the middle of A and B."
+
+[[dimension]]
+id = 6
+item = "The two plates touch each other face to face when they are clamped"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1448, Features"
+status = "labelled"
+note = "The support plate is drawn with its shoulders on those of the rack, the channel toward the teeth."
+
+[[dimension]]
+id = 7
+item = "Part number TBCK-<belt type><belt nominal width> (TBCK-XL025); aluminum A6N01-T5, clear anodize"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1448, Part Number Example and notes"
+status = "published"
+note = "Read by the checker in src/ and by generator.rhai."
+
+[[dimension]]
+id = 8
+item = "Tap drill diameters"
+value = "2.5; 3.3; 4.2"
+source = ["S1"]
+source_text = "not printed"
+page = "1448"
+status = "approximate"
+note = "data/tap.csv. Not printed; the usual tap drills of the coarse thread, shown and never checked."

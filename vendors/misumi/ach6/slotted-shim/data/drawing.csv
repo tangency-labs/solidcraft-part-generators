@@ -1,0 +1,7 @@
+key,value,meaning,source,page,status
+width,110.0,left edge to right edge,S1,1899,labelled
+height,110.0,"lower edge to the upper edge, where the slots open",S1,1899,labelled
+slot_w,10.6,width of each slot,S1,1899,labelled
+slot_x,20.0,left edge to the middle of the left slot,S1,1899,labelled
+pitch,70.0,middle of the left slot to the middle of the right slot,S1,1899,labelled
+slot_y,20.0,lower edge to the center of the round slot ends,S1,1899,labelled

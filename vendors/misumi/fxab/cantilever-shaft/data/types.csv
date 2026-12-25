@@ -1,0 +1,17 @@
+key,design,thread,material,surface,source,page,status
+FXAB,fxab-standard,fixed,1045 carbon steel or equivalent,black oxide,S1,916,published
+PFXAB,fxab-standard,fixed,1045 carbon steel or equivalent,electroless nickel plating,S1,916,published
+SFXAB,fxab-standard,fixed,304 stainless steel,none,S1,916,published
+PHFXAB,fxab-standard,fixed,"4137 alloy steel equivalent, hardness 35 to 40 HRC min.",electroless nickel plating,S1,916,published
+FXNAB,fxab-standard,configurable,1045 carbon steel or equivalent,black oxide,S1,916,published
+PFXNAB,fxab-standard,configurable,1045 carbon steel or equivalent,electroless nickel plating,S1,916,published
+SFXNAB,fxab-standard,configurable,304 stainless steel,none,S1,916,published
+FXBB,fxab-stepped,fixed,1045 carbon steel or equivalent,black oxide,S1,916,published
+PFXBB,fxab-stepped,fixed,1045 carbon steel or equivalent,electroless nickel plating,S1,916,published
+SFXBB,fxab-stepped,fixed,304 stainless steel,none,S1,916,published
+LXAB,fxab-hex,fixed,1045 carbon steel or equivalent,black oxide,S1,917,published
+PLXAB,fxab-hex,fixed,1045 carbon steel or equivalent,electroless nickel plating,S1,917,published
+SLXAB,fxab-hex,fixed,304 stainless steel,none,S1,917,published
+LXNAB,fxab-hex,configurable,1045 carbon steel or equivalent,black oxide,S1,917,published
+PLXNAB,fxab-hex,configurable,1045 carbon steel or equivalent,electroless nickel plating,S1,917,published
+SLXNAB,fxab-hex,configurable,304 stainless steel,none,S1,917,published

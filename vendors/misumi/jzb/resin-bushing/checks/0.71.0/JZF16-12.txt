@@ -1,0 +1,25 @@
+== JZF16-12
+PASS      one closed body                                  spec         1  got          1           [S1 2019 US p.463]
+PASS      first end face at x = 0                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.463]
+PASS      coaxial cylinders (bore, outside, shoulder)      spec         3  got          3           [S1 2019 US p.463]
+PASS      d bore, limits after press-fit                   spec     16.09  got    16.0900  +-0.03   [S1 2019 US p.463] printed limits 16.06 to 16.12 mm
+PASS      D outside diameter                               spec     18.13  got    18.1255  +-0.0675 [S1 2019 US p.463] printed limits 18.058 to 18.193 mm
+PASS      F shoulder diameter                              spec        24  got    24.0000  +-0.005  [S1 2019 US p.463]
+PASS      F over Y                                         spec        24  got    24.0000  +-0.005  [S1 2019 US p.463]
+PASS      F over Z                                         spec        24  got    24.0000  +-0.005  [S1 2019 US p.463]
+PASS      shoulder at the first end, with sharp edges      spec       yes  got        yes           [S1 2019 US p.463]
+PASS      T thickness of the shoulder                      spec      0.95  got     1.0000  +-0.05   [S1 2019 US p.463] printed limits 0.9 to 1 mm
+PASS      the sleeve meets the shoulder without a chamfer  spec       yes  got        yes           [S1 2019 US p.463] as drawn
+PASS      L length, without the shoulder                   spec     11.75  got    12.0000  +-0.25   [S1 2019 US p.463] printed limits 11.5 to 12 mm
+PASS      b, first end of the bore, radial                 spec       0.4  got     0.4000  +-0.005  [S1 2019 US p.463]
+PASS      b, first end of the bore, axial                  spec       0.4  got     0.4000  +-0.005  [S1 2019 US p.463]
+PASS      a and c, far end outside, radial                 spec       0.3  got     0.3000  +-0.005  [S1 2019 US p.463]
+PASS      a and c, far end outside, axial                  spec         1  got     1.0000  +-0.005  [S1 2019 US p.463]
+PASS      sharp edge, far end of the bore, radial          spec         0  got     0.0000  +-0.005  [S1 2019 US p.463]
+PASS      sharp edge, far end of the bore, axial           spec         0  got    -0.0000  +-0.005  [S1 2019 US p.463]
+GAP       diameter of the bore before press-fit            spec not printed  got          -           [S1 2019 US p.463] DECLARED GAP: never checked
+GAP       material                                         spec polyacetal resin with lubricant and special filler  got          -           [S1 2019 US p.463] DECLARED GAP: never checked
+GAP       round form of b                                  spec R0.4, drawn as a flat chamfer with the same legs  got          -           [S1 2019 US p.463] DECLARED GAP: never checked
+GAP       round form of the far end                        spec drawn round on the page with a and c unequal; modeled as a cone with these legs  got          -           [S1 2019 US p.463] DECLARED GAP: never checked
+PASS      number of holes, counted on the page             spec         1  got          1           [S1 p.463] the bore, from end to end
+19/19 passed, 4 declared gaps (GAP rows: shown, not counted)

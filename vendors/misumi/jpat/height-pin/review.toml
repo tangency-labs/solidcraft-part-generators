@@ -1,0 +1,50 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "47db345842250d6eca3ae5adcba414b75ae3d976"
+sources_hash = "sha256:4c025efc375cabcc31b2f21198bd078b222ae3e92564461ff52b2376e55bb07c"
+method = "The page was rendered large and the feature each letter ends at was written down before the generator was opened. Every value in data/ was compared by script with a transcription typed from the page images (typed after data/ had been seen, so not blind), and the recipe's configuration rows with those values; the code reader and the profile were followed by reading. Not checked: no build, no code run through the readers, no check, lint or test run, no measured part. No person review."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1639: L, D, l and the m6 and p6 limits agree for all seven d, in both tables. The heading says D Dimension Tolerance, but the values are m6 and p6 of d and the type table says d Tolerance; the reading is right."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1639: 5 to 30 in 1 mm steps, d<D<5d. Both ends are excluded: d 3 takes 5 to 14, d 4 5 to 19, d 12 13 to 30."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1639: shank left, head right. l runs from the shank end to the underside of the head, L is the height of the head only, d the shank, D the head. The profile matches."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1639: 3-C0.5 or less: the shank end and both edges of the head. The largest value is drawn and named in not_guaranteed."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1639: not printed; 0.25 lies inside C0.5 or less and is named in not_guaranteed. With 0.5 and D = d + 1 the end circle of the chamfer would meet the shank."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1639: all 20 types agree in grade (JPAT and JPATF p6, JPAM and JPAMF m6), material, treatment and hardness."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1639: JPAT8-15.00 and JPATF8-15.00-12 are printed and accepted."
+
+[[holes]]
+codes = '.+'
+holes = 1
+not_modeled = 1
+source = "S1"
+page = "1639"
+note = "a conical center hole in the shank end only, drawn without a size; the page says 304 stainless pins may have none; not modeled: the center hole"

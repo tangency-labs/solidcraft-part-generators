@@ -1,0 +1,18 @@
+GRRF12.5-10-5-60-E8.0-F50.0	GRRF12.5-10-5-60-E8.0-F50.0: B 12.5 mm is not listed (2019 US catalog p.730); listed: 15, 20, 25, 30
+GRRF20-25-5-100-E8.0-F50.0-G92.0	GRRF20-25-5-100-E8.0-F50.0-G92.0: T 25 mm is not listed for B 20 (2019 US catalog p.730); listed: 15, 20
+GRRF25-20-5-80-E10.0-F70.0	GRRF25-20-5-80-E10.0-F70.0: S 5 mm is not listed for B 25 (2019 US catalog p.730); listed: 8, 10, 15
+GRRF15-15-8-80-E6.0-F70.0	GRRF15-15-8-80-E6.0-F70.0: S 8 mm is not listed for B 15 (2019 US catalog p.730); listed: 5
+GRRF15-10-5-121-E6.0-F110.0	GRRF15-10-5-121-E6.0-F110.0: A 121 mm is not offered for GRRF with B 15 (2019 US catalog p.730); offered in 1 mm steps: 40 to 99, 100 to 120
+GRRF20-15-5-60.5-E8.0-F52.0	GRRF20-15-5-60.5-E8.0-F52.0: A 60.5 mm is not offered for GRRF with B 20 (2019 US catalog p.730); offered in 1 mm steps: 60 to 99, 100 to 200
+GRMZF15-10-5-97-E6.0-F89.0	GRMZF15-10-5-97-E6.0-F89.0: A 97 mm is not offered for GRMZF with B 15 (2019 US catalog p.730); offered in 1 mm steps: 40 to 95, 100 to 120
+GRMZF20-15-5-167-E8.0-F80.0-G150.0	GRMZF20-15-5-167-E8.0-F80.0-G150.0: A 167 mm lies between the lengths GRMZF is offered in (2019 US catalog p.730): 40-95, 100-125, 130-165, 170-195, 200-250, 255-300
+GRRF20-20-5-175-E8.0-F95.0	GRRF20-20-5-175-E8.0-F95.0: A 175 has 3 holes, so the code ends with E to G (2019 US catalog p.730)
+GRRF20-20-5-60-E8.0-F40.0-G52.0	GRRF20-20-5-60-E8.0-F40.0-G52.0: A 60 has 2 holes, so the code ends with E to F (2019 US catalog p.730)
+GRRF20-20-5-175-E7.5-F95.0-G160.0	GRRF20-20-5-175-E7.5-F95.0-G160.0: E must be 8 to 170 mm in 0.5 mm steps for A 175 (2019 US catalog p.730)
+GRRF20-20-5-175-E8.3-F95.0-G160.0	GRRF20-20-5-175-E8.3-F95.0-G160.0: E must be 8 to 170 mm in 0.5 mm steps for A 175 (2019 US catalog p.730)
+GRRF20-20-5-60-E8.0-F58.0	GRRF20-20-5-60-E8.0-F58.0: the counterbore at F runs out of the end at A 60, d1 is 9.5 mm (2019 US catalog p.730)
+GRRF20-20-5-175-E90.0-F95.0-G160.0	GRRF20-20-5-175-E90.0-F95.0-G160.0: the counterbores at E and F run into each other, d1 is 9.5 mm (2019 US catalog p.730)
+GRRF20-20-5-175-E95.0-F8.0-G160.0	GRRF20-20-5-175-E95.0-F8.0-G160.0: F must be 18 to 180 mm in 0.5 mm steps for A 175 (2019 US catalog p.730)
+GRRF20-20-5-175	GRRF20-20-5-175: A 175 has 3 holes, so the code ends with E to G (2019 US catalog p.730)
+GRRF20-20-5-175-E8.0F95.0-G160.0	GRRF20-20-5-175-E8.0F95.0-G160.0: did you mean GRRF20-20-5-175-E8.0-F95.0-G160.0?
+GRRF20-20-5-175-8.0-95.0-160.0	`GRRF20-20-5-175-8.0-95.0-160.0` is not a MISUMI configurable L-gib ordering code

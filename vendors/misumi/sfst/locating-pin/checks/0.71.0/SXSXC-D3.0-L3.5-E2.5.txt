@@ -1,0 +1,26 @@
+== SXSXC-D3.0-L3.5-E2.5
+PASS      one closed body                                                   spec         1  got          1           [S1 2019 US p.1617]
+PASS      from X                                                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.1617]
+PASS      to X                                                              spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.1617]
+PASS      from Y                                                            spec      -1.5  got    -1.5000  +-0.005  [S1 2019 US p.1617]
+PASS      to Y                                                              spec       1.5  got     1.5000  +-0.005  [S1 2019 US p.1617]
+PASS      from Z                                                            spec      -1.5  got    -1.5000  +-0.005  [S1 2019 US p.1617]
+PASS      to Z                                                              spec       1.5  got     1.5000  +-0.005  [S1 2019 US p.1617]
+PASS      circular edges of the outline                                     spec         4  got          4           [S1 2019 US p.1617]
+PASS      back end, inner circle of the chamfer: x                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.1617]
+PASS      back end, inner circle of the chamfer: radius                     spec       1.4  got     1.4000  +-0.005  [S1 2019 US p.1617]
+PASS      back end, outer circle of the chamfer: x                          spec       0.1  got     0.1000  +-0.005  [S1 2019 US p.1617]
+PASS      back end, outer circle of the chamfer: radius                     spec       1.5  got     1.5000  +-0.005  [S1 2019 US p.1617]
+PASS      start of the tip: x                                               spec         1  got     1.0000  +-0.005  [S1 2019 US p.1617]
+PASS      start of the tip: radius                                          spec       1.5  got     1.5000  +-0.005  [S1 2019 US p.1617]
+PASS      end face of the tip: x                                            spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.1617]
+PASS      end face of the tip: radius                                       spec    0.8301  got     0.8301  +-0.005  [S1 2019 US p.1617]
+PASS      L back end to the end of the tip                                  spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.1617]
+PASS      D diameter                                                        spec         3  got     3.0000  +-0.005  [S1 2019 US p.1617] nominal; the printed limits lie beside it
+PASS      C chamfer on the back end                                         spec       0.1  got     0.1000  +-0.005  [S1 2019 US p.1617]
+PASS      E start of the tip to its end face                                spec       2.5  got     2.5000  +-0.005  [S1 2019 US p.1617]
+PASS      30 degrees, included angle of the tip                             spec        30  got    30.0000  +-0.2    [S1 2019 US p.1617] degrees
+PASS      volume from the printed letters                                   spec     17.98  got    17.9770  +-0.00035954 [S1 2019 US p.1617] mm3; no other material or cut
+GAP       material, hardness and roughness, and the ground or polished tip  spec not checked  got          -           [S1 2019 US p.1617] stated on the page, not geometry
+PASS      number of holes, counted on the page                              spec         0  got          0           [S1 p.1617] no hole and no center hole is drawn in any figure; the end view is a plain circle
+23/23 passed, 1 declared gap (GAP rows: shown, not counted)

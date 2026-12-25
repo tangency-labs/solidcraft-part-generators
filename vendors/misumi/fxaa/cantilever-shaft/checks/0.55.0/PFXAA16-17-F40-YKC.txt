@@ -1,0 +1,30 @@
+== PFXAA16-17-F40-YKC
+PASS      one closed body                                                 spec         1  got          1           [S1 2019 US p.914]
+PASS      mount thread end face                                           spec       -18  got   -18.0000  +-0.002  [S1 2019 US p.914] x = 0 is the collar face on the mount side
+PASS      end face (Y + F + n)                                            spec        61  got    61.0000  +-0.002  [S1 2019 US p.914]
+PASS      axis Y                                                          spec         0  got     0.0000  +-0.002  [recipe convention]
+PASS      axis Z                                                          spec         0  got    -0.0000  +-0.002  [recipe convention]
+PASS      mount thread: undercut g within the printed 1.5 to 3            spec       yes  got        yes           [S1 2019 US p.914] read 2.250
+PASS      mount thread: undercut f within the printed 9.8 to 10.1         spec       yes  got        yes           [S1 2019 US p.914] read 9.950
+PASS      face at x = -18 looking -X                                      spec     113.1  got   113.0973  +-0.01   [S1 2019 US p.914] mm2
+PASS      face at x = 0 looking -X                                        spec     246.6  got   246.6416  +-0.01   [S1 2019 US p.914] mm2
+PASS      face at x = 15 looking -X                                       spec     21.96  got    21.9626  +-0.01   [S1 2019 US p.914] mm2
+PASS      face at x = 17 looking +X                                       spec     145.3  got   145.2987  +-0.01   [S1 2019 US p.914] mm2
+PASS      face at x = 57 looking +X                                       spec      19.6  got    19.6035  +-0.01   [S1 2019 US p.914] mm2
+PASS      face at x = 58.15 looking -X                                    spec      19.6  got    19.6035  +-0.01   [S1 2019 US p.914] mm2
+PASS      face at x = 61 looking +X                                       spec     201.1  got   201.0619  +-0.01   [S1 2019 US p.914] mm2
+PASS      no other faces across the axis                                  spec         8  got          8           [S1 2019 US p.914]
+PASS      wrench flats: sides                                             spec [(0.0, -1.0), (0.0, 1.0)]  got [(0.0, -1.0), (0.0, 1.0)]           [S1 2019 US p.914]
+PASS      W/2 flat (0.0, 1.0)                                             spec         9  got     9.0000  +-0.002  [S1 2019 US p.914]
+PASS      flat (0.0, 1.0) length x chord                                  spec     162.2  got   162.2498  +-0.01   [S1 2019 US p.914] mm2
+PASS      W/2 flat (0.0, -1.0)                                            spec         9  got     9.0000  +-0.002  [S1 2019 US p.914]
+PASS      flat (0.0, -1.0) length x chord                                 spec     162.2  got   162.2498  +-0.01   [S1 2019 US p.914] mm2
+PASS      volume                                                          spec 1.634e+04  got 16339.1074  +-0.0163391 [derived from the printed values] with the undercuts as read
+PASS      threads, and no other                                           spec         1  got          1           [S1 2019 US p.914]
+PASS      mount thread M12                                                spec         1  got          1           [S1 2019 US p.914]
+PASS      mount thread M12: length                                        spec     15.75  got    15.7500  +-0.01   [S1 2019 US p.914]
+GAP       D g6 limits                                                     spec -0.006 / -0.017  got          -           [S1 2019 US p.914] the model has the nominal diameter
+GAP       d limits                                                        spec +0 / -0.11  got          -           [S1 2019 US p.914] the model has the nominal diameter
+GAP       thread helix, chamfers, undercut radius, reliefs, center holes  spec not printed  got          -           [S1 2019 US p.914] not modeled
+GAP       number of holes, counted on the page                            spec         0  got          -           [S1 p.914-915] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+24/24 passed, 4 declared gaps (GAP rows: shown, not counted)

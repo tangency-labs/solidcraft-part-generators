@@ -1,0 +1,78 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "6f73463fce9f14ce7df7746ccab1a46539212698"
+sources_hash = "sha256:3ac61dabc2a6354024a196ffea1ccd2f2cb7674c6a62a8bc72b7af4dd08d4563"
+method = "The cited PDF was fetched again (its sha256 equals the one in sources.toml), rendered large and read first; the feature at the end of every letter's extension lines, the tables and the hole counts were noted before the generator was opened. A script then compared that reading with data/, and the recipe features, its configuration rows, the code reader, the row map and the checker's parser were read in words. Remarks: the note under the table allows S 5 only with B 15 or T 10, while the table prints 5 and 8 for B 15; taking the note as printed refuses S 8 there, and that is named. The gaps in the GRMZF length table (95 to 100, 125 to 130 and so on) point to steps of 5 mm, but the head of the size table prints 1 mm for all types; GRMZF lengths such as 93 are therefore accepted, and only sources.toml says so, not_guaranteed does not. Not checked: no SolidCraft build, no spec check, no other repository check was run for this review, so whether SolidCraft lists the same number of holes is open; no person has read it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "730: every cell agrees; for B 15 the table prints S 5 and 8 and the note under it only 5, and data/ follows the note."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "730: ten lines, read once for GRRF and GRRMF and once with the values in parentheses for GRMZF; dashes for G and H fit the number of holes."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "730: every dot and dash of both tables is covered: GRRF and GRRMF need no extra rule, GRMZF has the six printed length ranges, with B 30 up to 300."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "730: E, F, G, H and A all start at the left end face and end at the first, second, third and fourth hole axis and at the right end. The recipe has the same."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "730: Y from the upper edge to the hole axis, W from the dashed ledge line to the lower edge."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "730: solid circles in all three front views; in the side views the wide part and the leg are at the left face, and S goes from the other face to the leg's wall. The recipe cuts d1 from the front and the relief from the back at the lower edge."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "730: +0.05/+0.02 in both side views; drawn at S + 0.035, named."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "730: C0.5 or less at the corner of the front view, drawn 0.5; the inner radius, 0.3 or less and 0.2 or less for GRMZF, is left out; both named."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "730: T, S, A, then the hole places with their letters. The refusal of counterbores that meet or leave the end is the generator's own rule, and it is named."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "730: 1045 for GRRF and GRRMF, plating and HV 500~ for GRRMF, C86300 bronze for GRMZF."
+
+[[holes]]
+codes = 'GR(R|RM|MZ)F[0-9-]+-E[0-9.]+-F[0-9.]+'
+holes = 2
+source = "S1"
+page = "730"
+note = "2-d2 at E and F, counterbored d1 from the front; the filled lubricant places of GRMZF have no number and are not counted"
+
+[[holes]]
+codes = 'GR(R|RM|MZ)F[0-9-]+-E[0-9.]+-F[0-9.]+-G[0-9.]+'
+holes = 3
+source = "S1"
+page = "730"
+note = "holes at E, F and G, counterbored d1 from the front; the filled lubricant places of GRMZF have no number and are not counted"
+
+[[holes]]
+codes = 'GR(R|RM|MZ)F[0-9-]+-E[0-9.]+-F[0-9.]+-G[0-9.]+-H[0-9.]+'
+holes = 4
+source = "S1"
+page = "730"
+note = "holes at E, F, G and H, counterbored d1 from the front; the filled lubricant places of GRMZF have no number and are not counted"

@@ -1,0 +1,8 @@
+ANI-80	ANI-80: specification 80 is not printed (2019 US catalog pp.1922-1923); did you mean ANI-080?
+ANI-0084	ANI-0084: specification 0084 is not printed (2019 US catalog pp.1922-1923); did you mean ANI-084?
+ANI-088	ANI-088: specification 088 is not printed (2019 US catalog pp.1922-1923)
+ANI-124	ANI-124: specification 124 is not printed (2019 US catalog pp.1922-1923)
+ANI-205	ANI-205: specification 205 is not printed (2019 US catalog pp.1922-1923)
+ANI-130	ANI-130: specification 130 is not printed (2019 US catalog pp.1922-1923)
+ANI-O80	`ANI-O80` is not a MISUMI ANI NC block ordering code
+ANI-080M	`ANI-080M` is not a MISUMI ANI NC block ordering code

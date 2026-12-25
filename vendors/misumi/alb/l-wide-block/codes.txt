@@ -1,0 +1,42 @@
+# Every printed metric specification, pp.1892 to 1894.
+ALB100M
+ALB101M
+ALB102M
+ALB103M
+ALB110M
+ALB111M
+ALB112M
+ALB113M
+ALB115M
+ALB116M
+ALB410M
+ALB411M
+ALB412M
+ALB413M
+ALB415M
+ALB416M
+ALB521M
+ALB522M
+ALB523M
+ALB524M
+ALB531M
+ALB532M
+ALB570M
+ALB571M
+ALB572M
+ALB573M
+
+# Refused, with the words both readers give.
+!ALB100  # ALB100: the inch block with 3/8-16 threads and 5/16 inch dowel holes is not made; the metric block is ALB100M (2019 US catalog p.1892)
+!ALB101  # ALB101: the inch block with 3/8-16 threads and 5/16 inch dowel holes is not made; the metric block is ALB101M (2019 US catalog p.1892)
+!ALB102  # ALB102: the inch block with 3/8-16 threads and 5/16 inch dowel holes is not made; the metric block is ALB102M (2019 US catalog p.1892)
+!ALB103  # ALB103: the inch block with 3/8-16 threads and 5/16 inch dowel holes is not made; the metric block is ALB103M (2019 US catalog p.1892)
+!ALB110  # ALB110: the inch block with 3/8-16 threads and 5/16 inch dowel holes is not made; the metric block is ALB110M (2019 US catalog p.1894)
+!ALB111  # ALB111: the inch block with 3/8-16 threads and 5/16 inch dowel holes is not made; the metric block is ALB111M (2019 US catalog p.1894)
+!ALB112  # ALB112: the inch block with 3/8-16 threads and 5/16 inch dowel holes is not made; the metric block is ALB112M (2019 US catalog p.1894)
+!ALB113  # ALB113: the inch block with 3/8-16 threads and 5/16 inch dowel holes is not made; the metric block is ALB113M (2019 US catalog p.1894)
+!ALB115  # ALB115: the inch block with 3/8-16 threads and 5/16 inch dowel holes is not made; the metric block is ALB115M (2019 US catalog p.1893)
+!ALB116  # ALB116: the inch block with 3/8-16 threads and 5/16 inch dowel holes is not made; the metric block is ALB116M (2019 US catalog p.1893)
+!ALB104M  # `ALB104M` is not a MISUMI ALB L wide block ordering code
+!ALB531  # `ALB531` is not a MISUMI ALB L wide block ordering code
+!ALB10OM  # `ALB10OM` is not a MISUMI ALB L wide block ordering code

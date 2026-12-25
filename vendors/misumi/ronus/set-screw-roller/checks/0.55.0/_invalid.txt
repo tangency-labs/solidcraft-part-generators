@@ -1,0 +1,29 @@
+RONUS22-8-30	RONUS22-8-30: D 22 mm is not listed for RONUS (2019 US catalog p.1154); listed: 20, 25, 30, 35, 40, 50
+RONUS60-15-50	RONUS60-15-50: D 60 mm is not listed for RONUS (2019 US catalog p.1154); listed: 20, 25, 30, 35, 40, 50
+ROEKUS30-10-30-T5	ROEKUS30-10-30-T5: D 30 mm is not listed for ROEKUS (2019 US catalog p.1154); listed: 40, 50, 60, 80, 100
+RONUS35-20-30	RONUS35-20-30: d 20 mm is not listed for D 35 mm (2019 US catalog p.1154); listed: 10, 12, 15
+ROEKUS50-20-80-T5	ROEKUS50-20-80-T5: d 20 mm is not listed for D 50 mm (2019 US catalog p.1154); listed: 10, 12, 15
+RONUS20-8-27	RONUS20-8-27: L 27 mm is not listed for D 20 mm (2019 US catalog p.1154); listed: 15, 20, 25, 30, 40, 50
+ROEKUS50-15-85-T5	ROEKUS50-15-85-T5: L 85 mm is not listed for D 50 mm (2019 US catalog p.1154); listed: 30, 40, 50, 60, 70, 80, 90, 100
+ROEKUS40-15-60-T5	ROEKUS40-15-60-T5: L 60 mm is not listed for D 40 mm (2019 US catalog p.1154); listed: 30, 40, 50
+RONUS20-8-30-T3	RONUS20-8-30-T3: T is not part of the code of RONUS, whose lining is always 3 mm thick (2019 US catalog p.1154); order RONUS20-8-30
+RONUS50-15-30-T5-UDC	RONUS50-15-30-T5-UDC: T is not part of the code of RONUS, whose lining is always 3 mm thick (2019 US catalog p.1154); order RONUS50-15-30-UDC
+RONGS50-15-30-T5-UDC	RONGS50-15-30-T5-UDC: UDC is not offered for RONGS (2019 US catalog p.1154); offered for: RONUS, RONUA, ROEKUS, ROEKUA, ROENUS, ROENUA
+ROEKGA50-15-80-UDC	ROEKGA50-15-80-UDC: UDC is not offered for ROEKGA (2019 US catalog p.1154); offered for: RONUS, RONUA, ROEKUS, ROEKUA, ROENUS, ROENUA
+ROEKUA50-15-80	ROEKUA50-15-80: the lining thickness T is missing (2019 US catalog p.1154); order ROEKUA50-15-80-T5 or ROEKUA50-15-80-T10
+ROENUA40-15-50-UDC	ROENUA40-15-50-UDC: the lining thickness T is missing (2019 US catalog p.1154); order ROENUA40-15-50-T5-UDC
+ROEKUS40-15-50-T10	ROEKUS40-15-50-T10: T 10 mm is not listed for D 40 mm (2019 US catalog p.1154); listed: 5
+ROEKUS50-15-80-T7	ROEKUS50-15-80-T7: T 7 mm is not listed for D 50 mm (2019 US catalog p.1154); listed: 5, 10
+RONUS20-8-30-MC	RONUS20-8-30-MC: alteration MC is not printed (2019 US catalog p.1154); printed: UDC
+ROEKUS50-15-80-T10-MC	ROEKUS50-15-80-T10-MC: alteration MC is not printed (2019 US catalog p.1154); printed: UDC
+RONGS20-8-30-UDC	RONGS20-8-30-UDC: UDC is not offered for RONGS (2019 US catalog p.1154); offered for: RONUS, RONUA, ROEKUS, ROEKUA, ROENUS, ROENUA
+RONTS20-8-30-UDC	RONTS20-8-30-UDC: UDC is not offered for RONTS (2019 US catalog p.1154); offered for: RONUS, RONUA, ROEKUS, ROEKUA, ROENUS, ROENUA
+ROEKHA50-15-80-T5-UDC	ROEKHA50-15-80-T5-UDC: UDC is not offered for ROEKHA (2019 US catalog p.1154); offered for: RONUS, RONUA, ROEKUS, ROEKUA, ROENUS, ROENUA
+ROEKUA50-15-80T10	ROEKUA50-15-80T10: did you mean ROEKUA50-15-80-T10?
+ROEKUS50-15-80-T10UDC	ROEKUS50-15-80T10UDC: did you mean ROEKUS50-15-80-T10-UDC?
+RONUS20-8-30UDC	RONUS20-8-30UDC: did you mean RONUS20-8-30-UDC?
+RONUS208-30	RONUS208-30: did you mean RONUS20-8-30?
+RONUS20-830-UDC	RONUS20-830-UDC: did you mean RONUS20-8-30-UDC?
+ROEKUA5015-80-T10	ROEKUA5015-80-T10: did you mean ROEKUA50-15-80-T10?
+RONUS20-8	`RONUS20-8` is not a MISUMI RONUS, ROEKUS and ROENUS rollers with set screw holes ordering code
+RONUS20-8-030	`RONUS20-8-030` is not a MISUMI RONUS, ROEKUS and ROENUS rollers with set screw holes ordering code

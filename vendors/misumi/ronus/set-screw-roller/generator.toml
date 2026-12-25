@@ -1,0 +1,72 @@
+id = "misumi.ronus.set-screw-roller"
+name = "MISUMI straight rollers with set screw holes (RONUS, ROEKUS, ROENUS and 14 other types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "ROEKUA50-15-80-T10"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Roller with set screw holes", "Feed roller", "Urethane roller", "Conveyor roller"]
+keywords = ["roller", "set screw roller", "feed roller", "urethane roller", "conveyor roller", "lined roller"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "ronus-fixed-lining"
+generator  = "ronus-set-screw-roller"
+pattern    = '^(?P<type>RONUS|RONUA|RONGS|RONGA|RONHA|RONSS|RONSA|RONTS)(?P<size>\d{2,3})-(?P<bore>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}" }
+examples          = ["RONSS20-8-30", "RONTS50-15-100"]
+negative_examples = ["RONSS20-8", "RONSS20-8-30-T5", "ROEKUA50-15-80"]
+
+[[declares.matches]]
+id         = "ronus-fixed-lining-altered"
+generator  = "ronus-set-screw-roller"
+pattern    = '^(?P<type>RONUS|RONUA|RONGS|RONGA|RONHA|RONSS|RONSA|RONTS)(?P<size>\d{2,3})-(?P<bore>\d{1,2})-(?P<length>\d{2,3})-(?P<alt>UDC)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}", alt = "{alt}" }
+examples          = ["RONUS20-8-30-UDC"]
+negative_examples = ["RONUS20-8-30", "RONUS20-8-30-MC"]
+
+[[declares.matches]]
+id         = "roekus-selected-lining"
+generator  = "ronus-set-screw-roller"
+pattern    = '^(?P<type>ROEKUS|ROEKUA|ROEKGS|ROEKGA|ROEKHA|ROENUS|ROENUA|ROENGA|ROENHA)(?P<size>\d{2,3})-(?P<bore>\d{1,2})-(?P<length>\d{2,3})-T(?P<lining>5|10)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}", lining = "{lining}" }
+examples          = ["ROEKUA50-15-80-T10", "ROENHA100-30-100-T5"]
+negative_examples = ["ROEKUA50-15-80", "ROEKUA50-15-80-T7", "RONSS20-8-30"]
+
+[[declares.matches]]
+id         = "roekus-selected-lining-altered"
+generator  = "ronus-set-screw-roller"
+pattern    = '^(?P<type>ROEKUS|ROEKUA|ROEKGS|ROEKGA|ROEKHA|ROENUS|ROENUA|ROENGA|ROENHA)(?P<size>\d{2,3})-(?P<bore>\d{1,2})-(?P<length>\d{2,3})-T(?P<lining>5|10)-(?P<alt>UDC)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}", lining = "{lining}", alt = "{alt}" }
+examples          = ["ROEKUS50-15-80-T10-UDC"]
+negative_examples = ["ROEKUS50-15-80-T10", "ROEKUS50-15-80-UDC"]
+
+[inputs]
+part_type = { choices = ["RONUS", "RONUA", "RONGS", "RONGA", "RONHA", "RONSS", "RONSA", "RONTS", "ROEKUS", "ROEKUA", "ROEKGS", "ROEKGA", "ROEKHA", "ROENUS", "ROENUA", "ROENGA", "ROENHA"] }
+length_mm = { min = 15, max = 100 }
+lining = { min = 5, max = 10 }
+alt = { choices = ["UDC"] }
+
+[guarantee]
+not_guaranteed = [
+  "D, d, L, T, B and the total length are drawn at their nominal values. The printed tolerances (D +-0.2, d H7, L +2/0 for the lining, total length 0/-0.2) are stated in the part properties or in the README and are not geometry.",
+  "A roller whose core is longer than 4 x d is drawn with the relief of diameter d + 1 between the two H7 lengths of 2 x d. The catalog says that there may be no relief in some cases and does not say which, so a real roller may have a plain bore.",
+  "The relief drawing and its note show the core with set screw holes at both ends (L + 2B). The cores with holes at one end are drawn by the same rule from their own total length L + B.",
+  "Tap drill diameters are not printed. The usual drill for the coarse thread is drawn (M3 2.5, M4 3.3, M5 4.2, M6 5); it is never checked. Set screws are not part of the product and are not drawn.",
+  "Edges are drawn sharp, as on the page: no chamfer is printed.",
+  "Hardness, color, material and roughness are stated as printed or left out and are never checked. No weight is printed, so there is no mass check."
+]

@@ -1,0 +1,89 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "34ba9ceaebcd43c099ab1898942cd23383d1494dd1d4509c6af6928ac74118c0"
+catalogue = "MISUMI FA catalog 2019 US: Rollers, Press-Fit Bearing Type Straight"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1156_001.pdf"
+pages = "1156 (left page of the PDF); this is the edition _001 of the file, no later one (_002) is published"
+
+[[dimension]]
+id = 1
+item = "D, L, d, D1, dh, B and the bearing of the 5 sizes"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1156 size table"
+status = "published"
+note = "data/sizes.csv. d follows from D; it is not part of the code."
+
+[[dimension]]
+id = 2
+item = "Thickness of the cover 3 mm"
+value = "3"
+source = ["S1"]
+source_text = "drawing label"
+page = "1156 drawing"
+status = "labelled"
+note = "data/drawing.csv; the core under the cover is D - 6."
+
+[[dimension]]
+id = 3
+item = "Core with a seat D1 of depth B at both ends and the hole dh between them, a bearing in each, flush with the end face"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1156 drawing"
+status = "labelled"
+note = "The bearing is drawn as a plain ring d x D1 x B."
+
+[[dimension]]
+id = 4
+item = "Tolerances D +-0.2, D1 H7, L +-0.3"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1156 drawing and size table"
+status = "labelled"
+note = "data/drawing.csv; the nominal values are drawn."
+
+[[dimension]]
+id = 5
+item = "Types, core and cover materials, hardness, bearing material"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1156 type table"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 6
+item = "UDC: the urethane Shore A90 cover becomes antistatic, not for foam urethane"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1156 Part Number Alterations"
+status = "published"
+note = "data/alterations.csv; the rubber sponge is no urethane, so it is refused there too."
+
+[[dimension]]
+id = 7
+item = "SB: stainless steel bearings, not for the chloroprene rubber sponge"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1156 Part Number Alterations"
+status = "published"
+note = "data/alterations.csv"
+
+[[dimension]]
+id = 8
+item = "Part number form <type><D>-<L>[-UDC or -SB]"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1156 Part Number Example and Part Number Alterations"
+status = "published"
+note = "RORUSP25-30 and RORUSP25-30-UDC. The box shows (UDC, SB); the example has one, so one per code is accepted."

@@ -1,0 +1,49 @@
+id = "misumi.sfmrps.tension-shaft"
+name = "MISUMI shafts for tension, push type and pull type"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SFMRPL12-300-F15-T7"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Shaft for tension", "Tension shaft", "Rotary shaft", "Push type", "Pull type"]
+keywords = ["shaft for tension", "tension shaft", "belt tension shaft", "tensioner shaft", "push type shaft", "pull type shaft", "shaft with flats", "cross tapped shaft"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "sfmrps-push"
+generator  = "sfmrps-push"
+pattern    = '^(?P<type>NSFMRPS|SFMRPS|PSFMRPS|SSFMRPS)(?P<rest>\d+-\d+(?:\.\d)?-F\d+(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SFMRPS20-250-F30", "SSFMRPS8-250.5-F8.5"]
+negative_examples = ["SFMRPS20-250", "SFMRPL20-250-F30", "SFMRPS20-250-F30-T10"]
+
+[[declares.matches]]
+id         = "sfmrps-pull"
+generator  = "sfmrps-pull"
+pattern    = '^(?P<type>NSFMRPL|SFMRPL|PSFMRPL|SSFMRPL)(?P<rest>\d+-\d+(?:\.\d)?-F\d+(?:\.\d)?-T\d+(?:\.\d)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SFMRPL12-300-F15-T7", "PSFMRPL20-100.5-F20-T8.5"]
+negative_examples = ["SFMRPL12-300-F15", "SFMRPS12-300-F15-T7", "SFMRPL12-300-F15-T7-FC10"]
+
+[inputs]
+part_type = { choices = ["NSFMRPS", "SFMRPS", "PSFMRPS", "SSFMRPS", "NSFMRPL", "SFMRPL", "PSFMRPL", "SSFMRPL"] }
+
+[guarantee]
+not_guaranteed = [
+  "The threads of the pull type are cosmetic: no helix is cut. The bores have a tap drill size that the page does not print. M2.6 (D 6) is a plain bore without a thread feature.",
+  "The shaft has its nominal diameter D and size W: the printed h9 band of D and the W band of 0/-0.1 are not modeled.",
+  "The corners between the flats and the round part are sharp; the page shows no radius there.",
+  "T and F have their own printed ranges and the page gives no rule between them: a hole with T longer than F is made as ordered.",
+  "The alterations FC, WFC, SC, TA and TB are refused.",
+  "Material, surface treatment, surface finish, length tolerances and mass are stated or left out and never checked."
+]

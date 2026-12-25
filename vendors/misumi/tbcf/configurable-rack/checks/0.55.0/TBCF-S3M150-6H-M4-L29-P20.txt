@@ -1,0 +1,48 @@
+== TBCF-S3M150-6H-M4-L29-P20
+PASS      one closed body                                   spec         1  got          1           [S1 2019 US p.1449]
+PASS      A/2 toward -X                                     spec     -19.5  got   -19.5000  +-0.001  [S1 2019 US p.1449]
+PASS      A/2 toward +X                                     spec      19.5  got    19.5000  +-0.001  [S1 2019 US p.1449]
+PASS      B/2 toward -Y                                     spec       -14  got   -14.0000  +-0.001  [S1 2019 US p.1449]
+PASS      B/2 toward +Y                                     spec        14  got    14.0000  +-0.001  [S1 2019 US p.1449]
+PASS      back at z = 0                                     spec         0  got     0.0000  +-0.001  [S1 2019 US p.1449]
+PASS      T1 back to tooth tips                             spec         4  got     4.0000  +-0.001  [S1 2019 US p.1449]
+PASS      shoulder T1 - h over the back, -Y side            spec    [2.75]  got     [2.75]           [S1 2019 US p.1449]
+PASS      shoulder T1 - h over the back, +Y side            spec    [2.75]  got     [2.75]           [S1 2019 US p.1449]
+PASS      strip at the tooth tips T1, in the middle         spec     [4.0]  got      [4.0]           [S1 2019 US p.1449]
+PASS      flat back                                         spec     [0.0]  got      [0.0]           [S1 2019 US p.1449]
+PASS      strip W wide, h high                              spec [(-7.5, -1), (7.5, 1)]  got [(-7.5, -1), (7.5, 1)]           [S1 2019 US p.1449]
+PASS      number of holes                                   spec         6  got          6           [S1 2019 US p.1449]
+PASS      threads                                           spec         6  got          6           [S1 2019 US p.1449]
+PASS      hole at x = -14.5, y = -10: through the shoulder  spec [0.0, 2.75]  got [0.0, 2.75]           [S1 2019 US p.1449]
+GAP       hole at x = -14.5, y = -10: tap drill of M4       spec       3.3  got     3.3000           [S1 2019 US p.1449] DECLARED GAP: not printed; approximate; never checked
+PASS      hole at x = -14.5, y = -10: thread M              spec    ['M4']  got     ['M4']           [S1 2019 US p.1449]
+PASS      hole at x = -14.5, y = -10: thread starts         spec         0  got     0.0000  +-0.001  [S1 2019 US p.1449]
+PASS      hole at x = -14.5, y = -10: thread ends           spec      2.75  got     2.7500  +-0.001  [S1 2019 US p.1449]
+PASS      hole at x = -14.5, y = 10: through the shoulder   spec [0.0, 2.75]  got [0.0, 2.75]           [S1 2019 US p.1449]
+GAP       hole at x = -14.5, y = 10: tap drill of M4        spec       3.3  got     3.3000           [S1 2019 US p.1449] DECLARED GAP: not printed; approximate; never checked
+PASS      hole at x = -14.5, y = 10: thread M               spec    ['M4']  got     ['M4']           [S1 2019 US p.1449]
+PASS      hole at x = -14.5, y = 10: thread starts          spec         0  got     0.0000  +-0.001  [S1 2019 US p.1449]
+PASS      hole at x = -14.5, y = 10: thread ends            spec      2.75  got     2.7500  +-0.001  [S1 2019 US p.1449]
+PASS      hole at x = 0, y = -10: through the shoulder      spec [0.0, 2.75]  got [0.0, 2.75]           [S1 2019 US p.1449]
+GAP       hole at x = 0, y = -10: tap drill of M4           spec       3.3  got     3.3000           [S1 2019 US p.1449] DECLARED GAP: not printed; approximate; never checked
+PASS      hole at x = 0, y = -10: thread M                  spec    ['M4']  got     ['M4']           [S1 2019 US p.1449]
+PASS      hole at x = 0, y = -10: thread starts             spec         0  got     0.0000  +-0.001  [S1 2019 US p.1449]
+PASS      hole at x = 0, y = -10: thread ends               spec      2.75  got     2.7500  +-0.001  [S1 2019 US p.1449]
+PASS      hole at x = 0, y = 10: through the shoulder       spec [0.0, 2.75]  got [0.0, 2.75]           [S1 2019 US p.1449]
+GAP       hole at x = 0, y = 10: tap drill of M4            spec       3.3  got     3.3000           [S1 2019 US p.1449] DECLARED GAP: not printed; approximate; never checked
+PASS      hole at x = 0, y = 10: thread M                   spec    ['M4']  got     ['M4']           [S1 2019 US p.1449]
+PASS      hole at x = 0, y = 10: thread starts              spec         0  got     0.0000  +-0.001  [S1 2019 US p.1449]
+PASS      hole at x = 0, y = 10: thread ends                spec      2.75  got     2.7500  +-0.001  [S1 2019 US p.1449]
+PASS      hole at x = 14.5, y = -10: through the shoulder   spec [0.0, 2.75]  got [0.0, 2.75]           [S1 2019 US p.1449]
+GAP       hole at x = 14.5, y = -10: tap drill of M4        spec       3.3  got     3.3000           [S1 2019 US p.1449] DECLARED GAP: not printed; approximate; never checked
+PASS      hole at x = 14.5, y = -10: thread M               spec    ['M4']  got     ['M4']           [S1 2019 US p.1449]
+PASS      hole at x = 14.5, y = -10: thread starts          spec         0  got     0.0000  +-0.001  [S1 2019 US p.1449]
+PASS      hole at x = 14.5, y = -10: thread ends            spec      2.75  got     2.7500  +-0.001  [S1 2019 US p.1449]
+PASS      hole at x = 14.5, y = 10: through the shoulder    spec [0.0, 2.75]  got [0.0, 2.75]           [S1 2019 US p.1449]
+GAP       hole at x = 14.5, y = 10: tap drill of M4         spec       3.3  got     3.3000           [S1 2019 US p.1449] DECLARED GAP: not printed; approximate; never checked
+PASS      hole at x = 14.5, y = 10: thread M                spec    ['M4']  got     ['M4']           [S1 2019 US p.1449]
+PASS      hole at x = 14.5, y = 10: thread starts           spec         0  got     0.0000  +-0.001  [S1 2019 US p.1449]
+PASS      hole at x = 14.5, y = 10: thread ends             spec      2.75  got     2.7500  +-0.001  [S1 2019 US p.1449]
+GAP       teeth                                             spec not printed  got          -           [S1 2019 US p.1449] no tooth form is printed; a smooth strip at the tooth tips instead; never checked
+GAP       number of holes, counted on the page              spec         6  got          -           [S1 p.1449] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+38/38 passed, 8 declared gaps (GAP rows: shown, not counted)

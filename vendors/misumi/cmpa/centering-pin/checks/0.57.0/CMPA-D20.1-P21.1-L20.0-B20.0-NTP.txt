@@ -1,0 +1,38 @@
+== CMPA-D20.1-P21.1-L20.0-B20.0-NTP
+PASS      one closed body                                              spec         1  got          1           [S1 2019 US p.1634]
+PASS      from X                                                       spec       -40  got   -40.0000  +-0.005  [S1 2019 US p.1634]
+PASS      to X                                                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.1634]
+PASS      from Y                                                       spec    -10.55  got   -10.5500  +-0.005  [S1 2019 US p.1634]
+PASS      to Y                                                         spec     10.55  got    10.5500  +-0.005  [S1 2019 US p.1634]
+PASS      from Z                                                       spec    -10.55  got   -10.5500  +-0.005  [S1 2019 US p.1634]
+PASS      to Z                                                         spec     10.55  got    10.5500  +-0.005  [S1 2019 US p.1634]
+PASS      tapped bore in the outer face of the head                    spec       yes  got        yes           [S1 2019 US p.1634]
+PASS      circular edges of the outline                                spec         6  got          6           [S1 2019 US p.1634]
+PASS      shank end, inner circle of the chamfer: x                    spec       -40  got   -40.0000  +-0.005  [S1 2019 US p.1634]
+PASS      shank end, inner circle of the chamfer: radius               spec      9.55  got     9.5500  +-0.005  [S1 2019 US p.1634]
+PASS      shank end, outer circle of the chamfer: x                    spec     -39.5  got   -39.5000  +-0.005  [S1 2019 US p.1634]
+PASS      shank end, outer circle of the chamfer: radius               spec     10.05  got    10.0500  +-0.005  [S1 2019 US p.1634]
+PASS      shank at the head: x                                         spec       -20  got   -20.0000  +-0.005  [S1 2019 US p.1634]
+PASS      shank at the head: radius                                    spec     10.05  got    10.0500  +-0.005  [S1 2019 US p.1634]
+PASS      underside of the head, outer edge: x                         spec       -20  got   -20.0000  +-0.005  [S1 2019 US p.1634]
+PASS      underside of the head, outer edge: radius                    spec     10.55  got    10.5500  +-0.005  [S1 2019 US p.1634]
+PASS      outer face of the head, outer circle of the chamfer: x       spec      -0.5  got    -0.5000  +-0.005  [S1 2019 US p.1634]
+PASS      outer face of the head, outer circle of the chamfer: radius  spec     10.55  got    10.5500  +-0.005  [S1 2019 US p.1634]
+PASS      outer face of the head, inner circle of the chamfer: x       spec         0  got     0.0000  +-0.005  [S1 2019 US p.1634]
+PASS      outer face of the head, inner circle of the chamfer: radius  spec     10.05  got    10.0500  +-0.005  [S1 2019 US p.1634]
+PASS      L shank end to the underside of the head                     spec        20  got    20.0000  +-0.005  [S1 2019 US p.1634]
+PASS      B underside of the head to its outer face                    spec        20  got    20.0000  +-0.005  [S1 2019 US p.1634]
+PASS      D shank diameter                                             spec      20.1  got    20.1000  +-0.005  [S1 2019 US p.1634] nominal; the printed g6 limits lie below it
+PASS      P head diameter                                              spec      21.1  got    21.1000  +-0.005  [S1 2019 US p.1634] nominal; the printed g6 limits lie below it
+PASS      C on the shank end                                           spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.1634]
+PASS      C on the outer edge of the head                              spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.1634]
+PASS      threads                                                      spec         1  got          1           [S1 2019 US p.1634]
+PASS      NTP thread, open to the outer face of the head: size         spec        M6  got         M6           [S1 2019 US p.1634]
+PASS      NTP thread, open to the outer face of the head: from x       spec       -18  got   -18.0000  +-0.01   [S1 2019 US p.1634]
+PASS      NTP thread, open to the outer face of the head: to x         spec         0  got     0.0000  +-0.01   [S1 2019 US p.1634]
+PASS      volume from the printed letters                              spec 1.297e+04  got 12970.1700  +-0.259403 [S1 2019 US p.1634] mm3; the bore with its measured radius
+GAP       tap drill diameter and the end of the pilot hole             spec not checked  got          -           [S1 2019 US p.1634] not printed; chosen drill with a flat end at the printed thread depth
+GAP       relief groove under the head and center holes                spec not checked  got          -           [S1 2019 US p.1634] drawn without a size, not modeled
+GAP       material, surface treatment and roughness                    spec not checked  got          -           [S1 2019 US p.1634] stated on the page, not geometry
+PASS      number of holes, counted on the page                         spec         1  got          1           [S1 p.1634] the tapped hole in the head; the NTP figure draws no center hole in the shank end. A pin not longer than Mx3 is tapped through and still has one hole
+33/33 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,13 @@
+key,kind,no_d,material,surface,hardness,source,page,status
+JP,fixed,none,O1 tool steel or equivalent,None,60-63 HRC min.,S1,1586-1587,published
+GJP,fixed,none,O1 tool steel or equivalent,Hard chrome plating,50-55 HRC min.; plating 750 HV min.,S1,1586-1587,published
+BJP,fixed,none,SKS3 tool steel or equivalent,None,,S1,1586-1587,published
+SJP,fixed,13|20,304 stainless steel or equivalent,None,,S1,1586-1587,published
+HJP,fixed,none,304 stainless steel or equivalent,Hard chrome plating,plating 750 HV min.,S1,1586-1587,published
+CJP,fixed,20,440C or 420 stainless steel,None,50-55 HRC min.,S1,1586-1587,published
+FP,free,none,O1 tool steel or equivalent,None,60-63 HRC min.,S1,1586-1587,published
+GFP,free,none,O1 tool steel or equivalent,Hard chrome plating,50-55 HRC min.; plating 750 HV min.,S1,1586-1587,published
+BFP,free,none,SKS3 tool steel or equivalent,None,,S1,1586-1587,published
+SFP,free,none,304 stainless steel or equivalent,None,,S1,1586-1587,published
+HFP,free,none,304 stainless steel or equivalent,Hard chrome plating,plating 750 HV min.,S1,1586-1587,published
+CFP,free,none,440C or 420 stainless steel,None,50-55 HRC min.,S1,1586-1587,published

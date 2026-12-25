@@ -1,0 +1,24 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "5c4719315022b4e7e569313e53f147bbbfc2cd55"
+sources_hash = "sha256:b35c1db70bd2df54a55a4efa6e02509404c5e41f14b094fa52c29d3b287e2a1f"
+method = "The cited PDF was fetched again (its sha256 equals the one in sources.toml), rendered large and read first; the feature at the end of every letter's extension lines, the table and the hole counts were written down before the generator was opened. A script then compared data/ and every configuration row of the recipe with that reading, and the recipe features, code reader, row map and checker were read in words. Remark: page and part agree; nothing open. Not checked: no SolidCraft build, no spec check, no other repository check was run for this review, so whether SolidCraft lists the same number of holes is open; no person has read it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "465: all six numbers agree: T 1.5 for No. 8 and 2 for the others, d 8.5, 10.5, 12.5, 17, 21, 23, D 17, 24, 28, 30, 37, 39. d ends at the hole, D at the outside, T at the two faces."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "465: T +-0.1, d +-0.3 and D +-0.3 on the side view. The front view also shows the gate cut, a flat of 0.5 or less on one side; it is left out and named."
+
+[[holes]]
+codes = 'JZW\d+'
+holes = 1
+source = "S1"
+page = "465"
+note = "the center hole"

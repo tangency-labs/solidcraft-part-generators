@@ -1,0 +1,284 @@
+# The size tables of pp.1724 and 1725 (one PDF page), read by the printed text positions; header columns by their x position, because a
+# subscript or the script l may come out of the PDF as another glyph. The columns below are the ones each table prints per row; the A lists
+# and the ranges of H and T span several rows and are pinned in tests/test_misumi_wgh.py.
+
+[[table]]
+csv = "data/straight.csv"
+source = "S1"
+page = 1724
+pdf_page = 1
+key_template = "{T}"
+row_pattern = '\d+'
+key_header = "T"
+row_filter = {class = ["compact"]}
+region = [315, 455, 545, 552]
+header_y = [543, 550]
+body_y = [513, 540]
+key_x = [316, 327]
+body_x = [385, 545]
+shared_distance = 2
+[table.columns]
+X = "X"
+Y = "Y"
+d1 = "d1"
+d2 = "d2"
+l = "l"
+[table.header_x]
+X = [387, 392]
+Y = [420, 425.5]
+d1 = [453, 456.8]
+d2 = [486, 490]
+l = [520, 524.5]
+
+[[table]]
+csv = "data/straight.csv"
+source = "S1"
+page = 1724
+pdf_page = 1
+key_template = "{T}"
+row_pattern = '\d+'
+key_header = "T"
+row_filter = {class = ["standard"]}
+region = [315, 455, 545, 552]
+header_y = [543, 550]
+body_y = [456, 508]
+key_x = [316, 327]
+body_x = [385, 545]
+shared_distance = 2
+[table.columns]
+X = "X"
+Y = "Y"
+d1 = "d1"
+d2 = "d2"
+l = "l"
+[table.header_x]
+X = [387, 392]
+Y = [420, 425.5]
+d1 = [453, 456.8]
+d2 = [486, 490]
+l = [520, 524.5]
+
+[[table]]
+csv = "data/l-shaped.csv"
+source = "S1"
+page = 1724
+pdf_page = 1
+key_template = "{T}"
+row_pattern = '\d+'
+key_header = "T"
+row_filter = {class = ["compact"]}
+region = [315, 130, 545, 226]
+header_y = [216, 224]
+body_y = [184, 210]
+key_x = [316, 327]
+body_x = [385, 545]
+shared_distance = 2
+[table.columns]
+X = "X"
+Y = "Y"
+d1 = "d1"
+d2 = "d2"
+l = "l"
+[table.header_x]
+X = [387, 392]
+Y = [420, 425.5]
+d1 = [453, 456.8]
+d2 = [486, 490]
+l = [520, 524.5]
+
+[[table]]
+csv = "data/l-shaped.csv"
+source = "S1"
+page = 1724
+pdf_page = 1
+key_template = "{T}"
+row_pattern = '\d+'
+key_header = "T"
+row_filter = {class = ["standard"]}
+region = [315, 130, 545, 226]
+header_y = [216, 224]
+body_y = [130, 179]
+key_x = [316, 327]
+body_x = [385, 545]
+shared_distance = 2
+[table.columns]
+X = "X"
+Y = "Y"
+d1 = "d1"
+d2 = "d2"
+l = "l"
+[table.header_x]
+X = [387, 392]
+Y = [420, 425.5]
+d1 = [453, 456.8]
+d2 = [486, 490]
+l = [520, 524.5]
+
+[[table]]
+csv = "data/height-adjusting.csv"
+source = "S1"
+page = 1725
+pdf_page = 1
+key_template = "{A}"
+row_pattern = '\d+'
+key_header = "A"
+region = [612, 500, 945, 552]
+header_y = [543, 547.5]
+body_y = [503, 537]
+key_x = [650, 662]
+body_x = [760, 945]
+shared_distance = 4.5
+[table.columns]
+B = "B"
+W = "W"
+F = "F"
+X = "X"
+d1 = "d1"
+d2 = "d2"
+l = "l"
+b = "b"
+[table.header_x]
+B = [764, 768]
+W = [786, 790]
+F = [809.5, 813]
+X = [832, 835.5]
+d1 = [853.8, 857]
+d2 = [876.4, 879.6]
+l = [900, 903.5]
+b = [922.5, 926]
+
+[[table]]
+csv = "data/pedestal.csv"
+source = "S1"
+page = 1725
+pdf_page = 1
+key_template = "{A}"
+row_pattern = '\d+'
+key_header = "A"
+region = [612, 317, 1105, 367]
+header_y = [357, 363]
+body_y = [318, 352]
+key_x = [695, 708]
+body_x = [828, 1105]
+shared_distance = 5.5
+[table.columns]
+B = "B"
+W = "W"
+X = "X"
+Y = "Y"
+d1 = "d1"
+d2 = "d2"
+l = "l"
+[table.header_x]
+B = [832, 836]
+W = [873, 877]
+X = [915, 919]
+Y = [956.5, 960.5]
+d1 = [997.5, 1001]
+d2 = [1039, 1042.5]
+l = [1081.5, 1085]
+
+[[unchecked]]
+csv = "data/straight.csv"
+column = "T"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/straight.csv"
+column = "A"
+reason = "a list of cells in one row; pinned in tests/test_misumi_wgh.py"
+
+[[unchecked]]
+csv = "data/straight.csv"
+column = "H_min"
+reason = "a range that spans several rows; pinned in tests/test_misumi_wgh.py"
+
+[[unchecked]]
+csv = "data/straight.csv"
+column = "H_max"
+reason = "a range that spans several rows; pinned in tests/test_misumi_wgh.py"
+
+[[unchecked]]
+csv = "data/straight.csv"
+column = "rise"
+reason = "printed as h = H-3 or H-5 in a cell that spans several rows; pinned in tests/test_misumi_wgh.py"
+
+[[unchecked]]
+csv = "data/l-shaped.csv"
+column = "T"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/l-shaped.csv"
+column = "A"
+reason = "a list of cells in one row; pinned in tests/test_misumi_wgh.py"
+
+[[unchecked]]
+csv = "data/l-shaped.csv"
+column = "H_min"
+reason = "a range that spans several rows; pinned in tests/test_misumi_wgh.py"
+
+[[unchecked]]
+csv = "data/l-shaped.csv"
+column = "H_max"
+reason = "a range that spans several rows; pinned in tests/test_misumi_wgh.py"
+
+[[unchecked]]
+csv = "data/l-shaped.csv"
+column = "rise"
+reason = "printed as h = H-3 or H-5 in a cell that spans several rows; pinned in tests/test_misumi_wgh.py"
+
+[[unchecked]]
+csv = "data/height-adjusting.csv"
+column = "A"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/height-adjusting.csv"
+column = "H_min"
+reason = "one end of a printed range; pinned in tests/test_misumi_wgh.py"
+
+[[unchecked]]
+csv = "data/height-adjusting.csv"
+column = "H_max"
+reason = "one end of a printed range; pinned in tests/test_misumi_wgh.py"
+
+[[unchecked]]
+csv = "data/height-adjusting.csv"
+column = "T_min"
+reason = "one end of a printed range; pinned in tests/test_misumi_wgh.py"
+
+[[unchecked]]
+csv = "data/height-adjusting.csv"
+column = "T_max"
+reason = "one end of a printed range; pinned in tests/test_misumi_wgh.py"
+
+[[unchecked]]
+csv = "data/pedestal.csv"
+column = "A"
+reason = "the row key of this comparison: a wrong value is reported as a missing row"
+
+[[unchecked]]
+csv = "data/pedestal.csv"
+column = "H_min"
+reason = "one end of a printed range; pinned in tests/test_misumi_wgh.py"
+
+[[unchecked]]
+csv = "data/pedestal.csv"
+column = "H_max"
+reason = "one end of a printed range; pinned in tests/test_misumi_wgh.py"
+
+[[unchecked]]
+csv = "data/pedestal.csv"
+column = "T_min"
+reason = "one end of a printed range; pinned in tests/test_misumi_wgh.py"
+
+[[unchecked]]
+csv = "data/pedestal.csv"
+column = "T_max"
+reason = "one end of a printed range; pinned in tests/test_misumi_wgh.py"
+
+[[unchecked]]
+csv = "data/drawing.csv"
+column = "value"
+reason = "printed on the drawings, not in a table; pinned in tests/test_misumi_wgh.py"

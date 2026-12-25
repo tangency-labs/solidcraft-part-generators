@@ -1,0 +1,108 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "6f73463fce9f14ce7df7746ccab1a46539212698"
+sources_hash = "sha256:6a56cec4a8dd72b70e698e0284833b84bbbc641933886f4a8151f4e03f19d330"
+method = "The cited PDF was fetched again (its sha256 equals the one in sources.toml), rendered large and read first; the feature at the end of every letter's extension lines, the tables and the hole counts were noted before the generator was opened. A script then compared that reading with data/, and the recipe features, its configuration rows, the code reader, the row map and the checker's parser were read in words. The size table was also read from the PDF text by position. Remark: the hole table of STRLT names W 40, but no L of W 40 has the star, so W 40 is rightly refused for STRLT. Not checked: no SolidCraft build, no spec check, no other repository check was run for this review, so whether SolidCraft lists the same number of holes is open; no person has read it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "733: all 55 rows agree. X goes from each end to the first hole axis, l1 from hole to hole; Y and l2 are given for W 80 only, from both long edges and between the two rows."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "733: all cells agree; the cell of W 50, 60 and 80 is one. d ends at the straight bore, d1 at the wide mouth in the upper face, t at the upper face and at the counterbore floor or the end of the cone. The recipe's cone has d1 at the face and d at the depth t."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "733: 10 STRL, 5 STRLU, 5 STRLUP, 3 STRLT, in the side views and in the type column."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "733: STRLUP in W 20 only, all its L; STRLT for the starred L 30, 40, 50 and 60 of W 20 and 30."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "733: in all four side views the R1 leader ends at the upper edge, where the wide mouth of the hole is, and C1 at the lower edge. The recipe has the radius on the upper face and the chamfer on the lower one, at the ends and at the long edges."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "733: drawn in the middle of W, and the single hole in the middle of L, without a number; named under not_guaranteed."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "733: five small dots in each plan view, no size; left out and named."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "733: STRLU30-150 and STRLT20-60."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "733: C86300 bronze, special solid lubricant embedded. The screws are accessories and are named as not part of the model."
+
+[[holes]]
+codes = 'STRL(U|UP|T)?(20-30|30-30|40-40|50-50)'
+holes = 1
+source = "S1"
+page = "733"
+note = "1-hole view; the filled lubricant places have no number and are not counted"
+
+[[holes]]
+codes = 'STRL(U|UP|T)?((20|30)-(40|50|60|80)|(40|50|60)-(60|80))'
+holes = 2
+source = "S1"
+page = "733"
+note = "2-hole view; the filled lubricant places have no number and are not counted"
+
+[[holes]]
+codes = 'STRL(U|UP)?(20|30|40|50|60)-(100|120|150)'
+holes = 3
+source = "S1"
+page = "733"
+note = "3-hole view; the filled lubricant places have no number and are not counted"
+
+[[holes]]
+codes = 'STRL(U|UP)?((20|30|40|50|60)-200|80-(80|100))'
+holes = 4
+source = "S1"
+page = "733"
+note = "4-hole views: one row, or 2 x 2 for W 80; the filled lubricant places have no number and are not counted"
+
+[[holes]]
+codes = 'STRL(U|UP)?(20|30|40|50|60)-(250|300)'
+holes = 5
+source = "S1"
+page = "733"
+note = "5-hole view; the filled lubricant places have no number and are not counted"
+
+[[holes]]
+codes = 'STRLU?80-(120|150|200)'
+holes = 6
+source = "S1"
+page = "733"
+note = "6-hole view, 2 x 3; the filled lubricant places have no number and are not counted"
+
+[[holes]]
+codes = 'STRLU?80-250'
+holes = 8
+source = "S1"
+page = "733"
+note = "8-hole view, 2 x 4; the filled lubricant places have no number and are not counted"
+
+[[holes]]
+codes = 'STRLU?80-300'
+holes = 10
+source = "S1"
+page = "733"
+note = "10-hole view, 2 x 5; the filled lubricant places have no number and are not counted"

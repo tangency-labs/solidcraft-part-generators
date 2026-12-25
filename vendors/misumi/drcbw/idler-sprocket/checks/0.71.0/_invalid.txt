@@ -1,0 +1,16 @@
+DRCBW25-20	DRCBW25-20: No. 25 is not listed; listed: 35, 40, 50, 60, 2040, 2050, 2060 (2019 US catalog pp.1527 and 1528)
+DRCBW80-20	DRCBW80-20: No. 80 is not listed; listed: 35, 40, 50, 60, 2040, 2050, 2060 (2019 US catalog pp.1527 and 1528)
+DRCBW35-11	DRCBW35-11: 11 teeth are not listed for No. 35; listed: 10, 12, 13, 14, 15, 16, 18, 20, 21, 25, 32 (2019 US catalog p.1527)
+DRCBW40-21	DRCBW40-21: 21 teeth are not listed for No. 40; listed: 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 24, 25, 26 (2019 US catalog p.1527)
+DRCBW50-10	DRCBW50-10: 10 teeth are not listed for No. 50; listed: 12, 14, 15, 17, 18, 20, 24, 28 (2019 US catalog p.1527)
+DRCBW60-10	DRCBW60-10: 10 teeth are not listed for No. 60; listed: 12, 14, 15, 17, 19, 20, 22, 25, 30 (2019 US catalog p.1527)
+DRCBW2040-24	DRCBW2040-24: 24 teeth are not listed for No. 2040; listed: 21, 23, 25 (2019 US catalog p.1528)
+DRCBW2060-21	DRCBW2060-21: 21 teeth are not listed for No. 2060; listed: 19, 25 (2019 US catalog p.1528)
+DRCSBW60-12	DRCSBW60-12: No. 60 is not offered in stainless steel (2019 US catalog p.1527); in carbon steel the code is DRCBW60-12
+DRCSBW2040-21	DRCSBW2040-21: No. 2040 is not offered in stainless steel (2019 US catalog p.1528); in carbon steel the code is DRCBW2040-21
+DRCBW5020	DRCBW5020: did you mean DRCBW50-20?
+DRCBW204023	DRCBW204023: did you mean DRCBW2040-23?
+DRCBW50	`DRCBW50` is not a MISUMI idler sprocket with hub ordering code; write DRCBW<No.>-<number of teeth>, such as DRCBW50-20
+DRCBW50-20-N	`DRCBW50-20-N` is not a MISUMI idler sprocket with hub ordering code; write DRCBW<No.>-<number of teeth>, such as DRCBW50-20
+DRCBW35B20	`DRCBW35B20` is not a MISUMI idler sprocket with hub ordering code; write DRCBW<No.>-<number of teeth>, such as DRCBW50-20
+DRCBWS40-25	`DRCBWS40-25` is not a MISUMI idler sprocket with hub ordering code; write DRCBW<No.>-<number of teeth>, such as DRCBW50-20

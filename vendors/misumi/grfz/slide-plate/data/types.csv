@@ -1,0 +1,5 @@
+key,columns,rows,X_min,X_max,Y_min,Y_max,material,source,page,status
+GRFZ,0,0,,,,,"multi-layer: filled polytetrafluoroethylene, sintered bronze, back metal",S1,736,published
+GRFZ2H,2,1,9,491,5,95,"multi-layer: filled polytetrafluoroethylene, sintered bronze, back metal",S1,736,published
+GRFZ4H,2,2,9,491,9,90,"multi-layer: filled polytetrafluoroethylene, sintered bronze, back metal",S1,736,published
+GRFZ6H,3,2,9,245,9,90,"multi-layer: filled polytetrafluoroethylene, sintered bronze, back metal",S1,736,published

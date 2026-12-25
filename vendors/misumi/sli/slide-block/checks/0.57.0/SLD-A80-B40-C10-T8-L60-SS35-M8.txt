@@ -1,0 +1,39 @@
+== SLD-A80-B40-C10-T8-L60-SS35-M8
+PASS      closed bodies                                            spec     Block  got      Block           [S1 2019 US p.732]
+PASS      envelope X from                                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.732]
+PASS      envelope X to                                            spec        80  got    80.0000  +-0.005  [S1 2019 US p.732]
+PASS      envelope Y from                                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.732]
+PASS      envelope Y to                                            spec        60  got    60.0000  +-0.005  [S1 2019 US p.732]
+PASS      envelope Z from                                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.732]
+PASS      envelope Z to                                            spec        40  got    40.0000  +-0.005  [S1 2019 US p.732]
+PASS      T bottom to the shoulders                                spec     7.925  got     7.9250  +-0.0251 [S1 2019 US p.732] printed limits 7.9 to 7.95 mm
+PASS      SS thread in the front end: thread                       spec        M8  got         M8           [S1 2019 US p.732]
+PASS      SS thread in the front end: thread from                  spec         0  got     0.0000  +-0.01   [S1 2019 US p.732]
+PASS      SS thread in the front end: thread to                    spec        16  got    16.0000  +-0.01   [S1 2019 US p.732]
+PASS      SS thread in the front end: one bore on the thread axis  spec       yes  got        yes           [S1 2019 US p.732]
+GAP       SS thread in the front end: tap drill bore diameter      spec         -  got          -           [S1 2019 US p.732] not printed, appearance, approximate; never checked
+PASS      faces toward -X: number of flat faces                    spec         2  got          2           [S1 2019 US p.732]
+PASS      faces toward -X: C left side of the top part             spec       -10  got   -10.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward -X: left side of the base                   spec         0  got     0.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward +X: number of flat faces                    spec         2  got          2           [S1 2019 US p.732]
+PASS      faces toward +X: C right side of the top part            spec        70  got    70.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward +X: A right side of the base                spec        80  got    80.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward -Y: number of flat faces                    spec         2  got          2           [S1 2019 US p.732]
+PASS      faces toward -Y: Mx2 thread bore floors                  spec       -16  got   -16.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward -Y: front end                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward +Y: number of flat faces                    spec         1  got          1           [S1 2019 US p.732]
+PASS      faces toward +Y: L rear end                              spec        60  got    60.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward -Z: number of flat faces                    spec         1  got          1           [S1 2019 US p.732]
+PASS      faces toward -Z: bottom                                  spec         0  got     0.0000  +-0.005  [S1 2019 US p.732]
+PASS      faces toward +Z: number of flat faces                    spec         2  got          2           [S1 2019 US p.732]
+PASS      faces toward +Z: shoulders                               spec     7.925  got     7.9250  +-0.005  [S1 2019 US p.732]
+PASS      faces toward +Z: B top                                   spec        40  got    40.0000  +-0.005  [S1 2019 US p.732]
+GAP       edges chamfered C0.2 to C0.5                             spec         -  got          -           [S1 2019 US p.732] drawn sharp; never checked
+PASS      threads in all                                           spec         1  got          1           [S1 2019 US p.732]
+PASS      cylinders on no printed hole axis                        spec         0  got          0           [S1 2019 US p.732]
+PASS      volume                                                   spec 1.529e+05  got 152928.9310  +-1.52929 [S1 2019 US p.732] from the printed letters and the tapped bores as measured: no other material or cut
+GAP       material                                                 spec         -  got          -           [S1 2019 US p.732] stated or left out, not geometry; never checked
+GAP       surface treatment                                        spec         -  got          -           [S1 2019 US p.732] stated or left out, not geometry; never checked
+GAP       surface roughness                                        spec         -  got          -           [S1 2019 US p.732] stated or left out, not geometry; never checked
+PASS      number of holes, counted on the page                     spec         1  got          1           [S1 p.732] 1-M, blind, in the end face
+32/32 passed, 5 declared gaps (GAP rows: shown, not counted)

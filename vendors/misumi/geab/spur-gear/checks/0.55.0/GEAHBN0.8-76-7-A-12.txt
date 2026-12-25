@@ -1,0 +1,15 @@
+== GEAHBN0.8-76-7-A-12
+PASS      one closed gear body                         spec         1  got          1           [S1 2019 US p.1475]
+PASS      toothed zone starts at x = 0                 spec         0  got     0.0000  +-1e-05  [S1 2019 US p.1475]
+PASS      B face width (shape A)                       spec         7  got     7.0000  +-1e-05  [S1 2019 US p.1475]
+PASS      teeth on the x = 0 face                      spec        76  got         76           [S1 2019 US p.1475]
+PASS      tooth thickness on the tip circle D          spec    0.6374  got     0.6374  +-0.005  [S1 2019 US p.1475] involute, no backlash
+GAP       a tooth is centered on the tapped hole (+Y)  spec not printed  got          -           [S1 2019 US p.1475] chosen; never checked
+PASS      tooth flanks on the x = 0 face               spec       152  got        152           [S1 2019 US p.1475]
+PASS      flank distance from the involute             spec         0  got     0.0001  +-0.015  [S1 2019 US p.1475] module 0.8, 20 degrees
+PASS      G root diameter                              spec      58.8  got    58.8000  +-0.0001 [S1 2019 US p.1475]
+PASS      D tip diameter                               spec      62.4  got    62.4000  +-0.0001 [S1 2019 US p.1475]
+PASS      P bore                                       spec        12  got    12.0000  +-0.0001 [S1 2019 US p.1475]
+PASS      no tapped hole                               spec         0  got          0           [S1 2019 US p.1475]
+GAP       number of holes, counted on the page         spec         1  got          -           [S1 p.1474] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+11/11 passed, 2 declared gaps (GAP rows: shown, not counted)

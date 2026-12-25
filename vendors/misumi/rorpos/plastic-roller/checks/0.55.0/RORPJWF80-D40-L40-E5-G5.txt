@@ -1,0 +1,38 @@
+== RORPJWF80-D40-L40-E5-G5
+PASS      closed bodies (roller and two bearings)               spec         3  got          3           [S1 2019 US p.1152]
+PASS      roller: first end face at x = 0                       spec         0  got     0.0000  +-0.002  [S1 2019 US p.1152]
+PASS      roller: whole length to the other end face            spec        50  got    50.0000  +-0.002  [S1 2019 US p.1152] L, or E + L + G
+PASS      roller: walls inside (dh and D1)                      spec         2  got          2           [S1 2019 US p.1152]
+PASS      roller: dh between the bearings                       spec        28  got    28.0000  +-0.002  [S1 2019 US p.1152]
+PASS      roller: D1 seats of the bearings                      spec        32  got    32.0000  +-0.002  [S1 2019 US p.1152]
+PASS      roller: D1 opens in the end face at x = 0             spec       yes  got        yes           [S1 2019 US p.1152]
+PASS      roller: seat B deep, to x = 9                         spec       yes  got        yes           [S1 2019 US p.1152]
+PASS      roller: D1 opens in the end face at x = 50            spec       yes  got        yes           [S1 2019 US p.1152]
+PASS      roller: seat B deep, to x = 41                        spec       yes  got        yes           [S1 2019 US p.1152]
+PASS      walls outside (D and F)                               spec         2  got          2           [S1 2019 US p.1152]
+PASS      D between the flanges                                 spec        40  got    40.0000  +-0.002  [S1 2019 US p.1152]
+PASS      F across the flanges                                  spec        80  got    80.0000  +-0.002  [S1 2019 US p.1152]
+PASS      E, the flange at x = 0: F at the end face             spec       yes  got        yes           [S1 2019 US p.1152]
+PASS      E, the flange at x = 0: down to D at x = 5            spec       yes  got        yes           [S1 2019 US p.1152]
+PASS      G, the flange at the far end: F at the end face       spec       yes  got        yes           [S1 2019 US p.1152]
+PASS      G, the flange at the far end: down to D at x = 45     spec       yes  got        yes           [S1 2019 US p.1152]
+PASS      L between the flanges                                 spec        40  got    40.0000  +-0.002  [S1 2019 US p.1152]
+PASS      bearing at x = 0: one wall inside, one outside        spec         2  got          2           [S1 2019 US p.1152]
+PASS      bearing at x = 0: d bore                              spec        15  got    15.0000  +-0.002  [S1 2019 US p.1152]
+PASS      bearing at x = 0: D1 in the roller                    spec        32  got    32.0000  +-0.002  [S1 2019 US p.1152]
+PASS      bearing at x = 0: starts at                           spec         0  got     0.0000  +-0.002  [S1 2019 US p.1152]
+PASS      bearing at x = 0: ends at                             spec         9  got     9.0000  +-0.002  [S1 2019 US p.1152]
+PASS      bearing at x = 0: sharp edges at x = 0                spec       yes  got        yes           [S1 2019 US p.1152] as drawn
+PASS      bearing at x = 0: sharp edges at x = 9                spec       yes  got        yes           [S1 2019 US p.1152] as drawn
+PASS      bearing at the far end: one wall inside, one outside  spec         2  got          2           [S1 2019 US p.1152]
+PASS      bearing at the far end: d bore                        spec        15  got    15.0000  +-0.002  [S1 2019 US p.1152]
+PASS      bearing at the far end: D1 in the roller              spec        32  got    32.0000  +-0.002  [S1 2019 US p.1152]
+PASS      bearing at the far end: starts at                     spec        41  got    41.0000  +-0.002  [S1 2019 US p.1152]
+PASS      bearing at the far end: ends at                       spec        50  got    50.0000  +-0.002  [S1 2019 US p.1152]
+PASS      bearing at the far end: sharp edges at x = 41         spec       yes  got        yes           [S1 2019 US p.1152] as drawn
+PASS      bearing at the far end: sharp edges at x = 50         spec       yes  got        yes           [S1 2019 US p.1152] as drawn
+PASS      threads                                               spec         0  got          0           [S1 2019 US p.1152]
+GAP       rings, balls and shields of the bearings              spec         -  got          -           [S1 2019 US p.1152] drawn as one plain ring; never checked
+GAP       tolerances                                            spec         -  got          -           [S1 2019 US p.1152] none printed; never checked
+GAP       number of holes, counted on the page                  spec         3  got          -           [S1 p.1152] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+33/33 passed, 3 declared gaps (GAP rows: shown, not counted)

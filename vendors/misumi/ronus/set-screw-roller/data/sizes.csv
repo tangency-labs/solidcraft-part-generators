@@ -1,0 +1,12 @@
+key,group,D,bores,lengths,linings,collar,tap,source,page,status
+fixed-20,fixed,20,8,15|20|25|30|40|50,3,8,M3,S1,1154,published
+fixed-25,fixed,25,8|10|12,15|20|25|30|40|50,3,8,M3,S1,1154,published
+fixed-30,fixed,30,8|10|12|15,15|20|25|30|40|50,3,8,M3,S1,1154,published
+fixed-35,fixed,35,10|12|15,20|25|30|40|50,3,8,M4,S1,1154,published
+fixed-40,fixed,40,10|12|15,20|25|30|40|50,3,8,M4,S1,1154,published
+fixed-50,fixed,50,12|15,25|30|40|50|100,3,10,M5,S1,1154,published
+thick-40,thick,40,10|12|15,30|40|50,5,10,M5,S1,1154,published
+thick-50,thick,50,10|12|15,30|40|50|60|70|80|90|100,5|10,10,M5,S1,1154,published
+thick-60,thick,60,12|15|20,30|40|50|60|70|80|90|100,5|10,10,M5,S1,1154,published
+thick-80,thick,80,15|20|25,30|40|50|60|70|80|90|100,5|10,12,M6,S1,1154,published
+thick-100,thick,100,20|25|30,30|40|50|60|70|80|90|100,5|10,12,M6,S1,1154,published

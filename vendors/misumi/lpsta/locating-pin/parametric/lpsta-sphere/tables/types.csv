@@ -1,0 +1,13 @@
+key,form,letter,material,surface,hardness
+LPSQA,standard,D,O1 tool steel equivalent,none printed,60 to 63 HRC min.
+GLPSQA,standard,D,O1 tool steel equivalent,chrome plating,50 to 55 HRC min.; plating 750 HV min.
+BLPSQA,standard,D,O1 tool steel equivalent,none printed,none printed
+SLPSQA,standard,D,304 stainless steel equivalent,none printed,none printed
+HLPSQA,standard,D,304 stainless steel equivalent,chrome plating,plating 750 HV min.
+CLPSQA,standard,D,440C or 420 stainless steel,none printed,50 to 55 HRC min.
+LPSQTA,tapped,T,O1 tool steel equivalent,none printed,60 to 63 HRC min.
+GLPSQTA,tapped,T,O1 tool steel equivalent,chrome plating,50 to 55 HRC min.; plating 750 HV min.
+BLPSQTA,tapped,T,O1 tool steel equivalent,none printed,none printed
+SLPSQTA,tapped,T,304 stainless steel equivalent,none printed,none printed
+HLPSQTA,tapped,T,304 stainless steel equivalent,chrome plating,plating 750 HV min.
+CLPSQTA,tapped,T,440C or 420 stainless steel,none printed,50 to 55 HRC min.

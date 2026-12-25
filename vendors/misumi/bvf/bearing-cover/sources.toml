@@ -1,0 +1,62 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed.
+
+[meta]
+clean_room = "Public 2019 US catalog page only (text, tables and drawings); no MISUMI CAD, no other region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "ed2d905a94c36caace0bf85b9d9e69737a021ea2fb5e5f1226623b072be647cb"
+catalogue = "MISUMI FA catalog 2019 US: Bearing Cover Plates"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1058.pdf"
+pages = "1058 (left page of the PDF) and 1059 (right page)"
+
+[[dimension]]
+id = 1
+item = "BVFCC and BVFPC types: D with its h7 tolerance, D2, dh, T, P.C.D., d2, d3, d4, t2, S1, S2, St, d5, d6, gasket, seal number and screws by No."
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1058 size table"
+status = "published"
+note = "data/cover.csv"
+
+[[dimension]]
+id = 2
+item = "p.1059 types: H, P.C.D., W, T, d, d1, D and S by V, with the applicable bearings and screws"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1059 size table"
+status = "published"
+note = "data/plate.csv"
+
+[[dimension]]
+id = 3
+item = "Sizes printed in the drawings: 2, 3, 1, 0.8, gasket 1; C0.5, V +0.1/+0.3, FC corner R0.5"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1058 and 1059 drawings"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 4
+item = "Range of the alteration FC: 3 <= FC <= T-1 in 1 mm steps"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1059 Alterations"
+status = "published"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 5
+item = "Types, flange shape, materials and surfaces"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1058 and 1059, the type tables"
+status = "published"
+note = "data/types.csv; round_type is the round flange type of the same material, for the MXC refusal"

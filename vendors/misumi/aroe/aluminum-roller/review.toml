@@ -1,0 +1,39 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "8a80f57781e00ba33702c31c3cff8e89444c2b5a"
+sources_hash = "sha256:10ca20c5a09604fb39d56ee0db54f6ec1e9a35ac0fb6d374c5a1efa751f4ec5f"
+method = "Page 1156 (file _001) rendered at 5 times and read before the generator was opened; the ranges and limits written down by the reader and about 500000 combinations of D, L, d, B and P tried against the code reader in Python by script; the recipe read command by command. Not checked: nothing was built or measured in this read, and the Rhai reader was compared by eye only."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1156: the table prints D 30, 40, 50, 60. The left dimension on the outside of the drawing carries a small d; the end view and the limit d at most D - 5 leave only the outside diameter D for it. Named in not_guaranteed."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1156: L 50-300, d 19-55, B 4-15, P 15-53, each in 1 mm steps, one range for all four D."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1156: d at most D - 5 and P at most d - 2, printed in brackets below the ranges."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1156: d H7 ends at the hidden lines of the short seats, one at the left and one at the right end; both B run from an end face to the floor of the seat; P ends at the hidden lines between the seats. Both ends are the same. No bearing and no bushing is drawn, and none is modeled."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1156: example AROE30-100-24-B6-P22; the order is L, d, B, P."
+
+[[holes]]
+codes = 'AROE.+'
+holes = 1
+source = "S1"
+page = "1156"
+note = "one stepped bore on the axis: seat d, bore P, seat d"

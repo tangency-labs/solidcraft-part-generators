@@ -1,0 +1,62 @@
+[[rows]]
+designs = ["rsm-ball"]
+data = "ball.csv"
+key = "{key}"
+[rows.values]
+thread_d = 'M'
+ball_d = 'd1'
+ball_s = 'S'
+socket_af = 'B'
+socket_depth = 'l'
+
+[[rows]]
+designs = ["rsm-flat-face"]
+data = "flat.csv"
+key = "{key}"
+[rows.values]
+thread_d = 'M'
+face_d = 'd2'
+face_s = 'S'
+socket_af = 'B'
+socket_depth = 'l'
+
+[[rows]]
+designs = ["rsm-long-lock"]
+match = '(?P<size>\d+)-(?P<long>\d+)'
+data = "long-lock.csv"
+key = "{key}"
+[rows.join.drawn]
+data = "scaled.csv"
+key = "{key}"
+find = "sr-M{size}"
+[rows.values]
+length = 'L'
+thread_d = 'M'
+thread_l = 'l'
+socket_af = 'B'
+socket_depth = 'l2'
+head_d = 'd'
+head_sr = 'SR'
+head_f = 'F'
+neck_d = 'drawn.neck_d'
+head_l = 'drawn.head_l'
+
+[[rows]]
+designs = ["rsm-long-lock-flat"]
+match = '(?P<size>\d+)-(?P<long>\d+)'
+data = "long-lock-flat.csv"
+key = "{key}"
+[rows.join.drawn]
+data = "scaled.csv"
+key = "{key}"
+find = "flat-M{size}"
+[rows.values]
+length = 'L'
+thread_d = 'M'
+thread_l = 'l'
+socket_af = 'B'
+socket_depth = 'l2'
+head_d = 'd1'
+head_h = 'h'
+neck_d = 'drawn.neck_d'
+neck_l = 'drawn.neck_l'

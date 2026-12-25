@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "sgdt-guide"
+name = "MISUMI steel chain guides (SGDT)"
+license = "CC0-1.0"
+model = "sgdt-guide.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SGDT"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.1534"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.1534"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"
+
+[rows."60"]
+source = "S1"
+page = "2019 US p.1534"
+status = "needs_review"
+note = "Printed row; the tap drill is the usual one"

@@ -1,0 +1,23 @@
+== CJPDC20-22.00-MH
+PASS      one closed body                                              spec         1  got          1           [S1 2019 US p.1586]
+PASS      from X                                                       spec         0  got     0.0000  +-0.005  [S1 2019 US p.1586]
+PASS      to X                                                         spec        62  got    62.0000  +-0.005  [S1 2019 US p.1586]
+PASS      from Y                                                       spec       -11  got   -11.0000  +-0.005  [S1 2019 US p.1586]
+PASS      to Y                                                         spec        11  got    11.0000  +-0.005  [S1 2019 US p.1586]
+PASS      from Z                                                       spec       -11  got   -11.0000  +-0.005  [S1 2019 US p.1586]
+PASS      to Z                                                         spec        11  got    11.0000  +-0.005  [S1 2019 US p.1586]
+PASS      chamfer C on the shank end                                   spec       yes  got        yes           [S1 2019 US p.1586]
+PASS      shank D meets the shoulder at L                              spec       yes  got        yes           [S1 2019 US p.1586]
+PASS      shoulder at L, on P                                          spec       yes  got        yes           [S1 2019 US p.1586]
+PASS      chamfer C on the head end                                    spec       yes  got        yes           [S1 2019 US p.1586]
+PASS      tapped hole ends at its depth from the head end              spec       yes  got        yes           [S1 2019 US p.1586]
+GAP       bore of the tapped hole (tap drill)                          spec not printed  got     5.0000           [S1 2019 US p.1586] appearance, approximate; never checked
+PASS      volume of the nominal shape                                  spec 2.074e+04  got 20743.1509  +-0.416863 [S1 2019 US p.1586] derived from the code's sizes; mm3
+GAP       center holes, identification groove, relief at the shoulder  spec not printed  got          -           [S1 2019 US p.1586] no size on the page: not drawn, never checked
+PASS      threads                                                      spec         1  got          1           [S1 2019 US p.1586]
+PASS      thread size                                                  spec        M6  got         M6           [S1 2019 US p.1586]
+PASS      thread on the pin axis                                       spec       yes  got        yes           [S1 2019 US p.1586]
+PASS      thread opens in the head end                                 spec        62  got    62.0000  +-0.01   [S1 2019 US p.1586]
+PASS      thread ends at its depth from there                          spec        53  got    53.0000  +-0.01   [S1 2019 US p.1586]
+PASS      number of holes, counted on the page                         spec         1  got          1           [S1 p.1586-1587] the page shows 2, 1 of them not modeled: the blind tapped hole in the head end and the conical center hole in the shank end, drawn without a size; not modeled: the center hole
+19/19 passed, 2 declared gaps (GAP rows: shown, not counted)

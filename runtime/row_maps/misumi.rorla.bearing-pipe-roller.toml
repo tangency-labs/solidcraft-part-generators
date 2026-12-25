@@ -1,0 +1,71 @@
+# pipe_d, seat_d, seat_l and bore_d are the printed D, D1, B and d; inner_d is d1 in the material of the pipe. Rows U and V have a lining, whose T comes from the code.
+[[rows]]
+designs = ["rorla-pipe-roller"]
+match = 'A-(?P<size_pair>\d+-\d+A?)'
+data = "sizes.csv"
+key = "{key}"
+find = "{size_pair}"
+codes = ["RORLA{D}-{d}-L{item(lengths, 0)}"]
+[rows.values]
+pipe_d = 'D'
+inner_d = 'aluminum'
+seat_d = 'D1'
+seat_l = 'B'
+bore_d = 'bore'
+"suppress:Lining*" = 'True'
+[[rows]]
+designs = ["rorla-pipe-roller"]
+match = 'M-(?P<size_pair>\d+-\d+A?)'
+data = "sizes.csv"
+key = "{key}"
+find = "{size_pair}"
+codes = ["RORLM{D}-{d}-L{item(lengths, 0)}"]
+[rows.values]
+pipe_d = 'D'
+inner_d = 'steel'
+seat_d = 'D1'
+seat_l = 'B'
+bore_d = 'bore'
+"suppress:Lining*" = 'True'
+[[rows]]
+designs = ["rorla-pipe-roller"]
+match = 'S-(?P<size_pair>\d+-\d+A?)'
+data = "sizes.csv"
+key = "{key}"
+find = "{size_pair}"
+codes = ["RORLS{D}-{d}-L{item(lengths, 0)}"]
+[rows.values]
+pipe_d = 'D'
+inner_d = 'stainless'
+seat_d = 'D1'
+seat_l = 'B'
+bore_d = 'bore'
+"suppress:Lining*" = 'True'
+[[rows]]
+designs = ["rorla-pipe-roller"]
+match = 'U-(?P<size_pair>\d+-\d+A?)'
+data = "sizes.csv"
+key = "{key}"
+find = "{size_pair}"
+codes = ["RORLAU{D}-T3-{d}-L{item(lengths, 0)}"]
+[rows.values]
+pipe_d = 'D'
+inner_d = 'aluminum'
+seat_d = 'D1'
+seat_l = 'B'
+bore_d = 'bore'
+"suppress:Lining*" = 'False'
+[[rows]]
+designs = ["rorla-pipe-roller"]
+match = 'V-(?P<size_pair>\d+-\d+A?)'
+data = "sizes.csv"
+key = "{key}"
+find = "{size_pair}"
+codes = ["RORLSU{D}-T3-{d}-L{item(lengths, 0)}"]
+[rows.values]
+pipe_d = 'D'
+inner_d = 'stainless'
+seat_d = 'D1'
+seat_l = 'B'
+bore_d = 'bore'
+"suppress:Lining*" = 'False'

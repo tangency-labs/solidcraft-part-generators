@@ -1,0 +1,92 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; approximate = appearance, not printed by MISUMI.
+
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no page image in the repository. No corrected edition (_001, _002, _003) of the page is published."
+
+[[source]]
+id = "S1"
+sha256 = "0e2f9c79ffbef3277f9dbc560fb8004975327e3f3cffbccc9b88dfbe4db820cc"
+catalogue = "MISUMI FA catalog 2019 US: Cantilever Shafts (Flanged), Retaining Ring / Bolt Mount"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0934.pdf"
+pages = "934 (left page of the PDF) and 935 (right page)"
+
+[[dimension]]
+id = 1
+item = "D, d with its limits, m, n, V, H, T, m1, d1, d2, h, P.C.D., W, A, and the Y and F ranges by No."
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "934 upper table"
+status = "published"
+note = "data/round.csv and data/compact.csv; merged cells read by their borders. pitch is the P.C.D. of the round flange and A of the compact one."
+
+[[dimension]]
+id = 2
+item = "D tolerance g6 by D"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "934 upper tolerance table"
+status = "published"
+note = "D_upper, D_lower."
+
+[[dimension]]
+id = 3
+item = "Types: flange, material, surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "934 upper type table"
+status = "published"
+note = "data/types.csv."
+
+[[dimension]]
+id = 4
+item = "Types not offered in a size"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "934 upper table"
+status = "published"
+note = "A dash for SFXFA at No. 35, 40 and 50, and for every compact type at 6A, 8A and 10A."
+
+[[dimension]]
+id = 5
+item = "Lengths: T the flange, Y from its mount face to the shoulder, F from the shoulder to the near wall of the groove, m the groove width, n from the near wall of the groove to the end face"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "934 upper drawings"
+status = "published"
+note = "Y is printed from the mount face, so it holds the flange and the boss V."
+
+[[dimension]]
+id = 6
+item = "Mounting holes: tapped m1 over bore d2, counterbore d1 with depth h"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "934 upper drawings"
+status = "published"
+note = "The counterbore is a full circle in the views from the shaft side; the note says the holes are tapped and counterbored."
+
+[[dimension]]
+id = 7
+item = "APC: added pilot by D, 5 long, C0.5"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "935 alteration table"
+status = "published"
+note = "data/apc.csv, data/rules.csv. On the mount face."
+
+[[dimension]]
+id = 8
+item = "Alterations YKC, APC and SET"
+value = ""
+source = ["S1"]
+source_text = "printed tables and drawings"
+page = "935 alteration table"
+status = "published"
+note = "YKC is a tolerance only. SET is refused."

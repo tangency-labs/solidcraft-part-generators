@@ -1,0 +1,39 @@
+id = "misumi.sgdt.steel-chain-guide"
+name = "MISUMI steel chain guides (SGDT)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SGDT50Z-300"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Steel chain guide", "Chain guide bar", "SGDT"]
+keywords = ["chain guide", "steel", "conveyor chain", "hard chrome", "guide bar", "tapped", "counterbored", "No.40", "No.50", "No.60"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "steel-chain-guide"
+generator  = "sgdt-guide"
+pattern    = '^(?P<type>SGDT)(?P<rest>[456]0(?:N|ST|HT|Z)-(?:300|500|1000))$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["SGDT50ST-500", "SGDT60Z-1000"]
+negative_examples = ["SGDT50-500", "SGDT50ST", "GDT50-450"]
+
+[inputs]
+part_type = { choices = ["SGDT"] }
+chain_no = { choices = ["40", "50", "60"] }
+machining = { choices = ["N", "ST", "HT", "Z"] }
+length = { choices = ["300", "500", "1000"] }
+
+[guarantee]
+not_guaranteed = [
+  "The tap drill diameters (M4 3.3, M5 4.2, M6 5.0 mm) are the usual ones for the coarse thread; the page does not print them. The drill point past the thread is drawn without a size and left out: the hole ends flat at the thread depth.",
+  "The holes in the back (HT) are drawn in the middle of A, without a number.",
+  "No tolerances are printed; every size is drawn at its nominal value. The material (1045 carbon steel) and the hard chrome plating are stated and never checked."
+]

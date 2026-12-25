@@ -1,0 +1,47 @@
+format = "solidcraft-generator/2"
+id = "rorpos-double-flanged"
+name = "MISUMI RORPOWF plastic rollers with bearings, double flanged"
+license = "CC0-1.0"
+model = "rorpos-double-flanged.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["RORPOWF", "RORPHWF", "RORPEWF", "RORPJWF", "RORMCWF"] }
+size = { type = "int", min = 1, max = 9999 }
+barrel = { type = "int", min = 1, max = 9999 }
+length_mm = { type = "int", min = 1, max = 9999 }
+near = { type = "int", min = 1, max = 9999 }
+far = { type = "int", min = 1, max = 9999 }
+bare_d = { type = "int", min = 1, max = 9999 }
+bare_l = { type = "int", min = 1, max = 9999 }
+bare_e = { type = "int", min = 1, max = 9999 }
+bare_g = { type = "int", min = 1, max = 9999 }
+
+[[template]]
+pattern = '{part_type}{size}\-D{barrel}\-L{length_mm}\-E{near}\-G{far}'
+
+[[template]]    # the letters are missing: refused, with the code it stands for
+pattern = '{part_type}{size}\-{bare_d}\-{bare_l}\-{bare_e}\-{bare_g}'
+
+[rows."F-40"]
+source = "S1"
+page = "2019 US p.1152"
+status = "needs_review"
+note = "Printed F, D1, d, B and dh of the No.; D, L, E and G come from the code"
+
+[rows."F-50"]
+source = "S1"
+page = "2019 US p.1152"
+status = "needs_review"
+note = "Printed F, D1, d, B and dh of the No.; D, L, E and G come from the code"
+
+[rows."F-60"]
+source = "S1"
+page = "2019 US p.1152"
+status = "needs_review"
+note = "Printed F, D1, d, B and dh of the No.; D, L, E and G come from the code"
+
+[rows."F-80"]
+source = "S1"
+page = "2019 US p.1152"
+status = "needs_review"
+note = "Printed F, D1, d, B and dh of the No.; D, L, E and G come from the code"

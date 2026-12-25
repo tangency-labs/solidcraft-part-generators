@@ -35,7 +35,7 @@ fn refuse_cover(number, size) {
     text += table("cover", size, "KC").to_string() + " for d " + size + "), not its length or its openings";
     refuse("invalid", text);
 }
-fn describe(code) {
+fn summary(code) {
     let desc = "MISUMI " + code + " universal joint, 2019 US catalog p.1130, drawn straight (0 degrees).";
     desc += " Yokes and cross pins are appearance only. Set screws are not modeled, their tapped holes are.";
     desc += " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
@@ -58,7 +58,7 @@ fn answer(typ, size) {
         params["length"] = parse_float(cell("sizes", size, "L"));
     }
     let props = #{ part_number: code, material: "SCM415 alloy steel (carburized)", screw_thread: table("sizes", size, "M"),
-        description: describe(code) };
+        description: summary(code) };
     #{ configuration: code, parameters: params, properties: props }
 }
 fn resolve(fields) {

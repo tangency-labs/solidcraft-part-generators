@@ -1,0 +1,80 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "077a0a7a6440edbd1f853a264e70514cb80b3d10"
+sources_hash = "sha256:46ad2163d6ca68d82f6ae93ab55d6388a67ce869c93308d48432c886fdbb842f"
+method = "p.1534 rendered large and read before the generator was opened; every table cell compared with data/ by eye; hole places recomputed for the three lengths; each letter followed through the code reader and the recipe to the face it drives, with the side each hole opens to. Not checked: the part was not built, no tool or check was run, the code reader was read, not executed."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1534: A is the thickness across the end view, H the height from the back to the top; 6/13, 9/16, 12/22."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1534: d1 4.5/5.5/6.5 goes through, d2 8/9.5/11 is Z1 4.5/5.5/6.5 deep from the side the front view shows. The recipe opens it toward -Y, the side of the front view."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1534: M 4/5/6, depth M x 1.5 for ST and HT; the note on A = 6 belongs to the side tapped hole. The recipe drills through when the depth reaches A, which is only No.40. HT opens in the back, ST in the same side as Z."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1534 Mounting Holes: 300 2 100 100; 500 3 150 100; 1000 5 200 150. X from the end face to the first axis, Y between axes. 300, 500 and 1000 all leave X at the far end."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1534: 15 is measured along the guide, 30 degrees from the top; drawn at both ends of the top in all four views."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1534: H/2 runs from the back to the axis in the ST and Z end views."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1534: N, ST, HT, Z for every number and length, 36 codes."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1534: SGDT50ST-500."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "1534: no tap drill is printed; 3.3, 4.2 and 5 are marked approximate and named under not_guaranteed, as is the drill point the page draws without a size."
+
+[[holes]]
+codes = 'SGDT[456]0N-\d+'
+holes = 0
+source = "S1"
+page = "1534"
+note = "N: no hole machining"
+
+[[holes]]
+codes = 'SGDT[456]0(ST|HT|Z)-300'
+holes = 2
+source = "S1"
+page = "1534"
+note = "Mounting Holes table: 2 holes for L 300; tapped in the side (ST), tapped in the back (HT) or counterbored through the side (Z)"
+
+[[holes]]
+codes = 'SGDT[456]0(ST|HT|Z)-500'
+holes = 3
+source = "S1"
+page = "1534"
+note = "Mounting Holes table: 3 holes for L 500; tapped in the side (ST), tapped in the back (HT) or counterbored through the side (Z)"
+
+[[holes]]
+codes = 'SGDT[456]0(ST|HT|Z)-1000'
+holes = 5
+source = "S1"
+page = "1534"
+note = "Mounting Holes table: 5 holes for L 1000; tapped in the side (ST), tapped in the back (HT) or counterbored through the side (Z)"

@@ -1,0 +1,126 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = computed from printed values or scaled from the drawing; approximate = appearance.
+
+[meta]
+clean_room = "Public MISUMI catalog pages only; no CAD, logos or photos, nothing compared against MISUMI CAD, and no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "b2510cafaaff81864182a83b9e88836c23c3c65aa28a03648590faba0ca9635f"
+catalogue = "MISUMI FA catalog 2019 US: Sensor Brackets, Sensor Flags and Proximity Sensor Flags"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2166.pdf"
+pages = "2166 (left page of the PDF: brackets and flag rods) and 2167 (right page: disc flags)"
+
+[[source]]
+id = "S2409"
+sha256 = "653561e484038e580b6dbf9c1f20c389cdb6140b028f7c168618dcb086c1c69b"
+catalogue = "MISUMI FA 2019 US hexagon socket set screws: M x P coarse pitch, M2 to M12"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2408_001.pdf"
+pages = "2409"
+
+[[source]]
+id = "S2431"
+sha256 = "feeb89413f48f2c2f50127218654d6cf58d35e1a8f33513b20c8a4bb6692bfb5"
+catalogue = "MISUMI FA 2019 US: M16 coarse pitch"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2430.pdf"
+pages = "2431"
+
+[[dimension]]
+id = 1
+item = "SBRK: threads M8 x 1.0 and M12 x 1.0; foot 48 wide and 5 high, block 32 wide, 25 high, thread axis 14 above the underside, depth 8, two holes 4.5 at a pitch of 40"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing labels"
+page = "2166 proximity sensor bracket"
+status = "published"
+note = "data/brackets.csv, data/drawing.csv sbrk_*"
+
+[[dimension]]
+id = 2
+item = "DSB: threads M10, M12, M16; height 75, thread axis at 60, width 50, sides straight up to 10, plate 6, depth 35, two holes 9 at a pitch of 30 and 10 from the free end of the foot, inside bend R3"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing labels"
+page = "2166 sensor flag bracket"
+status = "published"
+note = "data/brackets.csv, data/drawing.csv dsb_*"
+
+[[dimension]]
+id = 3
+item = "DSB: round top 15, outside bend 9, thickness of the foot 6"
+value = ""
+source = ["S1"]
+source_text = "derivation"
+page = "2166 sensor flag bracket"
+status = "derived"
+note = "75 - 60, the top being drawn as an arc about the thread axis; 3 + 6; the foot is drawn as thick as the upright."
+
+[[dimension]]
+id = 4
+item = "Flag rods: M, L range in 5 mm steps, D and W by type and M; S from 0 to L - 10 in 1 mm steps on DGMS"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2166 sensor flag rods"
+status = "published"
+note = "data/rods.csv. W is 12 on DGSF16 and 14 on DGMS16, as printed. The K types have the same sizes with black oxide."
+
+[[dimension]]
+id = 5
+item = "DGSF: 45 of thread beyond L; wrench flats 10 long, ending 5 before the thread. DGMS: wrench flats 10 long, S from one end"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2166 sensor flag rods"
+status = "labelled"
+note = "data/rods.csv tail, data/drawing.csv rod_flat and dgsf_flat_gap"
+
+[[dimension]]
+id = 6
+item = "DSS, DMG and DMGFS: D with d or M; width 14; two M8 set screw holes; 2-C1 outside, 2-C1 on the bore of DSS; flange 1.5 and step 3 of DMGFS with the set screw axis 7 from the end of the body"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing labels"
+page = "2167"
+status = "published"
+note = "data/discs.csv, data/drawing.csv. No C is printed for DMGFS."
+
+[[dimension]]
+id = 9
+item = "Limits of the bore d, +0.1 to +0.2"
+value = ""
+source = ["S1"]
+source_text = "printed tolerance"
+page = "2167"
+status = "published"
+note = "data/drawing.csv bore_low and bore_high; drawn at the middle"
+
+[[dimension]]
+id = 10
+item = "Tap drills of M8, M10, M12"
+value = ""
+source = ["S2409"]
+source_text = "printed table"
+page = "2409 M x P (Coarse) table"
+status = "derived"
+note = "data/threads.csv; nominal minus pitch, rounded to the usual drill. The fine threads of SBRK use the pitch printed on p.2166."
+
+[[dimension]]
+id = 11
+item = "Tap drill of M16"
+value = ""
+source = ["S2431"]
+source_text = "printed table"
+page = "2431"
+status = "derived"
+note = "data/threads.csv; nominal minus pitch 2"
+
+[[dimension]]
+id = 12
+item = "Place of the set screws in the width of the discs without a printed size, place of the foot holes of SBRK in its depth, end chamfers of the rods"
+value = ""
+source = []
+source_text = "drawing"
+page = "not printed as dimensions"
+status = "approximate"
+note = "Screws and foot holes are drawn in the middle. The chamfers of the rods are not modeled."

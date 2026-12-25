@@ -1,0 +1,12 @@
+key,length,material,hardness,surface
+CDG,selectable,1045 carbon steel or equivalent,-,black oxide
+CDGH,selectable,1045 carbon steel or equivalent,40 to 45 HRC min.,black oxide
+SCDG,selectable,304 stainless steel equivalent,-,none
+CCG,configurable,1045 carbon steel or equivalent,-,black oxide
+CCGH,configurable,1045 carbon steel or equivalent,40 to 45 HRC min.,black oxide
+PCCG,configurable,1045 carbon steel or equivalent,-,electroless nickel plating
+PCCGH,configurable,1045 carbon steel or equivalent,40 to 45 HRC min.,electroless nickel plating
+GCCG,configurable,1045 carbon steel or equivalent,of the plating 750 HV min.,hard chrome plating
+SCCG,configurable,304 stainless steel equivalent,-,none
+SCCGH,configurable,440C stainless steel equivalent,45 to 50 HRC min.,none
+GSCCGH,configurable,440C stainless steel equivalent,"45 to 50 HRC min., of the plating 750 HV min.",hard chrome plating

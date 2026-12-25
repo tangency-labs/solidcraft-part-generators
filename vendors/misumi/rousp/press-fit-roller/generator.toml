@@ -1,0 +1,53 @@
+id = "misumi.rousp.press-fit-roller"
+name = "MISUMI press-fit straight rollers (ROUSP, ROUAP, ROMAP, ROSAP)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "ROUSP50-12-30-MC"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Press-fit roller", "Urethane roller", "Foam urethane roller", "Rubber sponge roller"]
+keywords = ["roller", "press-fit roller", "urethane roller", "foam roller", "sponge roller", "conveyor roller"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "rousp-press-fit-roller"
+generator  = "rousp-press-fit-roller"
+pattern    = '^(?P<type>ROUSP|ROUAP|ROMAP|ROSAP)(?P<size>\d{2})-(?P<bore>\d{1,2})-(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}" }
+examples          = ["ROUSP20-8-30", "ROSAP50-25-50"]
+negative_examples = ["ROUSP20-8", "ROUS20-8-30", "ROSA20-8-30"]
+
+[[declares.matches]]
+id         = "rousp-press-fit-roller-altered"
+generator  = "rousp-press-fit-roller"
+pattern    = '^(?P<type>ROUSP|ROUAP|ROMAP|ROSAP)(?P<size>\d{2})-(?P<bore>\d{1,2})-(?P<length>\d{2,3})-(?P<alt>MC|UDC)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}", alt = "{alt}" }
+examples          = ["ROUSP20-8-30-UDC", "ROMAP50-12-50-MC"]
+negative_examples = ["ROUSP20-8-30", "ROUSP20-8-30-XX", "ROUS20-8-30-UDC"]
+
+[inputs]
+part_type = { choices = ["ROUSP", "ROUAP", "ROMAP", "ROSAP"] }
+length_mm = { min = 15, max = 50 }
+alt = { choices = ["MC", "UDC"] }
+
+[guarantee]
+not_guaranteed = [
+  "MC is refused for ROSAP, because p.1155 draws the holes through a urethane cover only.",
+  "D, d and L are drawn at their nominal values. The printed tolerances (D +-0.2, d H7, L +-0.3) are stated in the part properties or in the README and are not geometry.",
+  "A roller longer than 4 x d is drawn with the relief of diameter d + 1 between the two H7 lengths of 2 x d. The catalog says that there may be no relief in some cases and does not say which, so a real roller may have a plain bore.",
+  "Tap drill diameters are not printed. The usual drill for the coarse thread is drawn (M3 2.5, M4 3.3, M5 4.2); it is never checked.",
+  "Edges are drawn sharp, as on the page: no chamfer is printed.",
+  "The lining is a body of its own with the printed thickness. Hardness, color, material, surface treatment and roughness are stated as printed or left out and are never checked. No weight is printed, so there is no mass check.",
+  "The press fit is not drawn: the core and the cover share the diameter D - 6. The catalog prints no interference and warns that the cover may slip on the core under an unbalanced load.",
+  "The place of the MC holes at L/2 follows the drawing of p.1155, which shows them at mid-length but prints no dimension; p.1143 prints L/2 for the same alteration on the baked rollers."
+]

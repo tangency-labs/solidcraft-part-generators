@@ -47,6 +47,28 @@ EXPECTED_CLASHES = {
     **{("misumi.smkb.spacer-washer", code, "vendors/misumi/wfspring/round-wire-spring/parametric/wfspring-coil"):
        "WL is a spring type and a text field also takes letters, so the template reads this washer code; its reader refuses every size that starts with a letter."
        for code in ("WLHM4", "WLHM6", "WLHM10", "WLHS4", "WLHS5", "WLHS8", "WLHS12", "WLM3", "WLM5", "WLM8", "WLM12", "WLS4", "WLS5", "WLS6", "WLS10")},
+    **{("misumi.cdg.pivot-pin", code, "vendors/misumi/sccn/set-screw-collar/parametric/set-screw-collar"):
+       "SCC is a set screw collar type and a text field also takes letters, so the template reads the rest of this "
+       "pivot pin code as a size; its reader always refuses such a code."
+       for code in ("SCCG3-8.7-NC3", "SCCGH4-5", "SCCG6-100-NC1.9", "SCCGH6-13.7-NC4", "SCCG12-15", "SCCGH12-200-NC2.7", "SCCG14-28.7-NC5",
+                    "SCCGH15-25", "SCCG17-200-NC2.7", "SCCGH17-33.7-NC5", "SCCG22-30", "SCCGH22-200-NC2.9")},
+    **{("misumi.gmsb.shoulder-screw", code, "vendors/misumi/rsm/clamping-screw/parametric/rsm-flat-face"):
+       "FSM is a clamping screw type and a text field also takes letters, so the template reads the rest of this "
+       "shoulder screw code as a size; its reader always refuses such a code."
+       for code in ("FSMSB4.5-40-6", "FSMSBG5.5-10-4", "FSMSBH6.5-30.5-14", "FSMSB10-60-12", "FSMSBG6-25.5-11", "FSMSBH6-25.5-11",
+                    "FSMSBH10-60-12")},
+    **{("misumi.sfmrps.tension-shaft", code, "vendors/misumi/sfr/rotary-shaft/parametric/flat-shaft"):
+       "SFMR is a straight shaft type and the field for a code without a hyphen also takes letters, so the template "
+       "reads this tension shaft code; its reader always refuses such a code."
+       for code in ("NSFMRPS6-100-F15", "SFMRPS6-15-F15", "PSFMRPS6-486-F7", "PSFMRPS8-300-F9", "SSFMRPS8-100-F20", "NSFMRPS10-15-F20",
+                    "SFMRPS10-782-F9", "NSFMRPS12-300-F10", "SFMRPS12-100-F20", "PSFMRPS12-15-F20", "SSFMRPS12-882-F9",
+                    "PSFMRPS15-300-F11", "SSFMRPS15-100-F25", "NSFMRPS20-20-F30", "SFMRPS20-976-F12", "NSFMRPS25-300-F13",
+                    "SFMRPS25-100-F30", "PSFMRPS25-20-F30", "SSFMRPS25-976-F12", "PSFMRPS30-300-F15", "SSFMRPS30-100-F35",
+                    "NSFMRPS35-70-F45", "SFMRPS35-648-F16", "NSFMRPL6-300-F8-T3", "SFMRPL6-100-F15-T8", "SSFMRPL8-300-F9-T9",
+                    "PSFMRPL10-782-F9-T9", "NSFMRPL15-980-F10-T6", "SFMRPL20-20-F30-T8", "PSFMRPL20-976-F12-T12",
+                    "SFMRPL25-300-F13-T13", "PSFMRPL25-100-F30-T8", "SSFMRPL25-20-F30-T15", "NSFMRPL30-972-F14-T14",
+                    "SSFMRPL30-300-F15-T10", "NSFMRPL35-100-F45-T23", "SFMRPS20-250-F30", "SFMRPL12-300-F15-T7",
+                    "SFMRPL8-100-F8-T10")},
 }
 
 

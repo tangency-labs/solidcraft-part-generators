@@ -1,0 +1,41 @@
+== RORLSH50-T10-12-L300
+PASS      closed bodies (pipe, two bearings, and the lining when there is one)  spec         4  got          4           [S1 2019 US p.1158-1159]
+PASS      pipe: first end face at x = 0                                         spec         0  got     0.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      pipe: L to the other end face                                         spec       300  got   300.0000  +-0.002  [S1 2019 US p.1158-1159] printed 0/-0.2 mm
+PASS      pipe: walls (d1, D1 and D)                                            spec         3  got          3           [S1 2019 US p.1158-1159]
+PASS      pipe: d1 inside of the pipe                                           spec        22  got    22.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      pipe: D1 seats of the bearings                                        spec        28  got    28.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      pipe: D outside of the pipe                                           spec        50  got    50.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      pipe: D1 opens in the end face at x = 0                               spec       yes  got        yes           [S1 2019 US p.1158-1159]
+PASS      pipe: seat B deep, to x = 8                                           spec       yes  got        yes           [S1 2019 US p.1158-1159]
+PASS      pipe: D1 opens in the end face at x = 300                             spec       yes  got        yes           [S1 2019 US p.1158-1159]
+PASS      pipe: seat B deep, to x = 292                                         spec       yes  got        yes           [S1 2019 US p.1158-1159]
+PASS      bearing at x = 0: one wall inside, one outside                        spec         2  got          2           [S1 2019 US p.1158-1159]
+PASS      bearing at x = 0: d bore                                              spec        12  got    12.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at x = 0: D1 in the pipe                                      spec        28  got    28.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at x = 0: starts at                                           spec         0  got     0.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at x = 0: ends at                                             spec         8  got     8.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at x = 0: sharp edges at x = 0                                spec       yes  got        yes           [S1 2019 US p.1158-1159] as drawn
+PASS      bearing at x = 0: sharp edges at x = 8                                spec       yes  got        yes           [S1 2019 US p.1158-1159] as drawn
+PASS      bearing at the far end: one wall inside, one outside                  spec         2  got          2           [S1 2019 US p.1158-1159]
+PASS      bearing at the far end: d bore                                        spec        12  got    12.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at the far end: D1 in the pipe                                spec        28  got    28.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at the far end: starts at                                     spec       292  got   292.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at the far end: ends at                                       spec       300  got   300.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at the far end: sharp edges at x = 292                        spec       yes  got        yes           [S1 2019 US p.1158-1159] as drawn
+PASS      bearing at the far end: sharp edges at x = 300                        spec       yes  got        yes           [S1 2019 US p.1158-1159] as drawn
+PASS      lining: one wall inside, one outside                                  spec         2  got          2           [S1 2019 US p.1158-1159]
+PASS      lining: inside on D                                                   spec        50  got    50.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      lining: outside D + 2T                                                spec        70  got    70.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      lining: starts at                                                     spec         0  got     0.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      lining: ends at                                                       spec       300  got   300.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      lining: sharp edges at x = 0                                          spec       yes  got        yes           [S1 2019 US p.1158-1159] as drawn
+PASS      lining: sharp edges at x = 300                                        spec       yes  got        yes           [S1 2019 US p.1158-1159] as drawn
+PASS      threads                                                               spec         0  got          0           [S1 2019 US p.1158-1159]
+GAP       roundness of d1                                                       spec         -  got          -           [S1 2019 US p.1158-1159] the page: the inside of the pipe is distorted to some extent; never checked
+GAP       tolerance of D                                                        spec         -  got          -           [S1 2019 US p.1158-1159] not printed; never checked
+GAP       rings, balls and shields of the bearings                              spec         -  got          -           [S1 2019 US p.1158-1159] drawn as one plain ring; never checked
+GAP       relief at the end faces                                               spec         -  got          -           [S1 2019 US p.1158-1159] no size printed, not drawn; never checked
+GAP       surface roughness 6.3                                                 spec         -  got          -           [S1 2019 US p.1158-1159] not geometry; never checked
+GAP       number of holes, counted on the page                                  spec         4  got          -           [S1 p.1158] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+33/33 passed, 6 declared gaps (GAP rows: shown, not counted)

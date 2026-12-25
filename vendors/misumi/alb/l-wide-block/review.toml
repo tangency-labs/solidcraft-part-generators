@@ -1,0 +1,78 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "0add1fe893691639ab5cc461dd09644ea955ad79"
+sources_hash = "sha256:46ed6a7317c17f7dbf7066c825b8986b8c8e7d68d1297f727fb731f7cc3fa558"
+method = "Pages 1892, 1893 and 1894 were rendered large; every printed size was written down with the feature its extension lines end at, and the holes were counted, before the generator was opened. The 26 metric specifications were typed from the pages and compared with data/specs.csv by script; the sizes, the code reader and the recipe were read line by line against the list, for a 25 and a 20 series block of each of the three pages. Left and right were compared in words and with the pictures of the pages. The PDFs read are the files named in sources.toml (same sha256). Not checked: nothing was built, measured or previewed, no tool of the repository except the hash and hole-count rules was run, and no person has reviewed it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1892 to 1894: all 26 metric specifications agree in form, series, hole of each leg, dowel hole of each leg and material. On 1892 the 20 series has 8H6 in the upright leg and 8F7 in the base, and data/ has them that way round. No other number is accepted."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1892: 100 to 103; 1893: 115 and 116; 1894: 110 to 113, all with 3/8-16 threads and 5/16 inch dowel holes +0.0005/+0.0010. They are printed as offered; the generator refuses them and not_guaranteed says so."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Side views: from the hole line of a leg 32.50 (25 series) or 35.00 (20 series) to the outer face, 13.00 or 15.00 to the inner face of the other leg, 12.50 or 10.00 to the free end; the same in both legs. So the legs are 19.5 or 20.0 thick, 45.0 over all. The recipe's section has these faces."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1892: 9.00 and 39.0. 1893 (standard): 24.0 on the side of the additional screw hole, 39.0 on the other. 1894 (opposite): 9.0 and 54.0. Front view, seen from the free end of the base with the upright leg behind it: standard reads screw, dowel, screw, dowel from left to right, opposite reads dowel, screw, dowel, screw. Top view with the upright leg at the left: the additional screw hole is at the bottom for standard and at the top for opposite. Both views and both pictures say the same. In the recipe positive Y is right in the front view; -15 for standard and 45 for opposite are on the right sides."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "30.000 to the second dowel hole on 1892 and 1893; 1894 prints this one as 30.0, so the finer tolerance is not on that page (data/drawing.csv line 2 cites 30.000 for all three). 45.0 both ways over all; 1.5 x 45 degrees at the outer lower corner, below the upright leg."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "8F7 +0.013/+0.028, 8H6 0/+0.009, 6H6 0/+0.008; middles 8.0205, 8.0045 and 6.004 in the recipe rows."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "M10 x 1.5, M8 x 1.25, diameter 11 and diameter 9 agree. 1892: base always tapped, upright leg tapped or through; 1893: base through, upright leg tapped; 1894: base tapped or through, upright leg tapped. The pages print the word through only for N and NA. Dowel and tapped holes have no printed depth: 1894 draws the tapped holes of the upright leg with hidden lines from face to face, the others have a center line only. The recipe cuts them all through, which is the plain reading, but not_guaranteed does not name it."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "The pages print no tap drill; 8.5 and 6.8 are named as not printed in not_guaranteed."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "R 0.50 (Max) at the inner corner; drawn sharp and named."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "A-36 steel with black oxide, 304 stainless steel with a dash for the coating."
+
+[[holes]]
+codes = "ALB(10[0-3]|57[0-3])M"
+holes = 6
+source = "S1"
+page = "1892"
+note = "two dowel holes with one screw hole between them, in each leg; no blind depth is printed, all are taken as through"
+
+[[holes]]
+codes = "ALB(11[56]|41[56]|53[12])M"
+holes = 8
+source = "S1"
+page = "1893"
+note = "two dowel holes and two screw holes in each leg; no blind depth is printed, all are taken as through"
+
+[[holes]]
+codes = "ALB(11[0-3]|41[0-3]|52[1-4])M"
+holes = 8
+source = "S2"
+page = "1894"
+note = "two dowel holes and two screw holes in each leg; no blind depth is printed, all are taken as through"

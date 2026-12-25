@@ -1,0 +1,20 @@
+== AROE40-131-27-B9-P24
+PASS      one closed body                                         spec         1  got          1           [S1 2019 US p.1156]
+PASS      first end face at x = 0                                 spec         0  got     0.0000  +-0.002  [S1 2019 US p.1156]
+PASS      L to the other end face                                 spec       131  got   131.0000  +-0.002  [S1 2019 US p.1156]
+PASS      D/2 on the +Y side                                      spec        20  got    20.0000  +-0.002  [S1 2019 US p.1156]
+PASS      D/2 on the -Y side                                      spec        20  got    20.0000  +-0.002  [S1 2019 US p.1156]
+PASS      D/2 on the +Z side                                      spec        20  got    20.0000  +-0.002  [S1 2019 US p.1156]
+PASS      D/2 on the -Z side                                      spec        20  got    20.0000  +-0.002  [S1 2019 US p.1156]
+PASS      coaxial walls (P, d and D)                              spec         3  got          3           [S1 2019 US p.1156]
+PASS      D outside diameter                                      spec        40  got    40.0000  +-0.002  [S1 2019 US p.1156] the drawing labels it d, the table D
+PASS      d seat                                                  spec        27  got    27.0000  +-0.002  [S1 2019 US p.1156] printed H7; drawn at the nominal diameter
+PASS      P bore between the seats                                spec        24  got    24.0000  +-0.002  [S1 2019 US p.1156]
+PASS      D and d reach the end face at x = 0 with sharp edges    spec       yes  got        yes           [S1 2019 US p.1156] as drawn
+PASS      B: the seat at x = 0 ends at x = 9, on P                spec       yes  got        yes           [S1 2019 US p.1156]
+PASS      D and d reach the end face at x = 131 with sharp edges  spec       yes  got        yes           [S1 2019 US p.1156] as drawn
+PASS      B: the seat at x = 131 ends at x = 122, on P            spec       yes  got        yes           [S1 2019 US p.1156]
+PASS      threads                                                 spec         0  got          0           [S1 2019 US p.1156]
+GAP       tolerances of D, L, B and P                             spec not printed  got          -           [S1 2019 US p.1156] the page prints H7 for d only; never checked
+PASS      number of holes, counted on the page                    spec         1  got          1           [S1 p.1156] one stepped bore on the axis: seat d, bore P, seat d
+17/17 passed, 1 declared gap (GAP rows: shown, not counted)

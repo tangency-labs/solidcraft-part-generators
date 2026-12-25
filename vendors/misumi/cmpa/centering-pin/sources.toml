@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "1774ad865f7267eaddbcc7e54fdf7aeea1d7bcef58eb44a2c35b0d9402b87aec"
+catalogue = "MISUMI FA catalog 2019 US: Plate Centering Pins (corrected edition _003)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1634_003.pdf"
+pages = "1634 (left page of the PDF); _003 is the newest edition of this file on the server (_004 does not exist)"
+
+[[dimension]]
+id = 1
+item = "The three size classes: ranges of D, P, L and B in 0.1 mm steps, and C"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1634 size table"
+status = "published"
+note = "data/classes.csv"
+
+[[dimension]]
+id = 2
+item = "Limits D<=P-1, L<=Dx5, B<=Px5"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1634, notes under the size table"
+status = "published"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 3
+item = "Which feature each letter ends at: L shank end to the underside of the head, B underside to outer face, D shank, P head, C the shank end and the outer edge of the head"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1634 drawing, side and end view"
+status = "labelled"
+note = "The shank is on the left, the head on the right; the edge of the head at its underside has no chamfer"
+
+[[dimension]]
+id = 4
+item = "NTP: thread by D, depth Mx3 from the outer face of the head, D 6.0 or more"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1634 Part Number Alterations"
+status = "published"
+note = "data/taps.csv, data/drawing.csv"
+
+[[dimension]]
+id = 5
+item = "Tap drill under the NTP thread"
+value = ""
+source = ["S1"]
+source_text = "not printed, a choice"
+page = "1634 Part Number Alterations"
+status = "approximate"
+note = "data/tap-drills.csv; usual drill for the coarse thread, appearance only"
+
+[[dimension]]
+id = 6
+item = "Types, materials and surface treatments"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1634 type table"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 7
+item = "Part number form <type>-D<D>-P<P>-L<L>-B<B>(-NTP)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1634 Part Number Example and Alterations"
+status = "published"
+note = "CMPA-D5.0-P7.0-L9.0-B1.5 and CMPA-D6.0-P7.0-L9.0-B1.5-NTP"

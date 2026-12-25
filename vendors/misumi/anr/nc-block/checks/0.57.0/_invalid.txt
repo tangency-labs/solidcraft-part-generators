@@ -1,0 +1,8 @@
+ANR-0130	ANR-0130: specification 0130 is not printed (2019 US catalog pp.1927-1930); did you mean ANR-130?
+ANR-138	ANR-138: specification 138 is not printed (2019 US catalog pp.1927-1930)
+ANR-234	ANR-234: specification 234 is not printed (2019 US catalog pp.1927-1930)
+ANR-300	ANR-300: specification 300 is not printed (2019 US catalog pp.1927-1930)
+ANR-324	ANR-324: specification 324 is not printed (2019 US catalog pp.1927-1930)
+ANR-080	ANR-080: specification 080 is not printed (2019 US catalog pp.1927-1930)
+ANR-14O	`ANR-14O` is not a MISUMI ANR NC block ordering code
+ANR-140M	`ANR-140M` is not a MISUMI ANR NC block ordering code

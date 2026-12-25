@@ -1,0 +1,22 @@
+== GEABS0.8-32-7-B-8
+PASS      one closed gear body                          spec         1  got          1           [S1 2019 US p.1474]
+PASS      toothed zone starts at x = 0                  spec         0  got     0.0000  +-1e-05  [S1 2019 US p.1474]
+PASS      L overall length                              spec        14  got    14.0000  +-1e-05  [S1 2019 US p.1474]
+PASS      teeth on the x = 0 face                       spec        32  got         32           [S1 2019 US p.1474]
+PASS      tooth thickness on the tip circle D           spec    0.5945  got     0.5945  +-0.005  [S1 2019 US p.1474] involute, no backlash
+GAP       a tooth is centered on the tapped hole (+Y)   spec not printed  got          -           [S1 2019 US p.1474] chosen; never checked
+PASS      tooth flanks on the x = 0 face                spec        64  got         64           [S1 2019 US p.1474]
+PASS      flank distance from the involute              spec         0  got     0.0006  +-0.015  [S1 2019 US p.1474] module 0.8, 20 degrees
+PASS      G root diameter                               spec      23.6  got    23.6000  +-0.0001 [S1 2019 US p.1474]
+PASS      D tip diameter                                spec      27.2  got    27.2000  +-0.0001 [S1 2019 US p.1474]
+PASS      P bore                                        spec         8  got     8.0000  +-0.0001 [S1 2019 US p.1474]
+PASS      B: the teeth end, the hub (l1) goes on to +X  spec         7  got     7.0000  +-1e-05  [S1 2019 US p.1474]
+PASS      H hub diameter at x = L                       spec      12.5  got    12.5000  +-0.0001 [S1 2019 US p.1474] hub on the +X side
+PASS      l2 tapped hole axis from the hub end (+X)     spec       yes  got        yes           [S1 2019 US p.1474] x = 10
+GAP       bore of the tapped hole (tap drill)           spec not printed  got          -           [S1 2019 US p.1474] appearance, approximate; never checked
+PASS      one tapped hole                               spec         1  got          1           [S1 2019 US p.1474]
+PASS      M3 thread                                     spec       yes  got        yes           [S1 2019 US p.1474]
+PASS      thread ends at the hub surface (+Y)           spec      6.25  got     6.2500  +-0.5    [S1 2019 US p.1474]
+PASS      thread starts at the bore                     spec         4  got     4.0000  +-0.5    [S1 2019 US p.1474]
+PASS      number of holes, counted on the page          spec         2  got          2           [S1 p.1474] the shaft bore and one tapped hole through one wall of the hub (shapes B and K)
+18/18 passed, 2 declared gaps (GAP rows: shown, not counted)

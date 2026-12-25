@@ -1,0 +1,18 @@
+{"commands": [
+{"command": "parameters.add", "params": {"name": "part_type", "expression": "SFST", "unit": "text", "comment": "Ordering type"}},
+{"command": "parameters.add", "params": {"name": "order_code", "expression": "D2.0-L10.0", "unit": "text", "comment": "The rest of the ordering code, as the catalog writes it"}},
+{"command": "parameters.add", "params": {"name": "pin_d", "expression": "2", "unit": "mm", "comment": "Printed D; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "length", "expression": "10", "unit": "mm", "comment": "Printed L, back end to the end of the tip"}},
+{"command": "parameters.add", "params": {"name": "cham", "expression": "0.1", "unit": "mm", "comment": "Printed chamfer on the back end, 0.3 with CC"}},
+{"command": "parameters.add", "params": {"name": "tip_e", "expression": "0.1", "unit": "mm", "comment": "Printed E of the tapered tip, or the printed C0.1 of the flat one"}},
+{"command": "parameters.add", "params": {"name": "tip_d", "expression": "1.8", "unit": "mm", "comment": "Diameter of the end face of the tip"}},
+{"command": "component.create", "params": {"name": "Locating pin"}},
+{"command": "sketch.create", "params": {"plane": "XY", "name": "PinProfile"}},
+{"command": "sketch.line", "params": {"points": [[0, 0], [0, "pin_d/2-cham"], ["cham", "pin_d/2"], ["length-tip_e", "pin_d/2"], ["length", "tip_d/2"], ["length", 0]], "closed": true}},
+{"command": "sketch.finish", "params": {}},
+{"command": "solid.revolve", "params": {"sketch": "PinProfile", "axis": "X", "angle": "360 deg", "operation": "new", "name": "PinRevolve", "body_name": "Main"}},
+{"command": "config.configure", "params": {"params": ["cham"], "features": []}},
+{"command": "config.row", "params": {"name": "C0.1", "values": {"param:cham": "0.1"}}},
+{"command": "config.row", "params": {"name": "C0.3", "values": {"param:cham": "0.3"}}},
+{"command": "config.activate", "params": {"row": "C0.1"}}
+]}

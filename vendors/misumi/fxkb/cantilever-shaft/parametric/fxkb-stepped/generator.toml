@@ -1,0 +1,108 @@
+format = "solidcraft-generator/2"
+id = "fxkb-stepped"
+name = "MISUMI cantilever shaft for tension, with tapped end, stepped hexagonal collar"
+license = "CC0-1.0"
+model = "fxkb-stepped.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["FXLB", "PFXLB", "SFXLB", "FXNLB", "PFXNLB", "SFXNLB"] }
+rest = { type = "text", min = 1, max = 48, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.936"
+status = "needs_review"
+note = "Printed hexagon, shaft, pilot and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.936"
+status = "needs_review"
+note = "Printed hexagon, shaft, pilot and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.936"
+status = "needs_review"
+note = "Printed hexagon, shaft, pilot and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.936"
+status = "needs_review"
+note = "Printed hexagon, shaft, pilot and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."13"]
+source = "S1"
+page = "2019 US p.936"
+status = "needs_review"
+note = "Printed hexagon, shaft, pilot and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.936"
+status = "needs_review"
+note = "Printed hexagon, shaft, pilot and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.936"
+status = "needs_review"
+note = "Printed hexagon, shaft, pilot and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."18"]
+source = "S1"
+page = "2019 US p.936"
+status = "needs_review"
+note = "Printed hexagon, shaft, pilot and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.936"
+status = "needs_review"
+note = "Printed hexagon, shaft, pilot and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."20A"]
+source = "S1"
+page = "2019 US p.936"
+status = "needs_review"
+note = "Printed hexagon, shaft, pilot and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."22"]
+source = "S1"
+page = "2019 US p.936"
+status = "needs_review"
+note = "Printed hexagon, shaft, pilot and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."22A"]
+source = "S1"
+page = "2019 US p.936"
+status = "needs_review"
+note = "Printed hexagon, shaft, pilot and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.936"
+status = "needs_review"
+note = "Printed hexagon, shaft, pilot and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."25A"]
+source = "S1"
+page = "2019 US p.936"
+status = "needs_review"
+note = "Printed hexagon, shaft, pilot and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.936"
+status = "needs_review"
+note = "Printed hexagon, shaft, pilot and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."30A"]
+source = "S1"
+page = "2019 US p.936"
+status = "needs_review"
+note = "Printed hexagon, shaft, pilot and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"

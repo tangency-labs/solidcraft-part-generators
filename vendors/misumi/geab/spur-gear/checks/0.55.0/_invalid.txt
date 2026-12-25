@@ -1,0 +1,24 @@
+GEABN0.8-11-7-K-5	GEABN0.8-11-7-K-5: 11 teeth is not in the dimension table (2019 US catalog p.1474 and p.1475); offered: 12-30, 32-36, 38-40, 42, 44-46, 48-52, 54-58, 60, 62-66, 68-70, 72, 75-78, 80, 81, 84, 85, 88, 90-92, 95, 96, 98-100, 120
+GEABN0.8-31-5-B-6	GEABN0.8-31-5-B-6: 31 teeth is not in the dimension table (2019 US catalog p.1474 and p.1475); offered: 12-30, 32-36, 38-40, 42, 44-46, 48-52, 54-58, 60, 62-66, 68-70, 72, 75-78, 80, 81, 84, 85, 88, 90-92, 95, 96, 98-100, 120
+GEABN0.8-12-5-K-5	GEABN0.8-12-5-K-5: the face width B is 7 mm with 12 teeth (2019 US catalog p.1474)
+GEABN0.8-33-7-B-6	GEABN0.8-33-7-B-6: the face width B is 5 mm with 33 teeth (2019 US catalog p.1474)
+GEAHBN0.8-51-5-B-10	GEAHBN0.8-51-5-B-10: the face width B is 7 mm with 51 teeth (2019 US catalog p.1475)
+GEABN0.8-20-10-B-5	GEABN0.8-20-10-B-5: the face width B is 5 or 7 mm with 20 teeth (2019 US catalog p.1474)
+GEABN0.8-51-7-B-10	GEABN0.8-51-7-B-10: the place l2 of the tapped hole is not printed for 51 teeth (2019 US catalog p.1475), so the tapped types are not modeled there; GEAHBN without the tapped hole is
+GEAB0.8-70-7-B-12	GEAB0.8-70-7-B-12: the place l2 of the tapped hole is not printed for 70 teeth (2019 US catalog p.1475), so the tapped types are not modeled there; GEAHBN without the tapped hole is
+GEAB0.8-13-7-K-5	GEAB0.8-13-7-K-5: the page prints a dash for brass with 13 teeth (2019 US catalog p.1474), so GEAB is not offered; GEABN in carbon steel is
+GEAHB0.8-60-7-A-10	GEAHB0.8-60-7-A-10: the page prints a dash for brass with 60 teeth (2019 US catalog p.1475), so GEAHB is not offered; GEAHBN in carbon steel is
+GEABN0.8-20-5-A-5	GEABN0.8-20-5-A-5: shaft bores with set screws are not available for shape A (2019 US catalog p.1474); write -B-
+GEABN0.8-15-7-A-5	GEABN0.8-15-7-A-5: shaft bores with set screws are not available for shape A (2019 US catalog p.1474); write -K-
+GEAHBN0.8-15-7-B-5	GEAHBN0.8-15-7-B-5: shape B is not selectable with 15 teeth (2019 US catalog p.1474); selectable: K
+GEAHBN0.8-20-5-K-5	GEAHBN0.8-20-5-K-5: shape K is not selectable with 20 teeth (2019 US catalog p.1474); selectable: A, B
+GEAHBN0.8-60-7-10	GEAHBN0.8-60-7-10: no gear shape is written, and the page prints a default for 12 to 50 teeth only (2019 US catalog p.1475); write -A- or -B-
+GEABN0.8-12-7-K-6	GEABN0.8-12-7-K-6: bore 6 mm is not offered with 12 teeth; printed (2019 US catalog p.1474): 4 to 5 mm in 1 mm steps
+GEABN0.8-12-7-K-6.35	GEABN0.8-12-7-K-6.35: bore 6.35 mm is not offered with 12 teeth; printed (2019 US catalog p.1474): 4 to 5 mm in 1 mm steps
+GEABN0.8-20-5-B-7	GEABN0.8-20-5-B-7: bore 7 mm is not offered with 20 teeth; printed (2019 US catalog p.1474): 4 to 6 mm in 1 mm steps, and 6.35
+GEABN0.8-40-5-B-10	GEABN0.8-40-5-B-10: bore 10 mm is not offered with 40 teeth; printed (2019 US catalog p.1474): 6 to 9 mm in 1 mm steps, and 6.35
+GEAHBN0.8-51-7-A-6.35	GEAHBN0.8-51-7-A-6.35: bore 6.35 mm is not offered with 51 teeth; printed (2019 US catalog p.1475): 10 to 18 mm in 1 mm steps
+GEAHBN0.8-30-7-A-5.5	GEAHBN0.8-30-7-A-5.5: bore 5.5 mm is not offered with 30 teeth; printed (2019 US catalog p.1474): 5 to 8 mm in 1 mm steps, and 6.35
+GEAB0.8-30-7-B-6-KC120	GEAB0.8-30-7-B-6-KC120: alterations are not modeled; write GEAB0.8-30-7-B-6
+GEAHB0.8-40-5-A-8-QTC16-M4	GEAHB0.8-40-5-A-8-QTC16-M4: alterations are not modeled; write GEAHB0.8-40-5-A-8
+GEABN0.8-020-5-B-5	`GEABN0.8-020-5-B-5` is not a MISUMI GEAHB and GEAB spur gears module 0.8 ordering code

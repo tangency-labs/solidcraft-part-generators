@@ -1,0 +1,24 @@
+FXFA7-20-F30	FXFA7: No. 7 is not listed for FXFA (2019 US catalog pp.934-935)
+FXFA12A-20-F30	FXFA12A: no No. 12A is listed for FXFA (2019 US catalog pp.934-935); did you mean FXFA12?
+SFXFA40-30-F40	SFXFA40: the page shows a dash: SFXFA is not offered as No. 40; FXFA and PFXFA are (2019 US catalog pp.934-935)
+SFXFA35-30-F40	SFXFA35: the page shows a dash: SFXFA is not offered as No. 35; FXFA and PFXFA are (2019 US catalog pp.934-935)
+SFXFA50-30-F40	SFXFA50: the page shows a dash: SFXFA is not offered as No. 50; FXFA and PFXFA are (2019 US catalog pp.934-935)
+FXFA12-11-F30	FXFA12-11-F30: Y must be 12 to 60 for FXFA12 (2019 US catalog pp.934-935)
+FXFA12-61-F30	FXFA12-61-F30: Y must be 12 to 60 for FXFA12 (2019 US catalog pp.934-935)
+FXFA20-16-F30	FXFA20-16-F30: Y must be 17 to 75 for FXFA20 (2019 US catalog pp.934-935)
+FXFA40-19-F30	FXFA40-19-F30: Y must be 20 to 75 for FXFA40 (2019 US catalog pp.934-935)
+FXFA12-20-F9	FXFA12-20-F9: F must be 10 to 150 for FXFA12 (2019 US catalog pp.934-935)
+FXFA12-20-F151	FXFA12-20-F151: F must be 10 to 150 for FXFA12 (2019 US catalog pp.934-935)
+FXFA10-20-F101	FXFA10-20-F101: F must be 5 to 100 for FXFA10 (2019 US catalog pp.934-935)
+FXFA12-20.5-F30	FXFA12-20.5-F30: Y takes 1 mm steps (2019 US catalog pp.934-935)
+FXFA12-20-F030	FXFA12-20-F030: F is written without a leading zero (2019 US catalog pp.934-935)
+FXFA12-20	FXFA is ordered as FXFA<No.>-<Y>-F<F> (2019 US catalog pp.934-935)
+FXFA12	FXFA is ordered as FXFA<No.>-<Y>-F<F> (2019 US catalog pp.934-935)
+FXFA12-20F30	FXFA12-20F30: did you mean FXFA12-20-F30?
+FXFA12-20-F30-YKC-YKC	FXFA12-20-F30-YKC-YKC: duplicate YKC (2019 US catalog pp.934-935)
+FXFA12-20-F30-APC-APC	FXFA12-20-F30-APC-APC: duplicate APC (2019 US catalog pp.934-935)
+FXFA12-20-F30-WSC	FXFA12-20-F30-WSC: WSC is not an alteration of FXFA; the page lists YKC, APC and SET (2019 US catalog pp.934-935)
+FXEA6A-20-F30	FXEA6A: no No. 6A is listed for FXEA (2019 US catalog pp.934-935); did you mean FXEA6?
+FXEA10A-20-F30	FXEA10A: no No. 10A is listed for FXEA (2019 US catalog pp.934-935); did you mean FXEA10?
+FXFA12-20-F30-SET	FXFA12-20-F30-SET: SET adds a retaining ring, whose dimensions are not printed, so it is not modeled; order the shaft without -SET (2019 US catalog pp.934-935)
+FXFA12-20-F30-M6	FXFA12-20-F30-M6: M6 is not an alteration of FXFA; the page lists YKC, APC and SET (2019 US catalog pp.934-935)

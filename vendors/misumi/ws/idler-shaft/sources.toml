@@ -1,0 +1,59 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "e4e2372b3965b1093bfa3999e7dc79942bf7996dbdb4167071554bc2aeba62d7"
+catalogue = "MISUMI FA catalog 2019 US: Idlers / Idler Shafts, Resin Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1428.pdf"
+pages = "1429 (right page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "The six sizes: A, B, D, l1, M1 x pitch, l2, M2 x pitch, E, L"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1429, Idler Shafts table"
+status = "published"
+note = "data/sizes.csv. Merged cells, read by the painted cell lines. L = l2 + A + B + l1 holds in every row."
+
+[[dimension]]
+id = 2
+item = "Limits of D: -0.03 / -0.06"
+value = "-0.03; -0.06"
+source = ["S1"]
+source_text = "drawing label"
+page = "1429 drawing"
+status = "labelled"
+note = "data/drawing.csv. The limits leave out the nominal value, so D is drawn 0.045 mm smaller."
+
+[[dimension]]
+id = 3
+item = "Sides: from left to right the thread M2, the bearing seat D, the hexagon E and the thread M1"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1429 drawing"
+status = "labelled"
+note = "In the model the M2 end is x = 0 and the M1 end is toward +X."
+
+[[dimension]]
+id = 4
+item = "E is the width across flats; the hexagon stands on a corner"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1429 end view"
+status = "labelled"
+note = "In the model two flats look along Y and two corners along Z."
+
+[[dimension]]
+id = 5
+item = "Part number form WS<No.> (WS222S); 1045 carbon steel, black oxide; two nuts and two spring washers"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1429, Part Number Example and notes"
+status = "published"
+note = "Read by the checker in src/ and by generator.rhai."

@@ -1,0 +1,27 @@
+== BTGZ250-520-P500-H2-K6
+PASS      one closed body                                            spec         1  got          1           [S1 2019 US p.1446]
+PASS      start end at x = 0                                         spec         0  got     0.0000  +-0.001  [S1 2019 US p.1446]
+PASS      L far end                                                  spec       520  got   520.0000  +-0.001  [S1 2019 US p.1446]
+PASS      C/2 on the -Y side                                         spec     -17.5  got   -17.5000  +-0.001  [S1 2019 US p.1446]
+PASS      C/2 on the +Y side                                         spec      17.5  got    17.5000  +-0.001  [S1 2019 US p.1446]
+PASS      flat back at z = 0                                         spec         0  got    -0.0000  +-0.001  [S1 2019 US p.1446]
+PASS      D overall height                                           spec        12  got    12.0000  +-0.001  [S1 2019 US p.1446]
+PASS      one channel wall on the -Y side                            spec         1  got          1           [S1 2019 US p.1446]
+PASS      A/2 channel wall on the -Y side                            spec     -13.5  got   -13.5000  +-0.001  [S1 2019 US p.1446]
+PASS      middle of the wall height on the -Y side, between B and D  spec      10.5  got    10.5000  +-0.001  [S1 2019 US p.1446] the wall runs from the channel floor to the lip
+PASS      one channel wall on the +Y side                            spec         1  got          1           [S1 2019 US p.1446]
+PASS      A/2 channel wall on the +Y side                            spec      13.5  got    13.5000  +-0.001  [S1 2019 US p.1446]
+PASS      middle of the wall height on the +Y side, between B and D  spec      10.5  got    10.5000  +-0.001  [S1 2019 US p.1446] the wall runs from the channel floor to the lip
+PASS      lip faces on both sides at D                               spec [12.0, 12.0]  got [12.0, 12.0]           [S1 2019 US p.1446]
+PASS      one channel floor                                          spec         1  got          1           [S1 2019 US p.1446]
+PASS      B channel floor above the back                             spec         9  got     9.0000  +-0.001  [S1 2019 US p.1446]
+PASS      E depth of the channel below the lips                      spec         3  got     3.0000  +-0.001  [S1 2019 US p.1446]
+PASS      cylinders (two for each counterbored hole)                 spec         4  got          4           [S1 2019 US p.1446]
+PASS      hole 1: d from the back to the counterbore floor           spec [0.0, 2.0]  got [0.0, 2.0]           [S1 2019 US p.1446] x = F = 10
+PASS      hole 1: d1, h deep from the channel floor                  spec [2.0, 9.0]  got [2.0, 9.0]           [S1 2019 US p.1446] x = F = 10
+PASS      hole 2: d from the back to the counterbore floor           spec [0.0, 2.0]  got [0.0, 2.0]           [S1 2019 US p.1446] x = 510, F + 1 x P
+PASS      hole 2: d1, h deep from the channel floor                  spec [2.0, 9.0]  got [2.0, 9.0]           [S1 2019 US p.1446] x = 510, F + 1 x P
+PASS      F from the last hole to the far end                        spec        10  got    10.0000  +-0.001  [S1 2019 US p.1446]
+GAP       lead-in slope at both ends of the channel floor            spec not printed  got          -           [S1 2019 US p.1446] drawn without a size; left out; never checked
+PASS      number of holes, counted on the page                       spec         2  got          2           [S1 p.1446] 2 counterbored through holes in one row; the number is the ordered H
+24/24 passed, 1 declared gap (GAP rows: shown, not counted)

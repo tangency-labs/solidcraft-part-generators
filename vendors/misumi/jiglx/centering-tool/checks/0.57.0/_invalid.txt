@@ -1,0 +1,9 @@
+JIGLX15-20	JIGLX15-20: JIGLX15 is not listed (2019 US catalog pp.528-540); listed: 20, 26, 30, 45
+JIGLX20-36	JIGLX20-36: D 36 mm is not offered for JIGLX20 (2019 US catalog p.528); listed: 20, 30
+JIGLX26-25	JIGLX26-25: D 25 mm is not offered for JIGLX26 (2019 US catalog p.532); listed: 20, 30
+JIGLX30-38	JIGLX30-38: D 38 mm is not offered for JIGLX30 (2019 US catalog p.536); listed: 30, 38.1, 36
+JIGLX30-50	JIGLX30-50: D 50 mm is not offered for JIGLX30 (2019 US catalog p.536); listed: 30, 38.1, 36
+JIGLX45-38.1	JIGLX45-38.1: D 38.1 mm is not offered for JIGLX45 (2019 US catalog p.540); listed: 30, 50, 36
+JIGLX45	JIGLX45: the diameter D is missing (2019 US catalog p.540); listed for JIGLX45: 30, 50, 36
+JIGLX3036	JIGLX3036: did you mean JIGLX30-36?
+JIGLX30-30-1	`JIGLX30-30-1` is not a MISUMI JIGLX motor adapter centering tool ordering code

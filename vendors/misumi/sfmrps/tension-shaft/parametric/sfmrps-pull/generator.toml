@@ -1,0 +1,66 @@
+format = "solidcraft-generator/2"
+id = "sfmrps-pull"
+name = "MISUMI shaft for tension, pull type"
+license = "CC0-1.0"
+model = "sfmrps-pull.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["NSFMRPL", "SFMRPL", "PSFMRPL", "SSFMRPL"] }
+rest = { type = "text", min = 1, max = 48, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.896"
+status = "needs_review"
+note = "Printed diameter, flats and lengths; the tap drill is not printed"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.896"
+status = "needs_review"
+note = "Printed diameter, flats and lengths; the tap drill is not printed"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.896"
+status = "needs_review"
+note = "Printed diameter, flats and lengths; the tap drill is not printed"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.896"
+status = "needs_review"
+note = "Printed diameter, flats and lengths; the tap drill is not printed"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.896"
+status = "needs_review"
+note = "Printed diameter, flats and lengths; the tap drill is not printed"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.896"
+status = "needs_review"
+note = "Printed diameter, flats and lengths; the tap drill is not printed"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.896"
+status = "needs_review"
+note = "Printed diameter, flats and lengths; the tap drill is not printed"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.896"
+status = "needs_review"
+note = "Printed diameter, flats and lengths; the tap drill is not printed"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.896"
+status = "needs_review"
+note = "Printed diameter, flats and lengths; the tap drill is not printed"

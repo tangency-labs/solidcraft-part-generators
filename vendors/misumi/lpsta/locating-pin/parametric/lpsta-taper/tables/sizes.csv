@@ -1,0 +1,13 @@
+key,L_min,L_max,thread
+D1,30,100,none
+D2,30,200,none
+D3,30,200,none
+D4,30,250,none
+D5,40,300,none
+D6,50,400,none
+D8,50,400,none
+D10,50,400,none
+T5,100,300,"M2, 3 mm deep"
+T6,100,400,"M3, 5 mm deep"
+T8,150,400,"M5, 8 mm deep"
+T10,150,400,"M5, 8 mm deep"

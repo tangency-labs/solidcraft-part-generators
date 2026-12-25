@@ -1,0 +1,30 @@
+# One configuration row per specification number, against data/specs.csv and the series, selection and dowel tables.
+
+[[rows]]
+designs = ["ani-nc-block"]
+data = "specs.csv"
+key = "{spec}"
+codes = ["ANI-{spec}"]
+[rows.join.band]
+data = "series.csv"
+key = "{key}"
+find = "{series}"
+[rows.join.chosen]
+data = "selection.csv"
+key = "{key}"
+find = "{selection}"
+[rows.join.pin]
+data = "dowels.csv"
+key = "{key}"
+find = "{dowel}"
+[rows.values]
+height_a = "A"
+depth_b = "B"
+half_width = "band.half_width"
+sel_d = "chosen.diameter"
+dowel_d = "pin.nominal + mid(pin.lower, pin.upper)"
+"suppress:Selection2" = "holes != 4"
+"suppress:TapM10First" = "selection != 'M10'"
+"suppress:TapM10Second" = "selection != 'M10' or holes != 4"
+"suppress:TapM8First" = "selection != 'M8'"
+"suppress:TapM8Second" = "selection != 'M8' or holes != 4"

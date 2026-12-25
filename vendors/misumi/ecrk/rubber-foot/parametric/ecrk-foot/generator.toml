@@ -1,0 +1,96 @@
+format = "solidcraft-generator/2"
+id = "ecrk-foot"
+name = "MISUMI electroconductive rubber feet (ECRK, ECRKC)"
+license = "CC0-1.0"
+model = "ecrk-foot.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["ECRK", "ECRKC"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."ECRKC15"]
+source = "S1"
+page = "2019 US p.1537"
+status = "needs_review"
+note = "Printed row"
+
+[rows."ECRKC20"]
+source = "S1"
+page = "2019 US p.1537"
+status = "needs_review"
+note = "Printed row"
+
+[rows."ECRKC30"]
+source = "S1"
+page = "2019 US p.1537"
+status = "needs_review"
+note = "Printed row"
+
+[rows."ECRKC3225"]
+source = "S1"
+page = "2019 US p.1537"
+status = "needs_review"
+note = "Printed row"
+
+[rows."ECRKC3520"]
+source = "S1"
+page = "2019 US p.1537"
+status = "needs_review"
+note = "Printed row"
+
+[rows."ECRK10"]
+source = "S1"
+page = "2019 US p.1537"
+status = "needs_review"
+note = "Printed row"
+
+[rows."ECRK15"]
+source = "S1"
+page = "2019 US p.1537"
+status = "needs_review"
+note = "Printed row"
+
+[rows."ECRK16"]
+source = "S1"
+page = "2019 US p.1537"
+status = "needs_review"
+note = "Printed row"
+
+[rows."ECRK18"]
+source = "S1"
+page = "2019 US p.1537"
+status = "needs_review"
+note = "Printed row"
+
+[rows."ECRK20"]
+source = "S1"
+page = "2019 US p.1537"
+status = "needs_review"
+note = "Printed row"
+
+[rows."ECRK24"]
+source = "S1"
+page = "2019 US p.1537"
+status = "needs_review"
+note = "Printed row"
+
+[rows."ECRK26"]
+source = "S1"
+page = "2019 US p.1537"
+status = "needs_review"
+note = "Printed row"
+
+[rows."ECRK30"]
+source = "S1"
+page = "2019 US p.1537"
+status = "needs_review"
+note = "Printed row"
+
+[rows."ECRK3225"]
+source = "S1"
+page = "2019 US p.1537"
+status = "needs_review"
+note = "Printed row"

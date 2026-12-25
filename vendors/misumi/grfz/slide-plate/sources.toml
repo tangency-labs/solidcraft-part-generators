@@ -1,0 +1,99 @@
+[meta]
+clean_room = "Public 2019 US catalog spread only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "fc2488a3defb52979917e4b1f01b697fdbf34c98905a85bdbe12df2304a6c761"
+catalogue = "MISUMI FA catalog 2019 US: Oil-Free Slide Plates, Configurable Multi-Layer Resin"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0736.pdf"
+pages = "736 (left page of the PDF) and 737 (right page); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "A 40-500, B 40-80 (T 1) or 40-100 (T 2.5), in 1 mm steps; A >= B"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "736 tables Standard and With Machined Hole, and the note below the drawings"
+status = "published"
+note = "data/thick.csv"
+
+[[dimension]]
+id = 2
+item = "X and Y ranges of 2H, 4H, 6H and their rules"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "736 table With Machined Hole and the two notes below it"
+status = "published"
+note = "data/types.csv. The rules leave 2.5 mm between the edge of a hole and the edge of the plate, and 5 mm between two holes; data/drawing.csv, wall."
+
+[[dimension]]
+id = 3
+item = "d, d1, h of each screw size"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "736 Hole Machining Details"
+status = "published"
+note = "data/holes.csv. (7.5 - 3.5) / 2 = 2, a 90 degree countersink. The table prints P for size 3 and T 2.5 only."
+
+[[dimension]]
+id = 4
+item = "T -0.03/-0.13"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "736 side view"
+status = "labelled"
+note = "data/drawing.csv; both limits leave out the nominal value, so the middle is drawn."
+
+[[dimension]]
+id = 5
+item = "Y of 2H from the lower edge to the hole axes; Y of 4H and 6H from row to row"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "736 front views"
+status = "labelled"
+note = ""
+
+[[dimension]]
+id = 6
+item = "Countersinks in the face the front view shows"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "736 front views"
+status = "labelled"
+note = "Both circles are solid."
+
+[[dimension]]
+id = 7
+item = "Holes centered in A and rows centered in B"
+value = ""
+source = ["S1"]
+source_text = "drawing, no number"
+page = "736 front views"
+status = "measured"
+note = "Declared as gaps in the check."
+
+[[dimension]]
+id = 8
+item = "Part number form GRFZ-<A>-<B>-<T> and GRFZ<n>H-<A>-<B>-<T>-X<X>-Y<Y>-<screw>"
+value = ""
+source = ["S1"]
+source_text = "printed example"
+page = "736 Part Number Example"
+status = "published"
+note = "Examples GRFZ-150-50-1 and GRFZ2H-100-50-1-X80-Y25-N5."
+
+[[dimension]]
+id = 9
+item = "Material"
+value = ""
+source = ["S1"]
+source_text = "printed text"
+page = "736"
+status = "published"
+note = "data/types.csv"

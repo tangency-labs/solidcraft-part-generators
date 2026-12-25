@@ -1,0 +1,22 @@
+== DSB10
+PASS      one closed body                                              spec         1  got          1           [S1 2019 US p.2166]
+PASS      depth 35, low X side                                         spec         0  got     0.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      depth 35, high X side                                        spec        35  got    35.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      width 50, low Y side                                         spec       -25  got   -25.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      width 50, high Y side                                        spec        25  got    25.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      height 75, low Z side                                        spec         0  got    -0.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      height 75, high Z side                                       spec        75  got    75.0000  +-0.0001 [S1 2019 US p.2166]
+PASS      free end of the foot at x = 0, the upright at the other end  spec       yes  got        yes           [S1 2019 US p.2166] the upright is 6 thick
+GAP       thickness of the foot                                        spec         6  got     6.0000           [S1 2019 US p.2166] DECLARED GAP: drawn as thick as the upright; never checked
+PASS      sides straight up to 10, then tapering                       spec       yes  got        yes           [S1 2019 US p.2166]
+PASS      two foot holes                                               spec         2  got          2           [S1 2019 US p.2166]
+PASS      foot hole 9, 10 from the free end, pitch 30, -Y              spec       yes  got        yes           [S1 2019 US p.2166]
+PASS      foot hole 9, 10 from the free end, pitch 30, +Y              spec       yes  got        yes           [S1 2019 US p.2166]
+PASS      R3 inside of the bend                                        spec         3  got     3.0000  +-0.0001 [S1 2019 US p.2166]
+GAP       outside radius of the bend                                   spec         9  got     9.0000           [S1 2019 US p.2166] DECLARED GAP: R3 plus the plate of 6, not printed; never checked
+GAP       round top about the thread axis                              spec        15  got    15.0000           [S1 2019 US p.2166] DECLARED GAP: 75 - 60, drawn as an arc about the thread axis; never checked
+PASS      threads                                                      spec         1  got          1           [S1 2019 US p.2166]
+PASS      thread through the upright, 60 above the underside, M10      spec       yes  got        yes           [S1 2019 US p.2166]
+GAP       bore under the thread                                        spec       8.5  got     8.5000           [S1 2019 US p.2166] DECLARED GAP: tap drill, not printed (nominal minus pitch); never checked
+PASS      number of holes, counted on the page                         spec         3  got          3           [S1 p.2166] the tapped hole through the upright and two through holes in the foot
+16/16 passed, 4 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,24 @@
+== CCG15-120.3
+PASS      one closed body                                spec         1  got          1           [S1 2019 US p.939]
+PASS      near end                                       spec         0  got     0.0000  +-0.002  [recipe convention] x = 0
+PASS      far end                                        spec     128.3  got   128.3000  +-0.002  [S1 2019 US p.939] L + 2N
+PASS      D/2 to -Y                                      spec      -7.5  got    -7.5000  +-0.002  [S1 2019 US p.939]
+PASS      D/2 to +Y                                      spec       7.5  got     7.5000  +-0.002  [S1 2019 US p.939]
+PASS      D/2 to -Z                                      spec      -7.5  got    -7.5000  +-0.002  [S1 2019 US p.939]
+PASS      D/2 to +Z                                      spec       7.5  got     7.5000  +-0.002  [S1 2019 US p.939]
+PASS      flat faces, all across the axis, and no other  spec         6  got          6           [S1 2019 US p.939]
+PASS      near end face: area                            spec     176.7  got   176.7146  +-0.005  [S1 2019 US p.939] mm2
+PASS      near groove: outer wall, N - m: area           spec     16.11  got    16.1085  +-0.005  [S1 2019 US p.939] mm2
+PASS      near groove: inner wall, N: area               spec     16.11  got    16.1085  +-0.005  [S1 2019 US p.939] mm2
+PASS      far groove: inner wall, N + L: area            spec     16.11  got    16.1085  +-0.005  [S1 2019 US p.939] mm2
+PASS      far groove: outer wall, m further: area        spec     16.11  got    16.1085  +-0.005  [S1 2019 US p.939] mm2
+PASS      far end face, L + 2N: area                     spec     176.7  got   176.7146  +-0.005  [S1 2019 US p.939] mm2
+PASS      volume                                         spec 2.264e+04  got 22635.4319  +-0.226354 [derived from the printed values]
+PASS      threads                                        spec         0  got          0           [S1 2019 US p.939]
+GAP       D g6 limits                                    spec -0.006 / -0.017  got          -           [S1 2019 US p.939] the model has the nominal diameter
+GAP       d limits                                       spec +0 / -0.11  got          -           [S1 2019 US p.939] the model has the nominal diameter
+GAP       m limits                                       spec +0.14 / 0  got          -           [S1 2019 US p.939] the model has the nominal width
+GAP       end chamfers                                   spec C0.5 or less  got          -           [S1 2019 US p.939] no size printed, left out
+GAP       identification grooves, center holes           spec no size printed  got          -           [S1 2019 US p.939] left out
+GAP       number of holes, counted on the page           spec         0  got          -           [S1 p.939] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+16/16 passed, 6 declared gaps (GAP rows: shown, not counted)

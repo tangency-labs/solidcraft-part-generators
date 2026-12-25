@@ -1,0 +1,120 @@
+# Hexagon socket: every size, the shortest length with fine and the longest with coarse thread
+ANBM3-15
+ANB4-10
+ANFB5-10
+ANBH6-20
+ANFBH8-15
+ANBS10-25
+ANFBS12-30
+SANB16-40
+SANFB20-40
+ANBNM3-25
+ANBN4-60
+ANFBN5-60
+ANBNH6-60
+ANFBNH8-60
+ANBNS10-100
+ANFBNS12-100
+SANBN16-120
+SANFBN20-120
+ANB8-40
+ANBM5-30
+ANFB12-37
+# Wrench flats: every size, the shortest length with fine and the longest with coarse thread
+ANS3-15
+SANS4-15
+ANS5-15
+SANS6-20
+ANS8-25
+SANS10-30
+ANS12-35
+SANS16-40
+ANS20-45
+ANSN3-40
+SANSN4-60
+ANSN5-60
+SANSN6-60
+ANSN8-60
+SANSN10-70
+ANSN12-80
+SANSN16-100
+ANSN20-120
+ANS6-60
+# Hexagon socket and flats at the tip: every size, the shortest length with fine and the longest with coarse thread
+HANS4-15
+SHANS5-15
+HANS6-20
+SHANS8-25
+HANS10-30
+SHANS12-40
+HANB4-30
+SHANB5-40
+HANB6-50
+SHANB8-50
+HANB10-60
+SHANB12-60
+HANS6-30
+# Hexagon head: every size, the shortest length with fine and the longest with coarse thread
+ANH4-15
+SANH5-15
+ANH6-20
+SANH8-25
+ANH10-30
+SANH12-35
+ANH16-40
+SANH20-45
+ANHN3-40
+ANHNS4-60
+SANHN5-60
+ANHN6-60
+ANHNS8-60
+SANHN10-70
+ANHN12-80
+SANHN16-100
+ANHN20-120
+ANHN3-15
+ANHN20-45
+# Knurled knob: every size, the shortest length with fine and the longest with coarse thread
+ANKSB3-15
+ANKSM4-15
+ANKSS5-20
+ANKSB6-20
+ANKSM8-30
+ANKSS10-30
+ANKSB12-40
+ANKB3-25
+ANKM4-25
+ANKS5-40
+ANKB6-40
+ANKM8-60
+ANKS10-60
+ANKB12-80
+ANKB6-20
+
+!ANB8          # L is missing
+!ANFB8         # L is missing; the refusal prints the range
+!ANB840        # a hyphen is missing
+!ANB8-42       # selectable lengths only: ANFB8-42
+!ANB8-15       # M8 starts at 20; ANFB8-15 is offered
+!ANBH4-15      # ANBH starts at 20; ANFBH4-15 is offered
+!ANBH10-80     # ANBH10 ends at 70; ANFBH10-80 is offered
+!ANBM3-30      # ANBM3 ends at 25 and has no configurable type
+!ANBNM16-40    # the nickel plated types end at M12
+!ANB7-20       # no M7
+!ANFB8-61      # above the range
+!ANFBN20-39    # below the range
+!ANFB8-20.5    # 1 mm steps
+!ANFB8-020     # no leading zero
+!ANS6-15       # M6 starts at 20
+!SANSN16-90    # the wrench flats type prints no L 90
+!HANS3-15      # no M3
+!SHANB16-40    # no M16
+!HANS4-35      # M4 ends at 30
+!HANB12-30     # M12 starts at 40
+!ANH3-20       # M3 has no fine thread: ANHN3
+!SANH3-20      # M3 has no fine thread: SANHN3
+!ANHNS16-40    # 304 stainless steel ends at M12
+!ANH20-40      # M20 starts at 45
+!ANKB12-30     # M12 starts at 40
+!ANKSS16-60    # no M16
+!ANKB6-60      # M6 ends at 40

@@ -1,0 +1,24 @@
+[[rows]]
+designs = ["fxka-standard"]
+data = "sizes.csv"
+[rows.values]
+shaft_d = "D"
+pilot = "P"
+thread_m = "M"
+root_d = "d"
+groove_m = "m"
+end_n = "n"
+af = "B"
+
+[[rows]]
+designs = ["fxka-stepped"]
+data = "sizes.csv"
+[rows.values]
+shaft_d = "D"
+pilot = "P"
+thread_m = "M"
+root_d = "d"
+groove_m = "m"
+end_n = "n"
+af = "B"
+boss = "V"

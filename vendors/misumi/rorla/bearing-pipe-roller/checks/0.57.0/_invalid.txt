@@ -1,0 +1,23 @@
+RORLA25-8-L100	RORLA25-8-L100: D 25 mm is not listed (2019 US catalog p.1158-1159); listed: 20, 30, 35, 40, 50, 60, 80
+RORLA35-10-L100	RORLA35-10-L100: D 35 mm is not offered for RORLA (2019 US catalog p.1158-1159); offered: 20, 30, 40, 50, 60, 80
+RORLAU35-T3-10-L100	RORLAU35-T3-10-L100: D 35 mm is not offered for RORLAU (2019 US catalog p.1158-1159); offered: 20, 30, 40, 50, 60, 80
+RORLM60-20-L100	RORLM60-20-L100: D 60 mm is not offered for RORLM (2019 US catalog p.1158-1159); offered: 20, 30, 35, 40, 50
+RORLS80-25-L100	RORLS80-25-L100: D 80 mm is not offered for RORLS (2019 US catalog p.1158-1159); offered: 20, 30, 35, 40, 50
+RORLAH30-T3-8-L100	RORLAH30-T3-8-L100: RORLAH is in the type table but in no availability table (2019 US catalog p.1158-1159)
+RORLM30-8-L100	RORLM30-8-L100: d 8 mm is not offered for RORLM with D 30 mm (2019 US catalog p.1158-1159); offered: 8A, 10, 12
+RORLA40-8A-L100	RORLA40-8A-L100: d 8A mm is not offered for RORLA with D 40 mm (2019 US catalog p.1158-1159); offered: 8, 10, 12, 15, 20
+RORLA30-15-L100	RORLA30-15-L100: d 15 mm is not offered for RORLA with D 30 mm (2019 US catalog p.1158-1159); offered: 8, 8A, 10, 12
+RORLA30-8-L120	RORLA30-8-L120: L 120 mm is not listed for D 30 mm (2019 US catalog p.1158-1159); listed: 100, 150, 200, 250, 300, 350, 400, 450, 500; order RORLA30-8-LC120
+RORLA20-8-L250	RORLA20-8-L250: L 250 mm is not listed for D 20 mm (2019 US catalog p.1158-1159); listed: 100, 150, 200
+RORLA30-8-L550	RORLA30-8-L550: L 550 mm is not listed for D 30 mm (2019 US catalog p.1158-1159); listed: 100, 150, 200, 250, 300, 350, 400, 450, 500
+RORLAU30-8-L100	RORLAU30-8-L100: the lining thickness T is missing (2019 US catalog p.1158-1159); order RORLAU30-T3-8-L100 or RORLAU30-T5-8-L100 or RORLAU30-T10-8-L100
+RORLAU30-T4-8-L100	RORLAU30-T4-8-L100: T 4 mm is not listed (2019 US catalog p.1158-1159); listed: 3, 5, 10
+RORLA30-T3-8A-L100	RORLA30-T3-8A-L100: T is not part of the code of RORLA, which has no lining (2019 US catalog p.1158-1159); order RORLA30-8A-L100
+RORLA30-8-LC49	RORLA30-8-LC49: LC 49 mm is outside the printed range 50 to 490 mm (2019 US catalog p.1158-1159)
+RORLA30-8-LC491	RORLA30-8-LC491: LC 491 mm is outside the printed range 50 to 490 mm (2019 US catalog p.1158-1159)
+RORLA20-8-LC200	RORLA20-8-LC200: LC 200 mm is not shorter than 200 mm, the longest L of D 20 mm (2019 US catalog p.1158-1159)
+RORLA30-8A-100	RORLA30-8A-100: did you mean RORLA30-8A-L100?
+RORLAU30-T3-8-253	RORLAU30-T3-8-253: did you mean RORLAU30-T3-8-LC253?
+RORLA30-8	`RORLA30-8` is not a MISUMI RORLA pipe rollers, bearing type ordering code
+RORLA30-8B-L100	`RORLA30-8B-L100` is not a MISUMI RORLA pipe rollers, bearing type ordering code
+RORLA308-L100	`RORLA308-L100` is not a MISUMI RORLA pipe rollers, bearing type ordering code

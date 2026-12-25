@@ -1,0 +1,63 @@
+id = "misumi.rorpos.plastic-roller"
+name = "MISUMI plastic rollers with bearings, straight and double flanged (RORPOS, RORPOWF and 10 other types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "RORPOWF80-D60-L90-E10-G10"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Plastic roller with bearings", "Double flanged roller", "Polyacetal roller", "Conveyor roller"]
+keywords = ["roller", "plastic roller", "flanged roller", "polyacetal roller", "UHMWPE roller", "nylon roller", "idler roller"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "rorpos-straight"
+generator  = "rorpos-straight-roller"
+pattern    = '^(?P<type>RORPOS|RORPHS|RORPES|RORPJS|RORPSS|RORPQS|RORMCS)(?P<size>\d{2})-L(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", length_mm = "{length}" }
+examples          = ["RORPOS60-L75"]
+negative_examples = ["RORPOS60-75", "RORPOS30-10-L30", "RORPOWF60-L75"]
+
+[[declares.matches]]
+id         = "rorpos-straight-bearing"
+generator  = "rorpos-straight-roller"
+pattern    = '^(?P<type>RORPOS|RORPHS|RORPES|RORPJS|RORPSS|RORPQS|RORMCS)(?P<size>30|40)-(?P<bore>10|12|15|20)-L(?P<length>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}" }
+examples          = ["RORPOS30-10-L30"]
+negative_examples = ["RORPOS30-L30", "RORPOS30-10-30", "RORPOS30-8-L30"]
+
+[[declares.matches]]
+id         = "rorpos-flanged"
+generator  = "rorpos-double-flanged"
+pattern    = '^(?P<type>RORPOWF|RORPHWF|RORPEWF|RORPJWF|RORMCWF)(?P<size>\d{2})-D(?P<barrel>\d{2})-L(?P<length>\d{2,3})-E(?P<near>\d{1,2})-G(?P<far>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", barrel = "{barrel}", length_mm = "{length}", near = "{near}", far = "{far}" }
+examples          = ["RORPOWF80-D60-L90-E10-G10"]
+negative_examples = ["RORPOWF80-60-90-10-10", "RORPOWF80-L90", "RORPOS80-D60-L90-E10-G10"]
+
+[inputs]
+part_type = { choices = ["RORPOS", "RORPHS", "RORPES", "RORPJS", "RORPSS", "RORPQS", "RORMCS", "RORPOWF", "RORPHWF", "RORPEWF", "RORPJWF", "RORMCWF"] }
+length_mm = { min = 15, max = 100 }
+barrel = { min = 30, max = 75 }
+near = { min = 5, max = 20 }
+far = { min = 5, max = 20 }
+
+[guarantee]
+not_guaranteed = [
+  "D, F, L, E, G, d, D1, B and dh are drawn at their nominal values. The page prints no tolerance for the milled types.",
+  "The page prints dh, the hole between the bearings, in brackets: a reference size.",
+  "Each bearing is drawn as one plain ring d x D1 x B: no inner and outer ring, balls, shields or edge radii. Its press fit is not drawn: bearing and seat share the diameter D1.",
+  "The availability tables put a dot under L up to 100 mm for every No. of the straight types and for No. 40 of the flanged ones, although the size tables end at 50 mm for No. 30 and 40. The size tables are followed.",
+  "The corner between a flange and D is drawn sharp, as on the page; a milled part may have a small radius there.",
+  "Edges are drawn sharp, as on the page. Material and color are stated as printed or left out and are never checked. No weight is printed, so there is no mass check."
+]

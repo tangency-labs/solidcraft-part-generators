@@ -1,0 +1,46 @@
+format = "solidcraft-generator/2"
+id = "wgh-height-adjusting"
+name = "MISUMI work guides, height adjusting type (WGDLJ, WGDLN, WGDLNE)"
+license = "CC0-1.0"
+model = "wgh-height-adjusting.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["WGDLJ", "WGDLN", "WGDLNE"] }
+after = { type = "text", min = 1, max = 24, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 24, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}\-{after}'
+
+[[template]]    # the hyphen after the type is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.1725"
+status = "needs_review"
+note = "Printed A, H, T, B, W, F, X, d1, d2, l and b; 30 degree slope; the corner relief has no printed size and is left out"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.1725"
+status = "needs_review"
+note = "Printed A, H, T, B, W, F, X, d1, d2, l and b; 30 degree slope; the corner relief has no printed size and is left out"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.1725"
+status = "needs_review"
+note = "Printed A, H, T, B, W, F, X, d1, d2, l and b; 30 degree slope; the corner relief has no printed size and is left out"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.1725"
+status = "needs_review"
+note = "Printed A, H, T, B, W, F, X, d1, d2, l and b; 30 degree slope; the corner relief has no printed size and is left out"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.1725"
+status = "needs_review"
+note = "Printed A, H, T, B, W, F, X, d1, d2, l and b; 30 degree slope; the corner relief has no printed size and is left out"

@@ -1,0 +1,41 @@
+id = "misumi.aroe.aluminum-roller"
+name = "MISUMI aluminum rollers (AROE)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "AROE30-100-24-B6-P22"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Aluminum roller", "Roller tube", "Conveyor roller"]
+keywords = ["roller", "aluminum roller", "conveyor roller", "roller tube", "bearing seat"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "aroe-aluminum-roller"
+generator  = "aroe-aluminum-roller"
+pattern    = '^(?P<type>AROE)(?P<size>\d{2})-(?P<length>\d{2,3})-(?P<bore>\d{2})-B(?P<seat>\d{1,2})-P(?P<through>\d{2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", length_mm = "{length}", bore = "{bore}", seat = "{seat}", through = "{through}" }
+examples          = ["AROE30-100-24-B6-P22", "AROE60-300-55-B15-P53"]
+negative_examples = ["AROE30-100-24", "AROE30-100-24-6-22", "AROS30-100-24-B6-P22"]
+
+[inputs]
+part_type = { choices = ["AROE"] }
+length_mm = { min = 50, max = 300 }
+bore = { min = 19, max = 55 }
+seat = { min = 4, max = 15 }
+through = { min = 15, max = 53 }
+
+[guarantee]
+not_guaranteed = [
+  "D, L, d, B and P are drawn at their nominal values. The catalog prints H7 for d and no tolerance for the others.",
+  "All edges are drawn sharp, as on the page: no chamfer and no corner radius in the seats is printed.",
+  "The drawing on p.1156 labels the outside diameter d, like the seat. It is read as D, the letter of the size table.",
+  "Material and surface treatment are stated as printed and are never checked. No weight is printed, so there is no mass check."
+]

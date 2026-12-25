@@ -1,0 +1,13 @@
+key,p,l,b,guide,c,source,page,status
+1,2,3,2,0,0.1,S1,1586,published
+2,3,4,2,0,0.5,S1,1586,published
+3,5,5,3,1,1,S1,1586,published
+4,6|8,5,3,1,1,S1,1586,published
+5,8,8,4,1,1,S1,1586,published
+6,8|10,10,5,1,1,S1,1586,published
+8,12,12,6,2,1.5,S1,1586,published
+10,12|14,16,10,2,2,S1,1586,published
+12,16,20,20,2,2,S1,1586,published
+13,18,22,22,2,2,S1,1586,published
+16,25,24,25,2,3,S1,1586,published
+20,30,32,30,2,3,S1,1586,published

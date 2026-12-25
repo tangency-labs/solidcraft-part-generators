@@ -1,0 +1,35 @@
+== ANR-323
+PASS      closed bodies                                     spec      Main  got       Main           [S2 2019 US p.1928]
+PASS      A, bottom edge to top edge                        spec       120  got   120.0000  +-0.002  [S2 2019 US p.1928]
+PASS      100.0, the long side                              spec       100  got   100.0000  +-0.002  [S2 2019 US p.1928]
+PASS      25.0 or 20.0, the thickness                       spec        20  got    20.0000  +-0.002  [S2 2019 US p.1928]
+PASS      flat faces that look to -X, X                     spec   -10.000  got    -10.000           [S2 2019 US p.1928]
+PASS      flat faces that look to +X, X                     spec    10.000  got     10.000           [S2 2019 US p.1928]
+PASS      flat faces that look to -Y, Y                     spec 0.000, 20.000  got 0.000, 20.000           [S2 2019 US p.1928]
+PASS      flat faces that look to +Y, Y                     spec   100.000  got    100.000           [S2 2019 US p.1928]
+PASS      flat faces that look to -Z, Z                     spec    -9.000  got     -9.000           [S2 2019 US p.1928]
+PASS      flat faces that look to +Z, Z                     spec   111.000  got    111.000           [S2 2019 US p.1928]
+PASS      slanted flat faces                                spec         0  got          0           [S2 2019 US p.1928]
+PASS      bores                                             spec         3  got          3           [S2 2019 US p.1928] one at every printed place, no other round wall
+PASS      first dowel hole: X of its axis                   spec         0  got    -0.0000  +-0.002  [S2 2019 US p.1928]
+PASS      first dowel hole: Z of its axis                   spec         0  got     0.0000  +-0.002  [S2 2019 US p.1928]
+PASS      first dowel hole: diameter                        spec     8.021  got     8.0205  +-0.0075 [S2 2019 US p.1928] printed limits 8.013 to 8.028 mm
+PASS      first dowel hole: ends of the bore, Y             spec 0.000, 20.000  got 0.000, 20.000           [S2 2019 US p.1928] opens at one end, stops at the printed depth
+PASS      selection hole at 15.00: X of its axis            spec         0  got    -0.0000  +-0.002  [S2 2019 US p.1928]
+PASS      selection hole at 15.00: Z of its axis            spec        15  got    15.0000  +-0.002  [S2 2019 US p.1928]
+GAP       selection hole at 15.00: tap drill                spec       6.8  got     6.8000           [S2 2019 US p.1928] DECLARED GAP: the page prints no tap drill diameter
+PASS      selection hole at 15.00: ends of the bore, Y      spec 0.000, 20.000  got 0.000, 20.000           [S2 2019 US p.1928] opens at one end, stops at the printed depth
+PASS      dowel hole at 30.000: X of its axis               spec         0  got    -0.0000  +-0.002  [S2 2019 US p.1928]
+PASS      dowel hole at 30.000: Z of its axis               spec        30  got    30.0000  +-0.002  [S2 2019 US p.1928]
+PASS      dowel hole at 30.000: diameter                    spec     8.021  got     8.0205  +-0.0075 [S2 2019 US p.1928] printed limits 8.013 to 8.028 mm
+PASS      dowel hole at 30.000: ends of the bore, Y         spec 0.000, 20.000  got 0.000, 20.000           [S2 2019 US p.1928] opens at one end, stops at the printed depth
+PASS      threads                                           spec         1  got          1           [S2 2019 US p.1928]
+PASS      selection hole at 15.00: thread                   spec        M8  got         M8           [S2 2019 US p.1928]
+PASS      selection hole at 15.00: thread starts, Y         spec         0  got     0.0000  +-0.01   [S2 2019 US p.1928]
+PASS      selection hole at 15.00: thread ends, Y           spec        20  got    20.0000  +-0.01   [S2 2019 US p.1928]
+PASS      volume                                            spec 2.373e+05  got 237252.7269  +-23.7253 [S2 2019 US p.1928] the printed outline less the bores as measured
+GAP       part number marking                               spec not drawn  got          -           [S2 2019 US p.1928] the page shows its place, not its size; never checked
+GAP       surface roughness                                 spec not drawn  got          -           [S2 2019 US p.1928] not geometry; never checked
+GAP       drill points and the tap drill beyond the thread  spec not drawn  got          -           [S2 2019 US p.1928] drawn on the page without a size; never checked
+GAP       number of holes, counted on the page              spec         3  got          -           [S2 p.1928] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+28/28 passed, 5 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,4 @@
+key,group,A,material,surface,hardness,page
+GRRF,steel,,1045 carbon steel or equivalent,,,730
+GRRMF,steel,,1045 carbon steel or equivalent,"hardened, electroless nickel plating (plating after grinding)",HV 500~,730
+GRMZF,bronze,40-95|100-125|130-165|170-195|200-250|255-300,"C86300 bronze, special solid lubricant embedded",,,730

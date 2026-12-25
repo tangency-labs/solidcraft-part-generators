@@ -1,0 +1,4 @@
+key,L,width,inner,mount,height,flange_t,slot_l,slot_w,pitch,end_gap,open_l,source,page,status
+DNR274,1000,35,24,27,7.3,1,25,4.5,35,15,,S1,2178,labelled
+DNR314,1000,35,25,31,7.5,1,25,4.5,35,15,,S1,2178,labelled
+DNR315,1000,35,25,31,7.2,1,8,5.5,12.5,,4,S1,2178,labelled

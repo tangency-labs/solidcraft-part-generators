@@ -1,0 +1,42 @@
+# Every No. of both tables at the ends of its L range, the types in turn.
+JPHU3-6.00
+BJPHU3-15.00
+HJPHUZ3-6.00-10
+SJPHUZ3-15.00-15
+BJPHU4-7.00
+HJPHU4-20.00
+SJPHUZ4-7.00-12
+CJPHUZ4-20.00-20
+HJPHU5-8.00
+SJPHU5-20.00
+CJPHUZ5-8.00-15
+JPHUZ5-20.00-20
+SJPHU6-9.00
+CJPHU6-25.00
+JPHUZ6-9.00-15
+BJPHUZ6-25.00-25
+CJPHU8-11.00
+JPHU8-30.00
+BJPHUZ8-11.00-18
+HJPHUZ8-30.00-30
+# The catalog's own part number examples (2019 US p.1639).
+JPHU3-10.00
+JPHUZ5-10.00-20
+# A length between the ends.
+JPHU6-12.34
+CJPHUZ8-17.05-23
+# Refused, with the reason both readers give.
+!JPHU7-10.00  # JPHU7-10.00: No. 7 is not listed; listed: 3, 4, 5, 6, 8 (2019 US catalog p.1639)
+!JPHU3-5.99  # JPHU3-5.99: L 5.99 is not offered for No. 3: 6.00 to 15.00 in 0.01 mm steps (2019 US catalog p.1639)
+!JPHU3-15.01  # JPHU3-15.01: L 15.01 is not offered for No. 3: 6.00 to 15.00 in 0.01 mm steps (2019 US catalog p.1639)
+!JPHU3-10.005  # JPHU3-10.005: L 10.005 is not offered for No. 3: 6.00 to 15.00 in 0.01 mm steps (2019 US catalog p.1639)
+!JPHUZ5-10.00-14  # JPHUZ5-10.00-14: D 14 is not offered for No. 5: 15 to 20 in 1 mm steps (2019 US catalog p.1639)
+!JPHUZ5-10.00-21  # JPHUZ5-10.00-21: D 21 is not offered for No. 5: 15 to 20 in 1 mm steps (2019 US catalog p.1639)
+!JPHUZ5-10.00-17.5  # JPHUZ5-10.00-17.5: D 17.5 is not offered for No. 5: 15 to 20 in 1 mm steps (2019 US catalog p.1639)
+!JPHU3-10.00-12  # JPHU3-10.00-12: not written as the catalog prints it, such as JPHU3-10.00 or, with D, JPHUZ5-10.00-20 (2019 US catalog p.1639)
+!JPHUZ5-10.00  # JPHUZ5-10.00: not written as the catalog prints it, such as JPHU3-10.00 or, with D, JPHUZ5-10.00-20 (2019 US catalog p.1639)
+!JPHU3  # JPHU3: not written as the catalog prints it, such as JPHU3-10.00 or, with D, JPHUZ5-10.00-20 (2019 US catalog p.1639)
+!JPHUZ310-12  # JPHUZ310-12: did you mean JPHUZ3-10-12?
+!JPHUZ5-10.0020  # JPHUZ5-10.0020: did you mean JPHUZ5-10.00-20?
+!JPHU3-1O.00  # JPHU3-1O.00: not written as the catalog prints it, such as JPHU3-10.00 or, with D, JPHUZ5-10.00-20 (2019 US catalog p.1639)
+!JPHU3-L10.00  # JPHU3-L10.00: not written as the catalog prints it, such as JPHU3-10.00 or, with D, JPHUZ5-10.00-20 (2019 US catalog p.1639)

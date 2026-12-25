@@ -1,0 +1,12 @@
+JZB7-10	JZB7-10: d 7 mm is not listed (2019 US catalog p.463); listed: 3, 4, 5, 6, 8, 10, 12, 15, 16, 18, 20, 22, 25, 30, 35, 40, 50
+JZF60-30	JZF60-30: d 60 mm is not listed (2019 US catalog p.463); listed: 3, 4, 5, 6, 8, 10, 12, 15, 16, 18, 20, 22, 25, 30, 35, 40, 50
+JZB22-25	JZB22-25: the page contradicts itself (2019 US catalog p.463): the L column lists 20, 30 for d 22 mm, the Available Types table of JZB marks 20, 25, 30; offered: 20, 30
+JZF22-25	JZF22-25: L 25 mm is not offered for JZF22 (2019 US catalog p.463); listed: 20, 30
+JZF5-8	JZF5-8: L 8 mm is not offered for JZF5 (2019 US catalog p.463); listed: 3, 4, 5, 6; JZB5-8 is listed
+JZB6-3	JZB6-3: L 3 mm is not offered for JZB6 (2019 US catalog p.463); listed: 4, 5, 6, 8, 10; JZF6-3 is listed
+JZF6-4	JZF6-4: L 4 mm is not offered for JZF6 (2019 US catalog p.463); listed: 3, 5, 6, 8, 10; JZB6-4 is listed
+JZB20-12	JZB20-12: L 12 mm is not offered for JZB20 (2019 US catalog p.463); listed: 15, 20, 25, 30; JZF20-12 is listed
+JZF16-12.5	JZF16-12.5: L 12.5 mm is not offered for JZF16 (2019 US catalog p.463); listed: 10, 12, 15, 20, 25
+JZF8	JZF8: the length L is missing (2019 US catalog p.463); listed for d 8 mm: 5, 6, 8, 10, 12, 15
+JZB1212	JZB1212: did you mean JZB12-12?
+JZB10-12-5	`JZB10-12-5` is not a MISUMI JZB and JZF oil-free polyacetal bushings ordering code

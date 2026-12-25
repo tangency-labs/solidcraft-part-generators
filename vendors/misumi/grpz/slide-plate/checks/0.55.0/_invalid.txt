@@ -1,0 +1,18 @@
+GRPZ2H-49-40-5-P5	GRPZ2H-49-40-5-P5: A must be 50 to 150 mm in 1 mm steps for GRPZ2H (2019 US catalog p.734)
+GRPZ2H-151-40-5-P5	GRPZ2H-151-40-5-P5: A must be 50 to 150 mm in 1 mm steps for GRPZ2H (2019 US catalog p.734)
+GRPZ3H-150-40-5-P6	GRPZ3H-150-40-5-P6: A must be 151 to 200 mm in 1 mm steps for GRPZ3H (2019 US catalog p.734)
+GRPZ4H-79-50-5-P5	GRPZ4H-79-50-5-P5: A must be 80 to 150 mm in 1 mm steps for GRPZ4H (2019 US catalog p.734)
+GRPZ2H-100-27-5-P5	GRPZ2H-100-27-5-P5: B must be 28 to 80 mm in 1 mm steps for GRPZ2H (2019 US catalog p.734)
+GRPZ4H-150-101-10-Z6	GRPZ4H-150-101-10-Z6: B must be 50 to 100 mm in 1 mm steps for GRPZ4H (2019 US catalog p.734)
+GRPZ2H-60-70-5-P5	GRPZ2H-60-70-5-P5: A must be B or more (2019 US catalog p.734)
+GRPZ2H-100.5-50-5-P5	GRPZ2H-100.5-50-5-P5: A must be 50 to 150 mm in 1 mm steps for GRPZ2H (2019 US catalog p.734)
+GRPZ2H-100-50-8-P5	GRPZ2H-100-50-8-P5: T 8 mm is not listed (2019 US catalog p.734); listed: 5, 10
+GRPZ2H-100-50-5-P6	GRPZ2H-100-50-5-P6: the screw hole P6 is not listed for GRPZ2H with T 5 (2019 US catalog p.734); listed: P5
+GRPZ2H-100-50-10-P5	GRPZ2H-100-50-10-P5: the screw hole P5 is not listed for GRPZ2H with T 10 (2019 US catalog p.734); listed: P6, Z6
+GRPZ3H-160-50-10-Z6	GRPZ3H-160-50-10-Z6: the screw hole Z6 is not listed for GRPZ3H with T 10 (2019 US catalog p.734); listed: P6, Z8
+GRPZ2HA-150-90-5-P5	GRPZ2HA-150-90-5-P5: GRPZ2HA with B over 80 mm is not modeled (2019 US catalog p.734): the page prints the hole distance Y for these widths with a condition that contradicts itself
+GRPZ2HB-150-81-10-Z6	GRPZ2HB-150-81-10-Z6: GRPZ2HB with B over 80 mm is not modeled (2019 US catalog p.734): the page prints the hole distance Y for these widths with a condition that contradicts itself
+GRPZ6H-200-150-10-Z8	GRPZ6H-200-150-10-Z8: GRPZ6H with B over 120 mm is not modeled (2019 US catalog p.734): the page prints the hole distance Y for these widths with a condition that contradicts itself
+GRPZ4H-150-10010-Z6	GRPZ4H-150-10010-Z6: did you mean GRPZ4H-150-100-10-Z6?
+GRPZ4H-150-100-10	`GRPZ4H-150-100-10` is not a MISUMI configurable slide plate ordering code
+GRPZ-150-100-10-Z6	`GRPZ-150-100-10-Z6` is not a MISUMI configurable slide plate ordering code

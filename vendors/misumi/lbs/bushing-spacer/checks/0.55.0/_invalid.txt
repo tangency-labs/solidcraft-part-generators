@@ -1,0 +1,11 @@
+LBS14-20	LBS14-20: No. 14 is not listed (2019 US catalog p.384); listed: 3, 4, 5, 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40, 50
+LBSA12-55.5	LBSA12-55.5: L 55.5 is not a whole number of millimeters (2019 US catalog p.384)
+LBS8-51	LBS8-51: L 51 mm is outside the printed range 5 to 50 mm (2019 US catalog p.384)
+LBS10-9	LBS10-9: L 9 mm is outside the printed range 10 to 100 mm (2019 US catalog p.384)
+LBSA25-101-MC	LBSA25-101-MC: L 101 mm is outside the printed range 10 to 100 mm (2019 US catalog p.384)
+LBS50-151	LBS50-151: L 151 mm is outside the printed range 10 to 150 mm (2019 US catalog p.384)
+LBSA12-55-LC	LBSA12-55-LC: alteration LC is not printed; the only one is MC, the oil groove (2019 US catalog p.384)
+LBSA1255	LBSA1255: did you mean LBSA12-55?
+LBSA12-55MC	LBSA12-55MC: did you mean LBSA12-55-MC?
+LBS-A12-55	LBS-A12-55: did you mean LBSA12-55?
+LBSA12	`LBSA12` is not a MISUMI LBS and LBSA linear bushing spacers ordering code

@@ -1,0 +1,19 @@
+RORUSP20-30	RORUSP20-30: D 20 is not offered for RORUSP (2019 US catalog p.1156); offered: 25, 30, 35, 40, 50
+RORUSP60-50	RORUSP60-50: D 60 is not offered for RORUSP (2019 US catalog p.1156); offered: 25, 30, 35, 40, 50
+RORSSP45-30	RORSSP45-30: D 45 is not offered for RORSSP (2019 US catalog p.1156); offered: 25, 30, 35, 40, 50
+RORUSP25-27	RORUSP25-27: L 27 mm is not listed for RORUSP25 (2019 US catalog p.1156); listed: 20, 25, 30, 40, 50
+RORUSP35-20	RORUSP35-20: L 20 mm is not listed for RORUSP35 (2019 US catalog p.1156); listed: 25, 30, 40, 50
+RORUAP50-100	RORUAP50-100: L 100 mm is not listed for RORUAP50 (2019 US catalog p.1156); listed: 25, 30, 40, 50
+RORUSP25-15	RORUSP25-15: L 15 mm is not listed for RORUSP25 (2019 US catalog p.1156); listed: 20, 25, 30, 40, 50
+RORMSP25-30-UDC	RORMSP25-30-UDC: UDC is not offered for RORMSP (2019 US catalog p.1156); it changes a urethane cover of Shore A90
+RORSAP25-30-UDC	RORSAP25-30-UDC: UDC is not offered for RORSAP (2019 US catalog p.1156); it changes a urethane cover of Shore A90
+RORSSP25-30-SB	RORSSP25-30-SB: SB is not offered for RORSSP (2019 US catalog p.1156); the page excludes the chloroprene rubber sponge
+RORUSP25-30-UDC-SB	RORUSP25-30-UDC-SB: alteration UDC-SB is not printed (2019 US catalog p.1156); printed, one per code: UDC, SB
+RORUSP25-30-MC	RORUSP25-30-MC: alteration MC is not printed (2019 US catalog p.1156); printed, one per code: UDC, SB
+RORUSP25A-30	RORUSP25A-30: D 25A is not offered for RORUSP (2019 US catalog p.1156); offered: 25, 30, 35, 40, 50
+RORUSP2530	RORUSP2530: did you mean RORUSP25-30?
+RORUAP5050-SB	RORUAP5050-SB: did you mean RORUAP50-50-SB?
+RORUSP25-30SB	RORUSP25-30SB: did you mean RORUSP25-30-SB?
+RORSSP25-30SB	`RORSSP25-30SB` is not a MISUMI RORUSP press-fit rollers with bearings ordering code
+RORUSP25	`RORUSP25` is not a MISUMI RORUSP press-fit rollers with bearings ordering code
+RORUSP25-030	`RORUSP25-030` is not a MISUMI RORUSP press-fit rollers with bearings ordering code

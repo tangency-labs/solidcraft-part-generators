@@ -1,0 +1,168 @@
+format = "solidcraft-generator/2"
+id = "alb-l-wide-block"
+name = "MISUMI ALB L wide blocks"
+license = "CC0-1.0"
+model = "alb-l-wide-block.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["ALB"] }
+spec = { type = "choice", values = ["100M", "101M", "102M", "103M", "110M", "111M", "112M", "113M", "115M", "116M", "410M", "411M", "412M", "413M", "415M", "416M", "521M", "522M", "523M", "524M", "531M", "532M", "570M", "571M", "572M", "573M", "100", "101", "102", "103", "110", "111", "112", "113", "115", "116"] }
+
+[[template]]
+pattern = '{part_type}{spec}'
+
+[rows."100M"]
+source = "S1"
+page = "2019 US p.1892"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."101M"]
+source = "S1"
+page = "2019 US p.1892"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."102M"]
+source = "S1"
+page = "2019 US p.1892"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."103M"]
+source = "S1"
+page = "2019 US p.1892"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."110M"]
+source = "S2"
+page = "2019 US p.1894"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."111M"]
+source = "S2"
+page = "2019 US p.1894"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."112M"]
+source = "S2"
+page = "2019 US p.1894"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."113M"]
+source = "S2"
+page = "2019 US p.1894"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."115M"]
+source = "S1"
+page = "2019 US p.1893"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."116M"]
+source = "S1"
+page = "2019 US p.1893"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."410M"]
+source = "S2"
+page = "2019 US p.1894"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."411M"]
+source = "S2"
+page = "2019 US p.1894"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."412M"]
+source = "S2"
+page = "2019 US p.1894"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."413M"]
+source = "S2"
+page = "2019 US p.1894"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."415M"]
+source = "S1"
+page = "2019 US p.1893"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."416M"]
+source = "S1"
+page = "2019 US p.1893"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."521M"]
+source = "S2"
+page = "2019 US p.1894"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."522M"]
+source = "S2"
+page = "2019 US p.1894"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."523M"]
+source = "S2"
+page = "2019 US p.1894"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."524M"]
+source = "S2"
+page = "2019 US p.1894"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."531M"]
+source = "S1"
+page = "2019 US p.1893"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."532M"]
+source = "S1"
+page = "2019 US p.1893"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."570M"]
+source = "S1"
+page = "2019 US p.1892"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."571M"]
+source = "S1"
+page = "2019 US p.1892"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."572M"]
+source = "S1"
+page = "2019 US p.1892"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."573M"]
+source = "S1"
+page = "2019 US p.1892"
+status = "needs_review"
+note = "Printed section, width, hole places and dowel limits (drawn at the middle); the tap drill is not printed"

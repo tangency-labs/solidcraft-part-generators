@@ -1,0 +1,48 @@
+format = "solidcraft-generator/2"
+id = "gdt-rail"
+name = "MISUMI raised tracks and channels (GDT, GDC)"
+license = "CC0-1.0"
+model = "gdt-rail.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["GDT", "GDC"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."GDT40"]
+source = "S1"
+page = "2019 US p.1533"
+status = "needs_review"
+note = "Printed row"
+
+[rows."GDT50"]
+source = "S1"
+page = "2019 US p.1533"
+status = "needs_review"
+note = "Printed row"
+
+[rows."GDT60"]
+source = "S1"
+page = "2019 US p.1533"
+status = "needs_review"
+note = "Printed row"
+
+[rows."GDC40"]
+source = "S1"
+page = "2019 US p.1533"
+status = "needs_review"
+note = "Printed row"
+
+[rows."GDC50"]
+source = "S1"
+page = "2019 US p.1533"
+status = "needs_review"
+note = "Printed row"
+
+[rows."GDC60"]
+source = "S1"
+page = "2019 US p.1533"
+status = "needs_review"
+note = "Printed row"

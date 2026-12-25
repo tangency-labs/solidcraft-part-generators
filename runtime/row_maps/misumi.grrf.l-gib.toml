@@ -1,0 +1,15 @@
+# One row per B and number of holes. A, T, the relief depth and the hole positions come from the code reader.
+
+[[rows]]
+designs = ["grrf-l-gib"]
+match = "(?P<b>[0-9]+)-[234]"
+data = "sizes.csv"
+key = "{key}"
+find = "{b}"
+[rows.values]
+b_w = "key"
+leg_w = "W"
+y_top = "Y"
+cb_d = "d1"
+hole_d = "d2"
+cb_h = "h"

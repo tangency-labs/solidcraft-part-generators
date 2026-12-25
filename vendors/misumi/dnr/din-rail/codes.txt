@@ -1,0 +1,45 @@
+# Every code the generator makes: 3 DIN rails, 3 sensor rails, 2 strips and 6 grounding blocks.
+DNR274-1000
+DNR314-1000
+DNR315-1000
+SERCC-200
+SERCC-300
+SERCC-500
+EYST
+EYSTE
+ETB6-4
+ETB6-5
+ETB6-6
+ETB12-4
+ETB12-5
+ETB12-6
+# Printed lengths that are not made, sizes the page does not list, and codes written another way.
+!DNR274-100  # DNR274-100: rails of L 100, 150, 200 mm are cut at random positions, so the page does not fix where their slots lie (2019 US catalog p.2178); made: DNR274-1000
+!DNR274-150  # DNR274-150: rails of L 100, 150, 200 mm are cut at random positions, so the page does not fix where their slots lie (2019 US catalog p.2178); made: DNR274-1000
+!DNR274-200  # DNR274-200: rails of L 100, 150, 200 mm are cut at random positions, so the page does not fix where their slots lie (2019 US catalog p.2178); made: DNR274-1000
+!DNR314-100  # DNR314-100: rails of L 100, 150, 200 mm are cut at random positions, so the page does not fix where their slots lie (2019 US catalog p.2178); made: DNR314-1000
+!DNR314-150  # DNR314-150: rails of L 100, 150, 200 mm are cut at random positions, so the page does not fix where their slots lie (2019 US catalog p.2178); made: DNR314-1000
+!DNR314-200  # DNR314-200: rails of L 100, 150, 200 mm are cut at random positions, so the page does not fix where their slots lie (2019 US catalog p.2178); made: DNR314-1000
+!DNR315-100  # DNR315-100: rails of L 100, 150, 200 mm are cut at random positions, so the page does not fix where their slots lie (2019 US catalog p.2178); made: DNR315-1000
+!DNR315-150  # DNR315-150: rails of L 100, 150, 200 mm are cut at random positions, so the page does not fix where their slots lie (2019 US catalog p.2178); made: DNR315-1000
+!DNR315-200  # DNR315-200: rails of L 100, 150, 200 mm are cut at random positions, so the page does not fix where their slots lie (2019 US catalog p.2178); made: DNR315-1000
+!DNR274-300  # DNR274-300: L 300 mm is not listed (2019 US catalog p.2178); listed: 100, 150, 200, 1000
+!DNR315-2000  # DNR315-2000: L 2000 mm is not listed (2019 US catalog p.2178); listed: 100, 150, 200, 1000
+!DNR2741000  # DNR2741000: did you mean DNR274-1000?
+!DNR314-L1000  # DNR314L1000: did you mean DNR314-1000?
+!DNR274  # DNR274: L is missing (2019 US catalog p.2178); write DNR274-1000
+!SERCC-400  # SERCC-400: L 400 mm is not listed (2019 US catalog p.2179); listed: 200, 300, 500
+!SERCC-1000  # SERCC-1000: L 1000 mm is not listed (2019 US catalog p.2179); listed: 200, 300, 500
+!SERCC200  # SERCC200: did you mean SERCC-200?
+!SERCC  # SERCC: L is missing (2019 US catalog p.2179); write SERCC-200, SERCC-300, SERCC-500
+!EYST-200  # EYST-200: the code is EYST alone, without a size (2019 US catalog p.2179)
+!EYSTE-7  # EYSTE-7: the code is EYSTE alone, without a size (2019 US catalog p.2179)
+!EYST-E  # EYST-E: did you mean EYSTE?
+!ETB6-8  # ETB6-8: M 8 is not listed (2019 US catalog p.2179); listed: 4, 5, 6
+!ETB12-10  # ETB12-10: M 10 is not listed (2019 US catalog p.2179); listed: 4, 5, 6
+!ETB126  # ETB126: did you mean ETB12-6?
+!ETB12-M5  # ETB12M5: did you mean ETB12-5?
+!ETB6  # ETB6: M is missing (2019 US catalog p.2179); write ETB6-4, ETB6-5, ETB6-6
+!ETB3-4  # ETB3: the page shows this block from the front only and prints no thickness for it, so it is not made (2019 US catalog p.2179); made: ETB6 and ETB12
+!ETB64  # ETB64: did you mean ETB6-4?
+!ETB6-3  # ETB6-3: M 3 is not listed (2019 US catalog p.2179); listed: 4, 5, 6

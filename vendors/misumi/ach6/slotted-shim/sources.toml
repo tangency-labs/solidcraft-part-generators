@@ -1,0 +1,49 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "84554420bd12257e0ba594901eee9a4668b88f691acf81f69ed6b0015f7e4bf0"
+catalogue = "MISUMI FA catalog 2019 US: NAAMS Components, Construction Shims - 2-Slot ACH6 Series Shim"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1898.pdf"
+pages = "1899 (right page of the PDF); no later edition of this file (_001, _002) is published"
+
+[[dimension]]
+id = 1
+item = "The four specifications with A, surface treatment and pack quantity"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1899 table"
+status = "published"
+note = "data/specs.csv; the pack quantities add up to seven pieces and 5 mm, as the page says"
+
+[[dimension]]
+id = 2
+item = "Outline 110.0 x 110.0"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1899 front view"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 3
+item = "Slots 10.6 wide, 20.0 from the left edge, 70.0 apart, round ends 20.0 from the lower edge"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1899 front view"
+status = "labelled"
+note = "data/drawing.csv; the 20.0 from the lower edge ends at the center mark of the round end"
+
+[[dimension]]
+id = 4
+item = "Material SAE 1010 cold rolled steel"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1899 material table"
+status = "published"
+note = "the material name is a constant of the checker"

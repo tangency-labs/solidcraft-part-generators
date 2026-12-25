@@ -1,0 +1,10 @@
+WS210S	WS210S: 210S is not listed; listed: 010S, 112S, 116S, 122S, 216S, 222S (2019 US catalog p.1429)
+WS016S	WS016S: 016S is not listed; listed: 010S, 112S, 116S, 122S, 216S, 222S (2019 US catalog p.1429)
+WS110S	WS110S: 110S is not listed; listed: 010S, 112S, 116S, 122S, 216S, 222S (2019 US catalog p.1429)
+WS222M	WS222M: 222M is not listed; listed: 010S, 112S, 116S, 122S, 216S, 222S (2019 US catalog p.1429)
+WS222	`WS222` is not a MISUMI idler shaft ordering code; write WS<No.>, such as WS222S
+WS10S	`WS10S` is not a MISUMI idler shaft ordering code; write WS<No.>, such as WS222S
+WS0010S	`WS0010S` is not a MISUMI idler shaft ordering code; write WS<No.>, such as WS222S
+WS222S-2	`WS222S-2` is not a MISUMI idler shaft ordering code; write WS<No.>, such as WS222S
+WS22S2	`WS22S2` is not a MISUMI idler shaft ordering code; write WS<No.>, such as WS222S
+WSS222	`WSS222` is not a MISUMI idler shaft ordering code; write WS<No.>, such as WS222S

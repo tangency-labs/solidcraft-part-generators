@@ -1,0 +1,14 @@
+SGRA45-50-12	SGRA45-50-12: B 45 mm is not listed (2019 US catalog p.737); listed: 40, 50, 60, 80
+SGRA40-60-12	SGRA40-60-12: A 60 mm is not listed for B 40 (2019 US catalog p.737); listed: 40, 50
+SGRB40-50-15	SGRB40-50-15: S 15 mm is not listed for B 40 (2019 US catalog p.737); listed: 12
+SGRA80-100-15	SGRA80-100-15: S 15 mm is not listed for B 80 (2019 US catalog p.737); listed: 20, 25
+SGRA40-50-12-SC6	SGRA40-50-12-SC6: SC is not applicable to B 40 (2019 US catalog p.737)
+SGRA50-60-15-SC22	SGRA50-60-15-SC22: SC must be 1 to 21 mm in 1 mm steps for B 50 (2019 US catalog p.737)
+SGRB80-100-25-SC29	SGRB80-100-25-SC29: SC must be 1 to 28 mm in 1 mm steps for B 80 (2019 US catalog p.737)
+SGRA50-60-15-SC0	SGRA50-60-15-SC0: the alteration SC0 is not printed for SGRA (2019 US catalog p.737); printed: SC<whole mm>, NC
+SGRA50-60-15-SC6.5	`SGRA50-60-15-SC6.5` is not a MISUMI grooved gib ordering code
+SGRB50-60-15-ZC	SGRB50-60-15-ZC: the alteration ZC is not printed for SGRB (2019 US catalog p.737); printed: SC<whole mm>, NC
+SGRA80-100-25-SC10-NC	SGRA80-100-25-SC10-NC: the page shows a code with one alteration only, not SC10-NC (2019 US catalog p.737)
+SGRA50-6015	SGRA50-6015: did you mean SGRA50-60-15?
+SGRA80-100-25SC10	SGRA80-100-25SC10: did you mean SGRA80-100-25-SC10?
+SGRB40-50	`SGRB40-50` is not a MISUMI grooved gib ordering code

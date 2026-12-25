@@ -1,6 +1,6 @@
 id = "misumi.brw.support-unit"
 name = "MISUMI support units, round (C-BRW, C-BRW-SET, C-BUR, BUR, BURM, BURR, BTR, BTRM)"
-version = "0.1.1"
+version = "0.1.2"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "C-BRW10"

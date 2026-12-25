@@ -1,0 +1,40 @@
+id = "misumi.utw.slide-plate"
+name = "MISUMI oil free slide plates, 5 mm (UTW)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "UTW75-100"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Slide plate", "Oil free slide plate", "Bronze wear plate", "UTW"]
+keywords = ["slide plate", "oil free plate", "wear plate", "bronze plate", "solid lubricant"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "utw-slide-plate"
+generator  = "utw-slide-plate"
+pattern    = '^(?P<type>UTW)(?P<rest>\d{2,3}-\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["UTW75-100", "UTW28-50"]
+negative_examples = ["UTW75", "UTW75-100-5"]
+
+[inputs]
+part_type = { choices = ["UTW"] }
+width = { min = 28, max = 100 }
+length = { min = 50, max = 150 }
+
+[guarantee]
+not_guaranteed = [
+  "The plugs of solid lubricant are drawn on the page without sizes or places, so they are left out: the sliding faces are plain.",
+  "The included M8x20 screws are not part of the model.",
+  "The distance from the end to the first hole, 15 mm, is printed for the plates with three columns of holes only. With two columns the holes are centered in L, as drawn, which gives 15 mm too. All rows are centered in W.",
+  "The upright corners of the plate are drawn sharp, as the plan views show them.",
+  "The tolerances (thickness +/-0.025, l and l1 +/-0.2), surface roughness and material are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."
+]

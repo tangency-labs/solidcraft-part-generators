@@ -1,0 +1,5 @@
+JFMA5	JFMA5: d 5 mm is not listed (2019 US catalog p.465); listed: 6, 8, 10, 12, 16
+JFMA13	JFMA13: d 13 mm is not listed (2019 US catalog p.465); listed: 6, 8, 10, 12, 16
+JFRA20	JFRA20: d 20 mm is not listed (2019 US catalog p.465); listed: 6, 8, 10, 12, 16
+JFRA12-30	`JFRA12-30` is not a MISUMI JFMA and JFRA flanged oil-free bushings ordering code
+JFMA10.0	`JFMA10.0` is not a MISUMI JFMA and JFRA flanged oil-free bushings ordering code

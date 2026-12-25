@@ -1,0 +1,169 @@
+# Each of the 97 V-D pairs of the configurable tables once: the types in turn, L in turn the shortest, the longest and one between.
+NCLC2-4-10
+ACSC2-5-16
+NCLB2-6-12.7
+ABSC2-8-10
+NCLM2-10-16
+AMSC3-5-25.1
+NCLA3-6-10
+AASC3-8-50
+NCLSS3-10-25.1
+SASC3-12-10
+NCLCH-V4-D6-L50
+ASH-V4-D8-L25.1
+NCLBH-V4-D10-L10
+ASC-V4-D12-L50
+NCLMH-V4-D13-L25.1
+PASC-V4-D14-L10
+NCLSSH-V4-D15-L50
+SASCH-V4-D16-L25.1
+NCLC4-20-10
+ACSC4-25-50
+NCLB5-8-25.1
+ABSC5-10-10
+NCLM5-12-50
+AMSC5-13-25.1
+NCLA5-14-10
+AASC5-15-50
+NCLSS5-16-25.1
+SASC5-20-10
+NCLCH-V5-D25-L50
+ASH-V6-D8-L25.1
+NCLBH-V6-D10-L10
+ASC-V6-D12-L50
+NCLMH-V6-D13-L25.1
+PASC-V6-D14-L10
+NCLSSH-V6-D15-L50
+SASCH-V6-D16-L25.1
+NCLC6-20-10
+ACSC6-25-50
+NCLB8-10-75.1
+ABSC8-12-10
+NCLM8-13-100
+AMSC8-14-75.1
+NCLA8-15-10
+AASC8-16-100
+NCLSS8-20-75.1
+SASC8-25-10
+NCLCH-V8-D30-L100
+ASH-V8-D35-L75.1
+NCLBH-V10-D12-L10
+ASC-V10-D13-L100
+NCLMH-V10-D14-L75.1
+PASC-V10-D15-L10
+NCLSSH-V10-D16-L100
+SASCH-V10-D20-L75.1
+NCLC10-25-10
+ACSC10-30-100
+NCLB10-35-75.1
+ABSC10-40-10
+NCLM10-50-100
+AMSC10-60-75.1
+NCLA12-15-10
+AASC12-16-100
+NCLSS12-20-75.1
+SASC12-25-10
+NCLCH-V12-D30-L100
+ASH-V12-D35-L75.1
+NCLBH-V12-D40-L10
+ASC-V12-D50-L100
+NCLMH-V12-D60-L75.1
+PASC-V15-D20-L10
+NCLSSH-V15-D25-L100
+SASCH-V15-D30-L75.1
+NCLC15-35-10
+ACSC15-40-100
+NCLB15-50-75.1
+ABSC15-60-10
+NCLM16-20-100
+AMSC16-25-75.1
+NCLA16-30-10
+AASC16-35-100
+NCLSS16-40-75.1
+SASC16-50-10
+NCLCH-V16-D60-L100
+ASH-V20-D25-L75.1
+NCLBH-V20-D30-L10
+ASC-V20-D35-L100
+NCLMH-V20-D40-L75.1
+PASC-V20-D50-L10
+NCLSSH-V20-D60-L100
+SASCH-V25-D30-L75.1
+NCLC25-35-10
+ACSC25-40-100
+NCLB25-50-75.1
+ABSC25-60-10
+NCLM30-40-100
+AMSC30-50-75.1
+NCLA30-60-10
+# The part number examples of the page, and each selectable type and length.
+KNCLB3-5-10
+NCLB3-5-10.5
+NCLCH-V6-D12-L25.5
+FNCLCH-V10.5-D19.5-L50.5
+FNCLBH-V10.5-D30-L30.5-VKC
+KNCLM4-20-12
+KNCLSS5-8-15
+KNCLB6-25-20
+KNCLM12-15-25
+KNCLSS16-20-30
+KNCLB25-30-35
+# Free V and D: the ends of the printed ranges and the thinnest walls allowed.
+FNCLMH-V2-D4-L50
+FNCLSH-V90-D100-L100
+FNCLCH-V89-D91-L50
+FNCSK-V2.6-D5-L10
+FNCSKB-V26-D30-L50
+FNCSKM-V67-D75-L100
+FAS-V47-D49-L10.1
+FASC-V44-D50-L100
+FPASC-V3-D16.5-L33.3
+FASK-V8-D10-L20
+FASKB-V6.5-D10.5-L50
+FASKM-V25-D31-L50.5
+FSASCH-V14-D16-L49.9
+# VKC at the ends of its conditions.
+NCLCH-V3-D6-L12-VKC
+PASC-V4-D8-L16-VKC
+FAS-V4.5-D7.5-L18-VKC
+FNCSK-V5-D9-L15-VKC
+SASCH-V20-D30-L40-VKC
+FASC-V34-D40-L40-VKC
+# Refused, with the reason both readers give.
+!NCLB7-10-20  # NCLB7-10-20: V 7 mm is not listed (2019 US catalog p.2324); listed: 2, 3, 4, 5, 6, 8, 10, 12, 15, 16, 20, 25, 30
+!KNCLB2-5-10  # KNCLB2-5-10: V 2 mm is not listed (2019 US catalog p.2324); listed: 3, 4, 5, 6, 8, 10, 12, 15, 16, 20, 25
+!KNCLB3-13-10  # KNCLB3-13-10: D 13 mm is not listed for V 3 mm (2019 US catalog p.2324); listed: 5, 6, 8, 10, 12
+!NCLB5-6-10  # NCLB5-6-10: D 6 mm is not listed for V 5 mm (2019 US catalog p.2324); listed: 8, 10, 12, 13, 14, 15, 16, 20, 25
+!ACSC10-10-20  # ACSC10-10-20: D 10 mm is not listed for V 10 mm (2019 US catalog p.2324); listed: 12, 13, 14, 15, 16, 20, 25, 30, 35, 40, 50, 60
+!NCLBH-V20-D20-L30  # NCLBH-V20-D20-L30: D 20 mm is not listed for V 20 mm (2019 US catalog p.2325); listed: 25, 30, 35, 40, 50, 60
+!NCLA8-40-20  # NCLA8-40-20: D 40 mm is not listed for V 8 mm (2019 US catalog p.2324); listed: 10, 12, 13, 14, 15, 16, 20, 25, 30, 35
+!KNCLB3-5-11  # KNCLB3-5-11: L 11 mm is not listed (2019 US catalog p.2324); listed: 10, 12, 15, 20, 25, 30, 35; NCLB takes L in 0.1 mm steps
+!KNCLSS3-5-10.5  # KNCLSS3-5-10.5: L 10.5 mm is not listed (2019 US catalog p.2324); listed: 10, 12, 15, 20, 25, 30, 35
+!NCLC2-4-16.1  # NCLC2-4-16.1: L 16.1 mm is outside the printed range 10 to 16 mm for V 2 mm (2019 US catalog p.2324)
+!NCLM6-25-50.1  # NCLM6-25-50.1: L 50.1 mm is outside the printed range 10 to 50 mm for V 6 mm (2019 US catalog p.2324)
+!SASC8-10-9.9  # SASC8-10-9.9: L 9.9 mm is outside the printed range 10 to 100 mm for V 8 mm (2019 US catalog p.2324)
+!NCLSS8-10-20.55  # NCLSS8-10-20.55: L 20.55 is not a length in 0.1 mm steps, such as 25 or 25.5 (2019 US catalog p.2324)
+!FNCLCH-V2.5-D10-L20  # FNCLCH-V2.5-D10-L20: V 2.5 mm is not offered: 2, 2.6, or 3 to 90 in 0.5 mm steps (2019 US catalog p.2325)
+!FNCLCH-V10-D20.5-L20  # FNCLCH-V10-D20.5-L20: D 20.5 mm is not offered: 4 to 20 in 0.5 mm steps, or 21 to 100 in 1 mm steps (2019 US catalog p.2325)
+!FAS-V10-D51-L20  # FAS-V10-D51-L20: FAS is offered only up to D 50 mm (2019 US catalog p.2325)
+!FSASCH-V10-D61-L20  # FSASCH-V10-D61-L20: FSASCH is offered only up to D 50 mm (2019 US catalog p.2325)
+!FNCSKB-V10-D76-L20  # FNCSKB-V10-D76-L20: FNCSKB is offered only up to D 75 mm (2019 US catalog p.2325)
+!FNCSK-V7-D10.5-L20  # FNCSK-V7-D10.5-L20: V 7 mm leaves too little wall: D 10.5 mm in O1 tool steel takes V up to 6.5 mm (2019 US catalog p.2325)
+!FNCLCH-V9.5-D11-L20  # FNCLCH-V9.5-D11-L20: the wall (D-V)/2 must be 1 mm or more for L up to 50 mm (2019 US catalog p.2325)
+!FNCLBH-V10-D15.5-L50.5  # FNCLBH-V10-D15.5-L50.5: the wall (D-V)/2 must be 3 mm or more for L above 50 mm (2019 US catalog p.2325)
+!FASK-V8-D10-L60  # FASK-V8-D10-L60: the wall (D-V)/2 must be 3 mm or more for L above 50 mm (2019 US catalog p.2325)
+!FASC-V10-D20-L100.1  # FASC-V10-D20-L100.1: L 100.1 mm is outside the printed range 10 to 100 mm (2019 US catalog p.2325)
+!NCLB3-5-10.5-VKC  # NCLB3-5-10.5-VKC: VKC is printed for the hardened types only (2019 US catalog p.2325)
+!NCLCH-V6-D12-L18-LKC  # NCLCH-V6-D12-L18-LKC: alteration LKC is not printed; printed: VKC (2019 US catalog p.2325)
+!NCLCH-V3-D5-L10-VKC  # NCLCH-V3-D5-L10-VKC: VKC needs D 6 to 40 mm (2019 US catalog p.2325)
+!NCLCH-V2-D6-L10-VKC  # NCLCH-V2-D6-L10-VKC: VKC needs V 3 mm or more (2019 US catalog p.2325)
+!FAS-V20-D40-L40.1-VKC  # FAS-V20-D40-L40.1-VKC: VKC needs L 40 mm or less (2019 US catalog p.2325)
+!NCLCH-V3-D6-L12.1-VKC  # NCLCH-V3-D6-L12.1-VKC: VKC needs L 12 mm or less for V 3 mm (2019 US catalog p.2325)
+!NCLCH-V6-D12-L18.1-VKC  # NCLCH-V6-D12-L18.1-VKC: VKC needs L 18 mm or less for V 6 mm (2019 US catalog p.2325)
+!FNCLCH-V12.5-D15.5-L20-VKC  # FNCLCH-V12.5-D15.5-L20-VKC: VKC needs D-V 4 mm or more for D 15.5 mm (2019 US catalog p.2325)
+!NCLB-V3-D5-L10  # NCLBV3-D5-L10: did you mean NCLB3-5-10?
+!NCLCH6-12-25.5  # NCLCH6-12-25.5: did you mean NCLCH-V6-D12-L25.5?
+!NCLB35-10  # NCLB35-10: did you mean NCLB3-5-10?
+!FNCLBH-V10.5-D30-L30.5VKC  # FNCLBHV10.5-D30-L30.5VKC: did you mean FNCLBH-V10.5-D30-L30.5-VKC?
+!NCLCH-V6-D12  # not a MISUMI metal collar ordering code; write it as NCLCH-V6-D12-L25.5 (2019 US catalog p.2325)
+!NCLB3-5  # not a MISUMI metal collar ordering code; write it as NCLB3-5-10.5 (2019 US catalog p.2324)

@@ -1,0 +1,40 @@
+id = "misumi.grr.l-gib"
+name = "MISUMI L-gibs (GRR, GRRN, GRRM, GRRMN, GRMZ, GRRP)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "GRRN20-100-10"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["L-gib", "Gib", "Slide guide", "GRR", "GRRN", "GRRM", "GRRMN", "GRMZ", "GRRP"]
+keywords = ["l-gib", "gib", "slide guide", "guide rail", "oil free gib", "dowel holes"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "grr-l-gib"
+generator  = "grr-l-gib"
+pattern    = '^(?P<type>GRR|GRRN|GRRMN?|GRMZ|GRRP)(?P<rest>(?:12\.5|\d{2})-\d{2,3}-\d{1,2}(?:-SC\d{1,2})?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["GRR20-100-10", "GRRMN12.5-120-5", "GRMZ20-100-10", "GRR20-100-8-SC5"]
+negative_examples = ["GRR20-100", "GRRMG30-150-20", "GRRF20-20-5-175"]
+
+[inputs]
+part_type = { choices = ["GRR", "GRRN", "GRRM", "GRRMN", "GRMZ", "GRRP"] }
+length = { min = 30, max = 300 }
+relief_depth = { min = 1, max = 23 }
+
+[guarantee]
+not_guaranteed = [
+  "The printed limits of S (+0.02 to +0.05) leave out the nominal value, so it is drawn at the middle, S + 0.035 mm. GRRP (+/-0.2) and SC, for which no limits are printed, are drawn at the nominal value.",
+  "The two dowel holes of GRRN and GRRMN are the printed distance l apart on the axis line of the mounting holes. The page draws the pair in the middle of A without a number, and so does the part.",
+  "The corners are printed C0.5 or less and drawn C0.5; the check accepts any chamfer above 0 and up to 0.5 mm. The radius between leg and ledge, R0.2 or less, is left out.",
+  "GRMZ: the plugs of solid lubricant are drawn on the page without sizes or places and are left out.",
+  "Tolerances other than that of S, surface roughness, material, hardness and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."
+]

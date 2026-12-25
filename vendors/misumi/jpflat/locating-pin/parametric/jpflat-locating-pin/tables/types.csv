@@ -1,0 +1,13 @@
+key,kind,no_d,material,surface
+JP,fixed,none,O1 tool steel or equivalent,None
+GJP,fixed,none,O1 tool steel or equivalent,Hard chrome plating
+BJP,fixed,none,SKS3 tool steel or equivalent,None
+SJP,fixed,13|20,304 stainless steel or equivalent,None
+HJP,fixed,none,304 stainless steel or equivalent,Hard chrome plating
+CJP,fixed,20,440C or 420 stainless steel,None
+FP,free,none,O1 tool steel or equivalent,None
+GFP,free,none,O1 tool steel or equivalent,Hard chrome plating
+BFP,free,none,SKS3 tool steel or equivalent,None
+SFP,free,none,304 stainless steel or equivalent,None
+HFP,free,none,304 stainless steel or equivalent,Hard chrome plating
+CFP,free,none,440C or 420 stainless steel,None

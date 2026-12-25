@@ -1,0 +1,65 @@
+# core_d is D less two linings of 3 mm (rows U), or D without a lining (rows C); clear_d is M + 1. The rows have the holes of the
+# printed M; every other thread size is switched off.
+[[rows]]
+designs = ["rolsn-straight-roller"]
+match = 'C-(?P<size_pair>\d+-\d+)'
+data = "python:catalogue.PAIRS"
+key = "{D}-{d}"
+find = "{size_pair}"
+codes = ["ROLSN{D}-{d}-{item(lengths, 0)}"]
+[rows.values]
+outer_d = 'D'
+bore_d = 'd'
+core_d = 'D'
+clear_d = 'thread(tap) + 1'
+"suppress:Lining*" = 'True'
+"suppress:Clear*" = 'True'
+"suppress:*M3*" = 'tap != "M3"'
+"suppress:*M4*" = 'tap != "M4"'
+"suppress:*M5*" = 'tap != "M5"'
+[[rows]]
+designs = ["rolsn-straight-roller"]
+match = 'U-(?P<size_pair>\d+-\d+)'
+data = "python:catalogue.PAIRS"
+key = "{D}-{d}"
+find = "{size_pair}"
+codes = ["ROUSN{D}-{d}-{item(lengths, 0)}"]
+[rows.values]
+outer_d = 'D'
+bore_d = 'd'
+core_d = 'D - 2 * 3'
+clear_d = 'thread(tap) + 1'
+"suppress:Lining*" = 'False'
+"suppress:Clear*" = 'False'
+"suppress:*M3*" = 'tap != "M3"'
+"suppress:*M4*" = 'tap != "M4"'
+"suppress:*M5*" = 'tap != "M5"'
+[[rows]]
+designs = ["rolsn-crowned-core"]
+match = 'C-(?P<size_pair>\d+-\d+)'
+data = "python:catalogue.PAIRS"
+key = "{D}-{d}"
+find = "{size_pair}"
+codes = ["ROCSN{D}-{d}-{item(lengths, 0)}"]
+[rows.values]
+outer_d = 'D'
+bore_d = 'd'
+"suppress:*M3*" = 'tap != "M3"'
+"suppress:*M4*" = 'tap != "M4"'
+"suppress:*M5*" = 'tap != "M5"'
+[[rows]]
+designs = ["rolsn-crowned-lined"]
+match = 'U-(?P<size_pair>\d+-\d+)'
+data = "python:catalogue.PAIRS"
+key = "{D}-{d}"
+find = "{size_pair}"
+codes = ["ROCUSN{D}-{d}-{item(lengths, 0)}"]
+[rows.values]
+outer_d = 'D'
+bore_d = 'd'
+core_d = 'D - 2 * 3'
+clear_d = 'thread(tap) + 1'
+"suppress:Clear*" = 'False'
+"suppress:*M3*" = 'tap != "M3"'
+"suppress:*M4*" = 'tap != "M4"'
+"suppress:*M5*" = 'tap != "M5"'

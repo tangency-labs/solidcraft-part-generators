@@ -1,0 +1,6 @@
+key,inner_d,inner_upper,inner_lower,pilot_d,pilot_lower,length,pilot_l,insert_l,flange_h,flange_t,hole_d,cbore_d,cbore_t,pitch_d,hole_f,hole_a,source,page,status
+6,6,0.095,0.045,12,-0.018,19,5,13,28,5,3.5,6,3.1,20,,20,S1,465,published
+8,8,0.12,0.06,15,-0.018,24,5,18,32,5,3.5,6,3.1,24,,24,S1,465,published
+10,10,0.12,0.06,19,-0.021,29,5,21,40,6,4.5,7.5,4.1,29,,29,S1,465,published
+12,12,0.12,0.06,21,-0.021,30,10,21.6,42,6,4.5,7.5,4.1,32,,32,S1,465,published
+16,16,0.12,0.06,28,-0.021,37,10,26.6,48,6,4.5,7.5,4.1,38,22,31,S1,465,published

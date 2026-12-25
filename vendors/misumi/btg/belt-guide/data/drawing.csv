@@ -1,0 +1,4 @@
+key,value,meaning,source,page,status
+f_min,8,"smallest F, from an end of the guide to the first hole; F = (L - P x (H - 1)) / 2",S1,1446,labelled
+tol_section,0.2,"tolerance +- of A, B, C, D and E",S1,1446,published
+tol_length,1,tolerance +- of L,S1,1446,published

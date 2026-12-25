@@ -1,0 +1,41 @@
+== RORLAG80-T3-35-L300
+PASS      closed bodies (pipe, two bearings, and the lining when there is one)  spec         4  got          4           [S1 2019 US p.1158-1159]
+PASS      pipe: first end face at x = 0                                         spec         0  got     0.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      pipe: L to the other end face                                         spec       300  got   300.0000  +-0.002  [S1 2019 US p.1158-1159] printed 0/-0.2 mm
+PASS      pipe: walls (d1, D1 and D)                                            spec         3  got          3           [S1 2019 US p.1158-1159]
+PASS      pipe: d1 inside of the pipe                                           spec        41  got    41.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      pipe: D1 seats of the bearings                                        spec        55  got    55.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      pipe: D outside of the pipe                                           spec        80  got    80.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      pipe: D1 opens in the end face at x = 0                               spec       yes  got        yes           [S1 2019 US p.1158-1159]
+PASS      pipe: seat B deep, to x = 10                                          spec       yes  got        yes           [S1 2019 US p.1158-1159]
+PASS      pipe: D1 opens in the end face at x = 300                             spec       yes  got        yes           [S1 2019 US p.1158-1159]
+PASS      pipe: seat B deep, to x = 290                                         spec       yes  got        yes           [S1 2019 US p.1158-1159]
+PASS      bearing at x = 0: one wall inside, one outside                        spec         2  got          2           [S1 2019 US p.1158-1159]
+PASS      bearing at x = 0: d bore                                              spec        35  got    35.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at x = 0: D1 in the pipe                                      spec        55  got    55.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at x = 0: starts at                                           spec         0  got     0.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at x = 0: ends at                                             spec        10  got    10.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at x = 0: sharp edges at x = 0                                spec       yes  got        yes           [S1 2019 US p.1158-1159] as drawn
+PASS      bearing at x = 0: sharp edges at x = 10                               spec       yes  got        yes           [S1 2019 US p.1158-1159] as drawn
+PASS      bearing at the far end: one wall inside, one outside                  spec         2  got          2           [S1 2019 US p.1158-1159]
+PASS      bearing at the far end: d bore                                        spec        35  got    35.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at the far end: D1 in the pipe                                spec        55  got    55.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at the far end: starts at                                     spec       290  got   290.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at the far end: ends at                                       spec       300  got   300.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      bearing at the far end: sharp edges at x = 290                        spec       yes  got        yes           [S1 2019 US p.1158-1159] as drawn
+PASS      bearing at the far end: sharp edges at x = 300                        spec       yes  got        yes           [S1 2019 US p.1158-1159] as drawn
+PASS      lining: one wall inside, one outside                                  spec         2  got          2           [S1 2019 US p.1158-1159]
+PASS      lining: inside on D                                                   spec        80  got    80.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      lining: outside D + 2T                                                spec        86  got    86.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      lining: starts at                                                     spec         0  got     0.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      lining: ends at                                                       spec       300  got   300.0000  +-0.002  [S1 2019 US p.1158-1159]
+PASS      lining: sharp edges at x = 0                                          spec       yes  got        yes           [S1 2019 US p.1158-1159] as drawn
+PASS      lining: sharp edges at x = 300                                        spec       yes  got        yes           [S1 2019 US p.1158-1159] as drawn
+PASS      threads                                                               spec         0  got          0           [S1 2019 US p.1158-1159]
+GAP       roundness of d1                                                       spec         -  got          -           [S1 2019 US p.1158-1159] the page: the inside of the pipe is distorted to some extent; never checked
+GAP       tolerance of D                                                        spec         -  got          -           [S1 2019 US p.1158-1159] not printed; never checked
+GAP       rings, balls and shields of the bearings                              spec         -  got          -           [S1 2019 US p.1158-1159] drawn as one plain ring; never checked
+GAP       relief at the end faces                                               spec         -  got          -           [S1 2019 US p.1158-1159] no size printed, not drawn; never checked
+GAP       surface roughness 6.3                                                 spec         -  got          -           [S1 2019 US p.1158-1159] not geometry; never checked
+PASS      number of holes, counted on the page                                  spec         4  got          4           [S1 p.1158] the stepped bore of the pipe, the bore d of each of the two bearings and the bore of the lining that the pipe fills
+34/34 passed, 5 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,13 @@
+SGDT35N-300	SGDT35N-300: No. 35 is not listed; listed: 40, 50, 60 (2019 US catalog p.1534)
+SGDT80ST-500	SGDT80ST-500: No. 80 is not listed; listed: 40, 50, 60 (2019 US catalog p.1534)
+SGDT50T-500	SGDT50T-500: hole machining T is not offered; offered: N, ST, HT, Z (2019 US catalog p.1534)
+SGDT50S-500	SGDT50S-500: hole machining S is not offered; offered: N, ST, HT, Z (2019 US catalog p.1534)
+SGDT50-500	SGDT50-500: the hole machining is missing, N, ST, HT, Z (2019 US catalog p.1534); without holes the code is SGDT50N-500
+SGDT60HT-600	SGDT60HT-600: L 600 is not offered; offered: 300, 500, 1000 mm (2019 US catalog p.1534)
+SGDT40Z-2000	SGDT40Z-2000: L 2000 is not offered; offered: 300, 500, 1000 mm (2019 US catalog p.1534)
+SGDT50ST500	SGDT50ST500: did you mean SGDT50ST-500?
+SGDT-50Z1000	SGDT50Z1000: did you mean SGDT50Z-1000?
+SGDT50ST	`SGDT50ST` is not a MISUMI steel chain guide ordering code; write SGDT<No.><hole machining>-<L>, such as SGDT50ST-500
+SGDT50-ST-500	`SGDT50-ST-500` is not a MISUMI steel chain guide ordering code; write SGDT<No.><hole machining>-<L>, such as SGDT50ST-500
+SGDT050ST-500	`SGDT050ST-500` is not a MISUMI steel chain guide ordering code; write SGDT<No.><hole machining>-<L>, such as SGDT50ST-500
+SGDTC50N-500	`SGDTC50N-500` is not a MISUMI steel chain guide ordering code; write SGDT<No.><hole machining>-<L>, such as SGDT50ST-500
