@@ -70,7 +70,7 @@ Data tables (every row cites a source id and page):
 - `data/threads.csv`: 3 rows
 - `data/types.csv`: 9 rows
 
-Sources hash: `sha256:2e494d9f9922a367d99cf993dc626238099c1c93f941176aee694f85f786dfb7` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:d5b65c83887dc76c74431edace5510c144060af8c90e78d95defd0e51c99d682` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -121,7 +121,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.dnr.din-rail",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:2e494d9f9922a367d99cf993dc626238099c1c93f941176aee694f85f786dfb7"
+  "sources_hash": "sha256:d5b65c83887dc76c74431edace5510c144060af8c90e78d95defd0e51c99d682"
 }
 ```
 

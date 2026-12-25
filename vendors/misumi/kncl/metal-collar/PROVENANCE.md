@@ -52,7 +52,7 @@ Data tables (every row cites a source id and page):
 - `data/vkc.csv`: 4 rows
 - `data/walls.csv`: 7 rows
 
-Sources hash: `sha256:787f559bc24b6bce26db2de45960a524502c1c7fcdb82cc113b5adde41e8fad4` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:5f6393e6d68274beb3079f3a6d0c757e3860aa63154f977d23fd5048a0cd126a` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -216,7 +216,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.kncl.metal-collar",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:787f559bc24b6bce26db2de45960a524502c1c7fcdb82cc113b5adde41e8fad4"
+  "sources_hash": "sha256:5f6393e6d68274beb3079f3a6d0c757e3860aa63154f977d23fd5048a0cd126a"
 }
 ```
 

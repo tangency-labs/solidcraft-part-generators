@@ -70,7 +70,7 @@ Sources hash: `sha256:10ca20c5a09604fb39d56ee0db54f6ec1e9a35ac0fb6d374c5a1efa751
    | `AROE60-191-37-B9-P34` | - | 17/17 | `checks/0.71.0/AROE60-191-37-B9-P34.txt` |
    | `AROE30-100-24-B6-P22` | - | 17/17 | `checks/0.71.0/AROE30-100-24-B6-P22.txt` |
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 19.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 18.
 
 2. **Independent review:** `review.toml`, by independent second reader on 2026-12-24 (5 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.

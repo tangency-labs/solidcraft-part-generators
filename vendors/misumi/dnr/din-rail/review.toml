@@ -3,7 +3,7 @@ reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
 commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
-sources_hash = "sha256:2e494d9f9922a367d99cf993dc626238099c1c93f941176aee694f85f786dfb7"
+sources_hash = "sha256:d5b65c83887dc76c74431edace5510c144060af8c90e78d95defd0e51c99d682"
 method = "The catalog PDF was downloaded again (same sha256 as sources.toml), both pages were rendered large, and every label and the end of every extension line written down before any file of the generator except sources.toml was opened. The coordinates of the drawn lines were read from the PDF and all 20 scaled lengths computed again: each against every printed length of the same figure and direction, line center to line center, smallest result, rounded down to 0.1 mm. All 20 agree. The data files, the recipes and their configuration rows, and the checker were read by eye. Wrong is only what is said about ETB3 (rows 11 to 13). Not checked: nothing was built or measured in SolidCraft, no repository check and no test was run. Later pass: rows 11 to 13 read again on the page after ETB3 was refused; its hole count is gone, since no valid code has it. Nothing was built, run or measured in SolidCraft in this pass."
 
 [[row]]
