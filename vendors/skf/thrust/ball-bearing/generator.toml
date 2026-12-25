@@ -34,6 +34,7 @@ not_guaranteed = [
   "The thickness of the two washers is not printed. It is scaled from the drawing on p.472 against the printed height H (0.3094 of H), rounded down to 0.1 mm for each size, and is never checked.",
   "The balls and the cage are one plain ring between the washers, as appearance; the raceway grooves of the washers are not drawn. The bearing does not turn.",
   "The page draws rounded corners and prints the smallest chamfer r. The corners are drawn as straight 45 degree chamfers of exactly that size; the real corner is rounded and may be larger.",
+  "The page also draws rounded corners without a letter on both washers; they are not modeled.",
   "The shaft washer (bore d) lies at x = H and the housing washer (bore D1, always larger than d) at x = 0; the shaft washer belongs against the shaft step.",
   "Only the series 511 and 512 are made. The heavier series 513 and 514, the BA miniature bearings, the double direction bearings and the seat washers are outside this generator.",
   "Clearance, tolerance, grease and heat treatment suffixes (P5, P6 ...) do not change the drawn shape and are refused: the tables print the designation without them.",
