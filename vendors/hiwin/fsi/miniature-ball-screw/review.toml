@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-25"
-commit = "a0c8731e19a0838d30f27336fb54672ae7738388"
-sources_hash = "sha256:b3dc5acf26ab07ce503742eea11898df4b31757c5be9bab430054713b5d8a5a8"
-method = "Rendered the pages 39 and 88 to 97 of the catalog and wrote down from the drawing where each letter begins and ends, which side each feature is on and the holes of the end view, before opening the recipe and the check. Compared the code tables and the Ballscrew Data with the text of the pages by script, looked up every number of the screw and nut tables on its page, and compared the features and their numbers by eye on all ten pages. Read the recipe rows against the data by eye. Not done: no part was built or measured, tools/check and tools/row-check were not run, and the hole counts were not compared with a built part."
+commit = "c5e622c5f03bd6892154e74f3e89fdab634ddfeb"
+sources_hash = "sha256:3507ac8a9b19c0457f9d225bd1c6066144db679dffcb599c3d46f47d1c1150b6"
+method = "Rendered the pages 39 and 88 to 97 of the catalog and wrote down from the drawing where each letter begins and ends, which side each feature is on and the holes of the end view, before opening the recipe and the check. Compared the code tables and the Ballscrew Data with the text of the pages by script, looked up every number of the screw and nut tables on its page, and compared the features and their numbers by eye on all ten pages. Read the recipe rows against the data by eye. After the correction of the thread name, looked at p.88 again and read the changed lines of data/threads.csv and the recipe. Not done: no part was built or measured, tools/check and tools/row-check were not run, and the hole counts were not compared with a built part."
 
 [[row]]
 id = 1
@@ -39,7 +39,7 @@ note = "pp.88-97 code tables: 43 of 43 codes agree in stroke, L1, L2 and L3 by s
 [[row]]
 id = 7
 verdict = "agree"
-note = "p.88 prints M2.5x0.45 and no bore: the thread less its printed pitch, 2.05 mm."
+note = "p.88 prints M2.5x0.45P and no bore: the thread less its printed pitch, 2.05 mm. The data and the recipe now name the thread M2.5; 0.45 is the usual pitch of M2.5, so it is the printed thread, and pitch and bore are unchanged."
 
 [[row]]
 id = 8

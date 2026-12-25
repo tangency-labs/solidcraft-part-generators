@@ -48,7 +48,7 @@ Data tables (every row cites a source id and page):
 - `data/spellings.csv`: 2 rows
 - `data/threads.csv`: 5 rows
 
-Sources hash: `sha256:b3dc5acf26ab07ce503742eea11898df4b31757c5be9bab430054713b5d8a5a8` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:3507ac8a9b19c0457f9d225bd1c6066144db679dffcb599c3d46f47d1c1150b6` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -82,7 +82,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.fsi.miniature-ball-screw",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:b3dc5acf26ab07ce503742eea11898df4b31757c5be9bab430054713b5d8a5a8"
+  "sources_hash": "sha256:3507ac8a9b19c0457f9d225bd1c6066144db679dffcb599c3d46f47d1c1150b6"
 }
 ```
 
