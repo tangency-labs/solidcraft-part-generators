@@ -195,7 +195,7 @@ def _alteration_problem(typ, name, numbers, alt):
     if shape := shape_of(alt):
         return _shape_problem(name, v, d, length, shape)
     if NOT_DRAWN.match(alt):
-        return f"{name}: the alteration {alt} is printed {PAGE} but not drawn here; drawn: CC, WCC, AC, WAC; without a change of shape: VKC, DKC, HKC"
+        return f"{name}: the alteration {alt} is printed {PAGE} but not drawn here; made: CC, WCC, AC, WAC, VKC, DKC, HKC"
     return f"{name}: {alt} is not one of the alterations made here: CC1.5, WCC2.5, AC3.5-Q60, WAC5-Q30, VKC, DKC, HKC, VKC-DKC, VKC-HKC"
 
 

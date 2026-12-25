@@ -257,7 +257,7 @@ fn alteration_problem(typ, name, v, alt) {
     if not_drawn(alt) {
         let text = name + ": the alteration " + alt;
         text += " is printed " + page_note();
-        return text + " but not drawn here; drawn: CC, WCC, AC, WAC; without a change of shape: VKC, DKC, HKC";
+        return text + " but not drawn here; made: CC, WCC, AC, WAC, VKC, DKC, HKC";
     }
     name + ": " + alt + " is not one of the alterations made here: CC1.5, WCC2.5, AC3.5-Q60, WAC5-Q30, VKC, DKC, HKC, VKC-DKC, VKC-HKC"
 }

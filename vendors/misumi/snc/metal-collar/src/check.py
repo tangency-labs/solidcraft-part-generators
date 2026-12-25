@@ -1,7 +1,7 @@
 """Spec check of an inserted MISUMI metal collar with a tolerance selection against 2019 US pp.2328-2329, read from data/ on its own (never the design's tables).
 
 The collar stands on z = 0 along the Z axis and its bore V goes through. Checked: one closed body; D, L and V by every circular edge with its height; the
-cylinder faces; no thread. The sizes are the nominal ones: the tolerance letters change no geometry. The small edge chamfers (C0.1 to 0.2, or C0.5 or
+cylinder faces; no thread. The sizes are the nominal ones: the tolerance letters change no geometry, except that H for V gives a long bore its relief. The small edge chamfers (C0.1 to 0.2, or C0.5 or
 less) are not drawn. The middle relief that the page adds to a long bore with the tolerance H may lie anywhere in V +0.1 to +0.5.
 """
 import math

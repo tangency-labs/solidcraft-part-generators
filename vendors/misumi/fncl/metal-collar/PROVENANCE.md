@@ -58,7 +58,7 @@ Sources hash: `sha256:a671129c64a4a3fabc6289f77767a2d3512ec3e366a4d1a2da07bd8a43
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - The small chamfers of all edges are not drawn. The page prints C0.1 to 0.2 for D up to 16 and C0.5 or less above.
-- D (0 / -0.2), V (+0.3 / +0.1) and L (0 / -0.1, or +-0.01 for the precision grade) are drawn at their nominal values. VKC, DKC and HKC change a tolerance only and are kept in the part number.
+- D (0 / -0.2), V (+0.3 / +0.1) and L (0 / -0.1, or +-0.01 for the precision grade) are drawn at their nominal values. VKC, DKC and HKC choose a tolerance and are kept in the part number; VKC also gives a long bore its relief.
 - The page prints L - CC <= 5 and L - (WCC x 2) <= 5, which would forbid a small chamfer on a long collar. They are read as 5 mm or more, like the rule of the taper next to them, AC <= L - 5.
 - WAC cuts both ends; the page prints AC <= L - 5 only. Here both tapers together leave 5 mm of the length.
 - VKC on a V of 8 or more with L of V x 5 or more adds a relief in the middle of the bore, between two ends of V x 2. Its diameter is printed as V +0.1 to +0.5 and drawn at V + 0.3, the middle; a real relief may lie anywhere inside. A note on the part says so.

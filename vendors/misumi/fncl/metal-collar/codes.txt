@@ -80,8 +80,8 @@ FAASC-V2-D6-L16-DKC
 !FNCLB-V10-D30-L20-AC5-Q45  # FNCLB-V10-D30-L20-AC5-Q45: Q 45 is not listed (2019 US catalog p.2326-2327); listed: 15, 20, 30, 60
 !FNCLB-V10-D30-L20-AC6-Q60  # FNCLB-V10-D30-L20-AC6-Q60: AC 6 at Q 60 is too deep (2019 US catalog p.2326-2327); (D - V)/2, 10 mm, must be tan Q x AC + 0.5 or more
 !FNCLB-V10-D30-L20-AC5  # FNCLB-V10-D30-L20-AC5: AC5 is not one of the alterations made here: CC1.5, WCC2.5, AC3.5-Q60, WAC5-Q30, VKC, DKC, HKC, VKC-DKC, VKC-HKC
-!FNCLB-V10-D30-L20-SLC  # FNCLB-V10-D30-L20-SLC: the alteration SLC is printed (2019 US catalog p.2326-2327) but not drawn here; drawn: CC, WCC, AC, WAC; without a change of shape: VKC, DKC, HKC
-!FNCLB-V10-D30-L20-MC3  # FNCLB-V10-D30-L20-MC3: the alteration MC3 is printed (2019 US catalog p.2326-2327) but not drawn here; drawn: CC, WCC, AC, WAC; without a change of shape: VKC, DKC, HKC
+!FNCLB-V10-D30-L20-SLC  # FNCLB-V10-D30-L20-SLC: the alteration SLC is printed (2019 US catalog p.2326-2327) but not drawn here; made: CC, WCC, AC, WAC, VKC, DKC, HKC
+!FNCLB-V10-D30-L20-MC3  # FNCLB-V10-D30-L20-MC3: the alteration MC3 is printed (2019 US catalog p.2326-2327) but not drawn here; made: CC, WCC, AC, WAC, VKC, DKC, HKC
 !FNCLB-V10-D30-L20-KC  # FNCLB-V10-D30-L20-KC: KC is not one of the alterations made here: CC1.5, WCC2.5, AC3.5-Q60, WAC5-Q30, VKC, DKC, HKC, VKC-DKC, VKC-HKC
 !FNCLB-V10-D30-L20-CC1-VKC  # FNCLB-V10-D30-L20-CC1-VKC: CC1-VKC is not one of the alterations made here: CC1.5, WCC2.5, AC3.5-Q60, WAC5-Q30, VKC, DKC, HKC, VKC-DKC, VKC-HKC
 !FNCL-VMA4-D10-L18  # `FNCL-VMA4-D10-L18` is not a MISUMI metal collar ordering code; written as in FNCLB-V10.5-D19.5-L50.5

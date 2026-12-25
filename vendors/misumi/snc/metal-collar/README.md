@@ -15,7 +15,7 @@ Every data row in `data/` cites it. Not made, endorsed or checked by MISUMI.
 | `SNCS` | `SNMS` | 304 stainless steel | none printed |
 
 The first tolerance letter is for D (`G`, `H`, `N` or `X`), the second for V (`H`, `N` or `X`). `-LCB` to `-LCE` (standard grade) and `-LSB` to
-`-LSE` (precision grade) choose another tolerance of L. None of them changes the model.
+`-LSE` (precision grade) choose another tolerance of L. None of them changes the model, except that H for V gives a long bore its relief.
 
 A code that the page does not offer is refused with the reason, in the same words from SolidCraft and the checker.
 
