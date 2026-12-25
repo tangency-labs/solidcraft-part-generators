@@ -1117,7 +1117,7 @@
    ],
    "path": "vendors/misumi/ach6/slotted-shim",
    "level": "Reviewed",
-   "sources_hash": "sha256:77754c5be6d371d9de82fe9ec22a0b96f057d4b698ac91ba9b9938a94c1ca55b"
+   "sources_hash": "sha256:8d813b58ad9a8f57b753ed515b16c5b8a617138626087cae0b9bbc1cdacf362a"
   },
   {
    "id": "misumi.afbd.idler",

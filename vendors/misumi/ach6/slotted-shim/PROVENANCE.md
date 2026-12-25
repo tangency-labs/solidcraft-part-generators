@@ -35,7 +35,7 @@ Data tables (every row cites a source id and page):
 - `data/refused.csv`: 2 rows
 - `data/specs.csv`: 4 rows
 
-Sources hash: `sha256:77754c5be6d371d9de82fe9ec22a0b96f057d4b698ac91ba9b9938a94c1ca55b` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:8d813b58ad9a8f57b753ed515b16c5b8a617138626087cae0b9bbc1cdacf362a` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -70,7 +70,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.ach6.slotted-shim",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:77754c5be6d371d9de82fe9ec22a0b96f057d4b698ac91ba9b9938a94c1ca55b"
+  "sources_hash": "sha256:8d813b58ad9a8f57b753ed515b16c5b8a617138626087cae0b9bbc1cdacf362a"
 }
 ```
 

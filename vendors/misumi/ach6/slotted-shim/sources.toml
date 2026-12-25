@@ -46,4 +46,4 @@ source = ["S1"]
 source_text = "printed table"
 page = "1899 material table"
 status = "published"
-note = "src/catalogue.py MATERIAL"
+note = "the material name is a constant of the checker"
