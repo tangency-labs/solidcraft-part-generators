@@ -1,0 +1,60 @@
+# Where every number of this generator comes from. S1 is printed page = PDF page - 4.
+[meta]
+clean_room = "Public HIWIN catalog only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "2741777802b68b1f572a614fbf2a2abe1a57ef7ed1a0eccef99d8af9d8247099"
+catalogue = "HIWIN \"Ballscrews Technical Information\", form S99TE22-2009"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Ballscrew-Catalog-1.pdf"
+pages = "p.70-71 (RSI table and drawing), p.39 (nomenclature), p.15 (accuracy), p.36 (longest shafts); printed page numbers, PDF page = printed + 4. The PDF is encrypted without a password for reading"
+
+[[dimension]]
+id = 1
+item = "Nut table: nominal diameter, lead, circuits, nut D and L, keyway K, W, H and K1"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "p.70-71 table"
+status = "published"
+note = "data/sizes.csv. Two D values in one row: the note under the table calls the smaller one the minimum nut diameter available. In every row 2 x K1 + K = L."
+
+[[dimension]]
+id = 2
+item = "Which feature each letter ends at: K over the round ends of the keyway, K1 from the end face to the keyway, H from the outer surface"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "p.70, side view and end view (the same drawing stands on p.71)"
+status = "labelled"
+note = "data/rules.csv"
+
+[[dimension]]
+id = 3
+item = "Longest shaft by diameter and accuracy grade"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "p.36 Table 4.10"
+status = "published"
+note = "data/lengths.csv"
+
+[[dimension]]
+id = 4
+item = "Accuracy values and their grades C0 to C6"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "p.15 Table 4.2 (300p row) and Table 4.3"
+status = "published"
+note = "data/accuracy.csv"
+
+[[dimension]]
+id = 5
+item = "Ordering code: start type, diameter, lead, turns, nut type, thread length, total length, accuracy; note letters and optional functions"
+value = ""
+source = ["S1"]
+source_text = "printed figure"
+page = "p.39 HIWIN Ballscrew Nomenclature; the example of p.35 is written with 1R"
+status = "published"
+note = "data/marks.csv"

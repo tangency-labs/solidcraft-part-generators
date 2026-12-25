@@ -1,0 +1,52 @@
+id = "hiwin.rsi.ball-screw"
+name = "HIWIN RSI ball screws, ground round single nut with keyway and internal ball return"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.57.0"
+preview_code = "R32-10T4-RSI-250-350-0.018"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Ball screw", "RSI ball screw", "RSI"]
+keywords = ["ball screw", "ground ball screw", "ball nut", "round ball nut", "cylindrical ball nut", "internal recirculation", "linear motion"]
+vendor   = "HIWIN"
+
+[[declares.matches]]
+id         = "nut"
+generator  = "rsi-ball-screw"
+pattern    = '^(?P<start>1?R)(?P<dia>16|20|25|32|40|50|63|80|100)-(?P<turns>[0-9.]+T[0-9])-RSI$'
+flags      = "i"
+confidence = "exact"
+params     = { start = "{start}", dia = "{dia}", turns = "{turns}" }
+examples          = ["R32-10T4-RSI", "1R32-10T4-RSI"]
+negative_examples = ["R32-10T4-FSI", "2R32-10T4-RSI"]
+
+[[declares.matches]]
+id         = "nut-on-shaft"
+generator  = "rsi-ball-screw"
+pattern    = '^(?P<start>1?R)(?P<dia>16|20|25|32|40|50|63|80|100)-(?P<turns>[0-9.]+T[0-9])-RSI-(?P<tail>[0-9]+-[0-9]+-0\.0[0-9]+)$'
+flags      = "i"
+confidence = "exact"
+params     = { start = "{start}", dia = "{dia}", turns = "{turns}", tail = "{tail}" }
+examples          = ["R32-10T4-RSI-800-1000-0.018"]
+negative_examples = ["R32-10T4-RSI-1000", "R32-10T4-RSI-800-1000-0.018-M"]
+
+[inputs]
+start = { choices = ["R", "1R"] }
+dia = { choices = ["16", "20", "25", "32", "40", "50", "63", "80", "100"] }
+
+[guarantee]
+not_guaranteed = [
+  "The shaft is a plain cylinder at the nominal diameter (appearance, approximate) over the whole total length. Its ends are machined to the customer's drawing; none is printed for RSI on p.70-71, so none is drawn. The thread length is stated on the part and not drawn, and the catalog does not say where along the shaft it lies.",
+  "The bore of the nut is drawn at the nominal diameter of the shaft (appearance, approximate). Screw and nut touch there and do not overlap. Ball groove, balls, ball return and wipers are left out.",
+  "The nut stands in the middle of the shaft: a chosen place, not a catalog dimension.",
+  "Longest shafts are those of Table 4.10 for the accuracy grade; longer ones are available upon request and are refused here.",
+  "Where the table prints two nut diameters, the larger one is drawn. The catalog calls the smaller one the minimum nut diameter available and prints no code for it; the smaller value is named in the part description.",
+  "The nut diameter D g6 and the keyway width W P9 are drawn at their nominal sizes. Edge chamfers and the recesses at the nut ends are drawn without a size and are left out.",
+  "The drawing shows no oil hole on this nut, so none is made.",
+  "Options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1, C2, Q1), left hand threads and more than one start are refused. Load ratings, preload, mass, material and accuracy are stated or left out and never checked."
+]
