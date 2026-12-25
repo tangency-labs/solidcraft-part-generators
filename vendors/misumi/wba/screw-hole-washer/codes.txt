@@ -1,0 +1,62 @@
+# Every D with the ends of the ranges of V and Q, the types take turns.
+WBAC20-V3-Q10.5-T2
+WBAB20-V5-Q13.5-T10
+WBAM20-V3.5-Q13-T5
+WBAA25-V3-Q10.5-T2
+WBAS25-V9.5-Q17-T10
+WBAC25-V3.5-Q16.5-T5
+WBAB30-V3-Q12-T2
+WBAM30-V10-Q20-T10
+WBAA30-V3.5-Q19.5-T5
+WBAB35-V3-Q12-T2
+WBAM35-V16-Q25-T10
+WBAA35-V3.5-Q24.5-T5
+WBAB40-V3-Q12-T2
+WBAM40-V20-Q30-T10
+WBAA40-V3.5-Q29.5-T5
+WBAB50-V3-Q14-T2
+WBAM50-V22-Q35-T10
+WBAA50-V3.5-Q34.5-T5
+WBAB60-V3-Q14-T2
+WBAM60-V28-Q40-T10
+WBAA60-V3.5-Q39.5-T5
+# FC, a blind center hole: shallowest and deepest.
+WBAS30-V10-Q18.5-T4-FC2
+WBAC30-V10-Q20-T10-FC8
+WBAS35-V10-Q18.5-T4-FC2
+WBAC35-V16-Q25-T10-FC8
+WBAS40-V10-Q18.5-T4-FC2
+WBAC40-V20-Q30-T10-FC8
+WBAS50-V10-Q19.5-T4-FC2
+WBAC50-V22-Q35-T10-FC8
+WBAS60-V10-Q19.5-T4-FC2
+WBAC60-V28-Q40-T10-FC8
+# T 1, and the part number examples of the page.
+WBAC20-V5-Q12.5-T1
+WBAM60-V28-Q40-T1
+WBAB30-V8-Q18-T3
+WBAS40-V10-Q25-T10-FC3
+# Refused, with the reason both readers give.
+!WBAB45-V8-Q18-T3  # WBAB45-V8-Q18-T3: D 45 is not listed (2019 US catalog p.2319); listed: 20, 25, 30, 35, 40, 50, 60
+!WBAB20-V5.5-Q13-T3  # WBAB20-V5.5-Q13-T3: V 5.5 is not listed for D 20 (2019 US catalog p.2319); listed: 3 to 5 in 0.5 mm steps
+!WBAB20-V4.25-Q13-T3  # WBAB20-V4.25-Q13-T3: V 4.25 is not listed for D 20 (2019 US catalog p.2319); listed: 3 to 5 in 0.5 mm steps
+!WBAB20-V3-Q10-T3  # WBAB20-V3-Q10-T3: Q 10 is not listed for D 20 (2019 US catalog p.2319); listed: 10.5 to 13.5 in 0.5 mm steps
+!WBAB20-V3-Q14-T3  # WBAB20-V3-Q14-T3: Q 14 is not listed for D 20 (2019 US catalog p.2319); listed: 10.5 to 13.5 in 0.5 mm steps
+!WBAB60-V28.5-Q40-T3  # WBAB60-V28.5-Q40-T3: V 28.5 is not listed for D 60 (2019 US catalog p.2319); listed: 3 to 28 in 0.5 mm steps
+!WBAB30-V8-Q18-T3.5  # WBAB30-V8-Q18-T3.5: T 3.5 is not listed (2019 US catalog p.2319); listed: 1 to 10 in 1 mm steps
+!WBAB30-V8-Q18-T11  # WBAB30-V8-Q18-T11: T 11 is not listed (2019 US catalog p.2319); listed: 1 to 10 in 1 mm steps
+!WBAB25-V9.5-Q16.5-T3  # WBAB25-V9.5-Q16.5-T3: Q must be V + d + 4 or more, 17 mm (2019 US catalog p.2319); d is 3.5 for D 25
+!WBAB40-V20-Q28-T3  # WBAB40-V20-Q28-T3: Q must be V + d + 4 or more, 28.5 mm (2019 US catalog p.2319); d is 4.5 for D 40
+!WBAA30-V8-Q18-T1  # WBAA30-V8-Q18-T1: T must be 2 mm or more for WBAA (2019 US catalog p.2319)
+!WBAS40-V9.5-Q25-T10-FC3  # WBAS40-V9.5-Q25-T10-FC3: FC needs V 10 or more (2019 US catalog p.2319)
+!WBAS40-V10-Q25-T10-FC1  # WBAS40-V10-Q25-T10-FC1: FC must be 2 to 8 mm in 1 mm steps for T 10 (2019 US catalog p.2319)
+!WBAS40-V10-Q25-T10-FC9  # WBAS40-V10-Q25-T10-FC9: FC must be 2 to 8 mm in 1 mm steps for T 10 (2019 US catalog p.2319)
+!WBAS40-V10-Q25-T10-FC3.5  # WBAS40-V10-Q25-T10-FC3.5: FC must be 2 to 8 mm in 1 mm steps for T 10 (2019 US catalog p.2319)
+!WBAS40-V10-Q25-T3-FC2  # WBAS40-V10-Q25-T3-FC2: FC needs T 4 or more (2019 US catalog p.2319)
+!WBAS40-V10-Q25-T10-FC  # WBAS40-V10-Q25-T10-FC: FC is written with its depth, as in FC3 (2019 US catalog p.2319)
+!WBAS40-V10-Q25-T10-TKC  # WBAS40-V10-Q25-T10-TKC: the alteration TKC is not printed for this type (2019 US catalog p.2319); printed: FC
+!WBAS40-V10-Q25-T10-FC3-FC4  # WBAS40-V10-Q25-T10-FC3-FC4: the alteration FC3-FC4 is not printed for this type (2019 US catalog p.2319); printed: FC
+!WBAB30V8-Q18-T3  # WBAB30V8-Q18-T3: did you mean WBAB30-V8-Q18-T3?
+!WBAB30-V8-Q18T3  # WBAB30-V8-Q18T3: did you mean WBAB30-V8-Q18-T3?
+!WBAB30-V8-T3  # `WBAB30-V8-T3` is not a MISUMI washer with screw holes ordering code; written as in WBAB30-V8-Q18-T3
+!WBAB30-8-18-3  # `WBAB30-8-18-3` is not a MISUMI washer with screw holes ordering code; written as in WBAB30-V8-Q18-T3

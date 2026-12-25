@@ -1,0 +1,18 @@
+{"commands": [
+  {"command": "parameters.add", "params": {"name": "part_type", "expression": "SNCC", "unit": "text", "comment": "Ordering type"}},
+  {"command": "parameters.add", "params": {"name": "rest", "expression": "-NN-V40-D60-L100", "unit": "text", "comment": "Ordering code after the type"}},
+  {"command": "parameters.add", "params": {"name": "v", "expression": "40", "unit": "mm", "comment": "V, diameter of the bore"}},
+  {"command": "parameters.add", "params": {"name": "d", "expression": "60", "unit": "mm", "comment": "D, outside diameter"}},
+  {"command": "parameters.add", "params": {"name": "length", "expression": "100", "unit": "mm", "comment": "L, end to end"}},
+  {"command": "parameters.add", "params": {"name": "relief_d", "expression": "40.3", "unit": "mm", "comment": "Diameter of the relief, V and the middle of the printed +0.1 to +0.5"}},
+  {"command": "parameters.add", "params": {"name": "relief_at", "expression": "40", "unit": "mm", "comment": "Bore V left at each end of the relief, V x 2"}},
+  {"command": "parameters.add", "params": {"name": "relief_len", "expression": "20", "unit": "mm", "comment": "Length of the relief, L less the two ends"}},
+  {"command": "component.create", "params": {"name": "Metal collar"}},
+  {"command": "solid.cylinder", "params": {"name": "Outside", "diameter": "d", "height": "length", "base": [0, 0, 0], "axis": "Z", "operation": "new", "body_name": "Main"}},
+  {"command": "solid.cylinder", "params": {"name": "Bore", "diameter": "v", "height": "length", "base": [0, 0, 0], "axis": "Z", "operation": "cut", "targets": ["Main"]}},
+  {"command": "solid.cylinder", "params": {"name": "Relief", "diameter": "relief_d", "height": "relief_len", "base": [0, 0, "relief_at"], "axis": "Z", "operation": "cut", "targets": ["Main"]}},
+  {"command": "config.configure", "params": {"params": ["part_type", "rest", "v", "d", "length", "relief_d", "relief_at", "relief_len"], "features": ["Relief"]}},
+  {"command": "config.row", "params": {"name": "plain", "values": {"param:v": "40", "param:d": "60", "param:length": "100", "suppress:Relief": true}}},
+  {"command": "config.row", "params": {"name": "relief", "values": {"param:v": "20", "param:d": "60", "param:length": "100", "param:relief_d": "20.3", "param:relief_at": "40", "param:relief_len": "20", "suppress:Relief": false}}},
+  {"command": "config.activate", "params": {"row": "plain"}}
+]}

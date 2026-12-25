@@ -1,0 +1,49 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-25"
+commit = "e4abadcb8b0fa2be62c4244ece1a8de754e9cac6"
+sources_hash = "sha256:d74da248dc693cd023086a53cceaf00f980a76311aefc4e48c2498d1d8b1b729"
+method = "Rendered pp.2330-2331 large and wrote down every type, size, drawing letter with the feature its extension lines end at, and the holes before opening the generator. Then compared data/ by script with that transcription, and traced each letter through the reader tables, the code reader, the recipe and the checker. The catalog PDF has the sha256 in sources.toml. Tolerances, material, surface treatment and hardness were compared as text only. Not checked: nothing was built or run, neither the design nor its check nor the code reader; the reader, the recipe and the checker were read as text. On 2026-12-25 edition _003 was read whole by another reader, who had seen sources.toml and this file before, wrote down both rendered pages before opening data/, the code reader, the recipe and the checker, compared the codes of codes.txt and the reader tables by a script outside the repository, and looked at the alterations of edition _002 beside it; the sha256 matches, _004 and _005 of the page do not exist, and nothing was built or run."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2330: all 21 types with grade, material, surface treatment and hardness agree; TCLB, TCLM, TCLA and TCLSS are the only standard types, FTCLMC, FTCLMB, FTCLMM and FTCMSH the only precision ones. The page prints 45~50 HRC min. where the data says 45 to 50 HRC, and adds that thin or long 1045 hardened parts may fall below 45; text only."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2330 Standard Flange: all 13 V rows with every D and both ends of L compared cell by cell. The table of available types beside it ends L at the same place, except V 2, where its first band runs to 25.0 and the size table stops at 16.0; the stricter one is used."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2330 Standard Type: the flange is at the left end, (D+4) across it and 5 along the axis from the left face to the shoulder; L runs from the left face to the right end, so it includes the flange. The recipe stands the part on the flange at z = 0 with the same extents."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2330 and 2331: V 2.0, 2.6 and 3.0 to 55.0 by 0.5; six rows of D with their H; T 1 to 20 by 1 mm (standard) and 1.0, 2.0 or 3.0 to 20.0 by 0.5 mm (precision); L 10.0 to 100.0 by 0.1. H ends at the flange, D at the plain part, V at the dashed bore walls."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "General rule: wall 1 up to L 50.0, 3 from 50.1. FTCLSK and FTCLBB: V at most D - 2, D - 4 or D - 6 by D, under a heading of their own; the page does not say whether the general rule holds for them too. Keeping both is the strict reading and is named under not_guaranteed. The two readings differ only above L 50 and D up to 30: there a V between D - 6 and the printed D - 4 or D - 2 is refused. FTCLBB 2 <= T <= L - 2, T <= L - 1 for the others, H - D >= 2 and L <= V x 8 agree. The precision grade prints the rule by D only."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2331: the four TC and five TS codes agree with both limits. TSB is printed as the ordering code of its own cell and again in the cell headed TSC, whose limits are +0.06 / +0.01; the code list above the table names TSA, TSB, TSC, TSD and TSE, so TSC is right."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "2331: CC is drawn on the outer rim of the end away from the flange, as the recipe cuts it; 0.5 mm steps, and edition _003 prints CC < (D-V)/2 - 0.5, where _002 had (D-V)/2. WCC is really gone: _003 prints only CC as the code, as the ordering example and in both limits, while _002 still had the example WCC2.5 and CC / WCC in the limits. VKC limits D >= 6, V >= 3, L <= V x 5 and the D - V table agree; no alteration for standard, anodized and hardened types. Two rules of the generator are not on the page and are named under not_guaranteed: CC must be less than L - T, and one alteration per code (the page forbids combinations for SLC only)."
+
+[[holes]]
+codes = '.+'
+holes = 1
+source = "S1"
+page = "2330"
+note = "one bore V from end to end through the flange and the plain part; the set screw holes of MC and WMC and the thread of VM and VMA belong to alterations that are refused"

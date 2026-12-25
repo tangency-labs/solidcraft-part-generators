@@ -1,0 +1,17 @@
+# One row per D of the types whose D brings its own V, P and H. T, and H of the T configurable types, come from the code.
+[[rows]]
+designs = ["wz-counterbored-washer"]
+match = "\\d+"
+data = "sizes.csv"
+key = "{key}"
+[rows.values]
+d = "d"
+v = "v"
+p = "p"
+h = "h"
+
+[[rows]]
+designs = ["wz-counterbored-washer"]
+match = "configurable"
+[rows.unchecked]
+"*" = "D, V, P, H and T come from the code"

@@ -1,0 +1,12 @@
+key,value,meaning,source,page,status
+wall,2,V is at most D - 2,S1,2328,published
+fit_d,9,least D with the tolerance G or H,S1,2328,published
+fit_large,31,from this D the second row of fits.csv holds,S1,2328,published
+d_small,10,up to this D the length ends at l_small,S1,2328,published
+l_small,64,largest L up to d_small,S1,2328,published
+l_over_v,8,L is at most V x 8,S1,2328,published
+relief_v,8,V with the tolerance H from this size on,S1,2328,published
+relief_l,4,... and L of V x 4 or more: a middle relief is added; at L = V x 4 it has no length,S1,2328,published
+relief_ends,2,length of the bore V left at each end of the relief: V x 2,S1,2328,published
+relief_lower,0.1,diameter of the relief: V and at least this,S1,2328,published
+relief_upper,0.5,diameter of the relief: V and at most this,S1,2328,published

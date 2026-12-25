@@ -1,0 +1,54 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-25"
+commit = "e4abadcb8b0fa2be62c4244ece1a8de754e9cac6"
+sources_hash = "sha256:ddc6810d26fa7efe5d18dd59a68b70fda9e3a3558f9fcd7450975d9b0834c4bc"
+method = "Rendered pp.2326-2327 large and wrote down every type, size, drawing letter with the feature its extension lines end at, and the holes before opening the generator. Then compared data/ by script with that transcription, and traced each letter through the reader tables, the code reader, the recipe and the checker. The catalog PDF has the sha256 in sources.toml. Tolerances, concentricity, surface roughness, material and surface treatment were compared as text only. Not checked: nothing was built or run, neither the design nor its check nor the code reader; the reader, the recipe and the checker were read as text. Later, by another reader, row 5 was read again after the relief got drawn: the note and the figure on p.2327 were rendered large and compared, by a reader who had already seen the generator's files, with data/, the code reader, the recipe and the checker as text; nothing was built or run, and no other value changed since the first reading. On 2026-12-25 edition _001 was read whole by another reader, who had seen sources.toml and this file before, wrote down both rendered pages before opening data/, the code reader, the recipe and the checker, and compared the codes of codes.txt and the reader tables by a script outside the repository; the sha256 matches, _002 to _004 of the page do not exist, and nothing was built or run."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2326: all eleven standard and nine precision types with material and surface treatment agree; FNCLBB and FNCLAB have a dash in the precision column. FNCA and FNCAA, in red, share the 2017 aluminum alloy cell and have a dash for the surface treatment."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2326: V 2.0, 2.6 and 3.0 to 90.0 by 0.5; D 4.0 to 20.0 by 0.5 and 21 to 100 by 1; L by 0.1. The standard grade prints L 10.0 to 64.0 for D 4.0 to 10.0, 10.0 to 100.0 for D 10.5 to 75 and both 10.0 to 75.0 and 75.1 to 100.0** from D 76; the precision grade prints 10.0 to 100.0 for every D. V ends at the bore walls, D at the outside, L at the two end faces."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2326: two stars (L 75.1 to 100.0 with D 76 to 100) exclude FNCLA, FNCLAB and FNCA; the star of the precision table (D 61 to 100) excludes FNCAA, FAASC, FSASC and FSASCR. The note with one star under the standard table still names FNCLBB, FNCLA and FNCLAB, but no cell there has one star; sources.toml says so. All agree."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2326: *1 wall 1 up to L 50.0 and 2 from 50.1; *2 five steps of V by D for 2017 aluminum alloy and brass, so for FNCA, FNCAA and FAASC too; *3 L <= V x 8. All agree. That *1 holds together with *2 is a reading and is named."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2327: VKC needs D >= 6 and V >= 3, DKC and HKC D >= 6 and not FNCLAB; both tables print the same ten D - V steps. The relief comes at V >= 8 with L >= V x 5, at the center: its diameter is V +0.1 to +0.5 and an H7 length of V x 2 is left at each end, so it is L - V x 4 long, never less than V. The part has it there at V + 0.3, the middle of the printed range; that choice is ours and is named."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2327: CC cuts the outer rim of one end, WCC of both; 0.5 mm steps, at most 10, under (D-V)/2, and the column of CV names CC and WCC in its wall rules -0.7 (D up to 16) and -1 (D from 16.5) too, so the stricter rule is applied. D <= 20 stands alone in the column of CV and is applied to CV and WCV only; both readings are named. The page still prints L-CC<=5 and L-(WCCx2)<=5, while the new column beside it prints L-CV>=5 and L-(WCVx2)>=5; 5 or more is the sensible reading, and it is named. AC and WAC run along the axis from the end face to the shoulder and Q lies between the taper and the outside, as the recipe cuts them. For AC the page prints AC<=L-5, for WAC no length rule at all, so 5 mm left between both tapers is stricter than the page; named."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The tangents of 15, 20, 30 and 60 degrees are right; the page asks for (D-V)/2 >= tan Q x AC (WAC) + 0.5, and names WAC in this rule."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "2327: CV widens the bore at one end, at the right in the figure, WCV at both; the outside keeps its corners. 0.5 mm steps, more than 0.5 and at most 10, D up to 20, under (D-V)/2-0.7 up to D 16 and (D-V)/2-1 from D 16.5, L-CV and L-(WCVx2) 5 or more, never together with CC or WCC. The recipe cuts a cone from V at the depth CV to V + 2 x CV in the end face, and the check measures it from the bore wall, across the face and along the axis. CVE is rightly refused: the page heads it 0.1 mm units but prints 1 mm increments, and gives only CVE > 13, no upper limit and no V for the code."
+
+[[holes]]
+codes = '.+'
+holes = 1
+source = "S1"
+page = "2326"
+note = "one bore V from end to end; the relief that VKC adds to a long bore is part of it; the holes of MC and WMC belong to alterations that are refused"

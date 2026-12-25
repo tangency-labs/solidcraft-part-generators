@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "23715afb8d74f651fc1de637675381926cca08321652b8d76e808cb939e8fab4"
+catalogue = "MISUMI FA catalog 2019 US: Metal Collars, Standard / Precision Grade with Configurable Dimensions and Tolerances"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2328.pdf"
+pages = "2328-2329 (both pages of the PDF); no edition _002 is published"
+
+[[dimension]]
+id = 1
+item = "Types with their grade, material and surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2328 table at the top"
+status = "published"
+note = "data/types.csv; merged material cells read as drawn."
+
+[[dimension]]
+id = 2
+item = "Tolerance letters"
+value = ""
+source = ["S1"]
+source_text = "printed tables"
+page = "2328 D Tolerance, V Tolerance"
+status = "published"
+note = "data/fields.csv; the values are named in generator.toml and drawn nowhere."
+
+[[dimension]]
+id = 3
+item = "V, D and L"
+value = ""
+source = ["S1"]
+source_text = "printed tables"
+page = "2328 Standard Grade, Precision Grade"
+status = "published"
+note = "data/fields.csv; both grades print the same ranges."
+
+[[dimension]]
+id = 4
+item = "Least D and walls with G or H"
+value = ""
+source = ["S1"]
+source_text = "printed table and note"
+page = "2328 table D, V"
+status = "published"
+note = "data/fits.csv and data/limits.csv."
+
+[[dimension]]
+id = 5
+item = "L <= V x 8 and the L of small D"
+value = ""
+source = ["S1"]
+source_text = "printed note and table"
+page = "2328"
+status = "published"
+note = "data/limits.csv."
+
+[[dimension]]
+id = 6
+item = "Middle relief"
+value = ""
+source = ["S1"]
+source_text = "printed note and figure"
+page = "2328"
+status = "published"
+note = "data/limits.csv, relief_v and relief_l say when it comes, relief_ends, relief_lower and relief_upper its sizes: V +0.1 to +0.5 between two ends of V x 2."
+
+[[dimension]]
+id = 7
+item = "Alterations of the tolerance of L"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2329 Part Number Alterations"
+status = "published"
+note = "data/types.csv, column alterations."

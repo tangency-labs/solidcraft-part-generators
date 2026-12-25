@@ -1,0 +1,11 @@
+key,form,other,material,surface,source,page,status
+STN,solid,STA,"1045 carbon steel or equivalent, case induction hardened, 58 HRC or more",none printed,S1,2230,published
+STNM,solid,STAM,"1045 carbon steel or equivalent, case induction hardened, 58 HRC or more",electroless nickel plating,S1,2230,published
+MSTNM,solid,MSTAM,1045 carbon steel or equivalent,electroless nickel plating,S1,2230,published
+GSTNM,solid,GSTAM,1045 carbon steel or equivalent,black oxide,S1,2230,published
+STNUG,solid,SMSTAM,304 stainless steel,none printed,S1,2230,published
+STA,hollow,STN,"1045 carbon steel or equivalent, case induction hardened, 58 HRC or more",none printed,S1,2230,published
+STAM,hollow,STNM,"1045 carbon steel or equivalent, case induction hardened, 58 HRC or more",electroless nickel plating,S1,2230,published
+MSTAM,hollow,MSTNM,1045 carbon steel or equivalent,electroless nickel plating,S1,2230,published
+GSTAM,hollow,GSTNM,1045 carbon steel or equivalent,black oxide,S1,2230,published
+SMSTAM,hollow,STNUG,304 stainless steel,none printed,S1,2230,published

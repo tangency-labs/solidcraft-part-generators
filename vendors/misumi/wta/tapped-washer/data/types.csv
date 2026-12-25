@@ -1,0 +1,13 @@
+key,form,material,surface,source,page,status
+WTAB,fixed,1045 carbon steel or equivalent,black oxide,S1,2318,published
+WTAM,fixed,1045 carbon steel or equivalent,electroless nickel plating,S1,2318,published
+WTAS,fixed,304 stainless steel,none printed,S1,2318,published
+TWTAB,tconf,1045 carbon steel or equivalent,black oxide,S1,2318,published
+TWTAM,tconf,1045 carbon steel or equivalent,electroless nickel plating,S1,2318,published
+TWTAS,tconf,304 stainless steel,none printed,S1,2318,published
+FWTAC,conf,1045 carbon steel or equivalent,none printed,S1,2318,published
+FWTAB,conf,1045 carbon steel or equivalent,black oxide,S1,2318,published
+FWTAM,conf,1045 carbon steel or equivalent,electroless nickel plating,S1,2318,published
+FWTAA,conf,2017 aluminum alloy,clear anodize,S1,2318,published
+FWTAAB,conf,2017 aluminum alloy,black anodize,S1,2318,published
+FWTAS,conf,304 stainless steel,none printed,S1,2318,published

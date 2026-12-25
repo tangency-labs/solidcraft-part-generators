@@ -1,0 +1,24 @@
+== MSTNM30-67-MTC12
+PASS      one closed body                                       spec         1  got          1           [S1 2019 US p.2230]
+PASS      end next to the groove at x = 0                       spec         0  got     0.0000  +-0.002  [S1 2019 US p.2230]
+PASS      L, the other end                                      spec        67  got    67.0000  +-0.002  [S1 2019 US p.2230]
+PASS      D/2 toward -Y                                         spec       -15  got   -15.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 29.98 to 29.993
+PASS      D/2 toward +Y                                         spec        15  got    15.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 29.98 to 29.993
+PASS      D/2 toward -Z                                         spec       -15  got   -15.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 29.98 to 29.993
+PASS      D/2 toward +Z                                         spec        15  got    15.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 29.98 to 29.993
+PASS      edges of the diameter D at x                          spec 0.000, 27.000, 33.000, 67.000  got 0.000, 27.000, 33.000, 67.000           [S1 2019 US p.2230] both ends, and the two sides of the groove h wide about x = l
+PASS      groove bottom of the diameter (D1) inside the groove  spec       yes  got        yes           [S1 2019 US p.2230] a printed reference dimension
+PASS      edges of the bore for M12 at x                        spec 43.000, 67.000  got 43.000, 67.000           [S1 2019 US p.2230] MTC: only in the end away from the groove, M x 2 deep
+PASS      bore for M12, smaller than the thread                 spec       yes  got        yes           [S1 2019 US p.2230]
+PASS      radii of the cylinder faces                           spec 5.100, 13.500, 15.000  got 5.100, 13.500, 15.000           [S1 2019 US p.2230]
+PASS      threads                                               spec         1  got          1           [S1 2019 US p.2230]
+PASS      thread size                                           spec       M12  got        M12           [S1 2019 US p.2230]
+PASS      thread from x                                         spec        43  got    43.0000  +-0.01   [S1 2019 US p.2230]
+PASS      thread to x                                           spec        67  got    67.0000  +-0.01   [S1 2019 US p.2230]
+GAP       tap drill diameter                                    spec not printed  got          -           [S1 2019 US p.2230] never checked
+GAP       drill beyond the thread depth, and its point          spec not printed  got          -           [S1 2019 US p.2230] never checked
+GAP       slope of the groove flanks                            spec drawn at 45 degrees  got          -           [S1 2019 US p.2230] measured from the drawing; never checked
+GAP       fit g6 of D                                           spec limits printed  got          -           [S1 2019 US p.2230] never checked
+GAP       material and hardness                                 spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.2230] never checked
+GAP       number of holes, counted on the page                  spec         1  got          -           [S1 p.2230] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+16/16 passed, 6 declared gaps (GAP rows: shown, not counted)

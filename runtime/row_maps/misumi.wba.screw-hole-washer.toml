@@ -1,0 +1,9 @@
+# One row per D. V, Q, T and the depth of the center hole come from the code.
+[[rows]]
+designs = ["wba-screw-hole-washer"]
+match = "\\d+"
+data = "sizes.csv"
+key = "{key}"
+[rows.values]
+d = "d"
+hole = "hole"

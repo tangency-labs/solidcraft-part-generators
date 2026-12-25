@@ -1,0 +1,4 @@
+key,names,tags,example,source,page,status
+fixed,D|M|T,||,WTAB12-6-5,S1,2318,labelled
+tconf,D|M|T,||,TWTAB12-6-5.5,S1,2318,labelled
+conf,D|M|T,D|M|T,FWTAM-D20-M5-T4.5,S1,2318,labelled

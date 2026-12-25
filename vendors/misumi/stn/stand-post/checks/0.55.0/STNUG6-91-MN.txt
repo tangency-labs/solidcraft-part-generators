@@ -1,0 +1,16 @@
+== STNUG6-91-MN
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2230]
+PASS      end next to the groove at x = 0       spec         0  got     0.0000  +-0.002  [S1 2019 US p.2230]
+PASS      L, the other end                      spec        91  got    91.0000  +-0.002  [S1 2019 US p.2230]
+PASS      D/2 toward -Y                         spec        -3  got    -3.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 5.988 to 5.996
+PASS      D/2 toward +Y                         spec         3  got     3.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 5.988 to 5.996
+PASS      D/2 toward -Z                         spec        -3  got    -3.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 5.988 to 5.996
+PASS      D/2 toward +Z                         spec         3  got     3.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 5.988 to 5.996
+PASS      edges of the diameter D at x          spec 0.000, 91.000  got 0.000, 91.000           [S1 2019 US p.2230] MN: no groove
+PASS      other round edges                     spec         0  got          0           [S1 2019 US p.2230]
+PASS      radii of the cylinder faces           spec     3.000  got      3.000           [S1 2019 US p.2230]
+PASS      threads                               spec         0  got          0           [S1 2019 US p.2230]
+GAP       fit g6 of D                           spec limits printed  got          -           [S1 2019 US p.2230] never checked
+GAP       material and hardness                 spec 304 stainless steel  got          -           [S1 2019 US p.2230] never checked
+GAP       number of holes, counted on the page  spec         0  got          -           [S1 p.2230] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+11/11 passed, 3 declared gaps (GAP rows: shown, not counted)

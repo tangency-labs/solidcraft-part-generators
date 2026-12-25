@@ -1,0 +1,18 @@
+== SWMC-NN-D10.5-V8.5-T1.1
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2312-2313]
+PASS      lower face at z = 0                   spec         0  got     0.0000  +-0.002  [S1 2019 US p.2312-2313]
+PASS      T, the upper face                     spec       1.1  got     1.1000  +-0.002  [S1 2019 US p.2312-2313] nominal
+PASS      D/2 toward -X                         spec     -5.25  got    -5.2500  +-0.002  [S1 2019 US p.2312-2313] nominal
+PASS      D/2 toward +X                         spec      5.25  got     5.2500  +-0.002  [S1 2019 US p.2312-2313] nominal
+PASS      D/2 toward -Y                         spec     -5.25  got    -5.2500  +-0.002  [S1 2019 US p.2312-2313] nominal
+PASS      D/2 toward +Y                         spec      5.25  got     5.2500  +-0.002  [S1 2019 US p.2312-2313] nominal
+PASS      edges of D at z                       spec 0.000, 1.100  got 0.000, 1.100           [S1 2019 US p.2312-2313]
+PASS      edges of the bore V at z              spec 0.000, 1.100  got 0.000, 1.100           [S1 2019 US p.2312-2313] through
+PASS      other round edges                     spec         0  got          0           [S1 2019 US p.2312-2313]
+PASS      radii of the cylinder faces           spec 4.250, 5.250  got 4.250, 5.250           [S1 2019 US p.2312-2313]
+PASS      threads                               spec         0  got          0           [S1 2019 US p.2312-2313]
+GAP       small edge chamfers                   spec C0.2 or less up to D 16, C0.5 or less above  got          -           [S1 2019 US p.2312-2313] never checked
+GAP       tolerances of D and V                 spec        NN  got          -           [S1 2019 US p.2312-2313] never checked
+GAP       material and surface treatment        spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.2312-2313] never checked
+PASS      number of holes, counted on the page  spec         1  got          1           [S1 p.2312] one bore V from face to face in every type
+13/13 passed, 3 declared gaps (GAP rows: shown, not counted)

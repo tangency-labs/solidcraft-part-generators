@@ -47,6 +47,25 @@ EXPECTED_CLASHES = {
     **{("misumi.smkb.spacer-washer", code, "vendors/misumi/wfspring/round-wire-spring/parametric/wfspring-coil"):
        "WL is a spring type and a text field also takes letters, so the template reads this washer code; its reader refuses every size that starts with a letter."
        for code in ("WLHM4", "WLHM6", "WLHM10", "WLHS4", "WLHS5", "WLHS8", "WLHS12", "WLM3", "WLM5", "WLM8", "WLM12", "WLS4", "WLS5", "WLS6", "WLS10")},
+    **{("misumi.stn.stand-post", code, "vendors/misumi/msv/dowel-pin/parametric/tapped-pin"):
+       "MST is a dowel pin type and its fields also take letters, so the template reads this post code; its reader always refuses it."
+       for code in ("MSTNM6-150", "MSTNM25-450", "MSTNM30-60", "MSTAM15-350", "MSTAM25-50", "MSTAM40-500", "MSTNM8-116-MN",
+                    "MSTAM10-139-MN", "MSTNM20-223-MN", "MSTAM30-252-MN", "MSTNM50-351-MN", "MSTNM10-35-MTC3", "MSTNM12-35-MTC4",
+                    "MSTNM15-40-MTC4", "MSTNM30-67-MTC12", "MSTNM35-500-MTC12", "MSTNM40-80-MTC10")},
+    **{("misumi.wta.tapped-washer", code, "vendors/misumi/wfspring/round-wire-spring/parametric/wfspring-coil"):
+       "WT is a round wire spring type and a text field also takes letters, so the template reads this washer code; its reader always refuses it."
+       for code in ("WTAB10-2-3", "WTAM10-3-5", "WTAS10-4-8", "WTAB10-5-10", "WTAM12-4-5", "WTAS12-5-8", "WTAB12-6-10", "WTAM12-4-15",
+                    "WTAS16-5-5", "WTAB16-6-8", "WTAM16-8-10", "WTAS16-5-15", "WTAB20-6-8", "WTAM20-8-10", "WTAS20-10-15",
+                    "WTAB20-6-20", "WTAM30-8-10", "WTAS30-10-15", "WTAB30-12-20", "WTAM40-10-10", "WTAS40-12-15", "WTAB40-16-20",
+                    "WTAM50-16-15", "WTAS50-20-20", "WTAB60-16-15", "WTAM60-20-20", "WTAB12-6-5")},
+    **{("misumi.wsr.countersunk-washer", code, "vendors/misumi/fws/metal-washer/parametric/metal-washer"):
+       "FWS is a metal washer type and a text field also takes letters, so the template reads this washer code; its reader always refuses it."
+       for code in ("FWSRC-D10-V2-E2-T2", "FWSRB-D10-V2-E2-T10", "FWSRM-D11-V2.6-E2-T3.5", "FWSRA-D12.5-V2.6-E2-T2.5",
+                    "FWSRS-D20-V3-E6.5-T10", "FWSRC-D12-V3-E2.5-T4", "FWSRB-D21-V3.5-E5-T5", "FWSRM-D31-V7-E10-T10",
+                    "FWSRA-D40-V16-E10-T10", "FWSRS-D41-V30-E3.5-T4", "FWSRC-D54-V30-E10-T10", "FWSRB-D60-V30-E10-T10",
+                    "FWSRM-D60-V2-E2-T2.5", "FWSRA-D38-V30-E2-T9.5", "FWSRS-D18.5-V5.5-E4.5-T6", "FWSRS-D17.5-V6.5-E3-T7.5",
+                    "FWSRB-D17.5-V5-E3-T3-TKC", "FWSRC-D20-V5-E3-T5-TKC", "FWSRM-D21-V5-E3-T5-TKC", "FWSRA-D22-V5-E3-T5-TKC",
+                    "FWSRS-D23-V5-E3-T5-TKC")},
     **{("misumi.cdg.pivot-pin", code, "vendors/misumi/sccn/set-screw-collar/parametric/set-screw-collar"):
        "SCC is a set screw collar type and a text field also takes letters, so the template reads the rest of this "
        "pivot pin code as a size; its reader always refuses such a code."
@@ -69,6 +88,16 @@ EXPECTED_CLASHES = {
                     "SFMRPL25-300-F13-T13", "PSFMRPL25-100-F30-T8", "SSFMRPL25-20-F30-T15", "NSFMRPL30-972-F14-T14",
                     "SSFMRPL30-300-F15-T10", "NSFMRPL35-100-F45-T23", "SFMRPS20-250-F30", "SFMRPL12-300-F15-T7",
                     "SFMRPL8-100-F8-T10")},
+    **{("misumi.kncl.metal-collar", code, "vendors/misumi/fncl/metal-collar/parametric/fncl-metal-collar"):
+       "FNCLC and FSASC are collar types of the other family and a text field also takes the H, so the template reads "
+       "this code; its reader always refuses it."
+       for code in ("FNCLCH-V10.5-D19.5-L50.5", "FNCLBH-V10.5-D30-L30.5-VKC", "FNCLMH-V2-D4-L50", "FNCLSH-V90-D100-L100", "FNCLCH-V89-D91-L50",
+                    "FSASCH-V14-D16-L49.9")},
+    **{("misumi.wsr.countersunk-washer", code, "vendors/misumi/ws/idler-shaft/parametric/ws-shaft"):
+       "WS is an idler shaft type and a text field also takes letters, so the template reads this washer code; its "
+       "reader always refuses it."
+       for code in ("WSRB14-2.5", "WSRM14-4", "WSRS14-5", "WSRB16-3", "WSRM16-4", "WSRS16-5", "WSRB20-3.5", "WSRM20-4", "WSRS20-5", "WSRB25-5",
+                    "WSRM25-6", "WSRS30-6", "WSRB30-8", "WSRM16-3", "WSRB25-6", "WSRM30-8", "WSRM14-2.5")},
     **{("misumi.wsgc.sponge-washer", code, "vendors/misumi/ws/idler-shaft/parametric/ws-shaft"):
        "WS is an idler shaft type and its size field also takes letters, so the template reads this washer code; its "
        "reader always refuses such a code."

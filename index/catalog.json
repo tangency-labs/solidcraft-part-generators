@@ -2824,6 +2824,75 @@
    "sources_hash": "sha256:bc4d9e1e2484dc528f677786742a4aaea97c7f2daf291a80db57326772ec04c3"
   },
   {
+   "id": "misumi.bltb.spacer-block",
+   "name": "MISUMI spacer blocks with two tapped or two through holes (BLT, BLH, FLT and FLH types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Spacer block",
+    "Tapped spacer block",
+    "Riser block",
+    "BLTB",
+    "BLHB",
+    "FLTB",
+    "FLHB"
+   ],
+   "keywords": [
+    "spacer",
+    "spacer block",
+    "riser",
+    "tapped block",
+    "through hole block",
+    "toggle clamp spacer"
+   ],
+   "prefixes": [
+    "BLTB",
+    "BLTM",
+    "BLTA",
+    "BLHB",
+    "BLHM",
+    "BLHS",
+    "FLTB",
+    "FLTM",
+    "FLTA",
+    "FLTS",
+    "FLHB",
+    "FLHM",
+    "FLHA",
+    "FLHS"
+   ],
+   "valid_codes": 79,
+   "matches": [
+    {
+     "id": "spacer-block",
+     "generator": "bltb-spacer-block",
+     "pattern": "^(?P<type>BLT[BMA]|BLH[BMS]|FLT[BMAS]|FLH[BMAS])(?P<rest>[4568]-\\d+-\\d+(?:-\\d+)?(?:-NC)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "BLTB4-38-25",
+      "BLHM8-60-30",
+      "FLTM6-78-35-30",
+      "BLTA8-60-30-NC"
+     ],
+     "negative_examples": [
+      "BLTB4-38",
+      "BLTS4-38-25",
+      "CLBU10-17-33.5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bltb/spacer-block",
+   "level": "Reviewed",
+   "sources_hash": "sha256:8aceefd022ac44181a8b88acfd7ae1992aa0911e89f0bf87619b39402a8f10df"
+  },
+  {
    "id": "misumi.bms.ball-plunger",
    "name": "MISUMI ball plungers (stainless, roller, load adjustable, plastic resin, fine thread, short)",
    "version": "0.1.0",
@@ -5899,6 +5968,80 @@
    "path": "vendors/misumi/fjkb/leveling-bolt",
    "level": "Reviewed",
    "sources_hash": "sha256:7962478d04505bce71f40b3580e610aa14c2cf28e2f6c3f64d4a2078c54e11e4"
+  },
+  {
+   "id": "misumi.fncl.metal-collar",
+   "name": "MISUMI metal collars with configurable dimensions (FNCL and FAC types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Metal collar",
+    "Spacer sleeve",
+    "Spacer tube",
+    "FNCLB",
+    "FNCLSS"
+   ],
+   "keywords": [
+    "collar",
+    "spacer",
+    "sleeve",
+    "spacer tube",
+    "round spacer",
+    "distance collar"
+   ],
+   "prefixes": [
+    "FNCL",
+    "FNCLC",
+    "FNCLB",
+    "FNCLM",
+    "FNCLR",
+    "FNCLBB",
+    "FNCA",
+    "FNCLA",
+    "FNCLAB",
+    "FNCLSS",
+    "FNCLSSR",
+    "FAC",
+    "FACS",
+    "FABSC",
+    "FAMSC",
+    "FARSC",
+    "FNCAA",
+    "FAASC",
+    "FSASC",
+    "FSASCR"
+   ],
+   "valid_codes": 61,
+   "matches": [
+    {
+     "id": "metal-collar",
+     "generator": "fncl-metal-collar",
+     "pattern": "^(?P<type>FNCL(?:SSR|SS|BB|AB|[CBMRA])?|FNCAA?|FACS?|FA[ABMR]SC|FSASCR?)(?P<rest>-V[0-9.]+-D[0-9.]+-L[0-9.]+(?:-(?:W?C[CV][0-9.]+|W?AC[0-9.]+-Q[0-9]+|VKC-[DH]KC|[VDH]KC))?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "FNCLB-V10.5-D19.5-L50.5",
+      "FAMSC-V10.5-D19.5-L50.5",
+      "FNCLC-V10-D30-L40-AC3.5-Q60",
+      "FNCA-V8-D20-L10-CV4.5"
+     ],
+     "negative_examples": [
+      "FNCLB-V10.5-D19.5",
+      "FNCLB-V15-D20-L20-CVE15.2",
+      "FWS-D20-V10-T5",
+      "TCLB10-20-60"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/fncl/metal-collar",
+   "level": "Reviewed",
+   "sources_hash": "sha256:ddc6810d26fa7efe5d18dd59a68b70fda9e3a3558f9fcd7450975d9b0834c4bc"
   },
   {
    "id": "misumi.funt.fine-u-nut",
@@ -15041,7 +15184,7 @@
   {
    "id": "misumi.lbnr.nut-washer-shim",
    "name": "MISUMI hex nuts, flat washers and shim rings",
-   "version": "0.1.3",
+   "version": "0.1.4",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -15151,7 +15294,7 @@
    ],
    "path": "vendors/misumi/lbnr/nut-washer-shim",
    "level": "Reviewed",
-   "sources_hash": "sha256:e6f12bddd3c188981e720c0a639530bbeadb6291a8d720f9e8f6d2d2f43a5c36"
+   "sources_hash": "sha256:3141356d16c36016ac38be672ba9f3385c8225a65b3a4f4900c3c10b3f45c895"
   },
   {
    "id": "misumi.lbs.bushing-spacer",
@@ -23847,6 +23990,63 @@
    "sources_hash": "sha256:e3d3c39403b11125b1416438663d1e6c0b8c9ff0593a006a67f82bc398f0d608"
   },
   {
+   "id": "misumi.snc.metal-collar",
+   "name": "MISUMI metal collars with configurable tolerances (SNC, SNM types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Metal collar",
+    "Spacer sleeve",
+    "SNCS"
+   ],
+   "keywords": [
+    "collar",
+    "spacer",
+    "sleeve",
+    "spacer tube",
+    "precision collar",
+    "tolerance"
+   ],
+   "prefixes": [
+    "SNCC",
+    "SNCB",
+    "SNCM",
+    "SNCS",
+    "SNMC",
+    "SNMB",
+    "SNMM",
+    "SNMS"
+   ],
+   "valid_codes": 35,
+   "matches": [
+    {
+     "id": "metal-collar",
+     "generator": "snc-metal-collar",
+     "pattern": "^(?P<type>SN[CM][CBMS])(?P<rest>-[GHNX][HNX]-V[0-9.]+-D[0-9.]+-L[0-9.]+(?:-L[CS][B-E])?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SNCS-GH-V10-D25-L50.5",
+      "SNCS-GH-V10-D25-L50-LCB"
+     ],
+     "negative_examples": [
+      "SNCS-V10-D25-L50.5",
+      "SNCS-HG-V10-D25-L50.5",
+      "FNCLB-V10.5-D19.5-L50.5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/snc/metal-collar",
+   "level": "Reviewed",
+   "sources_hash": "sha256:35541418497b30ba51507695dca07f8b69e64f4771508f4e3094ddb1b41b4a28"
+  },
+  {
    "id": "misumi.sntrc.nut",
    "name": "MISUMI nuts: compact, domed, tall, knurled, flanged, cylindrical and round (SNTRC, FNT, NT, FRNT, FRNUT, RBNT, RNSB, CRNT)",
    "version": "0.1.0",
@@ -24726,6 +24926,70 @@
    "sources_hash": "sha256:de7ad2a69b075126bdd19e3d623a4b0eedca9249c122169c6505ec2f569188e8"
   },
   {
+   "id": "misumi.stn.stand-post",
+   "name": "MISUMI posts for stands, solid and hollow (STN and STA types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Post for stands",
+    "Stand post",
+    "Hollow post",
+    "STN",
+    "STA"
+   ],
+   "keywords": [
+    "post",
+    "stand post",
+    "device stand",
+    "camera post",
+    "pipe",
+    "round bar",
+    "grooved post"
+   ],
+   "prefixes": [
+    "STN",
+    "STNM",
+    "MSTNM",
+    "GSTNM",
+    "STNUG",
+    "STA",
+    "STAM",
+    "MSTAM",
+    "GSTAM",
+    "SMSTAM"
+   ],
+   "valid_codes": 88,
+   "matches": [
+    {
+     "id": "stand-post",
+     "generator": "stn-stand-post",
+     "pattern": "^(?P<type>STNUG|SMSTAM|[MG]?ST[NA]M|ST[NA])(?P<rest>\\d{1,2}-\\d{2,3}(?:-MN|-MTC\\d{1,2})?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "STNUG12-250",
+      "STN8-100-MN",
+      "STNM20-300-MTC8",
+      "SMSTAM25-300"
+     ],
+     "negative_examples": [
+      "STNUG12",
+      "STNQ12-150",
+      "MST8-20"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/stn/stand-post",
+   "level": "Reviewed",
+   "sources_hash": "sha256:d37820442efd82d8dbbce180abe7e1b2fd95c3e1a7990d1d518f3ca2aa5f2866"
+  },
+  {
    "id": "misumi.strcb.stopper-bolt",
    "name": "MISUMI stopper bolts, stopper screws and locating bolts (STRCB, STRB, STRC, STSCC, STCB, STBB, STCA, STBA)",
    "version": "0.1.0",
@@ -25037,6 +25301,65 @@
    "sources_hash": "sha256:081edc3b7384c73164072b222a11487d78e18ae7a79185f8bd8b021207df1d87"
   },
   {
+   "id": "misumi.sws.metal-washer",
+   "name": "MISUMI metal washers with configurable tolerances (SWS, SWM types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Metal washer",
+    "Spacer washer",
+    "SWSS"
+   ],
+   "keywords": [
+    "washer",
+    "spacer",
+    "spacer ring",
+    "round washer",
+    "precision washer",
+    "tolerance"
+   ],
+   "prefixes": [
+    "SWSC",
+    "SWSB",
+    "SWSM",
+    "SWSS",
+    "SWMC",
+    "SWMB",
+    "SWMM",
+    "SWMS"
+   ],
+   "valid_codes": 43,
+   "matches": [
+    {
+     "id": "metal-washer",
+     "generator": "sws-metal-washer",
+     "pattern": "^(?P<type>SW[SM][CBMS])(?P<rest>-[GHNX][HNX]-D[0-9.]+-V[0-9.]+-T[0-9.]+(?:-(?:T[CS][B-E]|W?C[CV][0-9.]+))?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "SWSC-GH-D10-V4-T1",
+      "SWMC-GH-D10-V4-T1-TSB",
+      "SWSC-NN-D20-V8-T10-WCC2.5"
+     ],
+     "negative_examples": [
+      "SWSC-D10-V4-T1",
+      "SWSC-HG-D10-V4-T1",
+      "SWSC-NN-D20-V8-T10-WVE15.2",
+      "FWSB-D10-V5-T3"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sws/metal-washer",
+   "level": "Reviewed",
+   "sources_hash": "sha256:74a86b72ff5b0a501992429a9d1b87f41ca3fc3b6f22a1310d929adddf0ade82"
+  },
+  {
    "id": "misumi.tbc.belt-clamp",
    "name": "MISUMI timing belt fittings TBCS and TBCR (belt clamps)",
    "version": "0.1.0",
@@ -25343,6 +25666,80 @@
    "path": "vendors/misumi/tbo/timing-belt",
    "level": "Reviewed",
    "sources_hash": "sha256:8aabaf6ed5bf6a067122272309024da43102feec4428da9ddf58838895f33fdd"
+  },
+  {
+   "id": "misumi.tcl.flanged-collar",
+   "name": "MISUMI flanged metal collars (TCLB and FTCLB types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Flanged collar",
+    "Metal collar",
+    "Flanged spacer",
+    "TCLB",
+    "FTCLB"
+   ],
+   "keywords": [
+    "collar",
+    "flanged collar",
+    "spacer",
+    "flanged spacer",
+    "flanged bushing",
+    "sleeve"
+   ],
+   "prefixes": [
+    "TCLB",
+    "TCLM",
+    "TCLA",
+    "TCLSS",
+    "FTCLS",
+    "FTCLC",
+    "FTCLB",
+    "FTCLM",
+    "FTCLBB",
+    "FTCLA",
+    "FTCLAB",
+    "FTCLSS",
+    "FTCLCH",
+    "FTCLBH",
+    "FTCLMH",
+    "FTCLSK",
+    "FTCLSH",
+    "FTCLMC",
+    "FTCLMB",
+    "FTCLMM",
+    "FTCMSH"
+   ],
+   "valid_codes": 79,
+   "matches": [
+    {
+     "id": "flanged-collar",
+     "generator": "tcl-flanged-collar",
+     "pattern": "^(?P<type>TCL(?:SS|[BMA])|FTC(?:MSH|L(?:BB|AB|SS|CH|BH|MH|SK|SH|MC|MB|MM|[SCBMA])))(?P<rest>[0-9.]+-[0-9.]+-[0-9.]+|-V[0-9.]+-D[0-9.]+-H[0-9.]+-T[0-9.]+-L[0-9.]+(?:-(?:T[CS][A-E]|VKC|CC[0-9.]+))?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "TCLB10-20-60",
+      "FTCLB-V10.5-D20-H30-T4-L23.8",
+      "FTCLMB-V10.5-D20-H30-T4-L23.8-TSB",
+      "FTCLB-V10.5-D20-H30-T4-L23.8-CC1.5"
+     ],
+     "negative_examples": [
+      "TCLB10-20",
+      "FWS-D20-V10-T5",
+      "CLBU10-17-33.5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/tcl/flanged-collar",
+   "level": "Reviewed",
+   "sources_hash": "sha256:d74da248dc693cd023086a53cceaf00f980a76311aefc4e48c2498d1d8b1b729"
   },
   {
    "id": "misumi.tfzb.ptfe-bushing",
@@ -25938,6 +26335,61 @@
    "sources_hash": "sha256:560af3018ee3b251781cebee5154f870e2353a6f3039da11d336354af629a010"
   },
   {
+   "id": "misumi.wba.screw-hole-washer",
+   "name": "MISUMI metal washers with screw holes (WBAB types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Washer with screw holes",
+    "Metal washer",
+    "WBAB",
+    "WBAS"
+   ],
+   "keywords": [
+    "washer",
+    "washer with screw holes",
+    "retaining washer",
+    "bolt circle washer",
+    "shaft end cap",
+    "flange ring"
+   ],
+   "prefixes": [
+    "WBAC",
+    "WBAB",
+    "WBAM",
+    "WBAA",
+    "WBAS"
+   ],
+   "valid_codes": 35,
+   "matches": [
+    {
+     "id": "screw-hole-washer",
+     "generator": "wba-screw-hole-washer",
+     "pattern": "^(?P<type>WBA[CBMAS])(?P<rest>[0-9.]+-V[0-9.]+-Q[0-9.]+-T[0-9.]+(?:-FC\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "WBAB30-V8-Q18-T3",
+      "WBAS40-V10-Q25-T10-FC3"
+     ],
+     "negative_examples": [
+      "WBAB30",
+      "FWS-D20-V10-T5",
+      "WSRB14-4"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/wba/screw-hole-washer",
+   "level": "Reviewed",
+   "sources_hash": "sha256:ba6f9a07d4e095d6cdf5f23c940cdca1a14c7ad478511d8b1c1fd8b7476cb422"
+  },
+  {
    "id": "misumi.wfspring.round-wire-spring",
    "name": "MISUMI WF, WL, WT and WM round wire compression springs, outside diameter selectable",
    "version": "0.1.0",
@@ -26397,6 +26849,211 @@
    "path": "vendors/misumi/wsgc/sponge-washer",
    "level": "Reviewed",
    "sources_hash": "sha256:d0f16f885b71197e478e6625804cf0046e26005f77181f57620b0a277bc09101"
+  },
+  {
+   "id": "misumi.wsr.countersunk-washer",
+   "name": "MISUMI countersunk metal washers (WSRB and FWSRC types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Countersunk washer",
+    "Metal washer",
+    "WSRB",
+    "FWSRC"
+   ],
+   "keywords": [
+    "washer",
+    "countersunk washer",
+    "flat head screw washer",
+    "finishing washer",
+    "cup washer"
+   ],
+   "prefixes": [
+    "WSRB",
+    "WSRM",
+    "WSRS",
+    "FWSRC",
+    "FWSRB",
+    "FWSRM",
+    "FWSRA",
+    "FWSRS"
+   ],
+   "valid_codes": 38,
+   "matches": [
+    {
+     "id": "countersunk-washer",
+     "generator": "wsr-countersunk-washer",
+     "pattern": "^(?P<type>WSR[BMS]|FWSR[CBMAS])(?P<rest>[0-9.]+-[0-9.]+|-D[0-9.]+-V[0-9.]+-E[0-9.]+-T[0-9.]+(?:-TKC)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "WSRM14-2.5",
+      "FWSRS-D17.5-V6.5-E3-T7.5",
+      "FWSRB-D17.5-V5-E3-T3-TKC"
+     ],
+     "negative_examples": [
+      "WSRM14",
+      "FWS-D20-V10-T5",
+      "WZAS15-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/wsr/countersunk-washer",
+   "level": "Reviewed",
+   "sources_hash": "sha256:bdb85a334faf68173dbe98dbc416bd06a8e93ff4cea07e97a996a6daf3298c72"
+  },
+  {
+   "id": "misumi.wta.tapped-washer",
+   "name": "MISUMI tapped metal washers (WTAB, TWTAB and FWTAB types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Tapped washer",
+    "Threaded washer",
+    "WTAB",
+    "TWTAB",
+    "FWTAB"
+   ],
+   "keywords": [
+    "washer",
+    "tapped washer",
+    "threaded washer",
+    "round nut",
+    "threaded spacer"
+   ],
+   "prefixes": [
+    "WTAB",
+    "WTAM",
+    "WTAS",
+    "TWTAB",
+    "TWTAM",
+    "TWTAS",
+    "FWTAC",
+    "FWTAB",
+    "FWTAM",
+    "FWTAA",
+    "FWTAAB",
+    "FWTAS"
+   ],
+   "valid_codes": 91,
+   "matches": [
+    {
+     "id": "tapped-washer",
+     "generator": "wta-tapped-washer",
+     "pattern": "^(?P<type>T?WTA[BMS]|FWTA(?:AB|[CBMAS]))(?P<rest>[0-9.]+-[0-9.]+-[0-9.]+|-D[0-9.]+-M[0-9.]+-T[0-9.]+(?:-WSC\\d+)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "WTAB12-6-5",
+      "TWTAB12-6-5.5",
+      "FWTAM-D20-M5-T4.5",
+      "FWTAS-D15-M6-T15-WSC10"
+     ],
+     "negative_examples": [
+      "WTAB12-6",
+      "FWS-D20-V10-T5",
+      "WZAS15-10"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/wta/tapped-washer",
+   "level": "Reviewed",
+   "sources_hash": "sha256:cbf7e92de4fc286110bfc21b3f326684a49e9a524651ac8f2b522a0895e023be"
+  },
+  {
+   "id": "misumi.wz.counterbored-washer",
+   "name": "MISUMI counterbored metal washers (WZAB, TWZAB and FWZAB types)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Counterbored washer",
+    "Metal washer",
+    "WZAB",
+    "TWZAB",
+    "FWZAB"
+   ],
+   "keywords": [
+    "washer",
+    "counterbored washer",
+    "counterbore washer",
+    "spacer",
+    "screw head washer"
+   ],
+   "prefixes": [
+    "WZAB",
+    "WZAM",
+    "WZAS",
+    "WZABH",
+    "WZAMH",
+    "WZASH",
+    "TWZAB",
+    "TWZAM",
+    "TWZAS",
+    "TWZSB",
+    "TWZSM",
+    "TWZSS",
+    "FWZASS",
+    "FWZAC",
+    "FWZAB",
+    "FWZAM",
+    "FWZAA",
+    "FWZAAB",
+    "FWZAS",
+    "FWZACH",
+    "FWZABH",
+    "FWZAMH",
+    "FWZASK",
+    "FWZASKB",
+    "FWZASKM",
+    "FWZASH",
+    "FWZSC",
+    "FWZSB",
+    "FWZSM",
+    "FWZSS"
+   ],
+   "valid_codes": 61,
+   "matches": [
+    {
+     "id": "counterbored-washer",
+     "generator": "wz-counterbored-washer",
+     "pattern": "^(?P<type>WZA[BMS]H?|TWZ[AS][BMS]|FWZ(?:ASS|ASKB|ASKM|ASK|ACH|ABH|AMH|ASH|AAB|A[CBMAS]|S[CBMS]))(?P<rest>[0-9.]+(?:-[0-9.]+){1,2}|-D[0-9.]+-V[0-9.]+-P[0-9.]+-H[0-9.]+-T[0-9.]+(?:-TKC)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "rest": "{rest}"
+     },
+     "examples": [
+      "WZAS15-10",
+      "TWZAB10-3.5-10",
+      "FWZASS-D25-V12-P6-H5.5-T10.5",
+      "FWZASH-D15-V10.5-P6.5-H12.5-T18.5-TKC"
+     ],
+     "negative_examples": [
+      "WZSB15-10",
+      "WZAB10",
+      "FWS-D20-V10-T5",
+      "WTAB12-6-5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/wz/counterbored-washer",
+   "level": "Reviewed",
+   "sources_hash": "sha256:a7158cc5ba3d219b5b7b5d84d38d30d410411c664b358c82ce4db4a475c174ea"
   },
   {
    "id": "skf.ge.radial-bearing",

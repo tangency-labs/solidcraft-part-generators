@@ -1,0 +1,408 @@
+format = "solidcraft-generator/2"
+id = "stn-stand-post"
+name = "MISUMI posts for stands"
+license = "CC0-1.0"
+model = "stn-stand-post.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["STN", "STNM", "MSTNM", "GSTNM", "STNUG", "STA", "STAM", "MSTAM", "GSTAM", "SMSTAM"] }
+rest = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."6-solid"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."6-solid-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."8-solid"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."8-solid-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."8-solid-M3"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."10-solid"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."10-solid-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."10-solid-M3"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."10-solid-M4"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."10-hollow"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."10-hollow-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."12-solid"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."12-solid-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."12-solid-M4"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."12-solid-M5"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."12-hollow"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."12-hollow-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."15-solid"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."15-solid-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."15-solid-M4"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."15-solid-M5"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."15-solid-M6"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."15-hollow"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."15-hollow-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."20-solid"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."20-solid-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."20-solid-M5"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."20-solid-M6"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."20-solid-M8"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."20-hollow"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."20-hollow-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."25-solid"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."25-solid-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."25-solid-M6"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."25-solid-M8"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."25-solid-M10"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."25-hollow"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."25-hollow-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."30-solid"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."30-solid-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."30-solid-M8"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."30-solid-M10"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."30-solid-M12"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."30-hollow"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."30-hollow-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."35-solid"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."35-solid-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."35-solid-M10"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."35-solid-M12"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."35-solid-M16"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."35-hollow"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."35-hollow-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."40-solid"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."40-solid-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."40-solid-M10"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."40-solid-M12"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."40-solid-M16"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."40-hollow"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."40-hollow-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."50-solid"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."50-solid-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."50-solid-M10"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."50-solid-M12"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."50-solid-M16"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."50-hollow"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"
+
+[rows."50-hollow-MN"]
+source = "S1"
+page = "2019 US p.2230"
+status = "needs_review"
+note = "Printed D, (D1), l, h and (d); slope of the groove flanks measured, tap drills approximate"

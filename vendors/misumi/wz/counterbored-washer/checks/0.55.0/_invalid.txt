@@ -1,0 +1,30 @@
+WZAB10-7	WZAB10-7: T 7 is not listed for D 10 (2019 US catalog p.2316-2317); listed: 6, 8, 10
+WZAB12-6	WZAB12-6: T 6 is not listed for D 12 (2019 US catalog p.2316-2317); listed: 8, 10
+WZAB16-10	WZAB16-10: D 16 is not listed (2019 US catalog p.2316-2317); listed: 10, 12, 14, 15, 20, 30, 40, 50, 60
+WZAB10-6-TKC	WZAB10-6-TKC: TKC is only for the types with every dimension configurable (2019 US catalog p.2316-2317)
+TWZAB40-5-15	TWZAB40-5-15: D 40 is not listed (2019 US catalog p.2316-2317); listed: 10, 12, 14, 15, 20, 30
+TWZAB10-18.5-20	TWZAB10-18.5-20: H 18.5 is not listed (2019 US catalog p.2316-2317); listed: 1 to 18 in 0.5 mm steps
+TWZAB10-0.5-10	TWZAB10-0.5-10: H 0.5 is not listed (2019 US catalog p.2316-2317); listed: 1 to 18 in 0.5 mm steps
+TWZAB10-3.5-20.5	TWZAB10-3.5-20.5: T 20.5 is not listed (2019 US catalog p.2316-2317); listed: 3 to 20 in 0.5 mm steps
+TWZAB10-3.5-5	TWZAB10-3.5-5: T must be H + 2 mm or more (2019 US catalog p.2316-2317), here 5.5
+TWZAB12-3.25-10	TWZAB12-3.25-10: H 3.25 is not listed (2019 US catalog p.2316-2317); listed: 1 to 18 in 0.5 mm steps
+FWZAC-D20.5-V10-P5-H5-T10	FWZAC-D20.5-V10-P5-H5-T10: D 20.5 is not listed (2019 US catalog p.2316-2317); listed: 10 to 20 in 0.5 mm steps, 21 to 100 in 1 mm steps
+FWZAC-D101-V10-P5-H5-T10	FWZAC-D101-V10-P5-H5-T10: D 101 is not listed (2019 US catalog p.2316-2317); listed: 10 to 20 in 0.5 mm steps, 21 to 100 in 1 mm steps
+FWZAC-D20-V4.5-P3-H5-T10	FWZAC-D20-V4.5-P3-H5-T10: V 4.5 is not listed (2019 US catalog p.2316-2317); listed: 5 to 90 in 0.5 mm steps
+FWZAC-D20-V18.5-P5-H5-T10	FWZAC-D20-V18.5-P5-H5-T10: V 18.5 leaves too little wall (2019 US catalog p.2316-2317); D 20 takes V up to 18
+FWZAC-D61-V57.5-P5-H5-T10	FWZAC-D61-V57.5-P5-H5-T10: V 57.5 leaves too little wall (2019 US catalog p.2316-2317); D 61 takes V up to 57
+FWZAC-D20-V10-P8.5-H5-T10	FWZAC-D20-V10-P8.5-H5-T10: P 8.5 is too large (2019 US catalog p.2316-2317); V 10 takes P up to 8 with D 20
+FWZAB-D61-V50-P46.5-H5-T10	FWZAB-D61-V50-P46.5-H5-T10: P 46.5 is too large (2019 US catalog p.2316-2317); V 50 takes P up to 46 with D 61
+FWZASK-D10.5-V7-P4-H5-T10	FWZASK-D10.5-V7-P4-H5-T10: V 7 leaves too little wall (2019 US catalog p.2316-2317); D 10.5 takes V up to 6.5
+FWZASKB-D81-V71.5-P4-H5-T10	FWZASKB-D81-V71.5-P4-H5-T10: V 71.5 leaves too little wall (2019 US catalog p.2316-2317); D 81 takes V up to 71
+FWZAC-D20-V10-P5-H8.5-T10	FWZAC-D20-V10-P5-H8.5-T10: T must be H + 2 mm or more (2019 US catalog p.2316-2317), here 10.5
+FWZAC-D20-V10-P3-H1-T25.5	FWZAC-D20-V10-P3-H1-T25.5: T - H must be at most P x 8, 24 mm (2019 US catalog p.2316-2317)
+FWZSC-D61-V30-P10-H5-T10	FWZSC-D61-V30-P10-H5-T10: FWZSC is offered up to D 60 only (2019 US catalog p.2316-2317)
+FWZSC-D20-V10-P5-H5.5-T15-TKC	FWZSC-D20-V10-P5-H5.5-T15-TKC: TKC is for the standard grade (2019 US catalog p.2316-2317); FWZSC has T +-0.01 mm without it
+FWZAAB-D20-V10-P5-H5-T10-TKC	FWZAAB-D20-V10-P5-H5-T10-TKC: TKC is not offered for FWZAAB (2019 US catalog p.2316-2317)
+FWZAS-D61-V20-P10-H10-T30-TKC	FWZAS-D61-V20-P10-H10-T30-TKC: TKC is not offered for FWZAS above D 60 (2019 US catalog p.2316-2317)
+FWZAC-D20-V10-P5-H5-T10-KC	FWZAC-D20-V10-P5-H5-T10-KC: the alteration KC is not printed (2019 US catalog p.2316-2317); printed: TKC
+WZAS1510	WZAS1510: did you mean WZAS15-10?
+FWZAC-D20-V10-P5-H5T10	FWZAC-D20-V10-P5-H5T10: did you mean FWZAC-D20-V10-P5-H5-T10?
+FWZAC-20-10-5-5-10	`FWZAC-20-10-5-5-10` is not a MISUMI counterbored washer ordering code; written as in FWZAC-D25-V12-P6-H5.5-T10.5
+WZAB10	`WZAB10` is not a MISUMI counterbored washer ordering code; written as in WZAB10-6
