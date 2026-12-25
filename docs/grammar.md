@@ -35,6 +35,22 @@ caps (p.82, sizes 12 and 15) are the `caps` insert option, not part of the code.
 
 A refused MGW code names the rule and the code to order. The `caps` option covers sizes 12, 14 and 15.
 
+## hiwin.fsi.ball-screw
+
+`{start}{diameter}-{lead}{turns}-FSI[-{thread length}-{total length}-{accuracy}]`, for example `R32-10T4-FSI-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the FSI table, without 14-4T3 and 16-2.5T4 | pp.67-69 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
 ## misumi.spj.hollow-shaft
 
 `{type}{D}-{L}[-M{thread}][-SC{n}][-DKC][-LKC]`, for example `SPJ20-350` or `SPTR30-730-M20-SC8`. Source: MISUMI FA catalog 2019 US, pp.276 and 277.
