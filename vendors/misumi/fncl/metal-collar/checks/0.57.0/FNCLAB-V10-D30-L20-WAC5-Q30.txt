@@ -1,0 +1,18 @@
+== FNCLAB-V10-D30-L20-WAC5-Q30
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2326-2327]
+PASS      lower end at z = 0                    spec         0  got     0.0000  +-0.002  [S1 2019 US p.2326-2327]
+PASS      L, the upper end                      spec        20  got    20.0000  +-0.002  [S1 2019 US p.2326-2327] nominal
+PASS      D/2 toward -X                         spec       -15  got   -15.0000  +-0.002  [S1 2019 US p.2326-2327] nominal; printed 0 / -0.2
+PASS      D/2 toward +X                         spec        15  got    15.0000  +-0.002  [S1 2019 US p.2326-2327] nominal; printed 0 / -0.2
+PASS      D/2 toward -Y                         spec       -15  got   -15.0000  +-0.002  [S1 2019 US p.2326-2327] nominal; printed 0 / -0.2
+PASS      D/2 toward +Y                         spec        15  got    15.0000  +-0.002  [S1 2019 US p.2326-2327] nominal; printed 0 / -0.2
+PASS      edges of D at z                       spec 5.000, 15.000  got 5.000, 15.000           [S1 2019 US p.2326-2327]
+PASS      edges of the bore V at z              spec 0.000, 20.000  got 0.000, 20.000           [S1 2019 US p.2326-2327] through
+PASS      edges of the narrowed end faces at z  spec 0.000, 20.000  got 0.000, 20.000           [S1 2019 US p.2326-2327] WAC5-Q30
+PASS      other round edges                     spec         0  got          0           [S1 2019 US p.2326-2327]
+PASS      radii of the cylinder faces           spec 5.000, 15.000  got 5.000, 15.000           [S1 2019 US p.2326-2327]
+PASS      threads                               spec         0  got          0           [S1 2019 US p.2326-2327]
+GAP       small edge chamfers                   spec C0.1 to 0.2 up to D 16, C0.5 or less above  got          -           [S1 2019 US p.2326-2327] never checked
+GAP       material and surface treatment        spec 2017 aluminum alloy  got          -           [S1 2019 US p.2326-2327] never checked
+PASS      number of holes, counted on the page  spec         1  got          1           [S1 p.2326] one bore V from end to end; the relief that VKC adds to a long bore is part of it; the holes of MC and WMC belong to alterations that are refused
+14/14 passed, 2 declared gaps (GAP rows: shown, not counted)

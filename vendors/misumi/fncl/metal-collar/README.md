@@ -38,5 +38,3 @@ A sleeve that stands on z = 0 along the Z axis. A chamfer or taper at one end is
 - **Drawn at the middle of its limits:** the relief that `VKC` adds to a long bore (V from 8, L from V x 5) between two ends of V x 2. The page prints V +0.1 to +0.5; the part has V + 0.3, and a note says so.
 - **Left out:** the small edge chamfers, C0.5 or less.
 - **Not checked:** tolerances, surface roughness, concentricity, material and surface treatment.
-
-Not built in SolidCraft yet: there are no check records and no preview.

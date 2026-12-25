@@ -1,0 +1,29 @@
+== BLTB6-32-15
+PASS      one closed body                                                       spec         1  got          1           [S1 2019 US p.2228]
+PASS      left side face at x = 0                                               spec         0  got     0.0000  +-0.002  [S1 2019 US p.2228]
+PASS      A, right side face                                                    spec        32  got    32.0000  +-0.002  [S1 2019 US p.2228]
+PASS      T/2, front face                                                       spec        -8  got    -8.0000  +-0.002  [S1 2019 US p.2228]
+PASS      T/2, rear face                                                        spec         8  got     8.0000  +-0.002  [S1 2019 US p.2228]
+PASS      lower end face at z = 0                                               spec         0  got     0.0000  +-0.002  [S1 2019 US p.2228]
+PASS      B, upper end face                                                     spec        15  got    15.0000  +-0.002  [S1 2019 US p.2228]
+PASS      hole centers                                                          spec         2  got          2           [S1 2019 US p.2228]
+PASS      left hole: X 7 mm from the left side face, T/2 from the wide faces    spec       yes  got        yes           [S1 2019 US p.2228]
+PASS      left hole: edges at z                                                 spec 0.000, 15.000  got 0.000, 15.000           [S1 2019 US p.2228] the taps go through
+PASS      left hole: bore for M6, smaller than the thread                       spec       yes  got        yes           [S1 2019 US p.2228]
+PASS      left hole: threads                                                    spec         1  got          1           [S1 2019 US p.2228]
+PASS      left hole, thread from face to face: size                             spec        M6  got         M6           [S1 2019 US p.2228]
+PASS      left hole, thread from face to face: from z                           spec         0  got     0.0000  +-0.01   [S1 2019 US p.2228]
+PASS      left hole, thread from face to face: to z                             spec        15  got    15.0000  +-0.01   [S1 2019 US p.2228]
+PASS      right hole: X 7 mm from the right side face, T/2 from the wide faces  spec       yes  got        yes           [S1 2019 US p.2228]
+PASS      right hole: edges at z                                                spec 0.000, 15.000  got 0.000, 15.000           [S1 2019 US p.2228] the taps go through
+PASS      right hole: bore for M6, smaller than the thread                      spec       yes  got        yes           [S1 2019 US p.2228]
+PASS      right hole: threads                                                   spec         1  got          1           [S1 2019 US p.2228]
+PASS      right hole, thread from face to face: size                            spec        M6  got         M6           [S1 2019 US p.2228]
+PASS      right hole, thread from face to face: from z                          spec         0  got     0.0000  +-0.01   [S1 2019 US p.2228]
+PASS      right hole, thread from face to face: to z                            spec        15  got    15.0000  +-0.01   [S1 2019 US p.2228]
+PASS      threads of the block                                                  spec         2  got          2           [S1 2019 US p.2228]
+GAP       tap drill diameter                                                    spec not printed  got          -           [S1 2019 US p.2228] never checked
+GAP       parallelism of the end faces                                          spec      0.02  got          -           [S1 2019 US p.2228] not geometry; never checked
+GAP       material                                                              spec 1018 carbon steel or equivalent  got          -           [S1 2019 US p.2228] not geometry; never checked
+PASS      number of holes, counted on the page                                  spec         2  got          2           [S1 p.2228] B up to M x 6: two tapped holes that are open from end face to end face, by the note on taps and tap pilots
+24/24 passed, 3 declared gaps (GAP rows: shown, not counted)

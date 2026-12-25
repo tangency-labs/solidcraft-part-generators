@@ -1,0 +1,25 @@
+SWSC-HG-D25-V10-T5	SWSC-HG-D25-V10-T5: G is not a tolerance letter of V (2019 US catalog p.2312-2313); printed: H, N, X
+SWSC-AH-D25-V10-T5	SWSC-AH-D25-V10-T5: A is not a tolerance letter of D (2019 US catalog p.2312-2313); printed: G, H, N, X
+SWSC-NN-D25-V2.5-T5	SWSC-NN-D25-V2.5-T5: V 2.5 is not listed (2019 US catalog p.2312-2313); listed: 3 to 58 in 0.5 mm steps
+SWSC-NN-D25.5-V10-T5	SWSC-NN-D25.5-V10-T5: D 25.5 is not listed (2019 US catalog p.2312-2313); listed: 5 to 20 in 0.5 mm steps, 21 to 60 in 1 mm steps
+SWSC-NN-D61-V10-T5	SWSC-NN-D61-V10-T5: D 61 is not listed (2019 US catalog p.2312-2313); listed: 5 to 20 in 0.5 mm steps, 21 to 60 in 1 mm steps
+SWSC-NN-D25-V10-T0.9	SWSC-NN-D25-V10-T0.9: T 0.9 is not listed (2019 US catalog p.2312-2313); listed: 1 to 10 in 0.1 mm steps
+SWSC-NN-D25-V10-T5.05	SWSC-NN-D25-V10-T5.05: T 5.05 is not listed (2019 US catalog p.2312-2313); listed: 1 to 10 in 0.1 mm steps
+SWSC-NN-D25-V10-T10.1	SWSC-NN-D25-V10-T10.1: T 10.1 is not listed (2019 US catalog p.2312-2313); listed: 1 to 10 in 0.1 mm steps
+SWSS-NN-D25-V10-T2.9	SWSS-NN-D25-V10-T2.9: T starts at 3 for SWSS (2019 US catalog p.2312-2313)
+SWMS-NN-D25-V10-T2.9	SWMS-NN-D25-V10-T2.9: T starts at 3 for SWMS (2019 US catalog p.2312-2313)
+SWSC-NN-D20-V18.5-T5	SWSC-NN-D20-V18.5-T5: V is at most D - 2, 18 mm (2019 US catalog p.2312-2313)
+SWSC-GN-D8.5-V3-T5	SWSC-GN-D8.5-V3-T5: the tolerances G and H need D 9 or more (2019 US catalog p.2312-2313); take N or X
+SWSC-NH-D8.5-V3-T5	SWSC-NH-D8.5-V3-T5: the tolerances G and H need D 9 or more (2019 US catalog p.2312-2313); take N or X
+SWSC-GN-D20-V14.5-T5	SWSC-GN-D20-V14.5-T5: with the tolerance G or H and D 20, V is at most 14 (2019 US catalog p.2312-2313)
+SWSS-NH-D31-V20-T5	SWSS-NH-D31-V20-T5: with the tolerance G or H and D 31, V is at most 19 (2019 US catalog p.2312-2313)
+SWSC-GN-D31-V10-T1.9	SWSC-GN-D31-V10-T1.9: with the tolerance G or H and D 31, T starts at 2 (2019 US catalog p.2312-2313)
+SWSC-NN-D25-V10-T5-TSB	SWSC-NN-D25-V10-T5-TSB: TSB is not an alteration of SWSC (2019 US catalog p.2312-2313); printed: TCB, TCC, TCD, TCE
+SWMC-NN-D25-V10-T5-TCB	SWMC-NN-D25-V10-T5-TCB: TCB is not an alteration of SWMC (2019 US catalog p.2312-2313); printed: TSB, TSC, TSD, TSE
+SWSC-NN-D25-V10-T5-TCA	SWSC-NN-D25-V10-T5-TCA: TCA is not an alteration of SWSC (2019 US catalog p.2312-2313); printed: TCB, TCC, TCD, TCE
+SWSC-NN-D25-V10-T5-TCB-TCC	SWSC-NN-D25-V10-T5-TCB-TCC: TCB-TCC is not an alteration of SWSC (2019 US catalog p.2312-2313); printed: TCB, TCC, TCD, TCE
+SWSC-D10-V4-T1	`SWSC-D10-V4-T1` is not a MISUMI metal washer ordering code; written as in SWSC-GH-D10-V4-T1
+SWSC-GHD10-V4-T1	SWSC-GHD10-V4-T1: did you mean SWSC-GH-D10-V4-T1?
+SWSC-G9-D10-V4-T1	`SWSC-G9-D10-V4-T1` is not a MISUMI metal washer ordering code; written as in SWSC-GH-D10-V4-T1
+SWSC-GH-D10-V4	`SWSC-GH-D10-V4` is not a MISUMI metal washer ordering code; written as in SWSC-GH-D10-V4-T1
+SWSC-GH-V4-D10-T1	`SWSC-GH-V4-D10-T1` is not a MISUMI metal washer ordering code; written as in SWSC-GH-D10-V4-T1

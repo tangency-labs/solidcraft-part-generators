@@ -1,0 +1,22 @@
+== WTAB20-6-8
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2318]
+PASS      lower face at z = 0                   spec         0  got     0.0000  +-0.002  [S1 2019 US p.2318]
+PASS      T, the upper face                     spec         8  got     8.0000  +-0.002  [S1 2019 US p.2318] nominal; printed +-0.1
+PASS      D/2 toward -X                         spec       -10  got   -10.0000  +-0.002  [S1 2019 US p.2318] nominal; printed 0 / -0.2
+PASS      D/2 toward +X                         spec        10  got    10.0000  +-0.002  [S1 2019 US p.2318] nominal; printed 0 / -0.2
+PASS      D/2 toward -Y                         spec       -10  got   -10.0000  +-0.002  [S1 2019 US p.2318] nominal; printed 0 / -0.2
+PASS      D/2 toward +Y                         spec        10  got    10.0000  +-0.002  [S1 2019 US p.2318] nominal; printed 0 / -0.2
+PASS      flats at x                            spec      none  got       none           [S1 2019 US p.2318]
+PASS      edges of D at z                       spec 0.000, 8.000  got 0.000, 8.000           [S1 2019 US p.2318]
+PASS      edges of the bore for M6 at z         spec 0.000, 8.000  got 0.000, 8.000           [S1 2019 US p.2318] tapped from face to face
+PASS      bore for M6, smaller than the thread  spec       yes  got        yes           [S1 2019 US p.2318]
+PASS      radii of the cylinder faces           spec 2.500, 10.000  got 2.500, 10.000           [S1 2019 US p.2318]
+PASS      threads                               spec         1  got          1           [S1 2019 US p.2318]
+PASS      thread size                           spec        M6  got         M6           [S1 2019 US p.2318] coarse, pitch 1
+PASS      thread from z                         spec         0  got     0.0000  +-0.01   [S1 2019 US p.2318]
+PASS      thread to z                           spec         8  got     8.0000  +-0.01   [S1 2019 US p.2318]
+GAP       tap drill diameter                    spec not printed  got          -           [S1 2019 US p.2318] never checked
+GAP       chamfers of the outside edges         spec C0.2 to 0.5, a range  got          -           [S1 2019 US p.2318] never checked
+GAP       material and surface treatment        spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.2318] never checked
+PASS      number of holes, counted on the page  spec         1  got          1           [S1 p.2318] one tapped hole M from face to face in every type; the WSC figure shows the same single hole. M2.6 has the hole at its tap drill, without a thread feature
+17/17 passed, 3 declared gaps (GAP rows: shown, not counted)

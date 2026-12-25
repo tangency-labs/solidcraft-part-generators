@@ -30,5 +30,3 @@ A block that stands on z = 0: A along X from x = 0, T along Y about y = 0, B up 
 - **Approximate:** the tap drills. Threads are cosmetic.
 - **Left out:** the drill beyond the thread depth of a blind hole, and its point. They are drawn without a size.
 - **Not checked:** tolerances, parallelism, surface roughness, material and surface treatment.
-
-Not built in SolidCraft yet: there are no check records and no preview.

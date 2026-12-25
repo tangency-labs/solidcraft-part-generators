@@ -27,5 +27,3 @@ A round part that stands on z = 0 along the Z axis, with the bore V through it.
 - **Our reading:** the least D of 9 and the thicker walls hold as soon as D has `G` or `H`, or V has `H`.
 - **Left out:** the small edge chamfers, C0.5 or less.
 - **Not checked:** tolerances, surface roughness, material and surface treatment.
-
-Not built in SolidCraft yet: there are no check records and no preview.

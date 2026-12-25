@@ -1,0 +1,18 @@
+== STNM8-200
+PASS      one closed body                                       spec         1  got          1           [S1 2019 US p.2230]
+PASS      end next to the groove at x = 0                       spec         0  got     0.0000  +-0.002  [S1 2019 US p.2230]
+PASS      L, the other end                                      spec       200  got   200.0000  +-0.002  [S1 2019 US p.2230]
+PASS      D/2 toward -Y                                         spec        -4  got    -4.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 7.986 to 7.995
+PASS      D/2 toward +Y                                         spec         4  got     4.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 7.986 to 7.995
+PASS      D/2 toward -Z                                         spec        -4  got    -4.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 7.986 to 7.995
+PASS      D/2 toward +Z                                         spec         4  got     4.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 7.986 to 7.995
+PASS      edges of the diameter D at x                          spec 0.000, 13.000, 17.000, 200.000  got 0.000, 13.000, 17.000, 200.000           [S1 2019 US p.2230] both ends, and the two sides of the groove h wide about x = l
+PASS      groove bottom of the diameter (D1) inside the groove  spec       yes  got        yes           [S1 2019 US p.2230] a printed reference dimension
+PASS      other round edges                                     spec         0  got          0           [S1 2019 US p.2230]
+PASS      radii of the cylinder faces                           spec 3.250, 4.000  got 3.250, 4.000           [S1 2019 US p.2230]
+PASS      threads                                               spec         0  got          0           [S1 2019 US p.2230]
+GAP       slope of the groove flanks                            spec drawn at 45 degrees  got          -           [S1 2019 US p.2230] measured from the drawing; never checked
+GAP       fit g6 of D                                           spec limits printed  got          -           [S1 2019 US p.2230] never checked
+GAP       material and hardness                                 spec 1045 carbon steel or equivalent, case induction hardened, 58 HRC or more  got          -           [S1 2019 US p.2230] never checked
+GAP       number of holes, counted on the page                  spec         0  got          -           [S1 p.2230] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+12/12 passed, 4 declared gaps (GAP rows: shown, not counted)

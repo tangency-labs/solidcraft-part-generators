@@ -23,5 +23,3 @@ A washer that lies on z = 0 around the Z axis. The flats look toward -X and +X.
 - **Approximate:** the tap drill. The thread is cosmetic. SolidCraft has no thread M2.6, so a washer with M2.6 has the bore only.
 - **Left out:** the two chamfers of the outside edges. The page prints a range for them, C0.2 to 0.5.
 - **Not checked:** tolerances, surface roughness, material and surface treatment.
-
-Not built in SolidCraft yet: there are no check records and no preview.

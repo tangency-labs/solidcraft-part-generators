@@ -24,5 +24,3 @@ A washer that lies on z = 0 around the Z axis, with the counterbore in its upper
 - **Printed and checked:** D, V, P, H and T, at their nominal values, and the face the counterbore opens on.
 - **Left out:** the two chamfers of the outside edges. The page prints a range for them, C0.2 to 0.5.
 - **Not checked:** tolerances, hardness, surface roughness, material and surface treatment.
-
-Not built in SolidCraft yet: there are no check records and no preview.

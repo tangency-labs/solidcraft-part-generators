@@ -28,5 +28,3 @@ A washer that lies on z = 0 around the Z axis. A blind center hole opens on the 
 - **Measured from the drawing:** the four screw holes stand 45 degrees from the center lines.
 - **Left out:** the two chamfers of the outside edges, printed as a range (C0.2 to 0.5), and the R0.5 in the corner of a blind hole.
 - **Not checked:** tolerances, surface roughness, material and surface treatment.
-
-Not built in SolidCraft yet: there are no check records and no preview.

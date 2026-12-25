@@ -1,0 +1,26 @@
+BLTB3-38-25	BLTB3-38-25: No. 3 is not listed (2019 US catalog p.2228); listed: 4, 5, 6, 8
+BLTB4-40-25	BLTB4-40-25: A 40 mm is not listed (2019 US catalog p.2228); listed: 32, 38, 60, 75, 100, 125; FLTB takes A in 1 mm steps
+BLTB4-130-25	BLTB4-130-25: A 130 mm is not listed (2019 US catalog p.2228); listed: 32, 38, 60, 75, 100, 125
+BLHM8-60.5-30	BLHM8-60.5-30: A 60.5 mm is not listed (2019 US catalog p.2228); listed: 32, 38, 60, 75, 100, 125
+BLTB4-38-27	BLTB4-38-27: B must be 15 to 80 mm in 5 mm steps for BLTB4 (2019 US catalog p.2228)
+BLTB4-38-10	BLTB4-38-10: B must be 15 to 80 mm in 5 mm steps for BLTB4 (2019 US catalog p.2228)
+BLHB4-38-55	BLHB4-38-55: B must be 10 to 50 mm in 5 mm steps for BLHB4 (2019 US catalog p.2228)
+BLHB6-38-65	BLHB6-38-65: B must be 10 to 60 mm in 5 mm steps for BLHB6 (2019 US catalog p.2228)
+BLTB8-38-85	BLTB8-38-85: B must be 15 to 80 mm in 5 mm steps for BLTB8 (2019 US catalog p.2228)
+BLTB4-38-25-10	BLTB4-38-25-10: X is printed for BLTB, not chosen (2019 US catalog p.2228); write BLTB4-38-25
+FLTM6-78-35	FLTM6-78-35: the hole position X is missing (2019 US catalog p.2228); write FLTM6-78-35-<X>, X 7 to 35 mm
+FLTM6-78-35-NC	FLTM6-78-35-NC: the hole position X is missing (2019 US catalog p.2228); write FLTM6-78-35-<X>-NC, X 7 to 35 mm
+FLTM6-31-35-7	FLTM6-31-35-7: A must be 32 to 125 mm in 1 mm steps (2019 US catalog p.2228)
+FLTM6-78.5-35-30	FLTM6-78.5-35-30: A must be 32 to 125 mm in 1 mm steps (2019 US catalog p.2228)
+FLHB5-60-51-10	FLHB5-60-51-10: B must be 10 to 50 mm in 1 mm steps for FLHB5 (2019 US catalog p.2228)
+FLTM6-78-35-6	FLTM6-78-35-6: X must be 7 to 35 mm in 1 mm steps for No. 6 (2019 US catalog p.2228)
+FLTM6-78-35-36	FLTM6-78-35-36: X must be 7 to 35 mm in 1 mm steps for No. 6 (2019 US catalog p.2228)
+FLTM6-78-35-32	FLTM6-78-35-32: A - 2 x X must be at least 16 mm, here it is 14 mm (2019 US catalog p.2228)
+FLTB4-32-16-9	FLTB4-32-16-9: A - 2 x X must be at least 16 mm, here it is 14 mm (2019 US catalog p.2228)
+BLHB4-38-25-NC	BLHB4-38-25-NC: NC is for the tapped types only (2019 US catalog p.2228)
+BLTB4-38-25-KC	BLTB4-38-25-KC: the alteration KC is not printed (2019 US catalog p.2228); printed: NC
+BLTB43825	`BLTB43825` is not a MISUMI spacer block ordering code
+BLTB438-25	BLTB438-25: did you mean BLTB4-38-25?
+FLTM6-7835-30	FLTM6-7835-30: the hole position X is missing (2019 US catalog p.2228); write FLTM6-7835-30-<X>, X 7 to 35 mm
+BLTA8-60-30NC	BLTA8-60-30NC: did you mean BLTA8-60-30-NC?
+BLTB4-38	`BLTB4-38` is not a MISUMI spacer block ordering code

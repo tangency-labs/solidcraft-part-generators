@@ -23,5 +23,3 @@ A washer that lies on z = 0 around the Z axis, with the countersink in its upper
 - **E = T:** the page offers it, the first T of every fixed D for example. The hole then has no straight part and ends in a sharp edge.
 - **Left out:** the two chamfers of the outside edges. The page prints a range for them, C0.2 to 0.5.
 - **Not checked:** tolerances, surface roughness, material and surface treatment.
-
-Not built in SolidCraft yet: there are no check records and no preview.

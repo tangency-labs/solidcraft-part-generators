@@ -33,5 +33,3 @@ A post along the X axis, as the page draws it: the end next to the groove at x =
 - **Measured from the drawing; not a printed dimension:** the 45 degree flanks of the groove.
 - **Approximate:** the tap drill. The thread is cosmetic, and the bore ends flat at the thread depth.
 - **Not checked:** hardness, surface roughness, material and surface treatment.
-
-Not built in SolidCraft yet: there are no check records and no preview.

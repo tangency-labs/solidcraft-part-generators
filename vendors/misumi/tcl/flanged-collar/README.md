@@ -27,5 +27,3 @@ A collar that stands on its flange at z = 0, along the Z axis.
 - **Left out:** the small chamfers of the outside edges. The page prints only an upper limit, C0.5 or less.
 - **Read strictly:** `FTCLSK` and `FTCLBB` must keep both printed wall rules, the one by D and the one by L.
 - **Not checked:** tolerances, hardness, surface roughness, material and surface treatment.
-
-Not built in SolidCraft yet: there are no check records and no preview.

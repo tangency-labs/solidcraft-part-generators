@@ -1,0 +1,16 @@
+== STNM15-196-MN
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2230]
+PASS      end next to the groove at x = 0       spec         0  got     0.0000  +-0.002  [S1 2019 US p.2230]
+PASS      L, the other end                      spec       196  got   196.0000  +-0.002  [S1 2019 US p.2230]
+PASS      D/2 toward -Y                         spec      -7.5  got    -7.5000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 14.983 to 14.994
+PASS      D/2 toward +Y                         spec       7.5  got     7.5000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 14.983 to 14.994
+PASS      D/2 toward -Z                         spec      -7.5  got    -7.5000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 14.983 to 14.994
+PASS      D/2 toward +Z                         spec       7.5  got     7.5000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 14.983 to 14.994
+PASS      edges of the diameter D at x          spec 0.000, 196.000  got 0.000, 196.000           [S1 2019 US p.2230] MN: no groove
+PASS      other round edges                     spec         0  got          0           [S1 2019 US p.2230]
+PASS      radii of the cylinder faces           spec     7.500  got      7.500           [S1 2019 US p.2230]
+PASS      threads                               spec         0  got          0           [S1 2019 US p.2230]
+GAP       fit g6 of D                           spec limits printed  got          -           [S1 2019 US p.2230] never checked
+GAP       material and hardness                 spec 1045 carbon steel or equivalent, case induction hardened, 58 HRC or more  got          -           [S1 2019 US p.2230] never checked
+PASS      number of holes, counted on the page  spec         0  got          0           [S1 p.2230] a solid post without a hole
+12/12 passed, 2 declared gaps (GAP rows: shown, not counted)
