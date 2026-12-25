@@ -1,0 +1,44 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "0b0832b98552d203d9c3a43193a4729815739d8d"
+sources_hash = "sha256:daed2e40208820af68c69421e0eb37324b8e830777c15b6722f2d540a68b1c67"
+method = "Rendered pp.2316-2317 large and wrote down every type, size, drawing letter with the feature its extension lines end at, and the holes before opening the generator. Then a script outside the repository compared every cell of data/, the reader tables, the recipe rows and the valid and refused codes of codes.txt with rules written from that transcription. Each letter was traced as text through the code reader, the recipe and the checker. The catalog PDF has the sha256 in sources.toml. Hardness, material, surface treatment and tolerances were compared as text only. Not checked: nothing was built or run, neither the design nor its check nor the code reader nor the ordering-code parser; whether SolidCraft builds the recipe, and that no edition _002 of the page exists."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2316: all 30 types agree with form, grade, material, surface treatment and hardness; dashes in the table are types that do not exist (no T configurable type is hardened). The page prints 45~50 HRC min. where the data says 45 to 50 HRC, and adds that hardened 1045 steel may fall below 45; text only. Not a dimension: the pattern in generator.toml line 21 also takes twelve type names the page does not print (WZSB, WZSM, WZSS, TWZABH, TWZAMH, TWZASH and the like); they are not in the list of types and are refused later."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2316 Fixed T-Dimension: all nine D with H, every T, V and P compared cell by cell. T starts at 6 for D 10, 8 for D 12 and 14, 10 for D 15 and 20, 12 for D 30 and 15 for D 40 to 60."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2316 Configurable T-Dimension: D 10, 12, 14, 15, 20, 30; H 1.0 to 18.0 and T 3.0 to 20.0 by 0.5; printed condition H+2 <= T <= P x 8, on T itself and not on T - H."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2317: D 10.0 to 20.0 by 0.5 and 21 to 100 by 1, V 5.0 to 90.0, P 3.0 to 88.0, H 1.0 to 48.0, T 3.0 to 50.0 by 0.5; D 61 to 100 not for FWZSC, FWZSB, FWZSM and FWZSS. H is the depth from the face with the counterbore to its floor and T the whole thickness; V ends at the wide dashed walls, P at the narrow ones. The recipe cuts V down by H from the upper face and P through."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2317: 2 <= (T-H) <= P x 8 is printed so, followed by the words 'The shaft diameter is 2mm or more and Px8 or less', which name a shaft diameter although the formula is the length of the hole P. The formula is used and named under not_guaranteed; the odd words are not. V <= D-2 and P <= V-2 for D 10 to 60, V <= D-4 and P <= V-4 for 61 to 100. O1 steel: V <= D-2, -4, -6, -8, -10 for D 10, 10.5 to 30, 31 to 60, 61 to 80, 81 to 100; P <= V-2 is one cell for the first three rows, P <= V-4 for the last two."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2317: TKC only for the dimension configurable types of the standard grade, not FWZAAB, and not FWZAA, FWZAS and FWZASH with D 61 to 100. It changes the tolerance of T only."
+
+[[holes]]
+codes = '.+'
+holes = 1
+source = "S1"
+page = "2316"
+note = "one stepped hole: V, H deep from one face, and P on the same axis through the rest; no other hole in any of the figures"

@@ -1,0 +1,46 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "0b0832b98552d203d9c3a43193a4729815739d8d"
+sources_hash = "sha256:bdb85a334faf68173dbe98dbc416bd06a8e93ff4cea07e97a996a6daf3298c72"
+method = "Rendered p.2319 (right half of the PDF of p.2318) large and wrote down every type, size, drawing letter with the feature its extension lines end at, and the holes before opening the generator. Then a script outside the repository compared every cell of data/, the reader tables, the recipe rows and the valid and refused codes of codes.txt with rules written from that transcription. Each letter was traced as text through the code reader, the recipe and the checker. The catalog PDF has the sha256 in sources.toml. Material and surface treatment were compared as text only. Not checked: nothing was built or run, neither the design nor its check nor the code reader nor the ordering-code parser; whether SolidCraft builds the recipe, and that no edition _002 of the page exists."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2319: all eight types with material and surface treatment agree; WSRB, WSRM and WSRS are the only standard ones."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2319 Countersunk / Standard: all five D with every T, E and V compared cell by cell. The first T of every D equals its E."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2319: D 10.0 to 20.0 by 0.5 and 21 to 60 by 1; V 2.0, 2.6 and 3 to 30 by 0.5; E and T 2.0 to 10.0 by 0.5; E <= T; (D-V)/2-E >= 2. E = T is offered: the page prints E <= T, warns that the circularity cannot be guaranteed then, and orders it in its own example FWSRB-D17.5-V5-E3-T3.0-TKC."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2319: 90 degrees is the included angle, between the two dashed cone lines. E runs from the face with the wide end of the cone to the dashed line where the cone meets the hole V: the depth of the cone, not the thickness left under it. V ends at the narrow hole. The recipe makes the cone V + 2 x E wide at the upper face and V wide E below it, which is 90 degrees."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2319: TKC for the dimension configurable countersunk types only; it changes the tolerance of T only."
+
+[[holes]]
+codes = '(?!(WSR[BMS](14-2\.5|16-3|20-3\.5|25-5|30-6)|FWSR[CBMAS]-D[0-9.]+-V[0-9.]+-E([0-9.]+)-T\3(-TKC)?)$).+'
+holes = 1
+source = "S1"
+page = "2319"
+note = "one countersunk hole: the 90 degree cone and the hole V on one axis"
+
+[[holes]]
+codes = 'WSR[BMS](14-2\.5|16-3|20-3\.5|25-5|30-6)|FWSR[CBMAS]-D[0-9.]+-V[0-9.]+-E([0-9.]+)-T\2(-TKC)?'
+holes = 1
+source = "S1"
+page = "2319"
+note = "E = T: one hole, the cone alone, open at its narrow end V. Not checked: whether SolidCraft's hole list names a hole without a cylinder wall"
