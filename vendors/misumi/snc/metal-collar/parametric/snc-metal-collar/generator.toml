@@ -16,3 +16,9 @@ source = "S1"
 page = "2019 US pp.2328-2329"
 status = "needs_review"
 note = "One row; V, D and L come from the code"
+
+[rows."relief"]
+source = "S1"
+page = "2019 US p.2328"
+status = "needs_review"
+note = "The bore with the relief between two ends of V x 2; every size comes from the code"

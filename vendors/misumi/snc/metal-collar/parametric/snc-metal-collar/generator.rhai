@@ -214,8 +214,12 @@ fn canonical(typ, code) {                // the code without its type, every num
 }
 fn summary(number, relief) {
     let desc = "MISUMI " + number + " metal collar, 2019 US catalog pp.2328-2329. Nominal sizes; the small edge chamfers (C0.5 or less) are not drawn. ";
-    if relief { desc += "The page adds a middle relief to this bore, V +0.1 to +0.5; it is not drawn. "; }
+    if relief { desc += "The middle relief of this bore, printed V +0.1 to +0.5, is drawn at V + 0.3. "; }
     desc + "https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI."
+}
+fn relief_sizes(bore, length) {          // the relief between two ends of V x 2, drawn at the middle of its printed diameter
+    let ends = bore * limit("relief_ends");
+    #{ d: bore + (limit("relief_lower") + limit("relief_upper")) / 2.0, at: ends, len: length - 2.0 * ends }
 }
 fn resolve(fields) {
     let typ = fields.part_type.to_string().to_upper();
@@ -229,12 +233,17 @@ fn resolve(fields) {
     let length = parse_float(v[3]);
     let tail = canonical(typ, code);
     let number = typ + tail;
-    let relief = v[0].sub_string(1, 1) == "H" && bore >= limit("relief_v") && length >= bore * limit("relief_l") - 0.000001;
+    let relief = v[0].sub_string(1, 1) == "H" && bore >= limit("relief_v") && length > bore * limit("relief_l") + 0.000001;
     let params = #{ part_type: typ, rest: tail, v: bore, d: parse_float(v[2]), length: length };
     let props = #{ part_number: number, material: cell("types", typ, "material"), surface_treatment: cell("types", typ, "surface"),
         grade: cell("types", typ, "grade"), tolerance_selection: v[0], description: summary(number, relief) };
-    if relief { props.relief_note = "The page adds a relief in the middle of this bore, V +0.1 to +0.5 mm. It has no exact size, so it is not drawn."; }
-    #{ configuration: "plain", parameters: params, properties: props }
+    if !relief { return #{ configuration: "plain", parameters: params, properties: props }; }
+    let middle = relief_sizes(bore, length);
+    params.relief_d = middle.d;
+    params.relief_at = middle.at;
+    params.relief_len = middle.len;
+    props.relief_note = "The relief in the middle of this bore is printed as V +0.1 to +0.5 mm; it is drawn at V + 0.3. Measure yours before you rely on it.";
+    #{ configuration: "relief", parameters: params, properties: props }
 }
 
 fn fields(configuration, parameters) { #{ part_type: parameters.part_type, rest: parameters.rest } }

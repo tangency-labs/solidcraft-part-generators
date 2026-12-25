@@ -156,8 +156,8 @@ class Readers(unittest.TestCase):
             for typ in STANDARD + PRECISION:
                 self.offered(code(typ, 'NN', v, d, l), fits)
 
-    def test_the_relief_that_is_left_out_is_named(self):
-        for selection, v, l, relief in (('GH', 10, 40, True), ('GH', 10, 39.5, False), ('NH', 8, 32, True), ('HH', 7.5, 60, False), ('GN', 10, 60, False)):
+    def test_which_long_bores_have_the_relief(self):
+        for selection, v, l, relief in (('GH', 10, 40, False), ('GH', 10, 40.5, True), ('NH', 8, 32.5, True), ('NH', 8, 32, False), ('HH', 7.5, 60, False), ('GN', 10, 60, False)):
             text = code('SNCC', selection, v, 25, l)
             self.assertEqual(GEN.parse(text).relief, relief, text)
             self.assertEqual('middle relief' in READER.parse(text)[0]['properties']['description'], relief, text)
@@ -177,6 +177,17 @@ class Readers(unittest.TestCase):
 
 
 class Shape(unittest.TestCase):
+    def test_the_relief(self):          # 2019 US p.2328: V +0.1 to +0.5 between two ends of V x 2
+        text = code('SNCS', 'GH', 10, 25, 50.5)
+        part = built(text)
+        cut = part.solids['Relief']
+        self.assertEqual([round(v, 3) for v in (2 * cut['r'], cut['low'], cut['high'])], [10.3, 20, 30.5])
+        for key, change in (('low', .1), ('high', -.1), ('r', .21), ('r', -.11)):
+            other = copy.deepcopy(part)
+            other.solids['Relief'][key] += change
+            self.assertTrue(failed(text, replies(other)), (key, change))
+        self.assertTrue(failed(text, replies(built(code('SNCS', 'GN', 10, 25, 50.5)))))
+
     def test_every_sample_code_passes_its_check(self):
         for line in lines(True):
             self.assertEqual(failed(line.code, replies(built(line.code))), set(), line.code)

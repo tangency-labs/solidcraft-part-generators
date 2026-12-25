@@ -26,7 +26,7 @@ A round part that stands on z = 0 along the Z axis, with the bore V through it.
 - **Printed and checked:** V, D and L at their nominal values.
 - **Our reading:** the least D of 9 and the thicker walls hold as soon as D has `G` or `H`, or V has `H`.
 - **Left out:** the small edge chamfers, C0.5 or less.
-- **Left out:** the middle relief (V +0.1 to +0.5) that the page adds to a long bore with the tolerance `H`. The description of the part says so.
+- **Drawn at the middle of its limits:** the middle relief that the page adds to a long bore (V from 8, L over V x 4) with the tolerance `H` for V. It is printed as V +0.1 to +0.5 between two ends of V x 2; the part has V + 0.3, and a note says so.
 - **Not checked:** tolerances, surface roughness, material and surface treatment.
 
 Not built in SolidCraft yet: there are no check records and no preview.

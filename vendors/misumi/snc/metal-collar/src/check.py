@@ -2,11 +2,13 @@
 
 The collar stands on z = 0 along the Z axis and its bore V goes through. Checked: one closed body; D, L and V by every circular edge with its height; the
 cylinder faces; no thread. The sizes are the nominal ones: the tolerance letters change no geometry. The small edge chamfers (C0.1 to 0.2, or C0.5 or
-less) are not drawn, nor is the middle relief that the page adds to a long bore with the tolerance H (V +0.1 to +0.5).
+less) are not drawn. The middle relief that the page adds to a long bore with the tolerance H may lie anywhere in V +0.1 to +0.5.
 """
 import math
 
 from runtime.check import GAP, Rows, run_measure, uniq
+
+from .catalogue import LIMITS
 
 TOL = .002
 
@@ -51,15 +53,22 @@ def evaluate(part, bodies, faces, edges, threads):
     half = part.d / 2
     for name, want, got in (("D/2 toward -X", -half, lo[0]), ("D/2 toward +X", half, hi[0]), ("D/2 toward -Y", -half, lo[1]), ("D/2 toward +Y", half, hi[1])):
         rows.num(name, want, got, TOL, src, "nominal")
-    found, ends = rings(edges), spelled([0.0, part.length])
-    rows.eq("edges of D at z", ends, spelled(stations(found, half)), src)
-    rows.eq("edges of the bore V at z", ends, spelled(stations(found, part.v / 2)), src, "through")
-    rows.eq("other round edges", 0, sum(abs(r - half) > TOL and abs(r - part.v / 2) > TOL for r, _ in found), src)
-    rows.eq("radii of the cylinder faces", spelled([part.v / 2, half]), spelled(walls(faces)), src)
+    found, known = rings(edges), [part.v / 2, half]
+    ends = [0.0, part.length]
+    if part.relief:
+        land, low, high = LIMITS["relief_ends"] * part.v, LIMITS["relief_lower"], LIMITS["relief_upper"]
+        inside = [r for r in walls(faces) if part.v / 2 + TOL < r < half - TOL]
+        middle = inside[0] if len(inside) == 1 else None
+        rows.num("diameter of the relief", part.v + (low + high) / 2, 2 * middle if middle else None, (high - low) / 2, src, "printed V +0.1 to +0.5; drawn at the middle")
+        rows.eq("edges of the relief at z", spelled([land, part.length - land]), spelled(stations(found, middle)) if middle else "none", src, "a bore V of V x 2 is left at each end")
+        known.append(middle or 0.0)
+        ends = [0.0, land, part.length - land, part.length]
+    rows.eq("edges of D at z", spelled([0.0, part.length]), spelled(stations(found, half)), src)
+    rows.eq("edges of the bore V at z", spelled(ends), spelled(stations(found, part.v / 2)), src, "through")
+    rows.eq("other round edges", 0, sum(all(abs(r - v) > TOL for v in known) for r, _ in found), src)
+    rows.eq("radii of the cylinder faces", spelled(sorted(known)), spelled(walls(faces)), src)
     rows.eq("threads", 0, len(threads), src)
     left_out = [("small edge chamfers", "C0.1 to 0.2 up to D 16, C0.5 or less above"), ("tolerances of D and V", part.selection), ("material and surface treatment", part.material)]
-    if part.relief:
-        left_out.append(("middle relief of the bore", "V +0.1 to +0.5 between two ends of V x 2"))
     for name, value in left_out:
         rows.rows.append((GAP, name, value, "-", "", src, "never checked"))
     return rows

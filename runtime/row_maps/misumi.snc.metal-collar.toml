@@ -1,1 +1,6 @@
 # One row; V, D and L come from the code, so no row holds a size of a part.
+
+[[rows]]
+designs = ["snc-metal-collar"]
+[rows.unchecked]
+"relief_*" = "starting sizes only; the code reader sends V and the relief from limits.csv for every code"

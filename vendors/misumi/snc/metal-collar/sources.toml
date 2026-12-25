@@ -34,7 +34,7 @@ item = "V, D and L"
 value = ""
 source = ["S1"]
 source_text = "printed tables"
-page = "2328-2329 Standard Grade, Precision Grade"
+page = "2328 Standard Grade, Precision Grade"
 status = "published"
 note = "data/fields.csv; both grades print the same ranges."
 
@@ -66,7 +66,7 @@ source = ["S1"]
 source_text = "printed note and figure"
 page = "2328"
 status = "published"
-note = "data/limits.csv, relief_v and relief_l say when it comes; it is not drawn."
+note = "data/limits.csv, relief_v and relief_l say when it comes, relief_ends, relief_lower and relief_upper its sizes: V +0.1 to +0.5 between two ends of V x 2."
 
 [[dimension]]
 id = 7

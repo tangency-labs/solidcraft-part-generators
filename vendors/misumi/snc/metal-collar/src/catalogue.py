@@ -45,7 +45,7 @@ class Collar:
     v: float                # bore
     d: float                # outside diameter
     length: float           # L
-    relief: bool            # the page adds a middle relief to the bore; it has no exact size and is not drawn
+    relief: bool            # the page adds a middle relief to the bore, drawn at the middle of its printed diameter; none at L = V x 4, where it has no length
     alteration: str
     material: str
     surface: str
@@ -175,7 +175,7 @@ def canonical(typ, numbers, alt):
 def _part(typ, numbers, alt):
     info, sizes = TYPES[typ], dict(zip(tags_of(typ), map(float, numbers[1:])))
     v, length = sizes["V"], sizes["L"]
-    relief = numbers[0][1] == "H" and v >= LIMITS["relief_v"] and length >= v * LIMITS["relief_l"] - 1e-6
+    relief = numbers[0][1] == "H" and v >= LIMITS["relief_v"] and length > v * LIMITS["relief_l"] + 1e-6
     return Collar(code=canonical(typ, numbers, alt), part_type=typ, selection=numbers[0], v=v, d=sizes["D"], length=length, relief=relief,
                   alteration=alt, material=info["material"], surface=info["surface"])
 

@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-24); not reviewed by a person.
+**Verified by:** no automatic check yet.
 
 ## Ordering codes
 
@@ -26,7 +26,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 |---|------|-------|--------|-----------|--------|
 | 1 | Types with their grade, material and surface treatment |  | S1 | 2328 table at the top | published |
 | 2 | Tolerance letters |  | S1 | 2328 D Tolerance, V Tolerance | published |
-| 3 | V, D and L |  | S1 | 2328-2329 Standard Grade, Precision Grade | published |
+| 3 | V, D and L |  | S1 | 2328 Standard Grade, Precision Grade | published |
 | 4 | Least D and walls with G or H |  | S1 | 2328 table D, V | published |
 | 5 | L <= V x 8 and the L of small D |  | S1 | 2328 | published |
 | 6 | Middle relief |  | S1 | 2328 | published |
@@ -37,10 +37,10 @@ Data tables (every row cites a source id and page):
 - `data/fields.csv`: 5 rows
 - `data/fits.csv`: 2 rows
 - `data/forms.csv`: 1 rows
-- `data/limits.csv`: 8 rows
+- `data/limits.csv`: 11 rows
 - `data/types.csv`: 8 rows
 
-Sources hash: `sha256:3c1addea0fd0d47871070f07e4220374e121c13526e4070520be7961fd9dd567` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:35541418497b30ba51507695dca07f8b69e64f4771508f4e3094ddb1b41b4a28` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -49,7 +49,7 @@ Sources hash: `sha256:3c1addea0fd0d47871070f07e4220374e121c13526e4070520be7961fd
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 25.
 
-2. **Independent review:** `review.toml`, by independent second reader on 2026-12-24 (7 rows agree, 0 corrected). Valid for the current sources.
+2. **Independent review:** `review.toml`, by independent second reader on 2026-12-24 (7 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -58,9 +58,10 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - The small chamfers of all edges are not drawn. The page prints C0.1 to 0.2 for D up to 16 and C0.5 or less above.
 - The letters after the type choose the tolerances of D (G is g6, H is h7, N is -0.1 / -0.3, X is 0 / -0.2) and of V (H is H7, N is +0.3 / +0.1, X is +0.2 / 0). They are kept in the part number; D, V and L are drawn at their nominal values.
-- LCB to LCE (standard grade) and LSB to LSE (precision grade) change the tolerance of L only.
+- LCB to LCE (standard grade) and LSB to LSE (precision grade) change the tolerance of L only (printed 0 / -0.1, or +-0.01 for the precision grade); L is drawn at its nominal value.
 - The page prints a least D of 9 and least walls for G or H as the tolerance values of D and V. They are applied as soon as one of the two has such a letter.
-- With the tolerance H for V, V of 8 or more and L of V x 4 or more, the page adds a middle relief to the bore: V +0.1 to +0.5 between two ends of V x 2. It has no exact size and is not drawn; the design's description says so for such a code.
+- With the tolerance H for V, V of 8 or more and L over V x 4, the bore has the middle relief of the page between two ends of V x 2. Its diameter is printed as V +0.1 to +0.5 and drawn at V + 0.3, the middle; a real relief may lie anywhere inside. A note on the part says so.
+- The page adds the relief when H is selected as the tolerance values of D and V. It is read as H for V, the bore that has the relief, whatever the letter of D.
 - Surface roughness, material and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check.
 
 ## Stamp stored on a placed part
@@ -70,7 +71,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.snc.metal-collar",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:3c1addea0fd0d47871070f07e4220374e121c13526e4070520be7961fd9dd567"
+  "sources_hash": "sha256:35541418497b30ba51507695dca07f8b69e64f4771508f4e3094ddb1b41b4a28"
 }
 ```
 
