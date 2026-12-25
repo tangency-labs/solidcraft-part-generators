@@ -47,7 +47,7 @@ source = ["S1"]
 source_text = "measured from the vector drawing"
 page = "p.67, side view and end view"
 status = "measured"
-note = "data/scaled.csv. PDF points in the side view: T 26.63, S 28.83, Z 12.2, L 115.81, oil hole axis 12.205. In the end view: F 119.79, E 95.75, X 12.21, Y 16.86, oil hole depth 14.22. Each value is the smallest result over the printed lengths of the size, rounded down to 0.1 mm. Not a printed dimension."
+note = "data/scaled.csv. PDF points in the side view: T 26.63, S 28.87, Z 12.2, L 115.81, oil hole axis 12.205. In the end view: F 119.79, E 95.75, X 12.21, Y 16.86, oil hole depth 14.22. Each value is the smallest result over the printed lengths of the size, rounded down to 0.1 mm. Not a printed dimension."
 
 [[dimension]]
 id = 5

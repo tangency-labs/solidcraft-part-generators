@@ -223,7 +223,7 @@ class Printed(unittest.TestCase):
 
     def test_scaled_values_are_the_smallest_result_rounded_down(self):
         # PDF points of the vector drawing on p.67: side view along X, then the end view.
-        side, along = {'flange_t': 26.63, 'fit_l': 28.83, 'cb_depth': 12.2, 'nut_l': 115.81}, {'oil_x': 12.205}
+        side, along = {'flange_t': 26.63, 'fit_l': 28.87, 'cb_depth': 12.2, 'nut_l': 115.81}, {'oil_x': 12.205}
         end, depth = {'flange_d': 119.79, 'pcd': 95.75, 'hole_d': 12.21, 'cb_d': 16.86}, 14.22
         for size, row in cat.SIZES.items():
             def scaled(points, printed):
