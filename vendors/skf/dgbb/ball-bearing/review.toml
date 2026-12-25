@@ -1,0 +1,49 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-25"
+commit = "ddd15334f0b4c168f44ae9cd434a5efa6261b5d4"
+sources_hash = "sha256:ce834f7b9d5507049b1f6df83fb2626360d5c874881cc58b02b8a3b9a67ad497"
+method = "Read the cited PDF (sha256 equal to sources.toml): the product table page by page from its text layer with a parser of its own that joins the left and the right page by line order (equal line counts on every spread), the drawings and the odd lines from rendered images. Sizes were noted across the whole table before the generator was opened. Then every row of data/ was compared by script, cell by cell, with that reading, every designation looked up in the table, and the recipe, the code reader and src/check.py read against the drawings. Nothing was built, no hole list was made and no test was run: the hole counts are the page's."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 345 rows: designation, d, D, B and the page equal the left pages 260 to 306, no value differs, and no designation of the right-hand column (capped on one side) is among them. 136 sizes: 53, 46 and 37."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All 345 rows: d1, d2, D1, D2, r1,2, their dashes and the page equal the right pages 261 to 307; no value differs. Sample from the page, d/D/B/d1/d2/D1/D2/r: 623 (p.260) 3/10/4/5.2/-/-/8.2/0.15; 6000-2Z (p.264) 10/26/8/14.8/-/-/22.6/0.3; 62/22-2RS1 (p.270) 22/50/14/32.2/-/-/44/1; 6008 (p.276) 40/68/15/49.2/-/-/61.1/1; 6211-2Z (p.280) 55/100/21/69/-/-/89.4/1.5; 6214-2RS1 (p.284) 70/125/24/87/-/-/111/1.5; 6217 M (p.288) 85/150/28/106/-/-/135/2; 6020 M (p.290) 100/150/24/115/-/-/139/1.5; 6024-2RS1 (p.294) 120/180/28/139/-/-/166/2; 6030-2Z (p.296) 150/225/35/174/-/-/206/2.1; 6040 M (p.300) 200/310/51/235/-/275/-/2.1; 60/750 MA (p.306) 750/1090/150/862/-/978/-/7.5."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Extension lines on p.260: B at both side faces; D and D1 left; d and d1 right; D2 at the opening of the recess in the outer ring's side; d2 on the recessed shoulder of a 2Z bearing; r1 and r2 at one bore corner and one outside corner. Both sides are drawn alike, so there is no side to turn. The recipe and src/check.py follow this. One remark: the drawing is not the same on every spread; D2 is missing where the table has none, and pp.304 and 306 add a drawing and a table of the locating slot (row 5)."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.37, Minimum chamfer dimensions: the tables list the smallest radial (r1, r3) and axial (r2, r4) sizes, so r is a minimum in both directions. The recipe's 45 degree corner of exactly r and the note that the real corner is rounded and may be larger say so."
+
+[[row]]
+id = 5
+verdict = "disagree"
+note = "All 346 designations and pages are printed as listed, but two things about the refusals are not true. (1) data/not_made.csv lines 342 to 347 refuse the six N1 bearings because these pages do not print the size of the locating slot. p.304 prints them in the table beside the drawing (h from the outside, b, r0; cut at 45 degrees): 60/500, 60/530 N1MAS 20, 15.5, 3; 60/560, 619/630 N1MAS 25, 20.5, 3; 60/630 N1MBS, 60/670 N1MAS 32, 20.5, 3; and p.306 60/800 N1MAS 32, 20.5, 3. The same claim: README.md line 45, generator.toml line 37, codes.txt line 154. (2) 638/4-2Z and 638/5-2Z (p.260) and 638/8-2Z (p.262) are printed and missing from not_made.csv, which does list their 628/4-2Z neighbors; the code reader takes them for size 638 and answers that 638-42Z is no designation the catalog prints. Smaller: 607/8-2Z (line 36) is said to belong to another series and gets 607, 607-2Z as made in this size; p.262 prints it with D 19 and B 6, those of 607, and d 8. The other reasons are true: 213 stand in the column of bearings capped on one side, 77 are RSH, RSL and RZ closures, the rest of the 50 are of the series 622, 623, 628 and 630. RSH and RS1: no size is printed with both. 2RSH: 607, 608, 609, 6000 to 6005; 626, 627, 629, 6200 to 6212; 6300 to 6312 (d 6 to 60). 2RS1: 6006 to 6022, 6024, 6026, 6028, 6030, 6032; 623, 628, 6213 to 6220, 6222, 6224, 6226; 634, 635, 6313 to 6320, 6324. So 6205-2RS1 is rightly refused as not printed."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "The page prints no size of the balls and the cage. The plain ring is named as appearance in not_guaranteed and is a GAP row, never a passed one."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The page prints no size of the shields and seals. Named as appearance in not_guaranteed; a GAP row, never a passed one."
+
+[[holes]]
+codes = '(?:60|62|63).+'
+holes = 3
+source = "S1"
+page = "260"
+note = "bore of the inner ring, bore of the outer ring (the other rings stand in it) and the bore of the cage ring between them; the ball pockets of the cage cannot be counted, their number is not printed"
