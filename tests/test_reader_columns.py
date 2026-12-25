@@ -24,6 +24,7 @@ GUARD_LINES = {
     ("grpz-slide-plate", "types", "B_clear"): 'if table("types", typ, "B_clear") != () {',
     **{("strl-slide-plate", "layout", c): "if columns > 1.0 { x = " for c in ("X", "l1")},
     **{("strl-slide-plate", "layout", c): 'if table("layout", size, "Y") != () { y = ' for c in ("Y", "l2")},
+    **{("urws-urethane-washer", "types", c): "    if single {\n        check_selectable(typ, found, number);\n    } else {" for c in ("t_min", "t_max")},
     ("utw-slide-plate", "layout", "l1"): 'if table("layout", size, "l1") != () { across'}
 # columns of a nut size table that only one form of code reads
 NUT_COLUMNS = {"L_min", "L_max", "H"}
