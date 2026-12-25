@@ -402,8 +402,8 @@ class Codes(unittest.TestCase):
             self.assertEqual(self.same(code), (None, message), code)
 
     def test_types_without_a_printed_size_are_refused(self):
-        for typ, words in {'HPTSD8': 'hole pitch', 'HPTLN8': 'holes in the foot', 'HPTUL8': 'end widths', 'HPTWUL8': 'end widths', 'HPTSD8-45': 'hole pitch', 'HPTSD8-50': 'hole pitch',
-                           'HPTUL8-45': 'end widths', 'HPTWUL8-45': 'end widths'}.items():
+        for typ, words in {'HPTSD8': 'hole pitch', 'HPTLN8': 'holes in the foot', 'HPTUL8': 'end widths', 'HPTWUL8': 'end widths',
+                           'HPTSD8-45': 'hole pitch', 'HPTSD8-50': 'hole pitch', 'HPTUL8-45': 'end widths', 'HPTWUL8-45': 'end widths'}.items():
             for code in (typ, 'S' + typ, typ + '-SET', typ + 'SET', typ + '-X'):
                 got, message = self.same(code)
                 self.assertIsNone(got, code)
@@ -435,7 +435,8 @@ class Codes(unittest.TestCase):
         rng = random.Random(2794)
         kinds = [*cat.TYPES, *cat.REFUSED, 'HPTSS5', 'HPTSS', 'hptbd8', 'HPTB8', 'HPTBD8-45', 'SHPTBD8']
         for _ in range(600):
-            code = rng.choice(kinds) + rng.choice(['', '', '-', ' ', '.', '--', '_']) + rng.choice(['', 'SET', 'set', 'SST', 'C', '45', '45-SET', '50', '50SET', 'S-ET', '8', 'SET-', '-SET', 'SETS' * 5, 'S+T'])
+            code = rng.choice(kinds) + rng.choice(['', '', '-', ' ', '.', '--', '_'])
+            code += rng.choice(['', 'SET', 'set', 'SST', 'C', '45', '45-SET', '50', '50SET', 'S-ET', '8', 'SET-', '-SET', 'SETS' * 5, 'S+T'])
             at = rng.randrange(len(code))
             code = rng.choice([code, code, code[:at] + code[at + 1:], code[:at] + rng.choice('-SL8 ') + code[at:]])
             theirs, ours = solidcraft(code), python(code)

@@ -1,0 +1,83 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "4be00a150ab1cc7f1ccbae75373c16d29239bbf607785b12366ce3a20068ffbe"
+catalogue = "MISUMI FA catalog 2019 US: Long Nuts, HFS6 Series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2762.pdf"
+pages = "2763 (right page of the PDF); no red-corrected file (_002) is published"
+
+[[source]]
+id = "S2"
+sha256 = "a72f2aee2e67dc99330bd74c00c9144fc10e30bd9755fa22ab09ca80dc70dc68"
+catalogue = "MISUMI FA catalog 2019 US: Long Nuts, HFS8 Series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2802.pdf"
+pages = "2803 (right page of the PDF), read only for the refusals"
+
+[[source]]
+id = "S3"
+sha256 = "785cf170c1f132f932f25d7e9cd91fb50c7f1f752b609757886d89110297a30c"
+catalogue = "MISUMI FA catalog 2019 US: Long Nuts, HFS8-45 Series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2838.pdf"
+pages = "2838 (left page of the PDF), read only for the refusals"
+
+[[dimension]]
+id = 1
+item = "Cross section: A neck width, B width at the shoulder, E back to shoulder, T back to neck top"
+value = "7.8, 15/11.5, 5.5, 6.3"
+source = ["S1"]
+source_text = "printed table"
+page = "2763 table Cross Section Shape"
+status = "published"
+note = "data/sections.csv, one row for pre-assembly and one for post-assembly insertion. The section figure shows which faces the letters belong to."
+
+[[dimension]]
+id = 2
+item = "Width of the back between the slanted flanks"
+value = "7.8/6.0"
+source = ["S1"]
+source_text = "measured from the drawing"
+page = "2763 section figures"
+status = "measured"
+note = "data/scaled.csv. 6.45 PDF points in the figure, against 12.30 points for B and 5.31 points for A in the same direction; the smallest results are 7.86 mm (B 15) and 6.03 mm (B 11.5), rounded down to 0.1 mm. Not a printed dimension."
+
+[[dimension]]
+id = 3
+item = "L, M, N, P, S and XA to XE with their ranges"
+value = "50-2000/50-1000, M3 to M6, 5 to L-5, 2M to L-2M, 2 to 20"
+source = ["S1"]
+source_text = "printed table"
+page = "2763 tables Without Holes, Configurable Pitch and Configurable Hole Positions"
+status = "published"
+note = "data/types.csv and data/limits.csv. N and XA run from the left end of the bar to the hole axis. The fifth letter is drawn as ME and printed as XE in the table and the examples."
+
+[[dimension]]
+id = 4
+item = "Last hole of the types with a configurable pitch at most L - 5"
+value = ""
+source = ["S1"]
+source_text = "printed limit of the other hole letters"
+page = "2763"
+status = "derived"
+note = "The page prints 5 to L-5 for N and for every configurable hole position. The reader holds the last hole of S holes to the same limit, so no hole leaves the bar."
+
+[[dimension]]
+id = 5
+item = "Types, material and surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2763 type table"
+status = "published"
+note = "data/types.csv. SHNTALF6 is a dash in the table."
+
+[[dimension]]
+id = 6
+item = "Part numbers that are printed but not made"
+value = ""
+source = ["S1", "S2", "S3"]
+source_text = "printed table and drawing"
+page = "2763, 2803 and 2838"
+status = "published"
+note = "data/refused.csv, each with its reason."

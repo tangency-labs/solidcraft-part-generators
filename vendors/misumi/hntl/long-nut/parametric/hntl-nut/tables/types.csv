@@ -1,0 +1,12 @@
+key,form,section,insertion,material,surface,l_min,l_max,order,example,page
+HNTLF6,plain,pre,pre-assembly,1010 carbon steel,trivalent chromate,50,2000,HNTLF6-<L>,HNTLF6-1800,2763
+SHNTLF6,plain,pre,pre-assembly,303 stainless steel or equivalent,none printed,50,2000,SHNTLF6-<L>,SHNTLF6-1800,2763
+HNTLP6,pitch,pre,pre-assembly,1010 carbon steel,trivalent chromate,50,2000,HNTLP6-<L>-M<M>-N<N>-P<P>-<S>,HNTLP6-200-M3-N10-P30-7,2763
+SHNTLP6,pitch,pre,pre-assembly,303 stainless steel or equivalent,none printed,50,2000,SHNTLP6-<L>-M<M>-N<N>-P<P>-<S>,SHNTLP6-200-M3-N10-P30-7,2763
+HNTLS6,spots,pre,pre-assembly,1010 carbon steel,trivalent chromate,50,2000,HNTLS6-<L>-M<M>-XA<XA> to XE<XE>,HNTLS6-1050-M5-XA20-XB105,2763
+SHNTLS6,spots,pre,pre-assembly,303 stainless steel or equivalent,none printed,50,2000,SHNTLS6-<L>-M<M>-XA<XA> to XE<XE>,SHNTLS6-1050-M5-XA20-XB105,2763
+HNTALF6,plain,post,post-assembly,1010 carbon steel,trivalent chromate,50,1000,HNTALF6-<L>,HNTALF6-400,2763
+HNTALP6,pitch,post,post-assembly,1010 carbon steel,trivalent chromate,50,1000,HNTALP6-<L>-M<M>-N<N>-P<P>-<S>,HNTALP6-210-M5-N8-P15-8,2763
+SHNTALP6,pitch,post,post-assembly,303 stainless steel or equivalent,none printed,50,1000,SHNTALP6-<L>-M<M>-N<N>-P<P>-<S>,SHNTALP6-210-M5-N8-P15-8,2763
+HNTALS6,spots,post,post-assembly,1010 carbon steel,trivalent chromate,50,1000,HNTALS6-<L>-M<M>-XA<XA> to XE<XE>,HNTALS6-1000-M5-XA25-XB55-XC78-XD975-XE992,2763
+SHNTALS6,spots,post,post-assembly,303 stainless steel or equivalent,none printed,50,1000,SHNTALS6-<L>-M<M>-XA<XA> to XE<XE>,SHNTALS6-1000-M5-XA25-XB55-XC78-XD975-XE992,2763

@@ -1,0 +1,19 @@
+key,why,source,page,status
+SHNTALF6,not listed in stainless steel (2019 US catalog p.2763); did you mean HNTALF6?,S1,2763,published
+HNTK6,"the height of the flange is not printed (2019 US catalog p.2763), so the part is not made",S1,2763,published
+HNTLG6,"the height of the flange is not printed (2019 US catalog p.2763), so the part is not made",S1,2763,published
+SHNTLG6,"the height of the flange is not printed (2019 US catalog p.2763), so the part is not made",S1,2763,published
+HNTK8,"the height of the flange is not printed (2019 US catalog pp.2803 and 2838), so the part is not made",S3,2838,published
+HNTLG8,"the height of the flange is not printed (2019 US catalog pp.2803 and 2838), so the part is not made",S3,2838,published
+SHNTLG8,"the height of the flange is not printed (2019 US catalog pp.2803 and 2838), so the part is not made",S3,2838,published
+HNTLF8,"the pages that print the section of this part number differ: A 5.8, B 10, E 3.5, T 4.1 on p.2803 and A 9.8, B 17, E 6, T 9 on p.2838 (2019 US catalog), so the part is not made",S2,2803,published
+SHNTLF8,"the pages that print the section of this part number differ: A 5.8, B 10, E 3.5, T 4.1 on p.2803 and A 9.8, B 17, E 6, T 9 on p.2838 (2019 US catalog), so the part is not made",S2,2803,published
+HNTLP8,"the pages that print the section of this part number differ: A 5.8, B 10, E 3.5, T 4.1 on p.2803 and A 9.8, B 17, E 6, T 9 on p.2838 (2019 US catalog), so the part is not made",S2,2803,published
+SHNTLP8,"the pages that print the section of this part number differ: A 5.8, B 10, E 3.5, T 4.1 on p.2803 and A 9.8, B 17, E 6, T 9 on p.2838 (2019 US catalog), so the part is not made",S2,2803,published
+HNTLS8,"the pages that print the section of this part number differ: A 5.8, B 10, E 3.5, T 4.1 on p.2803 and A 9.8, B 17, E 6, T 9 on p.2838 (2019 US catalog), so the part is not made",S2,2803,published
+SHNTLS8,"the pages that print the section of this part number differ: A 5.8, B 10, E 3.5, T 4.1 on p.2803 and A 9.8, B 17, E 6, T 9 on p.2838 (2019 US catalog), so the part is not made",S2,2803,published
+HNTALF8,"the pages that print the section of this part number differ: A 5.8, B 8, E 2.5, T 3.2 on p.2803 and A 9.8, B 14.5, E 4.5, T 6.5 on p.2838 (2019 US catalog), so the part is not made",S2,2803,published
+HNTALP8,"the pages that print the section of this part number differ: A 5.8, B 8, E 2.5, T 3.2 on p.2803 and A 9.8, B 14.5, E 4.5, T 6.5 on p.2838 (2019 US catalog), so the part is not made",S2,2803,published
+SHNTALP8,"the pages that print the section of this part number differ: A 5.8, B 8, E 2.5, T 3.2 on p.2803 and A 9.8, B 14.5, E 4.5, T 6.5 on p.2838 (2019 US catalog), so the part is not made",S2,2803,published
+HNTALS8,"the pages that print the section of this part number differ: A 5.8, B 8, E 2.5, T 3.2 on p.2803 and A 9.8, B 14.5, E 4.5, T 6.5 on p.2838 (2019 US catalog), so the part is not made",S2,2803,published
+SHNTALS8,"the pages that print the section of this part number differ: A 5.8, B 8, E 2.5, T 3.2 on p.2803 and A 9.8, B 14.5, E 4.5, T 6.5 on p.2838 (2019 US catalog), so the part is not made",S2,2803,published

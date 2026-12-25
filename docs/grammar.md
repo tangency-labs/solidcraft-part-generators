@@ -1531,3 +1531,24 @@ the stainless forms the page does not list (the refusal names the steel part); S
 Refused: HPTSD8, HPTLN8, HPTUL8 and HPTWUL8 with their stainless, -45 and -50 forms, because the page leaves out a size they need (the refusal
 names it); SHPTLD8, SHPTLD8-45, SHPTLD8-50 and SHPTBDW8, which the pages do not list; any other alteration. The other part numbers of p.2795 are read by
 misumi.hptts8.sheet-bracket.
+
+## misumi.hntl.long-nut
+
+Without holes `{type}-{L}`, for example `HNTLF6-1800`. Configurable pitch `{type}-{L}-M{M}-N{N}-P{P}-{S}`, for example
+`HNTLP6-200-M3-N10-P30-7`. Configurable hole positions `{type}-{L}-M{M}-XA{XA}[-XB{XB}][-XC{XC}][-XD{XD}][-XE{XE}]`, for example
+`HNTLS6-1050-M5-XA20-XB105`. Source: MISUMI FA catalog 2019 US, p.2763.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, without holes | HNTLF6, SHNTLF6 (pre-assembly insertion), HNTALF6 (post-assembly) | type table |
+| type, configurable pitch | HNTLP6, SHNTLP6, HNTALP6, SHNTALP6 | type table |
+| type, configurable hole positions | HNTLS6, SHNTLS6, HNTALS6, SHNTALS6 | type table |
+| L | HNTL types 50 to 2000, HNTAL types 50 to 1000, 1 mm steps | L columns |
+| M | 3, 4, 5, 6 | M columns |
+| N | 5 to L - 5 | Configurable Pitch |
+| P | 2 x M to L - 2 x M | Configurable Pitch |
+| S | 2 to 20; the last hole at most at L - 5 | Configurable Pitch |
+| XA to XE | 5 to L - 5, one to five holes in rising order | Configurable Hole Positions |
+
+Refused: the bars with a fixed length (HNTK6, HNTLG6, HNTK8, HNTLG8), whose flange height is not printed; the HNTL and HNTAL types that end in 8,
+because pp.2803 and 2838 print different sections for the same part number; SHNTALF6, which is not listed.
