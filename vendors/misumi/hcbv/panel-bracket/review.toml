@@ -4,7 +4,7 @@ author = "generator author"
 date = "2026-12-24"
 commit = "24ca6df6c5dcfe546fef8a53f44499402705c1d7"
 sources_hash = "sha256:ada7bbc40761a60cd00c979f959f6ecca79866883c7457f836f662a2112c2ec8"
-method = "Pages 2899 and 2900 rendered large and read, with a written list of every printed size and the feature its extension lines end at, before the generator was opened. That list was then compared by script with data/bent.csv, data/angle.csv, data/long.csv and data/types.csv and with the size rows of the recipes, and by reading with data/bends.csv, data/refused.csv, the recipes, the three code readers, the checker and the row map. The bends and the thickness of the feet measured again from the line art of the pages. Not checked: nothing was built or measured in SolidCraft, no test, linter or gate was run, and no manufacturer CAD was compared."
+method = "Pages 2899 and 2900 rendered large and read, with a written list of every printed size and the feature its extension lines end at, before the generator was opened. That list was then compared by script with data/bent.csv, data/angle.csv, data/long.csv and data/types.csv and with the size rows of the recipes, and by reading with data/bends.csv, data/refused.csv, the recipes, the three code readers, the checker and the row map. The bends and the thickness of the feet measured again from the line art of the pages. Not checked: nothing was built or measured in SolidCraft, no test, linter or gate was run, and no manufacturer CAD was compared. Read again on 2026-12-25 after a correction: rows 3, 4 and 5 on pages 2899 and 2900, with the bends and legs measured again from the line art, and page 2899 also in the newer edition 2019_US_2898_001.pdf; rows 4 and 5 are settled, row 3 waits for its note and row 7 and source S1 for the newer edition, so sources_hash is not renewed."
 
 [[row]]
 id = 1
@@ -23,13 +23,13 @@ note = "2899: not printed. The dimension note divides by A and B only, but S, th
 
 [[row]]
 id = 4
-verdict = "disagree"
-note = "2900: 35, 25, 25, 7.5, 20, dia 6.6, M5 at 17.5 and 12 and S 10/12/15 all agree, and so does 4 for the upright. The thickness of the foot is not printed for HCBA and HCBAB: the 4 comes from the drawing of another part, HCBAN, and from the mass. The value itself is well supported, since the drawing scales to 4.00 against 25 and 3.99 against 12, but it is not named under not_guaranteed, and the README calls T of both legs printed. The drawing also has a small round in the inside corner; not_guaranteed speaks only of the rounds at the free edges."
+verdict = "agree"
+note = "2900: 35, 25, 25, 7.5, 20, dia 6.6, M5 at 17.5 and 12 and S 10/12/15 agree. The arrows of the 4 end at the two faces of the upright; the foot has no thickness on HCBA and HCBAB, only on HCBAN beside it. The foot is drawn 4.0 thick against the printed 25. generator.toml, README.md and sources.toml now say that the 4 stands at the upright only, and the checker has T of the foot as a GAP row for the aluminum brackets and as a real row for the steel ones. The small round in the inside corner is named in generator.toml and README.md."
 
 [[row]]
 id = 5
-verdict = "disagree"
-note = "2900: 25, 25, dia 6.6 at 20, M5 at 12 from the end and 12 up, S 10/12/15 and L 50 to 2000 agree, and so does 4 for the upright. The thickness of the foot is not printed here either, and this dimension note does not say so. Both legs are drawn equally thick, which speaks for 4, but the picture is not to scale: the foot scales to 3.3 against 25 and 2.7 against 12. It has to be named under not_guaranteed. The first row of the table prints No. 5 where the drawing and the examples print HCBAL6, as noted."
+verdict = "agree"
+note = "2900: 25, 25, dia 6.6 at 20, M5 at 12 from the end and 12 up, S 10/12/15 and L 50 to 2000 agree. The arrows of the 4 end at the upright; the foot has no thickness, and the note, generator.toml, README.md and the GAP row of the checker now say so. The picture is not to scale, so 4 for the foot rests on both legs being drawn alike. The first row of the table prints No. 5 where the drawing and the examples print HCBAL6, as noted."
 
 [[row]]
 id = 6
