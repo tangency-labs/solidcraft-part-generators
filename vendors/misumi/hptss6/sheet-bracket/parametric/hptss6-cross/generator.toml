@@ -1,0 +1,22 @@
+format = "solidcraft-generator/2"
+id = "hptss6-cross"
+name = "MISUMI HPTPS sheet metal plates, cross shape, HFS6 series"
+license = "CC0-1.0"
+model = "hptss6-cross.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HPTPS6", "SHPTPS6"] }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."HPTPS6"]
+source = "S1"
+page = "2019 US p.2755"
+status = "needs_review"
+note = "Printed outline and hole places"

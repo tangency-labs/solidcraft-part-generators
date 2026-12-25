@@ -1506,3 +1506,15 @@ Stock: `{type}{d}-{L}`, for example `JBAC12-10` or `JBH5-8`. Configurable: `{typ
 P is written with two decimals and L of a configurable type with one; `JBAF10-P4-L8.5` is read as `JBAF10-P4.00-L8.5`. Refused with the type that is
 offered: a length marked * in JBAMC, JBAUN, JBHMC and JBHUC, and d 2 or d 13 in the types whose column has a dash. Refused besides: RS (the
 size of its grooves is not printed), the JBHUF types (only in an older edition of p.1683), and JBAF types with h7, D 12 and P 7.99.
+
+## misumi.hptss6.sheet-bracket
+
+`{type}[-SET]`, for example `HPTSS6` or `HPTLD6-50-SET`. Source: MISUMI FA catalog 2019 US, pp.2754 and 2755.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | steel: HPTSS6, HPTSSL6, HPTLS6, HPTLD6, HPTLD6-50, HPTCUL6, HPTTS6, HPTTD6, HPTPS6, HPTBS6, HPTBD6, HPTBD6-50, HPTBDW6, HPTGS6; stainless steel: SHPTSS6, SHPTSSL6, SHPTLS6, SHPTCUL6, SHPTTS6, SHPTBS6, SHPTBD6, SHPTBDW6 | part tables |
+| SET | the screws and nuts for the part come with it; the shape is the same; not listed for HPTBDW6 and SHPTBDW6 | alteration tables of both pages |
+
+Refused: HPTSD6, HPTLN6, HPTUL6 and HPTWUL6 with their stainless forms, because the page leaves out a size they need (the refusal names it);
+the stainless forms the page does not list (the refusal names the steel part); SET on HPTBDW6 and SHPTBDW6; any other alteration.

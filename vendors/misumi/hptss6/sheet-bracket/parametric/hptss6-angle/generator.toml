@@ -1,0 +1,58 @@
+format = "solidcraft-generator/2"
+id = "hptss6-angle"
+name = "MISUMI HPTBS, HPTBD and HPTBDW sheet metal brackets, bent angle, HFS6 series"
+license = "CC0-1.0"
+model = "hptss6-angle.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HPTBS6", "SHPTBS6", "HPTBD6", "SHPTBD6", "HPTBD6-50", "HPTBDW6", "SHPTBDW6", "SHPTBD6-50"] }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."HPTBS6"]
+source = "S1"
+page = "2019 US p.2755"
+status = "needs_review"
+note = "Printed outline, holes and slots; bend radii scaled"
+
+[rows."SHPTBS6"]
+source = "S1"
+page = "2019 US p.2755"
+status = "needs_review"
+note = "Printed outline, holes and slots; bend radii scaled"
+
+[rows."HPTBD6"]
+source = "S1"
+page = "2019 US p.2755"
+status = "needs_review"
+note = "Printed outline, holes and slots; bend radii scaled"
+
+[rows."SHPTBD6"]
+source = "S1"
+page = "2019 US p.2755"
+status = "needs_review"
+note = "Printed outline, holes and slots; bend radii scaled"
+
+[rows."HPTBD6-50"]
+source = "S1"
+page = "2019 US p.2755"
+status = "needs_review"
+note = "Printed outline, holes and slots; bend radii scaled"
+
+[rows."HPTBDW6"]
+source = "S1"
+page = "2019 US p.2755"
+status = "needs_review"
+note = "Printed outline, holes and slots; bend radii scaled"
+
+[rows."SHPTBDW6"]
+source = "S1"
+page = "2019 US p.2755"
+status = "needs_review"
+note = "Printed outline, holes and slots; bend radii scaled"
