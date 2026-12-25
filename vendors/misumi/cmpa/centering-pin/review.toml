@@ -3,8 +3,8 @@ reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
 commit = "47db345842250d6eca3ae5adcba414b75ae3d976"
-sources_hash = "sha256:631db751ae2cf4c4f566a81fdf70d40c41c1742324305c6314a6867f0204f016"
-method = "The page was rendered large and the feature each letter ends at was written down before the generator was opened. Every value in data/ was compared by script with a transcription typed from the page images (typed after data/ had been seen, so not blind), and the recipe's configuration rows with those values; the code reader and the profile were followed by reading. Not checked: no build, no code run through the readers, no check, lint or test run, no measured part. No person review. One text error outside the rows: sources.toml line 7 cites the page as Centering Pins - Flanged Type; the page prints Plate Centering Pins and never the word flanged."
+sources_hash = "sha256:345e9c4d138a8539b41cbb91a74783e303be4e643952d98cd56b2446c602fd8e"
+method = "The page was rendered large and the feature each letter ends at was written down before the generator was opened. Every value in data/ was compared by script with a transcription typed from the page images (typed after data/ had been seen, so not blind), and the recipe's configuration rows with those values; the code reader and the profile were followed by reading. Not checked: no build, no code run through the readers, no check, lint or test run, no measured part. No person review. After that reading only the page title in sources.toml changed, and it was read again on the page, which prints Plate Centering Pins."
 
 [[row]]
 id = 1
