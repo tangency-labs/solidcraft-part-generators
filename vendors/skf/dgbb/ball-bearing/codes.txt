@@ -1,0 +1,159 @@
+# Codes CI builds and checks. `CODE` = valid (built, then every dimension checked); `!CODE  # why` = must be refused with a message.
+# One designation of every size, taking the printed suffixes in turn; the unit tests read every designation.
+
+# Series 60
+604
+607-2Z
+608
+609-2Z
+6000
+6001-2Z
+6002
+6003-2Z
+6004
+6005-2Z
+6006-2RS1
+6007-2Z
+6008
+6009-2RS1
+6010-2Z
+6011-2Z
+6012-2RS1
+6013M
+6014-2RS1
+6015-2Z
+6016-2Z
+6017
+6018-2RS1
+6019-2Z
+6020M
+6021M
+6022-2RS1
+6024-2Z
+6026M
+6028
+6030-2RS1
+6032-2Z
+6034
+6036M
+6038
+6040M
+6044
+6048M
+6052
+6056M
+6060M
+6064M
+6068M
+6072M
+6076M
+6080M
+6084M
+6088M
+6092MB
+6096MB
+60/600MA
+60/710MA
+60/750MA
+
+# Series 62
+623
+624-2Z
+625
+626-2Z
+627
+628-2Z
+629
+6200-2Z
+6201
+6202-2Z
+6203-2Z
+6204ETN9
+62/22-2RS1
+6205-2Z
+62/28
+6206
+6207-2Z
+6208ETN9
+6209
+6210M
+6211-2Z
+6212
+6213-2RS1
+6214-2Z
+6215M
+6216M
+6217-2RS1
+6218-2Z
+6219
+6220M
+6221
+6222-2RS1
+6224
+6226
+6228
+6230M
+6232
+6234M
+6236
+6238M
+6240
+6244M
+6248M
+6252M
+6256M
+6260M
+6205
+6203ETN9
+
+# Series 63
+634
+635-2RS1
+6300
+6301-2Z
+6302
+6303-2Z
+6304
+63/22
+6305ETN9
+63/28
+6306-2Z
+6307-2Z
+6308
+6309M
+6310-2Z
+6311
+6312-2Z
+6313
+6314-2RS1
+6315-2Z
+6316M
+6317M
+6318-2RS1
+6319-2Z
+6320
+6321
+6322
+6324-2Z
+6326
+6328M
+6330
+6332M
+6334
+6336M
+6338
+6344M
+6348M
+
+# Refused
+!6205-2RS1  # SKF prints this size with RSH seals
+!6205-2RSH  # printed, not made: RSH seal
+!6205-Z  # printed, not made: shielded on one side
+!62205-2RS1  # printed, not made: wide series 622
+!6344  # printed as 6344 M
+!60/500N1MAS  # printed, not made: locating slot without a size
+!607/8-2Z  # printed, not made: another series
+!6205-2Z-C3  # the tables print no clearance suffix
+!6099  # no such size
+!6205-ZZ  # SKF writes 2Z
+!6205-  # nothing after the hyphen
