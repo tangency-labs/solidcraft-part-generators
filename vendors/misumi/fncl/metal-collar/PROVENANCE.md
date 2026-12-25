@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-24); not reviewed by a person.
 
 ## Ordering codes
 
@@ -48,9 +48,9 @@ Sources hash: `sha256:245cf58379aa984fad1f156a7812d2ff9fbc5fe335d89494e1735b625d
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 34.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 33.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by independent second reader on 2026-12-24 (7 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -61,7 +61,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - D (0 / -0.2), V (+0.3 / +0.1) and L (0 / -0.1, or +-0.01 for the precision grade) are drawn at their nominal values. VKC, DKC and HKC change a tolerance only and are kept in the part number.
 - The page prints L - CC <= 5 and L - (WCC x 2) <= 5, which would forbid a small chamfer on a long collar. They are read as 5 mm or more, like the rule of the taper next to them, AC <= L - 5.
 - WAC cuts both ends; the page prints AC <= L - 5 only. Here both tapers together leave 5 mm of the length.
-- VKC on a V of 8 or more with L of V x 5 or more adds a relief in the middle of the bore, printed as V +0.1 to +0.5. It has no exact size, so such a code is refused.
+- VKC on a V of 8 or more with L of V x 5 or more adds a relief in the middle of the bore, printed as V +0.1 to +0.5. It has no exact size and is not drawn; a note on the part says so.
 - The wall rule by D for aluminum alloy and brass is applied together with the general one by L.
 - The printed alterations VM, VMA, MC, WMC and SLC are refused: they are not drawn. Shape and tolerance alterations in one code are refused too.
 - Surface roughness, concentricity, material and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check.

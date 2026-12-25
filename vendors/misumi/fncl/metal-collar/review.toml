@@ -1,0 +1,49 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "244e8a78515b91cf020e8ac7d23493994035bf1a"
+sources_hash = "sha256:245cf58379aa984fad1f156a7812d2ff9fbc5fe335d89494e1735b625d2a30c7"
+method = "Rendered pp.2326-2327 large and wrote down every type, size, drawing letter with the feature its extension lines end at, and the holes before opening the generator. Then compared data/ by script with that transcription, and traced each letter through the reader tables, the code reader, the recipe and the checker. The catalog PDF has the sha256 in sources.toml. Tolerances, concentricity, surface roughness, material and surface treatment were compared as text only. Not checked: nothing was built or run, neither the design nor its check nor the code reader; the reader, the recipe and the checker were read as text."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2326: all ten standard and eight precision types with material and surface treatment agree; FNCLBB and FNCLAB have a dash in the precision column."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2326: V 2.0, 2.6 and 3.0 to 90.0 by 0.5; D 4.0 to 20.0 by 0.5 and 21 to 100 by 1; L 10.0 to 100.0 by 0.1; the same in both grades. V ends at the bore walls, D at the outside, L at the two end faces."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2326: one star (L 75.1 to 100.0 with D 4 to 10) excludes FNCLBB, FNCLA and FNCLAB; two stars (D 76 to 100) exclude FNCLA and FNCLAB; the star of the precision table (D 61 to 100) excludes FAASC, FSASC and FSASCR. All agree."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2326: *1 wall 1 up to L 50.0 and 2 from 50.1; *2 five steps of V by D for aluminum alloy and brass, FAASC included; *3 L <= V x 8. All agree. That *1 holds together with *2 is a reading and is named."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2327: VKC needs D >= 6 and V >= 3, DKC and HKC D >= 6 and not FNCLAB; both tables print the same ten D - V steps. The relief comes at V >= 8 with L >= V x 5: its diameter is V +0.1 to +0.5 and an H7 length of V x 2 is left at each end, so its length is L - V x 4. The notes say it has no exact size; that is true of the diameter only. The part is made without it and says so."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2327: CC cuts the outer rim of one end, WCC of both; AC and WAC run along the axis from the end face to the shoulder and Q lies between the taper and the outside, as the recipe cuts them. The page prints L-CC<=5 and L-(WCCx2)<=5. The small figure has no number that settles it, but its straight part is longer than its chamfer, and the printed rule would refuse the ordering example CC1.5 at every L, because L starts at 10; so 5 or more is the sensible reading, and it is named. For AC the page prints AC<=L-5; for WAC it prints no length rule at all, so 5 mm left between both tapers is stricter than the page. This is named too."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The tangents of 15, 20, 30 and 60 degrees are right; the page asks for (D-V)/2 >= tan Q x AC (WAC) + 0.5, and names WAC in this rule."
+
+[[holes]]
+codes = '.+'
+holes = 1
+source = "S1"
+page = "2326"
+note = "one bore V from end to end; the relief that VKC adds to a long bore is part of it; the holes of MC and WMC belong to alterations that are refused"
