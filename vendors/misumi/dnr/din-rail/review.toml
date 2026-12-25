@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "b5ce02ab3ff68f2c36f3d680d32f5d1df4aa2b17"
-sources_hash = "sha256:a97d92f2d4c09806f362da87625150e5ea33aaa35bf2809e311ac9598d65fc09"
-method = "The catalog PDF was downloaded again (same sha256 as sources.toml), both pages were rendered large, and every label and the end of every extension line written down before any file of the generator except sources.toml was opened. The coordinates of the drawn lines were read from the PDF and all 20 scaled lengths computed again: each against every printed length of the same figure and direction, line center to line center, smallest result, rounded down to 0.1 mm. All 20 agree. The data files, the recipes and their configuration rows, and the checker were read by eye. Wrong is only what is said about ETB3 (rows 11 to 13). Not checked: nothing was built or measured in SolidCraft, no repository check and no test was run."
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:2e494d9f9922a367d99cf993dc626238099c1c93f941176aee694f85f786dfb7"
+method = "The catalog PDF was downloaded again (same sha256 as sources.toml), both pages were rendered large, and every label and the end of every extension line written down before any file of the generator except sources.toml was opened. The coordinates of the drawn lines were read from the PDF and all 20 scaled lengths computed again: each against every printed length of the same figure and direction, line center to line center, smallest result, rounded down to 0.1 mm. All 20 agree. The data files, the recipes and their configuration rows, and the checker were read by eye. Wrong is only what is said about ETB3 (rows 11 to 13). Not checked: nothing was built or measured in SolidCraft, no repository check and no test was run. Later pass: rows 11 to 13 read again on the page after ETB3 was refused; its hole count is gone, since no valid code has it. Nothing was built, run or measured in SolidCraft in this pass."
 
 [[row]]
 id = 1
@@ -58,18 +58,18 @@ note = "2179: 4-C1 points at a plate corner, drawn round. Taking the label is na
 
 [[row]]
 id = 11
-verdict = "disagree"
-note = "2179: lengths, widths, 7.5, 15, 60, 105 and 14 agree, and 6 for ETB6 and ETB12. ETB3 has a front view only: the page prints no thickness for it. data/blocks.csv line 2 gives it 6 as labelled, data/types.csv line 8 says every size as printed, README.md line 33 says every size is printed and checked, and not_guaranteed (generator.toml line 88) does not say that the 6 is taken from ETB6 and ETB12."
+verdict = "corrected"
+note = "2179: ETB3 has a front view only, no thickness is printed for it, and it is now refused instead of taking the 6 of its neighbors. For ETB6 and ETB12 the lengths, widths, 6, 7.5, 15, 105 and 14 are printed and agree."
 
 [[row]]
 id = 12
-verdict = "disagree"
-note = "2179: 2-C3 is printed at the side views of ETB6 and ETB12, at the two long edges of the front face, and the recipes cut it there. ETB3 has no such label. Its front view shows the two lines 3.0 mm inside the edges by scale, but no depth. sources.toml says this; not_guaranteed does not, and data/blocks.csv line 2 calls it labelled."
+verdict = "corrected"
+note = "2179: 2-C3 is printed at the side views of ETB6 and ETB12, at the two long edges of the front face, and the recipes cut it there. ETB3, which has no such label, is refused now."
 
 [[row]]
 id = 13
-verdict = "disagree"
-note = "2179: M 4, 5, 6 with d 4.5, 5.5, 6.6 agree; the outer holes are d, the inner ones M. The dashed lines of the side views stand at the thread diameter and run through 6 mm, which covers M on ETB6 and ETB12. That d goes through, and that M goes through on ETB3, is an assumption: likely right, said in part in sources.toml, but not in not_guaranteed."
+verdict = "corrected"
+note = "2179: M 4, 5, 6 with d 4.5, 5.5, 6.6 agree; the outer holes are d, the inner ones M. The dashed lines of the side views stand at the thread diameter and run through the 6 mm. That d goes through too is an assumption, now named in not_guaranteed."
 
 [[row]]
 id = 14
@@ -101,13 +101,6 @@ holes = 0
 source = "S1"
 page = "2179"
 note = "7 elongated openings, which are slots"
-
-[[holes]]
-codes = 'ETB3-[456]'
-holes = 5
-source = "S1"
-page = "2179"
-note = "3 tapped holes M and 2 clearance holes d at the ends"
 
 [[holes]]
 codes = 'ETB6-[456]'

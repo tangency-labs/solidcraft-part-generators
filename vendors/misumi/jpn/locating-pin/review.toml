@@ -2,14 +2,14 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "dce0547e03b781d5decdd314d38aa71e88b06a0f"
-sources_hash = "sha256:b88bfc8f05a7879219d303a0bbb328f83be96239c548827ae4a8b7d0c8018ddf"
-method = "Pages 1548 and 1549 rendered large and every printed letter written down with the feature its extension lines end at, and the holes counted, before the generator was opened. Every size of the four tables compared by script with that reading, the types and dashes by eye with the page and its text; letters followed by eye through the code reader into the recipe. Not checked: nothing was built or run, so no solid, no hole list, no code reader and no spec check was seen working."
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:96f67778003ca39797b411d30d545b33afe4cd9d23f790461b8ce4fba1daa84b"
+method = "Pages 1548 and 1549 rendered large and every printed letter written down with the feature its extension lines end at, and the holes counted, before the generator was opened. Every size of the four tables compared by script with that reading, the types and dashes by eye with the page and its text; letters followed by eye through the code reader into the recipe. Not checked: nothing was built or run, so no solid, no hole list, no code reader and no spec check was seen working. Later pass: rows 1, 9 and 11 read again on the pages after the generator was corrected. Nothing was built, run or measured in SolidCraft in this pass."
 
 [[row]]
 id = 1
 verdict = "disagree"
-note = "1548: all 15 types, materials, surface treatments and shapes agree; BB is printed for JPN, SJPN and CJPN only. The hardness of GJPN, GFPN and GFPNL is not complete in data/types.csv: the page prints 50-55 HRC and, below it, a plating hardness of 750 HV min.; only the first is there. No size depends on it. 1548 prints SKS3 for BFPN, the table on 1549 calls the same number (3) O1 tool steel; the data has SKS3."
+note = "1548: all 15 types, materials, surface treatments and shapes agree; BB is printed for JPN, SJPN and CJPN only. The hardness of GJPN, GFPN and GFPNL is complete now. Still wrong: the page prints Plating Hardness 750 HV min. for the 304 types with hard chrome too, and data/types.csv line 5 (HJPN) and line 11 (HFPN) say plating 750 HV without min. No size depends on it. 1548 prints SKS3 for BFPN, the table on 1549 calls the same number (3) O1 tool steel; the data has SKS3."
 
 [[row]]
 id = 2
@@ -49,7 +49,7 @@ note = "1548: the note says so. The drawn thread ends two pitches before ML when
 [[row]]
 id = 9
 verdict = "agree"
-note = "2429: all nine pitches agree. The cited file is not the newest edition, which docs/review.md asks for: 2019_US_2428_001.pdf exists and prints the same nine pitches."
+note = "2429: all nine pitches agree in the newer file 2019_US_2428_001.pdf, which is the one cited now."
 
 [[row]]
 id = 10
@@ -59,7 +59,7 @@ note = "1549: 10 runs from the underside of the head along the head, SC is the w
 [[row]]
 id = 11
 verdict = "agree"
-note = "1548: the tip diameter is not printed; it follows from P, m and the 15 degrees. Not_guaranteed in generator.toml speaks of center holes in both ends; the page shows one, in the head tip."
+note = "1548: the tip diameter is not printed; it follows from P, m and the 15 degrees. The page shows one center hole, in the tip of the head, and none at the threaded end; not_guaranteed says so now."
 
 [[holes]]
 codes = '[A-Z]*PNBB[0-9].*'

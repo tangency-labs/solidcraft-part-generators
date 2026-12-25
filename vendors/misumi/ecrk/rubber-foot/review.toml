@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "077a0a7a6440edbd1f853a264e70514cb80b3d10"
-sources_hash = "sha256:79d03fd3ad2c8178c7bcbd4443e117bbab00fa90f7cdecf75545a4428e45f49a"
-method = "p.1537 (file 2019_US_1536_001.pdf) rendered large and read before the generator was opened; every table cell compared with data/ by eye; the ends of the D1 and h lines read from the vector lines of the page and compared with the outline. Not checked: the part was not built, no tool or check was run, the code reader was read, not executed."
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:e2ad0e837f138e4830975d923f3517c2cc46eb5fbe339bc71f3059f23ca4cc83"
+method = "p.1537 (file 2019_US_1536_001.pdf) rendered large and read before the generator was opened; every table cell compared with data/ by eye; the ends of the D1 and h lines read from the vector lines of the page and compared with the outline. Not checked: the part was not built, no tool or check was run, the code reader was read, not executed. Later pass: rows 4 and 7 measured again in the vector drawings of 1537 after the generator was corrected. Nothing was built, run or measured in SolidCraft in this pass."
 
 [[row]]
 id = 1
@@ -23,8 +23,8 @@ note = "1537: the drawing for No.3617 has a curved outside from D1 at the narrow
 
 [[row]]
 id = 4
-verdict = "disagree"
-note = "The sides agree: d1 opens at the narrow end, d at the wide end. Two letters are placed differently from the drawing. (1) D1: its lines end exactly where the slanted side runs into the rounded edge, in the ECRKC and in the ECRK drawing, not at the narrow face; about 0.18 x H (ECRKC) and 0.14 x H (ECRK) behind it as drawn. generator.toml says that the page does not say where D1 is measured, and the recipe puts D1 on the narrow face, so the cone is about 0.9 mm too wide in diameter at that place on ECRKC3225. (2) h: in the drawing for ECRK 15 to 3225 it ends at the far side of the washer; the floor of d1 is one washer thickness less deep. In the drawings of ECRKC, No.10 and No.3617 it ends at the near side. The recipe makes d1 h deep in every size, and not_guaranteed does not name the difference."
+verdict = "corrected"
+note = "1537: d1 opens at the narrow end, d at the wide end. D1 is measured where the slanted side runs into the rounded edge, and the recipe now puts the cone through D1 there. h ends at the near side of the collar for ECRKC and for No.10, and at the far side of the washer for the other ECRK sizes, whose hole d1 is now one washer thickness less deep. Both places agree with the lines of the drawings."
 
 [[row]]
 id = 5
@@ -35,6 +35,11 @@ note = "1537: conductive NBR for both; collar of low carbon steel with trivalent
 id = 6
 verdict = "agree"
 note = "1537: ECRKC3225, ECRKC15. ECRK has no example of its own."
+
+[[row]]
+id = 7
+verdict = "corrected"
+note = "1537: not printed, scaled. Measured in the vector drawings: ECRKC H 44.91 pt, h 23.64 pt, D1 at 7.98 pt from the narrow face; ECRK H 18.20 pt, h 12.13 pt, D1 at 2.54 pt, washer 1.51 pt thick. Worked out again for all 14 rows, each against every printed length of the same direction, smallest result, rounded down to 0.1 mm: all equal to data/scaled.csv. ECRKC3520 comes to 2.7005 and lies at the limit of the rounding. The values are named under not_guaranteed."
 
 [[holes]]
 codes = 'ECRKC?\d+'

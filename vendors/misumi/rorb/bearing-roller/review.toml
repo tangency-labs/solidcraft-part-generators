@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "8a80f57781e00ba33702c31c3cff8e89444c2b5a"
-sources_hash = "sha256:49ee95e9fe2d4e48952ae47410853f8ea4c47541e21ed3b91362fc590091ff2a"
-method = "Pages 1148 and 1149 rendered at 5 to 14 times and read before the generator was opened; both size tables and the three availability tables written down by the reader and every type, No., L and alteration tried against the code reader in Python by script; all recipe rows compared by script; the recipes read command by command. Not checked: nothing was built or measured in this read, the Rhai reader was compared by eye only, and the bearing pages 1018 and 1028 were not opened."
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:759bdac612b057ccfac588c87f6ad3fd704a602d3520296a7e92eb0d700e110a"
+method = "Pages 1148 and 1149 rendered at 5 to 14 times and read before the generator was opened; both size tables and the three availability tables written down by the reader and every type, No., L and alteration tried against the code reader in Python by script; all recipe rows compared by script; the recipes read command by command. Not checked: nothing was built or measured in this read, the Rhai reader was compared by eye only, and the bearing pages 1018 and 1028 were not opened. Later pass: the L ranges of all configurable rows read again on both pages after row 3 was corrected. Nothing was built, run or measured in SolidCraft in this pass."
 
 [[row]]
 id = 1
@@ -18,8 +18,8 @@ note = "1149: dashes at 60-100 for the silicone rubber types with D 25 to 40, an
 
 [[row]]
 id = 3
-verdict = "disagree"
-note = "The values d, D1, dh, B, D and the bearing of the eight rows agree with 1148, also dh 18 for 35A, whose merged cell covers 35A, 35 and 40A and which is named. But the two pages disagree on L of No. 50 and 50A: 1148 gives 26-99 for both, while 1149 L Configurable has a drawn line between them and gives No. 50 with 26-50 and No. 50A with 51-99. The generator follows 1148 (data/sizes.csv, rows configurable-50A and configurable-50), so No. 50 with L 51 to 99 and No. 50A with L 26 to 50 are accepted against 1149, and neither this row nor not_guaranteed says so. 1149 looks like a cell that lost its merge, so the values may stay; the conflict has to be named."
+verdict = "corrected"
+note = "1148 and 1149: the values d, D1, dh, B, D and the bearing of the eight rows agree, also dh 18 for 35A, whose merged cell covers 35A, 35 and 40A and which is named. The pages disagree on L of No. 50 and 50A: 1148 prints 26-99 for both, 1149 prints 26-50 for No. 50 and 51-99 for No. 50A. The generator now offers only what both pages allow, 26-50 and 51-99, and not_guaranteed names the conflict. The L ranges of the other six are the same on both pages."
 
 [[row]]
 id = 4

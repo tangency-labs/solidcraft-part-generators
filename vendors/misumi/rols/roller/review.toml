@@ -2,14 +2,14 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "8a80f57781e00ba33702c31c3cff8e89444c2b5a"
-sources_hash = "sha256:dc79561003fba6db60641b2e778f31cc57dd4d22f1f19578cb1edbc478a0408b"
-method = "Pages 1142 and 1143 rendered at 4 to 7 times and read before the generator was opened; the tables written down by the reader and every printed type, D, d, L and alteration, with a grid of others beside them, tried against the code reader in Python by script (accepted and refused); all recipe rows compared by script; the recipe read command by command. Not checked: nothing was built or measured in this read, the Rhai reader was compared by eye only, and the tap drills have no printed value."
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:dcd06ef357af5d2dd0343cc25e1684341a7afc19f2bafa1b887dcfd1268d9b0f"
+method = "Pages 1142 and 1143 rendered at 4 to 7 times and read before the generator was opened; the tables written down by the reader and every printed type, D, d, L and alteration, with a grid of others beside them, tried against the code reader in Python by script (accepted and refused); all recipe rows compared by script; the recipe read command by command. Not checked: nothing was built or measured in this read, the Rhai reader was compared by eye only, and the tap drills have no printed value. Later pass: rows 1, 5, 8 and 9 compared with 1142 and 1143 again after the wording and the citation were corrected. Nothing was built, run or measured in SolidCraft in this pass."
 
 [[row]]
 id = 1
 verdict = "agree"
-note = "1142: all 8 sizes of D, 29 pairs of D and d, the listed L of each D and the 1 mm ranges agree. Every printed combination of type, D, d and L and several hundred thousand others tried by script: what is printed is accepted, what is not printed is refused. The column tap of data/sizes.csv is printed on 1143, while its rows cite 1142; the values are right."
+note = "1142: all 8 sizes of D, 29 pairs of D and d, the listed L of each D and the 1 mm ranges agree. Every printed combination of type, D, d and L and several hundred thousand others tried by script in the first pass: what is printed is accepted, what is not printed is refused. The tap sizes are printed on 1143 only, and data/sizes.csv cites 1142-1143 now."
 
 [[row]]
 id = 2
@@ -29,7 +29,7 @@ note = "1142 relief drawings: d x 2 runs from each end face to the dashed step, 
 [[row]]
 id = 5
 verdict = "agree"
-note = "1142: L 0/-0.2 and d H7 on all four drawings; D +-0.2 on the two straight drawings only, D of the crowned type carries no tolerance. The row does not say so; no wrong number results."
+note = "1142: L 0/-0.2 and d H7 on all four drawings; D +-0.2 on the two straight drawings only. The row in sources.toml now says that the crowned drawings print no tolerance for D."
 
 [[row]]
 id = 6
@@ -44,12 +44,12 @@ note = "1142 notes and the dashes on 1143 name the same six types for D 60 and D
 [[row]]
 id = 8
 verdict = "agree"
-note = "1143: 2-M with L/2 from the left end face to the hole axis; one hole up and one toward the viewer, thread from the outside of the core into the bore, M + 1 only through the lining. M3 for D 20 to 30, M4 for 35 and 40, M5 for 50 to 80. The recipe does the same. Refusing MC for silicone rubber and NBR is a reading of the word Urethane on the drawing, stated in the README and not in not_guaranteed. The rows of the check for the thread and the M + 1 hole cite 1142; they are printed on 1143."
+note = "1143: 2-M with L/2 from the left end face to the hole axis; one hole up and one toward the viewer, thread from the outside of the core into the bore, M + 1 only through the lining. M3 for D 20 to 30, M4 for 35 and 40, M5 for 50 to 80. The recipe does the same. Refusing MC for silicone rubber and NBR is a reading of the word Urethane on the drawing, named in not_guaranteed now."
 
 [[row]]
 id = 9
 verdict = "agree"
-note = "1143: the text names ROUSN, ROCUSN, ROUAN and ROCUAN, the example is ROUS20-8-30-UDC. Accepting the seven Shore A90 types in natural color is a sensible reading; it is stated in the README and not in not_guaranteed. No geometry depends on it."
+note = "1143: the text names ROUSN, ROCUSN, ROUAN and ROCUAN, the example is ROUS20-8-30-UDC. Accepting the seven Shore A90 types in natural color is a sensible reading, named in not_guaranteed now. No geometry depends on it."
 
 [[row]]
 id = 10
