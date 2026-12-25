@@ -1,0 +1,20 @@
+== FWTAAB-D33-M2.6-T13
+PASS      one closed body                         spec         1  got          1           [S1 2019 US p.2318]
+PASS      lower face at z = 0                     spec         0  got    -0.0000  +-0.002  [S1 2019 US p.2318]
+PASS      T, the upper face                       spec        13  got    13.0000  +-0.002  [S1 2019 US p.2318] nominal; printed +-0.1
+PASS      D/2 toward -X                           spec     -16.5  got   -16.5000  +-0.002  [S1 2019 US p.2318] nominal; printed 0 / -0.2
+PASS      D/2 toward +X                           spec      16.5  got    16.5000  +-0.002  [S1 2019 US p.2318] nominal; printed 0 / -0.2
+PASS      D/2 toward -Y                           spec     -16.5  got   -16.5000  +-0.002  [S1 2019 US p.2318] nominal; printed 0 / -0.2
+PASS      D/2 toward +Y                           spec      16.5  got    16.5000  +-0.002  [S1 2019 US p.2318] nominal; printed 0 / -0.2
+PASS      flats at x                              spec      none  got       none           [S1 2019 US p.2318]
+PASS      edges of D at z                         spec 0.000, 13.000  got 0.000, 13.000           [S1 2019 US p.2318]
+PASS      edges of the bore for M2.6 at z         spec 0.000, 13.000  got 0.000, 13.000           [S1 2019 US p.2318] tapped from face to face
+PASS      bore for M2.6, smaller than the thread  spec       yes  got        yes           [S1 2019 US p.2318]
+PASS      radii of the cylinder faces             spec 1.050, 16.500  got 1.050, 16.500           [S1 2019 US p.2318]
+PASS      threads                                 spec         0  got          0           [S1 2019 US p.2318] SolidCraft has no thread M2.6
+GAP       M2.6 thread                             spec pitch 0.45  got          -           [S1 2019 US p.2318] no thread feature of that size
+GAP       tap drill diameter                      spec not printed  got          -           [S1 2019 US p.2318] never checked
+GAP       chamfers of the outside edges           spec C0.2 to 0.5, a range  got          -           [S1 2019 US p.2318] never checked
+GAP       material and surface treatment          spec 2017 aluminum alloy  got          -           [S1 2019 US p.2318] never checked
+PASS      number of holes, counted on the page    spec         1  got          1           [S1 p.2318] one tapped hole M from face to face in every type; the WSC figure shows the same single hole. M2.6 has the hole at its tap drill, without a thread feature
+14/14 passed, 4 declared gaps (GAP rows: shown, not counted)

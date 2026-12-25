@@ -1,0 +1,9 @@
+== PWF24
+PASS      one closed body                                     spec         1  got          1           [S2 2019 US p.2434]
+PASS      D outer diameter (X)                                spec        39  got    39.0000  +-0.005  [S2 2019 US p.2434]
+PASS      D outer diameter (Y)                                spec        39  got    39.0000  +-0.005  [S2 2019 US p.2434]
+PASS      t thickness                                         spec         4  got     4.0000  +-0.0005 [S2 2019 US p.2434]
+PASS      d inner diameter                                    spec        25  got    25.0000  +-0.005  [S2 2019 US p.2434]
+GAP       thread helix, chamfers, edge rounds and tolerances  spec not printed  got          -           [S2 2019 US p.2434] appearance, approximate; never checked
+PASS      number of holes, counted on the page                spec         1  got          1           [S2 p.2434] one center bore
+6/6 passed, 1 declared gap (GAP rows: shown, not counted)

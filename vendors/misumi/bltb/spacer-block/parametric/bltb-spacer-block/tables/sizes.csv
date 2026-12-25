@@ -1,0 +1,5 @@
+key,m,n,t_steel,t_aluminum,b_min_tapped,b_max_tapped,b_min_through,b_max_through,x_min
+4,4,4.5,9,10,15,80,10,50,6
+5,5,5.5,12,12,15,80,10,50,6
+6,6,6.5,16,15,15,80,10,60,7
+8,8,9,22,20,15,80,10,80,8

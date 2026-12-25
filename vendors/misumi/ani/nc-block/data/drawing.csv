@@ -1,0 +1,5 @@
+key,value,meaning,source,page,status
+edge,9.0,bottom edge to the first dowel hole,S1,1922-1923,labelled
+selection_1,15.00,first dowel hole to the first selection hole,S1,1922-1923,labelled
+dowel_2,30.000,first dowel hole to the second dowel hole,S1,1922-1923,labelled
+selection_2,45.00,first dowel hole to the second selection hole (four holes),S1,1923,labelled

@@ -1,0 +1,9 @@
+key,shape,material,surface,mass_g,extrusion,screws,nuts,source,page,status
+HFLANK6-3030,"L-shaped anchor stand, 2 slots",1018 carbon steel or equivalent,trivalent chromate,380,HFS6-3030,CBM6-14 x 2,HNTP6-6 x 2,S1,2933,published
+HFLANK6-3060,"L-shaped anchor stand, 4 slots",1018 carbon steel or equivalent,trivalent chromate,750,"2 of HFS6-3030, or HFS6-3060",CBM6-14 x 4,HNTP6-6 x 4,S1,2933,published
+HFLANK8-4040,"L-shaped anchor stand, 2 slots",1018 carbon steel or equivalent,trivalent chromate,500,HFS8-4040,CBM6-18 x 2,HNTP8-8 x 2,S1,2933,published
+HFLANK8-4080,"L-shaped anchor stand, 4 slots",1018 carbon steel or equivalent,trivalent chromate,1000,"2 of HFS8-4040, or HFS8-4080",CBM6-18 x 4,HNTP8-8 x 4,S1,2933,published
+HFLANB6-3030,"L-shaped anchor stand, 2 slots",1018 carbon steel or equivalent,black oxide,380,HFS6-3030,CBM6-14 x 2,HNTP6-6 x 2,S1,2933,published
+HFLANB6-3060,"L-shaped anchor stand, 4 slots",1018 carbon steel or equivalent,black oxide,750,"2 of HFS6-3030, or HFS6-3060",CBM6-14 x 4,HNTP6-6 x 4,S1,2933,published
+HFLANB8-4040,"L-shaped anchor stand, 2 slots",1018 carbon steel or equivalent,black oxide,500,HFS8-4040,CBM6-18 x 2,HNTP8-8 x 2,S1,2933,published
+HFLANB8-4080,"L-shaped anchor stand, 4 slots",1018 carbon steel or equivalent,black oxide,1000,"2 of HFS8-4040, or HFS8-4080",CBM6-18 x 4,HNTP8-8 x 4,S1,2933,published

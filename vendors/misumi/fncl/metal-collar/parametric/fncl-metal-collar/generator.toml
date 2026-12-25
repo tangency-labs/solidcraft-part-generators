@@ -1,0 +1,48 @@
+format = "solidcraft-generator/2"
+id = "fncl-metal-collar"
+name = "MISUMI metal collars with configurable dimensions"
+license = "CC0-1.0"
+model = "fncl-metal-collar.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["FNCL", "FNCLC", "FNCLB", "FNCLM", "FNCLR", "FNCLBB", "FNCA", "FNCLA", "FNCLAB", "FNCLSS", "FNCLSSR", "FAC", "FACS", "FABSC", "FAMSC", "FARSC", "FNCAA", "FAASC", "FSASC", "FSASCR"] }
+rest = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."plain"]
+source = "S1"
+page = "2019 US pp.2326-2327"
+status = "needs_review"
+note = "Feature switches only; V, D, L and the alteration come from the code"
+
+[rows."one-end"]
+source = "S1"
+page = "2019 US pp.2326-2327"
+status = "needs_review"
+note = "Feature switches only; V, D, L and the alteration come from the code"
+
+[rows."both-ends"]
+source = "S1"
+page = "2019 US pp.2326-2327"
+status = "needs_review"
+note = "Feature switches only; V, D, L and the alteration come from the code"
+
+[rows."bore-one-end"]
+source = "S1"
+page = "2019 US p.2327"
+status = "needs_review"
+note = "CV on the bore at the upper end; every size comes from the code"
+
+[rows."bore-both-ends"]
+source = "S1"
+page = "2019 US p.2327"
+status = "needs_review"
+note = "WCV on the bore at both ends; every size comes from the code"
+
+[rows."relief"]
+source = "S1"
+page = "2019 US p.2327"
+status = "needs_review"
+note = "The bore with the relief between two ends of V x 2; every size comes from the code"

@@ -1,0 +1,252 @@
+format = "solidcraft-generator/2"
+id = "ani-nc-block"
+name = "MISUMI ANI NC blocks, I-shaped"
+license = "CC0-1.0"
+model = "ani-nc-block.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["ANI"] }
+spec = { type = "text", min = 1, max = 8, escape = "[A-Za-z0-9]" }
+
+[[template]]
+pattern = '{part_type}-{spec}'
+
+[rows."080"]
+source = "S1"
+page = "2019 US p.1922"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."081"]
+source = "S1"
+page = "2019 US p.1922"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."082"]
+source = "S1"
+page = "2019 US p.1922"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."083"]
+source = "S1"
+page = "2019 US p.1922"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."084"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."085"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."086"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."087"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."120"]
+source = "S1"
+page = "2019 US p.1922"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."121"]
+source = "S1"
+page = "2019 US p.1922"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."122"]
+source = "S1"
+page = "2019 US p.1922"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."123"]
+source = "S1"
+page = "2019 US p.1922"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."126"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."127"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."128"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."129"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."201"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."202"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."203"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."204"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."206"]
+source = "S1"
+page = "2019 US p.1922"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."207"]
+source = "S1"
+page = "2019 US p.1922"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."208"]
+source = "S1"
+page = "2019 US p.1922"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."209"]
+source = "S1"
+page = "2019 US p.1922"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."211"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."212"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."213"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."214"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."216"]
+source = "S1"
+page = "2019 US p.1922"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."217"]
+source = "S1"
+page = "2019 US p.1922"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."218"]
+source = "S1"
+page = "2019 US p.1922"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."219"]
+source = "S1"
+page = "2019 US p.1922"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."384"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."385"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."386"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."387"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."426"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."427"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."428"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"
+
+[rows."429"]
+source = "S1"
+page = "2019 US p.1923"
+status = "needs_review"
+note = "Printed outline, hole places and dowel limits (drawn at the middle); the tap drill is not printed"

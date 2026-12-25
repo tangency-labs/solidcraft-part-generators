@@ -1,0 +1,35 @@
+== HFHC1530-2-150-N4-YA75
+PASS      one closed body                                   spec         1  got          1           [S1 2019 US p.2884]
+PASS      first end at x                                    spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2884]
+PASS      L, other end at x                                 spec       150  got   150.0000  +-0.005  [S1 2019 US p.2884]
+PASS      A, far side at y                                  spec       -15  got   -15.0000  +-0.005  [S1 2019 US p.2884]
+PASS      back at y                                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.2884]
+PASS      underside at z                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.2884]
+PASS      B, top at z                                       spec        30  got    30.0000  +-0.005  [S1 2019 US p.2884]
+PASS      T, inside of the leg at z                         spec       yes  got        yes           [S1 2019 US p.2884] z = 2
+PASS      T, inside of the web at y                         spec       yes  got        yes           [S1 2019 US p.2884] y = -2
+PASS      T, inside of the upper wall at z                  spec       yes  got        yes           [S1 2019 US p.2884] z = 28
+PASS      end of the lower leg                              spec       yes  got        yes           [S1 2019 US p.2884]
+PASS      end of the upper leg                              spec       yes  got        yes           [S1 2019 US p.2884]
+PASS      8-R0.3: count                                     spec         8  got          8           [S1 2019 US p.2884]
+PASS      corner round at (-14.7, 0.3)                      spec       yes  got        yes           [S1 2019 US p.2884]
+PASS      corner round at (-0.3, 0.3)                       spec       yes  got        yes           [S1 2019 US p.2884]
+PASS      corner round at (-14.7, 29.7)                     spec       yes  got        yes           [S1 2019 US p.2884]
+PASS      corner round at (-0.3, 29.7)                      spec       yes  got        yes           [S1 2019 US p.2884]
+PASS      corner round at (-14.7, 1.7)                      spec       yes  got        yes           [S1 2019 US p.2884]
+PASS      corner round at (-14.7, 28.3)                     spec       yes  got        yes           [S1 2019 US p.2884]
+PASS      corner round at (-2.3, 2.3)                       spec       yes  got        yes           [S1 2019 US p.2884]
+PASS      corner round at (-2.3, 27.7)                      spec       yes  got        yes           [S1 2019 US p.2884]
+PASS      plane X, holes: count                             spec         0  got          0           [S1 2019 US p.2884]
+PASS      plane X, holes go through the wall: floors found  spec         0  got          0           [S1 2019 US p.2884]
+PASS      plane Y, holes: count                             spec         1  got          1           [S1 2019 US p.2884]
+PASS      YA from the first end                             spec        75  got    75.0000  +-0.005  [S1 2019 US p.2884]
+PASS      YA in the middle of the side                      spec        15  got    15.0000  +-0.005  [S1 2019 US p.2884]
+PASS      YA diameter d for N4                              spec       4.5  got     4.5000  +-0.005  [S1 2019 US p.2884]
+PASS      plane Y, holes go through the wall: floors found  spec         0  got          0           [S1 2019 US p.2884]
+PASS      plane Z, holes: count                             spec         0  got          0           [S1 2019 US p.2884]
+PASS      plane Z, holes go through the wall: floors found  spec         0  got          0           [S1 2019 US p.2884]
+PASS      holes on their axes, whole bar: count             spec         1  got          1           [S1 2019 US p.2884]
+GAP       mass                                              spec per meter  got          -           [S1 2019 US p.2884] printed for the bar without holes, and the page gives no density; never checked
+GAP       number of holes, counted on the page              spec         1  got          -           [S1 p.2884] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+31/31 passed, 2 declared gaps (GAP rows: shown, not counted)

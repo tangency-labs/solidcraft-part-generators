@@ -1,0 +1,52 @@
+format = "solidcraft-generator/2"
+id = "hblss8-plate"
+name = "MISUMI plate brackets for 6 and 8 series extrusions"
+license = "CC0-1.0"
+model = "hblss8-plate.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HBLPL6-5050", "HBLPL6-6060", "HBLPL8-8080", "HBLPL8-9090", "HBLPL6", "HBLPL8"] }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."HBLPL6-5050"]
+source = "S1"
+page = "2019 US p.2749"
+status = "needs_review"
+note = "Printed plate, hole pattern and front counterbores"
+
+[rows."HBLPL6-5050-DC"]
+source = "S1"
+page = "2019 US p.2749"
+status = "needs_review"
+note = "Printed plate, hole pattern and front counterbores"
+
+[rows."HBLPL6-6060"]
+source = "S1"
+page = "2019 US p.2749"
+status = "needs_review"
+note = "Printed plate, hole pattern and front counterbores"
+
+[rows."HBLPL6-6060-DC"]
+source = "S1"
+page = "2019 US p.2749"
+status = "needs_review"
+note = "Printed plate, hole pattern and front counterbores"
+
+[rows."HBLPL8-8080"]
+source = "S3"
+page = "2019 US p.2788"
+status = "needs_review"
+note = "Printed plate, hole pattern and front counterbores"
+
+[rows."HBLPL8-8080-DC"]
+source = "S3"
+page = "2019 US p.2788"
+status = "needs_review"
+note = "Printed plate, hole pattern and front counterbores"

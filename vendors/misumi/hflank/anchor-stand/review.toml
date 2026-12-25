@@ -1,0 +1,34 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "24ca6df6c5dcfe546fef8a53f44499402705c1d7"
+sources_hash = "sha256:21cab6aa9d6755e3099dde9809558f4ac229eeb83cb1108a4039fcfbdddafdb6"
+method = "Read the cited page rendered large before opening the generator, wrote down the feature each printed size ends at, then compared. Every data cell of the size tables was compared by script with values typed from the rendered page. Drawn-only sizes were recomputed from the vector coordinates of the PDF. The recipe was followed by hand from the data to each face, with left and right, front and back in words. The page has no newer edition (_001 and _002 answer 404). Not checked: the built part (nothing was built, no tool of the repository was run except the hash), the wording and the refusals of the code readers in SolidCraft, the facing pages, other editions of the catalog in other regions."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2933: 200 runs from the underside of the foot to the top, 70 from the outer back face of the upright to the tip of the foot; both legs are 6 thick. The corner is drawn sharp, no bend radius is printed, and not_guaranteed says so. The R at the slots is their round end."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2933: 45 runs from the outer back face of the upright to the center of the dia 13 hole; 15, 30, 20 and 40 from the side are half the width."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2933: the lower 50 and the 130 run from the underside of the foot to the lower arc center of the lower and of the upper slot; the other two 50 run between the arc centers of one slot, so a slot is 57 or 59 long. In the vectors: 49.9, 50.1, 130.0 and 50.0. The two columns lie evenly about the center line."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2933: masses, extrusions, screws, nuts and SET of all 8 part numbers agree. The page prints CBM6-18 with HNTP8-8 for the 8 series, an M6 screw with a nut of the 8 series and a 9 mm slot; it is repeated as printed."
+
+[[holes]]
+codes = 'HFLAN[KB](6-30[36]0|8-40[48]0)(-SET)?'
+holes = 1
+source = "S1"
+page = "2933"
+note = "one dia 13 anchor hole through the foot; the two or four slots of the upright are no holes"

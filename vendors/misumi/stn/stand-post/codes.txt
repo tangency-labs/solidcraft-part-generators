@@ -1,0 +1,114 @@
+# Solid posts: every D at its shortest and its longest L, the types take turns.
+STNM6-30
+MSTNM6-150
+STN8-30
+STNM8-200
+STNUG10-35
+STN10-250
+STNUG12-35
+STN12-300
+STNUG15-40
+STN15-350
+STN20-45
+STNM20-400
+STNM25-50
+MSTNM25-450
+MSTNM30-60
+GSTNM30-450
+GSTNM35-70
+STNUG35-500
+STNUG40-80
+STN40-500
+STN50-100
+STNM50-600
+# Hollow posts, the same.
+STA10-35
+STAM10-250
+GSTAM12-35
+SMSTAM12-300
+STAM15-40
+MSTAM15-350
+SMSTAM20-45
+STA20-400
+MSTAM25-50
+GSTAM25-450
+STA30-60
+STAM30-450
+GSTAM35-70
+SMSTAM35-500
+STAM40-80
+MSTAM40-500
+SMSTAM50-100
+STA50-600
+# MN, no groove: every D, solid and hollow.
+STNUG6-91-MN
+MSTNM8-116-MN
+STNM10-143-MN
+MSTAM10-139-MN
+STNM12-168-MN
+STA12-164-MN
+STNM15-196-MN
+GSTAM15-192-MN
+MSTNM20-223-MN
+STAM20-219-MN
+GSTNM25-251-MN
+SMSTAM25-247-MN
+STNUG30-256-MN
+MSTAM30-252-MN
+STN35-286-MN
+STA35-282-MN
+STNM40-291-MN
+GSTAM40-287-MN
+MSTNM50-351-MN
+STAM50-347-MN
+# MTC, one end tapped: every D with every listed M.
+GSTNM8-30-MTC3
+MSTNM10-35-MTC3
+GSTNM10-250-MTC4
+MSTNM12-35-MTC4
+GSTNM12-300-MTC5
+MSTNM15-40-MTC4
+GSTNM15-350-MTC5
+STNUG15-47-MTC6
+GSTNM20-45-MTC5
+STNUG20-400-MTC6
+STN20-52-MTC8
+STNUG25-50-MTC6
+STN25-450-MTC8
+STNM25-57-MTC10
+STN30-60-MTC8
+STNM30-450-MTC10
+MSTNM30-67-MTC12
+STNM35-70-MTC10
+MSTNM35-500-MTC12
+GSTNM35-77-MTC16
+MSTNM40-80-MTC10
+GSTNM40-500-MTC12
+STNUG40-87-MTC16
+GSTNM50-100-MTC10
+STNUG50-600-MTC12
+STN50-107-MTC16
+# The part number examples of the page.
+STNUG12-250
+STN8-100-MN
+# Refused, with the reason both readers give.
+!STN6-100  # STN6-100: STN is not offered with D 6 mm (2019 US catalog p.2230); offered: STNM, MSTNM, STNUG
+!GSTNM6-100  # GSTNM6-100: GSTNM is not offered with D 6 mm (2019 US catalog p.2230); offered: STNM, MSTNM, STNUG
+!STA8-100  # STA8-100: STA is not offered with D 8 mm (2019 US catalog p.2230); offered: STN, STNM, MSTNM, GSTNM, STNUG
+!SMSTAM6-100  # SMSTAM6-100: SMSTAM is not offered with D 6 mm (2019 US catalog p.2230); offered: STNM, MSTNM, STNUG
+!STN9-100  # STN9-100: D 9 mm is not listed (2019 US catalog p.2230); listed: 6, 8, 10, 12, 15, 20, 25, 30, 35, 40, 50
+!STN12-34  # STN12-34: L must be 35 to 300 mm in 1 mm steps for D 12 (2019 US catalog p.2230)
+!STN12-301  # STN12-301: L must be 35 to 300 mm in 1 mm steps for D 12 (2019 US catalog p.2230)
+!STN12-100.5  # STN12-100.5: L must be 35 to 300 mm in 1 mm steps for D 12 (2019 US catalog p.2230)
+!STNUG50-601  # STNUG50-601: L must be 100 to 600 mm in 1 mm steps for D 50 (2019 US catalog p.2230)
+!STNUG12-250-MTC6  # STNUG12-250-MTC6: M 6 is not listed for MTC with D 12 mm (2019 US catalog p.2230); listed: 4, 5
+!STNM6-100-MTC3  # STNM6-100-MTC3: MTC is not offered with D 6 mm (2019 US catalog p.2230)
+!STA12-100-MTC4  # STA12-100-MTC4: MTC is for the solid types only (2019 US catalog p.2230); the solid type is STN
+!STN12-100-MTC  # STN12-100-MTC: MTC is written with the thread size, as in MTC8 (2019 US catalog p.2230)
+!STN12-100-KC  # STN12-100-KC: the alteration KC is not printed (2019 US catalog p.2230); printed: MN, MTC
+!STN12-100-MN-MTC4  # STN12-100-MN-MTC4: the page shows a code with one alteration only, not MN-MTC4 (2019 US catalog p.2230)
+!STN12-100-MTC4-MTC5  # STN12-100-MTC4-MTC5: the page shows a code with one alteration only, not MTC4-MTC5 (2019 US catalog p.2230)
+!STN12100  # STN12100: did you mean STN12-100?
+!STNUG12-250MN  # STNUG12-250MN: did you mean STNUG12-250-MN?
+!STN8-100MTC3  # STN8-100MTC3: did you mean STN8-100-MTC3?
+!STN12  # `STN12` is not a MISUMI post for stands ordering code

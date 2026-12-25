@@ -1,0 +1,49 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "c8339917863f425fb683ae556f20a6e951e55d3a3a2a093afd2bb2b4cef726ec"
+catalogue = "MISUMI FA catalog 2019 US: Holders for Aluminum Extrusions, Circular / Square Post"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2914.pdf"
+pages = "2914 (left page of the PDF); no red-corrected file (_002) is published"
+
+[[dimension]]
+id = 1
+item = "D, A, B, h, L, H, F, b, b1, Y, J, K, E, d, d1, Z, MA, W, Ra, Rb, included screw"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2914 tables LCSA and LCSBN"
+status = "published"
+note = "data/holders.csv, one row per type, number and post diameter. The counterbore of the mounting holes is lettered d1 in the LCSBN drawing and b1 in its table; the table is used."
+
+[[dimension]]
+id = 2
+item = "Thickness of the base and height of the key"
+value = "5 (LCSA), 6 (LCSBN); 1"
+source = ["S1"]
+source_text = "drawing label"
+page = "2914 upper drawings"
+status = "labelled"
+note = "The key lies on the mounting face, datum A, from which h and L are measured."
+
+[[dimension]]
+id = 3
+item = "Width of the base"
+value = "B + 2"
+source = ["S1"]
+source_text = "drawing label"
+page = "2914 upper drawings, top views"
+status = "labelled"
+note = "The block is B wide on LCSA and E wide on LCSBN in this direction; B and E are equal in every row."
+
+[[dimension]]
+id = 4
+item = "Which side has the screw head"
+value = ""
+source = ["S1"]
+source_text = "drawing"
+page = "2914 upper drawings"
+status = "labelled"
+note = "The counterbore d1 and the hole d lie on one side of the slit, the tapped hole MA on the other."

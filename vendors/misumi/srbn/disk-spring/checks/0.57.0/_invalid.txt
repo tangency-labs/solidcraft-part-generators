@@ -1,0 +1,8 @@
+SRBN15-A	SRBN15-A: D 15 mm is not offered for SRBN (2019 US catalog p.2523); offered: 8, 10, 12.5, 14, 16, 18, 20, 22.5, 25, 28, 31.5, 35.5, 40, 45, 50
+SSRBN12-B	SSRBN12-B: D 12 mm is not offered for SSRBN (2019 US catalog p.2523); offered: 8, 10, 12.5, 14, 16, 18, 20, 22.5, 25, 28, 31.5, 35.5, 40, 45, 50
+SRBN60-A	SRBN60-A: D 60 mm is not offered for SRBN (2019 US catalog p.2523); offered: 8, 10, 12.5, 14, 16, 18, 20, 22.5, 25, 28, 31.5, 35.5, 40, 45, 50
+SRBN22.5	`SRBN22.5` is not a MISUMI disk spring ordering code; write SRBN<D>-A or SRBN<D>-B, such as SRBN22.5-A
+SRBN22.5-C	`SRBN22.5-C` is not a MISUMI disk spring ordering code; write SRBN<D>-A or SRBN<D>-B, such as SRBN22.5-A
+SSRBN20A	`SSRBN20A` is not a MISUMI disk spring ordering code; write SSRBN<D>-A or SSRBN<D>-B, such as SSRBN22.5-A
+SRBN22.50-A	`SRBN22.50-A` is not a MISUMI disk spring ordering code; write SRBN<D>-A or SRBN<D>-B, such as SRBN22.5-A
+SRBN-A	`SRBNA` is not a MISUMI disk spring ordering code; write SRBN<D>-A or SRBN<D>-B, such as SRBN22.5-A

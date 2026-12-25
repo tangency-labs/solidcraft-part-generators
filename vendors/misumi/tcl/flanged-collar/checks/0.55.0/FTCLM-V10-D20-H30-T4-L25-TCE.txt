@@ -1,0 +1,18 @@
+== FTCLM-V10-D20-H30-T4-L25-TCE
+PASS      one closed body                           spec         1  got          1           [S1 2019 US p.2330-2331]
+PASS      flange face at z = 0                      spec         0  got     0.0000  +-0.002  [S1 2019 US p.2330-2331]
+PASS      L, the other end                          spec        25  got    25.0000  +-0.002  [S1 2019 US p.2330-2331] nominal; the flange is part of L
+PASS      H/2 toward -X                             spec       -15  got   -15.0000  +-0.002  [S1 2019 US p.2330-2331] nominal; printed 0 / -0.2
+PASS      H/2 toward +X                             spec        15  got    15.0000  +-0.002  [S1 2019 US p.2330-2331] nominal; printed 0 / -0.2
+PASS      H/2 toward -Y                             spec       -15  got   -15.0000  +-0.002  [S1 2019 US p.2330-2331] nominal; printed 0 / -0.2
+PASS      H/2 toward +Y                             spec        15  got    15.0000  +-0.002  [S1 2019 US p.2330-2331] nominal; printed 0 / -0.2
+PASS      edges of the flange H at z                spec 0.000, 4.000  got 0.000, 4.000           [S1 2019 US p.2330-2331] T thick
+PASS      edges of D at z                           spec 4.000, 25.000  got 4.000, 25.000           [S1 2019 US p.2330-2331]
+PASS      edges of the bore V at z                  spec 0.000, 25.000  got 0.000, 25.000           [S1 2019 US p.2330-2331] through
+PASS      other round edges                         spec         0  got          0           [S1 2019 US p.2330-2331]
+PASS      radii of the cylinder faces               spec 5.000, 10.000, 15.000  got 5.000, 10.000, 15.000           [S1 2019 US p.2330-2331]
+PASS      threads                                   spec         0  got          0           [S1 2019 US p.2330-2331]
+GAP       chamfers of the outside edges             spec C0.5 or less, an upper limit  got          -           [S1 2019 US p.2330-2331] never checked
+GAP       material, surface treatment and hardness  spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.2330-2331] never checked
+GAP       number of holes, counted on the page      spec         1  got          -           [S1 p.2330] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+13/13 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,59 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "a31f1ba69e7bc60dd1797fea43d56efee00958903e6efd007af66dccc6de011f"
+catalogue = "MISUMI FA catalog 2019 US: Metal Washers, Countersunk / With Screw Holes"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2318.pdf"
+pages = "2319 (right page of the PDF 2318); no edition _002 is published"
+
+[[dimension]]
+id = 1
+item = "Types with their material and surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2319 lower table of types"
+status = "published"
+note = "data/types.csv; merged material cell read as drawn. T >= 2 for WBAA is a note under the table of sizes."
+
+[[dimension]]
+id = 2
+item = "D, ranges of V, Q and T, hole d and its screw"
+value = ""
+source = ["S1"]
+source_text = "printed table and note"
+page = "2319 lower table of sizes"
+status = "published"
+note = "data/sizes.csv and data/fields.csv; the second column headed D is the d of the figure (4-d). Q >= V + d + 4."
+
+[[dimension]]
+id = 3
+item = "Number of the screw holes"
+value = ""
+source = ["S1"]
+source_text = "printed on the figure"
+page = "2319 front view, 4-d"
+status = "published"
+note = "data/drawing.csv."
+
+[[dimension]]
+id = 4
+item = "Angle of the screw holes"
+value = ""
+source = ["S1"]
+source_text = "measured from the drawing; not a printed dimension"
+page = "2319 front view"
+status = "measured"
+note = "data/drawing.csv; 45 degrees from both center lines."
+
+[[dimension]]
+id = 5
+item = "Alteration FC, blind hole"
+value = ""
+source = ["S1"]
+source_text = "printed table and figure"
+page = "2319 Alterations"
+status = "published"
+note = "data/limits.csv; FC runs from the face the hole opens on to its floor; the holes d stay open. FC >= 2, T - FC >= 2, V >= 10."

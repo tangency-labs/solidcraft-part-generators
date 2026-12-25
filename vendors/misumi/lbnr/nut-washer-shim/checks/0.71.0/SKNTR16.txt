@@ -1,0 +1,9 @@
+== SKNTR16
+PASS      one closed body                                     spec         1  got          1           [S1 2019 US p.2429]
+PASS      B width across flats (Y)                            spec        24  got    24.0000  +-0.005  [S1 2019 US p.2429] two hexagon corners lie on the X axis
+PASS      T1 height                                           spec        10  got    10.0000  +-0.005  [S1 2019 US p.2429] JIS class 1 prints T, class 3 prints T1
+PASS      M thread size (plain bore at the major diameter)    spec        16  got    16.0000  +-0.005  [S1 2019 US p.2429]
+GAP       (e) across corners                                  spec      27.7  got    27.7128           [S1 2019 US p.2429] DECLARED GAP: printed in parentheses as a reference; the nut is a regular hexagon of the printed B
+GAP       thread helix, chamfers, edge rounds and tolerances  spec not printed  got          -           [S1 2019 US p.2429] appearance, approximate; never checked
+PASS      number of holes, counted on the page                spec         1  got          1           [S1 p.2429] threaded bore
+5/5 passed, 2 declared gaps (GAP rows: shown, not counted)

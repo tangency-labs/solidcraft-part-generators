@@ -1,0 +1,25 @@
+key,kind,adhesive,material,hardness,color,series,page,sizes,thick,form,example
+WSGC,selectable,no,chloroprene rubber sponge,Asker C25,black,,2573,6|8|10|12|15|20|25|30|35|40|50|60,,WSGC<D>-<V>-<T>,WSGC20-10-5
+WSGP,selectable,no,EPDM synthetic rubber sponge,Asker 80,black,,2573,6|8|10|12|15|20|25|30|35|40|50|60,,WSGP<D>-<V>-<T>,WSGP20-10-5
+WSGB,selectable,no,NBR sponge,Asker C30,black,,2573,6|8|10|12|15|20|25|30|35|40|50|60,,WSGB<D>-<V>-<T>,WSGB20-10-5
+WSEA,selectable,no,EPT Sealer,Asker C5 or less,black,,2573,6|8|10|12|15|20|25|30|35|40|50|60,,WSEA<D>-<V>-<T>,WSEA20-10-5
+WSGA,selectable,no,silicone rubber sponge,Asker C35,orange,,2573,6|8|10|12|15|20|25|30|35|40|50|60,,WSGA<D>-<V>-<T>,WSGA20-10-5
+WSGF,selectable,no,fluoro rubber sponge,Asker C35,black,,2573,6|8|10|12|15|20|25|30|35|40|50|60,,WSGF<D>-<V>-<T>,WSGF20-10-5
+WSGCA,selectable,yes,chloroprene rubber sponge,Asker C25,black,,2573,6|8|10|12|15|20|25|30|35|40|50|60,,WSGCA<D>-<V>-<T>,WSGCA20-10-5
+WSGPA,selectable,yes,EPDM synthetic rubber sponge,Asker 80,black,,2573,6|8|10|12|15|20|25|30|35|40|50|60,,WSGPA<D>-<V>-<T>,WSGPA20-10-5
+WSGBA,selectable,yes,NBR sponge,Asker C30,black,,2573,6|8|10|12|15|20|25|30|35|40|50|60,,WSGBA<D>-<V>-<T>,WSGBA20-10-5
+WSEAA,selectable,yes,EPT Sealer,Asker C5 or less,black,,2573,6|8|10|12|15|20|25|30|35|40|50|60,,WSEAA<D>-<V>-<T>,WSEAA20-10-5
+WSGAA,selectable,yes,silicone rubber sponge,Asker C35,orange,,2573,6|8|10|12|15|20|25|30|35|40|50|60,,WSGAA<D>-<V>-<T>,WSGAA20-10-5
+WSGFA,selectable,yes,fluoro rubber sponge,Asker C35,black,,2573,6|8|10|12|15|20|25|30|35|40|50|60,,WSGFA<D>-<V>-<T>,WSGFA20-10-5
+WSGNC,configurable,no,chloroprene rubber sponge,Asker C25,black,common,2573,,3|5|8|10,WSGNC<T>-D<D>-V<V>,WSGNC3-D12-V6
+WSGNP,configurable,no,EPDM synthetic rubber sponge,Asker 80,black,common,2573,,3|5|8|10,WSGNP<T>-D<D>-V<V>,WSGNP3-D12-V6
+WSGNB,configurable,no,NBR sponge,Asker C30,black,common,2573,,3|5|8|10,WSGNB<T>-D<D>-V<V>,WSGNB3-D12-V6
+WSEPA,configurable,no,EPT Sealer,Asker C5 or less,black,common,2573,,3|5|8|10,WSEPA<T>-D<D>-V<V>,WSEPA3-D12-V6
+WSGNA,configurable,no,silicone rubber sponge,Asker C35,orange,common,2573,,3|5|8|10,WSGNA<T>-D<D>-V<V>,WSGNA3-D12-V6
+WSGNF,configurable,no,fluoro rubber sponge,Asker C35,black,fluoro,2573,,2|3|5|10,WSGNF<T>-D<D>-V<V>,WSGNF3-D12-V6
+WSGNCA,configurable,yes,chloroprene rubber sponge,Asker C25,black,common,2573,,3|5|8|10,WSGNCA<T>-D<D>-V<V>,WSGNCA3-D12-V6
+WSGNPA,configurable,yes,EPDM synthetic rubber sponge,Asker 80,black,common,2573,,3|5|8|10,WSGNPA<T>-D<D>-V<V>,WSGNPA3-D12-V6
+WSGNBA,configurable,yes,NBR sponge,Asker C30,black,common,2573,,3|5|8|10,WSGNBA<T>-D<D>-V<V>,WSGNBA3-D12-V6
+WSEPAA,configurable,yes,EPT Sealer,Asker C5 or less,black,common,2573,,3|5|8|10,WSEPAA<T>-D<D>-V<V>,WSEPAA3-D12-V6
+WSGNAA,configurable,yes,silicone rubber sponge,Asker C35,orange,common,2573,,3|5|8|10,WSGNAA<T>-D<D>-V<V>,WSGNAA3-D12-V6
+WSGNFA,configurable,yes,fluoro rubber sponge,Asker C35,black,fluoro,2573,,2|3|5|10,WSGNFA<T>-D<D>-V<V>,WSGNFA3-D12-V6

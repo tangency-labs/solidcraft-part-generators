@@ -1,0 +1,59 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "837990dbf340fc01031652d8dad15f322b91ef35b13668ec9425014fde861c0a"
+catalogue = "MISUMI FA catalog 2019 US: Rubber Washers"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2572_001.pdf"
+pages = "2572 (left page of the PDF); the newer edition of 2019_US_2572.pdf"
+
+[[dimension]]
+id = 1
+item = "V and T of the 12 selectable D"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2572, Standard Type, without and with adhesive"
+status = "published"
+note = "data/sizes.csv; both tables print the same sizes"
+
+[[dimension]]
+id = 2
+item = "Ranges of D, V and T of the configurable types, V at most D - 6, V0 no hole"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2572, Configurable Type"
+status = "published"
+note = "data/bands.csv; D 6 and 7 leave no room for the smallest V"
+
+[[dimension]]
+id = 3
+item = "Letters: D outside, V hole, T the rubber without the adhesive film"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2572 drawing"
+status = "labelled"
+note = "src/check.py measures each on that feature"
+
+[[dimension]]
+id = 4
+item = "Adhesive film"
+value = ""
+source = ["S1"]
+source_text = "drawing label \"Thickness 0.14-0.2 mm\""
+page = "2572 drawing"
+status = "approximate"
+note = "a range, not a size: left out and named"
+
+[[dimension]]
+id = 5
+item = "Types, materials, hardness and colors"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2572, type table"
+status = "published"
+note = "data/types.csv"

@@ -1,0 +1,35 @@
+# Positions in the block and plate designs are measured from another face than the printed ones.
+[[rows]]
+designs = ["hblss8-thin"]
+data = "thin.csv"
+same = true
+[rows.values]
+upright_t = 'upright_t if upright_t != "" else cell("scaled.csv", "value", "shape", key, "name", "upright_t")'
+foot_at = 'foot_at if foot_at != "" else foot - tip_at'
+[rows.blank]
+pitch = "the bracket has one hole in each leg"
+
+[[rows]]
+designs = ["hblss8-block"]
+data = "block.csv"
+same = true
+[rows.values]
+bore_x = "length - from_closed_end"
+bore_z = "from_bottom"
+
+[[rows]]
+designs = ["hblss8-plate"]
+match = "(?P<plate>HBLPL[68]-[0-9]+)(?:-DC)?"
+data = "plate.csv"
+key = "{key}"
+find = "{plate}"
+same = true
+[rows.values]
+plate_l = "length"
+plate_w = "width"
+inner_x = "length/2 - inner_from_end"
+outer_x = "length/2 - outer_from_end"
+row_y = "width/2 - row_from_side"
+back_hole_d = 'back_hole_d if back_hole_d != "" else cell("scaled.csv", "value", "shape", key, "name", "back_hole_d")'
+back_cb_d = 'back_cb_d if back_cb_d != "" else cell("scaled.csv", "value", "shape", key, "name", "back_cb_d")'
+back_depth = 'back_depth if back_depth != "" else cell("scaled.csv", "value", "shape", key, "name", "back_depth")'

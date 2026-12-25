@@ -1,0 +1,73 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "0add1fe893691639ab5cc461dd09644ea955ad79"
+sources_hash = "sha256:babeef9fb41b6da419a82588183cc037129696d21f66e1a8444275c59f26f350"
+method = "Pages 1924, 1925 and 1926 were rendered large; every printed size was written down with the feature its extension lines end at, and the holes were counted, before the generator was opened. All 40 specification numbers were typed from the pages and compared with data/specs.csv and data/refused.csv by script; the sizes, the code reader and the recipe were read line by line against the list, for one block of each form and series. The PDFs read are the files named in sources.toml (same sha256). Not checked: nothing was built, measured or previewed, no tool of the repository except the hash and hole-count rules was run, and no person has reviewed it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 24 made numbers agree in A, B, W, selection hole, dowel hole and material. 1925 prints 84.0 REF. for the 25 series, 1924 and 1926 print B 69.0 and, on 1926 for the 20 series, 64.0."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "The 16 refused numbers are printed as offered. 1924, 20 series: the upright leg runs from 25.0 to 45.0 and the second dowel hole is at 30.000, so it lies under that leg; the figure shows the 25 series, where it is open at the top, and prints no depth. 1925, 20 series: 12.0 is the depth of the last dowel hole from the bottom face, but the short leg carries no height in the figure (only the 25 series figure below has 25.0) and none in the table. Both are named in not_guaranteed."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "From the first dowel hole: inner face of the upright leg 35.0 (1924 25 series, 1925 25 series, both series of 1926), outer face 60.0, or 55.0 for the 20 series of 1926. Height of the short leg 25.0 or 20.0. 1926: 25.0 or 20.0 at the right runs from the bottom face up to the floor of the last tapped hole. The recipe agrees. Wrong in words only: README.md, generator.toml and src/catalogue.py say that the page draws a longer tap drill there. It does not: the thread and the full-width tap drill end at the same line, and only the drill point goes beyond it."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "9.0 (Start) from the toe to the first dowel hole on 1924 and 1926; 24.0 on 1925, where a through hole lies between the toe and that dowel hole."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1924: 15.0 (one decimal) and 30.000. 1925: 15.00 toward the toe, 15.00 and 30.000 toward the upright leg. 1926: 15.00, 30.000 and again 15.00. In the 1926 top view the four hole lines are equally far apart (44.5, 44.6 and 44.0 on one scale), so the last hole is 15 beyond the 30.000 hole, 45 from the first, and 10 behind the inner face; not_guaranteed says that this is a reading. Measured from the first hole 15.00 would fall on the first tapped hole."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "8F7 +0.013/+0.028 on all three pages, 6F7 +0.010/+0.022 on 1926 (and on 1925 for refused numbers); middles 8.0205 and 6.016."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1924: M10 x 1.5 or diameter 11. 1926: M10 x 1.5 or M8 x 1.25. 1925, 25 series: the column heading N9 and the note under the table both give diameter 9, so 9 is right as printed; the figure draws the circle nearer to 11 when it is scaled against the dowel hole of 8. That is a diameter, not a depth: no 9 mm depth is printed, and both dowel holes of that block are open at the top and at the bottom."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "The pages print no tap drill; named in not_guaranteed."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "4140 alloy steel with black oxide, 304 stainless steel with a dash for the coating."
+
+[[holes]]
+codes = "ANL-(06[0-3]|10[0-3])"
+holes = 3
+source = "S1"
+page = "1924"
+note = "two dowel holes with one selection hole between them, all through the short leg; none in the upright leg"
+
+[[holes]]
+codes = "ANL-(06[67]|10[67])"
+holes = 4
+source = "S1"
+page = "1925"
+note = "from the toe: through, dowel, through, dowel hole, all through the short leg; none in the upright leg"
+
+[[holes]]
+codes = "ANL-(06[45]|10[45]|[23]1[12]|36[45]|40[45])"
+holes = 4
+source = "S2"
+page = "1926"
+note = "from the toe: dowel, tapped, dowel hole through the short leg, and one tapped hole from the bottom face, blind, under the upright leg"

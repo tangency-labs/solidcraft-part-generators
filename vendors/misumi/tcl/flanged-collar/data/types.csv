@@ -1,0 +1,22 @@
+key,form,grade,wall,alterations,t_margin,material,surface,hardness,source,page,status
+TCLB,std,standard,l,std,1,1045 carbon steel or equivalent,black oxide,none printed,S1,2330-2331,published
+TCLM,std,standard,l,std,1,1045 carbon steel or equivalent,electroless nickel plating,none printed,S1,2330-2331,published
+TCLA,std,standard,l,std,1,2017 aluminum alloy,clear anodize,none printed,S1,2330-2331,published
+TCLSS,std,standard,l,std,1,304 stainless steel,none printed,none printed,S1,2330-2331,published
+FTCLS,conf,standard,l,yes,1,1018 carbon steel or equivalent,none printed,none printed,S1,2330-2331,published
+FTCLC,conf,standard,l,yes,1,1045 carbon steel or equivalent,none printed,none printed,S1,2330-2331,published
+FTCLB,conf,standard,l,yes,1,1045 carbon steel or equivalent,black oxide,none printed,S1,2330-2331,published
+FTCLM,conf,standard,l,yes,1,1045 carbon steel or equivalent,electroless nickel plating,none printed,S1,2330-2331,published
+FTCLBB,conf,standard,dl,yes,2,C3604 brass (JIS),none printed,none printed,S1,2330-2331,published
+FTCLA,conf,standard,l,anodized,1,2017 aluminum alloy,clear anodize,none printed,S1,2330-2331,published
+FTCLAB,conf,standard,l,anodized,1,2017 aluminum alloy,black anodize,none printed,S1,2330-2331,published
+FTCLSS,conf,standard,l,yes,1,304 stainless steel,none printed,none printed,S1,2330-2331,published
+FTCLCH,conf,standard,l,hardened,1,1045 carbon steel or equivalent,none printed,45 to 50 HRC,S1,2330-2331,published
+FTCLBH,conf,standard,l,hardened,1,1045 carbon steel or equivalent,black oxide,45 to 50 HRC,S1,2330-2331,published
+FTCLMH,conf,standard,l,hardened,1,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC,S1,2330-2331,published
+FTCLSK,conf,standard,dl,hardened,1,O1 tool steel,none printed,55 HRC or more,S1,2330-2331,published
+FTCLSH,conf,standard,l,hardened,1,440C or 420 stainless steel,none printed,45 to 50 HRC,S1,2330-2331,published
+FTCLMC,conf,precision,d,yes,1,1045 carbon steel or equivalent,none printed,none printed,S1,2330-2331,published
+FTCLMB,conf,precision,d,yes,1,1045 carbon steel or equivalent,black oxide,none printed,S1,2330-2331,published
+FTCLMM,conf,precision,d,yes,1,1045 carbon steel or equivalent,electroless nickel plating,none printed,S1,2330-2331,published
+FTCMSH,conf,precision,d,hardened,1,440C or 420 stainless steel,none printed,45 to 50 HRC,S1,2330-2331,published

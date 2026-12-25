@@ -1,0 +1,28 @@
+key,kind,adhesive,material,hardness,color,source,page,status
+WRBN,selectable,no,nitrile rubber (NBR),Shore A70,black,S1,2572,published
+WRBC,selectable,no,chloroprene rubber (CR),Shore A65,black,S1,2572,published
+WRBP,selectable,no,ethylene rubber (EPDM),Shore A65,black,S1,2572,published
+WUNS,selectable,no,low elasticity rubber (HANENITE GP-35LE),Shore A35,black,S1,2572,published
+WRBS,selectable,no,silicone rubber (SI),Shore A70,light gray,S1,2572,published
+WRBA,selectable,no,silicone rubber (SI),Shore A50,milky white,S1,2572,published
+WRBF,selectable,no,fluoro rubber (FPM),Shore A80,black,S1,2572,published
+WRBR,selectable,no,butyl rubber (IIR),Shore A65,black,S1,2572,published
+WRBW,selectable,no,white butyl rubber (IIR),Shore A65,white,S1,2572,published
+WRBNA,selectable,yes,nitrile rubber (NBR),Shore A70,black,S1,2572,published
+WRBCA,selectable,yes,chloroprene rubber (CR),Shore A65,black,S1,2572,published
+WRBPA,selectable,yes,ethylene rubber (EPDM),Shore A65,black,S1,2572,published
+WUNSA,selectable,yes,low elasticity rubber (HANENITE GP-35LE),Shore A35,black,S1,2572,published
+WRBSA,selectable,yes,silicone rubber (SI),Shore A70,light gray,S1,2572,published
+WRBAA,selectable,yes,silicone rubber (SI),Shore A50,milky white,S1,2572,published
+WRBFA,selectable,yes,fluoro rubber (FPM),Shore A80,black,S1,2572,published
+WRBRA,selectable,yes,butyl rubber (IIR),Shore A65,black,S1,2572,published
+WRBWA,selectable,yes,white butyl rubber (IIR),Shore A65,white,S1,2572,published
+FWRBN,configurable,no,nitrile rubber (NBR),Shore A70,black,S1,2572,published
+FWRBC,configurable,no,chloroprene rubber (CR),Shore A65,black,S1,2572,published
+FWRBP,configurable,no,ethylene rubber (EPDM),Shore A65,black,S1,2572,published
+FWUNS,configurable,no,low elasticity rubber (HANENITE GP-35LE),Shore A35,black,S1,2572,published
+FWRBS,configurable,no,silicone rubber (SI),Shore A70,light gray,S1,2572,published
+FWRBA,configurable,no,silicone rubber (SI),Shore A50,milky white,S1,2572,published
+FWRBF,configurable,no,fluoro rubber (FPM),Shore A80,black,S1,2572,published
+FWRBR,configurable,no,butyl rubber (IIR),Shore A65,black,S1,2572,published
+FWRBW,configurable,no,white butyl rubber (IIR),Shore A65,white,S1,2572,published

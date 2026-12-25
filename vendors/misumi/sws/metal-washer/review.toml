@@ -1,0 +1,49 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-25"
+commit = "e4abadcb8b0fa2be62c4244ece1a8de754e9cac6"
+sources_hash = "sha256:74a86b72ff5b0a501992429a9d1b87f41ca3fc3b6f22a1310d929adddf0ade82"
+method = "Rendered pp.2312-2313 large and wrote down every type, size, drawing letter with the feature its extension lines end at, and the holes before opening the generator. Then a script outside the repository compared every cell of data/, the reader tables, the recipe rows and the valid and refused codes of codes.txt with rules written from that transcription. Each letter was traced as text through the code reader, the recipe and the checker. The catalog PDF has the sha256 in sources.toml. Material, surface treatment and the values of the tolerances N and X were compared as text only. Not checked: nothing was built or run, neither the design nor its check nor the code reader nor the ordering-code parser; whether SolidCraft builds the recipe, and that no edition _002 of the page exists. On 2026-12-25 edition _001 was read whole by another reader, who had already seen data/ and codes.txt when the two pages were rendered large and read, and who then compared data/, the reader tables and the codes of codes.txt by a script outside the repository and the code reader, the recipe and the checker as text; the sha256 matches, _002 and _003 of the page do not exist, and nothing was built or run."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2312: all eight types with grade, material and surface treatment agree."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2312: D takes G (g6), H (h7), N (-0.1 / -0.3) and X (0 / -0.2); V takes H (H7), N (+0.3 / +0.1) and X (+0.2 / 0). G and H of D have dashes for D 5.0 to 8.5. The letters change no geometry."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2312 and 2313: D 5.0 to 20.0 by 0.5 and 21 to 60 by 1, V 3.0 to 58.0 by 0.5 with V <= D-2, T 1.0 to 10.0 by 0.1, the same for both grades. D ends at the outside, V at the bore walls, T at the two faces."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2312 and 2313: D >= 9; D-V >= 6 and T 1 to 10 for D 9 to 30; D-V >= 12 and T 2 to 10 for D 31 to 60, all agree. When they apply is not settled by the page: 'when G or H is selected as the tolerance values of D and V'. For a letter G or H of D alone the dashes below D 9 support it. For H of V alone the page speaks against it: its table prints H7 values up to V 58.0, and with D-V >= 12 no V above 48 can be ordered with H. The generator applies the limits for either letter, the strict reading, which can only refuse too much. The reading, the H7 values above V 48 and the least T 2 are named under not_guaranteed."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2312: T >= 3 for SWSS; 2313: T >= 3 for SWMS. Both start at T 3. The other note says in both places that 'Tolerances 1, 2, and 3' are not available for SWSS; its star stands at the range 1.0 to 2.9, so it is read as the thicknesses below 3. generator.toml names that reading."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2313: TCB to TCE and TSB to TSE agree in name and limits. The page writes 'Available for Standard Grade' under both rows; the second is headed Precision Grade T Tol., starts from +-0.01, and the example is SWMC-GH-D10.0-V4.0-T1.0-TSB, so it is the precision grade. Named."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "2313: one cell for all four. CC cuts the outer rim of one end and WCC of both (printed OD); CV widens the bore at one end and WCV at both (printed ID). 0.5 mm steps, 5 or more of T left (once CC or CV, twice WCC or WCV), D up to 20, under (D-V)/2-0.7 up to D 16 and (D-V)/2-1 from D 16.5, CC or WCC never together with CV or WCV; no largest size is printed and none is set. D <= 20 stands above the wall rules without a code name and is applied to all four; named. The recipe cuts the outside for CC and WCC and the bore for CV and WCV, and the check measures each from its own wall, across the face and along the axis. WVE is rightly refused: 0.1 mm increments and WVE > 13 are printed, but no upper limit and no V for the code."
+
+[[holes]]
+codes = '.+'
+holes = 1
+source = "S1"
+page = "2312"
+note = "one bore V from face to face in every type"

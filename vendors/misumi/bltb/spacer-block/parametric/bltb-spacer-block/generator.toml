@@ -1,0 +1,132 @@
+format = "solidcraft-generator/2"
+id = "bltb-spacer-block"
+name = "MISUMI spacer blocks"
+license = "CC0-1.0"
+model = "bltb-spacer-block.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BLTB", "BLTM", "BLTA", "BLHB", "BLHM", "BLHS", "FLTB", "FLTM", "FLTA", "FLTS", "FLHB", "FLHM", "FLHA", "FLHS"] }
+rest = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."M4-blind"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"
+
+[rows."M4-one-side"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"
+
+[rows."M4-pilots"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"
+
+[rows."M4-taps"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"
+
+[rows."M5-blind"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"
+
+[rows."M5-one-side"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"
+
+[rows."M5-pilots"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"
+
+[rows."M5-taps"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"
+
+[rows."M6-blind"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"
+
+[rows."M6-one-side"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"
+
+[rows."M6-pilots"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"
+
+[rows."M6-taps"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"
+
+[rows."M8-blind"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"
+
+[rows."M8-one-side"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"
+
+[rows."M8-pilots"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"
+
+[rows."M8-taps"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"
+
+[rows."N4"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"
+
+[rows."N5"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"
+
+[rows."N6"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"
+
+[rows."N8"]
+source = "S1"
+page = "2019 US p.2228"
+status = "needs_review"
+note = "Printed M or N of the number; tap drills approximate; which bores and threads are on"

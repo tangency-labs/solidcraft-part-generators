@@ -1,0 +1,46 @@
+id = "misumi.jphu.height-pin"
+name = "MISUMI counterbored height adjusting pins (JPHU, JPHUZ and their B, H, S and C forms)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "JPHU5-15.00"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Height adjusting pin", "Counterbored pin", "Counterbored spacer", "JPHU", "JPHUZ"]
+keywords = ["height adjusting pin", "height pin", "rest button", "counterbored spacer", "fixture", "standoff"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "jphu"
+generator  = "jphu-height-pin"
+pattern    = '^(?P<type>[BHSC]?JPHU)(?P<size>[0-9]{1,2})-(?P<rest>[0-9]{1,2}(?:\.[0-9]{1,2})?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_no = "{size}", joined = "{rest}" }
+examples          = ["JPHU3-10.00", "SJPHU8-30.00"]
+negative_examples = ["JPHU3", "JPHUF6-20.00", "JPHUZ5-10.00-20"]
+
+[[declares.matches]]
+id         = "jphuz"
+generator  = "jphu-height-pin"
+pattern    = '^(?P<type>[BHSC]?JPHUZ)(?P<size>[0-9]{1,2})-(?P<rest>[0-9]{1,2}(?:\.[0-9]{1,2})?-[0-9]{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size_no = "{size}", joined = "{rest}" }
+examples          = ["JPHUZ5-10.00-20", "CJPHUZ3-6.00-10"]
+negative_examples = ["JPHUZ5-10.00", "JPHU3-10.00"]
+
+[inputs]
+part_type = { choices = ["JPHU", "JPHUZ", "BJPHU", "BJPHUZ", "HJPHU", "HJPHUZ", "SJPHU", "SJPHUZ", "CJPHU", "CJPHUZ"] }
+
+[guarantee]
+not_guaranteed = [
+  "The outer edges are printed as C0.5 or less on both ends; the largest value, 0.5 mm, is drawn.",
+  "All sizes are drawn at their nominal values: L (printed +0.01/0) and D (printed +-0.1). d1, d2 and H have no printed tolerance.",
+  "Material, surface treatment, hardness, surface roughness and mass are stated as printed or left out and are never checked. The page prints no weight."
+]

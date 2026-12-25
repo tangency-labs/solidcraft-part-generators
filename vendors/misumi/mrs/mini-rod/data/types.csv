@@ -1,0 +1,10 @@
+key,material,hardness,surface,source,page,status
+MRS,M2 tool steel,60 HRC min.,none printed,S1,2493,published
+MRSB,M2 tool steel,60 HRC min.,black oxide,S1,2493,published
+MRSM,M2 tool steel,60 HRC min.,electroless nickel plating,S1,2493,published
+MRSK,"W1-9 tool steel, hardened",60 HRC min.,none printed,S1,2493,published
+MRSD,D2 tool steel,60 HRC min.,none printed,S1,2493,published
+MRSS,440C stainless steel,56 HRC min.,none printed,S1,2493,published
+MRSG,304 stainless steel,none printed,none printed,S1,2493,published
+MRSF,P/M high-speed steel,65 to 68 HRC min.,none printed,S1,2493,published
+MRSC,"C 36000 brass, low cadmium",none printed,none printed,S1,2493,published

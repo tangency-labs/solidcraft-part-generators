@@ -1,0 +1,4 @@
+key,value,meaning,source,page,status
+floor_min,2,"T - H, the least thickness under the counterbore",S1,2316-2317,published
+p_factor,8,T - H (all dimensions configurable) or T (T configurable) is at most P x 8,S1,2316-2317,published
+d_max_precision,60,largest D of the precision grade; D 61 to 100 are standard grade only,S1,2317,published

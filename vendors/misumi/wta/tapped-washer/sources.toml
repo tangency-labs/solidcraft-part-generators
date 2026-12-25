@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "a31f1ba69e7bc60dd1797fea43d56efee00958903e6efd007af66dccc6de011f"
+catalogue = "MISUMI FA catalog 2019 US: Metal Washers, Tapped"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2318.pdf"
+pages = "2318 (left page of the PDF); no edition _002 is published"
+
+[[dimension]]
+id = 1
+item = "Types with their material and surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2318 table at the top"
+status = "published"
+note = "data/types.csv; merged material cells read as drawn."
+
+[[dimension]]
+id = 2
+item = "Coarse pitch of M 2 to 30"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2318 table at the right"
+status = "published"
+note = "data/threads.csv, column pitch."
+
+[[dimension]]
+id = 3
+item = "M and T for each D, fixed T"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2318 Fixed T-Dimension"
+status = "published"
+note = "data/sizes.csv; every M of a row is offered with every T of the row."
+
+[[dimension]]
+id = 4
+item = "M and T for each D, configurable T"
+value = ""
+source = ["S1"]
+source_text = "printed table and note"
+page = "2318 Configurable T-Dimension"
+status = "published"
+note = "data/sizes.csv; T from 3 for D 6 to 10 and from 3.5 for D 12 to 30; T <= M x 8, for M 2 T <= M x 5."
+
+[[dimension]]
+id = 5
+item = "D, M and T of the fully configurable types"
+value = ""
+source = ["S1"]
+source_text = "printed table and notes"
+page = "2318 Configurable Dimensions"
+status = "published"
+note = "data/fields.csv and data/threads.csv; (D - M)/2 >= 2. The printed T of each M already keeps T <= M x 8 (M x 5 for M 2 and 2.6)."
+
+[[dimension]]
+id = 6
+item = "Alteration WSC, two flats"
+value = ""
+source = ["S1"]
+source_text = "printed table and figure"
+page = "2318 Part Number Alterations"
+status = "published"
+note = "data/limits.csv; 1 mm steps, WSC >= M + 4, not for D 6 to 8 nor for the other two groups. The width is measured from flat to flat."
+
+[[dimension]]
+id = 7
+item = "Tap drill diameters"
+value = ""
+source = ["S1"]
+source_text = "a choice; the page prints M only"
+page = "2318"
+status = "approximate"
+note = "data/tap.csv, the usual drills of the coarse threads; a declared gap in the check."

@@ -1,0 +1,25 @@
+== BLPSQAM6-L40.0
+PASS      one closed body                                      spec         1  got          1           [S1 2019 US p.1613]
+PASS      from X                                               spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1613]
+PASS      to X                                                 spec        43  got    43.0000  +-0.005  [S1 2019 US p.1613]
+PASS      from Y                                               spec        -3  got    -3.0000  +-0.005  [S1 2019 US p.1613]
+PASS      to Y                                                 spec         3  got     3.0000  +-0.005  [S1 2019 US p.1613]
+PASS      from Z                                               spec        -3  got    -3.0000  +-0.005  [S1 2019 US p.1613]
+PASS      to Z                                                 spec         3  got     3.0000  +-0.005  [S1 2019 US p.1613]
+PASS      circular edges of the outline                        spec         3  got          3           [S1 2019 US p.1613]
+PASS      back end, inner circle of the chamfer: x             spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1613]
+PASS      back end, inner circle of the chamfer: radius        spec         2  got     2.0000  +-0.005  [S1 2019 US p.1613]
+PASS      back end, outer circle of the chamfer: x             spec         1  got     1.0000  +-0.005  [S1 2019 US p.1613]
+PASS      back end, outer circle of the chamfer: radius        spec         3  got     3.0000  +-0.005  [S1 2019 US p.1613]
+PASS      start of the tip: x                                  spec        40  got    40.0000  +-0.005  [S1 2019 US p.1613]
+PASS      start of the tip: radius                             spec         3  got     3.0000  +-0.005  [S1 2019 US p.1613]
+PASS      L back end to the start of the tip                   spec        40  got    40.0000  +-0.005  [S1 2019 US p.1613]
+PASS      D diameter                                           spec         6  got     6.0000  +-0.005  [S1 2019 US p.1613] nominal; the printed m6 limits lie beside it
+PASS      C chamfer on the back end                            spec         1  got     1.0000  +-0.005  [S1 2019 US p.1613]
+PASS      SR D/2, end of L to the end of the pin               spec         3  got     3.0000  +-0.005  [S1 2019 US p.1613]
+PASS      threads                                              spec         0  got          0           [S1 2019 US p.1613]
+PASS      volume from the printed letters                      spec      1179  got  1179.1444  +-0.0235829 [S1 2019 US p.1613] mm3; a bore with its measured radius
+GAP       center holes                                         spec not checked  got          -           [S1 2019 US p.1613] drawn without a size, not modeled
+GAP       material, surface treatment, hardness and roughness  spec not checked  got          -           [S1 2019 US p.1613] stated on the page, not geometry
+PASS      number of holes, counted on the page                 spec         0  got          0           [S1 p.1612, 1613] the page shows 2, 2 of them not modeled: a conical center hole in the back end and one in the tip, drawn without a size; not modeled: both center holes
+21/21 passed, 2 declared gaps (GAP rows: shown, not counted)

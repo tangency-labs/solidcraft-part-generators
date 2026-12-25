@@ -47,6 +47,25 @@ EXPECTED_CLASHES = {
     **{("misumi.smkb.spacer-washer", code, "vendors/misumi/wfspring/round-wire-spring/parametric/wfspring-coil"):
        "WL is a spring type and a text field also takes letters, so the template reads this washer code; its reader refuses every size that starts with a letter."
        for code in ("WLHM4", "WLHM6", "WLHM10", "WLHS4", "WLHS5", "WLHS8", "WLHS12", "WLM3", "WLM5", "WLM8", "WLM12", "WLS4", "WLS5", "WLS6", "WLS10")},
+    **{("misumi.stn.stand-post", code, "vendors/misumi/msv/dowel-pin/parametric/tapped-pin"):
+       "MST is a dowel pin type and its fields also take letters, so the template reads this post code; its reader always refuses it."
+       for code in ("MSTNM6-150", "MSTNM25-450", "MSTNM30-60", "MSTAM15-350", "MSTAM25-50", "MSTAM40-500", "MSTNM8-116-MN",
+                    "MSTAM10-139-MN", "MSTNM20-223-MN", "MSTAM30-252-MN", "MSTNM50-351-MN", "MSTNM10-35-MTC3", "MSTNM12-35-MTC4",
+                    "MSTNM15-40-MTC4", "MSTNM30-67-MTC12", "MSTNM35-500-MTC12", "MSTNM40-80-MTC10")},
+    **{("misumi.wta.tapped-washer", code, "vendors/misumi/wfspring/round-wire-spring/parametric/wfspring-coil"):
+       "WT is a round wire spring type and a text field also takes letters, so the template reads this washer code; its reader always refuses it."
+       for code in ("WTAB10-2-3", "WTAM10-3-5", "WTAS10-4-8", "WTAB10-5-10", "WTAM12-4-5", "WTAS12-5-8", "WTAB12-6-10", "WTAM12-4-15",
+                    "WTAS16-5-5", "WTAB16-6-8", "WTAM16-8-10", "WTAS16-5-15", "WTAB20-6-8", "WTAM20-8-10", "WTAS20-10-15",
+                    "WTAB20-6-20", "WTAM30-8-10", "WTAS30-10-15", "WTAB30-12-20", "WTAM40-10-10", "WTAS40-12-15", "WTAB40-16-20",
+                    "WTAM50-16-15", "WTAS50-20-20", "WTAB60-16-15", "WTAM60-20-20", "WTAB12-6-5")},
+    **{("misumi.wsr.countersunk-washer", code, "vendors/misumi/fws/metal-washer/parametric/metal-washer"):
+       "FWS is a metal washer type and a text field also takes letters, so the template reads this washer code; its reader always refuses it."
+       for code in ("FWSRC-D10-V2-E2-T2", "FWSRB-D10-V2-E2-T10", "FWSRM-D11-V2.6-E2-T3.5", "FWSRA-D12.5-V2.6-E2-T2.5",
+                    "FWSRS-D20-V3-E6.5-T10", "FWSRC-D12-V3-E2.5-T4", "FWSRB-D21-V3.5-E5-T5", "FWSRM-D31-V7-E10-T10",
+                    "FWSRA-D40-V16-E10-T10", "FWSRS-D41-V30-E3.5-T4", "FWSRC-D54-V30-E10-T10", "FWSRB-D60-V30-E10-T10",
+                    "FWSRM-D60-V2-E2-T2.5", "FWSRA-D38-V30-E2-T9.5", "FWSRS-D18.5-V5.5-E4.5-T6", "FWSRS-D17.5-V6.5-E3-T7.5",
+                    "FWSRB-D17.5-V5-E3-T3-TKC", "FWSRC-D20-V5-E3-T5-TKC", "FWSRM-D21-V5-E3-T5-TKC", "FWSRA-D22-V5-E3-T5-TKC",
+                    "FWSRS-D23-V5-E3-T5-TKC")},
     **{("misumi.cdg.pivot-pin", code, "vendors/misumi/sccn/set-screw-collar/parametric/set-screw-collar"):
        "SCC is a set screw collar type and a text field also takes letters, so the template reads the rest of this "
        "pivot pin code as a size; its reader always refuses such a code."
@@ -69,6 +88,39 @@ EXPECTED_CLASHES = {
                     "SFMRPL25-300-F13-T13", "PSFMRPL25-100-F30-T8", "SSFMRPL25-20-F30-T15", "NSFMRPL30-972-F14-T14",
                     "SSFMRPL30-300-F15-T10", "NSFMRPL35-100-F45-T23", "SFMRPS20-250-F30", "SFMRPL12-300-F15-T7",
                     "SFMRPL8-100-F8-T10")},
+    **{("misumi.kncl.metal-collar", code, "vendors/misumi/fncl/metal-collar/parametric/fncl-metal-collar"):
+       "FNCLC and FSASC are collar types of the other family and a text field also takes the H, so the template reads "
+       "this code; its reader always refuses it."
+       for code in ("FNCLCH-V10.5-D19.5-L50.5", "FNCLBH-V10.5-D30-L30.5-VKC", "FNCLMH-V2-D4-L50", "FNCLSH-V90-D100-L100", "FNCLCH-V89-D91-L50",
+                    "FSASCH-V14-D16-L49.9")},
+    **{("misumi.wsr.countersunk-washer", code, "vendors/misumi/ws/idler-shaft/parametric/ws-shaft"):
+       "WS is an idler shaft type and a text field also takes letters, so the template reads this washer code; its "
+       "reader always refuses it."
+       for code in ("WSRB14-2.5", "WSRM14-4", "WSRS14-5", "WSRB16-3", "WSRM16-4", "WSRS16-5", "WSRB20-3.5", "WSRM20-4", "WSRS20-5", "WSRB25-5",
+                    "WSRM25-6", "WSRS30-6", "WSRB30-8", "WSRM16-3", "WSRB25-6", "WSRM30-8", "WSRM14-2.5")},
+    **{("misumi.wsgc.sponge-washer", code, "vendors/misumi/ws/idler-shaft/parametric/ws-shaft"):
+       "WS is an idler shaft type and its size field also takes letters, so the template reads this washer code; its "
+       "reader always refuses such a code."
+       for code in ("WSGC6-2-3", "WSGP8-2-3", "WSGB8-3-3", "WSEA8-4-3", "WSGA10-3-3", "WSGF10-4-5", "WSGCA10-5-3", "WSGPA10-6-5", "WSGBA12-4-3",
+                    "WSEAA12-5-5", "WSGAA12-6-3", "WSGFA12-8-5", "WSGC15-4-3", "WSGP15-5-5", "WSGB15-6-3", "WSEA15-8-5",
+                    "WSGA15-10-3", "WSGF20-5-3", "WSGCA20-6-5", "WSGPA20-8-10", "WSGBA20-10-3", "WSEAA20-12-5",
+                    "WSGAA25-5-3", "WSGFA25-6-5", "WSGC25-8-10", "WSGP25-10-3", "WSGB25-12-5", "WSEA25-16-10", "WSGA25-20-3",
+                    "WSGF30-5-3", "WSGCA30-6-5", "WSGPA30-8-10", "WSGBA30-10-3", "WSEAA30-12-5", "WSGAA30-16-10",
+                    "WSGFA30-20-3", "WSGC35-8-5", "WSGP35-10-10", "WSGB35-12-5", "WSEA35-16-10", "WSGA35-20-5",
+                    "WSGF35-25-10", "WSGCA40-8-5", "WSGPA40-10-10", "WSGBA40-12-5", "WSEAA40-16-10", "WSGAA40-20-5",
+                    "WSGFA40-25-10", "WSGC40-30-5", "WSGP50-8-5", "WSGB50-10-10", "WSEA50-12-5", "WSGA50-16-10",
+                    "WSGF50-20-5", "WSGCA50-25-10", "WSGPA50-30-5", "WSGBA60-12-5", "WSEAA60-16-10", "WSGAA60-20-5",
+                    "WSGFA60-25-10", "WSGC60-30-5", "WSGP60-40-10", "WSGNC3-D10-V0", "WSGNC5-D100-V5", "WSGNC8-D10-V5",
+                    "WSGNC10-D100-V0", "WSGNP3-D100-V0", "WSGNP5-D10-V5", "WSGNP8-D100-V80", "WSGNP10-D21-V0",
+                    "WSGNB3-D10-V5", "WSGNB5-D100-V80", "WSGNB8-D10-V0", "WSGNB10-D100-V5", "WSEPA3-D100-V5",
+                    "WSEPA5-D10-V5", "WSEPA8-D100-V0", "WSEPA10-D21-V5", "WSGNA3-D10-V5", "WSGNA5-D100-V0", "WSGNA8-D10-V5",
+                    "WSGNA10-D100-V80", "WSGNF2-D100-V80", "WSGNF3-D10-V0", "WSGNF5-D100-V5", "WSGNF10-D41-V5",
+                    "WSGNCA3-D10-V0", "WSGNCA5-D100-V5", "WSGNCA8-D10-V5", "WSGNCA10-D100-V0", "WSGNPA3-D100-V0",
+                    "WSGNPA5-D10-V5", "WSGNPA8-D100-V80", "WSGNPA10-D21-V0", "WSGNBA3-D10-V5", "WSGNBA5-D100-V80",
+                    "WSGNBA8-D10-V0", "WSGNBA10-D100-V5", "WSEPAA3-D100-V5", "WSEPAA5-D10-V5", "WSEPAA8-D100-V0",
+                    "WSEPAA10-D21-V5", "WSGNAA3-D10-V5", "WSGNAA5-D100-V0", "WSGNAA8-D10-V5", "WSGNAA10-D100-V80",
+                    "WSGNFA2-D100-V80", "WSGNFA3-D10-V0", "WSGNFA5-D100-V5", "WSGNFA10-D41-V5", "WSGNC5-D40-V35",
+                    "WSGNC5-D41-V33", "WSGNC5-D88-V80", "WSGNC5-D87-V79", "WSGPA15-6-5", "WSGNA3-D12-V6")},
 }
 
 

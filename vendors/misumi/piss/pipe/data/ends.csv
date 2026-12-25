@@ -1,0 +1,4 @@
+key,d_from,d_to,d_lower,d_upper,v_lower,v_upper,C,meaning,source,page,status
+PLAIN,,,-0.2,-0.1,0.1,0.3,,"V pipes: printed limits of D and V; edges ""C0.5 or less""",S1,2497,published
+C05,3,16,-0.5,0.5,,,0.5,"PIPS, D 3 to 16: printed limits of D and the chamfer C on both ends",S1,2497,published
+C10,20,30,-0.5,0.5,,,1,"PIPS, D 20 to 30: printed limits of D and the chamfer C on both ends",S1,2497,published

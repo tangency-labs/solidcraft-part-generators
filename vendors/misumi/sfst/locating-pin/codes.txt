@@ -1,0 +1,122 @@
+# L selectable: every D, the first and the last printed length in turn.
+SFKT-D1-L3
+SFKT-D1.5-L8
+SFKT-D2-L5
+SFKT-D3-L15
+SFKS-D1-L10
+SFKS-D1.5-L5
+SFKS-D2-L15
+SFKS-D3-L5
+SPKT-D1-L3
+SPKT-D1.5-L8
+SPKT-D2-L5
+SPKT-D3-L15
+SPKS-D1-L10
+SPKS-D1.5-L5
+SPKS-D2-L15
+SPKS-D3-L5
+SXKT-D1-L3
+SXKT-D1.5-L8
+SXKT-D2-L5
+SXKT-D3-L15
+SXKS-D1-L10
+SXKS-D1.5-L5
+SXKS-D2-L15
+SXKS-D3-L5
+# L configurable: every type at both ends of its ranges.
+SFST-D1.0-L30.0
+SFST-D3.0-L3.0
+SFSS-D1.0-L30.0
+SFSS-D3.0-L3.0
+SFSXC-D1.0-L30.0
+SFSXC-D3.0-L3.0
+SPST-D1.0-L30.0
+SPST-D3.0-L3.0
+SPSS-D1.0-L30.0
+SPSS-D3.0-L3.0
+SPSXC-D1.0-L30.0
+SPSXC-D3.0-L3.0
+SPSSG-D1.0-L30.0
+SPSSG-D3.0-L3.0
+SPSDG-D1.0-L30.0
+SPSDG-D3.0-L3.0
+STST-D1.0-L30.0
+STST-D3.0-L5.5
+STSS-D1.0-L30.0
+STSS-D3.0-L5.5
+STSXC-D1.0-L30.0
+STSXC-D3.0-L5.5
+SXST-D1.0-L30.0-E1.0
+SXST-D3.0-L3.5-E2.5
+SXSS-D1.0-L30.0-E1.0
+SXSS-D3.0-L3.5-E2.5
+SXSXC-D1.0-L30.0-E1.0
+SXSXC-D3.0-L3.5-E2.5
+# With a tolerance letter: every type at both ends of its ranges, the letters in turn.
+SFFPTP-D0.50-L30.0
+SFFPTQ-D3.00-L3.0
+SFPSQ-D0.50-L30.0
+SFPSR-D3.00-L3.0
+SFPXCR-D1.01-L30.0
+SFPXCH-D3.00-L3.0
+SPPTH-D0.50-L30.0
+SPPTP-D3.00-L3.0
+SPPSP-D0.50-L30.0
+SPPSQ-D3.00-L3.0
+SPPXCQ-D1.01-L30.0
+SPPXCR-D3.00-L3.0
+STPTR-D1.01-L30.0
+STPTH-D3.00-L5.5
+STPSH-D1.01-L30.0
+STPSP-D3.00-L5.5
+STPXCP-D1.01-L30.0
+STPXCQ-D3.00-L5.5
+SXFPTQ-D1.01-L30.0-E1.0
+SXFPTR-D3.00-L3.5-E2.5
+SXFPSR-D1.01-L30.0-E1.0
+SXFPSH-D3.00-L3.5-E2.5
+SXFPXCH-D1.01-L30.0-E1.0
+SXFPXCP-D3.00-L3.5-E2.5
+# CC, the larger chamfer, on every tip; both sides of the change of R.
+SFST-D1.5-L3.0-CC
+SFPSH-D1.50-L4.2-CC
+SPSS-D3.0-L30.0-CC
+SXST-D1.5-L5.0-E1.5-CC
+STST-D2.0-L10.0-CC
+STSS-D2.1-L10.0-CC
+STPTP-D2.00-L10.0
+STPTQ-D2.01-L10.0
+# The catalog's own part number examples (2019 US p.1617).
+SPKS-D1-L5
+SPST-D1.5-L8.5
+SXST-D1.5-L5.0-E1.0
+SPPTP-D0.55-L5.0
+SXFPTP-D2.82-L5.0-E2.5
+SFST-D2.0-L10-CC
+# The preview.
+SXST-D3.0-L15.0-E2.5
+# Refused, with the reason both readers give.
+!SPKS-D2.5-L5  # SPKS-D2.5-L5: D 2.5 is not listed for the L selectable types; listed: 1, 1.5, 2, 3 (2019 US catalog p.1617)
+!SPKS-D1-L8  # SPKS-D1-L8: L 8 is not listed for D 1; listed: 3, 4, 5, 6, 10 (2019 US catalog p.1617)
+!SFKT-D1.5-L10  # SFKT-D1.5-L10: L 10 is not listed for D 1.5; listed: 5, 6, 8 (2019 US catalog p.1617)
+!SFKS-D2-L10-CC  # SFKS-D2-L10-CC: the alteration CC is not offered for the L selectable types (2019 US catalog p.1617)
+!SPST-D3.1-L8.5  # SPST-D3.1-L8.5: D 3.1 is not offered for SPST: 1.0 to 3.0 in 0.1 mm steps (2019 US catalog p.1617)
+!SPST-D1.55-L8.5  # SPST-D1.55-L8.5: D 1.55 is not offered for SPST: 1.0 to 3.0 in 0.1 mm steps (2019 US catalog p.1617)
+!SPST-D1.5-L8.2  # SPST-D1.5-L8.2: L 8.2 is not offered for D 1.5: 3.0 to 30.0 in 0.5 mm steps (2019 US catalog p.1617)
+!SPST-D1.5-L30.5  # SPST-D1.5-L30.5: L 30.5 is not offered for D 1.5: 3.0 to 30.0 in 0.5 mm steps (2019 US catalog p.1617)
+!SPPTP-D0.49-L5.0  # SPPTP-D0.49-L5.0: D 0.49 is not offered for SPPT: 0.50 to 3.00 in 0.01 mm steps (2019 US catalog p.1617)
+!STPTP-D1.00-L5.0  # STPTP-D1.00-L5.0: D 1.00 is not offered for STPT: 1.01 to 3.00 in 0.01 mm steps (2019 US catalog p.1617)
+!STST-D3.0-L5.0  # STST-D3.0-L5.0: L 5.0 is not offered for D 3.0: 5.5 to 30.0 in 0.5 mm steps (2019 US catalog p.1617)
+!STPSR-D3.00-L5.4  # STPSR-D3.00-L5.4: L 5.4 is not offered for D 3.00: 5.5 to 30.0 in 0.1 mm steps (2019 US catalog p.1617)
+!SXST-D1.5-L5.0-E2.0  # SXST-D1.5-L5.0-E2.0: E 2.0 is not offered for D 1.5 and L 5.0: 0.5 to 1.5 in 0.5 mm steps (2019 US catalog p.1617)
+!SXST-D3.0-L3.0-E2.5  # SXST-D3.0-L3.0-E2.5: E 2.5 is not offered for D 3.0 and L 3.0: 0.5 to 2.0 in 0.5 mm steps (2019 US catalog p.1617)
+!SXST-D1.5-L5.0-E1.2  # SXST-D1.5-L5.0-E1.2: E 1.2 is not offered for D 1.5 and L 5.0: 0.5 to 1.5 in 0.5 mm steps (2019 US catalog p.1617)
+!SFST-D1.4-L5.0-CC  # SFST-D1.4-L5.0-CC: the alteration CC needs D 1.5 or more (2019 US catalog p.1617)
+!SFST-D2.5-L10.0-GDC  # SFST-D2.5-L10.0-GDC: the alteration GDC is printed but not modeled; order the pin without it (2019 US catalog p.1617)
+!SXST-D1.5-L5.0  # SXST-D1.5-L5.0: not written as the catalog prints it, such as SPKS-D1-L5, SXST-D1.5-L5.0-E1.0 or, with a tolerance letter, SPPTP-D0.55-L5.0 (2019 US catalog p.1617)
+!SPST-D1.5-L8.5-E1.0  # SPST-D1.5-L8.5-E1.0: not written as the catalog prints it, such as SPKS-D1-L5, SXST-D1.5-L5.0-E1.0 or, with a tolerance letter, SPPTP-D0.55-L5.0 (2019 US catalog p.1617)
+!SPPT-D0.55-L5.0  # SPPTD0.55-L5.0: not written as the catalog prints it, such as SPKS-D1-L5, SXST-D1.5-L5.0-E1.0 or, with a tolerance letter, SPPTP-D0.55-L5.0 (2019 US catalog p.1617)
+!SPPTS-D0.55-L5.0  # SPPTS-D0.55-L5.0: not written as the catalog prints it, such as SPKS-D1-L5, SXST-D1.5-L5.0-E1.0 or, with a tolerance letter, SPPTP-D0.55-L5.0 (2019 US catalog p.1617)
+!SPKS-L5-D1  # SPKS-L5-D1: not written as the catalog prints it, such as SPKS-D1-L5, SXST-D1.5-L5.0-E1.0 or, with a tolerance letter, SPPTP-D0.55-L5.0 (2019 US catalog p.1617)
+!SXST-D1.5L5.0-E1.0  # SXST-D1.5L5.0-E1.0: did you mean SXST-D1.5-L5.0-E1.0?
+!SPPTPD0.55-L5.0  # SPPTPD0.55-L5.0: did you mean SPPTP-D0.55-L5.0?

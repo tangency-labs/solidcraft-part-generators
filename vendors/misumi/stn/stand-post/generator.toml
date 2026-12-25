@@ -1,0 +1,40 @@
+id = "misumi.stn.stand-post"
+name = "MISUMI posts for stands, solid and hollow (STN and STA types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "STNM20-120"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Post for stands", "Stand post", "Hollow post", "STN", "STA"]
+keywords = ["post", "stand post", "device stand", "camera post", "pipe", "round bar", "grooved post"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "stand-post"
+generator  = "stn-stand-post"
+pattern    = '^(?P<type>STNUG|SMSTAM|[MG]?ST[NA]M|ST[NA])(?P<rest>\d{1,2}-\d{2,3}(?:-MN|-MTC\d{1,2})?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["STNUG12-250", "STN8-100-MN", "STNM20-300-MTC8", "SMSTAM25-300"]
+negative_examples = ["STNUG12", "STNQ12-150", "MST8-20"]
+
+[inputs]
+part_type = { choices = ["STN", "STNM", "MSTNM", "GSTNM", "STNUG", "STA", "STAM", "MSTAM", "GSTAM", "SMSTAM"] }
+length = { min = 30, max = 600 }
+
+[guarantee]
+not_guaranteed = [
+  "D is drawn at its nominal size. The printed limits of the fit g6 lie below it, by 0.004 to 0.025 mm, so a real post is slightly thinner.",
+  "(D1), the diameter at the bottom of the groove, and (d), the bore of the hollow types, are printed in parentheses as reference dimensions. They are drawn and checked at the printed value.",
+  "The groove flanks are drawn at 45 degrees, measured from the drawing; the page prints only the width h at the diameter D and (D1).",
+  "MTC: the tap drill is not printed (approximate), the bore ends flat at the thread depth M x 2, and the real drill goes deeper. The thread is cosmetic, ISO coarse.",
+  "The page writes (MN / MTC) after the length and shows no code with both, so a code takes one of the two.",
+  "Edges are drawn sharp, as on the page. Hardness, surface roughness, material and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."
+]

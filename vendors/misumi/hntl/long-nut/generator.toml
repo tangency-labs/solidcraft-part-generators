@@ -1,0 +1,60 @@
+id = "misumi.hntl.long-nut"
+name = "MISUMI long nuts for HFS6 aluminum extrusions (HNTLF6, HNTLP6, HNTLS6, HNTALF6, HNTALP6, HNTALS6)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HNTALS6-120-M4-XA15-XB105"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Long nut", "Slot nut bar", "HNTLF6", "HNTLP6", "HNTLS6", "HNTALF6", "HNTALP6", "HNTALS6"]
+keywords = ["long nut", "slot nut", "t-nut", "nut bar", "aluminum frame", "extrusion", "slot 8", "30 series"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "plain"
+generator  = "hntl-nut"
+pattern    = '^(?:S?HNTL|HNTAL)F6-[1-9]\d{1,3}$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HNTLF6-1800", "HNTALF6-400"]
+negative_examples = ["HNTLF6", "SHNTALF6-400"]
+
+[[declares.matches]]
+id         = "pitch"
+generator  = "hntl-nut"
+pattern    = '^S?HNTA?LP6-[1-9]\d{1,3}-M[3-6]-N[1-9]\d{0,3}-P[1-9]\d{0,3}-[1-9]\d?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HNTLP6-200-M3-N10-P30-7", "HNTALP6-210-M5-N8-P15-8"]
+negative_examples = ["HNTLP6-200", "HNTLP8-460-M5-N30-P100-4"]
+
+[[declares.matches]]
+id         = "spots"
+generator  = "hntl-nut"
+pattern    = '^S?HNTA?LS6-[1-9]\d{1,3}-M[3-6]-XA[1-9]\d{0,3}(?:-XB[1-9]\d{0,3}(?:-XC[1-9]\d{0,3}(?:-XD[1-9]\d{0,3}(?:-XE[1-9]\d{0,3})?)?)?)?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HNTLS6-1050-M5-XA20-XB105", "HNTALS6-1000-M5-XA25-XB55-XC78-XD975-XE992"]
+negative_examples = ["HNTLS6-1050-M5-XB105", "HNTLG6"]
+
+[inputs]
+part_type = { choices = ["HNTLF6", "SHNTLF6", "HNTLP6", "SHNTLP6", "HNTLS6", "SHNTLS6", "HNTALF6", "HNTALP6", "SHNTALP6", "HNTALS6", "SHNTALS6"] }
+
+[guarantee]
+not_guaranteed = [
+  "The width of the back between the two slanted flanks is not printed: scaled from the section drawing, 7.8 mm for the HNTL types and 6.0 mm for the HNTAL types (approximate). With it the slope of the flanks is approximate. The drawing is one schematic figure for both sections.",
+  "Tapped holes are through holes at the nominal size M, without a thread helix; the thread pitch is not printed. An M6 hole is as wide as the scaled back of the HNTAL types and cuts it from edge to edge.",
+  "That two holes must be more than M apart is not printed: codes whose holes would run into each other are refused.",
+  "Edges are drawn sharp and modeled sharp.",
+  "Not made, because the height of the flange is not printed: HNTK6, HNTLG6, SHNTLG6, HNTK8, HNTLG8 and SHNTLG8.",
+  "Not made, because p.2803 and p.2838 print different sections for the same part number: HNTLF8, HNTLP8, HNTLS8, HNTALF8, HNTALP8, HNTALS8 and their stainless steel forms.",
+  "Material and surface treatment are stated as printed and not checked. No mass is printed."
+]

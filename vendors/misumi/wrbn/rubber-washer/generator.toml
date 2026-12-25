@@ -1,0 +1,49 @@
+id = "misumi.wrbn.rubber-washer"
+name = "MISUMI rubber washers (WRBN, WRBC, WRBP, WUNS, WRBS, WRBA, WRBF, WRBR, WRBW, with adhesive and configurable)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FWUNS-D19-V3-T5"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Rubber washer", "Rubber disc", "WRBN", "FWRBN"]
+keywords = ["nitrile", "silicone", "EPDM", "fluoro rubber", "soft washer", "gasket", "damper", "adhesive washer"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "selectable"
+generator  = "wrbn-rubber-washer"
+pattern    = '^(?P<type>(?:WRB[NCPSAFRW]|WUNS)A?)(?P<rest>[1-9]\d?-[1-9]\d?-[1-9]\d?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["WUNS20-10-5", "WRBNA20-10-5"]
+negative_examples = ["WUNS20-10", "FWUNS-D19-V3-T5"]
+
+[[declares.matches]]
+id         = "configurable"
+generator  = "wrbn-rubber-washer"
+pattern    = '^(?P<type>F(?:WRB[NCPSAFRW]|WUNS))-(?P<rest>D[1-9]\d{0,2}-V\d{1,2}-T\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["FWUNS-D19-V3-T5"]
+negative_examples = ["FWUNS19-3-5", "WUNS20-10-5"]
+
+[inputs]
+part_type = { choices = ["WRBN", "WRBC", "WRBP", "WUNS", "WRBS", "WRBA", "WRBF", "WRBR", "WRBW", "WRBNA", "WRBCA", "WRBPA", "WUNSA", "WRBSA", "WRBAA", "WRBFA", "WRBRA", "WRBWA", "FWRBN", "FWRBC", "FWRBP", "FWUNS", "FWRBS", "FWRBA", "FWRBF", "FWRBR", "FWRBW"] }
+D = { min = 6, max = 100 }
+V = { min = 0, max = 80 }
+T = { min = 1, max = 10 }
+
+[guarantee]
+not_guaranteed = [
+  "D, V and T are drawn at their nominal values; the printed limits are up to +/-0.7 mm.",
+  "The adhesive film of the types that end in A is left out: the page prints it as 0.14 to 0.2 mm on one face, outside T.",
+  "Material, hardness and color are stated as printed and never checked."
+]

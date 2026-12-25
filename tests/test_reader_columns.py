@@ -14,7 +14,7 @@ GUARDED = {("sections", "wrench_h"): ("wrench_modelled", "1"), ("sections", "wre
            ("blocks", "T1"): ("T1", "*"), ("blocks", "C1"): ("C1", "*"), ("blocks", "tap_depth"): ("T1", "")}
 # columns the reader tests for an empty cell itself before reading the number
 OPTIONAL = {"void_r", "max_len_carbon", "below"}
-# (design, table, column) that is empty in some rows, and the line of the reader that keeps it from reading them; the test looks for that line
+# (design, table, column) that is empty in some rows, or a word the guard line compares with, and the line of the reader that keeps it from reading them; the test looks for that line
 GUARD_LINES = {
     **{(f"anb-{d}", "lengths", c): "    whole(length) && in_range(key, length)" for d in ("flat-screw", "hex-bolt", "knob-screw", "pilot-screw", "socket-screw") for c in ("l_min", "l_max")},
     **{("sjk-flat-screw", "sizes", c): "    whole(length) && in_range(key, length)" for c in ("l_min", "l_max")},
@@ -24,11 +24,15 @@ GUARD_LINES = {
     ("grpz-slide-plate", "types", "B_clear"): 'if table("types", typ, "B_clear") != () {',
     **{("strl-slide-plate", "layout", c): "if columns > 1.0 { x = " for c in ("X", "l1")},
     **{("strl-slide-plate", "layout", c): 'if table("layout", size, "Y") != () { y = ' for c in ("Y", "l2")},
-    ("utw-slide-plate", "layout", "l1"): 'if table("layout", size, "l1") != () { across'}
+    **{("urws-urethane-washer", "types", c): "    if single {\n        check_selectable(typ, found, number);\n    } else {" for c in ("t_min", "t_max")},
+    ("utw-slide-plate", "layout", "l1"): 'if table("layout", size, "l1") != () { across',
+    ("wz-counterbored-washer", "types", "tkc"): '    if most == "no" { return name'}
 # columns of a nut size table that only one form of code reads
 NUT_COLUMNS = {"L_min", "L_max", "H"}
 # readers that call parse_float only on the code's own text and have no cell() helper: excused while they turn no table cell into a number
-CODE_TEXT_ONLY = ("vendors/misumi/hdh/bearing-unit/", "vendors/misumi/lcsr/flange-spacer/", "vendors/misumi/rorpos/plastic-roller/", "vendors/misumi/tfzb/ptfe-bushing/")
+CODE_TEXT_ONLY = ("vendors/misumi/hdh/bearing-unit/", "vendors/misumi/lcsr/flange-spacer/", "vendors/misumi/rorpos/plastic-roller/", "vendors/misumi/tfzb/ptfe-bushing/",
+                  "vendors/misumi/hblss8/bracket/", "vendors/misumi/hcbv/panel-bracket/",
+                  "vendors/misumi/piss/pipe/", "vendors/misumi/srbn/disk-spring/", "vendors/misumi/sswa/washer/")
 # columns numbers are read from and the tables they live in, found in the reader by this test (others: params rows, checked separately)
 PAT = [re.compile(r'tnum\(\s*"(\w+)"\s*,\s*"?\w+"?\s*,\s*"(\w+)"\s*\)'), re.compile(r'num\(\s*table\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)'),
        re.compile(r'parse_float\(\s*cell\(\s*"(\w+)"\s*,\s*[^,]+,\s*"(\w+)"\s*\)\s*\)'),
@@ -115,7 +119,7 @@ class ReaderColumns(unittest.TestCase):
                 named = {k.strip('"') for k in re.findall(rf'\bt?num\(\s*"{tbl}"\s*,\s*("\w+")\s*,\s*"{col}"', src_)} if all(k.startswith('"') for k in keys) else None
                 for r in rows(os.path.join(d, "tables", f"{tbl}.csv")):
                     with self.subTest(design=os.path.basename(d), table=tbl, col=col, row=r.get("key")):
-                        if named and r.get("key") not in named or guard and not r.get(col):
+                        if named and r.get("key") not in named or guard and (not r.get(col) or f'== "{r[col]}"' in guard):
                             continue
                         self.assertIn(col, r)
                         if col in OPTIONAL and not r[col]:

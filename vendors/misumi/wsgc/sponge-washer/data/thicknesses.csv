@@ -1,0 +1,9 @@
+key,series,T,d_min,d_max,source,page,status
+common-3,common,3,10,100,S1,2573,published
+common-5,common,5,10,100,S1,2573,published
+common-8,common,8,10,100,S1,2573,published
+common-10,common,10,21,100,S1,2573,published
+fluoro-2,fluoro,2,10,100,S1,2573,published
+fluoro-3,fluoro,3,10,100,S1,2573,published
+fluoro-5,fluoro,5,10,100,S1,2573,published
+fluoro-10,fluoro,10,41,100,S1,2573,published

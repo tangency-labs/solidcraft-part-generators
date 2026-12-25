@@ -1,0 +1,65 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "dcc144dadc61b027dbee950036fbffbef1614c2c"
+sources_hash = "sha256:6bb36428a96f04d5a35a6fabd5555149a06fc6e3453476e1af28076af5c2a16a"
+method = "Read the catalog page first, rendered large, and wrote down for every letter the feature its extension lines end at and the number of holes; only then opened the generator. A script compared a separate transcription of the printed tables with every row of data/ and with what the Python code reader accepts and refuses (28095 codes, no difference). The recipe (all configuration rows, the two bores and the sixteen threads by script) and the SolidCraft code reader were read line by line. NOT checked: nothing was built, no check, table, lint or test tool was run, the SolidCraft code reader was not executed, and no person has reviewed this."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2496: all 13 sizes, L ranges and (C) values compared: 6-8 15-400, 10-13 25-600, 14-19 35-800, 24-32 65-1000. (C) is a rounded reference; B x 2 / sqrt(3) agrees with it within 0.051 for every B."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "B: vertical extension lines at the two upright flats of the end view. (C): at the upper and lower corner. L: at the two end faces. The recipe puts the flats at +/-B/2 in Y and the corners at +/-B/sqrt(3) in Z, as in that view. M x 2 runs from the end face to the end of the full thread, not to the end of the pilot hole. MC is in the left end of the drawing, WMC in both. The recipe drills the left hole from x = 0 to M x 2 and the right one from L - M x 2 to L. "
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Both selection tables compared for all 13 sizes. The page prints two notes for MC: L at most M x 2, the tap goes through; L at most M x 4, the pilot hole MAY go through. The second leaves it open, the drawing shows a blind hole, so drawing it blind is right, and not_guaranteed says so. For WMC the page prints L at most M x 4, the tap goes through; the generator does that. Within the printed lengths WMC goes through only for B 8 with M4 at L 15 and 16; MC never does."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Not printed: true, the page gives no drill, no pitch and no pilot depth. The coarse thread is a choice too, named only beside the drill. The drawing shows the pilot hole running a little past the thread; the generator ends it at the thread depth and says so under not_guaranteed."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "The corners are drawn beveled at both ends, and the circle in the end view shows the same bevel. No size, angle or note is printed for it, so it is left out; not_guaranteed and the README say so."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2496: five types and materials compared. The type table prints C 36000 Brass for RDRG, the size table C3604 Brass (JIS); the generator uses the first and names the second."
+
+[[holes]]
+codes = 'RDR[CFSGA][1-9][0-9]?-[0-9]+'
+holes = 0
+source = "S1"
+page = "2496"
+note = "plain rod: the drawing shows no hole; the circle in the end view is the outside"
+
+[[holes]]
+codes = 'RDR[CFSGA][1-9][0-9]?-[0-9]+-MC[0-9]+'
+holes = 1
+source = "S1"
+page = "2496"
+note = "One End Tapped: one tapped hole, in the left end of the drawing, blind; it stays one hole when L is at most M x 2 and the tap goes through"
+
+[[holes]]
+codes = 'RDR[CFSGA][1-9][0-9]?-(?!(?:1[0-2]-WMC3|1[0-6]-WMC4|(?:1[0-9]|20)-WMC5|(?:1[0-9]|2[0-4])-WMC6|(?:[12][0-9]|3[0-2])-WMC8|(?:[1-3][0-9]|40)-WMC10|(?:[1-3][0-9]|4[0-8])-WMC12|(?:[1-5][0-9]|6[0-4])-WMC16)$)[0-9]+-WMC[0-9]+'
+holes = 2
+source = "S1"
+page = "2496"
+note = "Both Ends Tapped, \"2-WMC\": one blind tapped hole in each end, L above M x 4"
+
+[[holes]]
+codes = 'RDR[CFSGA][1-9][0-9]?-(?:1[0-2]-WMC3|1[0-6]-WMC4|(?:1[0-9]|20)-WMC5|(?:1[0-9]|2[0-4])-WMC6|(?:[12][0-9]|3[0-2])-WMC8|(?:[1-3][0-9]|40)-WMC10|(?:[1-3][0-9]|4[0-8])-WMC12|(?:[1-5][0-9]|6[0-4])-WMC16)'
+holes = 1
+source = "S1"
+page = "2496"
+note = "Both Ends Tapped with L at most M x 4: the page says the tap goes through, so the two are one tapped through hole"

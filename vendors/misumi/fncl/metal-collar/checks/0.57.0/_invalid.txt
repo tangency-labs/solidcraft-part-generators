@@ -1,0 +1,44 @@
+FNCLB-V2.5-D10-L15	FNCLB-V2.5-D10-L15: V 2.5 is not listed (2019 US catalog p.2326-2327); listed: 2, 2.6, 3 to 90 in 0.5 mm steps
+FNCLB-V90.5-D100-L15	FNCLB-V90.5-D100-L15: V 90.5 is not listed (2019 US catalog p.2326-2327); listed: 2, 2.6, 3 to 90 in 0.5 mm steps
+FNCLB-V10-D20.5-L15	FNCLB-V10-D20.5-L15: D 20.5 is not listed (2019 US catalog p.2326-2327); listed: 4 to 20 in 0.5 mm steps, 21 to 100 in 1 mm steps
+FNCLB-V10-D101-L15	FNCLB-V10-D101-L15: D 101 is not listed (2019 US catalog p.2326-2327); listed: 4 to 20 in 0.5 mm steps, 21 to 100 in 1 mm steps
+FNCLB-V10-D20-L9.9	FNCLB-V10-D20-L9.9: L 9.9 is not listed (2019 US catalog p.2326-2327); listed: 10 to 100 in 0.1 mm steps
+FNCLB-V10-D20-L20.05	FNCLB-V10-D20-L20.05: L 20.05 is not listed (2019 US catalog p.2326-2327); listed: 10 to 100 in 0.1 mm steps
+FAASC-V10-D61-L20	FAASC-V10-D61-L20: FAASC is offered up to D 60 only (2019 US catalog p.2326-2327)
+FSASCR-V10-D80-L20	FSASCR-V10-D80-L20: FSASCR is offered up to D 60 only (2019 US catalog p.2326-2327)
+FNCLBB-V10-D10-L75.1	FNCLBB-V10-D10-L75.1: FNCLBB with D 10 is offered up to L 64 only (2019 US catalog p.2326-2327)
+FNCLA-V10-D76-L75.1	FNCLA-V10-D76-L75.1: FNCLA with D 76 is offered up to L 75 only (2019 US catalog p.2326-2327)
+FNCA-V10-D76-L75.1	FNCA-V10-D76-L75.1: FNCA with D 76 is offered up to L 75 only (2019 US catalog p.2326-2327)
+FNCAA-V10-D61-L20	FNCAA-V10-D61-L20: FNCAA is offered up to D 60 only (2019 US catalog p.2326-2327)
+FNCA-V16.5-D20-L20	FNCA-V16.5-D20-L20: V 16.5 leaves too little wall (2019 US catalog p.2326-2327); D 20 with this L takes V up to 16
+FNCLB-V18.5-D20-L20	FNCLB-V18.5-D20-L20: V 18.5 leaves too little wall (2019 US catalog p.2326-2327); D 20 with this L takes V up to 18
+FNCLB-V16.5-D20-L50.1	FNCLB-V16.5-D20-L50.1: V 16.5 leaves too little wall (2019 US catalog p.2326-2327); D 20 with this L takes V up to 16
+FNCLA-V16.5-D20-L20	FNCLA-V16.5-D20-L20: V 16.5 leaves too little wall (2019 US catalog p.2326-2327); D 20 with this L takes V up to 16
+FNCLB-V3-D20-L24.1	FNCLB-V3-D20-L24.1: L must be at most V x 8, 24 mm (2019 US catalog p.2326-2327)
+FNCLB-V3-D5.5-L12-DKC	FNCLB-V3-D5.5-L12-DKC: VKC needs D 6 and V 3 or more, DKC and HKC need D 6 or more (2019 US catalog p.2326-2327)
+FNCLB-V2-D6-L12-VKC	FNCLB-V2-D6-L12-VKC: VKC needs D 6 and V 3 or more, DKC and HKC need D 6 or more (2019 US catalog p.2326-2327)
+FNCLAB-V10-D20-L20-DKC	FNCLAB-V10-D20-L20-DKC: DKC and HKC are not offered for FNCLAB (2019 US catalog p.2326-2327)
+FNCLB-V17.5-D20-L20-VKC	FNCLB-V17.5-D20-L20-VKC: VKC needs D - V of 3 mm or more for D 20 (2019 US catalog p.2326-2327)
+FNCLB-V10-D20-L20-CC5	FNCLB-V10-D20-L20-CC5: CC is at most 10 and stays under (D - V)/2 - 1, 4 mm (2019 US catalog p.2326-2327)
+FNCLB-V10-D50-L30-CC10.5	FNCLB-V10-D50-L30-CC10.5: CC is at most 10 and stays under (D - V)/2 - 1, 19 mm (2019 US catalog p.2326-2327)
+FNCLB-V10-D20-L20-CC1.2	FNCLB-V10-D20-L20-CC1.2: CC goes in 0.5 mm steps (2019 US catalog p.2326-2327)
+FNCLB-V10-D30-L12-CC8	FNCLB-V10-D30-L12-CC8: CC 8 leaves less than 5 mm of the length (2019 US catalog p.2326-2327)
+FNCLB-V10-D30-L12-WCC4	FNCLB-V10-D30-L12-WCC4: WCC 4 leaves less than 5 mm of the length (2019 US catalog p.2326-2327)
+FNCLB-V10-D20-L20-CC4	FNCLB-V10-D20-L20-CC4: CC is at most 10 and stays under (D - V)/2 - 1, 4 mm (2019 US catalog p.2326-2327)
+FAC-V2.6-D15-L15-CC5.5	FAC-V2.6-D15-L15-CC5.5: CC is at most 10 and stays under (D - V)/2 - 0.7, 5.5 mm (2019 US catalog p.2326-2327)
+FNCLB-V8-D20-L20-CV5	FNCLB-V8-D20-L20-CV5: CV is at most 10 and stays under (D - V)/2 - 1, 5 mm (2019 US catalog p.2326-2327)
+FNCLB-V8-D20-L20-CV0.5	FNCLB-V8-D20-L20-CV0.5: CV must be more than 0.5 mm (2019 US catalog p.2326-2327)
+FNCLB-V8-D21-L20-CV1	FNCLB-V8-D21-L20-CV1: CV is offered up to D 20 only (2019 US catalog p.2326-2327)
+FNCLB-V8-D20-L10-WCV3	FNCLB-V8-D20-L10-WCV3: WCV 3 leaves less than 5 mm of the length (2019 US catalog p.2326-2327)
+FNCLB-V15-D20-L20-CVE15.2	FNCLB-V15-D20-L20-CVE15.2: the alteration CVE15.2 is printed (2019 US catalog p.2326-2327) but not made here: the page prints two step sizes for it and says neither which V goes with it nor how large it may be
+FNCLB-V8-D20-L20-CC1-CV1	FNCLB-V8-D20-L20-CC1-CV1: CC1-CV1 is not one of the alterations made here: CC1.5, WCC2.5, CV1.5, WCV2.5, AC3.5-Q60, WAC5-Q30, VKC, DKC, HKC, VKC-DKC, VKC-HKC
+FNCLB-V10-D30-L20-AC5-Q45	FNCLB-V10-D30-L20-AC5-Q45: Q 45 is not listed (2019 US catalog p.2326-2327); listed: 15, 20, 30, 60
+FNCLB-V10-D30-L20-AC6-Q60	FNCLB-V10-D30-L20-AC6-Q60: AC 6 at Q 60 is too deep (2019 US catalog p.2326-2327); (D - V)/2, 10 mm, must be tan Q x AC + 0.5 or more
+FNCLB-V10-D30-L20-AC5	FNCLB-V10-D30-L20-AC5: AC5 is not one of the alterations made here: CC1.5, WCC2.5, CV1.5, WCV2.5, AC3.5-Q60, WAC5-Q30, VKC, DKC, HKC, VKC-DKC, VKC-HKC
+FNCLB-V10-D30-L20-SLC	FNCLB-V10-D30-L20-SLC: the alteration SLC is printed (2019 US catalog p.2326-2327) but not drawn here; made: CC, WCC, CV, WCV, AC, WAC, VKC, DKC, HKC
+FNCLB-V10-D30-L20-MC3	FNCLB-V10-D30-L20-MC3: the alteration MC3 is printed (2019 US catalog p.2326-2327) but not drawn here; made: CC, WCC, CV, WCV, AC, WAC, VKC, DKC, HKC
+FNCLB-V10-D30-L20-KC	FNCLB-V10-D30-L20-KC: KC is not one of the alterations made here: CC1.5, WCC2.5, CV1.5, WCV2.5, AC3.5-Q60, WAC5-Q30, VKC, DKC, HKC, VKC-DKC, VKC-HKC
+FNCLB-V10-D30-L20-CC1-VKC	FNCLB-V10-D30-L20-CC1-VKC: CC1-VKC is not one of the alterations made here: CC1.5, WCC2.5, CV1.5, WCV2.5, AC3.5-Q60, WAC5-Q30, VKC, DKC, HKC, VKC-DKC, VKC-HKC
+FNCL-VMA4-D10-L18	`FNCL-VMA4-D10-L18` is not a MISUMI metal collar ordering code; written as in FNCLB-V10.5-D19.5-L50.5
+FNCLB-V10D20-L20	FNCLB-V10D20-L20: did you mean FNCLB-V10-D20-L20?
+FNCLB-V10-D20	`FNCLB-V10-D20` is not a MISUMI metal collar ordering code; written as in FNCLB-V10.5-D19.5-L50.5

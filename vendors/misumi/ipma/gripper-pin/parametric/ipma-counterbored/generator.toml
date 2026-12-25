@@ -1,0 +1,30 @@
+format = "solidcraft-generator/2"
+id = "ipma-counterbored"
+name = "MISUMI locating pins for grippers, counterbored"
+license = "CC0-1.0"
+model = "ipma-counterbored.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["IPZA", "SIPZA"] }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."3"]
+source = "S1"
+page = "2019 US p.1634"
+status = "needs_review"
+note = "Printed d1, d2 and H; D and L come from the code"
+
+[rows."4"]
+source = "S1"
+page = "2019 US p.1634"
+status = "needs_review"
+note = "Printed d1, d2 and H; D and L come from the code"
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.1634"
+status = "needs_review"
+note = "Printed d1, d2 and H; D and L come from the code"

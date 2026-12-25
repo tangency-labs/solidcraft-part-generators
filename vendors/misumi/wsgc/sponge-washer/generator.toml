@@ -1,0 +1,49 @@
+id = "misumi.wsgc.sponge-washer"
+name = "MISUMI sponge washers (WSGC, WSGP, WSGB, WSEA, WSGA, WSGF, with adhesive and configurable)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "WSGNA5-D19-V6"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Sponge washer", "Sponge disc", "WSGC", "WSGNC"]
+keywords = ["foam washer", "foam", "gasket", "seal", "silicone sponge", "soft washer", "adhesive washer"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "selectable"
+generator  = "wsgc-sponge-washer"
+pattern    = '^(?P<type>(?:WSG[CPBAF]|WSEA)A?)(?P<rest>[1-9]\d?-[1-9]\d?-[1-9]\d?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["WSGPA15-6-5", "WSGC20-10-5"]
+negative_examples = ["WSGC20-10", "WSGNA3-D12-V6"]
+
+[[declares.matches]]
+id         = "configurable"
+generator  = "wsgc-sponge-washer"
+pattern    = '^(?P<type>(?:WSGN[CPBAF]|WSEPA)A?)(?P<rest>[1-9]\d?-D[1-9]\d{1,2}-V\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["WSGNA3-D12-V6"]
+negative_examples = ["WSGNA3-12-6", "WSGPA15-6-5"]
+
+[inputs]
+part_type = { choices = ["WSGC", "WSGP", "WSGB", "WSEA", "WSGA", "WSGF", "WSGCA", "WSGPA", "WSGBA", "WSEAA", "WSGAA", "WSGFA", "WSGNC", "WSGNP", "WSGNB", "WSEPA", "WSGNA", "WSGNF", "WSGNCA", "WSGNPA", "WSGNBA", "WSEPAA", "WSGNAA", "WSGNFA"] }
+D = { min = 6, max = 100 }
+V = { min = 0, max = 80 }
+T = { choices = ["2", "3", "5", "8", "10"] }
+
+[guarantee]
+not_guaranteed = [
+  "D, V and T are drawn at their nominal values; the printed limits are up to +/-2 mm.",
+  "The adhesive film is not drawn as a layer of its own: the page prints it as 0.14 to 0.2 mm on one face, inside T, so the body is as thick as sponge and film together.",
+  "Material, hardness and color are stated as printed and never checked."
+]

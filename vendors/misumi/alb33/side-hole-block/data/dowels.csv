@@ -1,0 +1,9 @@
+key,nominal,lower,upper,meaning,source,page,status
+D6F,6,0.010,0.022,base: 6 F7 dowel hole,S1;S2;S3,1895-1898,published
+D6H,6,0,0.008,base: 6 H6 dowel hole,S1;S2;S3,1895-1898,published
+D8F,8,0.013,0.028,base: 8 F7 dowel hole,S1;S2;S3,1895-1898,published
+D8H,8,0,0.009,base: 8 H6 dowel hole,S1;S2;S3,1895-1898,published
+DA6F,6,0.010,0.022,upright leg: 6 F7 dowel hole,S1;S2;S3,1895-1898,published
+DA6H,6,0,0.008,upright leg: 6 H6 dowel hole,S1;S2;S3,1895-1898,published
+DA8F,8,0.013,0.028,upright leg: 8 F7 dowel hole,S1;S2;S3,1895-1898,published
+DA8H,8,0,0.009,upright leg: 8 H6 dowel hole,S1;S2;S3,1895-1898,published

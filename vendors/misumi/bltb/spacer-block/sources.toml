@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "e3f76c617cc17d51fb4a6f9938ac99235913d60878902af10a82764911f1d0b5"
+catalogue = "MISUMI FA catalog 2019 US: Spacer Blocks, Tapped / Through Holes"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2228.pdf"
+pages = "2228 (left page of the PDF); no edition _002 is published"
+
+[[dimension]]
+id = 1
+item = "No. 4, 5, 6 and 8: thread M, through hole N, thickness T for steel and stainless steel and for aluminum alloy, the range of B, the smallest X"
+value = ""
+source = ["S1"]
+source_text = "printed tables"
+page = "2228 tables Standard and O.D. and Hole Position Configurable Type"
+status = "published"
+note = "data/sizes.csv; both tables print the same M, N, T and B ranges. The B cells of the through hole types are merged over No. 4 and 5."
+
+[[dimension]]
+id = 2
+item = "Standard types: the six values of A and the hole position X of each A and number"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2228 table X Dimension Details"
+status = "published"
+note = "data/positions.csv; the cells of A 60, 75 and 100 are merged."
+
+[[dimension]]
+id = 3
+item = "Configurable types: A 32 to 125, X up to 35, 1 mm increments, A - 2 x X at least 16; standard types: B in 5 mm increments; B +-0.05"
+value = ""
+source = ["S1"]
+source_text = "printed table, note and drawing label"
+page = "2228 second table and the notes under it; the tolerance is on both front views"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 4
+item = "Thread depth M x 2 from each end face; the taps go through for B up to M x 4, the tap pilots for B up to M x 6"
+value = ""
+source = ["S1"]
+source_text = "drawing label and note"
+page = "2228 front view Tapped and the note under each table"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 5
+item = "Types, materials and surface treatments"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2228 table above the drawings"
+status = "published"
+note = "data/types.csv; BLTS and BLHA are dashes in the table and are not read. The aluminum alloy is named 6063 in the size tables."
+
+[[dimension]]
+id = 6
+item = "Alteration NC: no tapped holes on one side, tapped types only"
+value = ""
+source = ["S1"]
+source_text = "printed table and figure"
+page = "2228 Part Number Alterations"
+status = "published"
+note = "The figure shows the two taps in the upper end face."
+
+[[dimension]]
+id = 7
+item = "Tap drill diameters"
+value = ""
+source = ["S1"]
+source_text = "a choice; the page prints M only"
+page = "2228"
+status = "approximate"
+note = "data/tap.csv, the usual drills of the coarse threads; a declared gap in the check."

@@ -1,0 +1,2 @@
+key,shape,sizes,screws,material,surface,l_min,l_max,order,example,page
+HFHC,channel,1515|1530|2020|2040|2525|2550,N3|N4|N5|N6|N8,6063-T5 aluminum alloy,clear anodize,50,2000,HFHC<AB>-<T>-<L>[-N<N>-<holes>],HFHC2040-2-90-N8-XA50-YA20-ZA20-ZB42,2884

@@ -1,0 +1,100 @@
+format = "solidcraft-generator/2"
+id = "sswa-washer"
+name = "MISUMI washers for coil springs (SSWA)"
+license = "CC0-1.0"
+model = "sswa-washer.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SSWA"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}\-{code}'
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."D5"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of D, d and t"
+
+[rows."D7"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of D, d and t"
+
+[rows."D9"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of D, d and t"
+
+[rows."D11.5"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of D, d and t"
+
+[rows."D13"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of D, d and t"
+
+[rows."D15"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of D, d and t"
+
+[rows."D17"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of D, d and t"
+
+[rows."D19"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of D, d and t"
+
+[rows."D21"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of D, d and t"
+
+[rows."D24"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of D, d and t"
+
+[rows."D26"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of D, d and t"
+
+[rows."D29"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of D, d and t"
+
+[rows."D34"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of D, d and t"
+
+[rows."D39"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of D, d and t"

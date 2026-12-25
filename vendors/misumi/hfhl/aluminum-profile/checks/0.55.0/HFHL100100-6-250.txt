@@ -1,0 +1,27 @@
+== HFHL100100-6-250
+PASS      one closed body                                   spec         1  got          1           [S1 2019 US p.2884]
+PASS      first end at x                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.2884]
+PASS      L, other end at x                                 spec       250  got   250.0000  +-0.005  [S1 2019 US p.2884]
+PASS      A, far side at y                                  spec      -100  got  -100.0000  +-0.005  [S1 2019 US p.2884]
+PASS      back at y                                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.2884]
+PASS      underside at z                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.2884]
+PASS      B, top at z                                       spec       100  got   100.0000  +-0.005  [S1 2019 US p.2884]
+PASS      T, inside of the leg at z                         spec       yes  got        yes           [S1 2019 US p.2884] z = 6
+PASS      T, inside of the web at y                         spec       yes  got        yes           [S1 2019 US p.2884] y = -6
+PASS      end of the lower leg                              spec       yes  got        yes           [S1 2019 US p.2884]
+PASS      end of the upright                                spec       yes  got        yes           [S1 2019 US p.2884]
+PASS      6-R0.3: count                                     spec         6  got          6           [S1 2019 US p.2884]
+PASS      corner round at (-0.3, 0.3)                       spec       yes  got        yes           [S1 2019 US p.2884]
+PASS      corner round at (-0.3, 99.7)                      spec       yes  got        yes           [S1 2019 US p.2884]
+PASS      corner round at (-5.7, 99.7)                      spec       yes  got        yes           [S1 2019 US p.2884]
+PASS      corner round at (-6.3, 6.3)                       spec       yes  got        yes           [S1 2019 US p.2884]
+PASS      corner round at (-99.7, 5.7)                      spec       yes  got        yes           [S1 2019 US p.2884]
+PASS      corner round at (-99.7, 0.3)                      spec       yes  got        yes           [S1 2019 US p.2884]
+PASS      plane X, holes: count                             spec         0  got          0           [S1 2019 US p.2884]
+PASS      plane X, holes go through the wall: floors found  spec         0  got          0           [S1 2019 US p.2884]
+PASS      plane Y, holes: count                             spec         0  got          0           [S1 2019 US p.2884]
+PASS      plane Y, holes go through the wall: floors found  spec         0  got          0           [S1 2019 US p.2884]
+PASS      holes on their axes, whole bar: count             spec         0  got          0           [S1 2019 US p.2884]
+GAP       mass                                              spec per meter  got          -           [S1 2019 US p.2884] printed for the bar without holes, and the page gives no density; never checked
+GAP       number of holes, counted on the page              spec         0  got          -           [S1 p.2884] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+23/23 passed, 2 declared gaps (GAP rows: shown, not counted)

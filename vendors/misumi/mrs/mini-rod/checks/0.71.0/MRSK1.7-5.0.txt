@@ -1,0 +1,20 @@
+== MRSK1.7-5.0
+PASS      one closed body                                      spec         1  got          1           [S1 2019 US p.2493]
+PASS      from X                                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.2493]
+PASS      to X                                                 spec         5  got     5.0000  +-0.005  [S1 2019 US p.2493]
+PASS      from Y                                               spec     -0.85  got    -0.8500  +-0.005  [S1 2019 US p.2493]
+PASS      to Y                                                 spec      0.85  got     0.8500  +-0.005  [S1 2019 US p.2493]
+PASS      from Z                                               spec     -0.85  got    -0.8500  +-0.005  [S1 2019 US p.2493]
+PASS      to Z                                                 spec      0.85  got     0.8500  +-0.005  [S1 2019 US p.2493]
+PASS      circular edges of the outline                        spec         2  got          2           [S1 2019 US p.2493]
+PASS      left end: x                                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.2493]
+PASS      left end: radius                                     spec      0.85  got     0.8500  +-0.005  [S1 2019 US p.2493]
+PASS      right end: x                                         spec         5  got     5.0000  +-0.005  [S1 2019 US p.2493]
+PASS      right end: radius                                    spec      0.85  got     0.8500  +-0.005  [S1 2019 US p.2493]
+PASS      L end face to end face                               spec         5  got     5.0000  +-0.005  [S1 2019 US p.2493] nominal
+PASS      D outside                                            spec       1.7  got     1.7000  +-0.005  [S1 2019 US p.2493] nominal; printed 0/-0.005
+PASS      volume from the printed letters                      spec     11.35  got    11.3490  +-0.0011349 [S1 2019 US p.2493] mm3
+GAP       deburred ends                                        spec not checked  got          -           [S1 2019 US p.2493] no size printed; drawn sharp
+GAP       material, hardness, surface treatment and roughness  spec not checked  got          -           [S1 2019 US p.2493] stated on the page, not geometry
+PASS      number of holes, counted on the page                 spec         0  got          0           [S1 p.2493] solid rod: no hole in the drawing, the end view or the Point Taper figure; the application example shows a holder, not the rod
+16/16 passed, 2 declared gaps (GAP rows: shown, not counted)

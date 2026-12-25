@@ -1,0 +1,16 @@
+ARL-075RP	ARL-075RP: the locator with a resin guide is not made: the page does not dimension its countersinks and wear plate completely (2019 US catalog p.1931)
+ARL-250RP	ARL-250RP: the locator with a resin guide is not made: the page does not dimension its countersinks and wear plate completely (2019 US catalog p.1931)
+ARL-175LP	ARL-175LP: the locator with a resin guide is not made: the page does not dimension its countersinks and wear plate completely (2019 US catalog p.1934)
+ARL-145P	ARL-145P: the locator with a resin guide is not made: the page does not dimension its countersinks and wear plate completely (2019 US catalog p.1933)
+ARL-295P	ARL-295P: the locator with a resin guide is not made: the page does not dimension its countersinks and wear plate completely (2019 US catalog p.1933)
+ARL-295	ARL-295: the page prints the straight locator with A 295.0 as ARL-298 (2019 US catalog p.1936)
+ARL-295H	ARL-295H: the page prints the straight locator with A 295.0, case hardened, as ARL-298H (2019 US catalog p.1936)
+ARL-75R	ARL-75R: specification 75R is not printed (2019 US catalog pp.1931-1936); did you mean ARL-075R?
+ARL-075	ARL-075: specification 075 is not printed (2019 US catalog pp.1931-1936); did you mean ARL-075R or ARL-075L?
+ARL-76	ARL-76: specification 76 is not printed (2019 US catalog pp.1931-1936); did you mean ARL-076R or ARL-076L?
+ARL-077R	ARL-077R: specification 077R is not printed (2019 US catalog pp.1931-1936)
+ARL-145R	ARL-145R: specification 145R is not printed (2019 US catalog pp.1931-1936)
+ARL-322	ARL-322: specification 322 is not printed (2019 US catalog pp.1931-1936)
+ARL-145LHX	`ARL-145LHX` is not a MISUMI ARL rough locator ordering code
+ARL-R075	`ARL-R075` is not a MISUMI ARL rough locator ordering code
+ARL-O75R	`ARL-O75R` is not a MISUMI ARL rough locator ordering code

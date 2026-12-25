@@ -1,0 +1,40 @@
+format = "solidcraft-generator/2"
+id = "hptss6-corner"
+name = "MISUMI HPTLS and HPTLD sheet metal plates, L shape, HFS6 series"
+license = "CC0-1.0"
+model = "hptss6-corner.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HPTLS6", "SHPTLS6", "HPTLD6-50", "HPTLD6", "HPTLN6", "SHPTLN6", "SHPTLD6-50", "SHPTLD6"] }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."HPTLS6"]
+source = "S1"
+page = "2019 US p.2754"
+status = "needs_review"
+note = "Printed outline and hole places"
+
+[rows."SHPTLS6"]
+source = "S1"
+page = "2019 US p.2754"
+status = "needs_review"
+note = "Printed outline and hole places"
+
+[rows."HPTLD6-50"]
+source = "S1"
+page = "2019 US p.2754"
+status = "needs_review"
+note = "Printed outline and hole places"
+
+[rows."HPTLD6"]
+source = "S1"
+page = "2019 US p.2754"
+status = "needs_review"
+note = "Printed outline and hole places"

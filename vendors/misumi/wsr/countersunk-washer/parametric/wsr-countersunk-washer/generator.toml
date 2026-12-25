@@ -1,0 +1,84 @@
+format = "solidcraft-generator/2"
+id = "wsr-countersunk-washer"
+name = "MISUMI countersunk metal washers"
+license = "CC0-1.0"
+model = "wsr-countersunk-washer.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["WSRB", "WSRM", "WSRS", "FWSRC", "FWSRB", "FWSRM", "FWSRA", "FWSRS"] }
+rest = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."14"]
+source = "S1"
+page = "2019 US p.2319"
+status = "needs_review"
+note = "Printed D, E and V of the fixed types; T, and every size of the configurable rows, come from the code. Sharp: E = T, no straight hole"
+
+[rows."14-sharp"]
+source = "S1"
+page = "2019 US p.2319"
+status = "needs_review"
+note = "Printed D, E and V of the fixed types; T, and every size of the configurable rows, come from the code. Sharp: E = T, no straight hole"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.2319"
+status = "needs_review"
+note = "Printed D, E and V of the fixed types; T, and every size of the configurable rows, come from the code. Sharp: E = T, no straight hole"
+
+[rows."16-sharp"]
+source = "S1"
+page = "2019 US p.2319"
+status = "needs_review"
+note = "Printed D, E and V of the fixed types; T, and every size of the configurable rows, come from the code. Sharp: E = T, no straight hole"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.2319"
+status = "needs_review"
+note = "Printed D, E and V of the fixed types; T, and every size of the configurable rows, come from the code. Sharp: E = T, no straight hole"
+
+[rows."20-sharp"]
+source = "S1"
+page = "2019 US p.2319"
+status = "needs_review"
+note = "Printed D, E and V of the fixed types; T, and every size of the configurable rows, come from the code. Sharp: E = T, no straight hole"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.2319"
+status = "needs_review"
+note = "Printed D, E and V of the fixed types; T, and every size of the configurable rows, come from the code. Sharp: E = T, no straight hole"
+
+[rows."25-sharp"]
+source = "S1"
+page = "2019 US p.2319"
+status = "needs_review"
+note = "Printed D, E and V of the fixed types; T, and every size of the configurable rows, come from the code. Sharp: E = T, no straight hole"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.2319"
+status = "needs_review"
+note = "Printed D, E and V of the fixed types; T, and every size of the configurable rows, come from the code. Sharp: E = T, no straight hole"
+
+[rows."30-sharp"]
+source = "S1"
+page = "2019 US p.2319"
+status = "needs_review"
+note = "Printed D, E and V of the fixed types; T, and every size of the configurable rows, come from the code. Sharp: E = T, no straight hole"
+
+[rows."configurable"]
+source = "S1"
+page = "2019 US p.2319"
+status = "needs_review"
+note = "Printed D, E and V of the fixed types; T, and every size of the configurable rows, come from the code. Sharp: E = T, no straight hole"
+
+[rows."configurable-sharp"]
+source = "S1"
+page = "2019 US p.2319"
+status = "needs_review"
+note = "Printed D, E and V of the fixed types; T, and every size of the configurable rows, come from the code. Sharp: E = T, no straight hole"

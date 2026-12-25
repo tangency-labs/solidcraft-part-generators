@@ -1,0 +1,9 @@
+key,form,grade,l_min,alterations,material,surface,source,page,status
+SNCC,all,standard,10,LCB|LCC|LCD|LCE,1045 carbon steel or equivalent,none printed,S1,2328-2329,published
+SNCB,all,standard,10,LCB|LCC|LCD|LCE,1045 carbon steel or equivalent,black oxide,S1,2328-2329,published
+SNCM,all,standard,10,LCB|LCC|LCD|LCE,1045 carbon steel or equivalent,electroless nickel plating,S1,2328-2329,published
+SNCS,all,standard,10,LCB|LCC|LCD|LCE,304 stainless steel,none printed,S1,2328-2329,published
+SNMC,all,precision,10,LSB|LSC|LSD|LSE,1045 carbon steel or equivalent,none printed,S1,2328-2329,published
+SNMB,all,precision,10,LSB|LSC|LSD|LSE,1045 carbon steel or equivalent,black oxide,S1,2328-2329,published
+SNMM,all,precision,10,LSB|LSC|LSD|LSE,1045 carbon steel or equivalent,electroless nickel plating,S1,2328-2329,published
+SNMS,all,precision,10,LSB|LSC|LSD|LSE,304 stainless steel,none printed,S1,2328-2329,published

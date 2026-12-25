@@ -1,0 +1,9 @@
+key,plate_t,side_a,foot_b,hole_at,hole_d,hole_side,hole_pitch,slot_w,slot_long,slot_less,tap_d,source,page,status
+HCBV5,2.3,30,18,10,5.5,7.5,15,,,,5,S1,2899,labelled
+HCBV6,3.2,40,25,10,,,,6.6,5,20,5,S1,2899,labelled
+HCBV8,3.2,50,35,15,,,,6.6,5,20,5,S1,2899,labelled
+HCBV8-45,3.2,50,35,17.5,,,,6.6,5,20,5,S1,2899,labelled
+SHCBV5,2,30,18,10,5.5,7.5,15,,,,5,S1,2899,labelled
+SHCBV6,3,40,25,10,,,,6.6,5,20,5,S1,2899,labelled
+SHCBV8,3,50,35,15,,,,6.6,5,20,5,S1,2899,labelled
+SHCBV8-45,3,50,35,17.5,,,,6.6,5,20,5,S1,2899,labelled

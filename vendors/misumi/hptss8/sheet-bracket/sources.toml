@@ -1,0 +1,86 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another series or another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "ac28edd7acbd336dad70bafd3a23f60c519d2de2d1785545654afc8531b343dd"
+catalogue = "MISUMI FA catalog 2019 US: Sheet Metal Plates, HFS8 Series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2794.pdf"
+pages = "2794 (left page of the PDF) and 2795 (right page); no red-corrected file (_002) is published"
+
+[[source]]
+id = "S2"
+sha256 = "cb7a2a2cf255649e60535963e05ad9e1ed94122ce1b1a2d15eff7cb070c24884"
+catalogue = "MISUMI FA catalog 2019 US: Sheet Metal Plates / Brackets, HFS8-45 Series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2828.pdf"
+pages = "2828 (left page of the PDF) and 2829 (right page); no red-corrected file (_002) is published"
+
+[[dimension]]
+id = 1
+item = "HPTSS8, HPTSSL8, HPTSS8-45 and HPTSSL8-45: length, width, corner radius, holes and hole pitch"
+value = "75/155/80/170, 35/40, R2, 2 or 4 of dia 9, 40/45"
+source = ["S1", "S2"]
+source_text = "drawing label"
+page = "2794 and 2828 upper drawings"
+status = "labelled"
+note = "data/strip.csv. A center line is drawn across the middle, so the holes are symmetric along the strip."
+
+[[dimension]]
+id = 2
+item = "HPTLS8, HPTLD8, HPTLD8-45 and HPTLD8-50: leg, leg width, chamfer, holes and hole positions"
+value = "85/160/180/200, 28/78/88/98, C5, 4 or 8 of dia 9, 14/19/21.5/24, 10/19/21.5/24, 28/40/45/50"
+source = ["S1", "S2"]
+source_text = "drawing label"
+page = "2794 middle and 2828 lower drawings"
+status = "labelled"
+note = "data/corner.csv. The hole positions are printed from the free end of each leg and from its outer edge. p.2828 prints HPTLS8 again with the same sizes; its chamfer label reads 5-5 there and 5-C5 on p.2794."
+
+[[dimension]]
+id = 3
+item = "HPTCUL8: straight edges, end widths, chamfer, holes and hole positions"
+value = "150, 36, C3, 4 of dia 9, 18, 37.5, 76.5, 45 degrees"
+source = ["S1"]
+source_text = "drawing label"
+page = "2794 lower left drawing"
+status = "labelled"
+note = "data/gusset.csv. The 45 degrees follow from 150 and 36 on both edges. p.2829 prints the plate again with the same sizes."
+
+[[dimension]]
+id = 4
+item = "HPTBD8 and HPTBDW8: legs, width, corner radius, round holes and slots"
+value = "40/80, 75, R2, dia 9, 25, slot 9 wide, 19.5/20, 6/9, 31, 40"
+source = ["S1"]
+source_text = "drawing label"
+page = "2795 lower drawings"
+status = "labelled"
+note = "data/angle.csv. Slot positions run from the outside face of the other leg to the arc centers."
+
+[[dimension]]
+id = 5
+item = "Plate thickness T, mass, material, surface treatment, applicable screws and nuts, and the set"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table"
+page = "2794, 2795 and 2828 tables"
+status = "published"
+note = "T is the plate_t column of each size table: 3.2, 4.5 or 6 for steel, 3 for stainless steel. The rest is in data/types.csv."
+
+[[dimension]]
+id = 6
+item = "Bend radii of HPTBD8 and HPTBDW8, outside and inside"
+value = "2.4, 1.2"
+source = ["S1"]
+source_text = "measured from the drawing"
+page = "2795 lower drawings, side views"
+status = "measured"
+note = "data/scaled.csv. Arc sizes of the two side views in PDF points, divided by the scale of the printed lengths of the same figure in that direction; the smallest results are 2.47 and 1.22 mm, rounded down to 0.1 mm. Not a printed dimension."
+
+[[dimension]]
+id = 7
+item = "Part numbers that are printed but not made, and stainless steel part numbers that are not listed"
+value = ""
+source = ["S1", "S2"]
+source_text = "printed table and drawing"
+page = "2794, 2795, 2828 and 2829"
+status = "published"
+note = "data/refused.csv, each with the missing size. The drawing of HPTSD8-50 also prints 4 for the thickness where the table prints T 3.2."

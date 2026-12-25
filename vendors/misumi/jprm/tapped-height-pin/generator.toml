@@ -1,0 +1,58 @@
+id = "misumi.jprm.tapped-height-pin"
+name = "MISUMI tapped height adjusting pins, hex, round and with wrench flats (JPRM, JPHUF, JPHUW)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "JPHUW16-30.00-W13"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Height adjusting pin", "Tapped height pin", "Hex standoff pin", "JPRM", "JPHUF", "JPHUW"]
+keywords = ["height adjusting pin", "height pin", "tapped pin", "rest button", "hex standoff", "wrench flats", "fixture"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "hex"
+generator  = "jprm-hex"
+pattern    = '^(?P<type>[BH]?JPRM)(?P<rest>[0-9]{1,2}-[0-9]{2}(?:\.[0-9]{1,2})?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["JPRM8-20.00", "HJPRM19-50.00"]
+negative_examples = ["JPRM8", "JPHUF6-20.00"]
+
+[[declares.matches]]
+id         = "round"
+generator  = "jprm-round"
+pattern    = '^(?P<type>[BH]?JPHUF)(?P<rest>[0-9]{1,2}-[0-9]{2}(?:\.[0-9]{1,2})?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["JPHUF6-20.00"]
+negative_examples = ["JPHU3-10.00", "JPHUW10-17.00-W8"]
+
+[[declares.matches]]
+id         = "flats"
+generator  = "jprm-round"
+pattern    = '^(?P<type>[BH]?JPHUW)(?P<rest>[0-9]{1,2}-[0-9]{2}(?:\.[0-9]{1,2})?-W[0-9]{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["BJPHUW10-17.00-W8"]
+negative_examples = ["BJPHUW10-17.00", "JPHUF10-17.00"]
+
+[inputs]
+part_type = { choices = ["JPRM", "BJPRM", "HJPRM", "JPHUF", "BJPHUF", "HJPHUF", "JPHUW", "BJPHUW", "HJPHUW"] }
+
+[guarantee]
+not_guaranteed = [
+  "The bore under the thread is a chosen usual tap drill with a flat end at the printed thread depth; the page prints only the thread and its depth.",
+  "The outer edges of the round body are printed as C0.5 or less; the largest value, 0.5 mm, is drawn. When W is D - 1 they are drawn at 0.4 mm, a chosen value inside the printed limit, because 0.5 mm would make the end circle touch the flats.",
+  "Drawn on the page without a size and left out: the rounded corners at both ends of the hex.",
+  "All sizes are drawn at their nominal values; L is printed +0.01/0, D and W +-0.1.",
+  "Material, surface treatment, hardness, surface roughness and mass are stated as printed or left out and are never checked. The page prints no weight."
+]

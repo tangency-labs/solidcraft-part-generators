@@ -1,0 +1,49 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "0b0832b98552d203d9c3a43193a4729815739d8d"
+sources_hash = "sha256:cbf7e92de4fc286110bfc21b3f326684a49e9a524651ac8f2b522a0895e023be"
+method = "Rendered p.2318 large and wrote down every type, size, drawing letter with the feature its extension lines end at, and the holes before opening the generator. Then a script outside the repository compared every cell of data/, the reader tables, the recipe rows and the valid and refused codes of codes.txt with rules written from that transcription. Each letter was traced as text through the code reader, the recipe and the checker. The catalog PDF has the sha256 in sources.toml. Material and surface treatment were compared as text only. That SolidCraft has no thread M2.6 is taken from the generator. Not checked: nothing was built or run, neither the design nor its check nor the code reader nor the ordering-code parser; whether SolidCraft builds the recipe, and that no edition _002 of the page exists."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2318: all 12 types with material and surface treatment agree; only the FWTA group has a type without treatment and the two aluminum types."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2318: all 13 sizes with their pitch agree. M 2.6 with pitch 0.45 is printed in the table of pitches, and again in the list of M for the fully configurable types."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2318 Fixed T-Dimension: all eight D with every M and every T compared cell by cell; no M 2.6 here."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2318 Configurable T-Dimension: all seven D with every M; T 3.0 to 20.0 for D 6, 8 and 10 and 3.5 to 20.0 for D 12 to 30, by 0.5; T <= M x 8, and M x 5 for M 2. No M 2.6 here."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2318 Configurable Dimensions: D 6 to 20.0 by 0.5 and 21 to 100 by 1; the least and the largest T of all 13 M, 2.6 included (3 to 13), compared one by one; (D-M)/2 >= 2. D ends at the outside, T at the two faces, M at the hole, which the side view draws tapped from face to face."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2318: WSC is drawn in the end view only: the distance between two parallel flats at equal distance from the axis of the hole. It belongs to no end of the part. The page prints no axial length; the round outline beyond the flats is dashed, so the flats run over the whole thickness, as the recipe cuts them. That reading is not named under not_guaranteed. 1 mm steps, WSC >= M+4, not for D 6 to 8 nor for the types with a selectable or configurable T; that WSC must be below D is an addition and is named."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "2318: no tap drill is printed. The 13 drills are marked approximate, are named under not_guaranteed and are not scaled from any figure."
+
+[[holes]]
+codes = '.+'
+holes = 1
+source = "S1"
+page = "2318"
+note = "one tapped hole M from face to face in every type; the WSC figure shows the same single hole. M2.6 has the hole at its tap drill, without a thread feature"

@@ -1,0 +1,7 @@
+key,D,L_min,L_max,W_min,W_max,M,l,source,page,status
+6,6,12.00,30.00,,,M3,5,S1,1640,published
+8,8,16.00,30.00,,,M5,8,S1,1640,published
+10,10,16.00,50.00,8,9,M5,8,S1,1640,published
+12,12,16.00,50.00,8,11,M5,8,S1,1640,published
+16,16,22.00,50.00,11,15,M8,12,S1,1640,published
+20,20,22.00,50.00,11,19,M8,12,S1,1640,published

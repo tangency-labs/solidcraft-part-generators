@@ -1,0 +1,21 @@
+== WBAB50-V3-Q14-T2
+PASS      one closed body                                      spec         1  got          1           [S1 2019 US p.2319]
+PASS      lower face at z = 0                                  spec         0  got     0.0000  +-0.002  [S1 2019 US p.2319]
+PASS      T, the upper face                                    spec         2  got     2.0000  +-0.002  [S1 2019 US p.2319] nominal; printed +-0.1
+PASS      D/2 toward -X                                        spec       -25  got   -25.0000  +-0.002  [S1 2019 US p.2319] nominal; printed 0 / -0.2
+PASS      D/2 toward +X                                        spec        25  got    25.0000  +-0.002  [S1 2019 US p.2319] nominal; printed 0 / -0.2
+PASS      D/2 toward -Y                                        spec       -25  got   -25.0000  +-0.002  [S1 2019 US p.2319] nominal; printed 0 / -0.2
+PASS      D/2 toward +Y                                        spec        25  got    25.0000  +-0.002  [S1 2019 US p.2319] nominal; printed 0 / -0.2
+PASS      edges of D at z                                      spec 0.000, 2.000  got 0.000, 2.000           [S1 2019 US p.2319]
+PASS      edges of the center hole V at z                      spec 0.000, 2.000  got 0.000, 2.000           [S1 2019 US p.2319] through
+PASS      other round edges about the axis                     spec         0  got          0           [S1 2019 US p.2319]
+PASS      screw hole 1 at x 4.950, y 4.950: edges of d at z    spec 0.000, 2.000  got 0.000, 2.000           [S1 2019 US p.2319] through, on the pitch circle Q
+PASS      screw hole 2 at x -4.950, y 4.950: edges of d at z   spec 0.000, 2.000  got 0.000, 2.000           [S1 2019 US p.2319] through, on the pitch circle Q
+PASS      screw hole 3 at x -4.950, y -4.950: edges of d at z  spec 0.000, 2.000  got 0.000, 2.000           [S1 2019 US p.2319] through, on the pitch circle Q
+PASS      screw hole 4 at x 4.950, y -4.950: edges of d at z   spec 0.000, 2.000  got 0.000, 2.000           [S1 2019 US p.2319] through, on the pitch circle Q
+PASS      cylinder faces (x, y: radius)                        spec -4.95, -4.95: 2.75; -4.95, 4.95: 2.75; 0.00, 0.00: 1.50; 0.00, 0.00: 25.00; 4.95, -4.95: 2.75; 4.95, 4.95: 2.75  got -4.95, -4.95: 2.75; -4.95, 4.95: 2.75; 0.00, 0.00: 1.50; 0.00, 0.00: 25.00; 4.95, -4.95: 2.75; 4.95, 4.95: 2.75           [S1 2019 US p.2319]
+PASS      threads                                              spec         0  got          0           [S1 2019 US p.2319]
+GAP       chamfers of the outside edges                        spec C0.2 to 0.5, a range  got          -           [S1 2019 US p.2319] never checked
+GAP       material and surface treatment                       spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.2319] never checked
+GAP       number of holes, counted on the page                 spec         5  got          -           [S1 p.2319] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+16/16 passed, 3 declared gaps (GAP rows: shown, not counted)

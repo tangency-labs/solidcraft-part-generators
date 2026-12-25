@@ -1,0 +1,133 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "24ca6df6c5dcfe546fef8a53f44499402705c1d7"
+sources_hash = "sha256:2f6d1e247b0be757cb97f509a5ff14c18c5fcd87a4f4af5927066198a194ec88"
+method = "Read the cited page rendered large before opening the generator, wrote down the feature each printed size ends at, then compared. Every data cell of the size tables was compared by script with values typed from the rendered page. Drawn-only sizes were recomputed from the vector coordinates of the PDF. The recipe was followed by hand from the data to each face, with left and right, front and back in words. The pages have no newer edition (_001 and _002 answer 404). Not checked: the built part (nothing was built, no tool of the repository was run except the hash), the wording and the refusals of the code readers in SolidCraft, the facing pages, other editions of the catalog in other regions. Read again on 2026-12-25 after a correction: row 10 on pages 2786 and 2825, with the holes of HBLSD8-P computed again from the line art, and the screw and nut sets on page 2786."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2786: legs 40 and 40 over the outside, width 30 or 70, foot 6 thick, foot hole 30 from the back of the upright, upright hole 20 over the underside, holes 15 from the end and 40 apart. The recipe puts each on that feature, the same in both legs."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2824: 51 is the foot and 40 the upright, both over the outside; 10 runs from the tip of the foot to its hole, so 41 from the back; 22.5 over the underside; 14 is printed for both legs; 10 from the end, 45 apart."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2786: the 6 is printed at the foot only. Recomputed from the vectors: 5.84 against the 40 and 6.15 against the 30 on HBLSS8, 6.00 on HBLSD8; smallest, rounded down, 5.8 and 6. Named under not_guaranteed."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2748 and 2787: the wide bore of the horizontal axis opens in the end nearer to the vertical axis, the wide bore of the vertical axis in the top; 20 or 25 runs from the closed end, 15 or 20 from the underside, the walls 5 or 6 are left under each wide bore. The recipe has the same sides."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2749: Z1 (M8, 9/14/9 deep) are the four inner holes, open in the front; Z2 (M6, 6.5/11/6.5 deep) the four outer ones, open in the back. 10 from the end, then 10 + 15 to the inner row; rows 15 from the side, G apart. C1 on the four upright corners."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2788: 140 x 80 x 16, outer row 15 and inner row 50 from the end, rows 20 from the side, 9/14/9 deep at Z1, open in the front."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "2788, section Y-Y: Z2 is really not dimensioned and opens in the back. In PDF points 6.53, 10.09 and 5.64, the same as Z1; smallest results 9, 14 and 9. Named under not_guaranteed."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "2749 and 2788: DC through hole at A/2 and B/2, 10 to 20 in 1 mm steps. DC14.3 and more reaches the front counterbores of HBLPL6-5050, DC19.3 and more their through holes, as not_guaranteed says."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "All masses, screws, nuts, quantities and set codes agree; SEC is printed on 2786 only, for all three brackets. The properties name the screws and nuts of the table (CBM8-15 and HNTT8-8), while 2786 prints SCB8-15 and HNTTSN8-8 for SST, and 2824 prints HCBST8-24 instead of CBM8-25 for SET. not_guaranteed now says that a set code can come with others, with SST as the example."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "HBLSD8-P, 2786: 25, 35, 10 and 70 are printed over the upright, 40, 20 and 6 at the foot. The two foot holes have no number along the width. They are drawn mirrored to those of the upright, 9.8 and 44.8 from the end that the upright's 25 starts at, which is not a printed size. The reason now names only the missing places, in data/refused.csv, the design's table, codes.txt, generator.toml, README.md and sources.toml alike; nothing says any more that the drawing is not to scale. HBLPL8-9090, 2825: 15 + 15 + 20 + 45 + 20 + 15 + 15 is 145 against the printed 140, and 20 + 45 + 20 is 85 against 90."
+
+[[holes]]
+codes = 'HBLS(S|SB)8(-(SET|SST|SEU|SSU|SEP|SSP|SEC))?'
+holes = 2
+source = "S2"
+page = "2786"
+note = "2-dia 9: one through hole in each leg"
+
+[[holes]]
+codes = 'HBLSD8(-(SET|SST|SEU|SSU|SEP|SSP|SEC))?'
+holes = 4
+source = "S2"
+page = "2786"
+note = "4-dia 9: two through holes in each leg"
+
+[[holes]]
+codes = 'HBLSS8-45(-(SET|SST|SEU|SSU|SEP|SSP))?'
+holes = 2
+source = "S4"
+page = "2824"
+note = "2-dia 9: one through hole in each leg"
+
+[[holes]]
+codes = 'HBLSD8-45(-(SET|SST|SEU|SSU|SEP|SSP))?'
+holes = 4
+source = "S4"
+page = "2824"
+note = "4-dia 9: two through holes in each leg"
+
+[[holes]]
+codes = 'HBLBL6(-(SET|SST|SEU|SSU|SEP|SSP))?'
+holes = 2
+source = "S1"
+page = "2748"
+note = "two crossing counterbored screw holes; each access opening belongs to the hole in the opposite wall"
+
+[[holes]]
+codes = 'HBLBL8(-(SET|SST|SEU|SSU|SEP|SSP))?'
+holes = 2
+source = "S2"
+page = "2787"
+note = "two crossing counterbored screw holes; each access opening belongs to the hole in the opposite wall"
+
+[[holes]]
+codes = 'HBLPL6-(5050|6060)'
+holes = 8
+source = "S1"
+page = "2749"
+note = "4-Z1 counterbored in the front and 4-Z2 counterbored in the back, all through"
+
+[[holes]]
+codes = 'HBLPL6-5050-DC20'
+uncounted = "nine holes on the page; the 20 mm center hole cuts into four of the others, and SolidCraft's hole list then leaves it out. The rows that measure it: 'DC center hole, diameter' and 'no other round face'; every other hole has its own rows"
+source = "S1"
+page = "2749"
+
+[[holes]]
+codes = 'HBLPL6-(5050-DC1\d|6060-DC\d+)'
+holes = 9
+source = "S1"
+page = "2749"
+note = "eight counterbored holes and the added DC through hole"
+
+[[holes]]
+codes = 'HBLPL8-8080'
+holes = 8
+source = "S3"
+page = "2788"
+note = "4-Z1 counterbored in the front and 4-Z2 counterbored in the back, all through"
+
+[[holes]]
+codes = 'HBLPL8-8080-DC\d+'
+holes = 9
+source = "S3"
+page = "2788"
+note = "eight counterbored holes and the added DC through hole"

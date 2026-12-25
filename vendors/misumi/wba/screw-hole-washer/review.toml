@@ -1,0 +1,46 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "0b0832b98552d203d9c3a43193a4729815739d8d"
+sources_hash = "sha256:ba6f9a07d4e095d6cdf5f23c940cdca1a14c7ad478511d8b1c1fd8b7476cb422"
+method = "Rendered p.2319 (right half of the PDF of p.2318) large and wrote down every type, size, drawing letter with the feature its extension lines end at, and the holes before opening the generator. Then a script outside the repository compared every cell of data/, the reader tables, the recipe rows and the valid and refused codes of codes.txt with rules written from that transcription. Each letter was traced as text through the code reader, the recipe and the checker. The catalog PDF has the sha256 in sources.toml. Material and surface treatment were compared as text only. Not checked: nothing was built or run, neither the design nor its check nor the code reader nor the ordering-code parser; whether SolidCraft builds the recipe, and that no edition _002 of the page exists."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2319: all five types with material and surface treatment agree; T >= 2 for WBAA is the second note under the table of sizes."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2319: all seven D with both ends of V and Q, d and the screw compared cell by cell; V and Q by 0.5, T 1 to 10 by 1; Q >= V+d+4. The second column headed D (3.5, 4.5, 5.5) is the d of the figure's 4-d. D ends at the outside, V at the center hole, Q at the arc through the centers of the screw holes, T at the two faces."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2319: 4-d on the front view, and four circles are drawn; the side view draws them through."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2319: the four holes stand on the pitch circle Q, one in each quarter, midway between the two center lines. In the enlarged figure their horizontal and vertical distances from the center are equal within 5 percent, so 45 degrees. No angle is printed; marked as measured and named under not_guaranteed."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2319 Blind Hole: V opens on the right face of the side view; FC is the depth from that face to the floor, and the closed face is the left one. FC by 1 mm, FC >= 2, T-FC >= 2, V >= 10; the screw holes stay through. The recipe opens the blind hole on the upper face of the lying part, which is the same part turned; README.md says so, not_guaranteed does not. R0.5 is drawn where wall and floor meet, is not in the model and is named."
+
+[[holes]]
+codes = 'WBA[CBMAS][0-9]+-V[0-9.]+-Q[0-9.]+-T[0-9]+'
+holes = 5
+source = "S1"
+page = "2319"
+note = "the center hole V and four screw holes d, all through"
+
+[[holes]]
+codes = 'WBA[CBMAS][0-9]+-V[0-9.]+-Q[0-9.]+-T[0-9]+-FC[0-9]+'
+holes = 5
+source = "S1"
+page = "2319"
+note = "four screw holes d through, and the center hole V, blind with FC"

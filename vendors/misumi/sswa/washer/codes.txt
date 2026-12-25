@@ -1,0 +1,80 @@
+# Every D with every t.
+SSWA5-1.0
+SSWA5-2.0
+SSWA5-3.0
+SSWA5-4.0
+SSWA5-5.0
+SSWA7-1.0
+SSWA7-2.0
+SSWA7-3.0
+SSWA7-4.0
+SSWA7-5.0
+SSWA9-1.0
+SSWA9-2.0
+SSWA9-3.0
+SSWA9-4.0
+SSWA9-5.0
+SSWA11.5-1.0
+SSWA11.5-2.0
+SSWA11.5-3.0
+SSWA11.5-4.0
+SSWA11.5-5.0
+SSWA13-1.0
+SSWA13-2.0
+SSWA13-3.0
+SSWA13-4.0
+SSWA13-5.0
+SSWA15-1.0
+SSWA15-2.0
+SSWA15-3.0
+SSWA15-4.0
+SSWA15-5.0
+SSWA17-1.0
+SSWA17-2.0
+SSWA17-3.0
+SSWA17-4.0
+SSWA17-5.0
+SSWA19-1.0
+SSWA19-2.0
+SSWA19-3.0
+SSWA19-4.0
+SSWA19-5.0
+SSWA21-1.0
+SSWA21-2.0
+SSWA21-3.0
+SSWA21-4.0
+SSWA21-5.0
+SSWA24-1.0
+SSWA24-2.0
+SSWA24-3.0
+SSWA24-4.0
+SSWA24-5.0
+SSWA26-1.0
+SSWA26-2.0
+SSWA26-3.0
+SSWA26-4.0
+SSWA26-5.0
+SSWA29-1.0
+SSWA29-2.0
+SSWA29-3.0
+SSWA29-4.0
+SSWA29-5.0
+SSWA34-1.0
+SSWA34-2.0
+SSWA34-3.0
+SSWA34-4.0
+SSWA34-5.0
+SSWA39-1.0
+SSWA39-2.0
+SSWA39-3.0
+SSWA39-4.0
+SSWA39-5.0
+# Refused, with the reason both readers give.
+!SSWA16-2.0  # SSWA16-2.0: D 16 mm is not offered for SSWA (2019 US catalog p.2547); offered: 5, 7, 9, 11.5, 13, 15, 17, 19, 21, 24, 26, 29, 34, 39
+!SSWA11-1.0  # SSWA11-1.0: D 11 mm is not offered for SSWA (2019 US catalog p.2547); offered: 5, 7, 9, 11.5, 13, 15, 17, 19, 21, 24, 26, 29, 34, 39
+!SSWA15-6.0  # SSWA15-6.0: t 6.0 mm is not offered for SSWA (2019 US catalog p.2547); offered: 1.0, 2.0, 3.0, 4.0, 5.0
+!SSWA15-1.5  # SSWA15-1.5: t 1.5 mm is not offered for SSWA (2019 US catalog p.2547); offered: 1.0, 2.0, 3.0, 4.0, 5.0
+!SSWA15  # `SSWA15` is not a MISUMI coil spring washer SSWA ordering code; write SSWA<D>-<t>, such as SSWA15-2.0
+!SSWA15-9-2.0  # `SSWA15-9-2.0` is not a MISUMI coil spring washer SSWA ordering code; write SSWA<D>-<t>, such as SSWA15-2.0
+!SSWA15-2.00  # `SSWA15-2.00` is not a MISUMI coil spring washer SSWA ordering code; write SSWA<D>-<t>, such as SSWA15-2.0
+!SSWA15-10  # `SSWA15-10` is not a MISUMI coil spring washer SSWA ordering code; write SSWA<D>-<t>, such as SSWA15-2.0

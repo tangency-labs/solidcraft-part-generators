@@ -1,0 +1,57 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "47db345842250d6eca3ae5adcba414b75ae3d976"
+sources_hash = "sha256:345e9c4d138a8539b41cbb91a74783e303be4e643952d98cd56b2446c602fd8e"
+method = "The page was rendered large and the feature each letter ends at was written down before the generator was opened. Every value in data/ was compared by script with a transcription typed from the page images (typed after data/ had been seen, so not blind), and the recipe's configuration rows with those values; the code reader and the profile were followed by reading. Not checked: no build, no code run through the readers, no check, lint or test run, no measured part. No person review. After that reading only the page title in sources.toml changed, and it was read again on the page, which prints Plate Centering Pins."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1634: all three rows agree: D, P, B and C by size class, L 5.0 to 20.0 for all. The class is picked by P, whose ranges do not overlap; D is then held to the same printed row."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1634: the three notes under the size table read D<=P-1, L<=Dx5, B<=Px5. The reader takes the smaller of the note and the printed range."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1634: shank left, head right. L runs from the shank end to the underside of the head, B from there to the outer face, D is the shank, P the head. The two C leaders end at the shank end and at the outer edge of the head; the edge at the underside is sharp. The profile puts each number there."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1634: five D ranges to M3, M4, M5, M6 and M8, coarse, D 6.0 or more. Mx3 runs from the outer face of the head to the end of the full thread, so the tap opens to the head end, as drawn in the design. For L+B<=Mx5 the page says the pilot hole may go through: pins longer than Mx3 are drawn blind, and not_guaranteed says so. That is a permitted reading; just above Mx3 the drawn web is as thin as 0.1 mm."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1634: no drill is printed. Appearance only and named in not_guaranteed."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1634: CMPA nickel plated, BCMPA black oxide, both 1045; SCMPA 304 without a treatment."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1634: CMPA-D5.0-P7.0-L9.0-B1.5 and CMPA-D6.0-P7.0-L9.0-B1.5-NTP are both printed and both accepted."
+
+[[holes]]
+codes = '[BS]?CMPA-.+(?<!-NTP)'
+holes = 2
+not_modeled = 2
+source = "S1"
+page = "1634"
+note = "a conical center hole in the shank end and one in the outer face of the head, drawn without a size; the page says they may disappear depending on B; not modeled: both center holes"
+
+[[holes]]
+codes = '[BS]?CMPA-.+-NTP'
+holes = 1
+source = "S1"
+page = "1634"
+note = "the tapped hole in the head; the NTP figure draws no center hole in the shank end. A pin not longer than Mx3 is tapped through and still has one hole"

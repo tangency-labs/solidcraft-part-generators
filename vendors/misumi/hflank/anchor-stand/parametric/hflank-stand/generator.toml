@@ -1,0 +1,64 @@
+format = "solidcraft-generator/2"
+id = "hflank-stand"
+name = "MISUMI L-shaped anchor stands for aluminum extrusions"
+license = "CC0-1.0"
+model = "hflank-stand.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HFLANK6-3030", "HFLANK6-3060", "HFLANK8-4040", "HFLANK8-4080", "HFLANB6-3030", "HFLANB6-3060", "HFLANB8-4040", "HFLANB8-4080", "HFLANK6", "HFLANK8", "HFLANB6", "HFLANB8"] }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."HFLANK6-3030"]
+source = "S1"
+page = "2019 US p.2933"
+status = "needs_review"
+note = "Printed outline, hole and slots"
+
+[rows."HFLANK6-3060"]
+source = "S1"
+page = "2019 US p.2933"
+status = "needs_review"
+note = "Printed outline, hole and slots"
+
+[rows."HFLANK8-4040"]
+source = "S1"
+page = "2019 US p.2933"
+status = "needs_review"
+note = "Printed outline, hole and slots"
+
+[rows."HFLANK8-4080"]
+source = "S1"
+page = "2019 US p.2933"
+status = "needs_review"
+note = "Printed outline, hole and slots"
+
+[rows."HFLANB6-3030"]
+source = "S1"
+page = "2019 US p.2933"
+status = "needs_review"
+note = "Printed outline, hole and slots"
+
+[rows."HFLANB6-3060"]
+source = "S1"
+page = "2019 US p.2933"
+status = "needs_review"
+note = "Printed outline, hole and slots"
+
+[rows."HFLANB8-4040"]
+source = "S1"
+page = "2019 US p.2933"
+status = "needs_review"
+note = "Printed outline, hole and slots"
+
+[rows."HFLANB8-4080"]
+source = "S1"
+page = "2019 US p.2933"
+status = "needs_review"
+note = "Printed outline, hole and slots"

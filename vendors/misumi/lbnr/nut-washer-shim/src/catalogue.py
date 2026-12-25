@@ -2,7 +2,7 @@
 catalog dimensions.
 
 Sources (every number is in data/*.csv, each row citing sources.toml):
-  - S1: MISUMI FA catalog 2019 US, p.2429, "Nuts" (the PDF 2019_US_2428.pdf holds pp.2428 and 2429)
+  - S1: MISUMI FA catalog 2019 US, p.2429, "Nuts" (the PDF 2019_US_2428_001.pdf holds pp.2428 and 2429)
   - S2: MISUMI FA catalog 2019 US, p.2434, "Flat Washers"
   - S3: MISUMI FA catalog 2019 US, p.2346, "Shim Rings - Standard (Sold Individually)"
 Printed here: for nuts the thread size M, the width across flats B and the height (T for JIS class 1, T1 for JIS class 3); for

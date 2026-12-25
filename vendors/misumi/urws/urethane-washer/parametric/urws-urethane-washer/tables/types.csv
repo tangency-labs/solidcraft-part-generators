@@ -1,0 +1,30 @@
+key,kind,grade,material,hardness,color,d_max,t_min,t_max,page,sizes,form,example
+URWS,selectable,standard,general urethane (ether polyurethane),Shore A95,natural,,,,2570,6|8|10|12|15|20|25|30|35|40|50|60,URWS<D>-<V>-<T>,URWS20-10-5
+URWH,selectable,standard,general urethane (ether polyurethane),Shore A90,natural,,,,2570,6|8|10|12|15|20|25|30|35|40|50|60,URWH<D>-<V>-<T>,URWH20-10-5
+URWM,selectable,standard,general urethane (ester polyurethane),Shore A70,natural,,,,2570,6|8|10|12|15|20|25|30|35|40|50|60,URWM<D>-<V>-<T>,URWM20-10-5
+URWL,selectable,standard,general urethane (ester polyurethane),Shore A50,natural,,,,2570,6|8|10|12|15|20|25|30|35|40|50|60,URWL<D>-<V>-<T>,URWL20-10-5
+UAWS,selectable,precision,general urethane (ether polyurethane),Shore A95,natural,,,,2570,6|8|10|12|15|20|25|30|35|40|50|60,UAWS<D>-<V>-<T>,UAWS20-10-5
+UAWH,selectable,precision,general urethane (ether polyurethane),Shore A90,natural,,,,2570,6|8|10|12|15|20|25|30|35|40|50|60,UAWH<D>-<V>-<T>,UAWH20-10-5
+UAWM,selectable,precision,general urethane (ester polyurethane),Shore A70,natural,,,,2570,6|8|10|12|15|20|25|30|35|40|50|60,UAWM<D>-<V>-<T>,UAWM20-10-5
+URHWH,selectable,standard,heat-resistant urethane,Shore A90,brown,,,,2571,6|8|10|12|15|20|25|30|35|40|50|60,URHWH<D>-<V>-<T>,URHWH20-10-5
+UREWH,selectable,standard,abrasion-resistant urethane,hardness printed both as Shore A70 and A90,dark brown,,,,2571,6|8|10|12|15|20|25|30|35|40|50|60,UREWH<D>-<V>-<T>,UREWH20-10-5
+UREWM,selectable,standard,abrasion-resistant urethane,hardness printed both as Shore A70 and A90,dark brown,,,,2571,6|8|10|12|15|20|25|30|35|40|50|60,UREWM<D>-<V>-<T>,UREWM20-10-5
+URFS,configurable,standard,general urethane (ester polyurethane),Shore A95,natural,100,1,10,2570,,URFS-D<D>-V<V>-T<T>,URFS-D35-V18-T8.0
+URFH,configurable,standard,general urethane (ester polyurethane),Shore A90,natural,100,1,10,2570,,URFH-D<D>-V<V>-T<T>,URFH-D35-V18-T8.0
+URFM,configurable,standard,general urethane (ether polyurethane),Shore A70,natural,100,1,10,2570,,URFM-D<D>-V<V>-T<T>,URFM-D35-V18-T8.0
+URFL,configurable,standard,general urethane (ether polyurethane),Shore A50,natural,100,1,10,2570,,URFL-D<D>-V<V>-T<T>,URFL-D35-V18-T8.0
+URFY,configurable,standard,general urethane (ether polyurethane),Shore A30,natural,100,1,10,2570,,URFY-D<D>-V<V>-T<T>,URFY-D35-V18-T8.0
+URFHE,configurable,standard,antistatic polyurethane,Shore A90,gray,100,1,10,2570,,URFHE-D<D>-V<V>-T<T>,URFHE-D35-V18-T8.0
+URFME,configurable,standard,antistatic polyurethane,Shore A70,gray,100,1,10,2570,,URFME-D<D>-V<V>-T<T>,URFME-D35-V18-T8.0
+URFLE,configurable,standard,antistatic polyurethane,Shore A50,gray,100,1,10,2570,,URFLE-D<D>-V<V>-T<T>,URFLE-D35-V18-T8.0
+UAFSN,configurable,precision,general urethane (ester polyurethane),Shore A95,natural,100,1,10,2570,,UAFSN-D<D>-V<V>-T<T>,UAFSN-D35-V18-T8.0
+UAFH,configurable,precision,general urethane (ester polyurethane),Shore A90,natural,100,1,10,2570,,UAFH-D<D>-V<V>-T<T>,UAFH-D35-V18-T8.0
+UAFM,configurable,precision,general urethane (ether polyurethane),Shore A70,natural,100,1,10,2570,,UAFM-D<D>-V<V>-T<T>,UAFM-D35-V18-T8.0
+URHFH,configurable,standard,heat-resistant urethane,Shore A90,brown,100,1,10,2571,,URHFH-D<D>-V<V>-T<T>,URHFH-D35-V18-T8.0
+VULFH,configurable,standard,"Vulkollan, super abrasion-resistant urethane",Shore A92,beige,45,3,10,2571,,VULFH-D<D>-V<V>-T<T>,VULFH-D35-V18-T8.0
+VULFM,configurable,standard,"Vulkollan, super abrasion-resistant urethane",Shore A68,beige,45,3,10,2571,,VULFM-D<D>-V<V>-T<T>,VULFM-D35-V18-T8.0
+UREFH,configurable,standard,abrasion-resistant urethane,Shore A90,dark brown,100,1,10,2571,,UREFH-D<D>-V<V>-T<T>,UREFH-D35-V18-T8.0
+UREFM,configurable,standard,abrasion-resistant urethane,Shore A70,dark brown,100,1,10,2571,,UREFM-D<D>-V<V>-T<T>,UREFM-D35-V18-T8.0
+URCES,configurable,standard,ceramic urethane,Shore A95,gray,100,5,10,2571,,URCES-D<D>-V<V>-T<T>,URCES-D35-V18-T8.0
+URCEH,configurable,standard,ceramic urethane,Shore A90,gray,100,5,10,2571,,URCEH-D<D>-V<V>-T<T>,URCEH-D35-V18-T8.0
+URCEM,configurable,standard,ceramic urethane,Shore A70,gray,100,5,10,2571,,URCEM-D<D>-V<V>-T<T>,URCEM-D35-V18-T8.0

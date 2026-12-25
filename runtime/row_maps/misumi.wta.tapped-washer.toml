@@ -1,0 +1,9 @@
+# One row per thread, with the two flats of WSC and without. D, T and WSC come from the code.
+[[rows]]
+designs = ["wta-tapped-washer"]
+match = "M(?P<m>[0-9.]+)(?:-WSC)?"
+data = "tap.csv"
+key = "{key}"
+find = "{m}"
+[rows.values]
+drill = "drill"

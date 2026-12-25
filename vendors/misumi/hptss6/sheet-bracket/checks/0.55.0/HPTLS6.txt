@@ -1,0 +1,29 @@
+== HPTLS6
+PASS      one closed bracket body                              spec         1  got          1           [S1 2019 US p.2754]
+PASS      back at z                                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.2754]
+PASS      T plate thickness, front at z                        spec       3.2  got     3.2000  +-0.005  [S1 2019 US p.2754]
+PASS      heel, left                                           spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2754]
+PASS      foot end                                             spec        85  got    85.0000  +-0.005  [S1 2019 US p.2754]
+PASS      heel, below                                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.2754]
+PASS      upright end                                          spec        85  got    85.0000  +-0.005  [S1 2019 US p.2754]
+PASS      foot underside                                       spec       yes  got        yes           [S1 2019 US p.2754] side face at (42.5, 0)
+PASS      C5 foot end, lower                                   spec       yes  got        yes           [S1 2019 US p.2754] side face at (82.5, 2.5)
+PASS      foot end edge                                        spec       yes  got        yes           [S1 2019 US p.2754] side face at (85, 14)
+PASS      C5 foot end, upper                                   spec       yes  got        yes           [S1 2019 US p.2754] side face at (82.5, 25.5)
+PASS      foot top edge (foot width)                           spec       yes  got        yes           [S1 2019 US p.2754] side face at (54, 28)
+PASS      upright inner edge (upright width)                   spec       yes  got        yes           [S1 2019 US p.2754] side face at (28, 54)
+PASS      C5 upright end, inner                                spec       yes  got        yes           [S1 2019 US p.2754] side face at (25.5, 82.5)
+PASS      upright end edge                                     spec       yes  got        yes           [S1 2019 US p.2754] side face at (14, 85)
+PASS      C5 upright end, outer                                spec       yes  got        yes           [S1 2019 US p.2754] side face at (2.5, 82.5)
+PASS      upright back edge                                    spec       yes  got        yes           [S1 2019 US p.2754] side face at (0, 42.5)
+PASS      C5 heel                                              spec       yes  got        yes           [S1 2019 US p.2754] side face at (2.5, 2.5)
+PASS      outline edges: count                                 spec        11  got         11           [S1 2019 US p.2754]
+PASS      holes: count                                         spec         4  got          4           [S1 2019 US p.2754]
+PASS      upright end hole, column 1 at (14, 75)               spec       yes  got        yes           [S1 2019 US p.2754] nearest found (14.0, 75.0)
+PASS      foot end hole, row 1 at (75, 14)                     spec       yes  got        yes           [S1 2019 US p.2754] nearest found (75.0, 14.0)
+PASS      upright next hole, column 1 at (14, 47)              spec       yes  got        yes           [S1 2019 US p.2754] nearest found (14.0, 47.0)
+PASS      foot next hole, row 1 at (47, 14)                    spec       yes  got        yes           [S1 2019 US p.2754] nearest found (47.0, 14.0)
+PASS      openings along Z go through the plate: floors found  spec         0  got          0           [S1 2019 US p.2754]
+GAP       mass                                                 spec      92 g  got          -           [S1 2019 US p.2754] one printed mass for steel and stainless steel, and no density on the page; never checked
+GAP       number of holes, counted on the page                 spec         4  got          -           [S1 p.2754] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+25/25 passed, 2 declared gaps (GAP rows: shown, not counted)

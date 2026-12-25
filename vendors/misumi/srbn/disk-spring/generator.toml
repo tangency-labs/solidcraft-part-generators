@@ -1,0 +1,39 @@
+id = "misumi.srbn.disk-spring"
+name = "MISUMI disk springs (SRBN, SSRBN)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SRBN22.5-A"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Disk spring", "Disc spring", "Belleville washer", "SRBN"]
+keywords = ["conical spring", "cone washer", "spring washer", "Belleville"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "disk-spring"
+generator  = "srbn-disk-spring"
+pattern    = '^(?P<type>S?SRBN)(?P<rest>[1-9]\d?(?:\.5)?-[AB])$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["SRBN22.5-A", "SSRBN8-B"]
+negative_examples = ["SRBN22.5", "SRBN22.5-C"]
+
+[inputs]
+part_type = { choices = ["SRBN", "SSRBN"] }
+D = { choices = ["8", "10", "12.5", "14", "16", "18", "20", "22.5", "25", "28", "31.5", "35.5", "40", "45", "50"] }
+load_type = { choices = ["A", "B"] }
+
+[guarantee]
+not_guaranteed = [
+  "D, d, t and H are drawn at their nominal values; the printed limits are in data/sizes.csv.",
+  "The spring is drawn in its free shape; it does not flatten under load.",
+  "h follows from the other letters and is up to 0.02 mm larger than printed, because the page takes H less t.",
+  "Material and surface treatment are stated as printed and never checked. The part does not give the printed hardness (42 to 50 HRC for SRBN, 37 to 46 HRC for SSRBN) or the reference load, which is in data/sizes.csv."
+]

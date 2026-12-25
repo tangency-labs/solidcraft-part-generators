@@ -1,0 +1,13 @@
+key,design,length,hole_p,width,plate_h,end_c,key_f,key_s,key_c,head_t,head_e,head_b,thread_m,source,page,status
+HFAFSTA5,key,35,20,18,5,2,3,5.8,2,,,,3,S1,2909,published
+HFAFSTA5L,key,70,55,18,5,2,3,5.8,2,,,,3,S1,2909,published
+HFAFSTA6,key,40,24,24,5,2,4,7.8,2,,,,4,S1,2909,published
+HFAFSTA6L,key,80,66,24,5,2,4,7.8,2,,,,4,S1,2909,published
+HFAFSTA8,key,50,30,30,5,2,6,9.8,2,,,,5,S1,2909,published
+HFAFSTA8L,key,100,80,30,5,2,6,9.8,2,,,,5,S1,2909,published
+HFAFSTB5,tee,35,20,18,5,2,2.5,5.8,,3.5,3,10,3,S1,2909,published
+HFAFSTB5L,tee,70,55,18,5,2,2.5,5.8,,3.5,3,10,3,S1,2909,published
+HFAFSTB6,tee,40,24,24,5,2,2.5,7.8,,5.3,3.5,14.1,4,S1,2909,published
+HFAFSTB6L,tee,80,66,24,5,2,2.5,7.8,,5.3,3.5,14.1,4,S1,2909,published
+HFAFSTB8,tee,50,30,30,5,2,6.3,9.8,,4.5,2.5,19,5,S1,2909,published
+HFAFSTB8L,tee,100,80,30,5,2,6.3,9.8,,4.5,2.5,19,5,S1,2909,published

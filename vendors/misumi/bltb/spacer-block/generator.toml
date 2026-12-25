@@ -1,0 +1,40 @@
+id = "misumi.bltb.spacer-block"
+name = "MISUMI spacer blocks with two tapped or two through holes (BLT, BLH, FLT and FLH types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "BLTB8-60-60"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Spacer block", "Tapped spacer block", "Riser block", "BLTB", "BLHB", "FLTB", "FLHB"]
+keywords = ["spacer", "spacer block", "riser", "tapped block", "through hole block", "toggle clamp spacer"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "spacer-block"
+generator  = "bltb-spacer-block"
+pattern    = '^(?P<type>BLT[BMA]|BLH[BMS]|FLT[BMAS]|FLH[BMAS])(?P<rest>[4568]-\d+-\d+(?:-\d+)?(?:-NC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["BLTB4-38-25", "BLHM8-60-30", "FLTM6-78-35-30", "BLTA8-60-30-NC"]
+negative_examples = ["BLTB4-38", "BLTS4-38-25", "CLBU10-17-33.5"]
+
+[inputs]
+part_type = { choices = ["BLTB", "BLTM", "BLTA", "BLHB", "BLHM", "BLHS", "FLTB", "FLTM", "FLTA", "FLTS", "FLHB", "FLHM", "FLHA", "FLHS"] }
+a = { min = 32, max = 125 }
+b = { min = 10, max = 80 }
+
+[guarantee]
+not_guaranteed = [
+  "The drill beyond the printed thread depth M x 2 has no printed size and is not modeled: a blind bore ends flat at the thread depth, the real one is deeper and has a point. The note that the tap pilots go through for B up to M x 6 is followed; with NC the page says nothing about them, so the bore ends at the thread depth, except where M x 2 reaches the other face (No. 8 with B 15 or 16).",
+  "Tap drill diameters are not printed (approximate). Threads are cosmetic, ISO coarse; the page prints M and no pitch.",
+  "NC leaves out the taps of one side. The model keeps those of the upper end face, as the figure of the alteration draws it; the block can be turned over. The page's note that the taps go through for B up to M x 4 makes no exception for NC; the figure draws them blind, and the model follows the figure.",
+  "B is printed with +-0.05 mm and is drawn at its nominal value. A, T, X and the holes have no printed tolerance.",
+  "Edges are drawn sharp, as on the page. The parallelism of 0.02, surface roughness, material and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."
+]

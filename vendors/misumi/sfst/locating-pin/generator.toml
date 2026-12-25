@@ -1,0 +1,107 @@
+id = "misumi.sfst.locating-pin"
+name = "MISUMI small diameter locating pins with a selectable tip (SFST, SPST, STST, SXST, SPPT and their other forms)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SXST-D3.0-L15.0-E2.5"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Small locating pin", "Small diameter pin", "Locating pin", "SFST", "SPST", "STST", "SXST"]
+keywords = ["locating pin", "small pin", "positioning pin", "dowel pin", "spherical tip", "tapered tip", "fixture"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "flat"
+generator  = "sfst-flat"
+pattern    = '^(?P<type>SF[KS][TS]|SFSXC|SXK[TS])-(?P<rest>D[0-9](?:\.[0-9])?-L[0-9]{1,2}(?:\.[0-9])?(?:-CC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["SFST-D2.0-L10.0-CC", "SXKT-D3-L15"]
+negative_examples = ["SFST-D2.0", "SPST-D1.5-L8.5"]
+
+[[declares.matches]]
+id         = "tapered"
+generator  = "sfst-flat"
+pattern    = '^(?P<type>SXS(?:[TS]|XC))-(?P<rest>D[0-9](?:\.[0-9])?-L[0-9]{1,2}(?:\.[0-9])?-E[0-9](?:\.[0-9])?(?:-CC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["SXST-D1.5-L5.0-E1.0"]
+negative_examples = ["SXST-D1.5-L5.0", "SXKT-D3-L15"]
+
+[[declares.matches]]
+id         = "flat-tolerance"
+generator  = "sfst-flat"
+pattern    = '^(?P<type>SFFPT|SFPS|SFPXC)(?P<rest>[PQRH]-D[0-9](?:\.[0-9]{1,2})?-L[0-9]{1,2}(?:\.[0-9])?(?:-CC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["SFFPTP-D0.50-L3.0"]
+negative_examples = ["SFFPT-D0.50-L3.0", "SPPTP-D0.55-L5.0"]
+
+[[declares.matches]]
+id         = "tapered-tolerance"
+generator  = "sfst-flat"
+pattern    = '^(?P<type>SXFP(?:[TS]|XC))(?P<rest>[PQRH]-D[0-9](?:\.[0-9]{1,2})?-L[0-9]{1,2}(?:\.[0-9])?-E[0-9](?:\.[0-9])?(?:-CC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["SXFPTP-D2.82-L5.0-E2.5"]
+negative_examples = ["SXFPTP-D2.82-L5.0"]
+
+[[declares.matches]]
+id         = "sphere"
+generator  = "sfst-sphere"
+pattern    = '^(?P<type>SPK[TS]|SPS(?:T|S|XC|SG|DG))-(?P<rest>D[0-9](?:\.[0-9])?-L[0-9]{1,2}(?:\.[0-9])?(?:-CC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["SPKS-D1-L5", "SPST-D1.5-L8.5"]
+negative_examples = ["SPKS-D1", "SFST-D2.0-L10.0"]
+
+[[declares.matches]]
+id         = "sphere-tolerance"
+generator  = "sfst-sphere"
+pattern    = '^(?P<type>SPP(?:[TS]|XC))(?P<rest>[PQRH]-D[0-9](?:\.[0-9]{1,2})?-L[0-9]{1,2}(?:\.[0-9])?(?:-CC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["SPPTP-D0.55-L5.0"]
+negative_examples = ["SPPT-D0.55-L5.0"]
+
+[[declares.matches]]
+id         = "taper-r"
+generator  = "sfst-taper-r"
+pattern    = '^(?P<type>STS(?:[TS]|XC))-(?P<rest>D[0-9](?:\.[0-9])?-L[0-9]{1,2}(?:\.[0-9])?(?:-CC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["STST-D2.0-L10.0"]
+negative_examples = ["STST-D2.0-L10.0-E1.0"]
+
+[[declares.matches]]
+id         = "taper-r-tolerance"
+generator  = "sfst-taper-r"
+pattern    = '^(?P<type>STP(?:[TS]|XC))(?P<rest>[PQRH]-D[0-9](?:\.[0-9]{1,2})?-L[0-9]{1,2}(?:\.[0-9])?(?:-CC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["STPTP-D2.50-L12.3"]
+negative_examples = ["STPT-D2.50-L12.3"]
+
+[inputs]
+part_type = { choices = ["SFKT", "SFKS", "SPKT", "SPKS", "SXKT", "SXKS", "SFST", "SFSS", "SFSXC", "SPST", "SPSS", "SPSXC", "SPSSG", "SPSDG", "STST", "STSS", "STSXC", "SXST", "SXSS", "SXSXC", "SFFPT", "SFPS", "SFPXC", "SPPT", "SPPS", "SPPXC", "STPT", "STPS", "STPXC", "SXFPT", "SXFPS", "SXFPXC"] }
+
+[guarantee]
+not_guaranteed = [
+  "The alteration CC is drawn on the page for one end; the back end gets 0.3 mm and the tip end of a flat pin keeps its printed 0.1 mm.",
+  "The nose R of the taper R types is drawn tangent to the cone; the page labels the radius and does not state the tangency. Its printed shortest L agrees with it.",
+  "All sizes are drawn at their nominal values. The printed limits of D lie beside the nominal value and are stored as text; L is printed +0.1/0.",
+  "Material, hardness, surface roughness, polish and mass are stated as printed or left out and are never checked. The page prints no weight."
+]

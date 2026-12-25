@@ -1,0 +1,4 @@
+key,value,meaning,source,page,status
+dowel_2,30.000,"first dowel hole to the second dowel hole, in both legs",S1;S2,1892-1894,labelled
+overall,45.0,both ways across the section,S1;S2,1892-1894,labelled
+chamfer,1.5,at 45 degrees on the outer lower corner,S1;S2,1892-1894,labelled

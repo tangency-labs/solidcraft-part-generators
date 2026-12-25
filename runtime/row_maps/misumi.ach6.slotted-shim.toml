@@ -1,0 +1,9 @@
+# One configuration row per printed thickness, against data/specs.csv.
+
+[[rows]]
+designs = ["ach6-slotted-shim"]
+data = "specs.csv"
+key = "{spec}"
+codes = ["ACH{spec}"]
+[rows.values]
+thick_a = "A"

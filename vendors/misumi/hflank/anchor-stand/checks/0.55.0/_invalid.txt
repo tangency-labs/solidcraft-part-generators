@@ -1,0 +1,10 @@
+HFLANK6	HFLANK6: a printed extrusion number must follow, 3030 or 3060, for example HFLANK6-3030 (2019 US catalog p.2933)
+HFLANK8	HFLANK8: a printed extrusion number must follow, 4040 or 4080, for example HFLANK8-4040 (2019 US catalog p.2933)
+HFLANB6	HFLANB6: a printed extrusion number must follow, 3030 or 3060, for example HFLANB6-3030 (2019 US catalog p.2933)
+HFLANB8	HFLANB8: a printed extrusion number must follow, 4040 or 4080, for example HFLANB8-4040 (2019 US catalog p.2933)
+HFLANK6-4040	HFLANK6: a printed extrusion number must follow, 3030 or 3060, for example HFLANK6-3030 (2019 US catalog p.2933)
+HFLANB8-3030	HFLANB8: a printed extrusion number must follow, 4040 or 4080, for example HFLANB8-4040 (2019 US catalog p.2933)
+HFLANK6-3030-SST	HFLANK6-3030-SST: SST is not a printed alteration; printed: SET, the screws and nuts (2019 US catalog p.2933)
+HFLANB8-4080-SET-SET	HFLANB8-4080-SET-SET: SET-SET is not a printed alteration; printed: SET, the screws and nuts (2019 US catalog p.2933)
+HFLANK8-4080SET	HFLANK8-4080SET: did you mean HFLANK8-4080-SET?
+HFLANB6-3060X	`HFLANB6-3060X` is not an ordering code of these MISUMI L-shaped anchor stands

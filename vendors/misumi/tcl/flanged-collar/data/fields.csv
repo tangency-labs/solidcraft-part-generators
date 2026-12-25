@@ -1,0 +1,7 @@
+key,items,source,page,status
+std-V,2|3|4|5|6|8|10|12|15|16|20|25|30,S1,2330,published
+conf-V,2|2.6|3:55:0.5,S1,2330-2331,published
+conf-D,4:20:0.5|21:60:1,S1,2330-2331,published
+conf-T,1:20:1,S1,2330,published
+conf-L,10:100:0.1,S1,2330-2331,published
+d_rows,d4|d10.5|d21|d31|d41|d51,S1,2330-2331,published

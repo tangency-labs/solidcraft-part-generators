@@ -1,0 +1,120 @@
+format = "solidcraft-generator/2"
+id = "hfhl-angle"
+name = "MISUMI aluminum extrusions HFHL, angle"
+license = "CC0-1.0"
+model = "hfhl-angle.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HFHL"] }
+rest = { type = "text", min = 1, max = 110, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."1530-2"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."2020-2"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."2020-3"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."2040-2"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."2040-3"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."2525-3"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."2550-3"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."3030-2"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."3030-3"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."3030-5"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."4040-2"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."4040-3"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."4040-5"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."5050-3"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."6060-5"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."7575-6"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."100100-6"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"
+
+[rows."150150-6"]
+source = "S1"
+page = "2019 US p.2884"
+status = "needs_review"
+note = "Printed section"

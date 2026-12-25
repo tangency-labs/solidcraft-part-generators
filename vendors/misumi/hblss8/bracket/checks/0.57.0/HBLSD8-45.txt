@@ -1,0 +1,26 @@
+== HBLSD8-45
+PASS      one closed body                                   spec         1  got          1           [S4 2019 US p.2824]
+PASS      one end face, -X                                  spec     -32.5  got   -32.5000  +-0.005  [S4 2019 US p.2824]
+PASS      other end face, +X                                spec      32.5  got    32.5000  +-0.005  [S4 2019 US p.2824]
+PASS      back of the upright, -Y                           spec         0  got     0.0000  +-0.005  [S4 2019 US p.2824]
+PASS      foot tip, +Y                                      spec        51  got    51.0000  +-0.005  [S4 2019 US p.2824]
+PASS      underside of the foot, -Z                         spec         0  got     0.0000  +-0.005  [S4 2019 US p.2824]
+PASS      upright tip, +Z                                   spec        40  got    40.0000  +-0.005  [S4 2019 US p.2824]
+PASS      foot thickness 14: inner face over the underside  spec       yes  got        yes           [S4 2019 US p.2824]
+PASS      upright thickness                                 spec        14  got    14.0000  +-0.005  [S4 2019 US p.2824]
+PASS      foot holes of dia 9: count                        spec         2  got          2           [S4 2019 US p.2824]
+PASS      foot hole 1 from the end face                     spec        10  got    10.0000  +-0.005  [S4 2019 US p.2824]
+PASS      foot hole 1 from the back of the upright          spec        41  got    41.0000  +-0.005  [S4 2019 US p.2824]
+PASS      foot hole 2 from the end face                     spec        55  got    55.0000  +-0.005  [S4 2019 US p.2824]
+PASS      foot hole 2 from the back of the upright          spec        41  got    41.0000  +-0.005  [S4 2019 US p.2824]
+PASS      upright holes of dia 9: count                     spec         2  got          2           [S4 2019 US p.2824]
+PASS      upright hole 1 from the end face                  spec        10  got    10.0000  +-0.005  [S4 2019 US p.2824]
+PASS      upright hole 1 over the underside                 spec      22.5  got    22.5000  +-0.005  [S4 2019 US p.2824]
+PASS      upright hole 2 from the end face                  spec        55  got    55.0000  +-0.005  [S4 2019 US p.2824]
+PASS      upright hole 2 over the underside                 spec      22.5  got    22.5000  +-0.005  [S4 2019 US p.2824]
+PASS      foot holes go through: floors found               spec         0  got          0           [S4 2019 US p.2824]
+PASS      upright holes go through: floors found            spec         0  got          0           [S4 2019 US p.2824]
+PASS      no other round face                               spec         4  got          4           [S4 2019 US p.2824]
+GAP       mass                                              spec     175 g  got          -           [S4 2019 US p.2824] the page gives no density; never checked
+PASS      number of holes, counted on the page              spec         4  got          4           [S4 p.2824] 4-dia 9: two through holes in each leg
+23/23 passed, 1 declared gap (GAP rows: shown, not counted)

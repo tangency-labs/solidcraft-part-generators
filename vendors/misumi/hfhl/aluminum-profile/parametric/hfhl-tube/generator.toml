@@ -1,0 +1,78 @@
+format = "solidcraft-generator/2"
+id = "hfhl-tube"
+name = "MISUMI aluminum extrusions HFHQ, rectangular tube"
+license = "CC0-1.0"
+model = "hfhl-tube.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HFHQ"] }
+rest = { type = "text", min = 1, max = 110, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."1515-1.5"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."1530-1.5"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."2020-2"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."2040-2"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."2525-2"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."2550-2"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."3030-2"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."3060-2"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."4040-2"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."4080-2"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"
+
+[rows."5050-2"]
+source = "S1"
+page = "2019 US p.2885"
+status = "needs_review"
+note = "Printed section"

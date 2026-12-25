@@ -1,0 +1,61 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "dcc144dadc61b027dbee950036fbffbef1614c2c"
+sources_hash = "sha256:7b2434422ccf3fd6ca5285f3c815de2fa5a09e3a6b5959909055b3925acefdc7"
+method = "Read the catalog page first, rendered large, and wrote down for every letter the feature its extension lines end at and the number of holes; only then opened the generator. A script compared a separate transcription of the printed tables with every row of data/ and with what the Python code reader accepts and refuses (62000 codes; the only differences are the refused PIPS wall of 0.5 mm and the refused MC and WMC). The recipe and the SolidCraft code reader were read line by line. NOT checked: nothing was built, no check, table, lint or test tool was run, the SolidCraft code reader was not executed, and no person has reviewed this. After the author corrected the reason for refusing tapped ends, another independent reader read p.2497 again and compared row 7 with every file."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2497: 11 D with their V for PISS, PISK and PISN (three printed blocks, all equal) and 12 D with their t for PIPS compared, with L. V 6 for D 25 stands in the tap table (M10) but not in the size table; refusing it follows the size table. PIPS with t 0.5 is printed for D 3, 4, 5, 6, 8, 10 and 13: the data has it, both readers refuse it. C0.5 on that wall ends the outside bevel at the bore, so the refusal has a true reason, and it is named under not_guaranteed."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "D -0.1/-0.2 and V +0.1/+0.3 stand at the letters of the first drawing, D +/-0.5 at the second. The recipe rows hold the middles, -0.15, +0.2 and 0."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "C Dimension of PIPS: D3 to D16 0.5, D20 to D30 1.0. The row prints More Than D3; D 3 has no other row and belongs to it, as in the rod tables. 2-C points at the outside edge; the bore edge is drawn sharp."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2-C0.5 or less is printed twice, one leader at the outside edge and one at the bore edge. A limit, not a size: drawn sharp, and not_guaranteed says so."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "L: extension lines at the two end faces, both drawings. D: at the outside. V: at the two dashed bore lines. t: from the outside line to the dashed bore line. The recipe uses V as the bore and D - 2t as the bore of PIPS."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "LKC: 100-300 +/-0.05, 301-500 +/-0.10, not applicable above 500. Printed for PISS, PISK and PISN only; the readers refuse it for PIPS and for L below 100."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "2497 prints a thread size for each D and V and the thread length M x 2, but no tap drill, so MC and WMC are refused for that reason. The reason now stands the same in the data, the refusals, the README and the generator (corrected after the first reading, read again on the page)."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "2497: four types compared. The page prints 1050 Steel or Equivalent; the data adds the word carbon. PIPS is 304 stainless steel, drawn pipe. The page also says that the end faces of PISK and PISN are not surface treated, which the generator does not mention."
+
+[[holes]]
+codes = 'PIS[SKN].+'
+holes = 1
+source = "S1"
+page = "2497"
+note = "one bore V from end to end; tapped ends (MC, WMC) are refused, and they would not add a hole"
+
+[[holes]]
+codes = 'PIPS.+'
+holes = 1
+source = "S1"
+page = "2497"
+note = "one bore from end to end, D - 2t"

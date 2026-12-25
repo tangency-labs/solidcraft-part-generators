@@ -1,0 +1,9 @@
+key,width,plate_t,height,foot,hole_d,hole_back,hole_side,slot_w,slot_long,lower_at,upper_at,slot_pitch,slots,source,page,status
+HFLANK6-3030,30,6,200,70,13,45,15,7,50,50,130,,2,S1,2933,labelled
+HFLANK6-3060,60,6,200,70,13,45,30,7,50,50,130,30,4,S1,2933,labelled
+HFLANK8-4040,40,6,200,70,13,45,20,9,50,50,130,,2,S1,2933,labelled
+HFLANK8-4080,80,6,200,70,13,45,40,9,50,50,130,40,4,S1,2933,labelled
+HFLANB6-3030,30,6,200,70,13,45,15,7,50,50,130,,2,S1,2933,labelled
+HFLANB6-3060,60,6,200,70,13,45,30,7,50,50,130,30,4,S1,2933,labelled
+HFLANB8-4040,40,6,200,70,13,45,20,9,50,50,130,,2,S1,2933,labelled
+HFLANB8-4080,80,6,200,70,13,45,40,9,50,50,130,40,4,S1,2933,labelled

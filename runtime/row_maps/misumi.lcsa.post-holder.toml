@@ -1,0 +1,22 @@
+# B lies across the extrusion on LCSA and along it on LCSBN; H is measured from the post bore, the design from the mounting face.
+[[rows]]
+designs = ["lcsa-cross"]
+data = "holders.csv"
+same = true
+[rows.values]
+base_w = "block_b + 2"
+block_x = "block_e"
+block_y = "block_b"
+screw_at = "bore_h + screw_h"
+tap_d = "tap_m"
+
+[[rows]]
+designs = ["lcsa-along"]
+data = "holders.csv"
+same = true
+[rows.values]
+base_w = "block_b + 2"
+block_x = "block_b"
+block_y = "block_e"
+screw_at = "bore_h + screw_h"
+tap_d = "tap_m"

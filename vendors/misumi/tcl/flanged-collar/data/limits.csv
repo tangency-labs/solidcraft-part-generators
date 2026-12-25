@@ -1,0 +1,12 @@
+key,value,meaning,source,page,status
+flange_t,5,flange thickness of the standard types,S1,2330,published
+flange_over,4,the flange of the standard types is D + 4,S1,2330,published
+l_short,50,"up to this L the wall (D - V)/2 is 1 or more, above it 3",S1,2330,published
+wall_short,1,(D - V)/2 up to L 50,S1,2330,published
+wall_long,3,(D - V)/2 above L 50,S1,2330,published
+h_over_d,2,H - D,S1,2330-2331,published
+l_over_v,8,L is at most V x 8,S1,2330-2331,published
+cc_wall,0.5,CC stays under (D - V)/2 less this,S1,2331,published
+h7_d,6,VKC: least D,S1,2331,published
+h7_v,3,VKC: least V,S1,2331,published
+h7_l,5,VKC: L is at most V x 5,S1,2331,published

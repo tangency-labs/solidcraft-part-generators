@@ -1,0 +1,11 @@
+key,d_from,d_to,v_gap,fit_gap,source,page,status
+d4,4,10,2,2,S1,2326-2327,published
+d10.5,10.5,20,4,3,S1,2326-2327,published
+d21,21,30,4,6,S1,2326-2327,published
+d31,31,40,6,8,S1,2326-2327,published
+d41,41,50,6,10,S1,2326-2327,published
+d51,51,60,6,12,S1,2326-2327,published
+d61,61,70,8,14,S1,2326-2327,published
+d71,71,80,8,16,S1,2326-2327,published
+d81,81,90,10,18,S1,2326-2327,published
+d91,91,100,10,20,S1,2326-2327,published

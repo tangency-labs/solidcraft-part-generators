@@ -1,0 +1,69 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "89e5cc053165a77660d0169863faa141f49e12be2ca20ef37b9d2b08e412e25f"
+catalogue = "MISUMI FA catalog 2019 US: Metal Washers, Counterbored"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2316_001.pdf"
+pages = "2316-2317 (both pages of the PDF); newest edition: _001"
+
+[[dimension]]
+id = 1
+item = "Types with their grade, material, surface treatment and hardness"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2316 table at the top"
+status = "published"
+note = "data/types.csv; merged cells of material and hardness read as drawn. Edition _001 prints 440C or 420 stainless steel for WZASH and FWZASH."
+
+[[dimension]]
+id = 2
+item = "D, H, T, V and P of the types with a fixed T"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2316 Fixed T-Dimension"
+status = "published"
+note = "data/sizes.csv; V 11 / P 6.5 is one cell for D 15 and 20, V 18 / P 11 one cell for D 40 to 60."
+
+[[dimension]]
+id = 3
+item = "D, H, T, V and P of the types with a configurable T"
+value = ""
+source = ["S1"]
+source_text = "printed table and note"
+page = "2316 Configurable T-Dimension"
+status = "published"
+note = "data/fields.csv and data/limits.csv; V and P equal those of the fixed types."
+
+[[dimension]]
+id = 4
+item = "Ranges of D, V, P, H and T of the fully configurable types"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2317 Configurable Dimensions"
+status = "published"
+note = "data/fields.csv; D 61 to 100 carry the note: not for the precision grade."
+
+[[dimension]]
+id = 5
+item = "Largest V and P for each D, and 2 <= T - H <= P x 8"
+value = ""
+source = ["S1"]
+source_text = "printed tables and note"
+page = "2317 Machining Conditions, and those of O1 tool steel"
+status = "published"
+note = "data/walls.csv; in the O1 table P <= V - 2 is one cell down to D 60 and P <= V - 4 one cell for the last two rows."
+
+[[dimension]]
+id = 6
+item = "Alteration TKC and the types it is not offered for"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2317 Part Number Alterations"
+status = "published"
+note = "data/types.csv, column tkc: the largest D, or no."

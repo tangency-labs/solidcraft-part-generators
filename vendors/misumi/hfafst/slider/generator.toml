@@ -1,0 +1,50 @@
+id = "misumi.hfafst.slider"
+name = "MISUMI tapped sliders for aluminum extrusions (HFAFSTA, HFAFSTB)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HFAFSTB6"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Slider for aluminum extrusions", "HFAFSTA", "HFAFSTB", "HFAFSTA5", "HFAFSTA5L", "HFAFSTA6", "HFAFSTA6L", "HFAFSTA8", "HFAFSTA8L", "HFAFSTB5", "HFAFSTB5L", "HFAFSTB6", "HFAFSTB6L", "HFAFSTB8", "HFAFSTB8L"]
+keywords = ["slider", "slide block", "plastic slider", "polyacetal", "sliding door", "aluminum frame", "slot guide"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "key"
+generator  = "hfafst-key"
+pattern    = '^HFAFSTA[568]L?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HFAFSTA5", "HFAFSTA8L"]
+negative_examples = ["HFAFSTA10", "HFAFSZA6"]
+
+[[declares.matches]]
+id         = "tee"
+generator  = "hfafst-tee"
+pattern    = '^HFAFSTB[568]L?$'
+flags      = "i"
+confidence = "exact"
+params     = {}
+examples          = ["HFAFSTB5L", "HFAFSTB6"]
+negative_examples = ["HFAFSTB5-L", "HFBFSZB6"]
+
+[inputs]
+part_type = { choices = ["HFAFSTA5", "HFAFSTA5L", "HFAFSTA6", "HFAFSTA6L", "HFAFSTA8", "HFAFSTA8L", "HFAFSTB5", "HFAFSTB5L", "HFAFSTB6", "HFAFSTB6L", "HFAFSTB8", "HFAFSTB8L"] }
+
+[guarantee]
+not_guaranteed = [
+  "HFAFSTB: the chamfer of the four upright corners of the web is drawn and not printed (4-C2 is printed for HFAFSTA only). It is scaled from the drawing: 1 mm on No. 5, 1.4 mm on No. 6, 2 mm on No. 8 (approximate).",
+  "HFAFSTB: the slope of the head is drawn at 45 degrees and not printed; its height E and the width B are printed.",
+  "HFAFSTB: a small curve is drawn where the ends of the web meet the plate. It has no size and is not modeled.",
+  "S is modeled at the nominal size; the printed tolerance 0/-0.4 is not. Beside the HFAFSTB drawing the letter S is misprinted as other words; the table gives S.",
+  "The tapped holes are through holes at the nominal size, without a thread helix; the thread pitch is not printed. The larger circle drawn around them has no size and is not modeled.",
+  "Not made: the counterbored sliders HFAFSZA, HFAFSZB and HFBFSZB. The page prints the height t of a step on their back, but not its width and length.",
+  "Material is stated as printed and is not checked. The page prints no mass."
+]

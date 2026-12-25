@@ -1,0 +1,17 @@
+# One row per D of the fixed types, and one more for the T that equals E (sharp: the straight hole is switched off). T comes from the code.
+[[rows]]
+designs = ["wsr-countersunk-washer"]
+match = "(?P<size>\\d+)(?:-sharp)?"
+data = "sizes.csv"
+key = "{key}"
+find = "{size}"
+[rows.values]
+d = "d"
+v = "v"
+e = "e"
+
+[[rows]]
+designs = ["wsr-countersunk-washer"]
+match = "configurable(?:-sharp)?"
+[rows.unchecked]
+"*" = "D, V, E and T come from the code"

@@ -1,0 +1,88 @@
+format = "solidcraft-generator/2"
+id = "spgcc-tapped-spring-washer"
+name = "MISUMI tapped washers for coil springs (SPGMC, SPGMS, SPGRC, SPGRS)"
+license = "CC0-1.0"
+model = "spgcc-tapped-spring-washer.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SPGMC", "SPGMS", "SPGRC", "SPGRS"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}\-{code}'
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."FLAT-M4"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of H and D; printed C1 and thread; the tap drill is chosen"
+
+[rows."FLAT-M6"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of H and D; printed C1 and thread; the tap drill is chosen"
+
+[rows."FLAT-M8"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of H and D; printed C1 and thread; the tap drill is chosen"
+
+[rows."FLAT-M10"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of H and D; printed C1 and thread; the tap drill is chosen"
+
+[rows."FLAT-M12"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of H and D; printed C1 and thread; the tap drill is chosen"
+
+[rows."FLAT-M16"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of H and D; printed C1 and thread; the tap drill is chosen"
+
+[rows."KNURLED-M4"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of H and D; printed C1 and thread; the tap drill is chosen"
+
+[rows."KNURLED-M6"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of H and D; printed C1 and thread; the tap drill is chosen"
+
+[rows."KNURLED-M8"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of H and D; printed C1 and thread; the tap drill is chosen"
+
+[rows."KNURLED-M10"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of H and D; printed C1 and thread; the tap drill is chosen"
+
+[rows."KNURLED-M12"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of H and D; printed C1 and thread; the tap drill is chosen"
+
+[rows."KNURLED-M16"]
+source = "S1"
+page = "2019 US p.2547"
+status = "needs_review"
+note = "Middle of the printed limits of H and D; printed C1 and thread; the tap drill is chosen"

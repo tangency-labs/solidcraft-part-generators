@@ -1,0 +1,25 @@
+== JPRM8-20.00
+PASS      one closed body                                      spec         1  got          1           [S1 2019 US p.1640]
+PASS      from X                                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.1640]
+PASS      to X                                                 spec        20  got    20.0000  +-0.005  [S1 2019 US p.1640]
+PASS      from Y                                               spec        -4  got    -4.0000  +-0.005  [S1 2019 US p.1640]
+PASS      to Y                                                 spec         4  got     4.0000  +-0.005  [S1 2019 US p.1640]
+PASS      from Z                                               spec    -4.619  got    -4.6188  +-0.005  [S1 2019 US p.1640]
+PASS      to Z                                                 spec     4.619  got     4.6188  +-0.005  [S1 2019 US p.1640]
+PASS      tapped bore in the left end face                     spec       yes  got        yes           [S1 2019 US p.1640]
+PASS      circular edges of the outline                        spec         0  got          0           [S1 2019 US p.1640]
+PASS      L end face to end face                               spec        20  got    20.0000  +-0.005  [S1 2019 US p.1640]
+PASS      B across the flats: angles of the flat sides         spec [0, 60, 120, 180, 240, 300]  got [0.0, 60.0, 120.0, 180.0, 240.0, 300.0]           [S1 2019 US p.1640]
+PASS      B across the flats, flats at 0 and 180 degrees       spec         8  got     8.0000  +-0.005  [S1 2019 US p.1640]
+PASS      B across the flats, flats at 60 and 240 degrees      spec         8  got     8.0000  +-0.005  [S1 2019 US p.1640]
+PASS      B across the flats, flats at 120 and 300 degrees     spec         8  got     8.0000  +-0.005  [S1 2019 US p.1640]
+PASS      threads                                              spec         1  got          1           [S1 2019 US p.1640]
+PASS      M thread in the left end face: size                  spec        M5  got         M5           [S1 2019 US p.1640]
+PASS      M thread in the left end face: from x                spec         0  got     0.0000  +-0.01   [S1 2019 US p.1640]
+PASS      M thread in the left end face: to x                  spec         8  got     8.0000  +-0.01   [S1 2019 US p.1640]
+PASS      volume from the printed letters                      spec     997.7  got   997.6771  +-0.0199535 [S1 2019 US p.1640] mm3; the bore with its measured radius
+GAP       tap drill diameter and the end of the pilot hole     spec not checked  got          -           [S1 2019 US p.1640] not printed; chosen drill with a flat end at the printed thread depth
+GAP       rounded corners at both ends of the hex              spec not checked  got          -           [S1 2019 US p.1640] drawn without a size, not modeled
+GAP       material, surface treatment, hardness and roughness  spec not checked  got          -           [S1 2019 US p.1640] stated on the page, not geometry
+PASS      number of holes, counted on the page                 spec         1  got          1           [S1 p.1640] one blind tapped hole in the left end; the other end is plain
+20/20 passed, 3 declared gaps (GAP rows: shown, not counted)

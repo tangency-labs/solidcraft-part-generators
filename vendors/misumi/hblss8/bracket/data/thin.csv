@@ -1,0 +1,6 @@
+key,width,foot,upright,foot_t,upright_t,hole_d,foot_at,tip_at,upright_at,end_at,pitch,source,page,status
+HBLSS8,30,40,40,6,,9,30,,20,15,,S2,2786,labelled
+HBLSSB8,30,40,40,6,,9,30,,20,15,,S2,2786,labelled
+HBLSD8,70,40,40,6,,9,30,,20,15,40,S2,2786,labelled
+HBLSS8-45,20,51,40,14,14,9,,10,22.5,10,,S4,2824,labelled
+HBLSD8-45,65,51,40,14,14,9,,10,22.5,10,45,S4,2824,labelled
