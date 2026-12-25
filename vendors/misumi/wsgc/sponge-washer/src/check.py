@@ -70,12 +70,12 @@ def evaluate(part, measurement, edges):
     ring = lambda i: got.get(places[i][0], (None, None))
     letter(rows, "D outside", D, None if ring(0)[1] is None else 2 * ring(0)[1], src, "nominal")
     if V:
-        letter(rows, "V hole", V, None if ring(2)[1] is None else 2 * ring(2)[1], src, "nominal; printed +/-1.0 to +/-2.0")
+        letter(rows, "V hole", V, None if ring(2)[1] is None else 2 * ring(2)[1], src, "nominal; from V 10 printed +/-1.0 to +/-2.0")
     letter(rows, "T between the flat faces", T, None if ring(0)[0] is None else ring(1)[0] - ring(0)[0], src, "nominal")
     volume = math.pi * (D * D - V * V) / 4 * T
     rows.num("volume from the printed letters", volume, body.get("volume_mm3"), volume * 2e-5, src, "mm3")
     if part.adhesive:
-        gap(rows, "adhesive film on one face", src, "0.14 to 0.2 mm, outside T; not modeled")
+        gap(rows, "adhesive film on one face", src, "0.14 to 0.2 mm, inside T; not modeled as a layer")
     gap(rows, "material, hardness and color", src, "stated on the page, not geometry")
     return rows
 

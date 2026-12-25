@@ -47,5 +47,5 @@ not_guaranteed = [
   "H, D and N are drawn at the middle of their printed limits; a real part lies anywhere within them.",
   "The corner between hub and flange is drawn sharp: the page prints only \"R0.5 or less\".",
   "The knurling of SPGRC and SPGRS is left out, and the tap drill is a usual one for the coarse thread: neither is printed.",
-  "Material, surface treatment, color and roughness are stated as printed and never checked."
+  "Material, surface treatment and color are stated as printed and never checked. The printed roughness is not given."
 ]

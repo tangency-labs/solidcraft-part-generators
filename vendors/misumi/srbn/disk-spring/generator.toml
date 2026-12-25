@@ -35,5 +35,5 @@ not_guaranteed = [
   "D, d, t and H are drawn at their nominal values; the printed limits are in data/sizes.csv.",
   "The spring is drawn in its free shape; it does not flatten under load.",
   "h follows from the other letters and is up to 0.02 mm larger than printed, because the page takes H less t.",
-  "Material, hardness, surface treatment and load are stated as printed and never checked."
+  "Material and surface treatment are stated as printed and never checked. The part does not give the printed hardness (42 to 50 HRC for SRBN, 37 to 46 HRC for SSRBN) or the reference load, which is in data/sizes.csv."
 ]

@@ -44,6 +44,6 @@ T = { choices = ["2", "3", "5", "8", "10"] }
 [guarantee]
 not_guaranteed = [
   "D, V and T are drawn at their nominal values; the printed limits are up to +/-2 mm.",
-  "The adhesive film is left out: the page prints it as 0.14 to 0.2 mm on one face, outside T.",
+  "The adhesive film is not drawn as a layer of its own: the page prints it as 0.14 to 0.2 mm on one face, inside T, so the body is as thick as sponge and film together.",
   "Material, hardness and color are stated as printed and never checked."
 ]

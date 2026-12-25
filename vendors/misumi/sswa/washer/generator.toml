@@ -33,5 +33,5 @@ t = { choices = ["1.0", "2.0", "3.0", "4.0", "5.0"] }
 [guarantee]
 not_guaranteed = [
   "D, d and t are drawn at the middle of their printed limits; a real part lies anywhere within them.",
-  "Material and roughness are stated as printed and never checked."
+  "Material is stated as printed and never checked. The printed roughness is not given."
 ]

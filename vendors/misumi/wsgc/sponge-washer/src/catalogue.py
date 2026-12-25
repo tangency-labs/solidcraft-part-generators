@@ -4,7 +4,7 @@ Source (every number is in data/*.csv, each row citing sources.toml): S1, MISUMI
 no MISUMI CAD. Codes: <type><D>-<V>-<T> and <type><T>-D<D>-V<V>.
 
 Letters. D is the outside, V the hole (V0: no hole), T the thickness of the sponge. The adhesive types carry
-a film of 0.14 to 0.2 mm on one face, outside T; it is not modeled.
+a film of 0.14 to 0.2 mm on one face, inside T; it is not modeled as a layer of its own.
 """
 from __future__ import annotations
 import re

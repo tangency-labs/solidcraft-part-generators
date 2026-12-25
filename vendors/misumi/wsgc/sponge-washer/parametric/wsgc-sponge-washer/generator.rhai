@@ -98,7 +98,7 @@ fn check_configurable(typ, found, number) {
 fn summary(typ, number) {
     let text = "MISUMI " + number + " sponge washer, 2019 US catalog p.";
     text += table("types", typ, "page").to_string() + ".";
-    if table("types", typ, "adhesive") == "yes" { text += " The adhesive film on one face, 0.14 to 0.2 mm, is not drawn."; }
+    if table("types", typ, "adhesive") == "yes" { text += " The adhesive film on one face, 0.14 to 0.2 mm and part of T, is not drawn as a layer."; }
     text + " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI."
 }
 fn resolve(fields) {

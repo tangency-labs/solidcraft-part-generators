@@ -20,4 +20,4 @@ Configurable sizes: T 3, 5, 8 or 10 (WSGNF and WSGNFA 2, 3, 5 or 10); D 10 to 10
 One body on the X axis, a flat face at x = 0.
 
 - **Printed and checked:** D, V and T, all nominal.
-- **Left out:** the adhesive film. The page prints it as 0.14 to 0.2 mm thick, outside T.
+- **Not drawn as a layer:** the adhesive film. The page prints it as 0.14 to 0.2 mm thick and measures T over it, so the body has the full thickness.
