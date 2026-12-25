@@ -60,5 +60,7 @@ MISUMI serves as a text PDF; its current product pages are script-rendered witho
 
 - **0.1.3, changed:** the SPWF washers no longer state JIS B 1256, which the page prints for PWF only; the list of nut sizes left out gives
   the right reason for each. No shape or accepted code changed.
+- **0.1.4, changed:** the three catalog pages are cited in their newest editions. They print the same sizes for every part offered here. No shape or
+  accepted code changed.
 
 Not made, endorsed or checked by MISUMI.
