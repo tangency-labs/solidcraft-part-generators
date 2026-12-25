@@ -1,0 +1,2084 @@
+format = "solidcraft-generator/2"
+id = "dgbb-ball-bearing"
+name = "SKF single row deep groove ball bearings 60, 62 and 63"
+license = "CC0-1.0"
+model = "dgbb-ball-bearing.sc"
+
+[parameters]
+series = { type = "choice", values = ["60", "62", "63"] }
+bore = { type = "text", min = 1, max = 12 }
+tail = { type = "text", min = 1, max = 12 }
+extra = { type = "text", min = 1, max = 12 }
+
+[[template]]
+pattern = '{series}[\/:slash]{bore}[-{tail}][-{extra}]'
+
+[rows."623"]
+source = "S1"
+page = "SKF catalog p.260"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."623-2RS1"]
+source = "S1"
+page = "SKF catalog p.260"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."623-2Z"]
+source = "S1"
+page = "SKF catalog p.260"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."604"]
+source = "S1"
+page = "SKF catalog p.260"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."604-2Z"]
+source = "S1"
+page = "SKF catalog p.260"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."624"]
+source = "S1"
+page = "SKF catalog p.260"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."624-2Z"]
+source = "S1"
+page = "SKF catalog p.260"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."634"]
+source = "S1"
+page = "SKF catalog p.260"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."634-2RS1"]
+source = "S1"
+page = "SKF catalog p.260"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."634-2Z"]
+source = "S1"
+page = "SKF catalog p.260"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."625"]
+source = "S1"
+page = "SKF catalog p.260"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."625-2Z"]
+source = "S1"
+page = "SKF catalog p.260"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."635"]
+source = "S1"
+page = "SKF catalog p.260"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."635-2RS1"]
+source = "S1"
+page = "SKF catalog p.260"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."635-2Z"]
+source = "S1"
+page = "SKF catalog p.260"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."626"]
+source = "S1"
+page = "SKF catalog p.260"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."626-2Z"]
+source = "S1"
+page = "SKF catalog p.260"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."607"]
+source = "S1"
+page = "SKF catalog p.262"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."607-2Z"]
+source = "S1"
+page = "SKF catalog p.262"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."627"]
+source = "S1"
+page = "SKF catalog p.262"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."627-2Z"]
+source = "S1"
+page = "SKF catalog p.262"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."608"]
+source = "S1"
+page = "SKF catalog p.262"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."608-2Z"]
+source = "S1"
+page = "SKF catalog p.262"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."628"]
+source = "S1"
+page = "SKF catalog p.262"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."628-2RS1"]
+source = "S1"
+page = "SKF catalog p.262"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."628-2Z"]
+source = "S1"
+page = "SKF catalog p.262"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."609"]
+source = "S1"
+page = "SKF catalog p.262"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."609-2Z"]
+source = "S1"
+page = "SKF catalog p.264"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."629"]
+source = "S1"
+page = "SKF catalog p.264"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."629-2Z"]
+source = "S1"
+page = "SKF catalog p.264"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6000"]
+source = "S1"
+page = "SKF catalog p.264"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6000-2Z"]
+source = "S1"
+page = "SKF catalog p.264"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6200"]
+source = "S1"
+page = "SKF catalog p.264"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6200-2Z"]
+source = "S1"
+page = "SKF catalog p.264"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6300"]
+source = "S1"
+page = "SKF catalog p.264"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6300-2Z"]
+source = "S1"
+page = "SKF catalog p.264"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6001"]
+source = "S1"
+page = "SKF catalog p.266"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6001-2Z"]
+source = "S1"
+page = "SKF catalog p.266"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6201"]
+source = "S1"
+page = "SKF catalog p.266"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6201-2Z"]
+source = "S1"
+page = "SKF catalog p.266"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6301"]
+source = "S1"
+page = "SKF catalog p.266"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6301-2Z"]
+source = "S1"
+page = "SKF catalog p.266"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6002"]
+source = "S1"
+page = "SKF catalog p.266"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6002-2Z"]
+source = "S1"
+page = "SKF catalog p.268"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6202"]
+source = "S1"
+page = "SKF catalog p.268"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6202-2Z"]
+source = "S1"
+page = "SKF catalog p.268"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6302"]
+source = "S1"
+page = "SKF catalog p.268"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6302-2Z"]
+source = "S1"
+page = "SKF catalog p.268"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6003"]
+source = "S1"
+page = "SKF catalog p.268"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6003-2Z"]
+source = "S1"
+page = "SKF catalog p.268"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6203"]
+source = "S1"
+page = "SKF catalog p.268"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6203-2Z"]
+source = "S1"
+page = "SKF catalog p.268"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6203-ETN9"]
+source = "S1"
+page = "SKF catalog p.268"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6303"]
+source = "S1"
+page = "SKF catalog p.270"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6303-2Z"]
+source = "S1"
+page = "SKF catalog p.270"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6004"]
+source = "S1"
+page = "SKF catalog p.270"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6004-2Z"]
+source = "S1"
+page = "SKF catalog p.270"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6204"]
+source = "S1"
+page = "SKF catalog p.270"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6204-2Z"]
+source = "S1"
+page = "SKF catalog p.270"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6204-ETN9"]
+source = "S1"
+page = "SKF catalog p.270"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6304"]
+source = "S1"
+page = "SKF catalog p.270"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6304-2Z"]
+source = "S1"
+page = "SKF catalog p.270"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6304-ETN9"]
+source = "S1"
+page = "SKF catalog p.270"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."62-22-2RS1"]
+source = "S1"
+page = "SKF catalog p.270"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."62-22"]
+source = "S1"
+page = "SKF catalog p.270"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."63-22"]
+source = "S1"
+page = "SKF catalog p.270"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6005"]
+source = "S1"
+page = "SKF catalog p.272"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6005-2Z"]
+source = "S1"
+page = "SKF catalog p.272"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6205"]
+source = "S1"
+page = "SKF catalog p.272"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6205-2Z"]
+source = "S1"
+page = "SKF catalog p.272"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6205-ETN9"]
+source = "S1"
+page = "SKF catalog p.272"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6305"]
+source = "S1"
+page = "SKF catalog p.272"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6305-2Z"]
+source = "S1"
+page = "SKF catalog p.272"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6305-ETN9"]
+source = "S1"
+page = "SKF catalog p.272"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."62-28"]
+source = "S1"
+page = "SKF catalog p.272"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."63-28"]
+source = "S1"
+page = "SKF catalog p.272"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6006"]
+source = "S1"
+page = "SKF catalog p.274"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6006-2RS1"]
+source = "S1"
+page = "SKF catalog p.274"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6006-2Z"]
+source = "S1"
+page = "SKF catalog p.274"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6206"]
+source = "S1"
+page = "SKF catalog p.274"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6206-2Z"]
+source = "S1"
+page = "SKF catalog p.274"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6206-ETN9"]
+source = "S1"
+page = "SKF catalog p.274"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6306"]
+source = "S1"
+page = "SKF catalog p.274"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6306-2Z"]
+source = "S1"
+page = "SKF catalog p.274"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6306-ETN9"]
+source = "S1"
+page = "SKF catalog p.274"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6007"]
+source = "S1"
+page = "SKF catalog p.274"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6007-2RS1"]
+source = "S1"
+page = "SKF catalog p.274"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6007-2Z"]
+source = "S1"
+page = "SKF catalog p.274"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6207"]
+source = "S1"
+page = "SKF catalog p.274"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6207-2Z"]
+source = "S1"
+page = "SKF catalog p.274"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6207-ETN9"]
+source = "S1"
+page = "SKF catalog p.276"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6307"]
+source = "S1"
+page = "SKF catalog p.276"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6307-M"]
+source = "S1"
+page = "SKF catalog p.276"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6307-2Z"]
+source = "S1"
+page = "SKF catalog p.276"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6008"]
+source = "S1"
+page = "SKF catalog p.276"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6008-2RS1"]
+source = "S1"
+page = "SKF catalog p.276"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6008-2Z"]
+source = "S1"
+page = "SKF catalog p.276"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6208"]
+source = "S1"
+page = "SKF catalog p.276"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6208-2Z"]
+source = "S1"
+page = "SKF catalog p.276"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6208-ETN9"]
+source = "S1"
+page = "SKF catalog p.276"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6308"]
+source = "S1"
+page = "SKF catalog p.276"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6308-2Z"]
+source = "S1"
+page = "SKF catalog p.276"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6009"]
+source = "S1"
+page = "SKF catalog p.278"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6009-2RS1"]
+source = "S1"
+page = "SKF catalog p.278"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6009-2Z"]
+source = "S1"
+page = "SKF catalog p.278"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6209"]
+source = "S1"
+page = "SKF catalog p.278"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6209-2Z"]
+source = "S1"
+page = "SKF catalog p.278"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6309"]
+source = "S1"
+page = "SKF catalog p.278"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6309-M"]
+source = "S1"
+page = "SKF catalog p.278"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6309-2Z"]
+source = "S1"
+page = "SKF catalog p.278"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6010"]
+source = "S1"
+page = "SKF catalog p.278"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6010-2RS1"]
+source = "S1"
+page = "SKF catalog p.278"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6010-2Z"]
+source = "S1"
+page = "SKF catalog p.278"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6210"]
+source = "S1"
+page = "SKF catalog p.278"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6210-M"]
+source = "S1"
+page = "SKF catalog p.278"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6210-2Z"]
+source = "S1"
+page = "SKF catalog p.280"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6310-M"]
+source = "S1"
+page = "SKF catalog p.280"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6310"]
+source = "S1"
+page = "SKF catalog p.280"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6310-2Z"]
+source = "S1"
+page = "SKF catalog p.280"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6011-M"]
+source = "S1"
+page = "SKF catalog p.280"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6011"]
+source = "S1"
+page = "SKF catalog p.280"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6011-2RS1"]
+source = "S1"
+page = "SKF catalog p.280"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6011-2Z"]
+source = "S1"
+page = "SKF catalog p.280"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6211"]
+source = "S1"
+page = "SKF catalog p.280"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6211-M"]
+source = "S1"
+page = "SKF catalog p.280"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6211-2Z"]
+source = "S1"
+page = "SKF catalog p.280"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6311"]
+source = "S1"
+page = "SKF catalog p.280"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6311-M"]
+source = "S1"
+page = "SKF catalog p.280"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6311-2Z"]
+source = "S1"
+page = "SKF catalog p.280"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6012"]
+source = "S1"
+page = "SKF catalog p.282"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6012-2RS1"]
+source = "S1"
+page = "SKF catalog p.282"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6012-2Z"]
+source = "S1"
+page = "SKF catalog p.282"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6212"]
+source = "S1"
+page = "SKF catalog p.282"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6212-M"]
+source = "S1"
+page = "SKF catalog p.282"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6212-2Z"]
+source = "S1"
+page = "SKF catalog p.282"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6312-M"]
+source = "S1"
+page = "SKF catalog p.282"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6312-2Z"]
+source = "S1"
+page = "SKF catalog p.282"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6312"]
+source = "S1"
+page = "SKF catalog p.282"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6013"]
+source = "S1"
+page = "SKF catalog p.282"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6013-M"]
+source = "S1"
+page = "SKF catalog p.282"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6013-2RS1"]
+source = "S1"
+page = "SKF catalog p.282"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6013-2Z"]
+source = "S1"
+page = "SKF catalog p.282"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6213-M"]
+source = "S1"
+page = "SKF catalog p.282"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6213"]
+source = "S1"
+page = "SKF catalog p.284"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6213-2RS1"]
+source = "S1"
+page = "SKF catalog p.284"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6213-2Z"]
+source = "S1"
+page = "SKF catalog p.284"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6313-M"]
+source = "S1"
+page = "SKF catalog p.284"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6313"]
+source = "S1"
+page = "SKF catalog p.284"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6313-2RS1"]
+source = "S1"
+page = "SKF catalog p.284"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6313-2Z"]
+source = "S1"
+page = "SKF catalog p.284"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6014-M"]
+source = "S1"
+page = "SKF catalog p.284"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6014"]
+source = "S1"
+page = "SKF catalog p.284"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6014-2RS1"]
+source = "S1"
+page = "SKF catalog p.284"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6014-2Z"]
+source = "S1"
+page = "SKF catalog p.284"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6214-M"]
+source = "S1"
+page = "SKF catalog p.284"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6214"]
+source = "S1"
+page = "SKF catalog p.284"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6214-2RS1"]
+source = "S1"
+page = "SKF catalog p.284"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6214-2Z"]
+source = "S1"
+page = "SKF catalog p.284"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6314"]
+source = "S1"
+page = "SKF catalog p.284"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6314-M"]
+source = "S1"
+page = "SKF catalog p.284"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6314-2RS1"]
+source = "S1"
+page = "SKF catalog p.284"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6314-2Z"]
+source = "S1"
+page = "SKF catalog p.284"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6015-M"]
+source = "S1"
+page = "SKF catalog p.286"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6015"]
+source = "S1"
+page = "SKF catalog p.286"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6015-2RS1"]
+source = "S1"
+page = "SKF catalog p.286"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6015-2Z"]
+source = "S1"
+page = "SKF catalog p.286"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6215-M"]
+source = "S1"
+page = "SKF catalog p.286"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6215"]
+source = "S1"
+page = "SKF catalog p.286"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6215-2RS1"]
+source = "S1"
+page = "SKF catalog p.286"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6215-2Z"]
+source = "S1"
+page = "SKF catalog p.286"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6315"]
+source = "S1"
+page = "SKF catalog p.286"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6315-M"]
+source = "S1"
+page = "SKF catalog p.286"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6315-2RS1"]
+source = "S1"
+page = "SKF catalog p.286"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6315-2Z"]
+source = "S1"
+page = "SKF catalog p.286"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6016"]
+source = "S1"
+page = "SKF catalog p.286"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6016-2RS1"]
+source = "S1"
+page = "SKF catalog p.286"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6016-2Z"]
+source = "S1"
+page = "SKF catalog p.286"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6216"]
+source = "S1"
+page = "SKF catalog p.286"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6216-M"]
+source = "S1"
+page = "SKF catalog p.286"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6216-2RS1"]
+source = "S1"
+page = "SKF catalog p.286"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6216-2Z"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6316-M"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6316"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6316-2RS1"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6316-2Z"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6017"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6017-2RS1"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6017-2Z"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6217-M"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6217"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6217-2RS1"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6217-2Z"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6317"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6317-M"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6317-2RS1"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6317-2Z"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6018-M"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6018"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6018-2RS1"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6018-2Z"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6218"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6218-M"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6218-2RS1"]
+source = "S1"
+page = "SKF catalog p.288"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6218-2Z"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6318-M"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6318"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6318-2RS1"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6318-2Z"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6019"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6019-2RS1"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6019-2Z"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6219"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6219-M"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6219-2RS1"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6219-2Z"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6319"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6319-M"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6319-2RS1"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6319-2Z"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6020-M"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6020"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6020-2RS1"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6020-2Z"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6220"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6220-M"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6220-2RS1"]
+source = "S1"
+page = "SKF catalog p.290"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6220-2Z"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6320"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6320-M"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6320-2RS1"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6320-2Z"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6021"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6021-M"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6021-2RS1"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6021-2Z"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6221"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6221-2Z"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6321-2Z"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6321"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6022"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6022-M"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6022-2RS1"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6022-2Z"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6222"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6222-2RS1"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6222-2Z"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6322"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6322-M"]
+source = "S1"
+page = "SKF catalog p.292"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6024-MA"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6024"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6024-2RS1"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6024-2Z"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6224"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6224-M"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6224-2RS1"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6224-2Z"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6324"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6324-M"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6324-2RS1"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6324-2Z"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6026-M"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6026"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6026-2RS1"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6026-2Z"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6226-M"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6226"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6226-2RS1"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6226-2Z"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6326"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6326-M"]
+source = "S1"
+page = "SKF catalog p.294"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6028-M"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6028"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6028-2RS1"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6028-2Z"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6228"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6228-MA"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6328"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6328-M"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6030-M"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6030"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6030-2RS1"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6030-2Z"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6230"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6230-M"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6330"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6330-M"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6032-M"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6032"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6032-2RS1"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6032-2Z"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6232"]
+source = "S1"
+page = "SKF catalog p.296"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6232-M"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6332"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6332-M"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6034"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6034-M"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6234"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6234-M"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6334"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6334-M"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6036"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6036-M"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6236"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6236-M"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6336"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6336-M"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6038"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6038-M"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6238"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6238-M"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6338"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6338-M"]
+source = "S1"
+page = "SKF catalog p.298"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6040"]
+source = "S1"
+page = "SKF catalog p.300"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6040-M"]
+source = "S1"
+page = "SKF catalog p.300"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6240"]
+source = "S1"
+page = "SKF catalog p.300"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6240-M"]
+source = "S1"
+page = "SKF catalog p.300"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6044"]
+source = "S1"
+page = "SKF catalog p.300"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6044-M"]
+source = "S1"
+page = "SKF catalog p.300"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6244"]
+source = "S1"
+page = "SKF catalog p.300"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6244-M"]
+source = "S1"
+page = "SKF catalog p.300"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6344-M"]
+source = "S1"
+page = "SKF catalog p.300"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6048"]
+source = "S1"
+page = "SKF catalog p.300"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6048-M"]
+source = "S1"
+page = "SKF catalog p.300"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6248-M"]
+source = "S1"
+page = "SKF catalog p.300"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6348-M"]
+source = "S1"
+page = "SKF catalog p.300"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6052"]
+source = "S1"
+page = "SKF catalog p.300"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6052-M"]
+source = "S1"
+page = "SKF catalog p.300"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6252-M"]
+source = "S1"
+page = "SKF catalog p.300"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6056"]
+source = "S1"
+page = "SKF catalog p.302"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6056-M"]
+source = "S1"
+page = "SKF catalog p.302"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6256-M"]
+source = "S1"
+page = "SKF catalog p.302"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6060-M"]
+source = "S1"
+page = "SKF catalog p.302"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6260-M"]
+source = "S1"
+page = "SKF catalog p.302"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6064-M"]
+source = "S1"
+page = "SKF catalog p.302"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6068-M"]
+source = "S1"
+page = "SKF catalog p.302"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6072-M"]
+source = "S1"
+page = "SKF catalog p.302"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6076-M"]
+source = "S1"
+page = "SKF catalog p.302"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6080-M"]
+source = "S1"
+page = "SKF catalog p.304"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6084-M"]
+source = "S1"
+page = "SKF catalog p.304"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6088-M"]
+source = "S1"
+page = "SKF catalog p.304"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6092-MB"]
+source = "S1"
+page = "SKF catalog p.304"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."6096-MB"]
+source = "S1"
+page = "SKF catalog p.304"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."60-600-MA"]
+source = "S1"
+page = "SKF catalog p.304"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."60-710-MA"]
+source = "S1"
+page = "SKF catalog p.304"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
+
+[rows."60-750-MA"]
+source = "S1"
+page = "SKF catalog p.306"
+status = "needs_review"
+note = "Printed d, D, B, r, d1 or d2 and D1 or D2; balls, cage, shields and seals are appearance"
