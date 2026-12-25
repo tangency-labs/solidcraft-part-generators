@@ -8,7 +8,7 @@ on your left. The letters, each on the feature its lines end at on the page:
   thickness   the printed one is the foot's, z = 0 to the pocket floor; the upright's is printed on HBLFSNF5 only
   holes       foot: distance from the back of the upright, upright: height over the underside of the foot; the two legs never swap
   tab height  underside of the foot, or back of the upright, to the tip of the tab; a leg without tabs has nothing past its mounting face
-  C           one M5 thread in each side wall, 12 from both mounting faces
+  C           one M5 thread in each side wall, 12 from both mounting faces, from the side face to the pocket
 
 A size scaled from the figure or chosen is never compared: it is a GAP row.
 """
@@ -61,6 +61,7 @@ class Check:
         bodies = measurement.get("bodies", [])
         self.body = bodies[0] if len(bodies) == 1 else {}
         self.rows.eq("closed bodies", 1, len(bodies) if all(b.get("closed") for b in bodies) else 0, self.src)
+        self.inner = []                     # x of the flat walls inside the pocket, from walls()
         self.box = self.body.get("bbox") or {"min": [None] * 3, "max": [None] * 3}
 
     def num(self, name, spec, got):
@@ -114,11 +115,16 @@ class Check:
             self.num(f"cover thread, {side}: from the back of the upright", at, one[2][Y])
             self.num(f"cover thread, {side}: over the underside of the foot", at, one[2][Z])
             self.num(f"cover thread, {side}: starts at the side face", sign * width / 2, one[4] if sign > 0 else one[3])
+            end = one[3] if sign > 0 else one[4]
+            self.true(f"cover thread, {side}: ends at the inner face of its side wall",
+                      end is not None and any(x * sign > width / 2 - 4 and abs(x - end) < TOL for x in self.inner),
+                      "through the wall and no further; the wall itself is not printed")
         self.true("cover holes in the outer side walls only", len(near) >= 2 and all(abs(c[X]) > width / 4 for _, _, c in near if c))
         self.gap("cover thread length (the wall is not printed)", "cover tap drill")
 
     def walls(self, width, foot_t):
         inside = [c[X] for _, c in flats(self.faces, X) if c[Y] > foot_t and c[Z] > foot_t and abs(c[X]) < width / 2 - 0.5]
+        self.inner = inside
         for side, sign in SIDES:
             self.true(f"side wall, {side}: an inner face", any(x * sign > width / 2 - 4 for x in inside))
         return [x for x in inside if abs(x) < 4]
