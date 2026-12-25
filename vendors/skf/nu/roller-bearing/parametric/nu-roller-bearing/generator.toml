@@ -1,0 +1,428 @@
+format = "solidcraft-generator/2"
+id = "nu-roller-bearing"
+name = "SKF single row cylindrical roller bearings NU 2 and NU 3"
+license = "CC0-1.0"
+model = "nu-roller-bearing.sc"
+
+[parameters]
+series = { type = "choice", values = ["2", "3"] }
+bore = { type = "text", min = 1, max = 12 }
+tail = { type = "text", min = 1, max = 12 }
+extra = { type = "text", min = 1, max = 12 }
+
+[[template]]
+pattern = 'NU{series}{bore}[-{tail}][-{extra}]'
+
+[rows."NU202-ECP"]
+source = "S1"
+page = "SKF catalog p.516"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU203-ECP"]
+source = "S1"
+page = "SKF catalog p.516"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU303-ECP"]
+source = "S1"
+page = "SKF catalog p.516"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU204-ECP"]
+source = "S1"
+page = "SKF catalog p.516"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU304-ECP"]
+source = "S1"
+page = "SKF catalog p.516"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU205-ECP"]
+source = "S1"
+page = "SKF catalog p.516"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU305-ECP"]
+source = "S1"
+page = "SKF catalog p.518"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU206-ECP"]
+source = "S1"
+page = "SKF catalog p.518"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU306-ECP"]
+source = "S1"
+page = "SKF catalog p.518"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU207-ECP"]
+source = "S1"
+page = "SKF catalog p.518"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU307-ECP"]
+source = "S1"
+page = "SKF catalog p.518"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU208-ECP"]
+source = "S1"
+page = "SKF catalog p.520"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU308-ECP"]
+source = "S1"
+page = "SKF catalog p.520"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU209-ECP"]
+source = "S1"
+page = "SKF catalog p.520"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU309-ECP"]
+source = "S1"
+page = "SKF catalog p.520"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU210-ECP"]
+source = "S1"
+page = "SKF catalog p.522"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU310-ECP"]
+source = "S1"
+page = "SKF catalog p.522"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU211-ECP"]
+source = "S1"
+page = "SKF catalog p.522"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU311-ECP"]
+source = "S1"
+page = "SKF catalog p.522"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU212-ECP"]
+source = "S1"
+page = "SKF catalog p.524"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU312-ECP"]
+source = "S1"
+page = "SKF catalog p.524"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU213-ECP"]
+source = "S1"
+page = "SKF catalog p.524"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU313-ECP"]
+source = "S1"
+page = "SKF catalog p.524"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU214-ECP"]
+source = "S1"
+page = "SKF catalog p.526"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU314-ECP"]
+source = "S1"
+page = "SKF catalog p.526"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU215-ECP"]
+source = "S1"
+page = "SKF catalog p.526"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU315-ECP"]
+source = "S1"
+page = "SKF catalog p.528"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU216-ECP"]
+source = "S1"
+page = "SKF catalog p.528"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU316-ECP"]
+source = "S1"
+page = "SKF catalog p.528"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU217-ECP"]
+source = "S1"
+page = "SKF catalog p.528"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU317-ECP"]
+source = "S1"
+page = "SKF catalog p.530"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU218-ECP"]
+source = "S1"
+page = "SKF catalog p.530"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU318-ECP"]
+source = "S1"
+page = "SKF catalog p.530"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU219-ECP"]
+source = "S1"
+page = "SKF catalog p.530"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU319-ECP"]
+source = "S1"
+page = "SKF catalog p.532"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU220-ECP"]
+source = "S1"
+page = "SKF catalog p.532"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU320-ECP"]
+source = "S1"
+page = "SKF catalog p.532"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU221-ECP"]
+source = "S1"
+page = "SKF catalog p.532"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU321-ECP"]
+source = "S1"
+page = "SKF catalog p.532"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU222-ECP"]
+source = "S1"
+page = "SKF catalog p.534"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU322-ECP"]
+source = "S1"
+page = "SKF catalog p.534"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU224-ECP"]
+source = "S1"
+page = "SKF catalog p.534"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU324-ECP"]
+source = "S1"
+page = "SKF catalog p.534"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU226-ECP"]
+source = "S1"
+page = "SKF catalog p.536"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU326-ECP"]
+source = "S1"
+page = "SKF catalog p.536"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU228-ECM"]
+source = "S1"
+page = "SKF catalog p.536"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU328-ECM"]
+source = "S1"
+page = "SKF catalog p.536"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU230-ECM"]
+source = "S1"
+page = "SKF catalog p.536"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU330-ECM"]
+source = "S1"
+page = "SKF catalog p.538"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU232-ECM"]
+source = "S1"
+page = "SKF catalog p.538"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU332-ECML"]
+source = "S1"
+page = "SKF catalog p.538"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU234-ECML"]
+source = "S1"
+page = "SKF catalog p.538"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU334-ECM"]
+source = "S1"
+page = "SKF catalog p.538"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU236-ECML"]
+source = "S1"
+page = "SKF catalog p.538"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU336-ECM"]
+source = "S1"
+page = "SKF catalog p.540"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU238-ECML"]
+source = "S1"
+page = "SKF catalog p.540"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU338-ECM"]
+source = "S1"
+page = "SKF catalog p.540"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU240-ECML"]
+source = "S1"
+page = "SKF catalog p.540"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU340-ECML"]
+source = "S1"
+page = "SKF catalog p.540"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU244-ECML"]
+source = "S1"
+page = "SKF catalog p.540"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU344-M"]
+source = "S1"
+page = "SKF catalog p.540"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU248-MA"]
+source = "S1"
+page = "SKF catalog p.542"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU348-MA"]
+source = "S1"
+page = "SKF catalog p.542"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU252-MA"]
+source = "S1"
+page = "SKF catalog p.542"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU352-ECMA"]
+source = "S1"
+page = "SKF catalog p.542"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU256-MA"]
+source = "S1"
+page = "SKF catalog p.542"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU260-M"]
+source = "S1"
+page = "SKF catalog p.542"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU360-ECM"]
+source = "S1"
+page = "SKF catalog p.542"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
+
+[rows."NU264-ECM"]
+source = "S1"
+page = "SKF catalog p.544"
+status = "needs_review"
+note = "Printed d, D, B, F, D1, r1,2 and r3,4; rollers and cage are appearance"
