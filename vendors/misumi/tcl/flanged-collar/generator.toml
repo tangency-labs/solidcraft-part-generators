@@ -35,9 +35,9 @@ l = { min = 10, max = 100 }
 not_guaranteed = [
   "The edges are drawn sharp. The page prints an upper limit for the chamfers of the outside edges, C0.5 or less.",
   "D and H (0 / -0.2), V (+0.3 / +0.1), T (+-0.1) and L (0 / -0.3, or +-0.01 for the precision grade) are drawn at their nominal values. TCB to TCE, TSA to TSE and VKC change a tolerance only and are kept in the part number.",
-  "The printed alterations WCC, VM, VMA, MC, WMC and SLC are refused: they are not drawn. The page gives no figure for WCC on a flanged collar and heads the column with one side.",
+  "The printed alterations VM, VMA, MC, WMC and SLC are refused: they are not drawn. The newest edition of the page no longer offers WCC, a chamfer on both ends.",
   "FTCLSK and FTCLBB have a wall rule by D of their own. Both that rule and the general one by L are applied, so a code that breaks either is refused.",
-  "CC is refused when it is not shorter than L - T, the part it is cut on. The page prints only CC < (D - V)/2.",
+  "CC is refused when it is not shorter than L - T, the part it is cut on. The page prints only CC < (D - V)/2 - 0.5.",
   "One alteration per code. The page forbids a combination for SLC only; combined codes are refused because the page does not show them.",
   "H is taken from the row of its D: D 10.5 to 20 goes with H 12.5 to 30, for example.",
   "Hardness, surface roughness, material and surface treatment are stated as printed and are never checked. The catalog prints no weight, so there is no mass check."

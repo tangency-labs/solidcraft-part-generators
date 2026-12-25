@@ -161,18 +161,62 @@ fn size_problem(typ, name, v) {          // v: the tolerance letters, then the n
     if first == "G" || first == "H" || second == "H" { return fit_problem(name, bore, d, length); }
     ""
 }
+// The word and the size of CC1.5, WCC2.5, CV1.5 or WCV2.5; () when it is none of them
+fn shape_of(alt) {
+    for word in ["WCC", "CC", "WCV", "CV"] {
+        if !alt.starts_with(word) { continue; }
+        let size = alt.sub_string(word.len());
+        if number_shaped(size) { return #{ word: word, size: parse_float(size) }; }
+    }
+    ()
+}
+fn chamfer_problem(name, v, shape) {     // v: the tolerance letters, D, V and T
+    let word = shape.word;
+    let cut = shape.size;
+    let title = name + ": " + word;
+    if cut <= 0.0 || !on_step(cut, 0.5) { return title + " goes in 0.5 mm steps " + page_note(); }
+    let d = parse_float(v[1]);
+    let largest = limit("chamfer_d");
+    if d > largest { return title + " is offered up to D " + shown(largest) + " only " + page_note(); }
+    let ends = 1.0;
+    if word.starts_with("W") { ends = 2.0; }
+    let least = limit("chamfer_left");
+    if parse_float(v[3]) - ends * cut < least - 0.000001 {
+        let text = title + " " + shown(cut);
+        return text + " leaves less than " + shown(least) + " mm of T " + page_note();
+    }
+    let less = limit("chamfer_wall_large");
+    if d <= limit("chamfer_small_d") { less = limit("chamfer_wall_small"); }
+    let under = (d - parse_float(v[2])) / 2.0 - less;
+    if cut < under - 0.000001 { return ""; }
+    let most = shown((under * 1000.0).round() / 1000.0);
+    let text = title + " stays under (D - V)/2 - " + shown(less);
+    text + ", " + most + " mm " + page_note()
+}
+fn bore_change(alt) { alt.starts_with("WVE") && number_shaped(alt.sub_string(3)) }
+fn alteration_problem(typ, name, v, alt) {
+    let codes = cell("types", typ, "alterations");
+    if alt == "" || listed(codes, alt) { return ""; }
+    if alt.contains("-") { return name + ": one alteration per code, not " + alt; }
+    let shape = shape_of(alt);
+    if shape != () { return chamfer_problem(name, v, shape); }
+    if bore_change(alt) {
+        let text = name + ": the alteration " + alt;
+        text += " is printed " + page_note();
+        return text + " but not made here: the page says neither which V goes with it nor how large it may be";
+    }
+    let text = name + ": " + alt;
+    text += " is not an alteration of " + typ;
+    text + " " + page_note() + "; printed: " + words(codes) + ", CC, WCC, CV, WCV"
+}
 // Why the catalog does not offer the code, or "" when it does; () when it is not written as a code. The checker gives the same words.
 fn problem(typ, rest) {
     let code = split_code(typ, rest);
     if code == () { return (); }
     let name = prefix(typ) + rest;
     let found = size_problem(typ, name, code.v);
-    if found != "" { return found; }
-    let codes = cell("types", typ, "alterations");
-    if code.alt == "" || listed(codes, code.alt) { return ""; }
-    let text = name + ": " + code.alt;
-    text += " is not an alteration of " + typ;
-    text + " " + page_note() + "; printed: " + words(codes)
+    if found == "" { found = alteration_problem(typ, name, code.v, code.alt); }
+    found
 }
 fn separated(rest) {                     // one separator between the type and the rest is not part of the code
     for mark in [" ", "-", "_", "/", "."] {
@@ -225,12 +269,26 @@ fn resolve(fields) {
     let v = code.v;
     let bore = parse_float(v[2]);
     let length = parse_float(v[3]);
+    let row = "plain";
+    let lower = 0.0;
+    let straight = length;
+    let cut = 1.0;                       // without a chamfer the cones are switched off; 1 mm only keeps their sizes above zero
+    let shape = shape_of(code.alt);
+    if shape != () {
+        cut = shape.size;
+        row = "one-end";
+        if shape.word.starts_with("W") { row = "both-ends"; }
+        if shape.word.ends_with("CV") { row = "bore-" + row; }
+        if shape.word == "WCC" { lower = cut; }
+        if shape.word.ends_with("CC") { straight = length - lower - cut; }
+        code = #{ v: v, alt: shape.word + shown(cut) };
+    }
     let tail = canonical(typ, code);
     let number = typ + tail;
-    let params = #{ part_type: typ, rest: tail, v: bore, d: parse_float(v[1]), t: length };
+    let params = #{ part_type: typ, rest: tail, v: bore, d: parse_float(v[1]), t: length, lower: lower, straight: straight, cut: cut };
     let props = #{ part_number: number, material: cell("types", typ, "material"), surface_treatment: cell("types", typ, "surface"),
         grade: cell("types", typ, "grade"), tolerance_selection: v[0], description: summary(number) };
-    #{ configuration: "plain", parameters: params, properties: props }
+    #{ configuration: row, parameters: params, properties: props }
 }
 
 fn fields(configuration, parameters) { #{ part_type: parameters.part_type, rest: parameters.rest } }

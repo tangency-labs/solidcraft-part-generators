@@ -15,7 +15,7 @@ V is the bore, D the outside diameter, H and T the diameter and the thickness of
 D + 4 by 5 mm.
 
 One alteration may follow on the types that are neither anodized nor hardened: `-CC<size>` chamfers the end away from the flange. `-TCB` to `-TCE`, `-TSA` to `-TSE`
-and `-VKC` change a tolerance, not the model. The printed `WCC`, `VM`, `VMA`, `MC`, `WMC` and `SLC` are refused, because they are not drawn.
+and `-VKC` change a tolerance, not the model. The printed `VM`, `VMA`, `MC`, `WMC` and `SLC` are refused, because they are not drawn.
 
 A code that the page does not offer is refused with the reason, in the same words from SolidCraft and the checker.
 

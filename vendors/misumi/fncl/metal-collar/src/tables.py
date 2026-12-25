@@ -1,7 +1,7 @@
 """Reader tables of the design, written from data/ (tools/tables)."""
 from .catalogue import FIELDS, FORMS, LIMITS, RANGES, TYPES, _load, shown
 
-TYPE_COLUMNS = ("form", "grade", "wall", "d_max", "long_small", "long_large", "od_tolerance", "material", "surface")
+TYPE_COLUMNS = ("form", "grade", "wall", "d_max", "long_large", "od_tolerance", "material", "surface")
 RANGE_COLUMNS = ("d_from", "d_to", "v_gap", "fit_gap")
 
 

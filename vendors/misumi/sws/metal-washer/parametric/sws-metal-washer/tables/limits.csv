@@ -2,3 +2,8 @@ key,value
 wall,2
 fit_d,9
 fit_large,31
+chamfer_d,20
+chamfer_left,5
+chamfer_small_d,16
+chamfer_wall_small,0.7
+chamfer_wall_large,1

@@ -45,18 +45,18 @@ def built(code):
 
 
 def replies(part):
-    """(bodies, faces, edges, threads) of a round part along Z with bores along Z."""
-    body = part.solids['Washer']
-    low, high, r = body['low'], body['high'], body['r']
-    faces, edges = recipe_replies.coaxial(2, [0.0, 0.0], [(low, high, r)], low, high, hole=False)
-    bores = {}
-    for name, s in part.solids.items():
-        if name != 'Washer' and 'r' in s:
-            bores.setdefault(tuple(round(v, 6) for v in s['at']), []).append((s['low'], s['high'], s['r']))
-    for at, cuts in bores.items():
-        more = recipe_replies.coaxial(2, list(at), cuts, low, high, hole=True)
-        faces += more[0]
-        edges += more[1]
+    """(bodies, faces, edges, threads) of the washer: the straight outside, the bore, and the cones at the ends of either."""
+    middle, upper, lower, bore, wide, wide_low = (part.solids.get(name) for name in ('Washer', 'UpperEnd', 'LowerEnd', 'Bore', 'BoreUpper', 'BoreLower'))
+    at, r = [0.0, 0.0], middle['r']
+    low, high = lower['low'] if lower else middle['low'], upper['high'] if upper else middle['high']
+    faces, edges = recipe_replies.coaxial(2, at, [(middle['low'], middle['high'], r)], middle['low'], middle['high'], hole=False)
+    inner = wide_low['high'] if wide_low else bore['low'], wide['low'] if wide else bore['high']
+    more = recipe_replies.coaxial(2, at, [(*inner, bore['r'])], *inner, hole=True)
+    faces, edges = faces + more[0], edges + more[1]
+    for cone, radius, z in ((upper, 'top', high), (lower, 'r', low), (wide, 'top', high), (wide_low, 'r', low)):
+        if cone:
+            edges.append(recipe_replies.ring(2, at, cone[radius], z))
+            faces.append({'surface_type': 'cone', 'plane_normal': None, 'centroid': [0.0, 0.0, (cone['low'] + cone['high']) / 2]})
     return [{'name': 'Main', 'closed': True, 'bbox': {'min': [-r, -r, low], 'max': [r, r, high]}}], faces, edges, part.thread_replies()
 
 
@@ -167,7 +167,26 @@ class Readers(unittest.TestCase):
                     self.offered(code(typ, 'NN', 10, 25, 5, f'-{lead}{last}'), typ in types and last in 'BCDE')
         self.offered(code('SWSC', 'NN', 10, 25, 5, '-TCB-TCC'), False)
 
+    def test_chamfers(self):
+        # 2019 US p.2313, edition _001: 0.5 steps, T less the chamfers >= 5, D <= 20, under (D - V)/2 - 0.7 up to D 16 and - 1 from D 16.5
+        for word in ('CC', 'CV', 'WCC', 'WCV'):
+            ends = 2 if word[0] == 'W' else 1
+            for v, d, largest in ((8, 20, 4.5), (3, 5.5, .5), (4, 16, 5), (9.5, 16, 2.5), (9.5, 16.5, 2), (18, 20, 0), (14, 16, 0)):
+                for size in (0, .5, 1, 1.2, 2, 2.5, 3, 4.5, 5, 5.5):
+                    for t in (5, 6, 7.5, 10):
+                        fits = size > 0 and size != 1.2 and size <= largest and t - ends * size >= 5
+                        self.offered(code('SWSC', 'NN', v, d, t, f'-{word}{size:g}'), fits)
+            self.offered(code('SWMB', 'NN', 8, 21, 10, f'-{word}1'), False)
+            for typ in STANDARD + PRECISION:
+                self.offered(code(typ, 'GH', 8, 20, 10, f'-{word}1.5'), True)
+        for alt in ('CC', 'CV', 'CC1-CV1', 'CC1-WCC1', 'TCB-CC1', 'CVC1', 'CC01'):
+            self.offered(code('SWSC', 'NN', 8, 20, 10, '-' + alt), False)
+
+    def test_another_bore_in_tenths_is_refused(self):
+        self.assertIn('the page says neither which V goes with it', self.same(code('SWSC', 'NN', 15, 20, 5, '-WVE15.2'))[1])
+
     def test_other_spellings(self):
+        self.assertEqual(self.same('SWSC-NN-D20-V8-T10-CC1.0'), ('SWSC-NN-D20-V8-T10-CC1', None))
         want = code('SWSC', 'GH', 10, 25, 5)
         for text in (want.lower(), want.replace('-GH', 'GH'), want.replace('D25', 'D25.0')):
             self.assertEqual(self.same(text), (want, None))
@@ -184,6 +203,26 @@ class Shape(unittest.TestCase):
             other = code('SWSC', 'NN', v, d, l)
             self.assertTrue(failed(want, replies(built(other))), other)
             self.assertTrue(failed(other, replies(built(want))), other)
+
+    def test_the_chamfer_rows_measure_each_chamfer(self):
+        for word, solids in (('CC', ('UpperEnd',)), ('WCC', ('UpperEnd', 'LowerEnd')), ('CV', ('BoreUpper',)), ('WCV', ('BoreUpper', 'BoreLower'))):
+            text = code('SWSC', 'NN', 8, 20, 10, f'-{word}2')
+            for name in solids:
+                end, rim = ('lower', 'r') if name.endswith(('LowerEnd', 'BoreLower')) else ('upper', 'top')
+                part = built(text)
+                part.solids[name][rim] += .1
+                self.assertIn(f'chamfer at the {end} end, across the face', failed(text, replies(part)), (word, name))
+            row = failed(text, replies(built(code('SWSC', 'NN', 8, 20, 10))))
+            self.assertLessEqual({'chamfer at the upper end, across the face', 'chamfer at the upper end, along the axis'}, row, word)
+
+    def test_which_end_and_which_wall_is_chamfered(self):
+        texts = [code('SWSC', 'NN', 8, 20, 10, tail) for tail in ('', '-CC2', '-WCC2', '-CV2', '-WCV2', '-CC1.5', '-CV1.5')]
+        for one in texts:
+            for other in texts:
+                self.assertEqual(failed(one, replies(built(other))) == set(), one == other, (one, other))
+        for text in texts:
+            wrong = failed(text, turned_over(replies(built(text)), 10))
+            self.assertEqual(bool(wrong), '-C' in text, text)
 
     def test_letters_change_no_geometry(self):
         for text in (code('SWSC', 'GH', 10, 25, 5), code('SWSS', 'XN', 10, 25, 5, '-TCB'), code('SWMC', 'HX', 10, 25, 5, '-TSE')):

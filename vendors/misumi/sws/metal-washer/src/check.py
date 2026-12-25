@@ -1,7 +1,8 @@
 """Spec check of an inserted MISUMI metal washer with a tolerance selection against 2019 US pp.2312-2313, read from data/ on its own (never the design's tables).
 
-The washer stands on z = 0 along the Z axis and its bore V goes through. Checked: one closed body; D, T and V by every circular edge with its height; the
-cylinder faces; no thread. The sizes are the nominal ones: the tolerance letters change no geometry. The small edge chamfers (C0.2 or less, or C0.5 or
+The washer stands on z = 0 along the Z axis and its bore V goes through. A chamfer on the outside (CC) or on the bore (CV) is at the upper end, z = T; WCC
+and WCV are at both ends. Checked: one closed body; D, T and V by every circular edge with its height; each chamfer by its size across the face and along
+the axis; the cylinder faces; no thread. The sizes are the nominal ones: the tolerance letters change no geometry. The small edge chamfers (C0.2 or less, or C0.5 or
 less) are not drawn.
 """
 import math
@@ -36,6 +37,13 @@ def stations(found, radius):
     return sorted({round(z, 3) + 0.0 for r, z in found if abs(r - radius) < TOL})
 
 
+def chamfer_size(found, radius, z, inside):
+    """(across the face, along the axis) of the chamfer between the end face at z and the wall of this radius; None for what is not there."""
+    face, wall = [r for r, at in found if abs(at - z) < TOL], stations(found, radius)
+    across = None if not face else min(face) - radius if inside else radius - max(face)
+    return across, min((abs(at - z) for at in wall), default=None)
+
+
 def spelled(values):
     return ", ".join(f"{v + 0.0:.3f}" for v in values) or "none"
 
@@ -51,10 +59,20 @@ def evaluate(part, bodies, faces, edges, threads):
     half = part.d / 2
     for name, want, got in (("D/2 toward -X", -half, lo[0]), ("D/2 toward +X", half, hi[0]), ("D/2 toward -Y", -half, lo[1]), ("D/2 toward +Y", half, hi[1])):
         rows.num(name, want, got, TOL, src, "nominal")
-    found, ends = rings(edges), spelled([0.0, part.t])
-    rows.eq("edges of D at z", ends, spelled(stations(found, half)), src)
-    rows.eq("edges of the bore V at z", ends, spelled(stations(found, part.v / 2)), src, "through")
-    rows.eq("other round edges", 0, sum(abs(r - half) > TOL and abs(r - part.v / 2) > TOL for r, _ in found), src)
+    found, whole = rings(edges), [0.0, part.t]
+    shorter = [part.cut if part.both else 0.0, part.t - part.cut]
+    rows.eq("edges of D at z", spelled(whole if part.inside else shorter), spelled(stations(found, half)), src)
+    rows.eq("edges of the bore V at z", spelled(shorter if part.inside else whole), spelled(stations(found, part.v / 2)), src, "through")
+    known = [part.v / 2, half]
+    if part.cut:
+        wall = part.v / 2 if part.inside else half
+        known.append(wall + part.cut if part.inside else wall - part.cut)
+        rows.eq("edges of the chamfer at z", spelled(whole if part.both else [part.t]), spelled(stations(found, known[-1])), src, part.alteration)
+        for end, z in (("upper", part.t), ("lower", 0.0))[:2 if part.both else 1]:
+            across, along = chamfer_size(found, wall, z, part.inside)
+            rows.num(f"chamfer at the {end} end, across the face", part.cut, across, TOL, src, part.alteration)
+            rows.num(f"chamfer at the {end} end, along the axis", part.cut, along, TOL, src, "45 degrees, as a C dimension means")
+    rows.eq("other round edges", 0, sum(all(abs(r - v) > TOL for v in known) for r, _ in found), src)
     rows.eq("radii of the cylinder faces", spelled([part.v / 2, half]), spelled(walls(faces)), src)
     rows.eq("threads", 0, len(threads), src)
     left_out = [("small edge chamfers", "C0.2 or less up to D 16, C0.5 or less above"), ("tolerances of D and V", part.selection), ("material and surface treatment", part.material)]

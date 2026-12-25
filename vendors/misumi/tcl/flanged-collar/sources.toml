@@ -3,10 +3,10 @@ clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from anoth
 
 [[source]]
 id = "S1"
-sha256 = "7e6ea0a05f9df0bf8bbb417e6ed335ef4cf0857ced7684fc38ade45af4970286"
+sha256 = "ec28e800482f463e39901706c3848122d2310b003e41d7f544e587da381ce4f0"
 catalogue = "MISUMI FA catalog 2019 US: Metal Collars, Flanged"
-url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2330_002.pdf"
-pages = "2330-2331 (both pages of the PDF, edition _002)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2330_003.pdf"
+pages = "2330-2331 (both pages of the PDF); newest edition: _003"
 
 [[dimension]]
 id = 1
@@ -76,4 +76,4 @@ source = ["S1"]
 source_text = "printed table and notes"
 page = "2331 Alterations"
 status = "published"
-note = "data/ranges.csv, column v_gap_h7, and data/limits.csv; CC in 0.5 mm steps, under (D - V)/2, on the end away from the flange as the figure draws it."
+note = "data/ranges.csv, column v_gap_h7, and data/limits.csv; CC in 0.5 mm steps, under (D - V)/2 - 0.5, on the end away from the flange as the figure draws it."

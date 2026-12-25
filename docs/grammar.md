@@ -2014,9 +2014,9 @@ Source: MISUMI FA catalog 2019 US, pp.2330-2331.
 | V | 2, 2.6, 3 to 55 in 0.5 steps, inside the printed wall conditions; L is at most V x 8 | pp.2330-2331 |
 | D, H | 4 to 20 in 0.5 steps, 21 to 60 in 1 mm steps; H in the range of the D, D + 2 or more | pp.2330-2331 |
 | T, L | 1 to 20 in 1 mm steps (precision grade 0.5), at most L - 1 (FTCLBB L - 2); L 10 to 100 in 0.1 steps | pp.2330-2331 |
-| alteration | TCB, TCC, TCD, TCE (standard grade), TSA to TSE (precision grade), VKC, CC; none for the standard, anodized and hardened types | p.2331 |
+| alteration | TCB, TCC, TCD, TCE (standard grade), TSA to TSE (precision grade), VKC, CC in 0.5 steps under (D - V)/2 - 0.5; none for the standard, anodized and hardened types | p.2331 |
 
-Refused although printed: WCC, VM, VMA, MC, WMC and SLC, which are not drawn, and two alterations in one code.
+Refused although printed: VM, VMA, MC, WMC and SLC, which are not drawn, and two alterations in one code.
 
 ## misumi.fncl.metal-collar
 
@@ -2024,16 +2024,17 @@ Refused although printed: WCC, VM, VMA, MC, WMC and SLC, which are not drawn, an
 
 | Field | Allowed values | Source |
 | --- | --- | --- |
-| type, standard grade | FNCL, FNCLC, FNCLB, FNCLM, FNCLR, FNCLBB, FNCLA, FNCLAB, FNCLSS, FNCLSSR | p.2326 |
-| type, precision grade | FAC, FACS, FABSC, FAMSC, FARSC, FAASC, FSASC, FSASCR (the last three up to D 60) | p.2326 |
+| type, standard grade | FNCL, FNCLC, FNCLB, FNCLM, FNCLR, FNCLBB, FNCA, FNCLA, FNCLAB, FNCLSS, FNCLSSR | p.2326 |
+| type, precision grade | FAC, FACS, FABSC, FAMSC, FARSC, FNCAA, FAASC, FSASC, FSASCR (the last four up to D 60) | p.2326 |
 | V | 2, 2.6, 3 to 90 in 0.5 steps, inside the printed wall conditions | p.2326 |
 | D | 4 to 20 in 0.5 steps, 21 to 100 in 1 mm steps | p.2326 |
-| L | 10 to 100 in 0.1 steps, at most V x 8; up to 75 for some types and D | p.2326 |
-| CC, WCC | chamfer at one end or both, 0.5 to 10 in 0.5 steps | p.2327 |
+| L | 10 to 100 in 0.1 steps, at most V x 8; up to 64 for D up to 10 in the standard grade, up to 75 for FNCA, FNCLA and FNCLAB from D 76 | p.2326 |
+| CC, WCC | chamfer on the outside at one end or both, 0.5 to 10 in 0.5 steps, under (D - V)/2 - 0.7 (D up to 16) or - 1 | p.2327 |
+| CV, WCV | the same on the bore, from 1, D up to 20 | p.2327 |
 | AC-Q, WAC-Q | taper at one end or both, 0.5 steps, Q 15, 20, 30 or 60 | p.2327 |
 | VKC, DKC, HKC, VKC-DKC, VKC-HKC | tolerances of the bore and the outside | p.2327 |
 
-Refused although printed: VM, VMA, MC, WMC and SLC, and VKC where it adds a relief to the bore. They are not drawn.
+Refused although printed: VM, VMA, MC, WMC and SLC, which are not drawn, and CVE, another bore, for which the page gives two step sizes and no V.
 
 ## misumi.snc.metal-collar
 
@@ -2062,6 +2063,9 @@ Refused although printed: VM, VMA, MC, WMC and SLC, and VKC where it adds a reli
 | D | 5 to 20 in 0.5 steps, 21 to 60 in 1 mm steps; with G or H from 9 | p.2312 |
 | T | 1 to 10 in 0.1 steps; from 3 in 304 stainless steel, from 2 with G or H and D 31 or more | p.2312-2313 |
 | alteration | TCB, TCC, TCD, TCE (standard grade), TSB, TSC, TSD, TSE (precision grade): another tolerance of T | p.2313 |
+| CC, WCC, CV, WCV | chamfer on the outside or on the bore, at one end or both, in 0.5 steps; D up to 20, 5 mm of T left, under (D - V)/2 - 0.7 (D up to 16) or - 1 | p.2313 |
+
+Refused although printed: WVE, another bore in 0.1 mm steps; the page does not say which V goes with it.
 
 ## misumi.pxa.indexing-plunger
 

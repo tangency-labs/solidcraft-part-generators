@@ -179,11 +179,19 @@ class Readers(unittest.TestCase):
                 self.offered(f'{typ}{tail}-{alt}', plain)
             for alt in ('TSA', 'TSB', 'TSC', 'TSD', 'TSE'):
                 self.offered(f'{typ}{tail}-{alt}', precise)
-            for alt in ('VKC', 'CC1', 'CC4.5'):
+            for alt in ('VKC', 'CC1', 'CC4'):
                 self.offered(f'{typ}{tail}-{alt}', plain or precise)
-            for alt in ('CC5', 'CC0', 'CC1.2', 'CC', 'WCC1', 'VM4', 'VMA4', 'MC3', 'WMC5', 'SLC', 'TCA', 'TCB-CC1'):
+            for alt in ('CC4.5', 'CC5', 'CC0', 'CC1.2', 'CC', 'WCC1', 'VM4', 'VMA4', 'MC3', 'WMC5', 'SLC', 'TCA', 'TCB-CC1'):
                 self.offered(f'{typ}{tail}-{alt}', False)
         self.offered('TCLB10-20-20-TCB', False)
+
+    def test_the_limit_of_cc(self):
+        for v, d, h, largest in ((2.6, 10, 12, 3), (6, 10, 12, 1), (10.5, 20, 30, 4), (17, 20, 30, .5), (30, 60, 70, 14)):
+            self.offered(f'FTCLBB-V{v:g}-D{d}-H{h}-T3-L20-CC{largest:g}', d - v >= {10: 2, 20: 4, 60: 6}[d])
+            self.offered(f'FTCLSS-V{v:g}-D{d}-H{h}-T3-L20-CC{largest:g}', True)
+            self.offered(f'FTCLSS-V{v:g}-D{d}-H{h}-T3-L20-CC{largest + .5:g}', False)
+        self.offered('FTCLSS-V18-D20-H30-T4-L20-CC0.5', False)     # (D - V)/2 - 0.5 is 0.5, and CC stays under it
+        self.assertIn('WCC1 is not printed', self.same('FTCLSS-V10-D20-H30-T4-L20-WCC1')[1])
 
     def test_bore_tolerance_vkc(self):
         for v, d, h, length, fits in ((3, 5.5, 8, 12, False), (2.6, 6, 8, 12, False), (3, 6, 8, 15, True), (3, 6, 8, 15.1, False), (17, 20, 30, 20, True), (17.5, 20, 30, 20, False), (24, 30, 33, 20, True),
@@ -205,7 +213,7 @@ class Shape(unittest.TestCase):
         self.assertEqual((part.v, part.d, part.h, part.t, part.length), (10, 20, 24, 5, 60))
 
     def test_the_flange_is_at_the_lower_end(self):
-        for code, length in (('TCLB10-20-60', 60), ('FTCLB-V10.5-D20-H30-T4-L23.8', 23.8), ('FTCLS-V30-D60-H70-T20-L100-CC14.5', 100)):
+        for code, length in (('TCLB10-20-60', 60), ('FTCLB-V10.5-D20-H30-T4-L23.8', 23.8), ('FTCLS-V30-D60-H70-T20-L100-CC14', 100)):
             wrong = failed(code, turned_over(replies(built(code)), length))
             self.assertLessEqual({'edges of the flange H at z', 'edges of D at z'}, wrong, code)
 

@@ -6,6 +6,7 @@ wall_short,1
 wall_long,3
 h_over_d,2
 l_over_v,8
+cc_wall,0.5
 h7_d,6
 h7_v,3
 h7_l,5

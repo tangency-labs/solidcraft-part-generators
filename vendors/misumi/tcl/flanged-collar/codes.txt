@@ -77,9 +77,9 @@ FTCLSS-V4-D6-H8-T2-L20-VKC
 FTCLMB-V10.5-D20-H30-T4-L23.8-VKC
 FTCLBB-V24-D30-H32-T5-L30-VKC
 FTCLB-V10.5-D20-H30-T4-L23.8-CC1.5
-FTCLS-V30-D60-H70-T20-L100-CC14.5
+FTCLS-V30-D60-H70-T20-L100-CC14
 FTCLMC-V10-D20-H30-T9-L10-CC0.5
-FTCLBB-V6-D10-H12-T3-L15-CC1.5
+FTCLBB-V6-D10-H12-T3-L15-CC1
 # Refused, with the reason both readers give.
 !TCLB7-20-30  # TCLB7-20-30: V 7 is not listed (2019 US catalog p.2330-2331); listed: 2, 3, 4, 5, 6, 8, 10, 12, 15, 16, 20, 25, 30
 !TCLB2-12-10  # TCLB2-12-10: D 12 is not listed for V 2 (2019 US catalog p.2330-2331); listed: 5, 6, 8, 10
@@ -109,10 +109,12 @@ FTCLBB-V6-D10-H12-T3-L15-CC1.5
 !FTCLB-V10-D20-H30-T4-L20-TCB-CC1  # FTCLB-V10-D20-H30-T4-L20-TCB-CC1: one alteration per code, not TCB-CC1
 !FTCLB-V10-D20-H30-T4-L20-SLC  # FTCLB-V10-D20-H30-T4-L20-SLC: the alteration SLC is printed (2019 US catalog p.2330-2331) but not drawn here; drawn: CC; without a change of shape: TCB to TCE, TSA to TSE, VKC
 !FTCLB-V10-D20-H30-T4-L20-MC3  # FTCLB-V10-D20-H30-T4-L20-MC3: the alteration MC3 is printed (2019 US catalog p.2330-2331) but not drawn here; drawn: CC; without a change of shape: TCB to TCE, TSA to TSE, VKC
-!FTCLB-V10-D20-H30-T4-L20-WCC2.5  # FTCLB-V10-D20-H30-T4-L20-WCC2.5: the alteration WCC2.5 is printed (2019 US catalog p.2330-2331) but not drawn here; drawn: CC; without a change of shape: TCB to TCE, TSA to TSE, VKC
+!FTCLB-V10-D20-H30-T4-L20-WCC2.5  # FTCLB-V10-D20-H30-T4-L20-WCC2.5: the alteration WCC2.5 is not printed (2019 US catalog p.2330-2331)
 !FTCLB-V10-D20-H30-T4-L20-KC  # FTCLB-V10-D20-H30-T4-L20-KC: the alteration KC is not printed (2019 US catalog p.2330-2331)
-!FTCLB-V10-D20-H30-T4-L20-CC5  # FTCLB-V10-D20-H30-T4-L20-CC5: CC goes in 0.5 mm steps and stays under (D - V)/2, 5 mm (2019 US catalog p.2330-2331)
-!FTCLB-V10-D20-H30-T4-L20-CC1.2  # FTCLB-V10-D20-H30-T4-L20-CC1.2: CC goes in 0.5 mm steps and stays under (D - V)/2, 5 mm (2019 US catalog p.2330-2331)
+!FTCLB-V10-D20-H30-T4-L20-CC4.5  # FTCLB-V10-D20-H30-T4-L20-CC4.5: CC goes in 0.5 mm steps and stays under (D - V)/2 - 0.5, 4.5 mm (2019 US catalog p.2330-2331)
+!FTCLB-V10-D20-H30-T4-L20-CC1.2  # FTCLB-V10-D20-H30-T4-L20-CC1.2: CC goes in 0.5 mm steps and stays under (D - V)/2 - 0.5, 4.5 mm (2019 US catalog p.2330-2331)
+!FTCLBB-V2.6-D10-H12-T3-L15-CC3.5  # FTCLBB-V2.6-D10-H12-T3-L15-CC3.5: CC goes in 0.5 mm steps and stays under (D - V)/2 - 0.5, 3.2 mm (2019 US catalog p.2330-2331)
+!FTCLB-V18-D20-H30-T4-L20-CC0.5  # FTCLB-V18-D20-H30-T4-L20-CC0.5: CC goes in 0.5 mm steps and stays under (D - V)/2 - 0.5, 0.5 mm (2019 US catalog p.2330-2331)
 !FTCLB-V10-D20-H30-T10-L11-CC1  # FTCLB-V10-D20-H30-T10-L11-CC1: CC 1 does not fit on the 1 mm beyond the flange
 !FTCLB-V3-D5-H8-T4-L12-VKC  # FTCLB-V3-D5-H8-T4-L12-VKC: VKC needs D 6 and V 3 or more (2019 US catalog p.2330-2331)
 !FTCLB-V9.5-D20-H30-T4-L50-VKC  # FTCLB-V9.5-D20-H30-T4-L50-VKC: VKC needs L of at most V x 5, 47.5 mm (2019 US catalog p.2330-2331)

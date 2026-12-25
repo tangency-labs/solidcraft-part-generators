@@ -3,10 +3,10 @@ clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from anoth
 
 [[source]]
 id = "S1"
-sha256 = "98629cbf059f6cf8331f73166a61e646114a96e0780e9fd70bed3b087cd958d7"
+sha256 = "89e5cc053165a77660d0169863faa141f49e12be2ca20ef37b9d2b08e412e25f"
 catalogue = "MISUMI FA catalog 2019 US: Metal Washers, Counterbored"
-url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2316.pdf"
-pages = "2316-2317 (both pages of the PDF); no edition _002 is published"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2316_001.pdf"
+pages = "2316-2317 (both pages of the PDF); newest edition: _001"
 
 [[dimension]]
 id = 1
@@ -16,7 +16,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "2316 table at the top"
 status = "published"
-note = "data/types.csv; merged cells of material and hardness read as drawn."
+note = "data/types.csv; merged cells of material and hardness read as drawn. Edition _001 prints 440C or 420 stainless steel for WZASH and FWZASH."
 
 [[dimension]]
 id = 2
