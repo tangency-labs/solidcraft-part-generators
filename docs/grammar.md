@@ -1506,3 +1506,17 @@ Stock: `{type}{d}-{L}`, for example `JBAC12-10` or `JBH5-8`. Configurable: `{typ
 P is written with two decimals and L of a configurable type with one; `JBAF10-P4-L8.5` is read as `JBAF10-P4.00-L8.5`. Refused with the type that is
 offered: a length marked * in JBAMC, JBAUN, JBHMC and JBHUC, and d 2 or d 13 in the types whose column has a dash. Refused besides: RS (the
 size of its grooves is not printed), the JBHUF types (only in an older edition of p.1683), and JBAF types with h7, D 12 and P 7.99.
+
+## misumi.rdoc.rod
+
+`{type}{D}-{L}` or, for FRDOC and FRDOS, `{type}-D{D}-L{L}`, each optionally with `-MC{M}` or `-WMC{M}`: `RDOC15-700`, `FRDOC-D11-L113`, `RDOC20-535-MC8`.
+Source: MISUMI FA catalog 2019 US, pp.2490 and 2491.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | RDOC, RDOB, RDOM, RDSS, RDSSB, RDSSM, RD435S, FRDOC (p.2490), RDOF, RDOS, RDOH, RDOA, RDOK, RD52A, RDOG, RDOT, FRDOS (p.2491) | type tables |
+| D | the diameters listed for the type, 3 to 80; 6 to 30 in 1 mm steps for FRDOC and FRDOS | pp.2490, 2491 |
+| L | 1 mm steps in the range printed for D | pp.2490, 2491 |
+| MC, WMC | D 6 to 30: M3 to M16, the sizes printed for D | Part Number Alterations |
+
+Refused: every other size, with the printed ones named, and a configurable code without its letters or hyphens.
