@@ -38,7 +38,7 @@ Data tables (every row cites a source id and page):
 - `data/thicknesses.csv`: 8 rows
 - `data/types.csv`: 24 rows
 
-Sources hash: `sha256:0af802b0bb9dad8f954e95fd5999f27a4eccedee2e7a5a3fc2ba84315c817247` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:d0f16f885b71197e478e6625804cf0046e26005f77181f57620b0a277bc09101` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -65,7 +65,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.wsgc.sponge-washer",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:0af802b0bb9dad8f954e95fd5999f27a4eccedee2e7a5a3fc2ba84315c817247"
+  "sources_hash": "sha256:d0f16f885b71197e478e6625804cf0046e26005f77181f57620b0a277bc09101"
 }
 ```
 

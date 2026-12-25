@@ -36,7 +36,7 @@ source = ["S1"]
 source_text = "printed note"
 page = "2573, Configurable"
 status = "published"
-note = "src/catalogue.py and the reader"
+note = "worked out by the reader and the checker"
 
 [[dimension]]
 id = 4
