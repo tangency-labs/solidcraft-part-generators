@@ -1,0 +1,44 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "0add1fe893691639ab5cc461dd09644ea955ad79"
+sources_hash = "sha256:00b494703bd598dec98827ddaaf1d64b5d834beed55298fa67b327799061087f"
+method = "Pages 1932, 1935 and 1936 were rendered large; every printed size was written down with the feature its extension lines end at, and the holes were counted, before the generator was opened. All 96 specification numbers with shape, bar size, A and case hardening were typed from the pages and compared with data/specs.csv and codes.txt by script; the sizes, the code reader and the three recipes were read line by line against the list. Page 1931 was rendered large and pages 1933 and 1934 were seen as whole pages, only to confirm the numbers that are refused. The PDFs read are the files named in sources.toml (same sha256). Not checked: nothing was built, measured or previewed, no tool of the repository except the hash and hole-count rules was run, and no person has reviewed it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 96 numbers agree. 1936 prints 298, 298H, 299 and 299H in the column A 295.0, where 295 and 296 would be expected; the resin guide type on 1933 prints 295 there."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Eight numbers each with RP (1931), P (1933) and LP (1934), all with a UHMW wear plate. 1931 gives the countersinks as 6 mm deep for an M6 flat head screw, without diameter or angle."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "T 9.0-10.0, W 32.0, S 10.5-11.0 and T 6.0-7.0, W 19.0, S 9.0-9.5 on all three pages. The middle of T and S is drawn and named in not_guaranteed."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "A starts at the upper face of the foot on 1932, at its lower face on 1935 and at the lower end on 1936, and ends where the bend starts, level with the center of R25.0. R25.0 is on the hollow side of the bend. 60.0 degrees is measured to the horizontal, so the end leans 30 degrees out of the upright: toward the foot on 1932, away from it on 1935. 35.0 runs along the bent end from the start of the bend at its hollow face. 100 is the foot side of the upright to the end of the foot. The recipes have all of it so. The outer radii are not printed; they are drawn as inner radius plus T, which not_guaranteed does not name."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "60.0 is the distance between the centers of the slot ends: scaled against the printed 45.0 the centers are 60.2 to 60.8 apart and the whole slot is 71.0 to 72.3 long. The middle is 45.0 from the end of the foot or the lower end, on W/2. README.md and not_guaranteed say about 71 mm overall for every bar; with S 9.0-9.5 it is 69.0 to 69.5."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "A-36 steel, a dash for the coating; the H numbers are case hardened 58-62 Rc, 1.0-1.5 mm deep."
+
+[[holes]]
+codes = "ARL-[0-9]{3}[RL]?H?"
+holes = 0
+source = "S2"
+page = "1932, 1935 and 1936"
+note = "one slot with half-round ends, no round hole"
