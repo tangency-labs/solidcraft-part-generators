@@ -43,7 +43,7 @@ fn whole_holes(size, mounting, length, count, ending) {
  let farther = ending + half;
  let note = "One hole fewer than the pitch allows, so that both end holes stay whole: E = " + shown(farther);
  note += " mm, above the " + shown(half);
- note += " mm (P/2) that p.165 gives for a non-standard rail; ask HIWIN for another E";
+ note += " mm (P/2) that p.165 gives as the maximum for a non-standard rail; HIWIN warns of unstable rail ends above it, so ask HIWIN for another E";
  #{ count: count - 1, ending: farther, note: note }
 }
 fn resolve(fields) {

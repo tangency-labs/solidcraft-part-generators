@@ -35,7 +35,8 @@ def whole_holes(diameter: float, pitch: float, count: int, end: float) -> tuple[
         return count, end, ""
     half = pitch / 2
     return count - 1, end + half, (f"One hole fewer than the pitch allows, so that both end holes stay whole: E = {_mm(end + half)} mm, above the "
-                                   f"{_mm(half)} mm (P/2) that p.128 gives for a non-standard rail; ask HIWIN for another E")
+                                   f"{_mm(half)} mm (P/2) that p.128 gives as the maximum for a non-standard rail; "
+                                   "HIWIN warns of unstable rail ends above it, so ask HIWIN for another E")
 
 
 @dataclass(frozen=True)

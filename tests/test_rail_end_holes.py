@@ -109,7 +109,7 @@ class RollerGuideway(unittest.TestCase):
                 part = rg.parse(code)
                 self.assertEqual(rg.holes_for(part.rail_length, part.rail['P'], part.rail['Es']), (count, end))
                 self.assertEqual((part.holes, part.end_distance), (fewer, farther))
-                self.assertIn(f'E = {farther:g} mm, above the {part.rail["P"] / 2:g} mm (P/2) that p.165 gives', part.notes[0])
+                self.assertIn(f'E = {farther:g} mm, above the {part.rail["P"] / 2:g} mm (P/2) that p.165 gives as the maximum', part.notes[0])
 
     def test_every_length_has_whole_holes_and_all_others_stay(self):
         for size, rail in rg.RAILS.items():
@@ -182,17 +182,22 @@ class EqualEndRails(unittest.TestCase):
                     self.assertGreater(end, hole / 2)
                     self.assertGreaterEqual(count, 2)
                     self.assertEqual((count - 1) * pitch + 2 * end, length)
-                    note = f'E = {end:g} mm, above the {pitch / 2:g} mm (P/2) that p.{page} gives'
+                    note = f'E = {end:g} mm, above the {pitch / 2:g} mm (P/2) that p.{page} gives as the maximum'
                     self.assertEqual((bool(got[2]), note in got[2]), (short, short), (name, size, length))
                     fewer += short
                 self.assertGreater(fewer, 0, (name, size))
 
     def test_short_rails(self):
-        for name, code in (('eg', 'EGR{}R{}'), ('we top', 'WER{}R{}C'), ('we bottom', 'WER{}T{}C')):
+        for name, code in (('eg', 'EGR{}R{}'), ('qw', EQUAL_ENDS['qw'][1]), ('we top', 'WER{}R{}C'), ('we bottom', 'WER{}T{}C')):
             parse = module(f'hiwin.{name[:2]}.guideway', 'catalogue').parse
             for size, printed in EQUAL_ENDS[name][2].items():
                 for length in range(100, 150):
-                    self.assertEqual(placed(name, parse(code.format(size, length)))[:2], expected(length, *printed)[:2], (name, size, length))
+                    try:
+                        part = parse(code.format(size, length))
+                    except ValueError as error:                     # QW: only the block, never the holes, may refuse a short rail
+                        self.assertTrue(name == 'qw' and size != '17' and 'do not fit on this rail length' in str(error), (name, size, length, error))
+                        continue
+                    self.assertEqual(placed(name, part)[:2], expected(length, *printed)[:2], (name, size, length))
 
     def test_codes_txt_builds_a_shortened_rail_of_each_design(self):
         for series, codes in (('eg', ['EGR25R1025']), ('qw', ['QWH35CA1R171ZAC']), ('we', ['WER17R121C', 'WER17T121C'])):

@@ -168,7 +168,8 @@ def rail_holes(size: str, mount: str, length: float) -> tuple[int, float, list[s
         raise NotModelled(f"p.165: a {_mm(length)} mm rail of size {size} has no room for two whole mounting holes; order a longer rail")
     half = rail["P"] / 2
     return count - 1, E + half, [f"One hole fewer than the pitch allows, so that both end holes stay whole: E = {_mm(E + half)} mm, above the "
-                                 f"{_mm(half)} mm (P/2) that p.165 gives for a non-standard rail; ask HIWIN for another E"]
+                                 f"{_mm(half)} mm (P/2) that p.165 gives as the maximum for a non-standard rail; "
+                                 "HIWIN warns of unstable rail ends above it, so ask HIWIN for another E"]
 
 def _size(size):
     if size not in RAILS:
