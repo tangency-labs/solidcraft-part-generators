@@ -1,0 +1,43 @@
+id = "misumi.sws.metal-washer"
+name = "MISUMI metal washers with configurable tolerances (SWS, SWM types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SWSS-NN-D25-V10-T5"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Metal washer", "Spacer washer", "SWSS"]
+keywords = ["washer", "spacer", "spacer ring", "round washer", "precision washer", "tolerance"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "metal-washer"
+generator  = "sws-metal-washer"
+pattern    = '^(?P<type>SW[SM][CBMS])(?P<rest>-[GHNX][HNX]-D[0-9.]+-V[0-9.]+-T[0-9.]+(?:-T[CS][B-E])?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SWSC-GH-D10-V4-T1", "SWMC-GH-D10-V4-T1-TSB"]
+negative_examples = ["SWSC-D10-V4-T1", "SWSC-HG-D10-V4-T1", "FWSB-D10-V5-T3"]
+
+[inputs]
+part_type = { choices = ["SWSC", "SWSB", "SWSM", "SWSS", "SWMC", "SWMB", "SWMM", "SWMS"] }
+v = { min = 3, max = 58 }
+d = { min = 5, max = 60 }
+t = { min = 1, max = 10 }
+
+[guarantee]
+not_guaranteed = [
+  "The small chamfers of all edges are not drawn. The page prints C0.2 or less for D up to 16 and C0.5 or less above.",
+  "The letters after the type choose the tolerances of D (G is g6, H is h7, N is -0.1 / -0.3, X is 0 / -0.2) and of V (H is H7, N is +0.3 / +0.1, X is +0.2 / 0). They are kept in the part number; D, V and T are drawn at their nominal values.",
+  "TCB to TCE (standard grade) and TSB to TSE (precision grade) change the tolerance of T only.",
+  "The page prints a least D of 9 and least walls for G or H as the tolerance values of D and V. They are applied as soon as one of the two has such a letter.",
+  "The note that thicknesses below 3 are not offered in 304 stainless steel names SWSS under both tables; the T >= 3 beside it names SWMS under the precision grade, so both types start at T 3.",
+  "The page marks the precision alterations TSB to TSE as available for the standard grade, next to a figure of the precision tolerance. They are taken for the precision grade, as the ordering example SWMC-...-TSB shows.",
+  "Surface roughness, material and surface treatment are stated as printed or left out and are never checked. The catalog prints no weight, so there is no mass check."
+]

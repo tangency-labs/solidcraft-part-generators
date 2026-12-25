@@ -1,0 +1,18 @@
+format = "solidcraft-generator/2"
+id = "sws-metal-washer"
+name = "MISUMI metal washers with configurable tolerances"
+license = "CC0-1.0"
+model = "sws-metal-washer.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SWSC", "SWSB", "SWSM", "SWSS", "SWMC", "SWMB", "SWMM", "SWMS"] }
+rest = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."plain"]
+source = "S1"
+page = "2019 US pp.2312-2313"
+status = "needs_review"
+note = "One row; V, D and T come from the code"

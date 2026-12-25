@@ -1,0 +1,13 @@
+{"commands": [
+  {"command": "parameters.add", "params": {"name": "part_type", "expression": "SWSC", "unit": "text", "comment": "Ordering type"}},
+  {"command": "parameters.add", "params": {"name": "rest", "expression": "-NN-D60-V30-T10", "unit": "text", "comment": "Ordering code after the type"}},
+  {"command": "parameters.add", "params": {"name": "v", "expression": "30", "unit": "mm", "comment": "V, diameter of the bore"}},
+  {"command": "parameters.add", "params": {"name": "d", "expression": "60", "unit": "mm", "comment": "D, outside diameter"}},
+  {"command": "parameters.add", "params": {"name": "t", "expression": "10", "unit": "mm", "comment": "T, thickness"}},
+  {"command": "component.create", "params": {"name": "Metal washer"}},
+  {"command": "solid.cylinder", "params": {"name": "Washer", "diameter": "d", "height": "t", "base": [0, 0, 0], "axis": "Z", "operation": "new", "body_name": "Main"}},
+  {"command": "solid.cylinder", "params": {"name": "Bore", "diameter": "v", "height": "t", "base": [0, 0, 0], "axis": "Z", "operation": "cut", "targets": ["Main"]}},
+  {"command": "config.configure", "params": {"params": ["part_type", "rest", "v", "d", "t"], "features": []}},
+  {"command": "config.row", "params": {"name": "plain", "values": {"param:v": "30", "param:d": "60", "param:t": "10"}}},
+  {"command": "config.activate", "params": {"row": "plain"}}
+]}

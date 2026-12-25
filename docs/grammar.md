@@ -1639,3 +1639,17 @@ Refused although printed: VM, VMA, MC, WMC and SLC, and VKC where it adds a reli
 | D | 5 to 20 in 0.5 steps, 21 to 60 in 1 mm steps; with G or H from 9 | p.2328 |
 | L | 10 to 100 in 0.5 steps, at most 64 for D up to 10 and at most V x 8 | p.2328-2329 |
 | alteration | LCB, LCC, LCD, LCE (standard grade), LSB, LSC, LSD, LSE (precision grade): another tolerance of L | p.2329 |
+
+## misumi.sws.metal-washer
+
+`{type}-{tolerance of D}{tolerance of V}-D{D}-V{V}-T{T}[-{alteration}]`, for example `SWSC-GH-D10-V4-T1` or `SWMC-GH-D10-V4-T1-TSB`. Source: MISUMI FA catalog 2019 US, pp.2312-2313.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SWSC, SWSB, SWSM, SWSS (standard grade), SWMC, SWMB, SWMM, SWMS (precision grade) | p.2312 |
+| tolerance of D | G, H, N, X | p.2312 |
+| tolerance of V | H, N, X | p.2312 |
+| V | 3 to 58 in 0.5 steps, at most D - 2; with G or H at most D - 6 (D 9 to 30) or D - 12 (D 31 to 60) | p.2312 |
+| D | 5 to 20 in 0.5 steps, 21 to 60 in 1 mm steps; with G or H from 9 | p.2312 |
+| T | 1 to 10 in 0.1 steps; from 3 in 304 stainless steel, from 2 with G or H and D 31 or more | p.2312-2313 |
+| alteration | TCB, TCC, TCD, TCE (standard grade), TSB, TSC, TSD, TSE (precision grade): another tolerance of T | p.2313 |

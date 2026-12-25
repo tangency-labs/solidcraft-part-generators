@@ -1,0 +1,4 @@
+key,value,meaning,source,page,status
+wall,2,V is at most D - 2,S1,2312,published
+fit_d,9,least D with the tolerance G or H,S1,2312,published
+fit_large,31,from this D the second row of fits.csv holds,S1,2312,published

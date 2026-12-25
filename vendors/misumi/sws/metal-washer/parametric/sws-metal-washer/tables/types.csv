@@ -1,0 +1,9 @@
+key,form,grade,l_min,alterations,material,surface
+SWSC,all,standard,1,TCB|TCC|TCD|TCE,1045 carbon steel or equivalent,none printed
+SWSB,all,standard,1,TCB|TCC|TCD|TCE,1045 carbon steel or equivalent,black oxide
+SWSM,all,standard,1,TCB|TCC|TCD|TCE,1045 carbon steel or equivalent,electroless nickel plating
+SWSS,all,standard,3,TCB|TCC|TCD|TCE,304 stainless steel,none printed
+SWMC,all,precision,1,TSB|TSC|TSD|TSE,1045 carbon steel or equivalent,none printed
+SWMB,all,precision,1,TSB|TSC|TSD|TSE,1045 carbon steel or equivalent,black oxide
+SWMM,all,precision,1,TSB|TSC|TSD|TSE,1045 carbon steel or equivalent,electroless nickel plating
+SWMS,all,precision,3,TSB|TSC|TSD|TSE,304 stainless steel,none printed
