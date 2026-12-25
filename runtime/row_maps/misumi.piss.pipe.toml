@@ -1,0 +1,20 @@
+# Row names are the ends: PLAIN for the pipes with a printed V, C05 and C10 for the chamfers of PIPS.
+[[rows]]
+designs = ["piss-pipe"]
+match = "PLAIN"
+data = "ends.csv"
+key = "{key}"
+[rows.values]
+d_dev = "mid(d_lower, d_upper)"
+v_dev = "mid(v_lower, v_upper)"
+
+[[rows]]
+designs = ["piss-pipe"]
+match = "C[0-9]+"
+data = "ends.csv"
+key = "{key}"
+[rows.values]
+d_dev = "mid(d_lower, d_upper)"
+cham = "C"
+[rows.unchecked]
+v_dev = "PIPS prints the wall t, not a bore with limits: always 0"

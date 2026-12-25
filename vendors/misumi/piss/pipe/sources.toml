@@ -1,0 +1,89 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "0968853439d21edc6f3d8defcb8c93341fd2d5819a9a908b6d3df3fd2bfabe66"
+catalogue = "MISUMI FA catalog 2019 US: Steel Pipes, Selectable Inner Diameter / Wall Thickness"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2496_001.pdf"
+pages = "2497 (right page of the PDF); the newer edition of 2019_US_2496.pdf, which no longer offers V 6 for D 25"
+
+[[dimension]]
+id = 1
+item = "D, V or t and the range of L of every size"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2497, both size tables"
+status = "published"
+note = "data/sizes.csv"
+
+[[dimension]]
+id = 2
+item = "Limits D -0.1/-0.2 and V +0.1/+0.3 of PISS, PISK, PISN; D +/-0.5 of PIPS"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2497, both drawings"
+status = "published"
+note = "data/ends.csv; drawn at the middle"
+
+[[dimension]]
+id = 3
+item = "C 0.5 for D 3 to 16 and 1.0 for D 20 to 30, on the outside edge of both ends of PIPS"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2497, C Dimension and drawing"
+status = "published"
+note = "data/ends.csv"
+
+[[dimension]]
+id = 4
+item = "Edges of PISS, PISK and PISN"
+value = ""
+source = ["S1"]
+source_text = "drawing label \"2-C0.5 or less\", twice"
+page = "2497 drawing"
+status = "approximate"
+note = "a limit, not a size: drawn sharp"
+
+[[dimension]]
+id = 5
+item = "Letters: L end face to end face, D outside, V bore, t bore to outside"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2497, both drawings"
+status = "labelled"
+note = "src/check.py measures each on that feature"
+
+[[dimension]]
+id = 6
+item = "LKC, tolerance of L 100 to 500"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2497, Part Number Alterations"
+status = "published"
+note = "no change of shape"
+
+[[dimension]]
+id = 7
+item = "MC and WMC"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2497, Part Number Alterations"
+status = "published"
+note = "refused: no tap drill and no thread length for a short pipe are printed"
+
+[[dimension]]
+id = 8
+item = "Types, materials and surface treatments"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2497, type table"
+status = "published"
+note = "data/types.csv"

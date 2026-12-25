@@ -1533,3 +1533,17 @@ Refused: every other size, with the printed ones named, and a configurable code 
 | MC, WMC | M3 to M16, the sizes printed for B | Part Number Alterations |
 
 Refused: every other size, with the printed ones named.
+
+## misumi.piss.pipe
+
+`{type}{D}-{V}-{L}`, optionally with `-LKC`, and `PIPS{D}-{t}-{L}`: `PISS20-10-400`, `PIPS4-1-125`. Source: MISUMI FA catalog 2019 US, p.2497.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | PISS, PISK, PISN with V; PIPS with t | p.2497 type tables |
+| D | 6 to 30, the sizes of the table; PIPS 3 to 30 | p.2497 size tables |
+| V, t | the bores 3 to 25 or walls 1 to 6 printed for D | p.2497 size tables |
+| L | 1 mm steps, 10 to 1000; PIPS up to 250, 500, 900 or 1000 by D | p.2497 size tables |
+| LKC | L 100 to 500, not for PIPS | Part Number Alterations |
+
+Refused: MC and WMC (no tap drill or short-pipe thread length printed), PIPS with t 0.5 (the printed chamfer takes the whole wall).

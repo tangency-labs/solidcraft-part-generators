@@ -1,0 +1,42 @@
+id = "misumi.piss.pipe"
+name = "MISUMI pipes (PISS, PISK, PISN, PIPS)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "PIPS30-4-100"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Pipe", "Steel pipe", "PISS", "PIPS"]
+keywords = ["tube", "tubing", "hollow bar", "round pipe", "stainless pipe"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "pipe"
+generator  = "piss-pipe"
+pattern    = '^(?P<type>PIS[SKN]|PIPS)(?P<rest>[1-9]\d?-\d{1,2}(?:\.5)?-[1-9]\d{1,3}(?:-LKC)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", joined = "{rest}" }
+examples          = ["PISS20-10-400", "PIPS4-1-125"]
+negative_examples = ["PISS20-400", "PIPS4-1"]
+
+[inputs]
+part_type = { choices = ["PISS", "PISK", "PISN", "PIPS"] }
+D = { choices = ["3", "4", "5", "6", "8", "10", "12", "13", "14", "15", "16", "20", "25", "30"] }
+V = { choices = ["3", "4", "5", "6", "8", "10", "12", "15", "16", "20", "25"] }
+t = { choices = ["1", "1.5", "2", "2.5", "3", "4", "5", "6"] }
+L = { min = 10, max = 1000 }
+
+[guarantee]
+not_guaranteed = [
+  "The edges of PISS, PISK and PISN are drawn sharp: the page prints only \"C0.5 or less\".",
+  "D and V of PISS, PISK and PISN are drawn at the middle of their printed limits; a real pipe lies anywhere within them.",
+  "PIPS is drawn at its nominal D; the printed limits are +/-0.5 mm. The edges of its bore are drawn sharp, as on the page.",
+  "Tapped ends (MC, WMC) and PIPS with a wall of 0.5 mm are refused.",
+  "Length tolerances (also LKC), material, surface treatment and roughness are stated as printed and never checked."
+]
