@@ -1,0 +1,17 @@
+== GEAHBS0.8-68-7-B-34
+PASS      one closed gear body                          spec         1  got          1           [S1 2019 US p.1475]
+PASS      toothed zone starts at x = 0                  spec         0  got     0.0000  +-1e-05  [S1 2019 US p.1475]
+PASS      L overall length                              spec        19  got    19.0000  +-1e-05  [S1 2019 US p.1475]
+PASS      teeth on the x = 0 face                       spec        68  got         68           [S1 2019 US p.1475]
+PASS      tooth thickness on the tip circle D           spec    0.6335  got     0.6335  +-0.005  [S1 2019 US p.1475] involute, no backlash
+GAP       a tooth is centered on the tapped hole (+Y)   spec not printed  got          -           [S1 2019 US p.1475] chosen; never checked
+PASS      tooth flanks on the x = 0 face                spec       136  got        136           [S1 2019 US p.1475]
+PASS      flank distance from the involute              spec         0  got     0.0001  +-0.015  [S1 2019 US p.1475] module 0.8, 20 degrees
+PASS      G root diameter                               spec      52.4  got    52.4000  +-0.0001 [S1 2019 US p.1475]
+PASS      D tip diameter                                spec        56  got    56.0000  +-0.0001 [S1 2019 US p.1475]
+PASS      P bore                                        spec        34  got    34.0000  +-0.0001 [S1 2019 US p.1475]
+PASS      B: the teeth end, the hub (l1) goes on to +X  spec         7  got     7.0000  +-1e-05  [S1 2019 US p.1475]
+PASS      H hub diameter at x = L                       spec        46  got    46.0000  +-0.0001 [S1 2019 US p.1475] hub on the +X side
+PASS      no tapped hole                                spec         0  got          0           [S1 2019 US p.1475]
+PASS      number of holes, counted on the page          spec         1  got          1           [S1 p.1474] the shaft bore; straight bore types have no tapped hole
+14/14 passed, 1 declared gap (GAP rows: shown, not counted)

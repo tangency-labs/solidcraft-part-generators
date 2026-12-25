@@ -1,0 +1,132 @@
+format = "solidcraft-generator/2"
+id = "fxcb-standard"
+name = "MISUMI cantilever shaft, threaded pilot, with tapped end, standard collar"
+license = "CC0-1.0"
+model = "fxcb-standard.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["FXCB", "PFXCB", "SFXCB", "FXNCB", "PFXNCB", "SFXNCB"] }
+rest = { type = "text", min = 1, max = 48, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."6A"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."8A"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."10A"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."13"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."17"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."18"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."20A"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."22"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."22A"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."25A"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."30A"]
+source = "S1"
+page = "2019 US p.922"
+status = "needs_review"
+note = "Printed collar, shaft and thread sizes; tap drill, drill point, chamfers and reliefs are not printed"

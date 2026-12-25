@@ -1,0 +1,38 @@
+format = "solidcraft-generator/2"
+id = "kncl-metal-collar"
+name = "MISUMI metal collars"
+license = "CC0-1.0"
+model = "kncl-metal-collar.sc"
+
+[parameters]
+hard_type = { type = "choice", values = ["NCLCH", "ASH", "NCLBH", "ASC", "NCLMH", "PASC", "NCLSSH", "SASCH", "FNCLCH", "FAS", "FNCLBH", "FASC", "FNCLMH", "FPASC", "FNCSK", "FASK", "FNCSKB", "FASKB", "FNCSKM", "FASKM", "FNCLSH", "FSASCH"] }
+plain_type = { type = "choice", values = ["KNCLB", "KNCLM", "KNCLSS", "NCLC", "ACSC", "NCLB", "ABSC", "NCLM", "AMSC", "NCLA", "AASC", "NCLSS", "SASC"] }
+v_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+outer_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+length_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+alt = { type = "text", min = 1, max = 8, escape = "[A-Za-z0-9]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._ -]" }
+
+[[template]]    # p.2325: the hardened types name V, D and L
+pattern = '{hard_type}\-V{v_code}\-D{outer_code}\-L{length_code}[\-{alt}]'
+
+[[template]]    # anything else after a hardened type: refused, with the right spelling where there is one
+pattern = '{hard_type}{joined}'
+
+[[template]]    # p.2324: V follows the type directly
+pattern = '{plain_type}{v_code}\-{outer_code}\-{length_code}[\-{alt}]'
+
+[[template]]
+pattern = '{plain_type}{joined}'
+
+[rows."to-16"]
+source = "S1"
+page = "2019 US pp.2324-2325"
+status = "needs_review"
+note = "Chamfer only: the largest printed value for D 16 and smaller; V, D and L come from the code"
+
+[rows."over-16"]
+source = "S1"
+page = "2019 US pp.2324-2325"
+status = "needs_review"
+note = "Chamfer only: the largest printed value for D above 16; V, D and L come from the code"

@@ -1,0 +1,5 @@
+key,low,high,less,of,meaning,source,page,status
+L,50,300,,,length,S1,1156,published
+d,19,55,5,D,"seat at both ends, H7",S1,1156,published
+B,4,15,,,depth of each seat,S1,1156,published
+P,15,53,2,d,bore between the seats,S1,1156,published

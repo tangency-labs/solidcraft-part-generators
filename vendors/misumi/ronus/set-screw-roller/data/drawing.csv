@@ -1,0 +1,5 @@
+key,value,meaning,source,page,status
+bore_land,2,"length of d H7 at each end when the bore has a relief, as a multiple of d",S1,1154,labelled
+relief_over,1,relief diameter: d plus this,S1,1154,labelled
+l_tolerance,"+2/0 mm (lining), 0/-0.2 mm (core)",tolerances of L and of the total length,S1,1154,labelled
+d_tolerance,+-0.2 mm,tolerance of D,S1,1154,labelled

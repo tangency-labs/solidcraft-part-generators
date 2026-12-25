@@ -1,0 +1,54 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "077a0a7a6440edbd1f853a264e70514cb80b3d10"
+sources_hash = "sha256:76a04183ec4de898d60b8702ce430350c2cc1093b621ce71121175354a3e9eb0"
+method = "p.1526 rendered large and read before the generator was opened; the A and B table and the pin body table typed from the page image and compared with data/lengths.csv and data/pins.csv by script (62 + 12 rows, no difference); screw table compared by eye; the relation L - F + b/2 = A recomputed; each letter followed through the recipe. Not checked: the part was not built, no tool or check was run, the code reader was read, not executed."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1526: V is the seat under the bearing, D the thicker part, d the bore through both, b the bearing width. 10/16/6.2, 12/16/8.2 (6001 and 6201), 15/20/10.5, 17/25/10.5, 20/25/14.5."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1526: L runs over the whole pin, F over the seat to the shoulder. L - F + b/2 = A holds in all twelve rows, so A ends at the middle of the bearing at the shoulder: the only bearing of S, the one next to the shoulder of W, as drawn."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1526: all 62 combinations of pin and A, each with its own range of B; B runs from under the screw head to the end of the screw."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1526: IDP has a dot in every row, IDPS only in the S rows."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1526: 0/-0.1 beside F in both drawings."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1526: seat on the left, thicker part on the right against the machine base; the recipe has the seat at x = 0 and D toward +X. Not threaded at either end, the bore goes through."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1526: all six rows. The drawing writes t for all three washers; the table has t and t', which leaves open on the page alone which is the spring washer. Nothing is built from it."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1526: example IDP6000S-16-35. The box above it names the last field d, but 35 is B: it lies in the B range of A 16 and no d has this value."
+
+[[holes]]
+codes = 'IDPS?\d{4}[SW]-.*'
+holes = 1
+source = "S1"
+page = "1526"
+note = "the bore d through the pin; the screw, washers and nut are loose parts that are not modeled and their holes are not counted"

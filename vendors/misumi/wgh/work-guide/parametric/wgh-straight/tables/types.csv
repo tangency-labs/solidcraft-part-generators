@@ -1,0 +1,16 @@
+key,name,material,hardness,surface,page,class,partner,listed
+WGHBC,"work guide, straight compact type",1045 carbon steel or equivalent,none printed,black oxide,1724,compact,WGHB,10|12
+WGHMC,"work guide, straight compact type",1045 carbon steel or equivalent,none printed,electroless nickel plating,1724,compact,WGHM,10|12
+WGHSC,"work guide, straight compact type",304 stainless steel,none printed,none printed,1724,compact,WGHS,10|12
+WGHJC,"work guide, straight compact type",polyacetal,none printed,none printed,1724,compact,WGHJ,10|12
+WGHNC,"work guide, straight compact type",MC nylon,none printed,none printed,1724,compact,WGHN,10|12
+WGHB,"work guide, straight type",1045 carbon steel or equivalent,none printed,black oxide,1724,standard,WGHBC,12|15|20|25|30
+WGHM,"work guide, straight type",1045 carbon steel or equivalent,none printed,electroless nickel plating,1724,standard,WGHMC,12|15|20|25|30
+WGHHB,"work guide, straight type",1045 carbon steel or equivalent,40 HRC or more,black oxide,1724,standard,,12|15|20|25|30
+WGHHM,"work guide, straight type",1045 carbon steel or equivalent,40 HRC or more,electroless nickel plating,1724,standard,,12|15|20|25|30
+WGHA,"work guide, straight type",2017 aluminum alloy,none printed,none printed,1724,standard,,12|15|20|25|30
+WGHS,"work guide, straight type",304 stainless steel,none printed,none printed,1724,standard,WGHSC,12|15|20|25|30
+WGHJ,"work guide, straight type",polyacetal,none printed,none printed,1724,standard,WGHJC,12|15|20|25|30
+WGHN,"work guide, straight type",MC nylon,none printed,none printed,1724,standard,WGHNC,12|15|20|25|30
+WGHNE,"work guide, straight type",conductive MC nylon R2,none printed,none printed,1724,standard,,12|15|20|25|30
+WGHPT,"work guide, straight type",PTFE,none printed,none printed,1724,standard,,12|15|20|25|30

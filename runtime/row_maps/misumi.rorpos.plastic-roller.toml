@@ -1,0 +1,27 @@
+# barrel_d (straight) is the printed D and flange_d the printed F; inner_d, seat_d, seat_l and bore_d are dh, D1, B and d. D, L, E and G of a flanged roller come from the code.
+[[rows]]
+designs = ["rorpos-straight-roller"]
+match = 'S-(?P<ordered>.*)'
+data = "sizes.csv"
+key = "{key}"
+find = "S-{ordered}"
+codes = ["RORPOS{ordered}-L{L_min}"]
+[rows.values]
+barrel_d = 'outer'
+inner_d = 'dh'
+seat_d = 'D1'
+seat_l = 'B'
+bore_d = 'd'
+[[rows]]
+designs = ["rorpos-double-flanged"]
+match = 'F-(?P<ordered>.*)'
+data = "sizes.csv"
+key = "{key}"
+find = "F-{ordered}"
+codes = ["RORPOWF{ordered}-D{D_min}-L{L_min}-E{E_min}-G{G_min}"]
+[rows.values]
+flange_d = 'outer'
+inner_d = 'dh'
+seat_d = 'D1'
+seat_l = 'B'
+bore_d = 'd'

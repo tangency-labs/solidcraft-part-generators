@@ -1,6 +1,6 @@
 id = "misumi.bsq.support-unit"
 name = "MISUMI support units, square, fixed side (BSQ, BSV, BSA, BSWG, BSWD)"
-version = "0.1.1"
+version = "0.1.2"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "BSWG15"

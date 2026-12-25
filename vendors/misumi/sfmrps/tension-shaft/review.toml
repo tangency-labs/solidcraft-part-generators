@@ -1,0 +1,51 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:afeaae3e8e4060df4726311965c52e0386aa21c3091a3cbe7c319f350e76114b"
+method = "Independent second reading. The cited PDF was downloaded (its sha256 equals the pinned one), pp.896 and 897 were rendered large, and the values, the merged cells and the feature each extension line ends at were written down before data, recipe, reader and checker were opened. Then a script compared 140 cells of the size tables with that transcription (0 differences), and a second script compared the design tables and every recipe row with data/. Recipe features, code reader and checker were read as text. Not done: no build in SolidCraft, no test, lint or spec check was run, no later edition of the page was looked for, and the preview picture was not used. Later pass: the notes about the red print in sources.toml were corrected and compared with the text colors in the PDF; no value changed."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "896: all nine rows agree, merged cells by their borders: F and T shared by D 10 and 12 and by D 20 and 25; h9 0/-0.036 for D 8 and 10, 0/-0.043 for 12 and 15, 0/-0.052 for 20 to 30. By the color of the text the L ranges of D 6 to 30 and all nine (Y) are red, which the page explains as added specifications, and the L range of D 35 is blue; the note in sources.toml says so now."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "896: eight types with material and surface; D6 not available for SSFMRPS and SSFMRPL. NSFMRPS and NSFMRPL are red as added types, the other names blue; the note in sources.toml says so now."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "896: F from each end face to the step, L between the two steps, (Y) over both end faces, footnote L + 2F at most (Y). Flats at both ends on the same two sides, W apart. Recipe: the four flat cuts run from the end face to f_len at each end."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "896: 2-C0.5 (Circumference), one at each end. The side view draws the slope from the flats inward as well, and the recipe does the same."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "896 pull type: 2-M, T from each end face to the hole axis. The holes are circles in the view that shows the flats edge on and dashed across the end view, so the axis is parallel to the flats and the hole goes through from round side to round side. Recipe: flats across Y, bores along Z at t_len from both ends, through."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Tap drill size is not printed, so approximate is right; the seven bores of the recipe are the values listed here. The unprinted size, and the plain bore for M2.6, are named under not_guaranteed."
+
+[[holes]]
+codes = '(N|P|S)?SFMRPS\d.*'
+holes = 0
+source = "S1"
+page = "896"
+note = "push type: round shaft with two flats at each end, no hole drawn"
+
+[[holes]]
+codes = '(N|P|S)?SFMRPL\d.*'
+holes = 2
+source = "S1"
+page = "896"
+note = "pull type: 2-M, one tapped through hole across each end, T from the end face; each crosses solid metal once; for D 6 the generator makes plain bores"

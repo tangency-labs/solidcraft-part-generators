@@ -1,0 +1,61 @@
+format = "solidcraft-generator/2"
+id = "sgcb-gib-cover"
+name = "MISUMI gib cover"
+license = "CC0-1.0"
+model = "sgcb-gib-cover.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SGCB"] }
+lead = { type = "choice", values = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"] }
+tail = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}{lead}{tail}'
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, X, Y and hole diameters; drawn as the front view shows them"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, X, Y and hole diameters; drawn as the front view shows them"
+
+[rows."60"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, X, Y and hole diameters; drawn as the front view shows them"
+
+[rows."80"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, X, Y and hole diameters; drawn as the front view shows them"
+
+[rows."40-ZC"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, X, Y and hole diameters; drawn as the front view shows them"
+
+[rows."50-ZC"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, X, Y and hole diameters; drawn as the front view shows them"
+
+[rows."60-ZC"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, X, Y and hole diameters; drawn as the front view shows them"
+
+[rows."80-ZC"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, X, Y and hole diameters; drawn as the front view shows them"

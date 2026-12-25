@@ -1,0 +1,4 @@
+key,value,meaning,source,page,status
+corner_max,0.5,4-C0.5 or less: the largest corner chamfer,S1,729,labelled
+sc_min,1,smallest SC,S1,729,published
+sc_rest,2,SC goes up to T - 2,S1,729,published

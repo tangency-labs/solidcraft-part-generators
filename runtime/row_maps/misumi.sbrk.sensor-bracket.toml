@@ -1,0 +1,44 @@
+# Row names: the ordering code (brackets and discs) or the form and M (rods). L, S and the flats of the rods come from the code reader.
+# The bore of DSS is the middle of the printed limits +0.1 to +0.2; under a thread it is the tap drill.
+
+[[rows]]
+designs = ["sbrk-bracket"]
+data = "brackets.csv"
+key = '{key}'
+[rows.values]
+pilot = 'M - pitch'
+
+[[rows]]
+designs = ["sbrk-flag-bracket"]
+data = "brackets.csv"
+key = '{key}'
+[rows.join.tap]
+data = "threads.csv"
+key = '{key}'
+find = '{M}'
+[rows.values]
+pilot = 'tap.pilot'
+
+[[rows]]
+designs = ["sbrk-flag-rod"]
+data = "rods.csv"
+key = '{key}'
+[rows.values]
+rod_d = 'M'
+flat_w = 'W'
+[rows.blank]
+flat_w = "DGM has no wrench flats; both flat cuts are switched off"
+
+[[rows]]
+designs = ["sbrk-set-disc"]
+data = "discs.csv"
+key = '{key}'
+[rows.join.tap]
+data = "threads.csv"
+key = '{key}'
+find = '{size}'
+[rows.values]
+outer_d = 'D'
+body_d = 'D - 2 * step'
+edge_c = 'C'
+bore_d = 'size + 0.15 if part_type == "DSS" else tap.pilot'

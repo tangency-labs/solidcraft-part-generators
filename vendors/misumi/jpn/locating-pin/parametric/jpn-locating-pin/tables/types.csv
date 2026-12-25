@@ -1,0 +1,16 @@
+key,kind,selectable,diamond,material,surface
+JPN,configurable,yes,yes,O1 tool steel or equivalent,None
+GJPN,configurable,no,yes,O1 tool steel or equivalent,Hard chrome plating
+SJPN,configurable,yes,yes,304 stainless steel or equivalent,None
+HJPN,configurable,no,no,304 stainless steel or equivalent,Hard chrome plating
+CJPN,configurable,yes,no,440C or 420 stainless steel,None
+FPN,free,no,yes,O1 tool steel or equivalent,None
+GFPN,free,no,yes,O1 tool steel or equivalent,Hard chrome plating
+BFPN,free,no,no,SKS3 tool steel or equivalent,None
+SFPN,free,no,yes,304 stainless steel or equivalent,None
+HFPN,free,no,yes,304 stainless steel or equivalent,Hard chrome plating
+CFPN,free,no,yes,440C or 420 stainless steel,None
+FPNL,free_ml,no,yes,O1 tool steel or equivalent,None
+GFPNL,free_ml,no,yes,O1 tool steel or equivalent,Hard chrome plating
+SFPNL,free_ml,no,yes,304 stainless steel or equivalent,None
+CFPNL,free_ml,no,no,440C or 420 stainless steel,None

@@ -1,0 +1,6 @@
+# Every configuration row holds the printed row of its dr (p.384); the parameters carry the column names of data/sizes.csv.
+[[rows]]
+designs = ["lmst-fixing-plate"]
+data = "sizes.csv"
+key = "{key}"
+same = true

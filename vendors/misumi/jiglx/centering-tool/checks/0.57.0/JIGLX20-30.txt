@@ -1,0 +1,23 @@
+== JIGLX20-30
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.528]
+PASS      thick end at x = 0                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.528]
+PASS      L overall length                      spec        47  got    47.0000  +-0.005  [S1 2019 US p.528]
+PASS      cylinders on the axis (d1, d, D1, D)  spec         4  got          4           [S1 2019 US p.528]
+PASS      cylinders in all                      spec         4  got          4           [S1 2019 US p.528]
+PASS      D thick end                           spec        30  got    30.0000  +-0.005  [S1 2019 US p.528]
+PASS      D thick end: begins at x              spec         0  got     0.0000  +-0.005  [S1 2019 US p.528]
+PASS      D thick end: ends at x                spec        13  got    13.0000  +-0.005  [S1 2019 US p.528]
+PASS      D1 thin end                           spec        15  got    15.0000  +-0.005  [S1 2019 US p.528]
+PASS      D1 thin end: begins at x              spec        13  got    13.0000  +-0.005  [S1 2019 US p.528]
+PASS      D1 thin end: ends at x                spec        47  got    47.0000  +-0.005  [S1 2019 US p.528]
+PASS      d bore                                spec         8  got     8.0000  +-0.005  [S1 2019 US p.528]
+PASS      d bore: begins at x                   spec         0  got     0.0000  +-0.005  [S1 2019 US p.528]
+PASS      d bore: ends at x                     spec        37  got    37.0000  +-0.005  [S1 2019 US p.528]
+PASS      d1 hole                               spec         4  got     4.0000  +-0.005  [S1 2019 US p.528]
+PASS      d1 hole: begins at x                  spec        37  got    37.0000  +-0.005  [S1 2019 US p.528]
+PASS      d1 hole: ends at x                    spec        47  got    47.0000  +-0.005  [S1 2019 US p.528]
+GAP       tolerance classes of D and d1         spec drawn at nominal size  got          -           [S1 2019 US p.528] DECLARED GAP: never checked
+GAP       edge breaks                           spec sizes not printed  got          -           [S1 2019 US p.528] DECLARED GAP: never checked
+GAP       material                              spec 5056 aluminum alloy, white anodized  got          -           [S1 2019 US p.528] DECLARED GAP: never checked
+PASS      number of holes, counted on the page  spec         1  got          1           [S1 p.528] d and d1 on one axis, meeting end to end: one stepped hole
+18/18 passed, 3 declared gaps (GAP rows: shown, not counted)

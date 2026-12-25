@@ -1,0 +1,109 @@
+format = "solidcraft-generator/2"
+id = "sgra-gib"
+name = "MISUMI grooved gib"
+license = "CC0-1.0"
+model = "sgra-gib.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SGRA", "SGRB"] }
+lead = { type = "choice", values = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"] }
+tail = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}{lead}{tail}'
+
+[rows."SGRA-40"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, W, T, X, Y, holes and thread; W at the middle of its printed limits"
+
+[rows."SGRA-50"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, W, T, X, Y, holes and thread; W at the middle of its printed limits"
+
+[rows."SGRA-60"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, W, T, X, Y, holes and thread; W at the middle of its printed limits"
+
+[rows."SGRA-80"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, W, T, X, Y, holes and thread; W at the middle of its printed limits"
+
+[rows."SGRA-40-NC"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, W, T, X, Y, holes and thread; W at the middle of its printed limits"
+
+[rows."SGRA-50-NC"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, W, T, X, Y, holes and thread; W at the middle of its printed limits"
+
+[rows."SGRA-60-NC"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, W, T, X, Y, holes and thread; W at the middle of its printed limits"
+
+[rows."SGRA-80-NC"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, W, T, X, Y, holes and thread; W at the middle of its printed limits"
+
+[rows."SGRB-40"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, W, T, X, Y, holes and thread; W at the middle of its printed limits"
+
+[rows."SGRB-50"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, W, T, X, Y, holes and thread; W at the middle of its printed limits"
+
+[rows."SGRB-60"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, W, T, X, Y, holes and thread; W at the middle of its printed limits"
+
+[rows."SGRB-80"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, W, T, X, Y, holes and thread; W at the middle of its printed limits"
+
+[rows."SGRB-40-NC"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, W, T, X, Y, holes and thread; W at the middle of its printed limits"
+
+[rows."SGRB-50-NC"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, W, T, X, Y, holes and thread; W at the middle of its printed limits"
+
+[rows."SGRB-60-NC"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, W, T, X, Y, holes and thread; W at the middle of its printed limits"
+
+[rows."SGRB-80-NC"]
+source = "S1"
+page = "2019 US p.737"
+status = "needs_review"
+note = "Printed B, W, T, X, Y, holes and thread; W at the middle of its printed limits"

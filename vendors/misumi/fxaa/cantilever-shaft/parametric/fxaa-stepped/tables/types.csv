@@ -1,0 +1,5 @@
+key,thread,d_least,material,surface
+FXBA,fixed,3,1045 carbon steel or equivalent,black oxide
+PFXBA,fixed,3,1045 carbon steel or equivalent,electroless nickel plating
+SFXBA,fixed,3,304 stainless steel,none
+PHFXBA,fixed,6,"4137 alloy steel equivalent, hardness 35 to 40 HRC min.",electroless nickel plating

@@ -1,0 +1,9 @@
+key,name,material,hardness,surface,page,listed
+WGDB,"work guide, pedestal type",1045 carbon steel or equivalent,none printed,black oxide,1725,20|30|40|50|60
+WGDM,"work guide, pedestal type",1045 carbon steel or equivalent,none printed,electroless nickel plating,1725,20|30|40|50|60
+WGDHB,"work guide, pedestal type",1045 carbon steel or equivalent,40 HRC or more,black oxide,1725,20|30|40|50|60
+WGDHM,"work guide, pedestal type",1045 carbon steel or equivalent,40 HRC or more,electroless nickel plating,1725,20|30|40|50|60
+WGDS,"work guide, pedestal type",304 stainless steel,none printed,none printed,1725,20|30|40|50|60
+WGDJ,"work guide, pedestal type",polyacetal,none printed,none printed,1725,20|30|40|50|60
+WGDN,"work guide, pedestal type",MC nylon,none printed,none printed,1725,20|30|40|50|60
+WGDNE,"work guide, pedestal type",conductive MC nylon R2,none printed,none printed,1725,20|30|40|50|60

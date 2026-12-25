@@ -1,0 +1,6 @@
+# Every configuration row holds the printed row of its number (p.465); the parameters carry the column names of data/sizes.csv.
+[[rows]]
+designs = ["jzw-resin-washer"]
+data = "sizes.csv"
+key = "{key}"
+same = true

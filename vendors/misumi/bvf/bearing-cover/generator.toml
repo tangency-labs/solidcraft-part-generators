@@ -1,0 +1,96 @@
+id = "misumi.bvf.bearing-cover"
+name = "MISUMI bearing cover plates: standard, with seal, flat and with pilot (BVFCC, BVFPC, BVFCM, BVFS, BVICM, BVIS)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "BVICM30"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Bearing cover plate", "Bearing cover", "Bearing retainer plate"]
+keywords = ["bearing cover", "bearing cover plate", "cover plate", "bearing retainer", "end cap", "oil seal cover", "pilot flange"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "standard"
+generator  = "bvf-standard"
+pattern    = '^(?P<type>BVFCC[MS]?)(?P<size>10|12|15|17|20|25|30)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}" }
+examples          = ["BVFCC10", "BVFCCS30"]
+negative_examples = ["BVFCC8", "BVFCC10-NC"]
+
+[[declares.matches]]
+id         = "sealed"
+generator  = "bvf-sealed"
+pattern    = '^(?P<type>BVFPC[MS]?)(?P<size>10|12|15|17|20|25|30)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}" }
+examples          = ["BVFPC20", "BVFPCM15"]
+negative_examples = ["BVFPC35", "BVFCC20"]
+
+[[declares.matches]]
+id         = "flat-round"
+generator  = "bvf-flat-round"
+pattern    = '^(?P<type>BVFC[MS])(?P<size>4|5|6|8|10|11|12|13|15|18|20|21|23|25|26|30|32|35|40|46|47|56|64)(?:-FC(?P<fc>[3-7]))?(?:-(?P<mxc>MXC))?(?:-(?P<nc>NC))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", fc = "{fc}", mxc = "{mxc}", nc = "{nc}" }
+examples          = ["BVFCM10", "BVFCM10-FC3-NC", "BVFCS64-MXC"]
+negative_examples = ["BVFCC10", "BVFCM7", "BVFCM10-NC-FC3"]
+
+[[declares.matches]]
+id         = "flat-square"
+generator  = "bvf-flat-square"
+pattern    = '^(?P<type>BVFSM?)(?P<size>4|5|6|8|10|11|12|13|15|18|20|21|23|25|26|30|32|35|40|46|47|56|64)(?:-FC(?P<fc>[3-7]))?(?:-(?P<nc>NC))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", fc = "{fc}", nc = "{nc}" }
+examples          = ["BVFS10", "BVFSM40-FC6"]
+negative_examples = ["BVFS10-MXC", "BVIS10"]
+
+[[declares.matches]]
+id         = "pilot-round"
+generator  = "bvf-pilot-round"
+pattern    = '^(?P<type>BVIC[MA])(?P<size>4|5|6|8|10|11|12|13|15|18|20|21|23|25|26|30|32|35|40|46|47|56|64)(?:-FC(?P<fc>[3-7]))?(?:-(?P<mxc>MXC))?(?:-(?P<nc>NC))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", fc = "{fc}", mxc = "{mxc}", nc = "{nc}" }
+examples          = ["BVICM10", "BVICA64-FC7-MXC-NC"]
+negative_examples = ["BVICS10", "BVISM10"]
+
+[[declares.matches]]
+id         = "pilot-square"
+generator  = "bvf-pilot-square"
+pattern    = '^(?P<type>BVIS[MA]?)(?P<size>4|5|6|8|10|11|12|13|15|18|20|21|23|25|26|30|32|35|40|46|47|56|64)(?:-FC(?P<fc>[3-7]))?(?:-(?P<nc>NC))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", fc = "{fc}", nc = "{nc}" }
+examples          = ["BVIS10", "BVISA21-NC"]
+negative_examples = ["BVISA10-MXC", "BVICA10"]
+
+[inputs]
+part_type = { choices = ["BVFCC", "BVFCCM", "BVFCCS", "BVFPC", "BVFPCM", "BVFPCS", "BVFCM", "BVFCS", "BVFS", "BVFSM", "BVICM", "BVICA", "BVIS", "BVISM", "BVISA"] }
+size = { choices = ["4", "5", "6", "8", "10", "11", "12", "13", "15", "17", "18", "20", "21", "23", "25", "26", "30", "32", "35", "40", "46", "47", "56", "64"] }
+fc = { choices = ["3", "4", "5", "6", "7"] }
+mxc = { choices = ["MXC"] }
+nc = { choices = ["NC"] }
+
+[guarantee]
+not_guaranteed = [
+  "BVFPC, BVFPCM and BVFPCS: the oil seal comes loose with the cover and is not modeled: the page prints its number and its shaft diameter, but no section. Its seat S1, S2 and St is modeled.",
+  "BVFCC and BVFPC types: the four included mounting screws are not modeled; the page prints their size only.",
+  "BVFPC types: the gasket is drawn uncompressed on the bottom of its groove, so it stands 0.2 mm above the flange face. A mounted gasket is squeezed.",
+  "p.1059 types: the V hole is drawn at the middle of its printed limits (+0.1/+0.3), V + 0.2 mm. A real hole may lie anywhere inside the limits.",
+  "The pilot D is printed with the tolerance h7 and drawn at its nominal diameter. The height of the pilot (2 mm or S, printed +0.02/0) is drawn at its nominal value.",
+  "BVICM, BVICA, BVIS, BVISM and BVISA: the corner between pilot and flange is printed as max R0.5 and drawn sharp.",
+  "Square flanges: C0.5 is drawn on the round corners, as in the side view at H. The page does not say whether the edges of the four flats are chamfered; they are drawn sharp.",
+  "FC: the bottom of the blind hole is drawn flat with the printed R0.5. On the pilot types FC is measured from the end of the pilot, as drawn.",
+  "Material, surface treatment and roughness are stated as printed or left out and are never checked. The page prints no mass."
+]

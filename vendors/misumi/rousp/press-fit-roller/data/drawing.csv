@@ -1,0 +1,7 @@
+key,value,meaning,source,page,status
+lining,3,thickness of the cover,S1,1155,labelled
+bore_land,2,"length of d H7 at each end when the bore has a relief, as a multiple of d",S1,1155,labelled
+relief_over,1,relief diameter: d plus this,S1,1155,labelled
+clearance_over,1,clearance hole through the cover: M plus this,S1,1155,labelled
+l_tolerance,+-0.3 mm,tolerance of L,S1,1155,labelled
+d_tolerance,+-0.2 mm,tolerance of D,S1,1155,labelled

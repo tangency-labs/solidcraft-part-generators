@@ -1,0 +1,61 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "077a0a7a6440edbd1f853a264e70514cb80b3d10"
+sources_hash = "sha256:cfffa9b830040241e8e5f93e27c79d0d2d7c0c5db93fa33d4cff7237778f04fe"
+method = "p.1448 rendered large and read before the generator was opened; the table typed from the page and compared by script with data/sizes.csv (38 rows, 494 cells) and with the 38 recipe rows; each letter followed through the recipe. Not checked: the part was not built, no tool or check was run, the code reader was read only through its tables."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1448: 494 cells, no difference. The printed table has three more rows, which are the refused ones of item 2."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1448: MA5 100 is printed with P 7 (W 10), MA5 250 with B 37 (1449 prints 42 for the same rack), and T10 has a row 100 with W 20, B 40 and P 28 between 150 and 250 and no row 200. MA5250 and T10100 are therefore printed as offered and refused here. README.md and codes.txt say so; not_guaranteed in generator.toml does not."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1448, drawing 1: T1 runs from the back to the tooth tips, h from the shoulders to the tooth tips, W is the strip in the middle. The recipe makes the shoulders T1 - h thick."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1448, drawing 2: W+1 across the channel, T3 its depth from the face toward the rack, T2 the whole plate. The same in the recipe. T3 is larger than h in every row, so the strip does not reach the bottom of the channel."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1448: two rows P apart; L from the first to the last hole, L/2 between three columns, L/3 between four. Threads M in the rack, holes d in the plate. The pattern is drawn in the middle of both plates."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1448, Features: the two plates meet, so the belt is not crushed. The recipe lays the support plate on the shoulders with the channel toward the teeth."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1448: type, belt type and belt nominal width without a further field. Material and surface as printed."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1448 prints no tap drill. The three values are the usual ones for M3, M4 and M5 coarse, and they are named under not_guaranteed."
+
+[[holes]]
+codes = 'TBCK-(?:XL|S3M|S5M|MA3|MA5|T5|AT5)\d{3}'
+holes = 12
+source = "S1"
+page = "1448"
+note = "6 holes in the table: 6 threads M in the rack and 6 holes d in the support plate, counted for each body. The channel and the included screws are not holes."
+
+[[holes]]
+codes = 'TBCK-(?:L|H|S8M|MA8|T10|AT10)\d{3}'
+holes = 16
+source = "S1"
+page = "1448"
+note = "8 holes in the table: 8 threads M in the rack and 8 holes d in the support plate, counted for each body. The channel and the included screws are not holes."

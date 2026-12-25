@@ -1,0 +1,81 @@
+# The two printed examples, then one code for every size row, going through the hole counts and specifications.
+TBCF-S5M250-4H-M4-L48-P31.5
+TBCF-S5M150-6H-M4-L30-P22
+TBCF-MXL025-4H-M3-L12-P11
+TBCF-MXL037-4H-M3-L17-P14.5
+TBCF-MXL050-4H-M3-L12-P18
+TBCF-XL025-4H-N4-L55-P13.5
+TBCF-XL031-6H-N4-L35-P15.5
+TBCF-XL037-8H-N4-L54-P17.5
+TBCF-XL050-4H-M3-L32-P20
+TBCF-L050-6H-M3-L115-P20.5
+TBCF-L075-8H-M3-L66-P28
+TBCF-L100-4H-N3-L114-P34.5
+TBCF-H075-6H-N3-L84-P29
+TBCF-H100-8H-N3-L153-P35.5
+TBCF-H150-4H-M5-L81-P45.5
+TBCF-H200-6H-M5-L154-P59
+TBCF-S2M040-4H-M3-L12-P9
+TBCF-S2M060-4H-M3-L17-P10
+TBCF-S2M100-4H-M4-L12-P15.5
+TBCF-S3M060-4H-M3-L30-P11
+TBCF-S3M100-4H-M3-L18-P14
+TBCF-S3M150-6H-M4-L29-P20
+TBCF-S5M100-8H-M4-L39-P18
+TBCF-S5M150-4H-N4-L54-P20.5
+TBCF-S5M250-6H-N4-L35-P31
+TBCF-S8M150-8H-N4-L93-P21
+TBCF-S8M250-4H-M3-L51-P32.5
+TBCF-S8M300-6H-M3-L95-P37
+TBCF-S8M400-8H-M3-L57-P47.5
+TBCF-MA3070-4H-N3-L29-P11.5
+TBCF-MA3100-6H-N3-L21-P16
+TBCF-MA3150-8H-N3-L27-P21.5
+TBCF-MA5100-4H-M5-L31-P16
+TBCF-MA5150-6H-M5-L54-P21.5
+TBCF-MA5250-8H-M5-L39-P32
+TBCF-MA8150-4H-N5-L92-P24
+TBCF-MA8200-6H-N5-L55-P29.5
+TBCF-MA8250-8H-N5-L90-P35.5
+TBCF-MA8400-4H-M4-L51-P48
+TBCF-T5100-6H-M4-L55-P16
+TBCF-T5150-8H-M4-L39-P21
+TBCF-T5200-4H-N4-L54-P27
+TBCF-T5250-6H-N4-L35-P32.5
+TBCF-T10150-8H-N4-L117-P24.5
+TBCF-T10200-4H-M3-L64-P26
+TBCF-T10250-6H-M3-L121-P33.5
+TBCF-T10300-8H-M3-L69-P37
+TBCF-T10400-4H-N3-L120-P50
+TBCF-T10500-6H-N3-L67-P60.5
+TBCF-AT5100-8H-N3-L54-P15.5
+TBCF-AT5150-4H-M5-L31-P22.5
+TBCF-AT10150-6H-M5-L119-P23
+TBCF-AT10200-8H-M5-L72-P29
+TBCF-AT10250-4H-N5-L118-P32.5
+# Not offered, or not written as printed.
+!TBCF-L150-4H-M4-L48-P45  # TBCF-L150-4H-M4-L48-P45: W is printed as 3.1 mm; that does not fit the belt width 150 and the P range 43-51 (2019 US catalog p.1449)
+!TBCF-XL075-4H-M4-L48-P20  # TBCF-XL075-4H-M4-L48-P20: belt width 075 is not offered for XL; offered: 025, 031, 037, 050 (2019 US catalog p.1449)
+!TBCF-P5M100-4H-M4-L48-P16  # TBCF-P5M100-4H-M4-L48-P16: belt type P5M is not offered; offered: MXL, XL, L, H, S2M, S3M, S5M, S8M, MA3, MA5, MA8, T5, T10, AT5, AT10 (2019 US catalog p.1449)
+!TBCF-S5M250-5H-M4-L48-P31  # TBCF-S5M250-5H-M4-L48-P31: 5H is not offered; offered: 4H, 6H, 8H (2019 US catalog p.1449)
+!TBCF-S5M250-4H-M6-L48-P31  # TBCF-S5M250-4H-M6-L48-P31: screw size 6 is not offered for S5M250; offered: 3, 4, 5 (2019 US catalog p.1449)
+!TBCF-MXL025-4H-M4-L12-P11  # TBCF-MXL025-4H-M4-L12-P11: screw size 4 is not offered for MXL025; offered: 3 (2019 US catalog p.1449)
+!TBCF-S5M250-4H-M4-L57-P31  # TBCF-S5M250-4H-M4-L57-P31: L 57 is outside 6-56 mm (2019 US catalog p.1449)
+!TBCF-S5M250-4H-M4-L5-P31  # TBCF-S5M250-4H-M4-L5-P31: L 5 is outside 6-56 mm (2019 US catalog p.1449)
+!TBCF-S5M250-4H-M4-L48-P31.2  # TBCF-S5M250-4H-M4-L48-P31.2: P 31.2 is not offered; P goes in steps of 0.5 mm, a whole number without a decimal (2019 US catalog p.1449)
+!TBCF-S5M250-4H-M4-L48-P31.0  # TBCF-S5M250-4H-M4-L48-P31.0: P 31.0 is not offered; P goes in steps of 0.5 mm, a whole number without a decimal (2019 US catalog p.1449)
+!TBCF-S5M250-4H-M4-L48-P36  # TBCF-S5M250-4H-M4-L48-P36: P 36 is outside 29-35 mm (2019 US catalog p.1449)
+!TBCF-S5M250-4H-M4-L48-P28.5  # TBCF-S5M250-4H-M4-L48-P28.5: P 28.5 is outside 29-35 mm (2019 US catalog p.1449)
+!TBCF-S5M250-8H-M4-L47-P31  # TBCF-S5M250-8H-M4-L47-P31: with 8H L must be a multiple of 3 mm (2019 US catalog p.1449)
+!TBCF-S5M250-4H-M4-L56-P31  # TBCF-S5M250-4H-M4-L56-P31: L 56 is too long; A 65 must be at least L + 4 + 6 mm (2019 US catalog p.1449)
+!TBCF-S5M250-8H-M4-L18-P31  # TBCF-S5M250-8H-M4-L18-P31: L 18 is too short; hole to hole must be at least 7 mm (2019 US catalog p.1449)
+!TBCF-S5M250-4H-N5-L48-P35  # TBCF-S5M250-4H-N5-L48-P35: P 35 is too wide; B 42 must be at least P + 5.5 + 4 mm (2019 US catalog p.1449)
+!TBCF-S5M250-4H-N5-L48-P31  # TBCF-S5M250-4H-N5-L48-P31: P 31 is too narrow; it must be at least W 25 + 5.5 + 1 mm (2019 US catalog p.1449)
+!TBCF-S5M150-6H-M4-L30-P22-AC45  # TBCF-S5M150-6H-M4-L30-P22-AC45: the cuts AC and BC are not modeled (2019 US catalog p.1449)
+!TBCF-S5M250  # `TBCF-S5M250` is not a MISUMI hole position configurable belt fitting ordering code; write TBCF-<belt type><belt nominal width>-<holes>-<N or M><screw>-L<L>-P<P>, such as TBCF-S5M250-4H-M4-L48-P31.5
+!TBCF-S5M250-4H-M4-L48  # `TBCF-S5M250-4H-M4-L48` is not a MISUMI hole position configurable belt fitting ordering code; write TBCF-<belt type><belt nominal width>-<holes>-<N or M><screw>-L<L>-P<P>, such as TBCF-S5M250-4H-M4-L48-P31.5
+!TBCF-S5M250-4H-M4-L048-P31  # `TBCF-S5M250-4H-M4-L048-P31` is not a MISUMI hole position configurable belt fitting ordering code; write TBCF-<belt type><belt nominal width>-<holes>-<N or M><screw>-L<L>-P<P>, such as TBCF-S5M250-4H-M4-L48-P31.5
+!TBCF-S5M250-4H-M4-L48-P031  # `TBCF-S5M250-4H-M4-L48-P031` is not a MISUMI hole position configurable belt fitting ordering code; write TBCF-<belt type><belt nominal width>-<holes>-<N or M><screw>-L<L>-P<P>, such as TBCF-S5M250-4H-M4-L48-P31.5
+!TBCF-S5M250-4H-M4-48-31  # `TBCF-S5M250-4H-M4-48-31` is not a MISUMI hole position configurable belt fitting ordering code; write TBCF-<belt type><belt nominal width>-<holes>-<N or M><screw>-L<L>-P<P>, such as TBCF-S5M250-4H-M4-L48-P31.5
+!TBCF-S5M250-4H-M4-P31-L48  # `TBCF-S5M250-4H-M4-P31-L48` is not a MISUMI hole position configurable belt fitting ordering code; write TBCF-<belt type><belt nominal width>-<holes>-<N or M><screw>-L<L>-P<P>, such as TBCF-S5M250-4H-M4-L48-P31.5
+!TBCF-S5M250-4HM4-L48-P31  # `TBCF-S5M250-4HM4-L48-P31` is not a MISUMI hole position configurable belt fitting ordering code; write TBCF-<belt type><belt nominal width>-<holes>-<N or M><screw>-L<L>-P<P>, such as TBCF-S5M250-4H-M4-L48-P31.5

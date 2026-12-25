@@ -1,0 +1,46 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "5c4719315022b4e7e569313e53f147bbbfc2cd55"
+sources_hash = "sha256:b789225b51d37678a430720844386caeef366803de7603f9aa9967102c70957e"
+method = "The cited PDF was fetched again (its sha256 equals the one in sources.toml), rendered large and read first; the feature at the end of every letter's extension lines, the table and the hole counts were written down before the generator was opened. A script then compared data/ and every configuration row of the recipe with that reading, and the recipe features, code reader, row map and checker were read in words. Remark: page and part agree; nothing open. Not checked: no SolidCraft build, no spec check, no other repository check was run for this review, so whether SolidCraft lists the same number of holes is open; no person has read it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "384: all 15 numbers agree: D, d and the merged L ranges 5 to 50 (3 to 8), 10 to 100 (10 to 25), 10 to 150 (30 to 50), 1 mm steps. D ends at the outside, d at the dashed bore, L at the two end faces."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "384: L -0.1/-0.2, D -0.1/-0.3, d +0.3/0 on the side view. The nominal L and D lie outside their limits; L-0.15 and D-0.2 are the middle of them, and not_guaranteed says so."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "384: LBS 1045 carbon steel equivalent with black oxide; LBSA 5052 aluminum alloy with a dash for the treatment."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "384: A ends at the two walls of the groove, B runs from the outside to its floor, the groove is centered at L/2, 2-d1 runs from the floor into the bore on opposite sides. 3 and 4: 1.5, 0.3, 1; 5 to 8: 2.5, 0.5, 2; 10 to 50: 5, 1, 3. The page prints the first row as 3.4, which can only mean 3 and 4. The recipe cuts the same features in all 15 MC rows."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "384: LBSA12-55 and LBSA12-55-MC are the printed examples; MC is the only alteration."
+
+[[holes]]
+codes = 'LBSA?\d+-\d+'
+holes = 1
+source = "S1"
+page = "384"
+note = "the bore; no cross hole without MC"
+
+[[holes]]
+codes = 'LBSA?\d+-\d+-MC'
+holes = 3
+source = "S1"
+page = "384"
+note = "the bore and 2-d1, one through each wall"

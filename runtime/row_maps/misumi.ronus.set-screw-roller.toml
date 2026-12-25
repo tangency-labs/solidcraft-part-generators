@@ -1,0 +1,53 @@
+# N: both ends, L selectable, T 3. K: one end, E: both ends, T selectable. core_d is D - 2T; far_b is B, or 0 where the far end has no holes.
+[[rows]]
+designs = ["ronus-set-screw-roller"]
+match = 'N-(?P<size_set>.*)'
+data = "python:catalogue.ROWS"
+key = "{group}-{D}-{d}-{t}"
+find = "fixed-{size_set}"
+codes = ["RONUS{D}-{d}-{item(lengths, 0)}"]
+[rows.values]
+outer_d = 'D'
+core_d = 'D - 2 * t'
+bore_d = 'd'
+collar_b = 'collar'
+far_b = 'collar'
+"suppress:*M3*" = 'tap != "M3"'
+"suppress:*M4*" = 'tap != "M4"'
+"suppress:*M5*" = 'tap != "M5"'
+"suppress:*M6*" = 'tap != "M6"'
+[[rows]]
+designs = ["ronus-set-screw-roller"]
+match = 'K-(?P<size_set>.*)'
+data = "python:catalogue.ROWS"
+key = "{group}-{D}-{d}-{t}"
+find = "thick-{size_set}"
+codes = ["ROEKUS{D}-{d}-{item(lengths, 0)}-T{t}"]
+[rows.values]
+outer_d = 'D'
+core_d = 'D - 2 * t'
+bore_d = 'd'
+collar_b = 'collar'
+far_b = '0'
+"suppress:*Far*" = 'True'
+"suppress:*M3*" = 'tap != "M3"'
+"suppress:*M4*" = 'tap != "M4"'
+"suppress:*M5*" = 'tap != "M5"'
+"suppress:*M6*" = 'tap != "M6"'
+[[rows]]
+designs = ["ronus-set-screw-roller"]
+match = 'E-(?P<size_set>.*)'
+data = "python:catalogue.ROWS"
+key = "{group}-{D}-{d}-{t}"
+find = "thick-{size_set}"
+codes = ["ROENUS{D}-{d}-{item(lengths, 0)}-T{t}"]
+[rows.values]
+outer_d = 'D'
+core_d = 'D - 2 * t'
+bore_d = 'd'
+collar_b = 'collar'
+far_b = 'collar'
+"suppress:*M3*" = 'tap != "M3"'
+"suppress:*M4*" = 'tap != "M4"'
+"suppress:*M5*" = 'tap != "M5"'
+"suppress:*M6*" = 'tap != "M6"'

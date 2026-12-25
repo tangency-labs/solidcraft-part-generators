@@ -1,0 +1,117 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:d5b65c83887dc76c74431edace5510c144060af8c90e78d95defd0e51c99d682"
+method = "The catalog PDF was downloaded again (same sha256 as sources.toml), both pages were rendered large, and every label and the end of every extension line written down before any file of the generator except sources.toml was opened. The coordinates of the drawn lines were read from the PDF and all 20 scaled lengths computed again: each against every printed length of the same figure and direction, line center to line center, smallest result, rounded down to 0.1 mm. All 20 agree. The data files, the recipes and their configuration rows, and the checker were read by eye. Wrong is only what is said about ETB3 (rows 11 to 13). Not checked: nothing was built or measured in SolidCraft, no repository check and no test was run. Later pass: rows 11 to 13 read again on the page after ETB3 was refused; its hole count is gone, since no valid code has it. Nothing was built, run or measured in SolidCraft in this pass."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2178: three types, material, clear anodize and L 100, 150, 200, 1000 agree. Making L 1000 only follows from the note that the short rails are cut at random positions; the page does offer the short ones, and the refusal says so."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2178: 35 ends at the outer edges of the flanges, 24 and 25 at the inner faces of the side walls, 27 at the outer faces of the side walls, 31 at the edges of the flared face, 7.3 / 7.5 / 7.2 at the open face of the flanges and the slotted face, 1 at both faces of a flange. The recipes put the slotted face at z = 0 and the flanges at the top."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2178: 25 and 8 end at the tips of the round slot ends, 4.5 and 5.5 are the slot widths, 35 and 12.5 go from center to center, 10 and 4.5 are the gaps, 15 the end distance, 4 the half slot at the end. The recipe takes the straight part as length less width, which is right for these rails."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2178: 15 + 27 x 35 + 25 + 15 = 1000, 28 slots from 27.5; 80 x 12.5 = 1000, 79 whole slots and a half one at each end, as drawn."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "2178: none of these lengths is printed. All 17 values of data/rail-scaled.csv come out the same: DNR274 1.4918, 1.9973, 1.9918; DNR314 1.5033, 1.4959, 2.0000, 3.0000, 1.5942, 1.0077, 2.5028; DNR315 1.4432, 1.5028, 1.9981, 3.0055, 1.5319, 0.9595, 2.4027, each rounded down (DNR274 has three, the others seven). All are named in not_guaranteed."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "2179: 15 and 8 are the outside, 1 the wall with the slots, 4.5 from the outer side to the near edge of the opening, which is on the side away from the slots, R0.5max in the inside corner. The recipe has the slotted wall at z = 0 and the opening at the top."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "2179: the lines of 10 stand at the arc centers, not at the tips, so a slot is 13.6 long; 20 goes from slot center to slot center, 3.6 is the width. The last slot is open at the far end, and with the scaled start it is for L 200, 300 and 500 (centers at 196.5, 296.5 and 496.5)."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "2179: not printed. Side wall 1.3818, lip 1.0000, first slot center 16.5421, each the smallest result, rounded down to 1.3, 1.0 and 16.5. Named in not_guaranteed."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "2179: EYST 9 + 14 x 13 + 9 = 200 with 15 holes; EYSTE 9.5 + 7 x 13 + 6 x 15 + 9.5 = 200 with 7 slots, its 9.5, 13 and 15 all at arc centers. The recipe's first center 16 and pitch 28 follow from these."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "2179: 4-C1 points at a plate corner, drawn round. Taking the label is named in not_guaranteed."
+
+[[row]]
+id = 11
+verdict = "corrected"
+note = "2179: ETB3 has a front view only, no thickness is printed for it, and it is now refused instead of taking the 6 of its neighbors. For ETB6 and ETB12 the lengths, widths, 6, 7.5, 15, 105 and 14 are printed and agree."
+
+[[row]]
+id = 12
+verdict = "corrected"
+note = "2179: 2-C3 is printed at the side views of ETB6 and ETB12, at the two long edges of the front face, and the recipes cut it there. ETB3, which has no such label, is refused now."
+
+[[row]]
+id = 13
+verdict = "corrected"
+note = "2179: M 4, 5, 6 with d 4.5, 5.5, 6.6 agree; the outer holes are d, the inner ones M. The dashed lines of the side views stand at the thread diameter and run through the 6 mm. That d goes through too is an assumption, now named in not_guaranteed."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "2179: the tap drills are not printed; 3.3, 4.2 and 5.0 are the usual ones for the coarse thread, marked approximate and named in not_guaranteed."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "2178 and 2179: DNR274-150, SERCC-200, ETB3-4 and EYST alone are the printed forms."
+
+[[holes]]
+codes = '(DNR(274|314|315)|SERCC)-[0-9]+'
+holes = 0
+source = "S1"
+page = "2178 and 2179"
+note = "only elongated openings, which are slots"
+
+[[holes]]
+codes = 'EYST'
+holes = 15
+source = "S1"
+page = "2179"
+note = "15 round holes of diameter 7 through the strip; the table prints the number"
+
+[[holes]]
+codes = 'EYSTE'
+holes = 0
+source = "S1"
+page = "2179"
+note = "7 elongated openings, which are slots"
+
+[[holes]]
+codes = 'ETB6-[456]'
+holes = 8
+source = "S1"
+page = "2179"
+note = "6 tapped holes M and 2 clearance holes d at the ends"
+
+[[holes]]
+codes = 'ETB12-[456]'
+holes = 16
+source = "S1"
+page = "2179"
+note = "12 tapped holes M in two rows and 4 clearance holes d at the ends"

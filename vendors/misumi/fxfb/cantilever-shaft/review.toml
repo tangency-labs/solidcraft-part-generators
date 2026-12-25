@@ -1,0 +1,71 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "42d2e065ada9df6a5941a41e8172bc0ae7a7fb66"
+sources_hash = "sha256:435089147f73d8d6c6d0e6cf97401b12b210d865ac41db6d0d9c4a14aa0a4890"
+method = "Independent second reading. The cited PDF was downloaded (its sha256 equals the pinned one), pp.934 and 935 were rendered large, and the drawings, the merged cells, the feature each extension line ends at and the number of holes were read before data, recipe, reader and checker were opened. The size tables were then transcribed from the page and compared with data/ by script (643 cells with the APC table, 0 differences), the type table by eye, and every recipe row with data/ by a second script (331 values, 0 differences). Code reader and checker were read as text. Not done: no build in SolidCraft, no test, lint or spec check was run, and the preview picture was not used."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "934 lower table: all 19 round and 16 compact rows agree. M by its painted cells: No. 20 and 22 have 6 8 10 12, No. 25 has 8 10 12 16, No. 30 and 35 have 8 10 12 16 20, No. 40 has 12 16 20, No. 50 has 16 20. The flange columns are those of the upper table."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "934 lower tolerance table: the five g6 pairs agree: D 6, 8 and 10, 12 to 18, 20 to 30, 35 to 50."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "934: six types with material and surface treatment; FXFB, PFXFB, SFXFB have the round flange, FXEB, PFXEB, SFXEB the compact one."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "934: dashes for SFXFB as No. 35, 40 and 50 and for all three compact types as No. 6A, 8A and 10A; SFXEB is offered as No. 35, 40 and 50."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "934: T is the flange from its mount face, Y runs from the same mount face over flange and boss to the shoulder, F from the shoulder to the free end face. Recipe the same."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "934: The counterbore d1 opens on the shaft side, h deep; from its floor to the mount face runs the bore d2 with the thread m1. Recipe: bore through the flange, counterbore from T - h to T, thread from the mount face over T - h. Round: four holes on the P.C.D. at top, bottom, left and right. Compact: two holes A apart along the long direction, the flats W left and right of them."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "934: the tapped hole opens in the free end face, on the right; M x 2 ends where the full thread ends, and the drill hole goes a little deeper with a cone. Recipe: bore and thread from y_len+f_len inward, 2 x M long. Codes whose hole would go through are refused with that reason; the README names it, not_guaranteed does not. The missing extra drill depth is not named under not_guaranteed either, only the missing drill point."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "935: pilot 8 for D 6, 10 for D 8 to 30, 12 for D 35 to 50; it stands on the mount face away from the shaft, 5 long, with C0.5 at its free end. The recipe puts it from -5 to 0 with that chamfer. R0.5max at its foot has no exact size and is left out without being named under not_guaranteed."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "935: YKC is a tolerance of +/-0.05 and APC a pilot, both for all types; SET is for the retaining ring type and refused, MSC for the lock nut type and refused. The alteration table is on 935, but refusals about it name only p.934."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Tap drill size is not printed, so approximate is right. The nine bores of the recipe are 2.5, 3.3, 4.2, 5, 6.8, 8.5, 10.2, 14 and 17.5 with flat bottoms; both facts are named under not_guaranteed."
+
+[[holes]]
+codes = '[PS]?FXFB.+'
+holes = 5
+source = "S1"
+page = "934"
+note = "four tapped and counterbored mounting holes in the round flange and one blind tapped hole in the free end face; the possible centering holes are not drawn"
+
+[[holes]]
+codes = '[PS]?FXEB.+'
+holes = 3
+source = "S1"
+page = "934"
+note = "two tapped and counterbored mounting holes in the compact flange and one blind tapped hole in the free end face; the possible centering holes are not drawn"

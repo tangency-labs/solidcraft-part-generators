@@ -1,0 +1,32 @@
+== ROGSN25-10-30
+PASS      closed bodies (core, and the lining when there is one)  spec         2  got          2           [S1 2019 US p.1144]
+PASS      core: first end face at x = 0                           spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1144]
+PASS      core: L to the other end face                           spec        30  got    30.0000  +-0.002  [S1 2019 US p.1144] printed 0/-0.2 mm; drawn at the nominal length
+PASS      core: outside, +Y side                                  spec       9.5  got     9.5000  +-0.002  [S1 2019 US p.1144]
+PASS      core: outside, -Z side                                  spec       9.5  got     9.5000  +-0.002  [S1 2019 US p.1144]
+PASS      lining: first end face at x = 0                         spec         0  got    -0.0000  +-0.002  [S1 2019 US p.1144]
+PASS      lining: L to the other end face                         spec        30  got    30.0000  +-0.002  [S1 2019 US p.1144] printed 0/-0.2 mm; drawn at the nominal length
+PASS      lining: outside, +Y side                                spec      12.5  got    12.5000  +-0.002  [S1 2019 US p.1144]
+PASS      lining: outside, -Z side                                spec      12.5  got    12.5000  +-0.002  [S1 2019 US p.1144]
+PASS      lining thickness at the middle                          spec         3  got     3.0000  +-0.002  [S1 2019 US p.1144]
+PASS      core diameter under the lining, D - 2 x 3               spec        19  got    19.0000  +-0.002  [S1 2019 US p.1144]
+PASS      the lining ends flush with the core at x = 0            spec       yes  got        yes           [S1 2019 US p.1144]
+PASS      the lining ends flush with the core at x = 30           spec       yes  got        yes           [S1 2019 US p.1144]
+PASS      D outside diameter of the straight roller               spec        25  got    25.0000  +-0.002  [S1 2019 US p.1144] printed D +-0.2
+PASS      D reaches the end face at x = 0 with a sharp edge       spec       yes  got        yes           [S1 2019 US p.1144] as drawn
+PASS      D reaches the end face at x = 30 with a sharp edge      spec       yes  got        yes           [S1 2019 US p.1144] as drawn
+PASS      d bore                                                  spec        10  got    10.0000  +-0.002  [S1 2019 US p.1144] printed H7; drawn at the nominal diameter
+PASS      d opens in the end face at x = 0                        spec       yes  got        yes           [S1 2019 US p.1144]
+PASS      d opens in the end face at x = 30                       spec       yes  got        yes           [S1 2019 US p.1144]
+PASS      one bore without relief                                 spec         1  got          1           [S1 2019 US p.1144] the two lengths of 2 x d meet
+PASS      threads                                                 spec     M3 M3  got      M3 M3           [S1 2019 US p.1144]
+PASS      tapped hole at L/2, +Z, up                              spec        15  got    15.0000  +-0.002  [S1 2019 US p.1144] the two holes are 90 degrees apart
+PASS      tapped hole at L/2, -Y, toward the viewer               spec        15  got    15.0000  +-0.002  [S1 2019 US p.1144] the two holes are 90 degrees apart
+PASS      clearance M + 1 through the lining, along Z             spec         4  got     4.0000  +-0.002  [S1 2019 US p.1144]
+PASS      clearance hole opens on the +Z side only                spec       {1}  got        {1}           [S1 2019 US p.1144]
+PASS      clearance M + 1 through the lining, along Y             spec         4  got     4.0000  +-0.002  [S1 2019 US p.1144]
+PASS      clearance hole opens on the -Y side only                spec      {-1}  got       {-1}           [S1 2019 US p.1144]
+GAP       tap drill of M3 (mm)                                    spec       2.5  got          -           [S1 2019 US p.1144] not printed; appearance, approximate; never checked
+GAP       surface roughness 6.3 and 1.6                           spec   printed  got          -           [S1 2019 US p.1144] not geometry; never checked
+GAP       number of holes, counted on the page                    spec         6  got          -           [S1 p.1144] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+27/27 passed, 3 declared gaps (GAP rows: shown, not counted)

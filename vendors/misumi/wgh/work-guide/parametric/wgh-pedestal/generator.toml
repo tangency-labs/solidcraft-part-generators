@@ -1,0 +1,46 @@
+format = "solidcraft-generator/2"
+id = "wgh-pedestal"
+name = "MISUMI work guides, pedestal type (WGD)"
+license = "CC0-1.0"
+model = "wgh-pedestal.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["WGDB", "WGDM", "WGDHB", "WGDHM", "WGDS", "WGDJ", "WGDN", "WGDNE"] }
+after = { type = "text", min = 1, max = 24, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 24, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}\-{after}'
+
+[[template]]    # the hyphen after the type is missing: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.1725"
+status = "needs_review"
+note = "Printed A, H, T, B, W, X, Y, d1, d2 and l; slope from B-5 at 30 degrees"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.1725"
+status = "needs_review"
+note = "Printed A, H, T, B, W, X, Y, d1, d2 and l; slope from B-5 at 30 degrees"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.1725"
+status = "needs_review"
+note = "Printed A, H, T, B, W, X, Y, d1, d2 and l; slope from B-5 at 30 degrees"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.1725"
+status = "needs_review"
+note = "Printed A, H, T, B, W, X, Y, d1, d2 and l; slope from B-5 at 30 degrees"
+
+[rows."60"]
+source = "S1"
+page = "2019 US p.1725"
+status = "needs_review"
+note = "Printed A, H, T, B, W, X, Y, d1, d2 and l; slope from B-5 at 30 degrees"

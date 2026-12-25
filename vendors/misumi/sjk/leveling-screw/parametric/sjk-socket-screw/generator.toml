@@ -1,0 +1,43 @@
+format = "solidcraft-generator/2"
+id = "sjk-socket-screw"
+name = "MISUMI LVW and LVFW leveling screws"
+license = "CC0-1.0"
+model = "sjk-socket-screw.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["LVW", "LVWM", "LVWS", "LVFW", "LVFWM", "LVFWS"] }
+size_code = { type = "text", min = 1, max = 8, escape = "[0-9]" }
+length_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+
+[[template]]
+pattern = '{part_type}{size_code}[\-{length_code}]'
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.1714"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.1714"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.1714"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"
+
+[rows."24"]
+source = "S1"
+page = "2019 US p.1714"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.1714"
+status = "needs_review"
+note = "Printed row of the size table; threads are cosmetic"

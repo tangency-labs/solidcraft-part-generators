@@ -1,0 +1,5 @@
+key,head,d,d1,h
+P5,countersink,5.5,11.5,3
+P6,countersink,6.5,13.5,3.5
+Z6,counterbore,6.5,11,4.5
+Z8,counterbore,9,14,5.5

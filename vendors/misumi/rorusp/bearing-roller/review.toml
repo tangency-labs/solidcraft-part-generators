@@ -1,0 +1,54 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "8a80f57781e00ba33702c31c3cff8e89444c2b5a"
+sources_hash = "sha256:aced096f6f91d82cc51367710714d9c134ef2e884f5071d5438298775dda60b1"
+method = "Page 1156 (file _001) rendered at 6 times and read before the generator was opened; the table written down by the reader and every type, D, L and alteration tried against the code reader in Python by script; all recipe rows compared by script; the recipe read command by command. Not checked: nothing was built or measured in this read, the Rhai reader was compared by eye only, and the bearing pages were not opened."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1156: the five rows agree in L, d, D1, dh, B and bearing. D 25 and 30 start at L 20, the others at 25; no size with an A exists on this page and none is accepted."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1156: the 3 runs from the outside to the line under the hatching, over the full L. Core D - 6."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1156: at each end a bearing with ball and rings, flush with the end face: D1 ends at its outside, d at its bore, B at its width; dh ends at the walls of the hole between the bearings, in the core. dh is smaller than D1 in every row, so the core has a shoulder behind each bearing. Both ends are the same. The page names core, urethane / plastic and bearing; the generator core, cover and bearing. The plain ring is named in not_guaranteed."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1156: L +-0.3, D +-0.2, D1 H7."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1156 table: six types, steel bearings for all."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1156: for the Shore A90 urethane; the page excludes foam urethane; the rubber sponge is no urethane."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1156: the page excludes the chloroprene rubber sponge, so the four urethane types take SB."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1156: RORUSP25-30 and RORUSP25-30-UDC. One alteration per code is the careful reading; the page does not print both together."
+
+[[holes]]
+codes = 'ROR.+'
+holes = 4
+source = "S1"
+page = "1156"
+note = "the stepped bore of the core (D1, dh, D1), which the bearings fill at both ends, the bore d of each of the two bearings and the bore of the cover that the core fills"

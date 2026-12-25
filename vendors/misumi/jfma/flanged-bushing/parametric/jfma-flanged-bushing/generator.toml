@@ -1,0 +1,72 @@
+format = "solidcraft-generator/2"
+id = "jfma-flanged-bushing"
+name = "MISUMI JFMA and JFRA flanged oil-free bushings"
+license = "CC0-1.0"
+model = "jfma-flanged-bushing.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["JFMA", "JFRA"] }
+size_code = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size_code}'
+
+[rows."round-6"]
+source = "S1"
+page = "2019 US p.465"
+status = "needs_review"
+note = "Printed d (middle of its limits), D, L, L1, H, T, d1, d2, t and P.C.D.; F and A belong to JFRA"
+
+[rows."round-8"]
+source = "S1"
+page = "2019 US p.465"
+status = "needs_review"
+note = "Printed d (middle of its limits), D, L, L1, H, T, d1, d2, t and P.C.D.; F and A belong to JFRA"
+
+[rows."round-10"]
+source = "S1"
+page = "2019 US p.465"
+status = "needs_review"
+note = "Printed d (middle of its limits), D, L, L1, H, T, d1, d2, t and P.C.D.; F and A belong to JFRA"
+
+[rows."round-12"]
+source = "S1"
+page = "2019 US p.465"
+status = "needs_review"
+note = "Printed d (middle of its limits), D, L, L1, H, T, d1, d2, t and P.C.D.; F and A belong to JFRA"
+
+[rows."round-16"]
+source = "S1"
+page = "2019 US p.465"
+status = "needs_review"
+note = "Printed d (middle of its limits), D, L, L1, H, T, d1, d2, t and P.C.D.; F and A belong to JFRA"
+
+[rows."compact-6"]
+source = "S1"
+page = "2019 US p.465"
+status = "needs_review"
+note = "Printed d (middle of its limits), D, L, L1, H, T, d1, d2, t, F and A; P.C.D. belongs to JFMA"
+
+[rows."compact-8"]
+source = "S1"
+page = "2019 US p.465"
+status = "needs_review"
+note = "Printed d (middle of its limits), D, L, L1, H, T, d1, d2, t, F and A; P.C.D. belongs to JFMA"
+
+[rows."compact-10"]
+source = "S1"
+page = "2019 US p.465"
+status = "needs_review"
+note = "Printed d (middle of its limits), D, L, L1, H, T, d1, d2, t, F and A; P.C.D. belongs to JFMA"
+
+[rows."compact-12"]
+source = "S1"
+page = "2019 US p.465"
+status = "needs_review"
+note = "Printed d (middle of its limits), D, L, L1, H, T, d1, d2, t, F and A; P.C.D. belongs to JFMA"
+
+[rows."compact-16"]
+source = "S1"
+page = "2019 US p.465"
+status = "needs_review"
+note = "Printed d (middle of its limits), D, L, L1, H, T, d1, d2, t, F and A; P.C.D. belongs to JFMA"

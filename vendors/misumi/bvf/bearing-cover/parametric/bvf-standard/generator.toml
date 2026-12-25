@@ -1,0 +1,58 @@
+format = "solidcraft-generator/2"
+id = "bvf-standard"
+name = "MISUMI BVFCC, BVFCCM and BVFCCS standard bearing covers"
+license = "CC0-1.0"
+model = "bvf-standard.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BVFCC", "BVFCCM", "BVFCCS"] }
+size = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+joined = { type = "text", min = 1, max = 24, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}{size}'
+
+[[template]]    # not written as the page prints it: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.1058"
+status = "needs_review"
+note = "Printed sizes; what is not modeled is listed in the generator's not_guaranteed"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.1058"
+status = "needs_review"
+note = "Printed sizes; what is not modeled is listed in the generator's not_guaranteed"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.1058"
+status = "needs_review"
+note = "Printed sizes; what is not modeled is listed in the generator's not_guaranteed"
+
+[rows."17"]
+source = "S1"
+page = "2019 US p.1058"
+status = "needs_review"
+note = "Printed sizes; what is not modeled is listed in the generator's not_guaranteed"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.1058"
+status = "needs_review"
+note = "Printed sizes; what is not modeled is listed in the generator's not_guaranteed"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.1058"
+status = "needs_review"
+note = "Printed sizes; what is not modeled is listed in the generator's not_guaranteed"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.1058"
+status = "needs_review"
+note = "Printed sizes; what is not modeled is listed in the generator's not_guaranteed"

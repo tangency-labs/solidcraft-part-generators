@@ -1,0 +1,36 @@
+== WGHBC-20-10-10
+PASS      closed bodies                                                            spec      Main  got       Main           [S1 2019 US p.1724]
+PASS      envelope X from                                                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.1724]
+PASS      envelope X to                                                            spec        10  got    10.0000  +-0.005  [S1 2019 US p.1724]
+PASS      envelope Y from                                                          spec       -10  got   -10.0000  +-0.005  [S1 2019 US p.1724]
+PASS      envelope Y to                                                            spec        10  got    10.0000  +-0.005  [S1 2019 US p.1724]
+PASS      envelope Z from                                                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.1724]
+PASS      envelope Z to                                                            spec        10  got    10.0000  +-0.005  [S1 2019 US p.1724]
+PASS      faces toward +X: number of places                                        spec         1  got          1           [S1 2019 US p.1724]
+PASS      faces toward +X: T guiding face, from the back face                      spec        10  got    10.0000  +-0.005  [S1 2019 US p.1724]
+PASS      faces toward -X: number of places                                        spec         1  got          1           [S1 2019 US p.1724]
+PASS      faces toward -X: back face                                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.1724]
+PASS      faces toward +Y: number of places                                        spec         1  got          1           [S1 2019 US p.1724]
+PASS      faces toward +Y: A/2 end                                                 spec        10  got    10.0000  +-0.005  [S1 2019 US p.1724]
+PASS      faces toward -Y: number of places                                        spec         1  got          1           [S1 2019 US p.1724]
+PASS      faces toward -Y: A/2 end                                                 spec        10  got    10.0000  +-0.005  [S1 2019 US p.1724]
+PASS      faces toward +Z: number of places                                        spec         2  got          2           [S1 2019 US p.1724]
+PASS      faces toward +Z: counterbore floors                                      spec       6.5  got     6.5000  +-0.005  [S1 2019 US p.1724]
+PASS      faces toward +Z: H top face                                              spec        10  got    10.0000  +-0.005  [S1 2019 US p.1724]
+PASS      faces toward -Z: number of places                                        spec         1  got          1           [S1 2019 US p.1724]
+PASS      faces toward -Z: mounting face                                           spec         0  got     0.0000  +-0.005  [S1 2019 US p.1724]
+PASS      slope: flat faces at 30 degrees from the guiding face                    spec         1  got          1           [S1 2019 US p.1724]
+PASS      slope: height where it leaves the guiding face                           spec         7  got     6.9995  +-0.01   [S1 2019 US p.1724]
+PASS      hole near y = -A/2 (X, Y): cylinders on its axis                         spec         2  got          2           [S1 2019 US p.1724] axis at x = 4.5, y = -5.5
+PASS      hole near y = -A/2 (X, Y): d2 through                                    spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.1724]
+PASS      hole near y = -A/2 (X, Y): d1 counterbore                                spec       6.5  got     6.5000  +-0.005  [S1 2019 US p.1724]
+PASS      hole near y = -A/2 (X, Y): l from the top face to the counterbore floor  spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.1724]
+PASS      hole near y = +A/2 (X, Y): cylinders on its axis                         spec         2  got          2           [S1 2019 US p.1724] axis at x = 4.5, y = 5.5
+PASS      hole near y = +A/2 (X, Y): d2 through                                    spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.1724]
+PASS      hole near y = +A/2 (X, Y): d1 counterbore                                spec       6.5  got     6.5000  +-0.005  [S1 2019 US p.1724]
+PASS      hole near y = +A/2 (X, Y): l from the top face to the counterbore floor  spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.1724]
+PASS      cylinders in all                                                         spec         4  got          4           [S1 2019 US p.1724]
+PASS      volume                                                                   spec      1591  got  1590.6823  +-0.0159068 [S1 2019 US p.1724] from the printed letters: no other material or cut
+GAP       tolerances, roughness, material, hardness and surface treatment          spec not printed  got          -           [S1 2019 US p.1724] stated or left out, not geometry; never checked
+PASS      number of holes, counted on the page                                     spec         2  got          2           [S1 p.1724] two through holes d2 with counterbores d1 from the top face
+33/33 passed, 1 declared gap (GAP rows: shown, not counted)

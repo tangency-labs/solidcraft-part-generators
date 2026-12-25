@@ -1,0 +1,18 @@
+== HFPDPC16-P17.00-L8-B5.0
+PASS      one closed body                                              spec         1  got          1           [S1 2019 US p.1587]
+PASS      from X                                                       spec         0  got     0.0000  +-0.005  [S1 2019 US p.1587]
+PASS      to X                                                         spec        13  got    13.0000  +-0.005  [S1 2019 US p.1587]
+PASS      from Y                                                       spec      -8.5  got    -8.5000  +-0.005  [S1 2019 US p.1587]
+PASS      to Y                                                         spec       8.5  got     8.5000  +-0.005  [S1 2019 US p.1587]
+PASS      from Z                                                       spec      -8.5  got    -8.5000  +-0.005  [S1 2019 US p.1587]
+PASS      to Z                                                         spec       8.5  got     8.5000  +-0.005  [S1 2019 US p.1587]
+PASS      chamfer C on the shank end                                   spec       yes  got        yes           [S1 2019 US p.1587]
+PASS      shank D meets the shoulder at L                              spec       yes  got        yes           [S1 2019 US p.1587]
+PASS      shoulder at L, on P                                          spec       yes  got        yes           [S1 2019 US p.1587]
+PASS      chamfer C on the head end                                    spec       yes  got        yes           [S1 2019 US p.1587]
+PASS      volume of the nominal shape                                  spec      2333  got  2333.4179  +-0.0486684 [S1 2019 US p.1587] derived from the code's sizes; mm3
+GAP       insertion guide of the p6 shank                              spec 2 long, D -0.01/-0.03  got          -           [S1 2019 US p.1587] a tolerance step: not drawn, never checked
+GAP       center holes, identification groove, relief at the shoulder  spec not printed  got          -           [S1 2019 US p.1587] no size on the page: not drawn, never checked
+PASS      threads                                                      spec         0  got          0           [S1 2019 US p.1587]
+GAP       number of holes, counted on the page                         spec         0  got          -           [S1 p.1586] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+13/13 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,38 @@
+id = "misumi.gdt.chain-rail"
+name = "MISUMI raised tracks and channels for conveyor chain (GDT, GDC)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "GDC50-450"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Raised track", "Chain channel", "Chain guide rail", "GDT", "GDC"]
+keywords = ["chain guide", "raised track", "channel", "conveyor chain", "UHMW", "polyethylene", "rail", "No.40", "No.50", "No.60"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "chain-rail"
+generator  = "gdt-rail"
+pattern    = '^(?P<type>GD[TC])(?P<rest>[456]0-(?:450|950|2000))$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", code = "{rest}" }
+examples          = ["GDT50-450", "GDC60-2000"]
+negative_examples = ["GDT50", "GDTC50-450", "GDC60-1000"]
+
+[inputs]
+part_type = { choices = ["GDT", "GDC"] }
+chain_no = { choices = ["40", "50", "60"] }
+length = { choices = ["450", "950", "2000"] }
+
+[guarantee]
+not_guaranteed = [
+  "The page prints a mass per meter and no density, so the mass is stated and never checked. The printed 0.36 kg/m of GDT60 does not fit its own section: the other five sizes give 0.93 to 0.95 g/cm3, GDT60 would need 1.77.",
+  "Tolerances are not printed; every size is drawn at its nominal value.",
+  "The material and its color are stated and never checked."
+]

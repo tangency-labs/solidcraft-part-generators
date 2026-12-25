@@ -1,0 +1,11 @@
+key,design,material,surface,source,page,status
+FXHB,fxhb-standard,1045 carbon steel or equivalent,black oxide,S1,928,published
+PFXHB,fxhb-standard,1045 carbon steel or equivalent,electroless nickel plating,S1,928,published
+SFXHB,fxhb-standard,304 stainless steel,none,S1,928,published
+PHFXHB,fxhb-standard,"4137 alloy steel equivalent, hardness 35 to 40 HRC min.",electroless nickel plating,S1,928,published
+FXJB,fxhb-stepped,1045 carbon steel or equivalent,black oxide,S1,928,published
+PFXJB,fxhb-stepped,1045 carbon steel or equivalent,electroless nickel plating,S1,928,published
+SFXJB,fxhb-stepped,304 stainless steel,none,S1,928,published
+LXHB,fxhb-hex,1045 carbon steel or equivalent,black oxide,S1,929,published
+PLXHB,fxhb-hex,1045 carbon steel or equivalent,electroless nickel plating,S1,929,published
+SLXHB,fxhb-hex,304 stainless steel,none,S1,929,published

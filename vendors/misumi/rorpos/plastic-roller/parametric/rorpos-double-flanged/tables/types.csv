@@ -1,0 +1,13 @@
+key,group,sizes,material,bearing,page
+RORPOS,S,20|30|30-10|30-12|40|40-12|40-15|40-20|50|60|80,polyacetal,steel,1152
+RORPHS,S,20|30|30-10|30-12|40|40-12|40-15|40-20|50|60|80,polyacetal,stainless steel,1152
+RORPES,S,20|30|30-10|30-12|40|40-12|40-15|40-20|50|60|80,UHMWPE (ultra high molecular weight polyethylene),steel,1152
+RORPJS,S,20|30|30-10|30-12|40|40-12|40-15|40-20|50|60|80,UHMWPE (ultra high molecular weight polyethylene),stainless steel,1152
+RORPSS,S,20|30|30-10|30-12|40|40-12|40-15|40-20|50|60|80,polypropylene,steel,1152
+RORPQS,S,20|30|30-10|30-12|40|40-12|40-15|40-20|50|60|80,polypropylene,stainless steel,1152
+RORMCS,S,20|30|30-10|30-12|40|40-12|40-15|40-20|50|60|80,MC nylon,steel,1152
+RORPOWF,F,40|50|60|80,polyacetal,steel,1152
+RORPHWF,F,40|50|60|80,polyacetal,stainless steel,1152
+RORPEWF,F,40|50|60|80,UHMWPE (ultra high molecular weight polyethylene),steel,1152
+RORPJWF,F,40|50|60|80,UHMWPE (ultra high molecular weight polyethylene),stainless steel,1152
+RORMCWF,F,40|50|60|80,MC nylon,steel,1152

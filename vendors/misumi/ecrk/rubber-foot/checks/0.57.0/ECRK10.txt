@@ -1,0 +1,14 @@
+== ECRK10
+PASS      one closed body                                       spec         1  got          1           [S1 2019 US p.1537]
+PASS      narrow end at x = 0                                   spec         0  got     0.0000  +-0.001  [S1 2019 US p.1537]
+PASS      H height                                              spec         5  got     5.0000  +-0.001  [S1 2019 US p.1537]
+PASS      D wide end (Y)                                        spec        10  got    10.0000  +-0.001  [S1 2019 US p.1537]
+PASS      D wide end (Z)                                        spec        10  got    10.0000  +-0.001  [S1 2019 US p.1537]
+PASS      D and D1 are equal: straight outside from end to end  spec [0.0, 5.0]  got [0.0, 5.0]           [S1 2019 US p.1537]
+PASS      d1 large hole from the narrow end to h                spec [0.0, 3.0]  got [0.0, 3.0]           [S1 2019 US p.1537]
+PASS      d hole from there to the wide end                     spec [3.0, 5.0]  got [3.0, 5.0]           [S1 2019 US p.1537]
+PASS      cylinders: d, d1 and the outside                      spec [3.0, 5.0, 10.0]  got [3.0, 5.0, 10.0]           [S1 2019 US p.1537]
+GAP       rounded edge at the narrow end                        spec not printed  got          -           [S1 2019 US p.1537] drawn without a size; left out; never checked
+GAP       washer                                                spec not printed  got          -           [S1 2019 US p.1537] flange and wall drawn without a size; not a separate body; never checked
+PASS      number of holes, counted on the page                  spec         1  got          1           [S1 p.1537] one stepped hole through the foot, d1 and d on one axis; the hole of the collar or washer is the same opening d
+10/10 passed, 2 declared gaps (GAP rows: shown, not counted)

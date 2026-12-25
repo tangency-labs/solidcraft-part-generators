@@ -1,0 +1,49 @@
+== GRFZ6H-500-100-2.5-X245-Y90-N3
+PASS      closed bodies                                                          spec     Plate  got      Plate           [S1 2019 US p.736]
+PASS      A left end to right end: from                                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.736]
+PASS      A left end to right end: to                                            spec       500  got   500.0000  +-0.005  [S1 2019 US p.736]
+PASS      B lower edge to upper edge: from                                       spec         0  got     0.0000  +-0.005  [S1 2019 US p.736]
+PASS      B lower edge to upper edge: to                                         spec       100  got   100.0000  +-0.005  [S1 2019 US p.736]
+PASS      back face                                                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.736]
+PASS      T back face to front face                                              spec      2.42  got     2.4200  +-0.0501 [S1 2019 US p.736] printed limits 2.37 to 2.47 mm
+PASS      faces toward the left end: number of flat faces                        spec         1  got          1           [S1 2019 US p.736]
+PASS      faces toward the left end: left end                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.736]
+PASS      faces toward the right end: number of flat faces                       spec         1  got          1           [S1 2019 US p.736]
+PASS      faces toward the right end: right end                                  spec       500  got   500.0000  +-0.005  [S1 2019 US p.736]
+PASS      faces toward the lower edge: number of flat faces                      spec         1  got          1           [S1 2019 US p.736]
+PASS      faces toward the lower edge: lower edge                                spec         0  got     0.0000  +-0.005  [S1 2019 US p.736]
+PASS      faces toward the upper edge: number of flat faces                      spec         1  got          1           [S1 2019 US p.736]
+PASS      faces toward the upper edge: upper edge                                spec       100  got   100.0000  +-0.005  [S1 2019 US p.736]
+PASS      faces toward the back face: number of flat faces                       spec         1  got          1           [S1 2019 US p.736]
+PASS      faces toward the back face: back face                                  spec         0  got     0.0000  +-0.005  [S1 2019 US p.736]
+PASS      faces toward the front face: number of flat faces                      spec         1  got          1           [S1 2019 US p.736]
+PASS      faces toward the front face: front face                                spec      2.42  got     2.4200  +-0.005  [S1 2019 US p.736]
+PASS      hole 1 of row 1: coaxial cylinders                                     spec         1  got          1           [S1 2019 US p.736]
+PASS      hole 1 of row 1: d                                                     spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.736]
+PASS      hole 1 of row 1: circles by height, any countersink in the front face  spec [(0.0, 3.5), (2.42, 3.5)]  got [(0.0, 3.5), (2.42, 3.5)]           [S1 2019 US p.736]
+PASS      hole 2 of row 1: coaxial cylinders                                     spec         1  got          1           [S1 2019 US p.736]
+PASS      hole 2 of row 1: d                                                     spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.736]
+PASS      hole 2 of row 1: circles by height, any countersink in the front face  spec [(0.0, 3.5), (2.42, 3.5)]  got [(0.0, 3.5), (2.42, 3.5)]           [S1 2019 US p.736]
+PASS      hole 3 of row 1: coaxial cylinders                                     spec         1  got          1           [S1 2019 US p.736]
+PASS      hole 3 of row 1: d                                                     spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.736]
+PASS      hole 3 of row 1: circles by height, any countersink in the front face  spec [(0.0, 3.5), (2.42, 3.5)]  got [(0.0, 3.5), (2.42, 3.5)]           [S1 2019 US p.736]
+PASS      hole 1 of row 2: coaxial cylinders                                     spec         1  got          1           [S1 2019 US p.736]
+PASS      hole 1 of row 2: d                                                     spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.736]
+PASS      hole 1 of row 2: circles by height, any countersink in the front face  spec [(0.0, 3.5), (2.42, 3.5)]  got [(0.0, 3.5), (2.42, 3.5)]           [S1 2019 US p.736]
+PASS      hole 2 of row 2: coaxial cylinders                                     spec         1  got          1           [S1 2019 US p.736]
+PASS      hole 2 of row 2: d                                                     spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.736]
+PASS      hole 2 of row 2: circles by height, any countersink in the front face  spec [(0.0, 3.5), (2.42, 3.5)]  got [(0.0, 3.5), (2.42, 3.5)]           [S1 2019 US p.736]
+PASS      hole 3 of row 2: coaxial cylinders                                     spec         1  got          1           [S1 2019 US p.736]
+PASS      hole 3 of row 2: d                                                     spec       3.5  got     3.5000  +-0.005  [S1 2019 US p.736]
+PASS      hole 3 of row 2: circles by height, any countersink in the front face  spec [(0.0, 3.5), (2.42, 3.5)]  got [(0.0, 3.5), (2.42, 3.5)]           [S1 2019 US p.736]
+PASS      countersink cones                                                      spec         0  got          0           [S1 2019 US p.736]
+GAP       holes centered in A                                                    spec         -  got          -           [S1 2019 US p.736] drawn without a number; never checked
+GAP       rows centered in B                                                     spec         -  got          -           [S1 2019 US p.736] drawn without a number; never checked
+GAP       polymer, bronze and back metal layers                                  spec         -  got          -           [S1 2019 US p.736] their thickness and side are not printed, one body; never checked
+PASS      cylinders on no printed hole axis                                      spec         0  got          0           [S1 2019 US p.736]
+PASS      volume                                                                 spec 1.209e+05  got 120860.3012  +-1.2086 [S1 2019 US p.736] from the printed letters: no other material or cut
+GAP       material                                                               spec         -  got          -           [S1 2019 US p.736] stated or left out, not geometry; never checked
+GAP       surface treatment                                                      spec         -  got          -           [S1 2019 US p.736] stated or left out, not geometry; never checked
+GAP       surface roughness                                                      spec         -  got          -           [S1 2019 US p.736] stated or left out, not geometry; never checked
+PASS      number of holes, counted on the page                                   spec         6  got          6           [S1 p.736] 6 holes in 2 rows of 3, plain or countersunk
+41/41 passed, 6 declared gaps (GAP rows: shown, not counted)

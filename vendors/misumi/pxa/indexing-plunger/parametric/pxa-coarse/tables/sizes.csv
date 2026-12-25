@@ -1,0 +1,5 @@
+key,load_min,load_max
+6M,3,12
+8M,5,24
+10M,5,21
+12M,6,22

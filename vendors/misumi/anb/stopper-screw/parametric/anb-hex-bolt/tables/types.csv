@@ -1,0 +1,6 @@
+key,thread,sizes,mode,list,sibling,coarse,material,hardness,surface,nut,page
+ANH,F,4|5|6|8|10|12|16|20,selectable,BLT,,ANHN,4137 alloy steel,45 to 50 HRC at the tip,"bright chromate plating, printed as not RoHS compliant","1018 carbon steel or equivalent, trivalent chromate",1695
+SANH,F,4|5|6|8|10|12|16|20,selectable,BLT,,SANHN,410 stainless steel,45 to 50 HRC at the tip,,304 stainless steel or equivalent,1695
+ANHN,C,3|4|5|6|8|10|12|16|20,selectable,BLT,,,4137 alloy steel,45 to 50 HRC at the tip,"bright chromate plating, printed as not RoHS compliant","1018 carbon steel or equivalent, trivalent chromate",1695
+ANHNS,C,3|4|5|6|8|10|12,selectable,BLT,,,304 stainless steel,,,304 stainless steel or equivalent,1695
+SANHN,C,3|4|5|6|8|10|12|16|20,selectable,BLT,,,410 stainless steel,45 to 50 HRC at the tip,,304 stainless steel or equivalent,1695

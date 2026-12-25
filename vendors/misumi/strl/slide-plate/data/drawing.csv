@@ -1,0 +1,4 @@
+key,value,meaning,source,page,status
+edge_r,1,Circumference-R1: the four edges of the face with the screw heads,S1,733,labelled
+edge_c,1,Circumference-C1: the four edges of the other face,S1,733,labelled
+t_tol,0.025,plate thickness +/-0.025,S1,733,labelled

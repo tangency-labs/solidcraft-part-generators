@@ -1,0 +1,6 @@
+# Every configuration row holds the printed row of its code; the parameters carry the column names of data/sizes.csv.
+[[rows]]
+designs = ["jiglx-centering-tool"]
+data = "sizes.csv"
+key = "{key}"
+same = true

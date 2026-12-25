@@ -1,0 +1,14 @@
+# Row names are <type><No.>.
+[[rows]]
+designs = ["ecrk-foot"]
+data = "sizes.csv"
+key = "{key}"
+[rows.values]
+high_h = 'H'
+deep_h = 'h'
+wide_d = 'D'
+narrow_d = 'D1'
+hole_d = 'd'
+large_d = 'd1'
+edge_x = 'cell("scaled.csv", "edge_x", "key", key)'
+washer_t = 'cell("scaled.csv", "washer_t", "key", key)'

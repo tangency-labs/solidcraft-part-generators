@@ -1,0 +1,39 @@
+id = "misumi.fxfc.cantilever-shaft"
+name = "MISUMI flanged cantilever shafts, with threaded end"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FXFC12-20-F30-M8"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Cantilever shaft", "Flanged shaft", "Idler shaft", "FXFC"]
+keywords = ["cantilever shaft", "flanged cantilever shaft", "flange mount shaft", "idler shaft", "idler axle", "fulcrum pin", "stub shaft", "lock nut thread"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "fxfc-round"
+generator  = "fxfc-round"
+pattern    = '^(?P<type>FXFC|PFXFC|SFXFC)(?P<rest>\d+A?-\d+-F\d+-M(?:SC)?\d+(?:-(?:YKC|APC))*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FXFC6-25-F30-M4", "PFXFC8-12-F100-M6", "FXFC20-30-F45-M12"]
+negative_examples = ["FXFC12-20-F30", "FXFB12-20-F30-M8", "FXFC12-20-F30-M8-WSC"]
+
+[inputs]
+part_type = { choices = ["FXFC", "PFXFC", "SFXFC"] }
+
+[guarantee]
+not_guaranteed = [
+  "The R0.5 (max.) at the foot of the pilot has no exact size and is left out.",
+  "The threads are cosmetic: no helix is cut. The undercut of the end thread is the middle of the printed ranges of g and f; its radius r is left out.",
+  "Chamfers, R0.2 and R1max at the two steps and the relief groove have no complete printed size and are left out.",
+  "The page says that this type may have centering holes, depending on the dimensions, and prints none: no center hole is modeled.",
+  "YKC changes only the Y tolerance.",
+  "Tolerances, perpendicularity, surface finish, material and mass are stated or left out and never checked."
+]

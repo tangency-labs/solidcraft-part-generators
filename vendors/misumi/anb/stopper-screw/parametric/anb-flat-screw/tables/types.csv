@@ -1,0 +1,5 @@
+key,thread,sizes,mode,list,sibling,coarse,material,hardness,surface,nut,page
+ANS,F,3|4|5|6|8|10|12|16|20,selectable,FLT,,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",1694
+SANS,F,3|4|5|6|8|10|12|16|20,selectable,FLT,,,420J2 stainless steel,45 HRC or more at the tip,,304 stainless steel,1694
+ANSN,C,3|4|5|6|8|10|12|16|20,selectable,FLT,,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",1694
+SANSN,C,3|4|5|6|8|10|12|16|20,selectable,FLT,,,420J2 stainless steel,45 HRC or more at the tip,,304 stainless steel,1694

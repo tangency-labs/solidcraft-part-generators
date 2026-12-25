@@ -1,0 +1,3 @@
+key,value,meaning,source,page,status
+slope_deg,30,"angle of the lead-in slope from the guiding face, all types",S1,1724,labelled
+pedestal_rise,5,"pedestal type: B less the height where the slope starts, printed B-5",S1,1725,labelled

@@ -1,0 +1,59 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "cb3f3372924e2313db79b41ead8a363d55b953cd86439d7cc29784aa8cbda678"
+catalogue = "MISUMI FA catalog 2019 US: Idler Sprockets with Hub, Small Idlers"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1528.pdf"
+pages = "1528 (left page of the PDF, lower half); no later edition of this file (_001, _002, _003) is published"
+
+[[dimension]]
+id = 1
+item = "The eleven sizes No.-D: bore d, overall length L, land width T, opening dh, step H, S and the applicable retaining ring"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1528, Small Idlers table"
+status = "published"
+note = "data/sizes.csv. T, dh and H are merged cells, read by the painted cell lines."
+
+[[dimension]]
+id = 2
+item = "Bearing No., outside diameter D1 and width B"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1528, Bearing Dimension"
+status = "published"
+note = "data/sizes.csv. L = B + 2 x S holds in every row."
+
+[[dimension]]
+id = 3
+item = "D is the outside of the land T in the middle; the shoulders on both sides are H lower, measured on the radius"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1528 drawing"
+status = "labelled"
+note = "H is drawn on one side of the axis, so the shoulders have the diameter D - 2H."
+
+[[dimension]]
+id = 4
+item = "Sides: the bearing seat D1 is open at the end with the retaining ring; the opening dh is at the other end, S long"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1528 drawing"
+status = "labelled"
+note = "In the model the retaining ring end is x = 0 and the opening dh is toward +X."
+
+[[dimension]]
+id = 5
+item = "Part number form SDRCH<No.>-<D> (SDRCH40-60), 1045 carbon steel with black oxide, land hardened to 55 to 60 HRC"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1528 type table and part number example"
+status = "published"
+note = "Read by the checker in src/ and by generator.rhai."

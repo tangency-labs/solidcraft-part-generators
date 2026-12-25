@@ -1,0 +1,30 @@
+== RSM8-13.2
+PASS      closed bodies                                                spec Ball, Main  got Ball, Main           [S1 2019 US p.1716]
+PASS      socket end face                                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.1716]
+PASS      L - S: end face of the threaded body                         spec      11.4  got    11.4000  +-0.005  [S1 2019 US p.1716]
+PASS      M along Y                                                    spec         8  got     8.0000  +-0.005  [S1 2019 US p.1716]
+PASS      Main: centered along Y                                       spec         0  got     0.0000  +-0.005  [S1 2019 US p.1716]
+PASS      M along Z                                                    spec         8  got     8.0000  +-0.005  [S1 2019 US p.1716]
+PASS      Main: centered along Z                                       spec         0  got     0.0000  +-0.005  [S1 2019 US p.1716]
+PASS      socket end face: circles 8                                   spec       yes  got        yes           [S1 2019 US p.1716] measured [8.0] at x = 0
+PASS      end face the ball stands out of: circles 8, 5.23068          spec       yes  got        yes           [S1 2019 US p.1716] measured [5.231, 8.0] at x = 11.4
+PASS      Main: no circle at another station                           spec       yes  got        yes           [S1 2019 US p.1716] (x, diameter) []
+PASS      the end face at the ball looks to +X                         spec       yes  got        yes           [S1 2019 US p.1716]
+PASS      hex socket: flats                                            spec         6  got          6           [S1 2019 US p.1716]
+PASS      B, smallest across flats                                     spec         4  got     4.0000  +-0.005  [S1 2019 US p.1716]
+PASS      B, largest across flats                                      spec         4  got     4.0000  +-0.005  [S1 2019 US p.1716]
+PASS      l socket depth, from the end face opposite the clamping end  spec         5  got     5.0000  +-0.005  [S1 2019 US p.1716]
+PASS      hex socket reaches from x = 0 to its floor                   spec       yes  got        yes           [S1 2019 US p.1716]
+PASS      back of the ball: L - d1                                     spec       7.6  got     7.6000  +-0.005  [S1 2019 US p.1716]
+PASS      L: top of the ball                                           spec      13.2  got    13.2000  +-0.005  [S1 2019 US p.1716]
+PASS      d1 along Y                                                   spec       5.6  got     5.6000  +-0.005  [S1 2019 US p.1716]
+PASS      Ball: centered along Y                                       spec         0  got     0.0000  +-0.005  [S1 2019 US p.1716]
+PASS      d1 along Z                                                   spec       5.6  got     5.6000  +-0.005  [S1 2019 US p.1716]
+PASS      Ball: centered along Z                                       spec         0  got     0.0000  +-0.005  [S1 2019 US p.1716]
+PASS      Ball: volume                                                 spec     91.95  got    91.9523  +-0.00919523 [S1 2019 US p.1716] from the printed letters: no other material or cut
+PASS      Main: volume                                                 spec     434.2  got   434.1854  +-0.0434185 [S1 2019 US p.1716] from the printed letters: no other material or cut
+GAP       clearance and lip that hold the ball                         spec not printed  got          -           [S1 2019 US p.1716] the seat is modeled at the ball's own size; never checked
+GAP       thread pitch and helix, end chamfers of the thread           spec not printed  got          -           [S1 2019 US p.1716] the thread is a plain cylinder at M; never checked
+GAP       drill cone and corner rounds of the hex socket               spec not printed  got          -           [S1 2019 US p.1716] drawn without a size, left out; never checked
+GAP       number of holes, counted on the page                         spec         0  got          -           [S1 p.1716] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+24/24 passed, 4 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,73 @@
+format = "solidcraft-generator/2"
+id = "utw-slide-plate"
+name = "MISUMI thin slide plate"
+license = "CC0-1.0"
+model = "utw-slide-plate.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["UTW"] }
+lead = { type = "choice", values = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"] }
+tail = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}{lead}{tail}'
+
+[rows."28-2"]
+source = "S1"
+page = "2019 US p.735"
+status = "needs_review"
+note = "Printed W and number of holes"
+
+[rows."28-3"]
+source = "S1"
+page = "2019 US p.735"
+status = "needs_review"
+note = "Printed W and number of holes"
+
+[rows."38-2"]
+source = "S1"
+page = "2019 US p.735"
+status = "needs_review"
+note = "Printed W and number of holes"
+
+[rows."38-3"]
+source = "S1"
+page = "2019 US p.735"
+status = "needs_review"
+note = "Printed W and number of holes"
+
+[rows."48-2"]
+source = "S1"
+page = "2019 US p.735"
+status = "needs_review"
+note = "Printed W and number of holes"
+
+[rows."48-3"]
+source = "S1"
+page = "2019 US p.735"
+status = "needs_review"
+note = "Printed W and number of holes"
+
+[rows."75-4"]
+source = "S1"
+page = "2019 US p.735"
+status = "needs_review"
+note = "Printed W and number of holes"
+
+[rows."75-6"]
+source = "S1"
+page = "2019 US p.735"
+status = "needs_review"
+note = "Printed W and number of holes"
+
+[rows."100-4"]
+source = "S1"
+page = "2019 US p.735"
+status = "needs_review"
+note = "Printed W and number of holes"
+
+[rows."100-6"]
+source = "S1"
+page = "2019 US p.735"
+status = "needs_review"
+note = "Printed W and number of holes"

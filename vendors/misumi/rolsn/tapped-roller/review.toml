@@ -1,0 +1,66 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:ce17709b933959fa0eba23e714c6266732467bbb2d9d7c7ff1e80babe2a240e9"
+method = "Page 1144 rendered at 5 times and read before the generator was opened; the tables written down by the reader and every type, D, d, L and alteration tried against the code reader in Python by script; all recipe rows compared by script; the recipe read command by command. Not checked: nothing was built or measured in this read, the Rhai reader was compared by eye only, and the tap drills have no printed value. Later pass: row 6 compared with 1144 again after the wording was corrected. Nothing was built, run or measured in SolidCraft in this pass."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1144: 8 sizes of D, 29 pairs of D and d, L per D and M (M3 for 20 to 30, M4 for 35 and 40, M5 for 50 to 80) agree; about 140000 combinations tried by script, nothing outside the page is accepted."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1144: the 3 runs from the highest line of the outside at mid-length to the straight line under the hatching, on the straight and on the crowned drawing. The core is a straight cylinder of D - 6 and ends flush with the lining."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1144 Crowned Type: the 0.3 at the left end runs from the highest line of the outside to the corner of the end face, so on the radius. Same at both ends in the recipe. The arc is an assumption, named in not_guaranteed."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1144: L/2 runs from the left end face to the hole axis; side view one hole cut at the top and one circle on the axis, end view one hole at the top and one at 90 degrees. Without a lining the thread runs from the outside to the bore; with a lining the thread is in the core only and M + 1 in the lining. The recipe does the same, up and toward the viewer."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1144: d x 2 from each end face, d + 1 between them, cut only when L is above 4 d. The doubt about the relief is named in not_guaranteed."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1144: L 0/-0.2 and d H7 on all drawings, D +-0.2 on the straight drawings only. The row in sources.toml now says that the crowned drawings print no tolerance for D."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1144: 8 straight and 4 crowned types with core, finish or lining and hardness, compared line by line. Shore A70 and A50 have no crowned type, as in the data."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1144: the text prints ROUSN, ROSUSN, ROUAN and ROCUAN; reading ROSUSN as ROCUSN is right, since it is the only Shore A90 type left. The example is ROUSN50-12-50-UDC."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Not printed on 1144, marked approximate and named in not_guaranteed."
+
+[[holes]]
+codes = 'RO(LSN|LAN|CSN|CAN)\d+-\d+-\d+'
+holes = 3
+source = "S1"
+page = "1144"
+note = "one through bore, with its relief, and two tapped holes at L/2, 90 degrees apart, each through one wall into the bore"
+
+[[holes]]
+codes = 'RO([UGH][SA]N|CU[SA]N)\d+-\d+-\d+(-UDC)?'
+holes = 6
+source = "S1"
+page = "1144"
+note = "the core bore, the lining bore that the core fills, two tapped holes M through one wall of the core each, and in line with them two holes M + 1 through the lining"

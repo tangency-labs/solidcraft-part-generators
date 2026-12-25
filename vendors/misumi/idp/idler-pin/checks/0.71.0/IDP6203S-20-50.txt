@@ -1,0 +1,15 @@
+== IDP6203S-20-50
+PASS      one closed body                                                 spec         1  got          1           [S1 2019 US p.1526]
+PASS      bearing end at x = 0                                            spec         0  got     0.0000  +-0.001  [S1 2019 US p.1526]
+PASS      L overall length                                                spec      25.8  got    25.8000  +-0.001  [S1 2019 US p.1526] A 20 + 5.8
+PASS      D outside (Y)                                                   spec        25  got    25.0000  +-0.001  [S1 2019 US p.1526]
+PASS      D outside (Z)                                                   spec        25  got    25.0000  +-0.001  [S1 2019 US p.1526]
+PASS      V bearing seat from the x = 0 end to F                          spec [0.0, 11.8]  got [0.0, 11.8]           [S1 2019 US p.1526]
+PASS      D from F to the +X end                                          spec [11.8, 25.8]  got [11.8, 25.8]           [S1 2019 US p.1526]
+PASS      d bore from end to end                                          spec [0.0, 25.8]  got [0.0, 25.8]           [S1 2019 US p.1526]
+PASS      cylinders: d, V, D                                              spec [10.5, 17.0, 25.0]  got [10.5, 17.0, 25.0]           [S1 2019 US p.1526]
+PASS      A from the middle of the bearing at the shoulder to the +X end  spec        20  got    20.0000  +-0.001  [S1 2019 US p.1526] bearing width b = 12
+GAP       chamfers of the bore and the outer edges                        spec not modeled  got          -           [S1 2019 US p.1526] drawn without a size; left out; never checked
+GAP       screw M10 x 50, washers, spring washer and nut                  spec not modeled  got          -           [S1 2019 US p.1526] accessories; not modeled; never checked
+PASS      number of holes, counted on the page                            spec         1  got          1           [S1 p.1526] the bore d through the pin; the screw, washers and nut are loose parts that are not modeled and their holes are not counted
+11/11 passed, 2 declared gaps (GAP rows: shown, not counted)

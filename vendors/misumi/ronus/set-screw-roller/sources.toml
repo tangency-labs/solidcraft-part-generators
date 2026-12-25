@@ -1,0 +1,109 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "50f9409b57db757df9df91be8e7f55088815d82486b5ea06051252c6870f6847"
+catalogue = "MISUMI FA catalog 2019 US: Rollers, Straight Type with Set Screw Holes / Press-Fit Straight Type"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1154.pdf"
+pages = "1154 (left page of the PDF); no later edition of this file (_001) is published"
+
+[[dimension]]
+id = 1
+item = "L selectable types: D, d, L, lining 3 mm, B and M of the 16 pairs of D and d"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1154 table L Dimension Selectable Type"
+status = "published"
+note = "data/sizes.csv, group fixed"
+
+[[dimension]]
+id = 2
+item = "Lining thickness selectable types: D, d, L in 10 mm steps, T, B and M of the 15 pairs of D and d"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1154 table Urethane Thickness Selectable Type"
+status = "published"
+note = "data/sizes.csv, group thick; T 5 only for D 40, T 5 or 10 for the others."
+
+[[dimension]]
+id = 3
+item = "D is the diameter over the lining, T the thickness of the lining; the core is D - 2T"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1154 drawings Set Screw Hole at One End and Set Screw Holes at Both Ends"
+status = "labelled"
+note = "The arrows of T end at the outside of the lining and at the outside of the core."
+
+[[dimension]]
+id = 4
+item = "Core length L + B (holes at one end) or L + 2B (both ends); the lining is L long and starts B from the end with the holes"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1154 drawings"
+status = "labelled"
+note = "With holes at one end the lining is flush with the far end of the core."
+
+[[dimension]]
+id = 5
+item = "Set screw holes 2-M or 4-M at B/2 from each bare end, one up and one toward the viewer"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1154 drawings"
+status = "labelled"
+note = "The side view shows one hole cut at the top and one as a circle on the axis at the same station, the end view shows both."
+
+[[dimension]]
+id = 6
+item = "Bore relief: d H7 over a length of 2 x d at each end, d + 1 between them"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1154 relief drawing and the note on L + 2B and d x 3"
+status = "labelled"
+note = "data/drawing.csv; drawn when the core is longer than 4 x d. The page says that there may be no relief in some cases."
+
+[[dimension]]
+id = 7
+item = "Tolerances D +-0.2, d H7, L +2/0, total length 0/-0.2"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1154 drawings"
+status = "labelled"
+note = "data/drawing.csv; the nominal values are drawn."
+
+[[dimension]]
+id = 8
+item = "Types, core materials, linings and hardness"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1154 type table"
+status = "published"
+note = "data/types.csv; ends counts the ends with set screw holes."
+
+[[dimension]]
+id = 9
+item = "UDC: the urethane Shore A90 lining becomes antistatic"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1154 Part Number Alterations"
+status = "published"
+note = "data/alterations.csv. The text names ROUSN, ROCUSN, ROUAN and ROCUAN, the tapped types of p.1144, but both examples are types of this page (RONUS20-8-30-UDC, ROEKUS50-15-80-T10-UDC); the natural color Shore A90 types of the page are accepted."
+
+[[dimension]]
+id = 10
+item = "Tap drill diameters M3 2.5, M4 3.3, M5 4.2, M6 5"
+value = ""
+source = ["S1"]
+source_text = "not printed; the usual drill for the printed coarse thread"
+page = "1154 size tables, column M"
+status = "approximate"
+note = "data/drills.csv; appearance, approximate."

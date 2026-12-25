@@ -1,0 +1,13 @@
+key,shape,lined,lengths,sizes,pair,core,surface,hardness,page
+ROLSN,straight,no,selectable,20|25|30|35|40|50|60|80,none,304 stainless steel,none printed,none printed,1144
+ROLAN,straight,no,selectable,20|25|30|35|40|50|60|80,none,aluminum alloy,clear anodize,none printed,1144
+ROUSN,straight,yes,selectable,20|25|30|35|40|50|60|80,none,304 stainless steel,"urethane lining, natural color",Shore A90,1144
+ROUAN,straight,yes,selectable,20|25|30|35|40|50|60|80,none,aluminum alloy,"urethane lining, natural color",Shore A90,1144
+ROGSN,straight,yes,selectable,20|25|30|35|40|50|60|80,none,304 stainless steel,"urethane lining, natural color",Shore A70,1144
+ROGAN,straight,yes,selectable,20|25|30|35|40|50|60|80,none,aluminum alloy,"urethane lining, natural color",Shore A70,1144
+ROHSN,straight,yes,selectable,20|25|30|35|40|50|60|80,none,304 stainless steel,"urethane lining, natural color",Shore A50,1144
+ROHAN,straight,yes,selectable,20|25|30|35|40|50|60|80,none,aluminum alloy,"urethane lining, natural color",Shore A50,1144
+ROCSN,crowned,no,selectable,20|25|30|35|40|50|60|80,none,304 stainless steel,none printed,none printed,1144
+ROCAN,crowned,no,selectable,20|25|30|35|40|50|60|80,none,aluminum alloy,clear anodize,none printed,1144
+ROCUSN,crowned,yes,selectable,20|25|30|35|40|50|60|80,none,304 stainless steel,"urethane lining, natural color",Shore A90,1144
+ROCUAN,crowned,yes,selectable,20|25|30|35|40|50|60|80,none,aluminum alloy,"urethane lining, natural color",Shore A90,1144

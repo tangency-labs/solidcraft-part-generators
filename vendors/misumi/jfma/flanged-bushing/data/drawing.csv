@@ -1,0 +1,5 @@
+key,value,meaning,source,page,status
+length_limit,0.3,limits of L plus and minus,S1,465,labelled
+relief_upper,-0.1,housing relief: upper limit against D,S1,465,labelled
+relief_lower,-0.3,housing relief: lower limit against D,S1,465,labelled
+across_over_pilot,6,distance between the flats of the compact flange less D,S1,465,labelled

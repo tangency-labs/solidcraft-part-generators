@@ -1,0 +1,128 @@
+# Every size of the rails, strips and blocks is in the recipe rows; the code gives the type and L or M.
+[[rows]]
+designs = ["dnr-rail-27"]
+match = "(?P<typ>\\w+)-(?P<len>\\d+)"
+data = "rails.csv"
+key = "{key}-{L}"
+[rows.join.slot]
+data = "rail-slots.csv"
+key = "{key}"
+find = "{typ}"
+[rows.join.drawn]
+data = "rail-scaled.csv"
+key = "{key}"
+find = "{typ}"
+[rows.values]
+length = "L"
+width = "width"
+inner = "inner"
+mount = "mount"
+height = "height"
+flange_t = "flange_t"
+slot_l = "slot_l"
+slot_w = "slot_w"
+pitch = "pitch"
+slot_first = "slot.slot_first"
+slot_count = "slot.slot_count"
+web_t = "drawn.web_t"
+edge_w = "drawn.edge_w"
+step_h = "drawn.step_h"
+
+[[rows]]
+designs = ["dnr-rail-31"]
+match = "(?P<typ>\\w+)-(?P<len>\\d+)"
+data = "rails.csv"
+key = "{key}-{L}"
+[rows.join.slot]
+data = "rail-slots.csv"
+key = "{key}"
+find = "{typ}"
+[rows.join.drawn]
+data = "rail-scaled.csv"
+key = "{key}"
+find = "{typ}"
+[rows.values]
+length = "L"
+width = "width"
+inner = "inner"
+mount = "mount"
+height = "height"
+flange_t = "flange_t"
+slot_l = "slot_l"
+slot_w = "slot_w"
+pitch = "pitch"
+slot_first = "slot.slot_first"
+slot_count = "slot.slot_count"
+web_t = "drawn.web_t"
+wall_t = "drawn.wall_t"
+edge_w = "drawn.edge_w"
+step_w = "drawn.step_w"
+step_h = "drawn.step_h"
+lip_h = "drawn.lip_h"
+flare_h = "drawn.flare_h"
+
+[[rows]]
+designs = ["dnr-sensor-rail"]
+match = "(?P<typ>\\w+)-(?P<len>\\d+)"
+data = "sensor-rail.csv"
+key = "{key}"
+find = "{typ}"
+[rows.join.cut]
+data = "sensor-lengths.csv"
+key = "{key}"
+find = "{len}"
+[rows.join.drawn]
+data = "sensor-scaled.csv"
+key = "{key}"
+find = "{typ}"
+[rows.values]
+length = "cut.key"
+width = "width"
+height = "height"
+web_t = "web_t"
+lip_w = "lip_w"
+wall_t = "drawn.wall_t"
+lip_t = "drawn.lip_t"
+slot_c = "slot_c"
+slot_w = "slot_w"
+pitch = "pitch"
+slot_first = "drawn.slot_first"
+slot_count = "cut.slot_count"
+
+[[rows]]
+designs = ["dnr-strip-bracket"]
+data = "strips.csv"
+[rows.values]
+length = "length"
+width = "width"
+thick = "thick"
+corner = "corner"
+hole_w = "hole_w"
+first = "end + slot_c / 2"
+pitch = "slot_c + step"
+count = "count"
+
+[[rows]]
+designs = ["dnr-grounding-block", "dnr-grounding-block-double"]
+match = "(?P<typ>\\w+)-(?P<size>\\d+)"
+data = "blocks.csv"
+key = "{key}"
+find = "{typ}"
+[rows.join.screw]
+data = "threads.csv"
+key = "{key}"
+find = "{size}"
+[rows.join.drill]
+data = "taps.csv"
+key = "{key}"
+find = "{size}"
+[rows.values]
+length = "length"
+width = "width"
+thick = "thick"
+chamfer = "chamfer"
+end_gap = "end"
+pitch = "pitch"
+row_pitch = "row_pitch"
+hole_d = "screw.d"
+tap_d = "drill.tap"

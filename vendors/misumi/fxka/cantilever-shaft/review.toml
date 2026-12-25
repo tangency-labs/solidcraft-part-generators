@@ -1,0 +1,44 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "ff4dd4c12e3bfbab2c3ccb5a57572998c59b5961"
+sources_hash = "sha256:93419fb6848733d9b7336ff8dea32ccfa7a909d1d940173f6e8c48a0f4a0246d"
+method = "Independent second reading. The cited PDF was downloaded (its sha256 equals the pinned one), pp.936 and 937 were rendered large, and the values, the merged cells and the feature each extension line ends at were written down before data, recipe, reader and checker were opened. Then a script compared 400 cells of the size tables with that transcription (0 differences), and a second script compared the design tables and every recipe row with data/. Recipe features, code reader and checker were read as text. Not done: no build in SolidCraft, no test, lint or spec check was run, no later edition of the page was looked for, and the preview picture was not used."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "936 upper table: all 16 rows agree, merged cells by their borders: n 3 for No. 8, 10 and 12, 4 for No. 13 to 20A, 5 from No. 22; m 1.15 for No. 10 to 16, 1.35 for No. 18 to 25A; N 30 or 20-40 also for the A sizes with M16; F to 150. No. 17 (page: B 22, (C) 27.5) is left out on purpose; a regular hexagon 22 across flats measures 25.4 over the corners. README.md and sources.toml say so, not_guaranteed does not."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "936: the four g6 ranges agree for all 16 rows."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "936: twelve types with material and surface; the types with N in their name have the configurable thread."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "936: N from the thread end face to the end of the full thread, G from there to the mount-side face of the hexagon, both on diameter P; Y from that face to the shoulder; F from the shoulder to the hexagon-side groove wall; m between the groove walls; n from that same wall to the free end, so it contains m. Recipe: groove floor from y_len+f_len, m wide, then a land of n - m. The thread is on the mount side, the groove at the free end."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "936: V is dimensioned on the round step next to the shaft, 3 long, and Y ends at the shoulder after it, so the hexagon is Y - 3 long. Recipe: hexagon Y - 3, boss from y_len-3 to y_len. R1max has no fixed size and is named as left out."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "937: YKC changes the Y tolerance to +/-0.05, all types. SC cuts two flats at width P, 3 long from the mount-side face; MTC is a tapped cross hole through the hexagon at X from the mount-side face, or from the end of the SC flats. The reader refuses SC, MTC and SET by name and not_guaranteed says so. The page prints (YKC / SC / MSC / SET) in the code line and MTC in the table and the example."
+
+[[holes]]
+codes = '.+'
+holes = 0
+source = "S1"
+page = "936-937"
+note = "solid pin with outside thread, hexagon and groove, standard and stepped; the cross hole exists only with the alteration MTC, which the generator refuses; the possible centering holes are mentioned in a note and not drawn"

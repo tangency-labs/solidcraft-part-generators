@@ -1,0 +1,10 @@
+SGCB45-50-5	SGCB45-50-5: B 45 mm is not listed (2019 US catalog p.737); listed: 40, 50, 60, 80
+SGCB40-60-5	SGCB40-60-5: A 60 mm is not listed for B 40 (2019 US catalog p.737); listed: 40, 50
+SGCB50-40-9	SGCB50-40-9: A 40 mm is not listed for B 50 (2019 US catalog p.737); listed: 50, 60
+SGCB60-80-10	SGCB60-80-10: T 10 mm is not listed for B 60 (2019 US catalog p.737); listed: 5, 9, 12
+SGCB40-50-5-ZC	SGCB40-50-5-ZC: ZC is not applicable to T 5 (2019 US catalog p.737)
+SGCB80-120-9-NC	SGCB80-120-9-NC: the alteration NC is not printed for SGCB (2019 US catalog p.737); printed: ZC
+SGCB50-60-9-SC6	SGCB50-60-9-SC6: the alteration SC6 is not printed for SGCB (2019 US catalog p.737); printed: ZC
+SGCB40-509	SGCB40-509: did you mean SGCB40-50-9?
+SGCB50-60-9ZC	SGCB50-60-9ZC: did you mean SGCB50-60-9-ZC?
+SGCB40-50	`SGCB40-50` is not a MISUMI gib cover ordering code

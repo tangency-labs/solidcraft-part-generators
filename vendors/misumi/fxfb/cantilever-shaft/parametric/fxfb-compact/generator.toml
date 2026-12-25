@@ -1,0 +1,108 @@
+format = "solidcraft-generator/2"
+id = "fxfb-compact"
+name = "MISUMI flanged cantilever shaft, with tapped end, compact flange"
+license = "CC0-1.0"
+model = "fxfb-compact.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["FXEB", "PFXEB", "SFXEB"] }
+rest = { type = "text", min = 1, max = 48, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes and shaft; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes and shaft; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes and shaft; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes and shaft; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."13"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes and shaft; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes and shaft; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes and shaft; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."17"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes and shaft; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."18"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes and shaft; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes and shaft; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."22"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes and shaft; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes and shaft; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes and shaft; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes and shaft; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes and shaft; tap drill, drill point, chamfers and reliefs are not printed"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.934"
+status = "needs_review"
+note = "Printed flange, boss, holes and shaft; tap drill, drill point, chamfers and reliefs are not printed"

@@ -1,0 +1,5 @@
+key,thread,sizes,mode,list,sibling,coarse,material,hardness,surface,nut,page
+HANS,F,4|5|6|8|10|12,selectable,PIL,,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",1695
+SHANS,F,4|5|6|8|10|12,selectable,PIL,,,420J2 stainless steel,45 HRC or more at the tip,,304 stainless steel or equivalent,1695
+HANB,C,4|5|6|8|10|12,selectable,PIL,,,1045 carbon steel or equivalent,45 to 50 HRC at the tip,trivalent chromate,"1018 carbon steel or equivalent, trivalent chromate",1695
+SHANB,C,4|5|6|8|10|12,selectable,PIL,,,420J2 stainless steel,45 HRC or more at the tip,,304 stainless steel or equivalent,1695

@@ -1,0 +1,72 @@
+format = "solidcraft-generator/2"
+id = "btg-guide"
+name = "MISUMI timing belt guides (BTG, BTGZ)"
+license = "CC0-1.0"
+model = "btg-guide.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BTG", "BTGZ"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._/ -]" }
+
+[[template]]
+pattern = '{part_type}{code}'
+
+[rows."100"]
+source = "S1"
+page = "2019 US p.1446"
+status = "needs_review"
+note = "Printed row"
+
+[rows."150"]
+source = "S1"
+page = "2019 US p.1446"
+status = "needs_review"
+note = "Printed row"
+
+[rows."150A"]
+source = "S1"
+page = "2019 US p.1446"
+status = "needs_review"
+note = "Printed row"
+
+[rows."200"]
+source = "S1"
+page = "2019 US p.1446"
+status = "needs_review"
+note = "Printed row"
+
+[rows."200A"]
+source = "S1"
+page = "2019 US p.1446"
+status = "needs_review"
+note = "Printed row"
+
+[rows."250"]
+source = "S1"
+page = "2019 US p.1446"
+status = "needs_review"
+note = "Printed row"
+
+[rows."250B"]
+source = "S1"
+page = "2019 US p.1446"
+status = "needs_review"
+note = "Printed row"
+
+[rows."300"]
+source = "S1"
+page = "2019 US p.1446"
+status = "needs_review"
+note = "Printed row"
+
+[rows."400"]
+source = "S1"
+page = "2019 US p.1446"
+status = "needs_review"
+note = "Printed row"
+
+[rows."500"]
+source = "S1"
+page = "2019 US p.1446"
+status = "needs_review"
+note = "Printed row"

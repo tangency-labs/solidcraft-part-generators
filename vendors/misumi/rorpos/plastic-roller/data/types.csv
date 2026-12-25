@@ -1,0 +1,13 @@
+key,group,sizes,material,bearing,source,page,status
+RORPOS,S,20|30|30-10|30-12|40|40-12|40-15|40-20|50|60|80,polyacetal,steel,S1,1152,published
+RORPHS,S,20|30|30-10|30-12|40|40-12|40-15|40-20|50|60|80,polyacetal,stainless steel,S1,1152,published
+RORPES,S,20|30|30-10|30-12|40|40-12|40-15|40-20|50|60|80,UHMWPE (ultra high molecular weight polyethylene),steel,S1,1152,published
+RORPJS,S,20|30|30-10|30-12|40|40-12|40-15|40-20|50|60|80,UHMWPE (ultra high molecular weight polyethylene),stainless steel,S1,1152,published
+RORPSS,S,20|30|30-10|30-12|40|40-12|40-15|40-20|50|60|80,polypropylene,steel,S1,1152,published
+RORPQS,S,20|30|30-10|30-12|40|40-12|40-15|40-20|50|60|80,polypropylene,stainless steel,S1,1152,published
+RORMCS,S,20|30|30-10|30-12|40|40-12|40-15|40-20|50|60|80,MC nylon,steel,S1,1152,published
+RORPOWF,F,40|50|60|80,polyacetal,steel,S1,1152,published
+RORPHWF,F,40|50|60|80,polyacetal,stainless steel,S1,1152,published
+RORPEWF,F,40|50|60|80,UHMWPE (ultra high molecular weight polyethylene),steel,S1,1152,published
+RORPJWF,F,40|50|60|80,UHMWPE (ultra high molecular weight polyethylene),stainless steel,S1,1152,published
+RORMCWF,F,40|50|60|80,MC nylon,steel,S1,1152,published

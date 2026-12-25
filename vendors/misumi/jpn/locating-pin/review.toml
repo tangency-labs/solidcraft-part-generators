@@ -1,0 +1,86 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "77869bae2073e4112994deb40a0223a7fa97c821"
+sources_hash = "sha256:cfcc438bbf511273120b3f772e257fb86f198571db2d1b275caa002096dc8e7d"
+method = "Pages 1548 and 1549 rendered large and every printed letter written down with the feature its extension lines end at, and the holes counted, before the generator was opened. Every size of the four tables compared by script with that reading, the types and dashes by eye with the page and its text; letters followed by eye through the code reader into the recipe. Not checked: nothing was built or run, so no solid, no hole list, no code reader and no spec check was seen working. Later pass: rows 1, 9 and 11 read again on the pages after the generator was corrected. Nothing was built, run or measured in SolidCraft in this pass. Last pass: the material table of 1548 rendered and read again for row 1 after the plating hardness was corrected; the PDF has the sha256 of sources.toml. Nothing was built or run."
+
+[[row]]
+id = 1
+verdict = "corrected"
+note = "1548: all 15 types, materials, surface treatments, hardnesses and shapes agree; BB is printed for JPN, SJPN and CJPN only. Corrected: the page prints Plating Hardness 750 HV min. for material (5), 304 stainless with hard chrome, and data/types.csv says plating 750 HV min. for HJPN and HFPN now, as it does for GJPN, GFPN and GFPNL. No size depends on it. 1548 prints SKS3 for BFPN, the table on 1549 calls the same number (3) O1 tool steel; the data has SKS3."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1549: dashes at every D for HJPND, CJPND, BFPND and CFPNLD, and nowhere else."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1548: all six rows agree, with the merged cells of L, B and m."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1548: all nine rows agree. ML runs from the threaded end to the end of the thread, L from there to the underside of the head, B from there to the start of the taper, m to the flat tip. The recipe stacks them in that order with the thread at the end away from the head."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1548: all nine rows agree. The limits in parentheses are for the diamond: P 18 at D 12; B 10 at D 5, 15 at D 8, 25 at D 10 and 12."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1549: all nine rows agree; the table prints no other limits for the diamond."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1548: 15 degrees lies between the side of the head and the taper, so to the axis. 60 degrees lies between two flats that meet across a land, so each leans 30 degrees; W is the width of the land. Both are used that way; W and 60 are in parentheses on the page and named as reference values."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1548: the note says so. The drawn thread ends two pitches before ML when L is under two pitches, else at ML."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "2429: all nine pitches agree in the newer file 2019_US_2428_001.pdf, which is the one cited now."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "1549: 10 runs from the underside of the head along the head, SC is the width across the two flats; P-3 to P-1, at least D, not for the diamond. For B of 11 or less the generator refuses SC and says so."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "1548: the tip diameter is not printed; it follows from P, m and the 15 degrees. The page shows one center hole, in the tip of the head, and none at the threaded end; not_guaranteed says so now."
+
+[[holes]]
+codes = '[A-Z]*PNBB[0-9].*'
+holes = 1
+not_modeled = 1
+source = "S1"
+page = "1548"
+note = "round head: only the conical center hole in the head tip, drawn without a size; the threaded end shows none; not modeled: the center hole"
+
+[[holes]]
+codes = '[A-Z]*PNL?A[0-9].*'
+holes = 1
+not_modeled = 1
+source = "S1"
+page = "1548-1549"
+note = "round head: only the conical center hole in the head tip, drawn without a size; the threaded end shows none; not modeled: the center hole. The LAC cross hole is refused, so no code has it."
+
+[[holes]]
+codes = '[A-Z]*PNL?D[0-9].*'
+holes = 1
+not_modeled = 1
+source = "S1"
+page = "1548-1549"
+note = "diamond head: only the conical center hole in the head tip, drawn without a size; the threaded end shows none; not modeled: the center hole. The LAC cross hole is refused, so no code has it."

@@ -1,0 +1,73 @@
+id = "misumi.rolla.pipe-roller"
+name = "MISUMI pipe rollers, straight type (ROLLA, ROLLM, ROLLS, ROLAU, ROLAG)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "ROLAU30-T3-8-L100"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Pipe roller", "Conveyor roller", "Urethane pipe roller", "Roller tube with bushings"]
+keywords = ["roller", "pipe roller", "conveyor roller", "urethane roller", "roller tube", "bushing"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "rolla-plain"
+generator  = "rolla-pipe-roller"
+pattern    = '^(?P<type>ROLLA|ROLLM|ROLLS)(?P<size>\d{2})-(?P<bore>\d{1,2})-L(?P<length>\d{3,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}" }
+examples          = ["ROLLA30-8-L100", "ROLLS50-25-L500"]
+negative_examples = ["ROLLA30-8", "ROLLA30-8-100", "ROLAU30-T3-8-L100"]
+
+[[declares.matches]]
+id         = "rolla-plain-cut"
+generator  = "rolla-pipe-roller"
+pattern    = '^(?P<type>ROLLA|ROLLM|ROLLS)(?P<size>\d{2})-(?P<bore>\d{1,2})-LC(?P<cut>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", cut = "{cut}" }
+examples          = ["ROLLA30-8-LC151"]
+negative_examples = ["ROLLA30-8-L150", "ROLLA30-8-151"]
+
+[[declares.matches]]
+id         = "rolau-lined"
+generator  = "rolla-pipe-roller"
+pattern    = '^(?P<type>ROLAU|ROLAG)(?P<size>\d{2})[- ]?T(?P<lining>3|5|10)-(?P<bore>\d{1,2})-L(?P<length>\d{3,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", length_mm = "{length}", lining = "{lining}" }
+examples          = ["ROLAU30-T3-8-L100", "ROLAG80-T10-35-L500"]
+negative_examples = ["ROLAU30-8-L100", "ROLAU30-T4-8-L100", "ROLLA30-8-L100"]
+
+[[declares.matches]]
+id         = "rolau-lined-cut"
+generator  = "rolla-pipe-roller"
+pattern    = '^(?P<type>ROLAU|ROLAG)(?P<size>\d{2})[- ]?T(?P<lining>3|5|10)-(?P<bore>\d{1,2})-LC(?P<cut>\d{2,3})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", size = "{size}", bore = "{bore}", cut = "{cut}", lining = "{lining}" }
+examples          = ["ROLAU30-T3-8-LC253", "ROLAU30 T3-8-LC253"]
+negative_examples = ["ROLAU30-T3-8-L250", "ROLAU30-8-LC253"]
+
+[inputs]
+part_type = { choices = ["ROLLA", "ROLAU", "ROLAG", "ROLLM", "ROLLS"] }
+length_mm = { min = 100, max = 500 }
+cut = { min = 50, max = 499 }
+lining = { min = 3, max = 10 }
+
+[guarantee]
+not_guaranteed = [
+  "D, d, d1, D1, B, T and L are drawn at their nominal values. The printed tolerances (d H9, L 0/-0.2 or 0/-0.3 above 300 mm) are stated in the part properties or in the README and are not geometry; none is printed for D.",
+  "The catalog says that the inside d1 of the pipe is distorted to some extent, because it is not machined; a round inside of the printed diameter is drawn.",
+  "The bushings are drawn as plain rings D1 x d x B, as on the page. The press fit is not drawn: bushing and pipe share the diameter D1.",
+  "The small sketch beside the LC alteration shows tapped holes in the ends of the roller. The drawing of this product has none and prints no thread, so none are drawn.",
+  "The page prints one full code, ROLAU30 T3-8-LC253. The form of a listed length, L100 to L500, follows the column heads of its availability tables.",
+  "LC shortens a listed roller, so it must be shorter than the longest printed L of its D: at most 199 mm for D 20.",
+  "Edges are drawn sharp, as on the page. Hardness, color, material, surface treatment and roughness are stated as printed or left out and are never checked. No weight is printed, so there is no mass check."
+]

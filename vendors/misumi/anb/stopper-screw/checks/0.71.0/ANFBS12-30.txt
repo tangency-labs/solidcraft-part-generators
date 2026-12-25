@@ -1,0 +1,25 @@
+== ANFBS12-30
+PASS      closed bodies: the screw and its nut                                    spec         2  got          2           [S1 2019 US p.1694]
+PASS      flat faces square to the axis: socket face, socket floor                spec         2  got          2           [S1 2019 US p.1694] the tip has none
+PASS      tool end at x = 0                                                       spec         0  got     0.0000  +-0.005  [S1 2019 US p.1694] the tip is at the other end
+PASS      L                                                                       spec        30  got    30.0000  +-0.005  [S1 2019 US p.1694] with the tip
+PASS      B1 across the flats of the socket, corners up and down                  spec         6  got     6.0000  +-0.005  [S1 2019 US p.1694]
+PASS      l depth of the socket                                                   spec         6  got     6.0000  +-0.005  [S1 2019 US p.1694]
+PASS      the socket opens at the tool end                                        spec       yes  got        yes           [S1 2019 US p.1694]
+GAP       drill point of the socket                                               spec   no size  got          -           [S1 2019 US p.1694] DECLARED GAP: drawn without a size, left out: the socket has a flat floor; never checked
+PASS      no flats on the outside                                                 spec         0  got          0           [S1 2019 US p.1694]
+PASS      M thread diameter                                                       spec        12  got    12.0000  +-0.005  [S1 2019 US p.1694]
+PASS      SR of the tip                                                           spec        12  got    12.0000  +-0.005  [S1 2019 US p.1694] from the circle where the sphere starts and the top of the tip
+GAP       chamfer at the socket end                                               spec   no size  got          -           [S1 2019 US p.1694] DECLARED GAP: left out; never checked
+PASS      B across the flats of the nut, corners up and down                      spec        19  got    19.0000  +-0.005  [S1 2019 US p.1694]
+PASS      (C) across the corners of the nut                                       spec      21.9  got    21.9393  +-0.0501 [S1 2019 US p.1694] a reference value, printed to 0.1 mm
+PASS      T thickness of the nut                                                  spec         6  got     6.0000  +-0.005  [S1 2019 US p.1694]
+PASS      M thread diameter in the nut                                            spec        12  got    12.0000  +-0.005  [S1 2019 US p.1694]
+PASS      the nut is on the thread                                                spec       yes  got        yes           [S1 2019 US p.1694]
+GAP       place of the nut along the thread                                       spec   no size  got          -           [S1 2019 US p.1694] DECLARED GAP: chosen: the middle of the thread; never checked
+GAP       (30 degrees) chamfers of the nut                                        spec an angle only  got          -           [S1 2019 US p.1694] DECLARED GAP: left out; never checked
+PASS      fine thread on the screw and in the nut                                 spec ['M12x1', 'M12x1']  got ['M12x1', 'M12x1']           [S1 2019 US p.1694]
+PASS      the thread runs from its printed start to the tip, and through the nut  spec       yes  got        yes           [S1 2019 US p.1694] screw: x = 0 to 28.3923
+GAP       material, hardness and surface treatment                                spec 304 stainless steel  got          -           [S1 2019 US p.1694] DECLARED GAP: stated, not modeled; never checked
+PASS      number of holes, counted on the page                                    spec         1  got          1           [S1 p.1694 and 1695] the tapped hole of the nut that comes with the screw, drawn plain; the screw has none: its hexagon sockets are not holes
+18/18 passed, 5 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,50 @@
+id = "misumi.fxka.cantilever-shaft"
+name = "MISUMI cantilever shafts for tension, with retaining ring groove"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FXKA12-20-F30-G6"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Cantilever shaft", "Tension shaft", "Idler shaft", "FXKA", "FXLA"]
+keywords = ["cantilever shaft", "cantilever shaft for tension", "idler shaft", "idler axle", "belt tension shaft", "fulcrum pin", "threaded pilot", "hexagonal collar", "retaining ring groove"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "fxka-standard"
+generator  = "fxka-standard"
+pattern    = '^(?P<type>FXKA|PFXKA|SFXKA|FXNKA|PFXNKA|SFXNKA)(?P<rest>\d+A?-\d+-F\d+-G\d+(?:-N\d+)?(?:-YKC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["FXKA6-20-F30-G5", "PFXKA12-5-F150-G15-YKC", "FXKA20A-20-F12-G8"]
+negative_examples = ["FXKA12-20-F30", "FXLA12-20-F30-G6", "FXKA12-20-F30-G6-LKC"]
+
+[[declares.matches]]
+id         = "fxka-stepped"
+generator  = "fxka-stepped"
+pattern    = '^(?P<type>FXLA|PFXLA|SFXLA|FXNLA|PFXNLA|SFXNLA)(?P<rest>\d+A?-\d+-F\d+-G\d+(?:-N\d+)?(?:-YKC)*)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["SFXLA6-5-F100-G7", "FXNLA12-15-F25-G5-N12-YKC", "PFXNLA12-15-F21-G5-N14"]
+negative_examples = ["FXLA12-20-F30", "FXKA12-20-F30-G6", "FXLA12-20-F30-G6-LKC"]
+
+[inputs]
+part_type = { choices = ["FXKA", "PFXKA", "SFXKA", "FXNKA", "PFXNKA", "SFXNKA", "FXLA", "PFXLA", "SFXLA", "FXNLA", "PFXNLA", "SFXNLA"] }
+
+[guarantee]
+not_guaranteed = [
+  "No. 17 is refused: the page prints B 22 with (C) 27.5, and no regular hexagon has both.",
+  "The threads are cosmetic: no helix is cut.",
+  "Chamfers and the reliefs drawn at the shoulders have no printed size and are left out, as is the R1max at the boss of the stepped type.",
+  "The page says the retaining ring type may have center holes, depending on the dimensions, and prints none: no center hole is modeled.",
+  "The retaining ring is not included, and the SET alteration is refused.",
+  "The alterations SC and MTC are refused. YKC changes only the Y tolerance.",
+  "Tolerances, perpendicularity, concentricity, surface finish, material and mass are stated or left out and never checked."
+]

@@ -1,0 +1,51 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "6f73463fce9f14ce7df7746ccab1a46539212698"
+sources_hash = "sha256:4670e665ad49f5be2c19096f4b5c6f865483cef3ad48fff2eee8130c16cf6104"
+method = "The cited PDF was fetched again (its sha256 equals the one in sources.toml), rendered large and read first; the feature at the end of every letter's extension lines, the tables and the hole counts were noted before the generator was opened. A script then compared that reading with data/, and the recipe features, its configuration rows, the code reader, the row map and the checker's parser were read in words. Remark: the page has no side view for the alteration ZC, so the counterbored side is known from the front view only. Not checked: no SolidCraft build, no spec check, no other repository check was run for this review, so whether SolidCraft lists the same number of holes is open; no person has read it."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "737: ten B and A pairs, T 5, 9 and 12 in one cell for the whole table, X, Y and N agree; N 5.5 is one cell for B 50 and 60. Nothing else is accepted."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "737: A is the long side end to end, B the short side, T the thickness in the side view; X goes from each end face to the nearest hole axis, Y from the lower to the upper hole axis; N is the plain circle, through T. The recipe uses each letter for the same feature. The rows are centered in B without a number, which is named."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "737: d1, d2 and h for the four B agree, not for T 5. Both circles are solid in the front view, so the wide part is open to the face looked at; the recipe cuts it from the front face, h deep, with d2 through."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "737: the leader ends at the lower left corner of the front view, 4 places, C0.5 or less. Drawn 0.5 at all four, named under not_guaranteed."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "737: SGCB40-50-5 and SGCB50-60-9-ZC. SC and NC stand with the gibs' code form only and are refused here."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "737: 1045 carbon steel equivalent, hardened treatment and electroless nickel plating, HV 500~."
+
+[[holes]]
+codes = 'SGCB[0-9-]+'
+holes = 4
+source = "S1"
+page = "737"
+note = "4-N: four plain through holes"
+
+[[holes]]
+codes = 'SGCB[0-9-]+-ZC'
+holes = 4
+source = "S1"
+page = "737"
+note = "ZC changes the same four holes to counterbored ones; d1 and d2 on one axis are one hole"

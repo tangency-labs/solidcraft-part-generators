@@ -1,0 +1,28 @@
+== DNR314-1000
+PASS      closed bodies                                            spec      Rail  got       Rail           [S1 2019 US p.2178]
+PASS      length along X, from                                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.2178]
+PASS      length along X, to                                       spec      1000  got  1000.0000  +-0.005  [S1 2019 US p.2178]
+PASS      width along Y, from                                      spec     -17.5  got   -17.5000  +-0.005  [S1 2019 US p.2178]
+PASS      width along Y, to                                        spec      17.5  got    17.5000  +-0.005  [S1 2019 US p.2178]
+PASS      height along Z, from                                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.2178]
+PASS      height along Z, to                                       spec       7.5  got     7.5000  +-0.005  [S1 2019 US p.2178]
+PASS      faces looking along X                                    spec [0.0, 1000.0]  got [0.0, 1000.0]           [S1 2019 US p.2178]
+PASS      opening between the side walls, +Y side from the middle  spec      12.5  got    12.5000  +-0.005  [S1 2019 US p.2178]
+PASS      opening between the side walls, -Y side from the middle  spec      12.5  got    12.5000  +-0.005  [S1 2019 US p.2178]
+PASS      installation surface, +Y side from the middle            spec      15.5  got    15.5000  +-0.005  [S1 2019 US p.2178]
+PASS      installation surface, -Y side from the middle            spec      15.5  got    15.5000  +-0.005  [S1 2019 US p.2178]
+PASS      flange thickness, +Y side, at the open face              spec         1  got     1.0000  +-0.005  [S1 2019 US p.2178]
+PASS      flange thickness, -Y side, at the open face              spec         1  got     1.0000  +-0.005  [S1 2019 US p.2178]
+PASS      slots: number of round ends                              spec        56  got         56           [S1 2019 US p.2178]
+PASS      slots: width across the round ends                       spec       4.5  got     4.5000  +-0.005  [S1 2019 US p.2178] the one farthest from the printed value
+PASS      slots: distance from the center line                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.2178]
+PASS      slots: largest error of a place along X                  spec         0  got     0.0000  +-0.005  [S1 2019 US p.2178] all printed distances together
+GAP       web thickness                                            spec not printed  got          -           [S1 2019 US p.2178] scaled from the drawing; never checked
+GAP       slanted step under each flange                           spec not printed  got          -           [S1 2019 US p.2178] scaled from the drawing; never checked
+GAP       side wall thickness                                      spec not printed  got          -           [S1 2019 US p.2178] scaled from the drawing; never checked
+GAP       edge and flare of the installation surface               spec not printed  got          -           [S1 2019 US p.2178] scaled from the drawing; never checked
+GAP       bend radii                                               spec not printed  got          -           [S1 2019 US p.2178] drawn sharp, not printed; never checked
+PASS      threads in all                                           spec         0  got          0           [S1 2019 US p.2178]
+GAP       material, surface treatment, roughness                   spec   printed  got          -           [S1 2019 US p.2178] stated, not geometry; never checked
+GAP       number of holes, counted on the page                     spec         0  got          -           [S1 p.2178 and 2179] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+19/19 passed, 7 declared gaps (GAP rows: shown, not counted)

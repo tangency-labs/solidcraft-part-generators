@@ -1,0 +1,50 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "96cc94c4f83fcb8d1fe4a6a658b16b398ef0924dd987878116b6034b36cc82ae"
+catalogue = "MISUMI FA catalog 2019 US: Motor Adapter Centering Tools, JIGLX20"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0528.pdf"
+pages = "528 (left page of the PDF)"
+
+[[source]]
+id = "S2"
+sha256 = "0b40da64f2eed019728dfd52bac5d3b347e73334a3e8515b469054be7925823e"
+catalogue = "MISUMI FA catalog 2019 US: Motor Adapter Centering Tools, JIGLX26"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0532.pdf"
+pages = "532 (left page of the PDF)"
+
+[[source]]
+id = "S3"
+sha256 = "decdf8735b4e0ed7bfba8303e1789f0301a512dc45032e74f59da584182c2d30"
+catalogue = "MISUMI FA catalog 2019 US: Motor Adapter Centering Tools, JIGLX30"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0536.pdf"
+pages = "536 (left page of the PDF)"
+
+[[source]]
+id = "S4"
+sha256 = "7dcf0a6ff790a4074844fb102cc910717ca4aafac5262ab32db73df73d3c5282"
+catalogue = "MISUMI FA catalog 2019 US: Motor Adapter Centering Tools, JIGLX45"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0540.pdf"
+pages = "540 (left page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "D, d, D1, d1, L, T and l of the ten codes, with the adapter plates each is for"
+value = ""
+source = ["S1", "S2", "S3", "S4"]
+source_text = "printed tables"
+page = "528, 532, 536 and 540, tables under the drawings"
+status = "published"
+note = "data/sizes.csv; one page and one source per series."
+
+[[dimension]]
+id = 2
+item = "Where each letter ends: T and L start at the thick end, d is open there; l and d1 start at the thin end D1"
+value = ""
+source = ["S1", "S2", "S3", "S4"]
+source_text = "drawing"
+page = "528, 532, 536 and 540, side views"
+status = "labelled"
+note = "On p.528 the labels L, T and D1 are missing from the drawing; its lines are those of the other three pages and its table has the columns."

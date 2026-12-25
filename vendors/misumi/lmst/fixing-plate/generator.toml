@@ -1,0 +1,37 @@
+id = "misumi.lmst.fixing-plate"
+name = "MISUMI fixing plates for linear bushings (LMST)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "LMST16"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Linear bushing fixing plate", "Bushing stopper plate", "LMST"]
+keywords = ["fixing plate", "stopper plate", "linear bushing", "retaining plate"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "fixing-plate"
+generator  = "lmst-fixing-plate"
+pattern    = '^LMST(?P<size>\d{1,2})$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "LMST", size_code = "{size}" }
+examples          = ["LMST16", "LMST5"]
+negative_examples = ["LMST", "LMU16", "LBSA12-55"]
+
+[inputs]
+size_code = { choices = ["5", "6", "8", "10", "12", "13", "16", "20", "25", "30"] }
+
+[guarantee]
+not_guaranteed = [
+  "The arc is drawn at the nominal diameter D1, the upper end of its printed limits (0/-0.1), and the thickness at its nominal value (+-0.05 mm). A real part may lie anywhere inside the limits.",
+  "Edges are drawn sharp, as on the page. Material and surface roughness are stated as printed or left out and never checked.",
+  "D, F and G are reference dimensions of the bushing in its housing, not of the plate; the check lists them as gaps. The page prints one mass for each group of sizes, so there is no mass check.",
+  "The catalog says the plate is not compatible with its compact linear bushings (p.376). The part does not check what it is used with."
+]

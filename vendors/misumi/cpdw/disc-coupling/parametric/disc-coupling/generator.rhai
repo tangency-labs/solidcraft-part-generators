@@ -142,7 +142,7 @@ fn split_code(number, rest) {
     if !number_like(bare(parts[1])) || !number_like(bare(parts[2])) { bad_shape(number); }
     parts
 }
-fn describe(code) {
+fn summary(code) {
     let desc = "MISUMI " + code + " disc coupling, clamping, 2019 US catalog p.1096.";
     desc += " d1 is the hub at x = 0. Slits, screw head bores, disc pack and spacer thickness are approximate; pins are not drawn.";
     desc += " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI.";
@@ -153,7 +153,7 @@ fn answer(typ, size, first, second) {
     let params = #{ part_type: typ, size_no: size, bore1: first[0], bore2: second[0],
                     d1: first[1] / 100.0, d2: second[1] / 100.0 };
     let props = #{ part_number: code, material: "aluminum alloy; stainless steel disc",
-                   surface: "clear anodize", description: describe(code) };
+                   surface: "clear anodize", description: summary(code) };
     #{ configuration: typ + size, parameters: params, properties: props }
 }
 fn check_shape(rest, number) {

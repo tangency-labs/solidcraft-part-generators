@@ -1,0 +1,21 @@
+RORPOS25-L30	RORPOS25-L30: No. 25 is not listed for RORPOS (2019 US catalog p.1152); listed: 20, 30, 30-10, 30-12, 40, 40-12, 40-15, 40-20, 50, 60, 80
+RORPOS30-15-L30	RORPOS30-15-L30: No. 30-15 is not listed for RORPOS (2019 US catalog p.1152); listed: 20, 30, 30-10, 30-12, 40, 40-12, 40-15, 40-20, 50, 60, 80
+RORPOS20-6-L30	RORPOS20-6-L30: No. 20-6 is not listed for RORPOS (2019 US catalog p.1152); listed: 20, 30, 30-10, 30-12, 40, 40-12, 40-15, 40-20, 50, 60, 80
+RORPOS20-L14	RORPOS20-L14: L 14 mm is outside the printed range 15 to 100 mm of RORPOS20 (2019 US catalog p.1152)
+RORPOS30-L51	RORPOS30-L51: L 51 mm is outside the printed range 20 to 50 mm of RORPOS30 (2019 US catalog p.1152)
+RORMCS80-L25	RORMCS80-L25: L 25 mm is outside the printed range 30 to 100 mm of RORMCS80 (2019 US catalog p.1152)
+RORPOS60-75	RORPOS60-75: did you mean RORPOS60-L75?
+RORPOS30-10-30	RORPOS30-10-30: did you mean RORPOS30-10-L30?
+RORPOS30-10	`RORPOS30-10` is not a MISUMI RORPOWF plastic rollers with bearings, double flanged ordering code
+RORPOWF20-D15-L30-E5-G5	RORPOWF20-D15-L30-E5-G5: No. 20 is not listed for RORPOWF (2019 US catalog p.1152); listed: 40, 50, 60, 80
+RORPOWF40-D36-L30-E5-G5	RORPOWF40-D36-L30-E5-G5: D 36 mm is outside the printed range 30 to 35 mm of RORPOWF40 (2019 US catalog p.1152)
+RORPOWF50-D40-L30-E5-G5	RORPOWF50-D40-L30-E5-G5: L 30 mm is outside the printed range 40 to 100 mm of RORPOWF50 (2019 US catalog p.1152)
+RORPOWF50-D40-L60-E4-G5	RORPOWF50-D40-L60-E4-G5: E 4 mm is outside the printed range 5 to 10 mm of RORPOWF50 (2019 US catalog p.1152)
+RORPOWF50-D40-L60-E5-G11	RORPOWF50-D40-L60-E5-G11: G 11 mm is outside the printed range 5 to 10 mm of RORPOWF50 (2019 US catalog p.1152)
+RORPOWF80-D80-L90-E10-G10	RORPOWF80-D80-L90-E10-G10: D 80 mm is outside the printed range 40 to 75 mm of RORPOWF80 (2019 US catalog p.1152)
+RORPOWF80-60-90-10-10	RORPOWF80-60-90-10-10: did you mean RORPOWF80-D60-L90-E10-G10?
+RORPOWF80-60-90-10-30	`RORPOWF80-60-90-10-30` is not a MISUMI RORPOS plastic roller with bearings ordering code
+RORPOWF80-L90	`RORPOWF80-L90` is not a MISUMI RORPOWF plastic rollers with bearings, double flanged ordering code
+RORPOWF80-D60-L90-G10-E10	`RORPOWF80-D60-L90-G10-E10` is not a MISUMI RORPOWF plastic rollers with bearings, double flanged ordering code
+RORPOS60-L75-SB	`RORPOS60-L75-SB` is not a MISUMI RORPOWF plastic rollers with bearings, double flanged ordering code
+RORPSWF40-D30-L30-E5-G5	`RORPSWF40-D30-L30-E5-G5` is not a MISUMI RORPOWF plastic rollers with bearings, double flanged ordering code

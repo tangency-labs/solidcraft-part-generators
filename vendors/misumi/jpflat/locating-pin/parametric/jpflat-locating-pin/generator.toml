@@ -1,0 +1,49 @@
+format = "solidcraft-generator/2"
+id = "jpflat-locating-pin"
+name = "MISUMI large flat head locating pins"
+license = "CC0-1.0"
+model = "jpflat-locating-pin.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["JP", "GJP", "BJP", "SJP", "HJP", "CJP", "FP", "GFP", "BFP", "SFP", "HFP", "CFP"] }
+tol_code = { type = "choice", values = ["DA", "DPA", "DC", "DPC"] }
+d_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+p_code = { type = "text", min = 1, max = 9, escape = "[Pp0-9.]" }
+l_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+b_code = { type = "text", min = 1, max = 8, escape = "[0-9.]" }
+alt = { type = "text", min = 1, max = 5, escape = "[A-Za-z]" }
+alt2 = { type = "text", min = 1, max = 5, escape = "[A-Za-z]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9._ -]" }
+
+[[template]]
+pattern = '{part_type}{tol_code}{d_code}\-P{p_code}\-L{l_code}\-B{b_code}[\-{alt}][\-{alt2}]'
+
+[[template]]
+pattern = '{part_type}{tol_code}{d_code}\-{p_code}[\-{alt}][\-{alt2}]'
+
+[[template]]    # anything else after a type and its tolerance code: refused with the printed forms
+pattern = '{part_type}{tol_code}{joined}'
+
+[rows."plain"]
+source = "S1"
+page = "2019 US pp.1586-1587"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin; the code always sends its own sizes"
+
+[rows."RC"]
+source = "S1"
+page = "2019 US pp.1586-1587"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin; the code always sends its own sizes"
+
+[rows."MH-M4"]
+source = "S1"
+page = "2019 US pp.1586-1587"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin; the code always sends its own sizes"
+
+[rows."MH-M6"]
+source = "S1"
+page = "2019 US pp.1586-1587"
+status = "needs_review"
+note = "Feature switches, with the sizes of one pin; the code always sends its own sizes"

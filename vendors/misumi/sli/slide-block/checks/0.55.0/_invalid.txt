@@ -1,0 +1,27 @@
+SLI-A49-B50-C10-T10-L100	SLI-A49-B50-C10-T10-L100: A must be 50 to 150 mm in 1 mm steps (2019 US catalog p.732)
+SLI-A120-B81-C20-T15-L100	SLI-A120-B81-C20-T15-L100: B must be 20 to 80 mm in 1 mm steps (2019 US catalog p.732)
+SLI-A120-B50-C4-T10-L100	SLI-A120-B50-C4-T10-L100: C must be 5 to 60 mm in 1 mm steps (2019 US catalog p.732)
+SLI-A120-B50-C20-T16-L100	SLI-A120-B50-C20-T16-L100: T must be 5 to 15 mm in 1 mm steps (2019 US catalog p.732)
+SLI-A120-B50-C10-T10-L151	SLI-A120-B50-C10-T10-L151: L must be 50 to 150 mm in 1 mm steps (2019 US catalog p.732)
+SLI-A120-B50.5-C20-T10-L100	SLI-A120-B50.5-C20-T10-L100: B must be 20 to 80 mm in 1 mm steps (2019 US catalog p.732)
+SLI-A120-B80-C20-T15-L100	SLI-A120-B80-C20-T15-L100: B - T must be 5 to 60 mm (2019 US catalog p.732)
+SLI-A120-B50-C51-T10-L100	SLI-A120-B50-C51-T10-L100: A - 2C must be 20 mm or more (2019 US catalog p.732)
+SLI-A120-B50-C16-T10-L101	SLI-A120-B50-C16-T10-L101: L must be 100 mm or less when C is over 15 mm (2019 US catalog p.732)
+SLI-A120-B50-C20-T10-L100-SS3-M5	SLI-A120-B50-C20-T10-L100-SS3-M5: SS leaves less than 0.8 mm below the hole (2019 US catalog p.732)
+SLI-A120-B50-C20-T10-L100-SS47-M5	SLI-A120-B50-C20-T10-L100-SS47-M5: SS leaves less than 0.8 mm above the hole (2019 US catalog p.732)
+SLI-A120-B50-C20-T10-L100-SS15-M7	SLI-A120-B50-C20-T10-L100-SS15-M7: M 7 is not listed (2019 US catalog p.732); listed: 3, 4, 5, 6, 8, 10
+SLI-A120-B50-C20-T10-L100-SS15.5-M5	SLI-A120-B50-C20-T10-L100-SS15.5-M5: SS must be a whole number of millimeters, 1 or more (2019 US catalog p.732)
+SLI-A120-B50-C20-T10-L100-SQ12-Y15-G10-M5	SLI-A120-B50-C20-T10-L100-SQ12-Y15-G10-M5: SQ leaves less than 0.8 mm between an upper hole and the shoulder (2019 US catalog p.732)
+SLI-A120-B50-C20-T10-L100-SQ58-Y15-G10-M5	SLI-A120-B50-C20-T10-L100-SQ58-Y15-G10-M5: SQ leaves less than 0.8 mm between the left and the right holes (2019 US catalog p.732)
+SLI-A120-B50-C20-T10-L100-SQ30-Y15-G5-M5	SLI-A120-B50-C20-T10-L100-SQ30-Y15-G5-M5: SQ leaves less than 0.8 mm between the lower and the upper holes (2019 US catalog p.732)
+SLI-A120-B50-C20-T10-L100-JD78-Y12-G30-M8	SLI-A120-B50-C20-T10-L100-JD78-Y12-G30-M8: JD leaves less than 1 mm between the holes and the right edge of the top (2019 US catalog p.732)
+SLI-A120-B50-C20-T10-L100-JD40-Y12-G85-M8	SLI-A120-B50-C20-T10-L100-JD40-Y12-G85-M8: JD leaves less than 1 mm between the rear hole and the rear end (2019 US catalog p.732)
+SLI-A60-B20-C10-T10-L50-JD20-Y10-G30-M10	SLI-A60-B20-C10-T10-L50-JD20-Y10-G30-M10: JD leaves less than 1 mm below the holes (2019 US catalog p.732)
+SLI-A120-B50-C20-T10-L100-JQ15-F20-Y12-G50-M6	SLI-A120-B50-C20-T10-L100-JQ15-F20-Y12-G50-M6: JQ is not modeled (2019 US catalog p.732): the page cuts off the depth of its four threads
+SLI-A120-B50-C20-T10-L100-TM-F10	SLI-A120-B50-C20-T10-L100-TM-F10: TM is written TM<mm>-F<mm>, one alteration to a code (2019 US catalog p.732)
+SLI-A120-B50-C20-T10-L100-TM1-F10	SLI-A120-B50-C20-T10-L100-TM1-F10: TM and F must be 2 mm or more (2019 US catalog p.732)
+SLI-A120-B50-C20-T10-L100-TM30-F29	SLI-A120-B50-C20-T10-L100-TM30-F29: TM + F must be 58 mm or less for A 120 (2019 US catalog p.732)
+SLI-A120-B50-C20-T10-L100-SS15-M5-TM10-F10	SLI-A120-B50-C20-T10-L100-SS15-M5-TM10-F10: SS is written SS<mm>-M<size>, one alteration to a code (2019 US catalog p.732)
+SLI-A120-B50-C20-T10-L100-ZC	SLI-A120-B50-C20-T10-L100-ZC: the alteration ZC is not printed for SLI (2019 US catalog p.732); printed: SS, SQ, JD, JQ, TM
+SLI-A120-B50-C20-T10L100	SLI-A120-B50-C20-T10L100: did you mean SLI-A120-B50-C20-T10-L100?
+SLI-A120-B50-C20-T10	`SLI-A120-B50-C20-T10` is not a MISUMI slide block ordering code

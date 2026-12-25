@@ -1,0 +1,4 @@
+key,low,high,step,offered
+L,200,1800,10,200 to 1800 mm in 10 mm steps
+P,50,500,5,50 to 500 mm in 5 mm steps
+H,2,10,1,2 to 10

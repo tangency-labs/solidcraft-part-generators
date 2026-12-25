@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "d103b07d457d9fb0254a162e4e7146d347d39999e65063d726d29c6076e0337c"
+catalogue = "MISUMI FA catalog 2019 US: Electroconductive Rubber Feet with Collar"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1536_001.pdf"
+pages = "1537 (right page of the PDF); this is the newer edition of 2019_US_1536.pdf"
+
+[[dimension]]
+id = 1
+item = "ECRKC 15, 20, 30, 3225, 3520: H, h, D, D1, d, d1, allowable load, pieces per package"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1537, first table"
+status = "published"
+note = "data/sizes.csv"
+
+[[dimension]]
+id = 2
+item = "ECRK 10 to 3617: H, h, D, D1, d, d1, allowable load, pieces per package"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1537, second table"
+status = "published"
+note = "data/sizes.csv. No.10 has D1 equal to D, as its own drawing shows."
+
+[[dimension]]
+id = 3
+item = "No.3617 has a domed outside"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1537, drawing for No.3617"
+status = "labelled"
+note = "The curve has no size, so the code is refused."
+
+[[dimension]]
+id = 4
+item = "Sides: the large hole d1 opens at the narrow end; d goes on to the wide end D. D1 is where the slanted side meets the rounded edge"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "1537 section drawings"
+status = "labelled"
+note = "In the model the narrow end is x = 0 and the wide end is at x = H. h ends at the floor of d1 for ECRKC and ECRK10, and at the far side of the washer for ECRK 15 to 3225."
+
+[[dimension]]
+id = 5
+item = "Conductive NBR; collar of low carbon steel, washer of 304 stainless steel"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1537 material notes"
+status = "published"
+note = "data/types.csv"
+
+[[dimension]]
+id = 6
+item = "Part number form <type><No.> (ECRKC3225, ECRKC15)"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "1537, Part Number Example"
+status = "published"
+note = "Read by the checker in src/ and by generator.rhai."
+
+[[dimension]]
+id = 7
+item = "Place of D1 behind the narrow face, and thickness of the washer inside h (ECRK 15 to 3225)"
+value = ""
+source = ["S1"]
+source_text = "scaled from the drawing"
+page = "1537 section drawings"
+status = "derived"
+note = "data/scaled.csv: the drawn length times the smaller of printed/drawn over H and h, rounded down to 0.1 mm. Drawn, in points: ECRKC H 44.91, h 23.64, place of D1 7.98; ECRK H 18.20, h 12.13, place of D1 2.54, washer 1.51. Never dimension-checked."

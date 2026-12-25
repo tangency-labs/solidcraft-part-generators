@@ -1,0 +1,12 @@
+key,value,meaning,source,page,status
+step_min,5,5 <= B-T,S1,732,published
+step_max,60,B-T <= 60,S1,732,published
+top_min,20,20 <= A-2C,S1,732,published
+wide_c,15,over this C ...,S1,732,published
+wide_l,100,... L is at most this,S1,732,published
+t_lower,-0.1,lower deviation of T,S1,732,labelled
+t_upper,-0.05,upper deviation of T,S1,732,labelled
+tap_factor,2,Mx2: thread depth in thread sizes,S1,732,labelled
+groove_depth,1.5,depth of the grooves of TM,S1,732,published
+groove_min,2,smallest TM and F,S1,732,published
+groove_rest,2,TM+F <= A/2 - 2,S1,732,published

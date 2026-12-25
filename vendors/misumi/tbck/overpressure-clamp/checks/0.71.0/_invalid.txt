@@ -1,0 +1,15 @@
+TBCK-MA5100	TBCK-MA5100: P 7 mm is printed with a belt channel 11 mm wide; the holes would lie in the channel (2019 US catalog p.1448)
+TBCK-MA5250	TBCK-MA5250: B 37 mm is printed here and 42 mm for the same rack as TBCF on p.1449; with 37 mm only 0.25 mm is left beside the holes (2019 US catalog p.1448)
+TBCK-T10100	TBCK-T10100: belt width 100 is printed with W 20 mm; that is the size of a belt width 200 (2019 US catalog p.1448)
+TBCK-T10200	TBCK-T10200: no belt width 200 is printed for T10; the row with W 20 mm is printed as 100 (2019 US catalog p.1448)
+TBCK-XL075	TBCK-XL075: belt width 075 is not offered for XL; offered: 025, 037, 050 (2019 US catalog p.1448)
+TBCK-S3M100	TBCK-S3M100: belt width 100 is not offered for S3M; offered: 060 (2019 US catalog p.1448)
+TBCK-AT5100	TBCK-AT5100: belt width 100 is not offered for AT5; offered: 150 (2019 US catalog p.1448)
+TBCK-MA8300	TBCK-MA8300: belt width 300 is not offered for MA8; offered: 150, 200, 250, 400 (2019 US catalog p.1448)
+TBCK-MXL025	TBCK-MXL025: belt type MXL is not offered; offered: XL, L, H, S3M, S5M, S8M, MA3, MA5, MA8, T5, T10, AT5, AT10 (2019 US catalog p.1448)
+TBCK-P5M100	TBCK-P5M100: belt type P5M is not offered; offered: XL, L, H, S3M, S5M, S8M, MA3, MA5, MA8, T5, T10, AT5, AT10 (2019 US catalog p.1448)
+TBCK-3GT060	TBCK-3GT060: belt type 3GT is not offered; offered: XL, L, H, S3M, S5M, S8M, MA3, MA5, MA8, T5, T10, AT5, AT10 (2019 US catalog p.1448)
+TBCK-XL25	`TBCK-XL25` is not a MISUMI overpressure prevention belt fitting ordering code; write TBCK-<belt type><belt nominal width>, such as TBCK-XL025
+TBCK-XL	`TBCK-XL` is not a MISUMI overpressure prevention belt fitting ordering code; write TBCK-<belt type><belt nominal width>, such as TBCK-XL025
+TBCK-S5M-100	`TBCK-S5M-100` is not a MISUMI overpressure prevention belt fitting ordering code; write TBCK-<belt type><belt nominal width>, such as TBCK-XL025
+TBCK-S5M100-2	`TBCK-S5M100-2` is not a MISUMI overpressure prevention belt fitting ordering code; write TBCK-<belt type><belt nominal width>, such as TBCK-XL025

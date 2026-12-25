@@ -1,0 +1,13 @@
+# Row names: the number of teeth. The row holds the printed diameters, hub and length of that number. B, l2, the bore and the thread come from the code reader.
+
+[[rows]]
+designs = ["geab-spur-gear"]
+data = "sizes.csv"
+key = '{key}'
+[rows.values]
+teeth = 'key'
+ref_d = 'd'
+tip_d = 'D'
+root_d = 'G'
+hub_d = 'H'
+total_l = 'L'

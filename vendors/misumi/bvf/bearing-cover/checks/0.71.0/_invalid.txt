@@ -1,0 +1,15 @@
+BVFCC8	BVFCC8: No. 8 is not offered (2019 US catalog p.1058); offered: 10, 12, 15, 17, 20, 25, 30
+BVFPC35	BVFPC35: No. 35 is not offered (2019 US catalog p.1058); offered: 10, 12, 15, 17, 20, 25, 30
+BVFCC10-NC	BVFCC10-NC: the alterations FC, MXC and NC are printed for the types of p.1059 only (2019 US catalog)
+BVFPCS20-FC3	BVFPCS20-FC3: the alterations FC, MXC and NC are printed for the types of p.1059 only (2019 US catalog)
+BVFCM7	BVFCM7: V 7 is not offered (2019 US catalog p.1059); offered: 4, 5, 6, 8, 10, 11, 12, 13, 15, 18, 20, 21, 23, 25, 26, 30, 32, 35, 40, 46, 47, 56, 64
+BVIS65	BVIS65: V 65 is not offered (2019 US catalog p.1059); offered: 4, 5, 6, 8, 10, 11, 12, 13, 15, 18, 20, 21, 23, 25, 26, 30, 32, 35, 40, 46, 47, 56, 64
+BVFCM10-FC2	BVFCM10-FC2: FC 2 is not offered for V 10 (2019 US catalog p.1059): 3 to T-1 in 1 mm steps; offered: 3, 4, 5
+BVFCM10-FC6	BVFCM10-FC6: FC 6 is not offered for V 10 (2019 US catalog p.1059): 3 to T-1 in 1 mm steps; offered: 3, 4, 5
+BVICA64-FC8	BVICA64-FC8: FC 8 is not offered for V 64 (2019 US catalog p.1059): 3 to T-1 in 1 mm steps; offered: 3, 4, 5, 6, 7
+BVFS10-MXC	BVFS10-MXC: MXC is printed for the round flange types only (2019 US catalog p.1059)
+BVFSM10-MXC	BVFSM10-MXC: MXC is printed for the round flange types only (2019 US catalog p.1059); did you mean BVFCM10-MXC?
+BVISA10-FC3-MXC	BVISA10-FC3-MXC: MXC is printed for the round flange types only (2019 US catalog p.1059); did you mean BVICA10-FC3-MXC?
+BVFCM10-NC-FC3	BVFCM10-NC-FC3: did you mean BVFCM10-FC3-NC?
+BVICM10FC3	BVICM10FC3: did you mean BVICM10-FC3?
+BVFCS20MXCNC	BVFCS20MXCNC: did you mean BVFCS20-MXC-NC?

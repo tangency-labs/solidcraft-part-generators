@@ -1,0 +1,103 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "077a0a7a6440edbd1f853a264e70514cb80b3d10"
+sources_hash = "sha256:c29641783f31dbfb2c719373fc51fdef742c3582ec444e7e03b86a61288a2ec7"
+method = "p.1446 rendered large and read before the generator was opened; every table cell compared with data/ by eye, the arithmetic D = B + E and the 1,610 and hole-row limits recomputed; each letter followed through the code reader and the recipe to the face it drives. Not checked: the part was not built, no tool or check was run, and the code reader was read, not executed."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1446: ten sizes, 50 cells. A is the width between the channel walls, B from the flat back to the channel floor, C the overall width, D the overall height, E from the lip to the channel floor. Merged cells follow the painted lines: B 8.6 for 100 and 150, 9 for 150A, 8.6 for 200, 9 for 200A and 250, 8.6 for 250B, 9 from 300."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1446: d 4.5/5.5/6.5, d1 8/9.5/11, h 5/6/7. The h arrow runs from the surface the counterbore opens into (the channel floor) to the shoulder. The recipe cuts d1 from B - h up and d right through."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1446: 200-1800, 50-500, 2-10 and 4, 5, 6; dashes for nominal 100."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1446: F runs from the end face to the first and to the last hole axis; formula and 8 minimum as printed. A/2 ends at the channel wall and the hole row. A >= d1 + 6 is met with equality by 150 with K6."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1446: two types, material UHMW."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1446: the end view shows one open side; the dashed counterbore starts at the channel floor and the d hole leaves through the flat back. The recipe has the same sides. The floor steps down to a second line at both ends (a lead-in that slopes away from the belt). No visible size on the page; the PDF holds a covered, unprinted detail, so leaving it out and naming it is right."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1446: +-0.2 and +-1.0."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1446: BTG150-300 and BTGZ200A-1200-P160-H8-K5."
+
+[[holes]]
+codes = 'BTG[1-5].*'
+holes = 0
+source = "S1"
+page = "1446"
+note = "No Hole Type"
+
+[[holes]]
+codes = 'BTGZ.*-H2-K[456]'
+holes = 2
+source = "S1"
+page = "1446"
+note = "2 counterbored through holes in one row; the number is the ordered H"
+
+[[holes]]
+codes = 'BTGZ.*-H3-K[456]'
+holes = 3
+source = "S1"
+page = "1446"
+note = "3 counterbored through holes in one row; the number is the ordered H"
+
+[[holes]]
+codes = 'BTGZ.*-H4-K[456]'
+holes = 4
+source = "S1"
+page = "1446"
+note = "4 counterbored through holes in one row; the number is the ordered H"
+
+[[holes]]
+codes = 'BTGZ.*-H6-K[456]'
+holes = 6
+source = "S1"
+page = "1446"
+note = "6 counterbored through holes in one row; the number is the ordered H"
+
+[[holes]]
+codes = 'BTGZ.*-H8-K[456]'
+holes = 8
+source = "S1"
+page = "1446"
+note = "8 counterbored through holes in one row; the number is the ordered H"
+
+[[holes]]
+codes = 'BTGZ.*-H9-K[456]'
+holes = 9
+source = "S1"
+page = "1446"
+note = "9 counterbored through holes in one row; the number is the ordered H"
+
+[[holes]]
+codes = 'BTGZ.*-H10-K[456]'
+holes = 10
+source = "S1"
+page = "1446"
+note = "10 counterbored through holes in one row; the number is the ordered H"

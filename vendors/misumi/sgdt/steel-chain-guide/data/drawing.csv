@@ -1,0 +1,5 @@
+key,value,meaning,source,page,status
+cut_length,15,"length of the slope at both ends of the top, along the guide",S1,1534,labelled
+cut_angle,30,degrees between the slope and the top,S1,1534,labelled
+thread_depth,1.5,depth of the tapped holes as a multiple of M,S1,1534,labelled
+side_height,0.5,"height of the holes in the side above the back, as a part of H (printed H/2)",S1,1534,labelled

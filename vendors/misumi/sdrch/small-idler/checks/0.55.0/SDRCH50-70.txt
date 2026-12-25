@@ -1,0 +1,21 @@
+== SDRCH50-70
+PASS      closed bodies                                                                      spec ['Bearing', 'Main']  got ['Bearing', 'Main']           [S1 2019 US p.1528]
+PASS      open end at x = 0                                                                  spec         0  got     0.0000  +-0.001  [S1 2019 US p.1528]
+PASS      L overall length                                                                   spec        19  got    19.0000  +-0.001  [S1 2019 US p.1528]
+PASS      D outside of the land (Y)                                                          spec        70  got    70.0000  +-0.001  [S1 2019 US p.1528]
+PASS      D outside of the land (Z)                                                          spec        70  got    70.0000  +-0.001  [S1 2019 US p.1528]
+PASS      land: two edges at D                                                               spec         2  got          2           [S1 2019 US p.1528]
+PASS      T width of the land                                                                spec         9  got     9.0000  +-0.001  [S1 2019 US p.1528]
+GAP       middle of the land along L                                                         spec       9.5  got     9.5000           [S1 2019 US p.1528] DECLARED GAP: drawn in the middle, no printed number; never checked
+PASS      H step on both sides: shoulders of the diameter D - 2H from the land to both ends  spec [0.0, 5.0, 14.0, 19.0]  got [0.0, 5.0, 14.0, 19.0]           [S1 2019 US p.1528]
+PASS      D1 bearing seat from the x = 0 end to S + B                                        spec [0.0, 15.0]  got [0.0, 15.0]           [S1 2019 US p.1528]
+PASS      dh opening from S + B to the +X end                                                spec [15.0, 19.0]  got [15.0, 19.0]           [S1 2019 US p.1528]
+PASS      cylinders of the body: dh, D1, shoulders, land                                     spec [29.0, 35.0, 64.6, 70.0]  got [29.0, 35.0, 64.6, 70.0]           [S1 2019 US p.1528]
+PASS      S from the x = 0 end to the bearing                                                spec         4  got     4.0000  +-0.001  [S1 2019 US p.1528]
+PASS      S from the bearing to the +X end                                                   spec         4  got     4.0000  +-0.001  [S1 2019 US p.1528]
+PASS      B bearing width                                                                    spec        11  got    11.0000  +-0.001  [S1 2019 US p.1528] bearing 6202ZZ
+PASS      bearing: bore d and outside D1                                                     spec [15.0, 35.0]  got [15.0, 35.0]           [S1 2019 US p.1528]
+GAP       retaining ring RTWN35 and its groove                                               spec not printed  got          -           [S1 2019 US p.1528] drawn without a size; left out; never checked
+GAP       balls, cage, shields and edge radii of the bearing                                 spec not printed  got          -           [S1 2019 US p.1528] left out; the bearing is a plain ring; never checked
+GAP       number of holes, counted on the page                                               spec         2  got          -           [S1 p.1528] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+15/15 passed, 4 declared gaps (GAP rows: shown, not counted)

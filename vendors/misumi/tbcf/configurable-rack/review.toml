@@ -1,0 +1,73 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "077a0a7a6440edbd1f853a264e70514cb80b3d10"
+sources_hash = "sha256:86e9e37935a4334f0c8a4162663c4dbf3df02f409b80fcfb3db654e2ddd34851"
+method = "p.1449 rendered large and read before the generator was opened; the table typed from the page and compared by script with data/sizes.csv (52 rows, 520 cells), the reader's table and the 52 recipe rows; the machining limits applied again to count the codes; each letter followed through the recipe; the code reader read line by line, not run. Not checked: the part was not built and no tool or check was run."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "1449: 520 cells, no difference. Nominal diameter 3 only for MXL 025 and 037, S2M 040 and 060, S3M 060 and 100; 3 and 4 for MXL 050, S2M 100 and S3M 150; 3, 4 and 5 for all the others, MA3 among them."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "1449: L 150 is printed with W 3.1; H 150 with the same B 58 and P 43-51 has 38.1. A misprint, so it is right not to use 3.1. The width is printed as offered; README.md and codes.txt name the refusal, not_guaranteed in generator.toml does not."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "1449, side view: T1 from the back to the tooth tips, h from the shoulders to the tooth tips, W the strip in the middle. The recipe makes the shoulders T1 - h thick."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "1449: 4H, 6H and 8H for every belt type; L over all columns, L/2 and L/3 between them; two rows P apart, drawn in the middle."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "1449: N 3.5, 4.5, 5.5 for 3, 4, 5; M tapped 3, 4, 5."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "1449: the four limits as listed. Applied again to the typed table they give 535,490 codes, the number in README.md. They leave no P for some printed choices: MXL025 with N3; MXL050, S3M150 and MA3070 with N4; MA3 with N5 or M5. Refusing these follows the page. The 26 mm long MXL and S2M racks have no room for 8H."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "1449: 1 mm for L, 0.5 mm for P, and the note that L is a multiple of 3 with 8H."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "1449: both examples, TBCF S5M 250 -4H-M4-L48-P31.5 and TBCF-S5M150-6H-M4-L30-P22-AC45. The reader has the same order of fields. AC and BC are printed as alterations; they are refused and named."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "1449 prints no tap drill. The three values are the usual ones for M3, M4 and M5 coarse, and they are named under not_guaranteed."
+
+[[holes]]
+codes = 'TBCF-[A-Z0-9]+-4H-.*'
+holes = 4
+source = "S1"
+page = "1449"
+note = "4H is the number of holes: 2 columns in two rows. Through or tapped, each is one hole."
+
+[[holes]]
+codes = 'TBCF-[A-Z0-9]+-6H-.*'
+holes = 6
+source = "S1"
+page = "1449"
+note = "6H is the number of holes: 3 columns in two rows. Through or tapped, each is one hole."
+
+[[holes]]
+codes = 'TBCF-[A-Z0-9]+-8H-.*'
+holes = 8
+source = "S1"
+page = "1449"
+note = "8H is the number of holes: 4 columns in two rows. Through or tapped, each is one hole."

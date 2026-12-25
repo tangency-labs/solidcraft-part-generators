@@ -1,0 +1,12 @@
+key,value
+step_min,5
+step_max,60
+top_min,20
+wide_c,15
+wide_l,100
+t_lower,-0.1
+t_upper,-0.05
+tap_factor,2
+groove_depth,1.5
+groove_min,2
+groove_rest,2

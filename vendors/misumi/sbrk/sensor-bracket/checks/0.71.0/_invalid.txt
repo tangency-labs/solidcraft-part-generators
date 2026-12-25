@@ -1,0 +1,21 @@
+SBRK4-10	SBRK4-10: not in the table of SBRK (2019 US catalog p.2166); offered: SBRK4-8, SBRK4-12
+SBRK5-8	SBRK5-8: not in the table of SBRK (2019 US catalog p.2166); offered: SBRK4-8, SBRK4-12
+SBRK48	SBRK48: not in the table of SBRK (2019 US catalog p.2166); offered: SBRK4-8, SBRK4-12
+DSB8	DSB8: not in the table of DSB (2019 US catalog p.2166); offered: DSB10, DSB12, DSB16
+DGSF8-150	DGSF8-150: M8 is not offered for DGSF; printed: M10, M12, M16 (2019 US catalog p.2166)
+DGSF10-505	DGSF10-505: L 505 is not offered; printed for M10: 50 to 500 mm in 5 mm steps (2019 US catalog p.2166)
+DGSF16-605	DGSF16-605: L 605 is not offered; printed for M16: 50 to 600 mm in 5 mm steps (2019 US catalog p.2166)
+DGSF10-45	DGSF10-45: L 45 is not offered; printed for M10: 50 to 500 mm in 5 mm steps (2019 US catalog p.2166)
+DGSF10-152	DGSF10-152: L 152 is not offered; printed for M10: 50 to 500 mm in 5 mm steps (2019 US catalog p.2166)
+DGSF10-150-20	DGSF10-150-20: write DGSF<M>-<L> in whole mm (2019 US catalog p.2166)
+DGM10-405	DGM10-405: L 405 is not offered; printed for M10: 50 to 400 mm in 5 mm steps (2019 US catalog p.2166)
+KDGM12-200-10	KDGM12-200-10: write KDGM<M>-<L> in whole mm (2019 US catalog p.2166)
+DGMS16-300	DGMS16-300: write DGMS<M>-<L>-<S> in whole mm (2019 US catalog p.2166)
+DGMS16-300-291	DGMS16-300-291: S 291 is not offered; printed: 0 to L - 10, here 290 mm (2019 US catalog p.2166)
+DGMS10-100-2.5	DGMS10-100-2.5: write DGMS<M>-<L>-<S> in whole mm (2019 US catalog p.2166)
+DGMS10-100-05	DGMS10-100-05: write DGMS<M>-<L>-<S> in whole mm (2019 US catalog p.2166)
+DSS25-10	DSS25-10: not in the table of DSS (2019 US catalog p.2167); offered: DSS25-8, DSS30-10, DSS40-12, DSS40-16, DSS50-12, DSS50-16
+DSS30-8	DSS30-8: not in the table of DSS (2019 US catalog p.2167); offered: DSS25-8, DSS30-10, DSS40-12, DSS40-16, DSS50-12, DSS50-16
+DMG25-10	DMG25-10: not in the table of DMG (2019 US catalog p.2167); offered: DMG25-8, DMG30-8, DMG30-10, DMG40-12, DMG40-16, DMG50-12, DMG50-16
+DMGFS40-16	DMGFS40-16: not in the table of DMGFS (2019 US catalog p.2167); offered: DMGFS40-12, DMGFS50-12, DMGFS50-16
+DMGFS30-10	DMGFS30-10: not in the table of DMGFS (2019 US catalog p.2167); offered: DMGFS40-12, DMGFS50-12, DMGFS50-16

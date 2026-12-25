@@ -1,0 +1,15 @@
+key,design,thread,d_least,material,surface,source,page,status
+FXAC,fxac-standard,fixed,3,1045 carbon steel or equivalent,black oxide,S1,918,published
+PFXAC,fxac-standard,fixed,3,1045 carbon steel or equivalent,electroless nickel plating,S1,918,published
+SFXAC,fxac-standard,fixed,3,304 stainless steel,none,S1,918,published
+PHFXAC,fxac-standard,fixed,6,"4137 alloy steel equivalent, hardness 35 to 40 HRC min.",electroless nickel plating,S1,918,published
+FXNAC,fxac-standard,configurable,3,1045 carbon steel or equivalent,black oxide,S1,918,published
+PFXNAC,fxac-standard,configurable,3,1045 carbon steel or equivalent,electroless nickel plating,S1,918,published
+SFXNAC,fxac-standard,configurable,3,304 stainless steel,none,S1,918,published
+FXBC,fxac-stepped,fixed,3,1045 carbon steel or equivalent,black oxide,S1,918,published
+PFXBC,fxac-stepped,fixed,3,1045 carbon steel or equivalent,electroless nickel plating,S1,918,published
+SFXBC,fxac-stepped,fixed,3,304 stainless steel,none,S1,918,published
+LXAC,fxac-hex,fixed,3,1045 carbon steel or equivalent,black oxide,S1,919,published
+PLXAC,fxac-hex,fixed,3,1045 carbon steel or equivalent,electroless nickel plating,S1,919,published
+SLXAC,fxac-hex,fixed,3,304 stainless steel,none,S1,919,published
+LXNAC,fxac-hex,configurable,3,1045 carbon steel or equivalent,black oxide,S1,919,published

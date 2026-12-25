@@ -1,0 +1,4 @@
+key,value,meaning,source,page,status
+corner_max,0.5,4-C0.5 or less: the largest corner chamfer,S1,730,labelled
+fit_lower,0.02,lower deviation of S,S1,730,labelled
+fit_upper,0.05,upper deviation of S,S1,730,labelled

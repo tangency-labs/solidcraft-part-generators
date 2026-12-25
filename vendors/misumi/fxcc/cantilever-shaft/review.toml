@@ -1,0 +1,59 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "42d2e065ada9df6a5941a41e8172bc0ae7a7fb66"
+sources_hash = "sha256:1031ac6998ec9dadb6536f06090d5b8f356765e967d97b25066da884a3621e30"
+method = "Independent second reading. The cited PDF was downloaded (its sha256 equals the pinned one), pp.924 and 925 were rendered large, and the drawings, the merged cells, the feature each extension line ends at and the number of holes were read before data, recipe, reader and checker were opened. The size, undercut and fine pitch tables were then transcribed from the page and compared with data/ by script (1432 cells, 0 differences apart from the left out No. 5A), the type table by eye, every recipe row with data/ (361 values, 0 differences) and every undercut, stud and end thread of the recipes with the middle of the printed ranges (300 features, 0 differences). Code reader and checker were read as text. Not done: no build in SolidCraft, no test, lint or spec check was run, and the preview picture was not used."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "924 upper table: 25 of the 26 rows are in data/ and agree. No. 5A is refused: the page does print W 17 with H 13, flats wider than the collar (the stepped table has W 11). Dashes: SFXCC, PFXNCC and SFXNCC as No. 3A, 4A, 6A, 8A and 10A. F 10-150 from No. 12, N by D up to No. 10A, then 12-24 and 20-40."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "924 lower table: all 26 rows agree, V, H and W in the printed order V, H, W; F to 75, Y 7-30 to No. 5A and 7-60 above. There are no availability columns and no dashes here."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "925 table: all 20 rows agree: B 6 for No. 3 and 4, 17 for No. 13 and 15, 19 for No. 16 and 17, 24 for No. 18 to 22A; each (C) is the across-corners size of a regular hexagon of the printed B, to 0.1."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "924 and 925: 12 types with material and surface treatment; only FXNCC, PFXNCC and SFXNCC have the configurable thread length."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "924 and 925: M x 1.5, or N, from the mount-side end face to the end of the full thread, then G to the collar face. The mount end has no undercut, only the small relief drawn at the collar. Recipe: pilot from -(G + thread length) to 0, thread over its outer part."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "924 and 925: Y collar face to first shoulder, F first to second shoulder, MA x 1.5 from the second shoulder to the end face with the undercut inside it. When D = MA the figure shows no undercut and the thread starts where F ends. Recipe and reader do both; the reader picks the plain end only when the size equals D."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "925: all 22 rows of g, r and f and the 11 fine pitches agree, also the fine rows that differ from the coarse ones (M10, M12, M20, M25, M30). g is measured from the shoulder, f is the undercut diameter. The middle of the ranges and the missing r are named under not_guaranteed."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "924: 15 from the mount-side collar face when Y is 17 or more; the H collar of the stepped type is 5 long on the mount side, V after it. The flats of a stepped shaft with W less than V are dimensioned only from Y 17; for Y 7 to 16 the design runs them over the whole Y, which is not printed and is not named under not_guaranteed."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "925: WSC adds a second pair of flats at the same W, standard and stepped only; YKC changes the Y tolerance to +/-0.05, all types; MSC stands in place of MA. The generator also takes YKC and WSC together, which the page neither shows nor excludes. These tables are on 925, but refusals of the standard and stepped types about alterations and fine threads name only p.924."
+
+[[holes]]
+codes = '.+'
+holes = 0
+source = "S1"
+page = "924-925"
+note = "solid shaft with an outside thread at both ends and wrench flats or a hex, in all three shapes; the possible centering holes are mentioned in a note and not drawn"

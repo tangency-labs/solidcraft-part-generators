@@ -1,0 +1,59 @@
+id = "misumi.jpn.locating-pin"
+name = "MISUMI large head locating pins, threaded shank (JPN, FPN, FPNL and their material forms)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FPNLD10-P15.00-L6-B12.0-ML20"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Pin", "Locating pin", "Diamond pin", "Threaded locating pin"]
+keywords = ["locating pin", "location pin", "diamond pin", "threaded pin", "large head pin", "fixture"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "jpn"
+generator  = "jpn-locating-pin"
+pattern    = '^(?P<type>GJPN|SJPN|HJPN|CJPN|JPN)(?P<shape>BB|A|D)(?P<d>[0-9]{1,2})-(?P<p>[0-9.]+)(?:-(?P<alt>SC[0-9]{1,2}))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", shape_code = "{shape}", d_code = "{d}", p_code = "{p}", alt = "{alt}" }
+examples          = ["JPNA3-5.20", "JPNBB3-3.5", "SJPND8-10.00"]
+negative_examples = ["JPNA3", "JPQSTA6-4.00"]
+
+[[declares.matches]]
+id         = "fpn"
+generator  = "jpn-locating-pin"
+pattern    = '^(?P<type>GFPN|BFPN|SFPN|HFPN|CFPN|FPN)(?P<shape>A|D)(?P<d>[0-9]{1,2})-P(?P<p>[0-9.]+)-L(?P<l>[0-9.]+)-B(?P<b>[0-9.]+)(?:-(?P<alt>SC[0-9]{1,2}))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", shape_code = "{shape}", d_code = "{d}", p_code = "{p}", l_code = "{l}", b_code = "{b}", alt = "{alt}" }
+examples          = ["FPNA5-P6.00-L5-B4.0", "CFPND8-P10.00-L0-B12.0"]
+negative_examples = ["FPNA5-6.00", "FPQSTA6-P4.00-L10-B5.5"]
+
+[[declares.matches]]
+id         = "fpnl"
+generator  = "jpn-locating-pin"
+pattern    = '^(?P<type>GFPNL|SFPNL|CFPNL|FPNL)(?P<shape>A|D)(?P<d>[0-9]{1,2})-P(?P<p>[0-9.]+)-L(?P<l>[0-9.]+)-B(?P<b>[0-9.]+)-ML(?P<ml>[0-9.]+)(?:-(?P<alt>SC[0-9]{1,2}))?$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", shape_code = "{shape}", d_code = "{d}", p_code = "{p}", l_code = "{l}", b_code = "{b}", ml_code = "{ml}", alt = "{alt}" }
+examples          = ["FPNLA8-P9.51-L8-B4.0-ML8"]
+negative_examples = ["FPNLA8-P9.51-L8-B4.0"]
+
+[inputs]
+part_type = { choices = ["JPN", "GJPN", "SJPN", "HJPN", "CJPN", "FPN", "GFPN", "BFPN", "SFPN", "HFPN", "CFPN", "FPNL", "GFPNL", "SFPNL", "CFPNL"] }
+
+[guarantee]
+not_guaranteed = [
+  "Not drawn, because the page prints no size for them: the relief at the shoulder, the chamfer on the threaded end, the center hole in the tip of the head and the identification groove of the 440C/420 pins.",
+  "The incomplete thread is not drawn. Where L is under two pitches the page counts two pitches of incomplete thread in ML, so the drawn thread ends two pitches before ML; the coarse pitch is from p.2429 of the same catalog.",
+  "D, P, L, B, ML and m are drawn at their nominal values. Tolerances (D g6, P 0/-0.01, L -0.1/-0.3, B +0.3/0), concentricity and surface roughness are text and do not change the shape.",
+  "The diamond lands face +Z and -Z and the wrench flats face +Y and -Y; the page fixes no direction. The land width W and the 60 degrees between the flats are reference values on the page.",
+  "LAC and NNC are refused: the wrench hole diameter and the size of the relief are not printed. SC is made for B over 11 only.",
+  "Material, surface treatment, hardness and mass are not checked."
+]

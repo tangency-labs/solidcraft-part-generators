@@ -1,0 +1,32 @@
+== FSM16-20
+PASS      closed bodies                                                spec Ball, Main  got Ball, Main           [S1 2019 US p.1716]
+PASS      socket end face                                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.1716]
+PASS      L - S1: end face of the threaded body                        spec      18.7  got    18.7000  +-0.005  [S1 2019 US p.1716]
+PASS      M along Y                                                    spec        16  got    16.0000  +-0.005  [S1 2019 US p.1716]
+PASS      Main: centered along Y                                       spec         0  got     0.0000  +-0.005  [S1 2019 US p.1716]
+PASS      M along Z                                                    spec        16  got    16.0000  +-0.005  [S1 2019 US p.1716]
+PASS      Main: centered along Z                                       spec         0  got     0.0000  +-0.005  [S1 2019 US p.1716]
+PASS      socket end face: circles 16                                  spec       yes  got        yes           [S1 2019 US p.1716] measured [16.0] at x = 0
+PASS      end face at the clamping end: circles 16                     spec       yes  got        yes           [S1 2019 US p.1716] measured [16.0] at x = 18.7
+PASS      Main: no circle at another station                           spec       yes  got        yes           [S1 2019 US p.1716] (x, diameter) []
+PASS      the end face at the ball looks to +X                         spec       yes  got        yes           [S1 2019 US p.1716]
+PASS      hex socket: flats                                            spec         6  got          6           [S1 2019 US p.1716]
+PASS      B, smallest across flats                                     spec         8  got     8.0000  +-0.005  [S1 2019 US p.1716]
+PASS      B, largest across flats                                      spec         8  got     8.0000  +-0.005  [S1 2019 US p.1716]
+PASS      l socket depth, from the end face opposite the clamping end  spec         3  got     3.0000  +-0.005  [S1 2019 US p.1716]
+PASS      hex socket reaches from x = 0 to its floor                   spec       yes  got        yes           [S1 2019 US p.1716]
+PASS      S1 starts at the end face of the body                        spec      18.7  got    18.7000  +-0.005  [S1 2019 US p.1716]
+PASS      L: flat of the ball                                          spec        20  got    20.0000  +-0.005  [S1 2019 US p.1716]
+PASS      d2 along Y                                                   spec      10.7  got    10.7000  +-0.005  [S1 2019 US p.1716]
+PASS      Ball: centered along Y                                       spec         0  got    -0.0000  +-0.005  [S1 2019 US p.1716]
+PASS      d2 along Z                                                   spec      10.7  got    10.7000  +-0.005  [S1 2019 US p.1716]
+PASS      Ball: centered along Z                                       spec         0  got     0.0000  +-0.005  [S1 2019 US p.1716]
+PASS      d2 at the clamping end: circles 10.7                         spec       yes  got        yes           [S1 2019 US p.1716] measured [10.7] at x = 20
+PASS      the flat looks to +X                                         spec       yes  got        yes           [S1 2019 US p.1716]
+PASS      Main: volume                                                 spec      3594  got  3593.5812  +-0.359358 [S1 2019 US p.1716] from the printed letters: no other material or cut
+PASS      Ball: volume                                                 spec     116.9  got   116.8963  +-0.0116896 [S1 2019 US p.1716] from the printed letters: no other material or cut
+GAP       the ball inside the body and its seat                        spec not printed  got          -           [S1 2019 US p.1716] drawn in dashed lines without a size, left out; never checked
+GAP       thread pitch and helix, end chamfers of the thread           spec not printed  got          -           [S1 2019 US p.1716] the thread is a plain cylinder at M; never checked
+GAP       drill cone and corner rounds of the hex socket               spec not printed  got          -           [S1 2019 US p.1716] drawn without a size, left out; never checked
+GAP       number of holes, counted on the page                         spec         0  got          -           [S1 p.1716 and 1717] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+26/26 passed, 4 declared gaps (GAP rows: shown, not counted)
