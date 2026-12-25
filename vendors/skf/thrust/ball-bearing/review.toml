@@ -1,0 +1,44 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-25"
+commit = "ddd15334f0b4c168f44ae9cd434a5efa6261b5d4"
+sources_hash = "sha256:411e9ced12a515efe7e824f69871f89af0f1ca9f68fa7086f3da67a14817b0a1"
+method = "Read the cited PDF (sha256 equal to sources.toml): the product table page by page from its text layer with a parser of its own that joins the left and the right page by line order (equal line counts on every spread), the drawings and the odd lines from rendered images. Sizes were noted across the whole table before the generator was opened. Then every row of data/ was compared by script, cell by cell, with that reading, every designation looked up in the table, and the recipe, the code reader and src/check.py read against the drawings. Nothing was built, no hole list was made and no test was run: the hole counts are the page's."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 91 rows: designation, d, D, H and the page equal the left pages 472 to 480; no value differs, and no 511 or 512 line of the table is missing. 511/670 is printed with F and with M."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All 91 rows: d1, D1, r1,2 and the page equal the right pages 473 to 481; no value differs. Sample from the page, d/D/H/d1/D1/r: 51100 (p.472) 10/24/9/24/11/0.3; 51104 (p.472) 20/35/10/35/21/0.3; 51108 (p.474) 40/60/13/60/42/0.6; 51212 (p.474) 60/95/26/95/62/1; 51216 (p.476) 80/115/28/115/82/1; 51222 (p.476) 110/160/38/160/113/1.1; 51230 M (p.478) 150/215/50/212/153/1.5; 51238 M (p.478) 190/270/62/265/194/2; 51252 M (p.478) 260/360/79/355/264/2.1; 51268 F (p.478) 340/460/96/455/345/3; 51192 F (p.480) 460/560/80/556/464/2.1; 511/670 M (p.480) 670/800/105/795/675/4."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.472: d and d1 end at the upper washer, D1 and D at the lower one, H at the two outer faces; r1, r2 at the upper washer's bore and at the lower washer's outside, both at the outer face. The recipe has the housing washer (D1, D) from x = 0 and the shaft washer (d, d1) up to x = H, as the README says. D1 is larger than d in every row, so a turned part fails the D1 and d rows of src/check.py. p.470 confirms that the shaft washer has the smaller bore and goes against the shaft step. One remark: the page also draws the other corners of both washers rounded at the outer faces and beveled toward the balls, without a letter; the part leaves them sharp and not_guaranteed does not name them."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.37, Minimum chamfer dimensions: the tables list the smallest radial (r1, r3) and axial (r2, r4) sizes, so r is a minimum in both directions. The recipe's 45 degree corner of exactly r and the note that the real corner is rounded and may be larger say so."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "No washer thickness is printed. Measured again on an enlargement of p.472: about 0.31 of H, in line with 254 of 821. Its circles are GAP rows. One remark: the row 'circles the page does not draw' takes the scaled position as given, so it is no proof of the thickness."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "The page prints no size of the balls and the cage. Named as appearance; a GAP row, never a passed one."
+
+[[holes]]
+codes = '51[12].+'
+holes = 3
+source = "S1"
+page = "472"
+note = "bore of the shaft washer, bore of the housing washer and the bore of the cage ring between them; the ball pockets of the cage cannot be counted, their number is not printed"
