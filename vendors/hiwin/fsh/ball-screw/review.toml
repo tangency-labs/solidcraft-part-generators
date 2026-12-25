@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-25"
-commit = "a0c8731e19a0838d30f27336fb54672ae7738388"
+commit = "c5e622c5f03bd6892154e74f3e89fdab634ddfeb"
 sources_hash = "sha256:1f32256b1afa569957d27ad053847dcde9c5a823a17b47605be0a2a4168230d2"
-method = "Rendered the pages 15, 36, 39, 86 and 145 of the catalog and wrote down from the drawing where each letter begins and ends, which side each feature is on and the holes of the end view, before opening the recipe and the check. Compared the data tables with the text of the pages by script and read unclear cells by eye. Compared the rows of the recipe and of the code reader with the data by script. Measured the scaled sizes again from the coordinates of the vector drawing. Not done: no part was built or measured, tools/check and tools/row-check were not run, and the hole counts were not compared with a built part."
+method = "Rendered the pages 15, 36, 39, 86 and 145 of the catalog and wrote down from the drawing where each letter begins and ends, which side each feature is on and the holes of the end view, before opening the recipe and the check. Compared the data tables with the text of the pages by script and read unclear cells by eye. Compared the rows of the recipe and of the code reader with the data by script. Measured the scaled sizes again from the coordinates of the vector drawing. After the correction of the check, read its changed line against the recipe and p.86. Not done: no part was built or measured, tools/check and tools/row-check were not run, and the hole counts were not compared with a built part."
 
 [[row]]
 id = 1
@@ -24,7 +24,7 @@ note = "The note prints M6x1P for every flange; column oil says so in all rows."
 [[row]]
 id = 4
 verdict = "agree"
-note = "Measured on p.86: oil hole axis 10.17 points from the left flange face, T 20.35, that is the middle of the flange within 0.001 point; S 59.70, L 104.48, M 5.43; in the end view depth 10.86, F 124.83, E 100.41, H 92.27, X 12.21, D 78.70. The depth agrees in all 10 rows. The place agrees in all 10 when the middle of the flange is taken as T/2; the raw coordinates lie up to 0.0009 mm under it. Marked as measured, not printed. M sets the place of 25-25S2 and 25-25S4, T that of the other rows."
+note = "Measured on p.86: oil hole axis 10.17 points from the left flange face, T 20.35, that is the middle of the flange within 0.001 point; S 59.70, L 104.48, M 5.43; in the end view depth 10.86, F 124.83, E 100.41, H 92.27, X 12.21, D 78.70. The depth agrees in all 10 rows. The place agrees in all 10 when the middle of the flange is taken as T/2; the raw coordinates lie up to 0.0009 mm under it. Marked as measured, not printed. The oil hole is a blind hole square to the axis, so its floor is a flat face along the axis, which the check now expects besides the two flats of the flange. M sets the place of 25-25S2 and 25-25S4, T that of the other rows."
 
 [[row]]
 id = 5
@@ -44,7 +44,7 @@ note = "p.86 prints 16-16S2 and 16-16S4 with D 32, F 53 and with D 33, F 58, and
 [[row]]
 id = 8
 verdict = "agree"
-note = "p.36 Table 4.10 compared cell by cell with data/lengths.csv by script: no difference. The table has no column for diameter 15, whose only model is refused. The table shades diameter 50 at C0 to C3 as sizes to consult the manufacturer about; the lengths are printed all the same, and the generator does not mention the shading."
+note = "p.36 Table 4.10 compared cell by cell with data/lengths.csv by script: no difference. The table has no column for diameter 15, whose only model is refused. The table shades diameter 50 at C0 to C3 as sizes to consult the manufacturer about; the lengths are printed all the same, and generator.toml and README name the shaded grades."
 
 [[row]]
 id = 9
