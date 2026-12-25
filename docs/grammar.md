@@ -1506,3 +1506,20 @@ Stock: `{type}{d}-{L}`, for example `JBAC12-10` or `JBH5-8`. Configurable: `{typ
 P is written with two decimals and L of a configurable type with one; `JBAF10-P4-L8.5` is read as `JBAF10-P4.00-L8.5`. Refused with the type that is
 offered: a length marked * in JBAMC, JBAUN, JBHMC and JBHUC, and d 2 or d 13 in the types whose column has a dash. Refused besides: RS (the
 size of its grooves is not printed), the JBHUF types (only in an older edition of p.1683), and JBAF types with h7, D 12 and P 7.99.
+
+## misumi.bltb.spacer-block
+
+`{type}{No.}-{A}-{B}[-NC]`, for example `BLTB4-38-25`, or `{type}{No.}-{A}-{B}-{X}[-NC]`, for example `FLTM6-78-35-30`. Source: MISUMI FA catalog 2019 US,
+p.2228.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, standard | tapped BLTB, BLTM, BLTA; through holes BLHB, BLHM, BLHS | p.2228 type table |
+| type, configurable | tapped FLTB, FLTM, FLTA, FLTS; through holes FLHB, FLHM, FLHA, FLHS | p.2228 type table |
+| No. | 4, 5, 6, 8 | p.2228 size tables |
+| A | standard: 32, 38, 60, 75, 100, 125; configurable: 32 to 125 in 1 mm steps | p.2228 |
+| B | tapped 15 to 80; through holes 10 to 50 (No. 4, 5), 60 (No. 6) or 80 (No. 8); steps of 5 mm, configurable types 1 mm | p.2228 |
+| X | configurable types only: from 6 (No. 4, 5), 7 (No. 6) or 8 (No. 8) to 35 in 1 mm steps, and A - 2 x X at least 16 | p.2228 |
+| NC | tapped types: no taps on one side | p.2228 Alterations |
+
+Refused: any other value, X on a standard type, a missing X on a configurable type, NC with through holes. BLTS and BLHA are dashes on the page and are not read.

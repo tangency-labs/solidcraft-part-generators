@@ -1,0 +1,11 @@
+key,value
+b_tolerance,0.05
+b_step_standard,5
+b_step_free,1
+a_min,32
+a_max,125
+x_max,35
+span_min,16
+tap_factor,2
+open_factor,4
+pilot_factor,6

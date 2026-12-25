@@ -1,0 +1,20 @@
+# One row per number and kind of hole. A, B, T, X and the thread depth come from the code reader.
+[[rows]]
+designs = ["bltb-spacer-block"]
+match = "M(?P<m>\\d+)-(?P<how>blind|one-side|pilots|taps)"
+data = "tap.csv"
+key = "{key}"
+find = "{m}"
+codes = ["FLTB{m}-60-80-10", "FLTB{m}-60-80-10-NC", "FLTB{m}-60-{m*5}-10", "FLTB{m}-60-{m*4}-10"]
+[rows.values]
+bore_d = "drill"
+
+[[rows]]
+designs = ["bltb-spacer-block"]
+match = "N(?P<no>\\d+)"
+data = "sizes.csv"
+key = "{key}"
+find = "{no}"
+codes = ["BLHB{no}-60-50"]
+[rows.values]
+bore_d = "n"
