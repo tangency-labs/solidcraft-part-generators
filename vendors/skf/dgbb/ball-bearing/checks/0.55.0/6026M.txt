@@ -1,0 +1,24 @@
+== 6026M
+PASS      closed bodies                                 spec Balls and cage, Inner ring, Outer ring  got Balls and cage, Inner ring, Outer ring           [S1 SKF catalog pp.294 and 295]
+PASS      first face at x = 0                           spec         0  got    -0.0000  +-0.005  [S1 SKF catalog pp.294 and 295]
+PASS      B width, face to face                         spec        33  got    33.0000  +-0.005  [S1 SKF catalog pp.294 and 295]
+PASS      D outside diameter, along Y                   spec       200  got   200.0000  +-0.005  [S1 SKF catalog pp.294 and 295]
+PASS      D outside diameter, along Z                   spec       200  got   200.0000  +-0.005  [S1 SKF catalog pp.294 and 295]
+PASS      Inner ring: d bore, at x = 0                  spec       130  got   130.0000  +-0.005  [S1 SKF catalog pp.294 and 295] circle at x = 2
+PASS      Inner ring: r corner of the bore, at x = 0    spec       134  got   134.0000  +-0.005  [S1 SKF catalog pp.294 and 295] circle at x = 0
+PASS      Inner ring: d1 outside of the ring, at x = 0  spec       152  got   152.0000  +-0.005  [S1 SKF catalog pp.294 and 295] circle at x = 0
+PASS      Inner ring: d bore, at x = B                  spec       130  got   130.0000  +-0.005  [S1 SKF catalog pp.294 and 295] circle at x = 31
+PASS      Inner ring: r corner of the bore, at x = B    spec       134  got   134.0000  +-0.005  [S1 SKF catalog pp.294 and 295] circle at x = 33
+PASS      Inner ring: d1 outside of the ring, at x = B  spec       152  got   152.0000  +-0.005  [S1 SKF catalog pp.294 and 295] circle at x = 33
+PASS      Inner ring: circles the page does not draw    spec         0  got          0           [S1 SKF catalog pp.294 and 295]
+PASS      Outer ring: D outside, at x = 0               spec       200  got   200.0000  +-0.005  [S1 SKF catalog pp.294 and 295] circle at x = 2
+PASS      Outer ring: r outside corner, at x = 0        spec       196  got   196.0000  +-0.005  [S1 SKF catalog pp.294 and 295] circle at x = 0
+PASS      Outer ring: D2 bore of the ring, at x = 0     spec       182  got   182.0000  +-0.005  [S1 SKF catalog pp.294 and 295] circle at x = 0
+PASS      Outer ring: D outside, at x = B               spec       200  got   200.0000  +-0.005  [S1 SKF catalog pp.294 and 295] circle at x = 31
+PASS      Outer ring: r outside corner, at x = B        spec       196  got   196.0000  +-0.005  [S1 SKF catalog pp.294 and 295] circle at x = 33
+PASS      Outer ring: D2 bore of the ring, at x = B     spec       182  got   182.0000  +-0.005  [S1 SKF catalog pp.294 and 295] circle at x = 33
+PASS      Outer ring: circles the page does not draw    spec         0  got          0           [S1 SKF catalog pp.294 and 295]
+GAP       balls, cage, raceways and seals               spec not printed  got          -           [S1 SKF catalog pp.294 and 295] simplified to one plain ring; appearance, never checked
+GAP       corner shape                                  spec rounded on the page  got          -           [S1 SKF catalog pp.294 and 295] drawn as a 45 degree chamfer of the printed size; never checked
+GAP       number of holes, counted on the page          spec         3  got          -           [S1 p.260] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+19/19 passed, 3 declared gaps (GAP rows: shown, not counted)

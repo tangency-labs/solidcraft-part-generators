@@ -26,7 +26,7 @@ Option C (for example `HBLFS6-C`, `HBLFS8-C-SEC`) adds two M5 cover taps, one in
 Thread, place and "both sides" are printed (2019 US pp.2735, 2736, 2777 and 2778). No depth is printed; the drawing shows each tap open
 on both faces of its wall, so it goes through (`sources.toml` row 41). **Approximate:** pitch and bore are not printed; the thread is
 cosmetic, a coarse M5 on a 4.2 mm bore (`data/cover-taps.csv`, row 42), and the bore is never checked.
-Screws and nuts are accessories in the data, never additional bodies.
+Screws and nuts are accessories in the data, never additional bodies; the description of a part with a set code (`HBLFS6-SET`) names them.
 The 6 series excludes SST, SSU and SSP on HBLFSB6. Slot values are read from the
 extrusion generator's single series table; no second source of shared values exists.
 
@@ -70,3 +70,6 @@ Version 0.2.2 removes the mass comparison: its ADC12 density came from a standar
 address does not print it. No part or accepted code changed.
 
 Version 0.2.3 corrects the statement about the backside reliefs: the pages do draw them, without a size. No part or accepted code changed.
+
+Version 0.3.1 names the screws and nuts of a set code in the description of the part, and corrects the proof pages, which still said that the
+cover taps of option C are not modeled. No shape or accepted code changed.

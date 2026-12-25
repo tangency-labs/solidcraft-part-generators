@@ -8788,7 +8788,7 @@
   {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
-   "version": "0.3.0",
+   "version": "0.3.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -8838,7 +8838,7 @@
   {
    "id": "misumi.hblfsn5.tabbed-bracket",
    "name": "MISUMI tabbed brackets for 5 series extrusions (HBLFSNF5, HBLFSN5, HBLFSR5, HBLFSSW5, HBLFSD5, HBLFSDW5)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -27056,6 +27056,124 @@
    "sources_hash": "sha256:a7158cc5ba3d219b5b7b5d84d38d30d410411c664b358c82ce4db4a475c174ea"
   },
   {
+   "id": "skf.acbb.ball-bearing",
+   "name": "SKF single row angular contact ball bearings 72 and 73",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "SKF",
+   "labels": [
+    "Angular contact ball bearing",
+    "Single row angular contact",
+    "Ball bearing",
+    "72",
+    "73"
+   ],
+   "keywords": [
+    "angular contact",
+    "spindle bearing",
+    "40 degree contact angle",
+    "7205",
+    "7305",
+    "universally matchable"
+   ],
+   "prefixes": [
+    "72",
+    "73"
+   ],
+   "valid_codes": 69,
+   "matches": [
+    {
+     "id": "acbb-ball-bearing",
+     "generator": "acbb-ball-bearing",
+     "pattern": "^(?P<series>72|73)(?P<bore>\\d{2})[ -]?(?P<suffix>[ABD][A-Z]{1,6}(?:-?2RZP)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "{series}",
+      "bore": "{bore}",
+      "suffix": "{suffix}"
+     },
+     "examples": [
+      "7205BEP",
+      "7205BECBP",
+      "7205BE-2RZP",
+      "7324BCBM"
+     ],
+     "negative_examples": [
+      "7205",
+      "6205-2Z",
+      "7205-2RS1",
+      "3205A"
+     ]
+    }
+   ],
+   "path": "vendors/skf/acbb/ball-bearing",
+   "level": "Reviewed",
+   "sources_hash": "sha256:2b8542be018927c3d569ac33e65673a9921a7feeb61608cc7f4ff5b129ceae6e"
+  },
+  {
+   "id": "skf.dgbb.ball-bearing",
+   "name": "SKF single row deep groove ball bearings 60, 62 and 63",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "SKF",
+   "labels": [
+    "Deep groove ball bearing",
+    "Ball bearing",
+    "Single row ball bearing",
+    "60",
+    "62",
+    "63"
+   ],
+   "keywords": [
+    "ball bearing",
+    "deep groove",
+    "radial bearing",
+    "608 bearing",
+    "6205",
+    "sealed bearing",
+    "shielded bearing"
+   ],
+   "prefixes": [
+    "60",
+    "62",
+    "63"
+   ],
+   "valid_codes": 138,
+   "matches": [
+    {
+     "id": "dgbb-ball-bearing",
+     "generator": "dgbb-ball-bearing",
+     "pattern": "^(?P<series>60|62|63)(?P<bore>/\\d{2,3}|\\d{1,2})[ -]?(?P<suffix>2Z|2RS1|ETN9|MA|MB|M|)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "{series}",
+      "bore": "{bore}",
+      "suffix": "{suffix}"
+     },
+     "examples": [
+      "6205",
+      "6205-2Z",
+      "6006-2RS1",
+      "62/28",
+      "6203ETN9"
+     ],
+     "negative_examples": [
+      "6205-ZZ",
+      "62205-2RS1",
+      "7205BEP",
+      "B6205ZZ"
+     ]
+    }
+   ],
+   "path": "vendors/skf/dgbb/ball-bearing",
+   "level": "Reviewed",
+   "sources_hash": "sha256:79708c8da452afcd51ae4ea9fd86f7292fd8547a14f8766db72a84b13cacae2f"
+  },
+  {
    "id": "skf.ge.radial-bearing",
    "name": "SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2",
    "version": "0.1.4",
@@ -27111,6 +27229,232 @@
    "path": "vendors/skf/ge/radial-bearing",
    "level": "Reviewed",
    "sources_hash": "sha256:29c3398a5f58c07bf5bc170107ea7529ad7d535656e9449f7c98bc77a1660d8a"
+  },
+  {
+   "id": "skf.na.needle-bearing",
+   "name": "SKF needle roller bearings with machined rings NA 49",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "SKF",
+   "labels": [
+    "Needle roller bearing",
+    "Needle bearing",
+    "Machined ring needle bearing",
+    "NA 49"
+   ],
+   "keywords": [
+    "needle roller",
+    "needle bearing",
+    "machined rings",
+    "NA4905",
+    "NA49",
+    "with inner ring"
+   ],
+   "prefixes": [
+    "NA49"
+   ],
+   "valid_codes": 29,
+   "matches": [
+    {
+     "id": "na-needle-bearing",
+     "generator": "na-needle-bearing",
+     "pattern": "^NA ?(?P<series>49)(?P<bore>/\\d{2}|\\d{2})(?P<suffix>(?:[.-]?2RS)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "{series}",
+      "bore": "{bore}",
+      "suffix": "{suffix}"
+     },
+     "examples": [
+      "NA4905",
+      "NA4905.2RS",
+      "NA49/22",
+      "NA4913"
+     ],
+     "negative_examples": [
+      "RNA4905",
+      "NA6905",
+      "NA4905-RS",
+      "NKI20/16"
+     ]
+    }
+   ],
+   "path": "vendors/skf/na/needle-bearing",
+   "level": "Reviewed",
+   "sources_hash": "sha256:8e7dafe3c70e36e0bf14cc365e713e382e58e7258875a9b008820ace0be3b5cc"
+  },
+  {
+   "id": "skf.nu.roller-bearing",
+   "name": "SKF single row cylindrical roller bearings NU 2 and NU 3",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "SKF",
+   "labels": [
+    "Cylindrical roller bearing",
+    "Roller bearing",
+    "Single row roller bearing",
+    "NU"
+   ],
+   "keywords": [
+    "cylindrical roller",
+    "NU bearing",
+    "separable bearing",
+    "NU205",
+    "NU 310",
+    "non-locating bearing"
+   ],
+   "prefixes": [
+    "NU2",
+    "NU3"
+   ],
+   "valid_codes": 72,
+   "matches": [
+    {
+     "id": "nu-roller-bearing",
+     "generator": "nu-roller-bearing",
+     "pattern": "^NU ?(?P<series>2|3)(?P<bore>\\d{2})[ -]?(?P<suffix>(?:EC)?(?:PHA|PH|P|J|ML|MA|M))$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "{series}",
+      "bore": "{bore}",
+      "suffix": "{suffix}"
+     },
+     "examples": [
+      "NU205ECP",
+      "NU310ECML",
+      "NU248MA",
+      "NU205ECPHA"
+     ],
+     "negative_examples": [
+      "NU205",
+      "NU2205ECP",
+      "NJ205ECP",
+      "N205ECP"
+     ]
+    }
+   ],
+   "path": "vendors/skf/nu/roller-bearing",
+   "level": "Reviewed",
+   "sources_hash": "sha256:e8a7921e6d0d37b749f6c946b9b7bc178f5cc320797828b5410eb126cf1f3411"
+  },
+  {
+   "id": "skf.thin.ball-bearing",
+   "name": "SKF thin section deep groove ball bearings 618 and 619",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "SKF",
+   "labels": [
+    "Thin section ball bearing",
+    "Thin section bearing",
+    "Deep groove ball bearing",
+    "618",
+    "619"
+   ],
+   "keywords": [
+    "thin section",
+    "slim bearing",
+    "ball bearing",
+    "6804",
+    "6902",
+    "61804",
+    "61902"
+   ],
+   "prefixes": [
+    "618",
+    "619"
+   ],
+   "valid_codes": 134,
+   "matches": [
+    {
+     "id": "thin-ball-bearing",
+     "generator": "thin-ball-bearing",
+     "pattern": "^(?P<series>618|619)(?P<bore>/\\d{1,4}|\\d{2})[ -]?(?P<suffix>2Z|2RS1|2RZ|MA|MB|TN|)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "{series}",
+      "bore": "{bore}",
+      "suffix": "{suffix}"
+     },
+     "examples": [
+      "61804",
+      "61804-2RS1",
+      "61902-2Z",
+      "618/500MA"
+     ],
+     "negative_examples": [
+      "61804-ZZ",
+      "6804-2RS",
+      "6205-2Z",
+      "62/28"
+     ]
+    }
+   ],
+   "path": "vendors/skf/thin/ball-bearing",
+   "level": "Reviewed",
+   "sources_hash": "sha256:01df5185b1748802033860263705f89492e566909ee9a61ffb6410a6b13e9dfd"
+  },
+  {
+   "id": "skf.thrust.ball-bearing",
+   "name": "SKF single direction thrust ball bearings 511 and 512",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "SKF",
+   "labels": [
+    "Thrust ball bearing",
+    "Single direction thrust bearing",
+    "Axial bearing",
+    "511",
+    "512"
+   ],
+   "keywords": [
+    "thrust bearing",
+    "axial ball bearing",
+    "51105",
+    "51205",
+    "shaft washer",
+    "housing washer"
+   ],
+   "prefixes": [
+    "511",
+    "512"
+   ],
+   "valid_codes": 89,
+   "matches": [
+    {
+     "id": "thrust-ball-bearing",
+     "generator": "thrust-ball-bearing",
+     "pattern": "^(?P<series>511|512)(?P<bore>/\\d{3}|\\d{2})[ -]?(?P<suffix>M|F|)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "{series}",
+      "bore": "{bore}",
+      "suffix": "{suffix}"
+     },
+     "examples": [
+      "51105",
+      "51205",
+      "51230M",
+      "511/500F"
+     ],
+     "negative_examples": [
+      "51305",
+      "51105-2Z",
+      "5110",
+      "81105TN"
+     ]
+    }
+   ],
+   "path": "vendors/skf/thrust/ball-bearing",
+   "level": "Reviewed",
+   "sources_hash": "sha256:411e9ced12a515efe7e824f69871f89af0f1ca9f68fa7086f3da67a14817b0a1"
   }
  ]
 }

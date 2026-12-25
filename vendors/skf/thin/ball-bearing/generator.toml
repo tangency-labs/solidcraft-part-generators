@@ -1,0 +1,41 @@
+id = "skf.thin.ball-bearing"
+name = "SKF thin section deep groove ball bearings 618 and 619"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "61804-2RS1"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Thin section ball bearing", "Thin section bearing", "Deep groove ball bearing", "618", "619"]
+keywords = ["thin section", "slim bearing", "ball bearing", "6804", "6902", "61804", "61902"]
+vendor   = "SKF"
+
+[[declares.matches]]
+id         = "thin-ball-bearing"
+generator  = "thin-ball-bearing"
+pattern    = '^(?P<series>618|619)(?P<bore>/\d{1,4}|\d{2})[ -]?(?P<suffix>2Z|2RS1|2RZ|MA|MB|TN|)$'
+flags      = "i"
+confidence = "exact"
+params     = { series = "{series}", bore = "{bore}", suffix = "{suffix}" }
+examples          = ["61804", "61804-2RS1", "61902-2Z", "618/500MA"]
+negative_examples = ["61804-ZZ", "6804-2RS", "6205-2Z", "62/28"]
+
+[inputs]
+series = { choices = ["618", "619"] }
+suffix = { choices = ["2Z", "2RS1", "2RZ", "MA", "MB", "TN"] }
+
+[guarantee]
+not_guaranteed = [
+  "The balls, the cage and the shields or seals are one plain ring between the two bearing rings, as appearance: it stands back a quarter of B from each face on open bearings and 6 percent on capped ones. The raceway grooves of both rings are not drawn, and the ring touches both of them, so the bearing does not turn.",
+  "The page draws rounded corners and prints the smallest chamfer r. The corners are drawn as straight 45 degree chamfers of exactly that size; the real corner is rounded and may be larger.",
+  "The corner r is drawn as printed for that very designation. The table prints different corners for some designations of one size (61804, 61805, 61806, 61828, 61830, 61856 and 61915); compare the shaft and housing fillet with the bearing before use.",
+  "The outside of the inner ring and the bore of the outer ring are printed at the faces of the rings (d1 or d2, D1 or D2) and are drawn straight from face to face.",
+  "Refused with the reason: 61808-2RS1, printed among the bearings for d 15 though its number says d 40; 61922 MA, whose printed D2 is smaller than its bore; and the bearing with an N1 locating slot, which is printed but not modeled.",
+  "Clearance, tolerance, grease and heat treatment suffixes (C3, P6, MT33, S1 ...) do not change the drawn shape and are refused: the tables print the designation without them.",
+  "The load ratings, the fatigue load limit, the speed ratings, the mass, the abutment sizes (da, Da, ra) and the calculation factors of the same table are not stored, not modeled and not checked."
+]

@@ -1,0 +1,248 @@
+format = "solidcraft-generator/2"
+id = "na-needle-bearing"
+name = "SKF needle roller bearings with machined rings NA 49"
+license = "CC0-1.0"
+model = "na-needle-bearing.sc"
+
+[parameters]
+series = { type = "choice", values = ["49"] }
+bore = { type = "text", min = 1, max = 12 }
+tail = { type = "text", min = 1, max = 12 }
+extra = { type = "text", min = 1, max = 12 }
+
+[[template]]
+pattern = 'NA{series}[\/:slash]{bore}[-{tail}][-{extra}]'
+
+[rows."NA4900"]
+source = "S1"
+page = "SKF catalog p.636"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4900-2RS"]
+source = "S1"
+page = "SKF catalog p.636"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4901"]
+source = "S1"
+page = "SKF catalog p.636"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4901-2RS"]
+source = "S1"
+page = "SKF catalog p.636"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4902"]
+source = "S1"
+page = "SKF catalog p.636"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4902-2RS"]
+source = "S1"
+page = "SKF catalog p.636"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4903"]
+source = "S1"
+page = "SKF catalog p.636"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4903-2RS"]
+source = "S1"
+page = "SKF catalog p.636"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4904"]
+source = "S1"
+page = "SKF catalog p.638"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4904-2RS"]
+source = "S1"
+page = "SKF catalog p.638"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA49-22"]
+source = "S1"
+page = "SKF catalog p.638"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4905"]
+source = "S1"
+page = "SKF catalog p.638"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4905-2RS"]
+source = "S1"
+page = "SKF catalog p.638"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA49-28"]
+source = "S1"
+page = "SKF catalog p.638"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4906"]
+source = "S1"
+page = "SKF catalog p.638"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4906-2RS"]
+source = "S1"
+page = "SKF catalog p.638"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA49-32"]
+source = "S1"
+page = "SKF catalog p.638"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4907"]
+source = "S1"
+page = "SKF catalog p.640"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4907-2RS"]
+source = "S1"
+page = "SKF catalog p.640"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4908"]
+source = "S1"
+page = "SKF catalog p.640"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4908-2RS"]
+source = "S1"
+page = "SKF catalog p.640"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4909"]
+source = "S1"
+page = "SKF catalog p.640"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4909-2RS"]
+source = "S1"
+page = "SKF catalog p.640"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4910"]
+source = "S1"
+page = "SKF catalog p.640"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4910-2RS"]
+source = "S1"
+page = "SKF catalog p.640"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4911"]
+source = "S1"
+page = "SKF catalog p.640"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4912"]
+source = "S1"
+page = "SKF catalog p.642"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4913"]
+source = "S1"
+page = "SKF catalog p.642"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4914"]
+source = "S1"
+page = "SKF catalog p.642"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4915"]
+source = "S1"
+page = "SKF catalog p.642"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4916"]
+source = "S1"
+page = "SKF catalog p.642"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4917"]
+source = "S1"
+page = "SKF catalog p.642"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4918"]
+source = "S1"
+page = "SKF catalog p.642"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4919"]
+source = "S1"
+page = "SKF catalog p.644"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4920"]
+source = "S1"
+page = "SKF catalog p.644"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4922"]
+source = "S1"
+page = "SKF catalog p.644"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4924"]
+source = "S1"
+page = "SKF catalog p.644"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4926"]
+source = "S1"
+page = "SKF catalog p.644"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"
+
+[rows."NA4928"]
+source = "S1"
+page = "SKF catalog p.644"
+status = "needs_review"
+note = "Printed d, D, B, C, F and r; outer ring, needles, cage and seals are one simplified ring"

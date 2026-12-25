@@ -1,0 +1,12 @@
+[[rows]]
+designs = ["na-needle-bearing"]
+data = "bearings.csv"
+key = '{replace(key, "/", "-")}'
+codes = ["{key}"]
+[rows.values]
+bore_d = "d"
+outer_d = "D"
+width_b = "B"
+width_c = "C if C else B"
+raceway_d = "F"
+corner_r = "r"

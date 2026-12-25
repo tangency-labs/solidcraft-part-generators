@@ -1,0 +1,6 @@
+NA4914.2RS	NA4914-2RS is no designation the SKF catalog prints; size NA4914 (p.642) is printed as NA 4914
+NA4905.RS	NA4905-RS is no designation the SKF catalog prints; size NA4905 (p.638) is printed as NA 4905, NA 4905.2RS
+NA4905.2RS-C3	NA4905-2RSC3 is no designation the SKF catalog prints; size NA4905 (p.638) is printed as NA 4905, NA 4905.2RS
+NA4999	NA4999: not a size made here of SKF series NA 49 (catalog pp.636-645); made: NA4900, NA4901, NA4902, NA4903, NA4904, NA49/22, NA4905, NA49/28, NA4906, NA49/32, NA4907, NA4908, NA4909, NA4910, NA4911, NA4912, NA4913, NA4914, NA4915, NA4916, NA4917, NA4918, NA4919, NA4920, NA4922, NA4924, NA4926, NA4928
+NA6905	`NA6905` is not a SKF needle roller bearings with machined rings NA 49 ordering code
+RNA4905	`RNA4905` is not a SKF needle roller bearings with machined rings NA 49 ordering code

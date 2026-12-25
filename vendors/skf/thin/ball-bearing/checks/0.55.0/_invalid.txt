@@ -1,0 +1,7 @@
+61808-2RS1	61808-2RS1 (SKF catalog p.268) is not made: p.268 prints it among the bearings for d 15, while its number and the other 61808 bearings (p.276) say d 40; made in this size: 61808-2RZ, 61808
+61922MA	61922 MA (SKF catalog p.292) is not made: p.293 prints its D2 as 81.5, which is smaller than its bore d 110; made in this size: 61922
+61804-ZZ	61804-ZZ is no designation the SKF catalog prints; size 61804 (p.270) is printed as 61804-2RS1, 61804-2RZ, 61804
+61804-2RS1-C3	61804-2RS1C3 is no designation the SKF catalog prints; size 61804 (p.270) is printed as 61804-2RS1, 61804-2RZ, 61804
+61899	61899: not a size made here of SKF series 618 (catalog pp.260-307); made: 618/4 to 618/9, 61800 to 61822, 61824, 61826, 61828, 61830, 61832, 61834, 61836, 61838, 61840, 61844, 61848, 61852, 61856, 61860, 61864, 61868, 61872, 61876, 61880, 61884, 61888, 61892, 61896, 618/500, 618/530, 618/560, 618/600, 618/630, 618/670, 618/710, 618/750, 618/800, 618/850, 618/900, 618/950, 618/1000, 618/1060, 618/1120, 618/1180, 618/1320, 618/1500
+6804-2RS1	`6804-2RS1` is not a SKF thin section deep groove ball bearings 618 and 619 ordering code
+61804-	`61804-` is not a SKF thin section deep groove ball bearings 618 and 619 ordering code: unexpected '-' at character 6

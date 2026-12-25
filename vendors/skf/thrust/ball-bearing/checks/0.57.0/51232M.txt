@@ -1,0 +1,21 @@
+== 51232M
+PASS      closed bodies                                          spec Balls and cage, Housing washer, Shaft washer  got Balls and cage, Housing washer, Shaft washer           [S1 SKF catalog pp.478 and 479]
+PASS      first face at x = 0                                    spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.478 and 479]
+PASS      H height, face to face                                 spec        51  got    51.0000  +-0.005  [S1 SKF catalog pp.478 and 479]
+PASS      D outside diameter, along Y                            spec       225  got   225.0000  +-0.005  [S1 SKF catalog pp.478 and 479]
+PASS      D outside diameter, along Z                            spec       225  got   225.0000  +-0.005  [S1 SKF catalog pp.478 and 479]
+PASS      Housing washer: D1 bore, at the face x = 0             spec       163  got   163.0000  +-0.005  [S1 SKF catalog pp.478 and 479] circle at x = 0
+PASS      Housing washer: r outside corner, at the face x = 0    spec       222  got   222.0000  +-0.005  [S1 SKF catalog pp.478 and 479] circle at x = 0
+PASS      Housing washer: D outside, above the corner            spec       225  got   225.0000  +-0.005  [S1 SKF catalog pp.478 and 479] circle at x = 1.5
+GAP       Housing washer: D1 bore, at the side of the balls      spec       163  got   163.0000           [S1 SKF catalog pp.478 and 479] DECLARED GAP: washer thickness 15.7, scaled from the drawing on p.472; never checked
+GAP       Housing washer: D outside, at the side of the balls    spec       225  got   225.0000           [S1 SKF catalog pp.478 and 479] DECLARED GAP: washer thickness 15.7, scaled from the drawing on p.472; never checked
+PASS      Housing washer: circles the page does not draw         spec         0  got          0           [S1 SKF catalog pp.478 and 479]
+PASS      Shaft washer: d bore, below the corner                 spec       160  got   160.0000  +-0.005  [S1 SKF catalog pp.478 and 479] circle at x = 49.5
+PASS      Shaft washer: r corner of the bore, at the face x = H  spec       163  got   163.0000  +-0.005  [S1 SKF catalog pp.478 and 479] circle at x = 51
+PASS      Shaft washer: d1 outside, at the face x = H            spec       222  got   222.0000  +-0.005  [S1 SKF catalog pp.478 and 479] circle at x = 51
+GAP       Shaft washer: d bore, at the side of the balls         spec       160  got   160.0000           [S1 SKF catalog pp.478 and 479] DECLARED GAP: washer thickness 15.7, scaled from the drawing on p.472; never checked
+GAP       Shaft washer: d1 outside, at the side of the balls     spec       222  got   222.0000           [S1 SKF catalog pp.478 and 479] DECLARED GAP: washer thickness 15.7, scaled from the drawing on p.472; never checked
+PASS      Shaft washer: circles the page does not draw           spec         0  got          0           [S1 SKF catalog pp.478 and 479]
+GAP       balls, cage and raceway grooves                        spec not printed  got          -           [S1 SKF catalog pp.478 and 479] simplified to one plain ring, appearance; never checked
+GAP       corner shape                                           spec rounded on the page  got          -           [S1 SKF catalog pp.478 and 479] drawn as a 45 degree chamfer of the printed size; never checked
+13/13 passed, 6 declared gaps (GAP rows: shown, not counted)

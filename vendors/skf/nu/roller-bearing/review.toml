@@ -1,0 +1,49 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-25"
+commit = "ddd15334f0b4c168f44ae9cd434a5efa6261b5d4"
+sources_hash = "sha256:e8a7921e6d0d37b749f6c946b9b7bc178f5cc320797828b5410eb126cf1f3411"
+method = "Read the cited PDF (sha256 equal to sources.toml): the product table page by page from its text layer with a parser of its own that joins the left and the right page by line order (equal line counts on every spread), the drawings and the odd lines from rendered images. Sizes were noted across the whole table before the generator was opened. Then every row of data/ was compared by script, cell by cell, with that reading, every designation looked up in the table, and the recipe, the code reader and src/check.py read against the drawings. Nothing was built, no hole list was made and no test was run: the hole counts are the page's. After the page range of the source was corrected, the nine refused designations that cite p.546 were looked up on that page."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 69 rows: designation, d, D, B and the page equal the left pages 516 to 544; no value differs, and every NU 2 and NU 3 line of the table is there."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All 69 rows: D1, F, r1,2, r3,4, s and the page equal the right pages 517 to 545; no value differs. The column F, E is F on every NU line. Sample from the page, d/D/B/D1/F/r1,2/r3,4/s: NU 202 ECP (p.516) 15/35/11/27.7/19.3/0.6/0.3/1; NU 305 ECP (p.518) 25/62/17/50.15/34/1.1/1.1/1.3; NU 308 ECP (p.520) 40/90/23/75/52/1.5/1.5/1.4; NU 212 ECP (p.524) 60/110/22/95/72/1.5/1.5/1.4; NU 215 ECP (p.526) 75/130/25/113.3/88.5/1.5/1.5/1.2; NU 218 ECP (p.530) 90/160/30/138.45/107/2/2/1.8; NU 221 ECP (p.532) 105/190/36/164/125/2.1/2.1/2; NU 226 ECP (p.536) 130/230/40/200.3/153.5/3/3/2.1; NU 232 ECM (p.538) 160/290/48/248.6/195/3/3/2.7; NU 338 ECM (p.540) 190/400/78/336.3/245/5/5/4.3; NU 348 MA (p.542) 240/500/95/410/310/5/5/5; NU 264 ECM (p.544) 320/580/92/494/392/5/5/4.8."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.516, the NU view: D1 ends at the flange of the outer ring, F at the raceway of the inner ring, r1, r2 at the outer ring's outside, r3, r4 at the inner ring's bore. Both sides alike, no side to turn. The raceway F ends in short tapers toward both faces; the part carries F to the faces and src/check.py reads it there, which not_guaranteed says."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.37, Minimum chamfer dimensions: the tables list the smallest radial (r1, r3) and axial (r2, r4) sizes, so r is a minimum in both directions. The recipe's 45 degree corner of exactly r and the note that the real corner is rounded and may be larger say so."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Note 1 below the table: the suffix of the standard cage is replaced. All 154 further designations are the printed standard designation with its P, J, M or ML replaced by each entry of the column of alternative cages, no more and no fewer."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "All 196 are in the table or follow from note 1, on the page given; the last fifteen stand on p.546, which the page range of the source now includes: NU 2984 ECMA, NU 3184 ECMA, NU 2988 ECML, NU 2088 ECMA, NU 3188 ECMA/HB1, NU 3192 ECMA/HB1, NU 2292 MA, NU 2096 ECMA and NU 3196 ECMA/HB1. Their first two digits, 20, 22, 23, 29, 30, 31 and 39, are the wide series the reason names. The six with a slash were found missing by this reading and are listed now: NU 29/500 ECMA, NU 20/500 ECMA, NU 30/500 ECMA, NU 31/500 ECMA/HB1, NU 20/530 ECMA and NU 31/530 ECMA/HB1."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The page prints no size of the rollers and the cage, nor of the raceway in the outer ring. Named as appearance and not drawn; a GAP row, never a passed one."
+
+[[holes]]
+codes = 'NU[23].+'
+holes = 3
+source = "S1"
+page = "516"
+note = "bore of the inner ring, bore of the outer ring at its flanges (the other rings stand in it) and the bore of the cage ring between them; the roller pockets of the cage cannot be counted, their number is not printed"

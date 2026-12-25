@@ -920,6 +920,96 @@ Refused as not modeled, with the page: GE .. ES above d 40, ES-2RS, ES-2LS, ESL 
 Refused: any size the catalog does not print for that suffix (the refusal names the printed list), including `GE5C`, the heavy-duty
 GEH series and the sealed versions.
 
+## skf.dgbb.ball-bearing
+
+`{series}{bore}[-{suffix}]`, SKF's designation with or without its blanks, for example `6205`, `6205-2Z`, `6006-2RS1`, `62/28`,
+`6203ETN9`. Source: SKF catalog "Rolling bearings" (2018), product table 1.1.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | 60, 62, 63 | series 60 pp.260-307; series 62 pp.260-303; series 63 pp.260-301 |
+| bore | the size number as printed (with a slash where SKF prints one, `62/22-2RS1`), only the sizes of the table | the product table |
+| suffix | 2RS1, 2Z, ETN9, M, MA, MB, only where the table prints it for that size | the product table |
+
+Refused: every designation the table does not print; the refusal lists what is printed in that size. Printed designations that are
+not made are refused with their page and the reason. Clearance, tolerance, grease and heat treatment suffixes (C3, P6, MT33, S1
+...) do not change the drawn shape and are refused: the tables print the designation without them.
+
+## skf.thin.ball-bearing
+
+`{series}{bore}[-{suffix}]`, SKF's designation with or without its blanks, for example `61804`, `61804-2RS1`, `61902-2Z`,
+`618/500MA`. Source: SKF catalog "Rolling bearings" (2018), product table 1.1.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | 618, 619 | series 618 pp.260-307; series 619 pp.260-307 |
+| bore | the size number as printed (with a slash where SKF prints one, `618/4`), only the sizes of the table | the product table |
+| suffix | 2Z, 2RS1, 2RZ, MA, MB, TN, only where the table prints it for that size | the product table |
+
+Refused: every designation the table does not print; the refusal lists what is printed in that size. Printed designations that are
+not made are refused with their page and the reason. Clearance, tolerance, grease and heat treatment suffixes (C3, P6, MT33, S1
+...) do not change the drawn shape and are refused: the tables print the designation without them.
+
+## skf.acbb.ball-bearing
+
+`{series}{bore}[-{suffix}]`, SKF's designation with or without its blanks, for example `7205BEP`, `7205BECBP`, `7205BE-2RZP`,
+`7324BCBM`. Source: SKF catalog "Rolling bearings" (2018), product table 3.1.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | 72, 73 | series 72 pp.406-423; series 73 pp.406-423 |
+| bore | the size number as printed, only the sizes of the table | the product table |
+| suffix | BEP, BECBP, BE2RZP, ACCBM, BECBM, BEY, BECBPH, BECBY, BEGAPH, BEM, DECBM, BM, BCBM, only where the table prints it for that size | the product table |
+
+Refused: every designation the table does not print; the refusal lists what is printed in that size. Clearance, tolerance, grease
+and heat treatment suffixes (C3, P6, MT33, S1 ...) do not change the drawn shape and are refused: the tables print the designation
+without them.
+
+## skf.thrust.ball-bearing
+
+`{series}{bore}[-{suffix}]`, SKF's designation with or without its blanks, for example `51105`, `51205`, `51230M`, `511/500F`.
+Source: SKF catalog "Rolling bearings" (2018), product table 5.1.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | 511, 512 | series 511 pp.472-481; series 512 pp.472-481 |
+| bore | the size number as printed (with a slash where SKF prints one, `511/500F`), only the sizes of the table | the product table |
+| suffix | M, F, only where the table prints it for that size | the product table |
+
+Refused: every designation the table does not print; the refusal lists what is printed in that size. Clearance, tolerance, grease
+and heat treatment suffixes (P5, P6 ...) do not change the drawn shape and are refused: the tables print the designation without
+them.
+
+## skf.nu.roller-bearing
+
+`NU{series}{bore}[-{suffix}]`, SKF's designation with or without its blanks, for example `NU205ECP`, `NU310ECML`, `NU248MA`,
+`NU205ECPHA`. Source: SKF catalog "Rolling bearings" (2018), product table 6.1.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | NU 2, NU 3 | series NU 2 pp.516-545; series NU 3 pp.516-543 |
+| bore | the size number as printed, only the sizes of the table | the product table |
+| suffix | ECP, ECPHA, ECML, ECJ, ECPH, ECM, M, MA, ECMA, only where the table prints it for that size | the product table |
+
+Refused: every designation the table does not print; the refusal lists what is printed in that size. Printed designations that are
+not made are refused with their page and the reason. Clearance, tolerance, grease and heat treatment suffixes (C3, P6, S1 ...) do
+not change the drawn shape and are refused: the tables print the designation without them.
+
+## skf.na.needle-bearing
+
+`NA{series}{bore}[-{suffix}]`, SKF's designation with or without its blanks, for example `NA4905`, `NA4905.2RS`, `NA49/22`,
+`NA4913`. Source: SKF catalog "Rolling bearings" (2018), product table 7.4.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | NA 49 | series NA 49 pp.636-645 |
+| bore | the size number as printed (with a slash where SKF prints one, `NA49/22`), only the sizes of the table | the product table |
+| suffix | 2RS, only where the table prints it for that size | the product table |
+
+Refused: every designation the table does not print; the refusal lists what is printed in that size. Clearance, tolerance, grease
+and heat treatment suffixes (C3, P6, S1 ...) do not change the drawn shape and are refused: the tables print the designation
+without them.
+
 ## misumi.sbpp.set-screw
 
 `{type}{M}-{L}` for a screw, `{type}{M}` for a crush pad, for example `SBPP10-50`, `CBPP3-10` or `SEPN5`. Source: MISUMI FA catalog

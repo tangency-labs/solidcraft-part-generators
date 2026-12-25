@@ -157,8 +157,8 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI blind and post-assembly brackets for HFS5 (HBLBS5 family)](vendors/misumi/hblbs/bracket/) | misumi.hblbs.bracket | 0.1.0 | Reviewed | 6 | HBLBS5, SHBLBS5, HBLBSL5, SHBLBSL5, HABLBS5, … |
 | [MISUMI HBLCR5 three-way corner bracket (HFS5 series)](vendors/misumi/hblcr/corner-bracket/) | misumi.hblcr.corner-bracket | 0.1.3 | Reviewed | 2 | HBLCR5-B, HBLCR5-S |
 | [MISUMI corner blind brackets (HBLBCA, HBLBCB) and 45 / 135 degree angled brackets (HBL45T, HBL135T) for 5 and 6 series](vendors/misumi/hblcs/frame-bracket/) | misumi.hblcs.frame-bracket | 0.1.0 | Reviewed | 18 | HBL135T, HBL45T, SHBLBC, HBLBC, HBLCS, … |
-| [MISUMI HBLFS6 and HBLFS8 tabbed brackets](vendors/misumi/hblfs/bracket/) | misumi.hblfs.bracket | 0.3.0 | Reviewed | 26 | HBLFS6, HBLFSB6, HBLFS8, HBLFSB8 |
-| [MISUMI tabbed brackets for 5 series extrusions (HBLFSNF5, HBLFSN5, HBLFSR5, HBLFSSW5, HBLFSD5, HBLFSDW5)](vendors/misumi/hblfsn5/tabbed-bracket/) | misumi.hblfsn5.tabbed-bracket | 0.1.0 | Reviewed | 19 | HBLFSNF5, HBLFSN5, HBLFSNB5, HBLFSNM5, CHBLFSN5, … |
+| [MISUMI HBLFS6 and HBLFS8 tabbed brackets](vendors/misumi/hblfs/bracket/) | misumi.hblfs.bracket | 0.3.1 | Reviewed | 26 | HBLFS6, HBLFSB6, HBLFS8, HBLFSB8 |
+| [MISUMI tabbed brackets for 5 series extrusions (HBLFSNF5, HBLFSN5, HBLFSR5, HBLFSSW5, HBLFSD5, HBLFSDW5)](vendors/misumi/hblfsn5/tabbed-bracket/) | misumi.hblfsn5.tabbed-bracket | 0.1.1 | Reviewed | 19 | HBLFSNF5, HBLFSN5, HBLFSNB5, HBLFSNM5, CHBLFSN5, … |
 | [MISUMI thin, block and plate brackets and struts for 5 series (HBLSS5, HBLSD5, HBLST5, HBLBL5, HBLPL5, HFBL5)](vendors/misumi/hblss/bracket/) | misumi.hblss.bracket | 0.1.0 | Reviewed | 30 | HBLBL5, HBLPL5, HFBL5, HBLSSB5, HBLSS5, … |
 | [MISUMI brackets for 6 series extrusions: thin, one-slot, triangle and large (HBLSS6, HBLSD6, HBLST6, HBLTH6, HBLTF6, HBLTT6)](vendors/misumi/hblss6/bracket/) | misumi.hblss6.bracket | 0.1.0 | Reviewed | 36 | HBLTT6, NBLTT6, HBLTH6, HBLTF6, HBLTSW6, … |
 | [MISUMI thin, block and plate brackets for 8, 8-45 and 6 series (HBLSS8, HBLSD8, HBLSS8-45, HBLSD8-45, HBLBL6, HBLBL8, HBLPL)](vendors/misumi/hblss8/bracket/) | misumi.hblss8.bracket | 0.1.0 | Reviewed | 38 | HBLBL6, HBLBL8, HBLPL6-5050, HBLPL6-6060, HBLPL8-8080, … |
@@ -324,7 +324,13 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI countersunk metal washers (WSRB and FWSRC types)](vendors/misumi/wsr/countersunk-washer/) | misumi.wsr.countersunk-washer | 0.1.0 | Reviewed | 38 | WSRB, WSRM, WSRS, FWSRC, FWSRB, … |
 | [MISUMI tapped metal washers (WTAB, TWTAB and FWTAB types)](vendors/misumi/wta/tapped-washer/) | misumi.wta.tapped-washer | 0.1.0 | Reviewed | 91 | WTAB, WTAM, WTAS, TWTAB, TWTAM, … |
 | [MISUMI counterbored metal washers (WZAB, TWZAB and FWZAB types)](vendors/misumi/wz/counterbored-washer/) | misumi.wz.counterbored-washer | 0.1.0 | Reviewed | 61 | WZAB, WZAM, WZAS, WZABH, WZAMH, … |
+| [SKF single row angular contact ball bearings 72 and 73](vendors/skf/acbb/ball-bearing/) | skf.acbb.ball-bearing | 0.1.0 | Reviewed | 69 | 72, 73 |
+| [SKF single row deep groove ball bearings 60, 62 and 63](vendors/skf/dgbb/ball-bearing/) | skf.dgbb.ball-bearing | 0.1.0 | Reviewed | 138 | 60, 62, 63 |
 | [SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2](vendors/skf/ge/radial-bearing/) | skf.ge.radial-bearing | 0.1.4 | Reviewed | 11 | GE |
+| [SKF needle roller bearings with machined rings NA 49](vendors/skf/na/needle-bearing/) | skf.na.needle-bearing | 0.1.0 | Reviewed | 29 | NA49 |
+| [SKF single row cylindrical roller bearings NU 2 and NU 3](vendors/skf/nu/roller-bearing/) | skf.nu.roller-bearing | 0.1.0 | Reviewed | 72 | NU2, NU3 |
+| [SKF thin section deep groove ball bearings 618 and 619](vendors/skf/thin/ball-bearing/) | skf.thin.ball-bearing | 0.1.0 | Reviewed | 134 | 618, 619 |
+| [SKF single direction thrust ball bearings 511 and 512](vendors/skf/thrust/ball-bearing/) | skf.thrust.ball-bearing | 0.1.0 | Reviewed | 89 | 511, 512 |
 
 <!-- generators:end -->
 

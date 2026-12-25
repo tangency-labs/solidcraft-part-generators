@@ -41,7 +41,7 @@ the upright, and only the tabs change legs.
 ## What is modeled
 
 Printed and checked: leg lengths, width, foot thickness, hole diameters and places, tab height and the leg the tabs are on, the foot slot
-of `HBLFSR5`, and the place of the M5 threads. Not printed, scaled from the figure and marked approximate: side walls, middle rib, free
-edge, tab places and lengths, and the upright's thickness except on `HBLFSNF5`. The tab width is chosen as 6. Casting draft and
+of `HBLFSR5`, and the place of the M5 threads, which run from the side face to the pocket. Not printed, scaled from the figure and
+marked approximate: side walls, middle rib, free edge, tab places and lengths, and the upright's thickness except on `HBLFSNF5`. The tab width is chosen as 6. Casting draft and
 small rounds are left out. On `HBLFSR5` the upright slot is scaled to end at 23.0: the page prints 22.3 for the foot slot only, although its
 figure draws both ends at the same distance.

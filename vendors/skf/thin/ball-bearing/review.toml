@@ -1,0 +1,55 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-25"
+commit = "ddd15334f0b4c168f44ae9cd434a5efa6261b5d4"
+sources_hash = "sha256:01df5185b1748802033860263705f89492e566909ee9a61ffb6410a6b13e9dfd"
+method = "Read the cited PDF (sha256 equal to sources.toml): the product table page by page from its text layer with a parser of its own that joins the left and the right page by line order (equal line counts on every spread), the drawings and the odd lines from rendered images. Sizes were noted across the whole table before the generator was opened. Then every row of data/ was compared by script, cell by cell, with that reading, every designation looked up in the table, and the recipe, the code reader and src/check.py read against the drawings. Nothing was built, no hole list was made and no test was run: the hole counts are the page's. After the correction of row 5, its reason was read again against p.304, and every 618 and 619 designation with a slash on pp.260-306 was looked up in data/ once more."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 241 rows: designation, d, D, B and the page equal the left pages 260 to 306, no value differs. Every 618 and 619 designation of the table is either made or in not_made.csv. 131 sizes: 70 and 61."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "All 241 rows: d1, d2, D1, D2, r1,2, their dashes and the page equal the right pages 261 to 307; no value differs. The seven sizes with two corners are the ones named (61804, 61805, 61806, 61828, 61830, 61856, 61915). Sample from the page, d/D/B/d1/d2/D1/D2/r: 618/4 (p.260) 4/9/2.5/5.2/-/7.5/-/0.1; 61900-2RS1 (p.264) 10/22/6/-/13.2/-/19.4/0.3; 61903-2Z (p.268) 17/30/7/20.4/-/-/27.7/0.3; 61807-2RZ (p.274) 35/47/7/38.2/-/-/44.4/0.3; 61811-2RS1 (p.280) 55/72/9/60.3/-/-/68.6/0.3; 61914-2RS1 (p.284) 70/100/16/79.8/-/-/92.9/1; 61819 (p.290) 95/120/13/103/-/-/115/1; 61826-2RZ (p.294) 130/165/18/140/-/-/158/1.1; 61840 (p.298) 200/250/24/216/-/234/-/1.5; 61964 MA (p.302) 320/440/56/357/-/403/-/3; 618/560 MA (p.304) 560/680/56/598/-/644/-/3; 618/1500 TN (p.306) 1500/1820/140/1606/-/1712/-/7.5."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Extension lines on p.260: B at both side faces; D and D1 left; d and d1 right; D2 at the opening of the recess in the outer ring's side; d2 on the recessed shoulder of a capped bearing; r1 and r2 at one bore corner and one outside corner. Both sides alike, no side to turn. One remark: pp.304 and 306 add a drawing and a table of the locating slot (row 5), so the drawing is not the same on every spread."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "p.37, Minimum chamfer dimensions: the tables list the smallest radial (r1, r3) and axial (r2, r4) sizes, so r is a minimum in both directions. The recipe's 45 degree corner of exactly r and the note that the real corner is rounded and may be larger say so."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "All three reasons are true. 61808-2RS1: p.268 prints it last under d 15 with D 52, B 7, and p.269 d2 42.1, D2 49.3 and da 42; the other 61808 lines (p.276) stand under d 40 with the same D, B and D2, so the line contradicts its place. 61922 MA: p.293 prints D2 81.5 under d 110 with d1 122, which is impossible; 61922 open has D1 138 there. 619/630 N1MA: p.304 draws the locating slot and prints its size in the table beside the drawing (h 25, b 20.5, r0 3, cut at 45 degrees); the reason now says that the catalog draws the slot and this generator does not model it. That small table spells the bearing 619/630 N1MAS, the product table 619/630 N1MA."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "The page prints no size of the balls and the cage. The plain ring is named as appearance in not_guaranteed and is a GAP row, never a passed one."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The page prints no size of the shields and seals. Named as appearance in not_guaranteed; a GAP row, never a passed one."
+
+[[holes]]
+codes = '(?!6181[567](?:-|$))(?:618|619).+'
+holes = 3
+source = "S1"
+page = "260"
+note = "bore of the inner ring, bore of the outer ring (the other rings stand in it) and the bore of the cage ring between them; the ball pockets of the cage cannot be counted, their number is not printed"
+
+[[holes]]
+codes = '6181[567](?:-.+)?'
+uncounted = "the page shows 3 bores: inner ring, outer ring and cage; SolidCraft 0.57 lists all three, but the hole list of 0.71 leaves out the bore of the outer ring; the rows that measure it: 'Outer ring: D2 bore of the ring, at x = 0'; 'Outer ring: D2 bore of the ring, at x = B'"
+source = "S1"
+page = "260"

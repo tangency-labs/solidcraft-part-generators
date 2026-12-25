@@ -242,6 +242,20 @@ class Check(unittest.TestCase):
             faces.append({'cylinder': {'radius': 2.1, 'origin': [0, 12, 12], 'axis': [1, 0, 0]}, 'centroid': [0, 12, 12]})
         self.assertIn('cover holes in the outer side walls only', failed('HBLFSDW5-C', middle))
 
+    def test_a_cover_thread_ends_at_the_pocket(self):
+        """One blind thread fails on its own side only; a thread through both walls is in neither of them."""
+        def short(measurement, faces, threads):
+            next(t for t in threads if t['axis_point'][0] > 0)['end'] = 1.0
+        def through(measurement, faces, threads):
+            for t in threads:
+                t['end'] = 2 * abs(t['axis_point'][0])
+        for code in ('HBLFSN5-C', 'HBLFSDW5-C', 'HBLFSR5-C'):
+            self.assertEqual(failed(code, short), ['cover thread, +X side, your left: ends at the inner face of its side wall'], code)
+            names = failed(code, through)
+            for side, _ in checker.SIDES:
+                self.assertIn(f'cover thread, {side}', names, code)
+                self.assertIn(f'cover thread, {side}: ends at the inner face of its side wall', names, code)
+
     def test_slot_of_the_nut_fixing_bracket(self):
         def moved(measurement, faces, threads):
             for f in faces:

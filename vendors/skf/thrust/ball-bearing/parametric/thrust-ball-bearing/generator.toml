@@ -1,0 +1,560 @@
+format = "solidcraft-generator/2"
+id = "thrust-ball-bearing"
+name = "SKF single direction thrust ball bearings 511 and 512"
+license = "CC0-1.0"
+model = "thrust-ball-bearing.sc"
+
+[parameters]
+series = { type = "choice", values = ["511", "512"] }
+bore = { type = "text", min = 1, max = 12 }
+tail = { type = "text", min = 1, max = 12 }
+extra = { type = "text", min = 1, max = 12 }
+
+[[template]]
+pattern = '{series}[\/:slash]{bore}[-{tail}][-{extra}]'
+
+[rows."51100"]
+source = "S1"
+page = "SKF catalog p.472"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51200"]
+source = "S1"
+page = "SKF catalog p.472"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51101"]
+source = "S1"
+page = "SKF catalog p.472"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51201"]
+source = "S1"
+page = "SKF catalog p.472"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51102"]
+source = "S1"
+page = "SKF catalog p.472"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51202"]
+source = "S1"
+page = "SKF catalog p.472"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51103"]
+source = "S1"
+page = "SKF catalog p.472"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51203"]
+source = "S1"
+page = "SKF catalog p.472"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51104"]
+source = "S1"
+page = "SKF catalog p.472"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51204"]
+source = "S1"
+page = "SKF catalog p.472"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51105"]
+source = "S1"
+page = "SKF catalog p.472"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51205"]
+source = "S1"
+page = "SKF catalog p.472"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51106"]
+source = "S1"
+page = "SKF catalog p.472"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51206"]
+source = "S1"
+page = "SKF catalog p.472"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51107"]
+source = "S1"
+page = "SKF catalog p.472"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51207"]
+source = "S1"
+page = "SKF catalog p.472"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51108"]
+source = "S1"
+page = "SKF catalog p.474"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51208"]
+source = "S1"
+page = "SKF catalog p.474"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51109"]
+source = "S1"
+page = "SKF catalog p.474"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51209"]
+source = "S1"
+page = "SKF catalog p.474"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51110"]
+source = "S1"
+page = "SKF catalog p.474"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51210"]
+source = "S1"
+page = "SKF catalog p.474"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51111"]
+source = "S1"
+page = "SKF catalog p.474"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51211"]
+source = "S1"
+page = "SKF catalog p.474"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51112"]
+source = "S1"
+page = "SKF catalog p.474"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51212"]
+source = "S1"
+page = "SKF catalog p.474"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51113"]
+source = "S1"
+page = "SKF catalog p.474"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51213"]
+source = "S1"
+page = "SKF catalog p.474"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51114"]
+source = "S1"
+page = "SKF catalog p.474"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51214"]
+source = "S1"
+page = "SKF catalog p.474"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51115"]
+source = "S1"
+page = "SKF catalog p.474"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51215"]
+source = "S1"
+page = "SKF catalog p.474"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51116"]
+source = "S1"
+page = "SKF catalog p.476"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51216"]
+source = "S1"
+page = "SKF catalog p.476"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51117"]
+source = "S1"
+page = "SKF catalog p.476"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51217"]
+source = "S1"
+page = "SKF catalog p.476"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51118"]
+source = "S1"
+page = "SKF catalog p.476"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51218"]
+source = "S1"
+page = "SKF catalog p.476"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51120"]
+source = "S1"
+page = "SKF catalog p.476"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51220"]
+source = "S1"
+page = "SKF catalog p.476"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51122"]
+source = "S1"
+page = "SKF catalog p.476"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51222"]
+source = "S1"
+page = "SKF catalog p.476"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51124"]
+source = "S1"
+page = "SKF catalog p.476"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51224"]
+source = "S1"
+page = "SKF catalog p.476"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51126"]
+source = "S1"
+page = "SKF catalog p.476"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51226"]
+source = "S1"
+page = "SKF catalog p.476"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51128"]
+source = "S1"
+page = "SKF catalog p.476"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51228"]
+source = "S1"
+page = "SKF catalog p.476"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51130-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51230-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51132-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51232-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51134-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51234-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51136-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51236-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51138-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51238-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51140-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51240-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51144-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51244-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51148-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51248-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51152-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51252-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51156-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51256-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51160-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51260-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51164-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51264-F"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51264-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51168-M"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51268-F"]
+source = "S1"
+page = "SKF catalog p.478"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51172-F"]
+source = "S1"
+page = "SKF catalog p.480"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51272-F"]
+source = "S1"
+page = "SKF catalog p.480"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51176-F"]
+source = "S1"
+page = "SKF catalog p.480"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51276-F"]
+source = "S1"
+page = "SKF catalog p.480"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51180-F"]
+source = "S1"
+page = "SKF catalog p.480"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51184-F"]
+source = "S1"
+page = "SKF catalog p.480"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51188-F"]
+source = "S1"
+page = "SKF catalog p.480"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51192-F"]
+source = "S1"
+page = "SKF catalog p.480"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."51196-F"]
+source = "S1"
+page = "SKF catalog p.480"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."511-500-F"]
+source = "S1"
+page = "SKF catalog p.480"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."511-530-F"]
+source = "S1"
+page = "SKF catalog p.480"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."511-560-F"]
+source = "S1"
+page = "SKF catalog p.480"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."511-600-F"]
+source = "S1"
+page = "SKF catalog p.480"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."511-630-F"]
+source = "S1"
+page = "SKF catalog p.480"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."511-670-F"]
+source = "S1"
+page = "SKF catalog p.480"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"
+
+[rows."511-670-M"]
+source = "S1"
+page = "SKF catalog p.480"
+status = "needs_review"
+note = "Printed d, D, H, d1, D1 and r; washer thickness scaled from the drawing, balls and cage are appearance"

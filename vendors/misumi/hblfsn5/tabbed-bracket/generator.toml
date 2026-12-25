@@ -1,6 +1,6 @@
 id = "misumi.hblfsn5.tabbed-bracket"
 name = "MISUMI tabbed brackets for 5 series extrusions (HBLFSNF5, HBLFSN5, HBLFSR5, HBLFSSW5, HBLFSD5, HBLFSDW5)"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "HBLFSN5"

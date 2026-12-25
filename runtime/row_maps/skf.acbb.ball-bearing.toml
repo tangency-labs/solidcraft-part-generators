@@ -1,0 +1,16 @@
+[[rows]]
+designs = ["acbb-ball-bearing"]
+data = "bearings.csv"
+key = '{replace(key, "/", "-")}'
+codes = ["{key}"]
+[rows.values]
+bore_d = "d"
+outer_d = "D"
+width_b = "B"
+inner_front_d = "d2"
+inner_back_d = "d1"
+outer_front_d = "D1 if D1 else D2"
+outer_back_d = "D5 if D5 else D1"
+corner_r12 = "r12"
+corner_r34 = "r34"
+gap_ratio = 'cell("appearance.csv", "value", "name", "gap_capped" if capped == "yes" else "gap_open")'

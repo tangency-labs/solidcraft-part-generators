@@ -29,6 +29,7 @@ fn resolve(fields) {
     if fields.tail != () { missing_hyphen(typ, size, fields.tail.to_upper()); }
     let alts = [];
     let cover = "0";                         // option C: M5 taps for a cover in both side walls
+    let left_out = "";                       // what a set code orders and the part does not have
     if fields.alts != () { alts = fields.alts.to_upper().split("-"); }
     if alts.len() > 0 && alts[0] == "C" { alts.remove(0); cover = "1"; }
     if alts.len() > 0 {
@@ -41,13 +42,17 @@ fn resolve(fields) {
         if typ == "HBLFSB6" && finishes == "plain" {
             refuse("invalid", "not sold on MISUMI US (2019 US catalog)");
         }
+        left_out = " The screws and nuts of the set are not modeled: ";
+        left_out += table("accessories", key, "screw_qty").to_string() + " x " + table("accessories", key, "screw").to_string();
+        left_out += " and " + table("accessories", key, "nut_qty").to_string() + " x " + table("accessories", key, "nut").to_string() + ".";
     }
     let alt_s = "";
     if fields.alts != () { alt_s = fields.alts.to_upper(); }
     let pn = typ;
     if alt_s != "" { pn += "-" + alt_s; }
     let surface = table("types", typ, "surface");
-    let desc = "MISUMI 2019 US tabbed bracket. Drawn-only ribs, rounds and tabs; accessories not modeled.";
+    let desc = "MISUMI 2019 US tabbed bracket. Drawn-only ribs, rounds and tabs; the reliefs in the back faces are left out.";
+    desc += left_out;
     if cover == "1" { desc += " Option C: an M5 cover tap through each side wall, as drawn; its depth, pitch and bore are not printed (coarse thread, bore approximate)."; }
     desc += " Not made, endorsed or checked by MISUMI.";
     let alt_p = alt_s;

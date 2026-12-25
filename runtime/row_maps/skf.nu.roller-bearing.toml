@@ -1,0 +1,14 @@
+[[rows]]
+designs = ["nu-roller-bearing"]
+data = "bearings.csv"
+key = '{replace(key, "/", "-")}'
+codes = ["{key}"]
+[rows.values]
+bore_d = "d"
+outer_d = "D"
+width_b = "B"
+raceway_d = "F"
+flange_bore_d = "D1"
+corner_r12 = "r12"
+corner_r34 = "r34"
+gap_ratio = 'cell("appearance.csv", "value", "name", "gap_rollers")'
