@@ -95,6 +95,7 @@ example `MBXS30-1.6`. Source: MISUMI FA catalog 2019 US, pp.1330-1331.
 
 Refused: a size or bore that is not listed (with the printed list or range), DC on the larger radii, any other suffix, a bore on an idler, and the types
 MBWA and MBXA, which only the alteration examples print (the answer names the MBWAC or MBXAC code).
+
 ## misumi.tbck.overpressure-clamp
 
 `TBCK-{belt type}{belt nominal width}`, for example `TBCK-XL025`. Source: MISUMI FA catalog 2019 US, p.1448.
@@ -407,6 +408,7 @@ Source: MISUMI FA catalog 2019 US, pp.1714 and 1715.
 
 Refused: any size or length the page does not print (the refusal names the printed list or range, and the length configurable type where it has
 that length), a length on a lock nut, and LNV and LNVM, which only the head of the lock nut size table prints (the refusal names LVN and LVNM).
+
 ## misumi.rols.roller
 
 `{type}{D}-{d}-{L}[-{alteration}]`, for example `ROKS20-8-30` or `ROUS20-8-30-UDC`. Source: MISUMI FA catalog 2019 US, pp.1142 and 1143.
@@ -2110,6 +2112,7 @@ that lacks a hyphen or has its alterations in another order is answered with the
 | VKC | bore tolerance H7: D 6-40, V 3 or more, L to 40 and to V x 4 (V under 5) or V x 3, D-V at least 3 to 6 by D | p.2325 |
 
 The other page's spelling of a code and a missing hyphen are refused with the code they stand for.
+
 ## misumi.lcsr.flange-spacer
 
 `{type}{nominal}-{T}`, for example `LCSR12-5`. Source: MISUMI FA catalog 2019 US, p.384.
@@ -2201,6 +2204,7 @@ Refused: any other d; the refusal names the printed list.
 | D | 20 and 30 (series 20 and 26); 30, 36 and 38.1 (series 30); 30, 36 and 50 (series 45) | the table of the series |
 
 Refused: any other series or D (the refusal names the printed list), and a code without D.
+
 ## misumi.sgcb.gib-cover
 
 `SGCB{B}-{A}-{T}[-ZC]`, for example `SGCB40-50-5` or `SGCB50-60-9-ZC`. Source: MISUMI FA catalog 2019 US, p.737.
@@ -2343,6 +2347,7 @@ Refused: everything else. A code that lacks one hyphen is answered with the code
 
 Refused: everything else; also 2HA and 2HB with B 81 to 100 and 6H with B 121 to 150, for which the page prints the row distance with a condition that
 contradicts itself. A code that lacks one hyphen is answered with the code it stands for: `GRPZ4H-150-10010-Z6` with `GRPZ4H-150-100-10-Z6`.
+
 ## misumi.fxaa.cantilever-shaft
 
 `<type><No.>-<Y>-F<F>[-N<N>][-YKC][-WSC]`, for example `FXAA10-25-F18` or `PLXNAA12-15-F25-N12`.
