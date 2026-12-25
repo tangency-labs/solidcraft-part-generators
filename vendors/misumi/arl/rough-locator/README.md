@@ -25,6 +25,6 @@ Z is up, the foot points to positive X, the face of the upright on the foot side
 - **Printed and checked:** A from the center of the bend to the top of the foot (R numbers), to its bottom (L numbers) or to the lower end (straight); the
   60 degree end with R25.0 inside and 35.0 along it; the foot, 100 from the upright, with R10.0 inside; W; the slot, its middle 45.0 from the end.
 - **Drawn at the middle of the limits:** T (9.5 or 6.5 mm) and S (10.75 or 9.25 mm).
-- **Read from the drawing:** the 60.0 of the slot lies between the centers of its round ends, so the slot is about 71 mm long overall. The page does not say it in
+- **Read from the drawing:** the 60.0 of the slot lies between the centers of its round ends, so the slot is about 69 mm (19 mm bars) or 71 mm (32 mm bars) long overall. The page does not say it in
   words. Measure a real part if the ends matter.
 - **Not checked:** case hardening, material and general tolerances.

@@ -31,7 +31,7 @@ X runs from the first dowel hole toward the upright leg, Z up from the bottom, Y
   diameter of the through holes; the thread size; the thread depth under the upright leg.
 - **Drawn at the middle of the limits:** the dowel holes, 8.0205 mm (8F7) and 6.016 mm (6F7).
 - **Approximate:** the threads are cosmetic, on an estimated tap drill of 8.5 mm (M10) or 6.8 mm (M8).
-- **Left out:** the drill point and the longer tap drill under the upright leg, the part number marking, edge breaks and hole chamfers; none has a printed
+- **Left out:** the drill point under the upright leg, the part number marking, edge breaks and hole chamfers; none has a printed
   size. The inner corner is sharp.
 - **As printed:** the 25 series block of p.1925 has diameter 9 through holes. The last hole of p.1926 lies 15.00 beyond the 30.000 hole.
 - **Not checked:** general tolerances, surface roughness, material and coating.

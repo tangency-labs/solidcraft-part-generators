@@ -32,7 +32,7 @@ part_type = { choices = ["HPSCN", "HPSCWN", "HPSC", "HPSCW", "HPSCZ", "HPSCWZ"] 
 not_guaranteed = [
   "The shaft bore is printed as P with the limits +0.01 and +0.06 mm and drawn at the middle, P + 0.035.",
   "The threads are cosmetic, on a tap drill of 2.5 mm (M3) or 3.3 mm (M4). The page prints the thread, not its tap drill. The two set screws are accessories and not modeled.",
-  "The page says that the places of the set screws against the slit are not fixed. They are drawn as in the front view: slit up, screws down and to the right, a quarter turn apart. On a real part they may stand at any angle.",
+  "The page says that the places of the set screws against the slit are not fixed. They are drawn as in the front view: slit up, screws down and to the right, a quarter turn apart, an angle the page does not print. On a real part they may stand at any angle.",
   "The alterations SC (slit width), PC (shaft bore) and NC (number of slits) are refused.",
   "Edge breaks, material and surface treatment are stated as printed or left out and never checked. The page prints no weight."
 ]

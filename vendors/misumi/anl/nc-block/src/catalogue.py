@@ -122,7 +122,7 @@ def _block(number):
     if form["under"] == "yes":
         floors.append(series["under_depth"])                         # the floor of that hole looks down to its opening
         holes.append(hole("tapped hole under the upright leg", "Z", (under, 0.0), 0.0, series["under_depth"], row["selection"], blind=True))
-        left_out.append(("drill point and the tap drill beyond the thread under the upright leg", "drawn on the page without a size"))
+        left_out.append(("drill point beyond the thread under the upright leg", "drawn on the page without a size"))
     return Block(
         code=number, part_type="ANL", spec=row["spec"],
         lengths=(("A, bottom to the top of the upright leg", ("-Z", 0.0), ("+Z", tall)), ("B, toe to the outer face of the upright leg", ("-X", -toe), ("+X", far)),
