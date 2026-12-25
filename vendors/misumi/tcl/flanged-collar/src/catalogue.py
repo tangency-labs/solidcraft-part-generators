@@ -216,6 +216,8 @@ def parse(code: str, **opts) -> Collar:
     if not (match := TYPE.match(code.strip())):
         raise NotPrinted(f"`{code.strip().upper()}` is not a {NAME} ordering code")
     typ, rest = match[1].upper(), match[2].upper()
+    if typ[:-1] in TYPES and (not rest or rest[0] in " -_/."):       # FTCLAB--... or FTCLAB alone: SolidCraft then reads the shorter type FTCLA
+        typ, rest = typ[:-1], code.strip().upper()[len(typ) - 1:]
     lead = prefix(typ)
 
     def read_code(whole):
