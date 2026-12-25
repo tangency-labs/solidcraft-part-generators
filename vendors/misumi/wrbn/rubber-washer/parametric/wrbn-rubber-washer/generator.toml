@@ -1,0 +1,28 @@
+format = "solidcraft-generator/2"
+id = "wrbn-rubber-washer"
+name = "MISUMI rubber washers (WRBN, WRBC, WRBP, WUNS, WRBS, WRBA, WRBF, WRBR, WRBW, with adhesive and configurable)"
+license = "CC0-1.0"
+model = "wrbn-rubber-washer.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["WRBN", "WRBC", "WRBP", "WUNS", "WRBS", "WRBA", "WRBF", "WRBR", "WRBW", "WRBNA", "WRBCA", "WRBPA", "WUNSA", "WRBSA", "WRBAA", "WRBFA", "WRBRA", "WRBWA", "FWRBN", "FWRBC", "FWRBP", "FWUNS", "FWRBS", "FWRBA", "FWRBF", "FWRBR", "FWRBW"] }
+code = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}\-{code}'
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."RING"]
+source = "S1"
+page = "2019 US p.2572"
+status = "needs_review"
+note = "Printed D, V and T, nominal"
+
+[rows."DISC"]
+source = "S1"
+page = "2019 US p.2572"
+status = "needs_review"
+note = "V0: no hole"

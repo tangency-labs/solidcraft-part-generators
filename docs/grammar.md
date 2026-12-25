@@ -1601,3 +1601,15 @@ Refused: the adhesive types URWHS and URWMS.
 | LKC | L within 0.05 mm, not together with a tapped end | Part Number Alterations |
 
 Refused: every other size, with the printed ones named.
+
+## misumi.wrbn.rubber-washer
+
+`{type}{D}-{V}-{T}` or `{type}-D{D}-V{V}-T{T}`: `WUNS20-10-5`, `WRBNA20-10-5`, `FWUNS-D19-V3-T5`. Source: MISUMI FA catalog 2019 US, p.2572.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, first form | WRBN, WRBC, WRBP, WUNS, WRBS, WRBA, WRBF, WRBR, WRBW, each also with A for adhesive | p.2572 type table |
+| type, second form | the same nine without adhesive, with F in front | p.2572 type table |
+| D | 6 to 60, the sizes of the table; second form 6 to 100 in 1 mm steps | p.2572 size tables |
+| V | the holes printed for D; second form 0 (no hole) or 2 to 39, 10 to 70 or 20 to 80 by D, at most D - 6 | p.2572 size tables |
+| T | 1, 2, 3 or 5 as printed for D; second form 1 to 10 in 1 mm steps | p.2572 size tables |

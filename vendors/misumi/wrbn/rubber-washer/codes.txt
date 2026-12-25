@@ -1,0 +1,109 @@
+# Selectable types with and without adhesive, every D with every V and every T.
+WRBN6-2-1
+WRBC6-2-2
+WRBP6-2-3
+WUNS8-2-1
+WRBS8-3-2
+WRBA8-4-3
+WRBF10-3-1
+WRBR10-4-2
+WRBW10-5-3
+WRBNA10-6-5
+WRBCA12-4-1
+WRBPA12-5-2
+WUNSA12-6-3
+WRBSA12-8-5
+WRBAA15-4-1
+WRBFA15-5-2
+WRBRA15-6-3
+WRBWA15-8-5
+WRBN15-10-1
+WRBC20-5-3
+WRBP20-6-5
+WUNS20-8-3
+WRBS20-10-5
+WRBA20-12-3
+WRBF25-5-3
+WRBR25-6-5
+WRBW25-8-3
+WRBNA25-10-5
+WRBCA25-12-3
+WRBPA25-16-5
+WUNSA25-20-3
+WRBSA30-5-3
+WRBAA30-6-5
+WRBFA30-8-3
+WRBRA30-10-5
+WRBWA30-12-3
+WRBN30-16-5
+WRBC30-20-3
+WRBP35-8-5
+WUNS35-10-5
+WRBS35-12-5
+WRBA35-16-5
+WRBF35-20-5
+WRBR35-25-5
+WRBW40-8-5
+WRBNA40-10-5
+WRBCA40-12-5
+WRBPA40-16-5
+WUNSA40-20-5
+WRBSA40-25-5
+WRBAA40-30-5
+WRBFA50-8-5
+WRBRA50-10-5
+WRBWA50-12-5
+WRBN50-16-5
+WRBC50-20-5
+WRBP50-25-5
+WUNS50-30-5
+WRBS60-12-5
+WRBA60-16-5
+WRBF60-20-5
+WRBR60-25-5
+WRBW60-30-5
+WRBNA60-40-5
+# Configurable types, each at the smallest and the largest size.
+FWRBN-D6-V0-T1
+FWRBN-D100-V80-T10
+FWRBC-D8-V2-T1
+FWRBC-D100-V0-T10
+FWRBP-D6-V0-T1
+FWRBP-D100-V80-T10
+FWUNS-D8-V2-T1
+FWUNS-D100-V0-T10
+FWRBS-D6-V0-T1
+FWRBS-D100-V80-T10
+FWRBA-D8-V2-T1
+FWRBA-D100-V0-T10
+FWRBF-D6-V0-T1
+FWRBF-D100-V80-T10
+FWRBR-D8-V2-T1
+FWRBR-D100-V0-T10
+FWRBW-D6-V0-T1
+FWRBW-D100-V80-T10
+# The ends of the ranges of V.
+FWRBN-D45-V2-T2
+FWRBN-D45-V39-T6
+FWRBN-D46-V10-T1
+FWRBN-D46-V40-T9
+FWRBN-D80-V10-T5
+FWRBN-D80-V70-T3
+FWRBN-D81-V20-T7
+FWRBN-D81-V75-T4
+# The catalog's own examples.
+WUNS20-10-5
+FWUNS-D19-V3-T5
+# Refused, with the reason both readers give.
+!WRBN18-10-5  # WRBN18-10-5: D 18 mm is not offered for WRBN (2019 US catalog p.2572); offered: 6, 8, 10, 12, 15, 20, 25, 30, 35, 40, 50, 60
+!WRBNA20-16-5  # WRBNA20-16-5: V 16 mm is not offered for WRBNA20 (2019 US catalog p.2572); offered: 5, 6, 8, 10, 12
+!WRBF20-10-10  # WRBF20-10-10: T 10 mm is not offered for WRBF20 (2019 US catalog p.2572); offered: 3, 5
+!FWRBN-D101-V20-T5  # FWRBN-D101-V20-T5: D 101 mm is outside the printed range 6 to 100 mm for FWRBN (2019 US catalog p.2572)
+!FWRBC-D20-V15-T5  # FWRBC-D20-V15-T5: V 15 mm is outside the printed range for D 20 mm (2019 US catalog p.2572): 0 for no hole, or 2 to 14 mm
+!FWRBC-D7-V2-T5  # FWRBC-D7-V2-T5: V 2 mm is outside the printed range for D 7 mm (2019 US catalog p.2572): 0 for no hole only
+!FWRBR-D50-V8-T5  # FWRBR-D50-V8-T5: V 8 mm is outside the printed range for D 50 mm (2019 US catalog p.2572): 0 for no hole, or 10 to 44 mm
+!FWRBW-D20-V10-T11  # FWRBW-D20-V10-T11: T 11 mm is outside the printed range 1 to 10 mm for FWRBW (2019 US catalog p.2572)
+!FWUNS-D19-V3-T4.5  # `FWUNS-D19-V3-T4.5` is not a MISUMI rubber washer ordering code; write FWUNS-D<D>-V<V>-T<T>, such as FWUNS-D35-V18-T8
+!FWUNS19-3-5  # `FWUNS19-3-5` is not a MISUMI rubber washer ordering code; write FWUNS-D<D>-V<V>-T<T>, such as FWUNS-D35-V18-T8
+!WUNS-D19-V3-T5  # `WUNSD19-V3-T5` is not a MISUMI rubber washer ordering code; write WUNS<D>-<V>-<T>, such as WUNS20-10-5
+!WRBS20-10  # `WRBS20-10` is not a MISUMI rubber washer ordering code; write WRBS<D>-<V>-<T>, such as WRBS20-10-5
