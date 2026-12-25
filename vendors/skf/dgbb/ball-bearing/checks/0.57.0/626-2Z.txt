@@ -20,4 +20,5 @@ PASS      Outer ring: D2 bore of the ring, at x = B     spec      16.5  got    1
 PASS      Outer ring: circles the page does not draw    spec         0  got          0           [S1 SKF catalog pp.260 and 261]
 GAP       balls, cage, raceways and seals               spec not printed  got          -           [S1 SKF catalog pp.260 and 261] simplified to one plain ring, which nearly fills the width; appearance, never checked
 GAP       corner shape                                  spec rounded on the page  got          -           [S1 SKF catalog pp.260 and 261] drawn as a 45 degree chamfer of the printed size; never checked
-19/19 passed, 2 declared gaps (GAP rows: shown, not counted)
+PASS      number of holes, counted on the page          spec         3  got          3           [S1 p.260] bore of the inner ring, bore of the outer ring (the other rings stand in it) and the bore of the cage ring between them; the ball pockets of the cage cannot be counted, their number is not printed
+20/20 passed, 2 declared gaps (GAP rows: shown, not counted)

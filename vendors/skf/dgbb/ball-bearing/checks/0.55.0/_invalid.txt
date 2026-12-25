@@ -3,8 +3,9 @@
 6205-Z	6205-Z (SKF catalog p.272) is not made: it is capped on one side, and only bearings open or capped on both sides are offered; made in this size: 6205, 6205-2Z, 6205 ETN9
 62205-2RS1	62205-2RS1 (SKF catalog p.272) is not made: it belongs to another series, and only the series 60, 62 and 63 are offered
 6344	6344 is no designation the SKF catalog prints; size 6344 (p.300) is printed as 6344 M
-60/500N1MAS	60/500 N1MAS (SKF catalog p.304) is not made: its outer ring has a locating slot whose size these pages do not print
+60/500N1MAS	60/500 N1MAS (SKF catalog p.304) is not made: its outer ring has a locating slot, which the catalog draws but this generator does not model
 607/8-2Z	607/8-2Z (SKF catalog p.262) is not made: it belongs to another series, and only the series 60, 62 and 63 are offered; made in this size: 607, 607-2Z
+638/4-2Z	638/4-2Z (SKF catalog p.260) is not made: it belongs to another series, and only the series 60, 62 and 63 are offered
 6205-2Z-C3	6205-2ZC3 is no designation the SKF catalog prints; size 6205 (p.272) is printed as 6205, 6205-2Z, 6205 ETN9, 6205-2RSH, 6205-RSH, 6205-2RSL, 6205-RSL, 6205-Z; made here: 6205, 6205-2Z, 6205 ETN9
 6099	6099: not a size made here of SKF series 60 (catalog pp.260-307); made: 604, 607, 608, 609, 6000, 6001, 6002, 6003, 6004, 6005, 6006, 6007, 6008, 6009, 6010, 6011, 6012, 6013, 6014, 6015, 6016, 6017, 6018, 6019, 6020, 6021, 6022, 6024, 6026, 6028, 6030, 6032, 6034, 6036, 6038, 6040, 6044, 6048, 6052, 6056, 6060, 6064, 6068, 6072, 6076, 6080, 6084, 6088, 6092, 6096, 60/600, 60/710, 60/750
 6205-ZZ	6205-ZZ is no designation the SKF catalog prints; size 6205 (p.272) is printed as 6205, 6205-2Z, 6205 ETN9, 6205-2RSH, 6205-RSH, 6205-2RSL, 6205-RSL, 6205-Z; made here: 6205, 6205-2Z, 6205 ETN9

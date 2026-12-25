@@ -41,40 +41,40 @@ Sources hash: `sha256:8e7dafe3c70e36e0bf14cc365e713e382e58e7258875a9b008820ace0b
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 551 of 551 dimension rows match, over 29 codes.
+   - SolidCraft 0.71.0: 522 of 522 dimension rows match, over 29 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `NA4900` | - | 19/19 | `checks/0.71.0/NA4900.txt` |
-   | `NA4901.2RS` | - | 19/19 | `checks/0.71.0/NA4901.2RS.txt` |
-   | `NA4902` | - | 19/19 | `checks/0.71.0/NA4902.txt` |
-   | `NA4903.2RS` | - | 19/19 | `checks/0.71.0/NA4903.2RS.txt` |
-   | `NA4904` | - | 19/19 | `checks/0.71.0/NA4904.txt` |
-   | `NA49/22` | - | 19/19 | `checks/0.71.0/NA49_22.txt` |
-   | `NA4905` | - | 19/19 | `checks/0.71.0/NA4905.txt` |
-   | `NA49/28` | - | 19/19 | `checks/0.71.0/NA49_28.txt` |
-   | `NA4906` | - | 19/19 | `checks/0.71.0/NA4906.txt` |
-   | `NA49/32` | - | 19/19 | `checks/0.71.0/NA49_32.txt` |
-   | `NA4907` | - | 19/19 | `checks/0.71.0/NA4907.txt` |
-   | `NA4908.2RS` | - | 19/19 | `checks/0.71.0/NA4908.2RS.txt` |
-   | `NA4909` | - | 19/19 | `checks/0.71.0/NA4909.txt` |
-   | `NA4910.2RS` | - | 19/19 | `checks/0.71.0/NA4910.2RS.txt` |
-   | `NA4911` | - | 19/19 | `checks/0.71.0/NA4911.txt` |
-   | `NA4912` | - | 19/19 | `checks/0.71.0/NA4912.txt` |
-   | `NA4913` | - | 19/19 | `checks/0.71.0/NA4913.txt` |
-   | `NA4914` | - | 19/19 | `checks/0.71.0/NA4914.txt` |
-   | `NA4915` | - | 19/19 | `checks/0.71.0/NA4915.txt` |
-   | `NA4916` | - | 19/19 | `checks/0.71.0/NA4916.txt` |
-   | `NA4917` | - | 19/19 | `checks/0.71.0/NA4917.txt` |
-   | `NA4918` | - | 19/19 | `checks/0.71.0/NA4918.txt` |
-   | `NA4919` | - | 19/19 | `checks/0.71.0/NA4919.txt` |
-   | `NA4920` | - | 19/19 | `checks/0.71.0/NA4920.txt` |
-   | `NA4922` | - | 19/19 | `checks/0.71.0/NA4922.txt` |
-   | `NA4924` | - | 19/19 | `checks/0.71.0/NA4924.txt` |
-   | `NA4926` | - | 19/19 | `checks/0.71.0/NA4926.txt` |
-   | `NA4928` | - | 19/19 | `checks/0.71.0/NA4928.txt` |
-   | `NA4905.2RS` | - | 19/19 | `checks/0.71.0/NA4905.2RS.txt` |
+   | `NA4900` | - | 18/18 | `checks/0.71.0/NA4900.txt` |
+   | `NA4901.2RS` | - | 18/18 | `checks/0.71.0/NA4901.2RS.txt` |
+   | `NA4902` | - | 18/18 | `checks/0.71.0/NA4902.txt` |
+   | `NA4903.2RS` | - | 18/18 | `checks/0.71.0/NA4903.2RS.txt` |
+   | `NA4904` | - | 18/18 | `checks/0.71.0/NA4904.txt` |
+   | `NA49/22` | - | 18/18 | `checks/0.71.0/NA49_22.txt` |
+   | `NA4905` | - | 18/18 | `checks/0.71.0/NA4905.txt` |
+   | `NA49/28` | - | 18/18 | `checks/0.71.0/NA49_28.txt` |
+   | `NA4906` | - | 18/18 | `checks/0.71.0/NA4906.txt` |
+   | `NA49/32` | - | 18/18 | `checks/0.71.0/NA49_32.txt` |
+   | `NA4907` | - | 18/18 | `checks/0.71.0/NA4907.txt` |
+   | `NA4908.2RS` | - | 18/18 | `checks/0.71.0/NA4908.2RS.txt` |
+   | `NA4909` | - | 18/18 | `checks/0.71.0/NA4909.txt` |
+   | `NA4910.2RS` | - | 18/18 | `checks/0.71.0/NA4910.2RS.txt` |
+   | `NA4911` | - | 18/18 | `checks/0.71.0/NA4911.txt` |
+   | `NA4912` | - | 18/18 | `checks/0.71.0/NA4912.txt` |
+   | `NA4913` | - | 18/18 | `checks/0.71.0/NA4913.txt` |
+   | `NA4914` | - | 18/18 | `checks/0.71.0/NA4914.txt` |
+   | `NA4915` | - | 18/18 | `checks/0.71.0/NA4915.txt` |
+   | `NA4916` | - | 18/18 | `checks/0.71.0/NA4916.txt` |
+   | `NA4917` | - | 18/18 | `checks/0.71.0/NA4917.txt` |
+   | `NA4918` | - | 18/18 | `checks/0.71.0/NA4918.txt` |
+   | `NA4919` | - | 18/18 | `checks/0.71.0/NA4919.txt` |
+   | `NA4920` | - | 18/18 | `checks/0.71.0/NA4920.txt` |
+   | `NA4922` | - | 18/18 | `checks/0.71.0/NA4922.txt` |
+   | `NA4924` | - | 18/18 | `checks/0.71.0/NA4924.txt` |
+   | `NA4926` | - | 18/18 | `checks/0.71.0/NA4926.txt` |
+   | `NA4928` | - | 18/18 | `checks/0.71.0/NA4928.txt` |
+   | `NA4905.2RS` | - | 18/18 | `checks/0.71.0/NA4905.2RS.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 6.
 

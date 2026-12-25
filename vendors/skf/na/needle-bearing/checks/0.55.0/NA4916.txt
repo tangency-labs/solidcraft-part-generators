@@ -1,25 +1,26 @@
 == NA4916
-PASS      closed bodies                                                      spec Inner ring, Outer ring with needle set  got Inner ring, Outer ring with needle set           [S1 SKF catalog pp.642 and 643]
-PASS      first face at x = 0                                                spec         0  got    -0.0000  +-0.005  [S1 SKF catalog pp.642 and 643]
-PASS      B width of the inner ring, face to face                            spec        30  got    30.0000  +-0.005  [S1 SKF catalog pp.642 and 643]
-PASS      D outside diameter, along Y                                        spec       110  got   110.0000  +-0.005  [S1 SKF catalog pp.642 and 643]
-PASS      D outside diameter, along Z                                        spec       110  got   110.0000  +-0.005  [S1 SKF catalog pp.642 and 643]
-PASS      Inner ring: d bore, at x = 0                                       spec        80  got    80.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 1
-PASS      Inner ring: r1,2 corner of the bore, at x = 0                      spec        82  got    82.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 0
-PASS      Inner ring: F raceway of the inner ring, at x = 0                  spec        90  got    90.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 0
-PASS      Inner ring: d bore, at x = B                                       spec        80  got    80.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 29
-PASS      Inner ring: r1,2 corner of the bore, at x = B                      spec        82  got    82.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 30
-PASS      Inner ring: F raceway of the inner ring, at x = B                  spec        90  got    90.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 30
-PASS      Inner ring: circles the page does not draw                         spec         0  got          0           [S1 SKF catalog pp.642 and 643]
-PASS      Outer ring with needle set: D outside, at x = 0                    spec       110  got   110.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 1
-PASS      Outer ring with needle set: r1,2 outside corner, at x = 0          spec       108  got   108.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 0
-PASS      Outer ring with needle set: F raceway of the needle set, at x = 0  spec        90  got    90.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 0
-PASS      Outer ring with needle set: D outside, at x = B                    spec       110  got   110.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 29
-PASS      Outer ring with needle set: r1,2 outside corner, at x = B          spec       108  got   108.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 30
-PASS      Outer ring with needle set: F raceway of the needle set, at x = B  spec        90  got    90.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 30
-PASS      Outer ring with needle set: circles the page does not draw         spec         0  got          0           [S1 SKF catalog pp.642 and 643]
-GAP       needles, cage, seals and the inside of the outer ring              spec not printed  got          -           [S1 SKF catalog pp.642 and 643] one solid ring down to F, appearance; never checked
-GAP       lubrication groove and holes                                       spec drawn without a size  got          -           [S1 SKF catalog pp.642 and 643] not modeled; never checked
-GAP       corner shape                                                       spec rounded on the page  got          -           [S1 SKF catalog pp.642 and 643] drawn as a 45 degree chamfer of the printed size; never checked
-GAP       s, axial displacement                                              spec       1.5  got          -           [S1 SKF catalog pp.642 and 643] how far one ring may shift; the rings are drawn centered; never checked
-19/19 passed, 4 declared gaps (GAP rows: shown, not counted)
+PASS      closed bodies                                               spec Inner ring, Outer ring with needle set  got Inner ring, Outer ring with needle set           [S1 SKF catalog pp.642 and 643]
+PASS      first face at x = 0                                         spec         0  got    -0.0000  +-0.005  [S1 SKF catalog pp.642 and 643]
+PASS      B width of the inner ring, face to face                     spec        30  got    30.0000  +-0.005  [S1 SKF catalog pp.642 and 643]
+PASS      D outside diameter, along Y                                 spec       110  got   110.0000  +-0.005  [S1 SKF catalog pp.642 and 643]
+PASS      D outside diameter, along Z                                 spec       110  got   110.0000  +-0.005  [S1 SKF catalog pp.642 and 643]
+PASS      Inner ring: d bore, at x = 0                                spec        80  got    80.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 1
+PASS      Inner ring: r1,2 corner of the bore, at x = 0               spec        82  got    82.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 0
+PASS      Inner ring: F raceway of the inner ring, at x = 0           spec        90  got    90.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 0
+PASS      Inner ring: d bore, at x = B                                spec        80  got    80.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 29
+PASS      Inner ring: r1,2 corner of the bore, at x = B               spec        82  got    82.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 30
+PASS      Inner ring: F raceway of the inner ring, at x = B           spec        90  got    90.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 30
+PASS      Inner ring: circles the page does not draw                  spec         0  got          0           [S1 SKF catalog pp.642 and 643]
+PASS      Outer ring with needle set: D outside, at x = 0             spec       110  got   110.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 1
+PASS      Outer ring with needle set: r1,2 outside corner, at x = 0   spec       108  got   108.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 0
+GAP       Outer ring with needle set: inside of the ring, at x = 0    spec        90  got    90.0000           [S1 SKF catalog pp.642 and 643] DECLARED GAP: the page draws a flange, the cage or a seal here and prints no size
+PASS      Outer ring with needle set: D outside, at x = B             spec       110  got   110.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 29
+PASS      Outer ring with needle set: r1,2 outside corner, at x = B   spec       108  got   108.0000  +-0.005  [S1 SKF catalog pp.642 and 643] circle at x = 30
+GAP       Outer ring with needle set: inside of the ring, at x = B    spec        90  got    90.0000           [S1 SKF catalog pp.642 and 643] DECLARED GAP: the page draws a flange, the cage or a seal here and prints no size
+PASS      Outer ring with needle set: circles the page does not draw  spec         0  got          0           [S1 SKF catalog pp.642 and 643]
+GAP       needles, cage, seals and the inside of the outer ring       spec not printed  got          -           [S1 SKF catalog pp.642 and 643] one solid ring down to F, appearance; never checked
+GAP       lubrication groove and holes                                spec drawn without a size  got          -           [S1 SKF catalog pp.642 and 643] not modeled; never checked
+GAP       corner shape                                                spec rounded on the page  got          -           [S1 SKF catalog pp.642 and 643] drawn as a 45 degree chamfer of the printed size; never checked
+GAP       s, axial displacement                                       spec       1.5  got          -           [S1 SKF catalog pp.642 and 643] how far one ring may shift; the rings are drawn centered; never checked
+GAP       number of holes, counted on the page                        spec         2  got          -           [S1 p.636] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+17/17 passed, 7 declared gaps (GAP rows: shown, not counted)
