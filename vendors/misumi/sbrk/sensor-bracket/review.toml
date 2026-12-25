@@ -2,9 +2,9 @@ reviewer_kind = "ai"
 reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-24"
-commit = "42d2e065ada9df6a5941a41e8172bc0ae7a7fb66"
-sources_hash = "sha256:ad5a0b5564efb12a3fb116596a963d46dfe3e442a5470e7a96c9ffe80a022911"
-method = "Pages 2166 and 2167 rendered large and every printed letter written down with the feature its extension lines end at, and the holes counted, before the generator was opened. Every size in data/ compared by script or by eye with that reading, the disc rows of the recipes by script, the other recipe rows by eye. Second pass, after the scaled diameters of row 8 were corrected: the lines of the three slit disc figures measured again in the PDF drawing, one by one, and set against every size printed in the same direction; rows 4 and 10 brought up to date because their files changed. Not checked: nothing was built or run by this reader, so no solid, no hole list, no code reader and no spec check was seen working; the tap drills are the usual ones and are not printed."
+commit = "7556101c2389841eaf36db2244490ed3d9fbbf7f"
+sources_hash = "sha256:5e6a19e6f0f49be32de719e8ef1431448c43205102717992255c8a30d9b2d5fc"
+method = "Pages 2166 and 2167 rendered large and every printed letter written down with the feature its extension lines end at, and the holes counted, before the generator was opened. Every size in data/ compared by script or by eye with that reading, the disc rows of the recipes by script, the other recipe rows by eye. Later pass, after the slit discs were taken out of the generator with rows 7 and 8: the remaining data compared with what it was before and with the page (no size changed), rows 9 to 12 read again, and the hole counts matched against codes.txt by script (each of the 44 valid codes fits exactly one). Not checked: nothing was built or run by this reader, so no solid, no hole list, no code reader and no spec check was seen working; the tap drills are the usual ones and are not printed."
 
 [[row]]
 id = 1
@@ -39,12 +39,12 @@ note = "2167: all 16 offered pairs of D with d or M agree. 14 is the overall wid
 [[row]]
 id = 9
 verdict = "agree"
-note = "2167: +0.1 to +0.2 on d of DSS and DSG; drawn at d + 0.15, which not_guaranteed says."
+note = "2167: +0.1 to +0.2 on d of DSS; drawn at d + 0.15, which not_guaranteed says."
 
 [[row]]
 id = 10
 verdict = "agree"
-note = "2409, now cited from the newer file 2019_US_2408_001.pdf: pitches 0.8, 1, 1.25, 1.5 and 1.75 agree."
+note = "2409, now cited from the newer file 2019_US_2408_001.pdf: M8 x 1.25, M10 x 1.5 and M12 x 1.75 agree."
 
 [[row]]
 id = 11
