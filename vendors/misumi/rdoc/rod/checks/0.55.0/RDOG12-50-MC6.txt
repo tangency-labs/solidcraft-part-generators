@@ -1,0 +1,31 @@
+== RDOG12-50-MC6
+PASS      one closed body                                 spec         1  got          1           [S1 2019 US p.2491]
+PASS      from X                                          spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2491]
+PASS      to X                                            spec        50  got    50.0000  +-0.005  [S1 2019 US p.2491]
+PASS      from Y                                          spec        -6  got    -6.0000  +-0.005  [S1 2019 US p.2491]
+PASS      to Y                                            spec         6  got     6.0000  +-0.005  [S1 2019 US p.2491]
+PASS      from Z                                          spec        -6  got    -6.0000  +-0.005  [S1 2019 US p.2491]
+PASS      to Z                                            spec         6  got     6.0000  +-0.005  [S1 2019 US p.2491]
+PASS      tapped bores where the code puts them           spec       yes  got        yes           [S1 2019 US p.2491]
+PASS      circular edges of the outline                   spec         4  got          4           [S1 2019 US p.2491]
+PASS      left end, inner circle of the chamfer: x        spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2491]
+PASS      left end, inner circle of the chamfer: radius   spec       5.5  got     5.5000  +-0.005  [S1 2019 US p.2491]
+PASS      left end, outer circle of the chamfer: x        spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.2491]
+PASS      left end, outer circle of the chamfer: radius   spec         6  got     6.0000  +-0.005  [S1 2019 US p.2491]
+PASS      right end, outer circle of the chamfer: x       spec      49.5  got    49.5000  +-0.005  [S1 2019 US p.2491]
+PASS      right end, outer circle of the chamfer: radius  spec         6  got     6.0000  +-0.005  [S1 2019 US p.2491]
+PASS      right end, inner circle of the chamfer: x       spec        50  got    50.0000  +-0.005  [S1 2019 US p.2491]
+PASS      right end, inner circle of the chamfer: radius  spec       5.5  got     5.5000  +-0.005  [S1 2019 US p.2491]
+PASS      L end face to end face                          spec        50  got    50.0000  +-0.005  [S1 2019 US p.2491]
+PASS      D outside diameter                              spec        12  got    12.0000  +-0.005  [S1 2019 US p.2491] nominal; the printed limits are on the page
+PASS      C on the left end                               spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.2491]
+PASS      C on the right end                              spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.2491]
+PASS      threads                                         spec         1  got          1           [S1 2019 US p.2491]
+PASS      tapped hole in the left end: size               spec        M6  got         M6           [S1 2019 US p.2491]
+PASS      tapped hole in the left end: from x             spec         0  got     0.0000  +-0.01   [S1 2019 US p.2491]
+PASS      tapped hole in the left end: to x               spec        12  got    12.0000  +-0.01   [S1 2019 US p.2491]
+PASS      volume from the printed letters                 spec      5410  got  5410.0843  +-0.108202 [S1 2019 US p.2491] mm3; a tapped bore with its measured radius
+GAP       tap drill and the end of the pilot hole         spec not checked  got          -           [S1 2019 US p.2491] not printed; a usual drill with a flat end at the printed thread depth
+GAP       material, surface treatment and roughness       spec not checked  got          -           [S1 2019 US p.2491] stated on the page, not geometry
+GAP       number of holes, counted on the page            spec         1  got          -           [S1 p.2490, 2491] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+26/26 passed, 3 declared gaps (GAP rows: shown, not counted)

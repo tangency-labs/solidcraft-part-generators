@@ -1,0 +1,12 @@
+WSGC18-10-5	WSGC18-10-5: D 18 mm is not offered for WSGC (2019 US catalog p.2573); offered: 6, 8, 10, 12, 15, 20, 25, 30, 35, 40, 50, 60
+WSGPA20-16-5	WSGPA20-16-5: V 16 mm is not offered for WSGPA20 (2019 US catalog p.2573); offered: 5, 6, 8, 10, 12
+WSGF15-6-10	WSGF15-6-10: T 10 mm is not offered for WSGF15 (2019 US catalog p.2573); offered: 3, 5
+WSGNF8-D30-V6	WSGNF8-D30-V6: T 8 mm is not offered for WSGNF (2019 US catalog p.2573); offered: 2, 3, 5, 10
+WSGNA2-D30-V6	WSGNA2-D30-V6: T 2 mm is not offered for WSGNA (2019 US catalog p.2573); offered: 3, 5, 8, 10
+WSGNC10-D20-V6	WSGNC10-D20-V6: D 20 mm is outside the printed range 21 to 100 mm for WSGNC10 (2019 US catalog p.2573)
+WSGNFA10-D40-V6	WSGNFA10-D40-V6: D 40 mm is outside the printed range 41 to 100 mm for WSGNFA10 (2019 US catalog p.2573)
+WSEPA3-D12-V8	WSEPA3-D12-V8: V 8 mm is outside the printed range for D 12 mm (2019 US catalog p.2573): 0 for no hole, or 5 to 7 mm
+WSGNB5-D50-V43	WSGNB5-D50-V43: V 43 mm is outside the printed range for D 50 mm (2019 US catalog p.2573): 0 for no hole, or 5 to 42 mm
+WSGNA-D12-V6-T3	`WSGNAD12-V6-T3` is not a MISUMI sponge washer ordering code; write WSGNA<T>-D<D>-V<V>, such as WSGNA3-D12-V6
+WSGNA3-12-6	`WSGNA3-12-6` is not a MISUMI sponge washer ordering code; write WSGNA<T>-D<D>-V<V>, such as WSGNA3-D12-V6
+WSGC20-10	`WSGC20-10` is not a MISUMI sponge washer ordering code; write WSGC<D>-<V>-<T>, such as WSGC20-10-5
