@@ -1,0 +1,59 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-25"
+commit = "c5e622c5f03bd6892154e74f3e89fdab634ddfeb"
+sources_hash = "sha256:d699bbf4494fce322cdba0ceb89dbb923824ff100af522727ceddddd7ae03e8f"
+method = "Read the drawing on p.55 (rendered large) before opening the recipe, the checker or the README, and wrote down where each letter ends and the angle of every hole; the same drawing stands on pp.56 and 57. Compared all 97 table rows with data/sizes.csv by script from the page text. Took the line ends of the drawing from the PDF again and redid the scaled values. Compared the 97 recipe rows and the reader's tables with data/ by script. Searched the finished screws (pp.88-151), the rolled screws (pp.152-168) and the special types (pp.169-191) for another nut under the same model name. Not done: no part was built or measured, tools/check and tools/row-check were not run, and the hole count was not compared with a built part."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "pp.55-57: 97 rows, every d, lead, circuits, D, L, F, T, E, X, Y, Z, S, W and H agrees with sizes.csv, in the printed order."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.55. Side view: flange at the left, barrel to the right, oil hole toward the reader. L from the left flange face to the barrel end, T the flange, Z from the left flange face, Y the counterbore open in that face, X the bore on the barrel side, S from the barrel side of the flange to the line on the barrel, D g6 on that length, D -0.1/-0.3 behind it. End view, seen on the left flange face: oil hole at the right (0 degrees), bolt holes at 60, 120, 180, 240 and 300 degrees on E. No bolt hole at 0 degrees, where the return tubes stand out over the barrel, W wide and H from the axis. The recipe has the flange at the left, the barrel to +X, the oil hole to +Z and the bolt holes at the same angles from it, so it is not mirrored. It draws D for S and D -0.2 behind it, and the generator says so."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.55 note: M6x1P for T under 12, 1/8PT for T 12 and more. All 97 rows carry the thread of their T; the smallest T is 10."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Measured again: T 20.92, S 20.92, Z 9.59, L 104.59, oil hole axis 10.46 from the left flange face, right end of the tubes' cover plate 69.92 behind the flange; F 101.10, E 80.18, X 9.59, Y 16.56, W 43.77, H 38.24, oil hole depth 17.43 points. The note's numbers are the same lengths in a unit about 0.13 percent smaller, so every ratio agrees. Place and depth of the oil hole agree in all rows. The tube length follows from the note's two-decimal numbers in all rows; with the unrounded coordinates it comes out 0.1 mm longer in 18 rows, because the result falls on a full 0.1 mm there (40.0 against 40.1 in fifteen of them). Scaled, not printed, so the two readings agree within the last digit. README, reader and checker call it scaled."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "The page prints the thread only. M6x1 less the printed pitch, 5 mm; 8.566 mm for 1/8PT is marked approximate and not from the page."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.162 against pp.55-57: 14 model names stand in both tables. 40-5B2 and 63-16B2 have the same nut. The other 12 have another nut: the 12 of data/rolled.csv, every cell as printed. For them the nut alone and the accuracy 0.023, which is printed for ground and for rolled screws, are refused; 0.0035 to 0.018 gives the ground nut. p.181 prints other nuts for the heavy load type of 50-10B3, 63-20B3, 80-16B3, 80-20B3 and 100-16B3; that type is ordered with the note L of p.39 and is refused."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.36 Table 4.10 read as an image: the C0 to C6 cells of data/lengths.csv agree with the values typed from the page, compared by script. The table shades C0 to C3 of diameters 50 and 55 and C0 to C4 from 63 up, 'Please consult with HIWIN in this area'; generator.toml and README say so."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.15 Table 4.2, row for 300 mm: 3.5, 5, 6, 8, 12, 18, 23 (0.001 mm) for C0 to C6. Table 4.3 names C0 to C6 as ground grades, and C6 for rolled screws too."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "p.39 prints start type, R, diameter, lead, turns, nut letters, thread length, total length, lead deviation in 300 mm, note. E2, R1, C1, C2, Q1 (optional functions), D, M, H, L (note) and DIN (note 6) are printed there, and the refusals name them as printed. The figure prints no code for a nut alone; that form ends after the nut letters."
+
+[[holes]]
+codes = '1?R.+-FSV(-.+)?'
+holes = 7
+source = "S1"
+page = "55"
+note = "end view: five counterbored bolt holes at 60, 120, 180, 240 and 300 degrees, the oil hole in the rim at 0 degrees, and the bore of the nut. The screws of the tube cover are not holes."
