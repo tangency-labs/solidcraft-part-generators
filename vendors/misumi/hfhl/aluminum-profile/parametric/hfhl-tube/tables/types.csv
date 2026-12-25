@@ -1,0 +1,2 @@
+key,shape,sizes,screws,material,surface,l_min,l_max,order,example,page
+HFHQ,rectangular tube,1515|1530|2020|2040|2525|2550|3030|3060|4040|4080|5050,N3|N4|N5|N6|N8,6063-T5 aluminum alloy,clear anodize,50,2000,HFHQ<AB>-<T>-<L>[-N<N>-<holes>],HFHQ2040-2-90-N8-YA60-ZA20-QA45,2885

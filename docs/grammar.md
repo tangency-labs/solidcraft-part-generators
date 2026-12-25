@@ -1552,3 +1552,19 @@ Without holes `{type}-{L}`, for example `HNTLF6-1800`. Configurable pitch `{type
 
 Refused: the bars with a fixed length (HNTK6, HNTLG6, HNTK8, HNTLG8), whose flange height is not printed; the HNTL and HNTAL types that end in 8,
 because pp.2803 and 2838 print different sections for the same part number; SHNTALF6, which is not listed.
+
+## misumi.hfhl.aluminum-profile
+
+`{type}{size}-{T}-{L}[-N{N}-{hole}-{hole}...]`, for example `HFHL3030-3-800` or `HFHC2040-2-90-N8-XA50-YA20-ZA20-ZB42`. Source: MISUMI FA catalog 2019
+US, pp.2884 and 2885.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HFHL (angle), HFHC (channel), HFHF (flat bar), HFHQ (rectangular tube) | type columns |
+| size | HFHL 1530, 2020, 2040, 2525, 2550, 3030, 4040, 5050, 6060, 7575, 100100, 150150; HFHC 1515, 1530, 2020, 2040, 2525, 2550; HFHF 10, 15, 20, 25, 30, 40, 50; HFHQ 1515, 1530, 2020, 2040, 2525, 2550, 3030, 3060, 4040, 4080, 5050 | A and B columns |
+| T | the wall thicknesses printed for the size | T columns |
+| L | 50 to 2000, 1 mm steps | L columns |
+| N | 3, 4, 5, 6, 8; only 3, 4, 5 for a side of 15 and for HFHF10 | hole tables and their notes |
+| hole | plane, letter, distance: XA42. Planes HFHL X, Y; HFHC X, Y, Z; HFHF Y; HFHQ X, Y, Z, Q. Letters A to E in order. Distance at least 5 + N/2 from both ends | Machining Plane drawings |
+
+Refused: any other size, T, N or plane; N without a hole and a hole without N; planes or letters in another order; holes that would run into each other.
