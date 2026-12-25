@@ -160,6 +160,7 @@ def build(code, **changed):
             rings.update((x, r) for x in (max(a, left), min(b, right)))
             faces[body].append({'cylinder': {'radius': r, 'origin': [a, 0, 0], 'axis': [1, 0, 0]}})
         big = max(max(q[1], q[3]) for q in pieces)
+        big = min((r for _, _, r in parts), key=lambda r: abs(r - big))     # the drawn radius itself, not a rounded copy
         box = {'min': [left, -big, -big], 'max': [right, big, big]}
         cut = [(c, size) for name, c, size in boxes if name == body]
         assert len(cut) == 2

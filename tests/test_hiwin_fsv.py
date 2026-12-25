@@ -278,8 +278,8 @@ class Shape(unittest.TestCase):
 
     def test_swapped_letters_fail(self):
         """Two numbers of a row exchanged in the recipe: the check names the feature."""
-        code = 'R32-6B2-FSV-800-1000-0.018'
-        n = cat.SIZES['32-6B2']
+        code = 'R32-10B2-FSV-300-400-0.012'
+        n = cat.SIZES['32-10B2']
         first = 'bolt hole 60 degrees from the oil hole'
         for changed, name in (
                 (dict(flange_t=n['fit_l'], fit_l=n['flange_t']), 'T: flange thickness'),
