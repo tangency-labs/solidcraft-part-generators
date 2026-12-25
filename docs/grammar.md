@@ -301,6 +301,7 @@ example `MBXS30-1.6`. Source: MISUMI FA catalog 2019 US, pp.1330-1331.
 
 Refused: a size or bore that is not listed (with the printed list or range), DC on the larger radii, any other suffix, a bore on an idler, and the types
 MBWA and MBXA, which only the alteration examples print (the answer names the MBWAC or MBXAC code).
+
 ## misumi.tbck.overpressure-clamp
 
 `TBCK-{belt type}{belt nominal width}`, for example `TBCK-XL025`. Source: MISUMI FA catalog 2019 US, p.1448.
@@ -613,6 +614,7 @@ Source: MISUMI FA catalog 2019 US, pp.1714 and 1715.
 
 Refused: any size or length the page does not print (the refusal names the printed list or range, and the length configurable type where it has
 that length), a length on a lock nut, and LNV and LNVM, which only the head of the lock nut size table prints (the refusal names LVN and LVNM).
+
 ## misumi.rols.roller
 
 `{type}{D}-{d}-{L}[-{alteration}]`, for example `ROKS20-8-30` or `ROUS20-8-30-UDC`. Source: MISUMI FA catalog 2019 US, pp.1142 and 1143.
@@ -1123,6 +1125,96 @@ Refused as not modeled, with the page: GE .. ES above d 40, ES-2RS, ES-2LS, ESL 
 
 Refused: any size the catalog does not print for that suffix (the refusal names the printed list), including `GE5C`, the heavy-duty
 GEH series and the sealed versions.
+
+## skf.dgbb.ball-bearing
+
+`{series}{bore}[-{suffix}]`, SKF's designation with or without its blanks, for example `6205`, `6205-2Z`, `6006-2RS1`, `62/28`,
+`6203ETN9`. Source: SKF catalog "Rolling bearings" (2018), product table 1.1.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | 60, 62, 63 | series 60 pp.260-307; series 62 pp.260-303; series 63 pp.260-301 |
+| bore | the size number as printed (with a slash where SKF prints one, `62/22-2RS1`), only the sizes of the table | the product table |
+| suffix | 2RS1, 2Z, ETN9, M, MA, MB, only where the table prints it for that size | the product table |
+
+Refused: every designation the table does not print; the refusal lists what is printed in that size. Printed designations that are
+not made are refused with their page and the reason. Clearance, tolerance, grease and heat treatment suffixes (C3, P6, MT33, S1
+...) do not change the drawn shape and are refused: the tables print the designation without them.
+
+## skf.thin.ball-bearing
+
+`{series}{bore}[-{suffix}]`, SKF's designation with or without its blanks, for example `61804`, `61804-2RS1`, `61902-2Z`,
+`618/500MA`. Source: SKF catalog "Rolling bearings" (2018), product table 1.1.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | 618, 619 | series 618 pp.260-307; series 619 pp.260-307 |
+| bore | the size number as printed (with a slash where SKF prints one, `618/4`), only the sizes of the table | the product table |
+| suffix | 2Z, 2RS1, 2RZ, MA, MB, TN, only where the table prints it for that size | the product table |
+
+Refused: every designation the table does not print; the refusal lists what is printed in that size. Printed designations that are
+not made are refused with their page and the reason. Clearance, tolerance, grease and heat treatment suffixes (C3, P6, MT33, S1
+...) do not change the drawn shape and are refused: the tables print the designation without them.
+
+## skf.acbb.ball-bearing
+
+`{series}{bore}[-{suffix}]`, SKF's designation with or without its blanks, for example `7205BEP`, `7205BECBP`, `7205BE-2RZP`,
+`7324BCBM`. Source: SKF catalog "Rolling bearings" (2018), product table 3.1.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | 72, 73 | series 72 pp.406-423; series 73 pp.406-423 |
+| bore | the size number as printed, only the sizes of the table | the product table |
+| suffix | BEP, BECBP, BE2RZP, ACCBM, BECBM, BEY, BECBPH, BECBY, BEGAPH, BEM, DECBM, BM, BCBM, only where the table prints it for that size | the product table |
+
+Refused: every designation the table does not print; the refusal lists what is printed in that size. Clearance, tolerance, grease
+and heat treatment suffixes (C3, P6, MT33, S1 ...) do not change the drawn shape and are refused: the tables print the designation
+without them.
+
+## skf.thrust.ball-bearing
+
+`{series}{bore}[-{suffix}]`, SKF's designation with or without its blanks, for example `51105`, `51205`, `51230M`, `511/500F`.
+Source: SKF catalog "Rolling bearings" (2018), product table 5.1.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | 511, 512 | series 511 pp.472-481; series 512 pp.472-481 |
+| bore | the size number as printed (with a slash where SKF prints one, `511/500F`), only the sizes of the table | the product table |
+| suffix | M, F, only where the table prints it for that size | the product table |
+
+Refused: every designation the table does not print; the refusal lists what is printed in that size. Clearance, tolerance, grease
+and heat treatment suffixes (P5, P6 ...) do not change the drawn shape and are refused: the tables print the designation without
+them.
+
+## skf.nu.roller-bearing
+
+`NU{series}{bore}[-{suffix}]`, SKF's designation with or without its blanks, for example `NU205ECP`, `NU310ECML`, `NU248MA`,
+`NU205ECPHA`. Source: SKF catalog "Rolling bearings" (2018), product table 6.1.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | NU 2, NU 3 | series NU 2 pp.516-545; series NU 3 pp.516-543 |
+| bore | the size number as printed, only the sizes of the table | the product table |
+| suffix | ECP, ECPHA, ECML, ECJ, ECPH, ECM, M, MA, ECMA, only where the table prints it for that size | the product table |
+
+Refused: every designation the table does not print; the refusal lists what is printed in that size. Printed designations that are
+not made are refused with their page and the reason. Clearance, tolerance, grease and heat treatment suffixes (C3, P6, S1 ...) do
+not change the drawn shape and are refused: the tables print the designation without them.
+
+## skf.na.needle-bearing
+
+`NA{series}{bore}[-{suffix}]`, SKF's designation with or without its blanks, for example `NA4905`, `NA4905.2RS`, `NA49/22`,
+`NA4913`. Source: SKF catalog "Rolling bearings" (2018), product table 7.4.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| series | NA 49 | series NA 49 pp.636-645 |
+| bore | the size number as printed (with a slash where SKF prints one, `NA49/22`), only the sizes of the table | the product table |
+| suffix | 2RS, only where the table prints it for that size | the product table |
+
+Refused: every designation the table does not print; the refusal lists what is printed in that size. Clearance, tolerance, grease
+and heat treatment suffixes (C3, P6, S1 ...) do not change the drawn shape and are refused: the tables print the designation
+without them.
 
 ## misumi.sbpp.set-screw
 
@@ -2120,6 +2212,157 @@ P is written with two decimals and L of a configurable type with one; `JBAF10-P4
 offered: a length marked * in JBAMC, JBAUN, JBHMC and JBHUC, and d 2 or d 13 in the types whose column has a dash. Refused besides: RS (the
 size of its grooves is not printed), the JBHUF types (only in an older edition of p.1683), and JBAF types with h7, D 12 and P 7.99.
 
+## misumi.bltb.spacer-block
+
+`{type}{No.}-{A}-{B}[-NC]`, for example `BLTB4-38-25`, or `{type}{No.}-{A}-{B}-{X}[-NC]`, for example `FLTM6-78-35-30`. Source: MISUMI FA catalog 2019 US,
+p.2228.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, standard | tapped BLTB, BLTM, BLTA; through holes BLHB, BLHM, BLHS | p.2228 type table |
+| type, configurable | tapped FLTB, FLTM, FLTA, FLTS; through holes FLHB, FLHM, FLHA, FLHS | p.2228 type table |
+| No. | 4, 5, 6, 8 | p.2228 size tables |
+| A | standard: 32, 38, 60, 75, 100, 125; configurable: 32 to 125 in 1 mm steps | p.2228 |
+| B | tapped 15 to 80; through holes 10 to 50 (No. 4, 5), 60 (No. 6) or 80 (No. 8); steps of 5 mm, configurable types 1 mm | p.2228 |
+| X | configurable types only: from 6 (No. 4, 5), 7 (No. 6) or 8 (No. 8) to 35 in 1 mm steps, and A - 2 x X at least 16 | p.2228 |
+| NC | tapped types: no taps on one side | p.2228 Alterations |
+
+Refused: any other value, X on a standard type, a missing X on a configurable type, NC with through holes. BLTS and BLHA are dashes on the page and are not read.
+
+## misumi.stn.stand-post
+
+`{type}{D}-{L}[-MN|-MTC{M}]`, for example `STNUG12-250`, `STN8-100-MN` or `STNM20-300-MTC8`. Source: MISUMI FA catalog 2019 US, p.2230.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, solid | STN, STNM, MSTNM, GSTNM, STNUG | p.2230 type table |
+| type, hollow | STA, STAM, MSTAM, GSTAM, SMSTAM | p.2230 type table |
+| D | 6 (STNM, MSTNM, STNUG), 8 (solid types), 10, 12, 15, 20, 25, 30, 35, 40, 50 | p.2230 size table |
+| L | 1 mm steps, from 30 to 100 up to 150 to 600 mm, printed per D | p.2230 size table |
+| MN | no groove | p.2230 Alterations |
+| MTC | solid types from D 8: M 3 to 16, two or three sizes per D, in the end away from the groove | p.2230 Alterations |
+
+Refused: any other value (the refusal names the printed list or range), a type in a D whose cell is a dash, MTC on a hollow post or without its size, and
+two alterations in one code. The rubber caps CAP of the same page are not made.
+
+## misumi.wz.counterbored-washer
+
+`{type}{D}-{T}`, `{type}{D}-{H}-{T}` or `{type}-D{D}-V{V}-P{P}-H{H}-T{T}[-TKC]`, for example `WZAS15-10`, `TWZAB10-3.5-10` or `FWZSC-D20-V10-P5-H5.5-T15`.
+Source: MISUMI FA catalog 2019 US, pp.2316-2317.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, fixed T | WZAB, WZAM, WZAS, WZABH, WZAMH, WZASH: D 10 to 60 with two or three T each | p.2316 |
+| type, T configurable | TWZAB, TWZAM, TWZAS, TWZSB, TWZSM, TWZSS: D 10 to 30, H 1 to 18, T 3 to 20, H + 2 <= T <= P x 8 | p.2316 |
+| type, all configurable | FWZASS, FWZAC, FWZAB, FWZAM, FWZAA, FWZAAB, FWZAS, FWZACH, FWZABH, FWZAMH, FWZASK, FWZASKB, FWZASKM, FWZASH, FWZSC, FWZSB, FWZSM, FWZSS | p.2317 |
+| D | 10 to 20 in 0.5 steps, 21 to 100 in 1 mm steps; the FWZS types up to 60 | p.2317 |
+| V, P, H, T | 5 to 90, 3 to 88, 1 to 48, 3 to 50 in 0.5 steps, inside the printed wall conditions | p.2317 |
+| TKC | T +-0.01; the standard FWZA types except FWZAAB, up to D 60 for FWZAA, FWZAS and FWZASH | p.2317 |
+
+## misumi.wta.tapped-washer
+
+`{type}{D}-{M}-{T}` or `{type}-D{D}-M{M}-T{T}[-WSC{width}]`, for example `WTAB12-6-5` or `FWTAS-D15-M6-T15-WSC10`. Source: MISUMI FA catalog 2019 US, p.2318.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, fixed T | WTAB, WTAM, WTAS: D 10 to 60 with the M and T of its row | p.2318 |
+| type, T configurable | TWTAB, TWTAM, TWTAS: D 6 to 30 with the M of its row, T 3 (from D 12: 3.5) to 20 in 0.5 steps, at most M x 5 for M 2 | p.2318 |
+| type, all configurable | FWTAC, FWTAB, FWTAM, FWTAA, FWTAAB, FWTAS | p.2318 |
+| D | 6 to 20 in 0.5 steps, 21 to 100 in 1 mm steps, at least M + 4 | p.2318 |
+| M, T | 2, 2.6, 3 to 30, each with its own range of T, 3 to 50 in 0.5 steps | p.2318 |
+| WSC | two flats, whole mm from M + 4 to under D; D above 8, all configurable only | p.2318 |
+
+## misumi.wsr.countersunk-washer
+
+`{type}{D}-{T}` or `{type}-D{D}-V{V}-E{E}-T{T}[-TKC]`, for example `WSRM14-2.5` or `FWSRS-D17.5-V6.5-E3-T7.5`. Source: MISUMI FA catalog 2019 US, p.2319.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, fixed T | WSRB, WSRM, WSRS: D 14, 16, 20, 25, 30 with two or three T each | p.2319 |
+| type, all configurable | FWSRC, FWSRB, FWSRM, FWSRA, FWSRS | p.2319 |
+| D | 10 to 20 in 0.5 steps, 21 to 60 in 1 mm steps; (D - V)/2 - E is 2 or more | p.2319 |
+| V | 2, 2.6, 3 to 30 in 0.5 steps | p.2319 |
+| E, T | 2 to 10 in 0.5 steps, E at most T | p.2319 |
+| TKC | T +-0.01, all configurable only | p.2319 |
+
+## misumi.wba.screw-hole-washer
+
+`{type}{D}-V{V}-Q{Q}-T{T}[-FC{depth}]`, for example `WBAB30-V8-Q18-T3` or `WBAS40-V10-Q25-T10-FC3`. Source: MISUMI FA catalog 2019 US, p.2319.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | WBAC, WBAB, WBAM, WBAA, WBAS | p.2319 |
+| D | 20, 25, 30, 35, 40, 50, 60 | p.2319 |
+| V, Q | the range printed for the D, in 0.5 steps; Q is V + d + 4 or more | p.2319 |
+| T | 1 to 10 in 1 mm steps, from 2 for WBAA | p.2319 |
+| FC | blind center hole, 2 to T - 2 in 1 mm steps, V 10 or more | p.2319 |
+
+## misumi.tcl.flanged-collar
+
+`{type}{V}-{D}-{L}` or `{type}-V{V}-D{D}-H{H}-T{T}-L{L}[-{alteration}]`, for example `TCLB10-20-60` or `FTCLB-V10.5-D20-H30-T4-L23.8-CC1.5`.
+Source: MISUMI FA catalog 2019 US, pp.2330-2331.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, standard | TCLB, TCLM, TCLA, TCLSS: V 2 to 30 with the D of its row; L in 0.1 steps from 10 to 16, 50 or 100; flange D + 4 wide, 5 thick | p.2330 |
+| type, standard grade | FTCLS, FTCLC, FTCLB, FTCLM, FTCLBB, FTCLA, FTCLAB, FTCLSS, FTCLCH, FTCLBH, FTCLMH, FTCLSK, FTCLSH | p.2330 |
+| type, precision grade | FTCLMC, FTCLMB, FTCLMM, FTCMSH | p.2331 |
+| V | 2, 2.6, 3 to 55 in 0.5 steps, inside the printed wall conditions; L is at most V x 8 | pp.2330-2331 |
+| D, H | 4 to 20 in 0.5 steps, 21 to 60 in 1 mm steps; H in the range of the D, D + 2 or more | pp.2330-2331 |
+| T, L | 1 to 20 in 1 mm steps (precision grade 0.5), at most L - 1 (FTCLBB L - 2); L 10 to 100 in 0.1 steps | pp.2330-2331 |
+| alteration | TCB, TCC, TCD, TCE (standard grade), TSA to TSE (precision grade), VKC, CC in 0.5 steps under (D - V)/2 - 0.5; none for the standard, anodized and hardened types | p.2331 |
+
+Refused although printed: VM, VMA, MC, WMC and SLC, which are not drawn, and two alterations in one code.
+
+## misumi.fncl.metal-collar
+
+`{type}-V{V}-D{D}-L{L}[-{alteration}]`, for example `FNCLB-V10.5-D19.5-L50.5` or `FNCLC-V10-D30-L40-WCC2.5`. Source: MISUMI FA catalog 2019 US, pp.2326-2327.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type, standard grade | FNCL, FNCLC, FNCLB, FNCLM, FNCLR, FNCLBB, FNCA, FNCLA, FNCLAB, FNCLSS, FNCLSSR | p.2326 |
+| type, precision grade | FAC, FACS, FABSC, FAMSC, FARSC, FNCAA, FAASC, FSASC, FSASCR (the last four up to D 60) | p.2326 |
+| V | 2, 2.6, 3 to 90 in 0.5 steps, inside the printed wall conditions | p.2326 |
+| D | 4 to 20 in 0.5 steps, 21 to 100 in 1 mm steps | p.2326 |
+| L | 10 to 100 in 0.1 steps, at most V x 8; up to 64 for D up to 10 in the standard grade, up to 75 for FNCA, FNCLA and FNCLAB from D 76 | p.2326 |
+| CC, WCC | chamfer on the outside at one end or both, 0.5 to 10 in 0.5 steps, under (D - V)/2 - 0.7 (D up to 16) or - 1 | p.2327 |
+| CV, WCV | the same on the bore, from 1, D up to 20 | p.2327 |
+| AC-Q, WAC-Q | taper at one end or both, 0.5 steps, Q 15, 20, 30 or 60 | p.2327 |
+| VKC, DKC, HKC, VKC-DKC, VKC-HKC | tolerances of the bore and the outside | p.2327 |
+
+Refused although printed: VM, VMA, MC, WMC and SLC, which are not drawn, and CVE, another bore, for which the page gives two step sizes and no V.
+
+## misumi.snc.metal-collar
+
+`{type}-{tolerance of D}{tolerance of V}-V{V}-D{D}-L{L}[-{alteration}]`, for example `SNCS-GH-V10-D25-L50.5` or `SNCS-GH-V10-D25-L50-LCB`. Source: MISUMI FA catalog 2019 US, pp.2328-2329.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SNCC, SNCB, SNCM, SNCS (standard grade), SNMC, SNMB, SNMM, SNMS (precision grade) | p.2328 |
+| tolerance of D | G, H, N, X | p.2328 |
+| tolerance of V | H, N, X | p.2328 |
+| V | 3 to 58 in 0.5 steps, at most D - 2; with G or H at most D - 6 (D 9 to 30) or D - 12 (D 31 to 60) | p.2328 |
+| D | 5 to 20 in 0.5 steps, 21 to 60 in 1 mm steps; with G or H from 9 | p.2328 |
+| L | 10 to 100 in 0.5 steps, at most 64 for D up to 10 and at most V x 8 | p.2328-2329 |
+| alteration | LCB, LCC, LCD, LCE (standard grade), LSB, LSC, LSD, LSE (precision grade): another tolerance of L | p.2329 |
+
+## misumi.sws.metal-washer
+
+`{type}-{tolerance of D}{tolerance of V}-D{D}-V{V}-T{T}[-{alteration}]`, for example `SWSC-GH-D10-V4-T1` or `SWMC-GH-D10-V4-T1-TSB`. Source: MISUMI FA catalog 2019 US, pp.2312-2313.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SWSC, SWSB, SWSM, SWSS (standard grade), SWMC, SWMB, SWMM, SWMS (precision grade) | p.2312 |
+| tolerance of D | G, H, N, X | p.2312 |
+| tolerance of V | H, N, X | p.2312 |
+| V | 3 to 58 in 0.5 steps, at most D - 2; with G or H at most D - 6 (D 9 to 30) or D - 12 (D 31 to 60) | p.2312 |
+| D | 5 to 20 in 0.5 steps, 21 to 60 in 1 mm steps; with G or H from 9 | p.2312 |
+| T | 1 to 10 in 0.1 steps; from 3 in 304 stainless steel, from 2 with G or H and D 31 or more | p.2312-2313 |
+| alteration | TCB, TCC, TCD, TCE (standard grade), TSB, TSC, TSD, TSE (precision grade): another tolerance of T | p.2313 |
+| CC, WCC, CV, WCV | chamfer on the outside or on the bore, at one end or both, in 0.5 steps; D up to 20, 5 mm of T left, under (D - V)/2 - 0.7 (D up to 16) or - 1 | p.2313 |
+
+Refused although printed: WVE, another bore in 0.1 mm steps; the page does not say which V goes with it.
+
 ## misumi.hptss6.sheet-bracket
 
 `{type}[-SET]`, for example `HPTSS6` or `HPTLD6-50-SET`. Source: MISUMI FA catalog 2019 US, pp.2754 and 2755.
@@ -2451,6 +2694,7 @@ that lacks a hyphen or has its alterations in another order is answered with the
 | VKC | bore tolerance H7: D 6-40, V 3 or more, L to 40 and to V x 4 (V under 5) or V x 3, D-V at least 3 to 6 by D | p.2325 |
 
 The other page's spelling of a code and a missing hyphen are refused with the code they stand for.
+
 ## misumi.lcsr.flange-spacer
 
 `{type}{nominal}-{T}`, for example `LCSR12-5`. Source: MISUMI FA catalog 2019 US, p.384.
@@ -2542,6 +2786,7 @@ Refused: any other d; the refusal names the printed list.
 | D | 20 and 30 (series 20 and 26); 30, 36 and 38.1 (series 30); 30, 36 and 50 (series 45) | the table of the series |
 
 Refused: any other series or D (the refusal names the printed list), and a code without D.
+
 ## misumi.sgcb.gib-cover
 
 `SGCB{B}-{A}-{T}[-ZC]`, for example `SGCB40-50-5` or `SGCB50-60-9-ZC`. Source: MISUMI FA catalog 2019 US, p.737.
@@ -2684,6 +2929,7 @@ Refused: everything else. A code that lacks one hyphen is answered with the code
 
 Refused: everything else; also 2HA and 2HB with B 81 to 100 and 6H with B 121 to 150, for which the page prints the row distance with a condition that
 contradicts itself. A code that lacks one hyphen is answered with the code it stands for: `GRPZ4H-150-10010-Z6` with `GRPZ4H-150-100-10-Z6`.
+
 ## misumi.fxaa.cantilever-shaft
 
 `<type><No.>-<Y>-F<F>[-N<N>][-YKC][-WSC]`, for example `FXAA10-25-F18` or `PLXNAA12-15-F25-N12`.

@@ -1,0 +1,54 @@
+format = "solidcraft-generator/2"
+id = "wba-screw-hole-washer"
+name = "MISUMI metal washers with screw holes"
+license = "CC0-1.0"
+model = "wba-screw-hole-washer.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["WBAC", "WBAB", "WBAM", "WBAA", "WBAS"] }
+rest = { type = "text", min = 1, max = 60, escape = "[A-Za-z0-9 ._/-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.2319"
+status = "needs_review"
+note = "Printed D and d; V, Q, T and FC come from the code"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.2319"
+status = "needs_review"
+note = "Printed D and d; V, Q, T and FC come from the code"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.2319"
+status = "needs_review"
+note = "Printed D and d; V, Q, T and FC come from the code"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.2319"
+status = "needs_review"
+note = "Printed D and d; V, Q, T and FC come from the code"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.2319"
+status = "needs_review"
+note = "Printed D and d; V, Q, T and FC come from the code"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.2319"
+status = "needs_review"
+note = "Printed D and d; V, Q, T and FC come from the code"
+
+[rows."60"]
+source = "S1"
+page = "2019 US p.2319"
+status = "needs_review"
+note = "Printed D and d; V, Q, T and FC come from the code"

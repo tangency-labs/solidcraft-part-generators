@@ -1,0 +1,41 @@
+# Codes CI builds and checks. `CODE` = valid (built, then every dimension checked); `!CODE  # why` = must be refused with a message.
+# One designation of every size, taking the printed suffixes in turn; the unit tests read every designation.
+
+# Series NA 49
+NA4900
+NA4901.2RS
+NA4902
+NA4903.2RS
+NA4904
+NA49/22
+NA4905
+NA49/28
+NA4906
+NA49/32
+NA4907
+NA4908.2RS
+NA4909
+NA4910.2RS
+NA4911
+NA4912
+NA4913
+NA4914
+NA4915
+NA4916
+NA4917
+NA4918
+NA4919
+NA4920
+NA4922
+NA4924
+NA4926
+NA4928
+NA4905.2RS
+
+# Refused
+!NA4914.2RS  # the table prints 2RS up to NA 4910
+!NA4905.RS  # printed open or sealed on both sides
+!NA4905.2RS-C3  # the tables print no clearance suffix
+!NA4999  # no such size
+!NA6905  # another series
+!RNA4905  # without an inner ring

@@ -1,0 +1,38 @@
+# One row per D for each form of the post: solid or hollow, with the groove or without (MN), and one per thread of MTC. L comes from the code reader.
+# (d) of D 6 and D 8 is a dash on the page: those rows hold 3 mm for the bore that is switched off.
+[[rows]]
+designs = ["stn-stand-post"]
+match = "(?P<size>\\d+)-(?P<form>solid|hollow)(?:-MN)?"
+data = "sizes.csv"
+key = "{key}"
+find = "{size}"
+codes = ["STNM{d}-{l_max}", "STNM{d}-{l_max}-MN", "STAM{d}-{l_max}", "STAM{d}-{l_max}-MN"]
+[rows.values]
+d = "d"
+neck_d = "neck_d"
+groove_at = "groove_at"
+groove_h = "groove_h"
+bore = "bore if bore else 3"
+[rows.unchecked]
+drill = "no thread in this row: the tap bore is switched off"
+tap_depth = "no thread in this row: the tap bore is switched off"
+
+[[rows]]
+designs = ["stn-stand-post"]
+match = "(?P<size>\\d+)-solid-M(?P<m>\\d+)"
+data = "sizes.csv"
+key = "{key}"
+find = "{size}"
+codes = ["STNM{d}-{l_max}-MTC{m}"]
+[rows.join.tap]
+data = "tap.csv"
+key = "{key}"
+find = "{m}"
+[rows.values]
+d = "d"
+neck_d = "neck_d"
+groove_at = "groove_at"
+groove_h = "groove_h"
+bore = "bore if bore else 3"
+drill = "tap.drill"
+tap_depth = "tap.key*2"

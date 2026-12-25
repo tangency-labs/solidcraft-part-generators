@@ -1,0 +1,22 @@
+== FNCAA-V8-D20-L14-WCV4.5
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2326-2327]
+PASS      lower end at z = 0                    spec         0  got    -0.0000  +-0.002  [S1 2019 US p.2326-2327]
+PASS      L, the upper end                      spec        14  got    14.0000  +-0.002  [S1 2019 US p.2326-2327] nominal
+PASS      D/2 toward -X                         spec       -10  got   -10.0000  +-0.002  [S1 2019 US p.2326-2327] nominal; printed 0 / -0.2
+PASS      D/2 toward +X                         spec        10  got    10.0000  +-0.002  [S1 2019 US p.2326-2327] nominal; printed 0 / -0.2
+PASS      D/2 toward -Y                         spec       -10  got   -10.0000  +-0.002  [S1 2019 US p.2326-2327] nominal; printed 0 / -0.2
+PASS      D/2 toward +Y                         spec        10  got    10.0000  +-0.002  [S1 2019 US p.2326-2327] nominal; printed 0 / -0.2
+PASS      edges of D at z                       spec 0.000, 14.000  got 0.000, 14.000           [S1 2019 US p.2326-2327]
+PASS      edges of the bore V at z              spec 4.500, 9.500  got 4.500, 9.500           [S1 2019 US p.2326-2327] through
+PASS      edges of the widened bore at z        spec 0.000, 14.000  got 0.000, 14.000           [S1 2019 US p.2326-2327] WCV4.5
+PASS      upper end, cut across the face        spec       4.5  got     4.5000  +-0.002  [S1 2019 US p.2326-2327] WCV4.5
+PASS      upper end, cut along the axis         spec       4.5  got     4.5000  +-0.002  [S1 2019 US p.2326-2327] WCV4.5
+PASS      lower end, cut across the face        spec       4.5  got     4.5000  +-0.002  [S1 2019 US p.2326-2327] WCV4.5
+PASS      lower end, cut along the axis         spec       4.5  got     4.5000  +-0.002  [S1 2019 US p.2326-2327] WCV4.5
+PASS      other round edges                     spec         0  got          0           [S1 2019 US p.2326-2327]
+PASS      radii of the cylinder faces           spec 4.000, 10.000  got 4.000, 10.000           [S1 2019 US p.2326-2327]
+PASS      threads                               spec         0  got          0           [S1 2019 US p.2326-2327]
+GAP       small edge chamfers                   spec C0.1 to 0.2 up to D 16, C0.5 or less above  got          -           [S1 2019 US p.2326-2327] never checked
+GAP       material and surface treatment        spec 2017 aluminum alloy  got          -           [S1 2019 US p.2326-2327] never checked
+GAP       number of holes, counted on the page  spec         1  got          -           [S1 p.2326] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+17/17 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,31 @@
+key,form,grade,wall,tkc,material,surface,hardness
+WZAB,fixed,standard,std,no,1045 carbon steel or equivalent,black oxide,none printed
+WZAM,fixed,standard,std,no,1045 carbon steel or equivalent,electroless nickel plating,none printed
+WZAS,fixed,standard,std,no,304 stainless steel,none printed,none printed
+WZABH,fixed,standard,std,no,1045 carbon steel or equivalent,black oxide,45 to 50 HRC
+WZAMH,fixed,standard,std,no,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC
+WZASH,fixed,standard,std,no,440C or 420 stainless steel,none printed,45 to 50 HRC
+TWZAB,tconf,standard,std,no,1045 carbon steel or equivalent,black oxide,none printed
+TWZAM,tconf,standard,std,no,1045 carbon steel or equivalent,electroless nickel plating,none printed
+TWZAS,tconf,standard,std,no,304 stainless steel,none printed,none printed
+TWZSB,tconf,precision,std,no,1045 carbon steel or equivalent,black oxide,none printed
+TWZSM,tconf,precision,std,no,1045 carbon steel or equivalent,electroless nickel plating,none printed
+TWZSS,tconf,precision,std,no,304 stainless steel,none printed,none printed
+FWZASS,conf,standard,std,100,1018 carbon steel or equivalent,none printed,none printed
+FWZAC,conf,standard,std,100,1045 carbon steel or equivalent,none printed,none printed
+FWZAB,conf,standard,std,100,1045 carbon steel or equivalent,black oxide,none printed
+FWZAM,conf,standard,std,100,1045 carbon steel or equivalent,electroless nickel plating,none printed
+FWZAA,conf,standard,std,60,2017 aluminum alloy,clear anodize,none printed
+FWZAAB,conf,standard,std,no,2017 aluminum alloy,black anodize,none printed
+FWZAS,conf,standard,std,60,304 stainless steel,none printed,none printed
+FWZACH,conf,standard,std,100,1045 carbon steel or equivalent,none printed,45 to 50 HRC
+FWZABH,conf,standard,std,100,1045 carbon steel or equivalent,black oxide,45 to 50 HRC
+FWZAMH,conf,standard,std,100,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC
+FWZASK,conf,standard,o1,100,O1 tool steel,none printed,55 HRC or more
+FWZASKB,conf,standard,o1,100,O1 tool steel,black oxide,55 HRC or more
+FWZASKM,conf,standard,o1,100,O1 tool steel,electroless nickel plating,55 HRC or more
+FWZASH,conf,standard,std,60,440C or 420 stainless steel,none printed,45 to 50 HRC
+FWZSC,conf,precision,std,no,1045 carbon steel or equivalent,none printed,none printed
+FWZSB,conf,precision,std,no,1045 carbon steel or equivalent,black oxide,none printed
+FWZSM,conf,precision,std,no,1045 carbon steel or equivalent,electroless nickel plating,none printed
+FWZSS,conf,precision,std,no,304 stainless steel,none printed,none printed

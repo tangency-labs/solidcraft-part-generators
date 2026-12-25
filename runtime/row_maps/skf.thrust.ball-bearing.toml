@@ -1,0 +1,14 @@
+[[rows]]
+designs = ["thrust-ball-bearing"]
+data = "bearings.csv"
+key = '{replace(key, "/", "-")}'
+codes = ["{key}"]
+[rows.values]
+bore_d = "d"
+outer_d = "D"
+height_h = "H"
+shaft_washer_d = "d1"
+housing_bore_d = "D1"
+corner_r = "r"
+washer_t = 'floor(H * cell("appearance.csv", "value", "name", "washer_ratio") * 10) / 10'
+cage_inset = 'cell("appearance.csv", "value", "name", "cage_inset")'

@@ -1,0 +1,63 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "244e8a78515b91cf020e8ac7d23493994035bf1a"
+sources_hash = "sha256:d37820442efd82d8dbbce180abe7e1b2fd95c3e1a7990d1d518f3ca2aa5f2866"
+method = "Rendered p.2230 large and wrote down every type, size, drawing letter with the feature its extension lines end at, and the holes before opening the generator. Then compared data/ by script with that transcription, and traced each letter through the reader tables, the code reader, the recipe and the checker. The catalog PDF has the sha256 in sources.toml. The slope of the groove flanks was measured on one side view. The rubber caps CAP on the same page are not part of this generator and were not compared. Not checked: nothing was built or run, neither the design nor its check nor the code reader; the reader, the recipe and the checker were read as text."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All eleven rows agree: limits of g6, range of L, (D1), l, h and (d), with the merged cells read as ruled. l runs from the left end face to the center line of the groove, h between its edges at the diameter D, (D1) at the groove floor, (d) at the dashed bore walls."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Every cell of the available types agrees: D 6 for STNM, MSTNM and STNUG only, D 8 for the five solid types, D 10 and up for all ten."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "All ten rows of M agree. The thread is in the end away from the groove, M x 2 deep to the end of the full thread, solid types only and not for D 6; the recipe taps x = L and has the groove near x = 0. The drill beyond it is drawn without a size and left out."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "MN leaves out the groove and nothing else; offered for solid and hollow types."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "All ten types agree. The 58 HRC and the case induction hardening stand in merged cells for STN, STNM, STA and STAM. Not carried over, text only: the hardened depth of 1.0 to 1.5 and the note that ends and grooves of some types have no surface treatment."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Measured again on the rendered solid side view: each flank is as long along the axis as it is deep, so 45 degrees. No number is printed. The page shows no wrench flats, and the generator has none."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The tap drills are the usual ones for coarse threads; the page prints M only, and this is named."
+
+[[holes]]
+codes = '(STN|STNM|MSTNM|GSTNM|STNUG)\d+-\d+(-MN)?'
+holes = 0
+source = "S1"
+page = "2230"
+note = "a solid post without a hole"
+
+[[holes]]
+codes = '(STN|STNM|MSTNM|GSTNM|STNUG)\d+-\d+-MTC\d+'
+holes = 1
+source = "S1"
+page = "2230"
+note = "one blind tapped hole, in the end away from the groove"
+
+[[holes]]
+codes = '(STA|STAM|MSTAM|GSTAM|SMSTAM)\d+-\d+(-MN)?'
+holes = 1
+source = "S1"
+page = "2230"
+note = "one bore (d) from end to end"

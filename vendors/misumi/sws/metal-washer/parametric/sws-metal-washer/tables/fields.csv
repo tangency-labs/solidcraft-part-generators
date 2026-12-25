@@ -1,0 +1,6 @@
+key,items
+V,3:58:0.5
+D,5:20:0.5|21:60:1
+T,1:10:0.1
+d_tolerance,G|H|N|X
+v_tolerance,H|N|X

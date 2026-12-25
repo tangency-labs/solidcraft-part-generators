@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tests import rhai_reader, shape_revision as rev
+from tests import rhai_reader, shape_revision as rev, thread_picks
 from vendors.misumi.hblfs.bracket.src import bracket, check
 
 GEN = ROOT/'vendors/misumi/hblfs/bracket'
@@ -107,6 +107,14 @@ class ShapeRevision(unittest.TestCase):
             # 'full' would run the thread through both side walls: the two bores share one axis
             self.assertEqual((added[name]['designation'], added[name]['extent'], added[name]['length']), ('M5', 'length', 'rib'))
 
+    def test_each_thread_is_picked_on_its_own_bore(self):
+        self.assertEqual(thread_picks.check_picks(self, self.cmds, DESIGN), 2)
+        for thread, bore_name in zip(thread_picks.picks(self.cmds), ('CoverTapLeft', 'CoverTapRight')):
+            p, values, live = thread
+            self.assertEqual([c['name'] for c in thread_picks.walls(thread_picks.pick_of(p), live)], [bore_name])
+            outside = p['from'][0]                              # the thread starts at the outer side face
+            self.assertTrue(outside < 0 if bore_name == 'CoverTapLeft' else outside > values['width'], bore_name)
+
     def test_the_default_is_1_and_no_row_sets_the_parameter(self):
         self.assertEqual([c['params']['expression'] for c in self.cmds if c['command'] == 'parameters.add' and c['params']['name'] == 'shape_revision'], ['1'])
         self.assertNotIn('shape_revision', next(c for c in self.cmds if c['command'] == 'config.configure')['params']['params'])
@@ -143,6 +151,23 @@ class ShapeRevision(unittest.TestCase):
             self.assertEqual(reply['parameters']['cover'], on, code)
             self.assertEqual('M5 cover tap' in reply['properties']['description'], on == '1', code)
 
+    def test_the_description_names_what_a_set_code_leaves_out(self):
+        reader = rhai_reader.readers(GEN)['hblfs-bracket']
+        for row in bracket.ACCESSORIES.values():
+            for option in ('', '-C'):
+                code = f"HBLFS{row['size']}{option}-{row['suffix']}"
+                reply, refusal = reader.parse(code)
+                self.assertIsNone(refusal)
+                self.assertIn(f"not modeled: {row['screw_qty']} x {row['screw']} and {row['nut_qty']} x {row['nut']}.", reply['properties']['description'], code)
+        for code in ('HBLFS6', 'HBLFSB8-C'):
+            self.assertNotIn('of the set', reader.parse(code)[0]['properties']['description'], code)
+
+    def test_the_proof_pages_do_not_deny_the_taps(self):
+        for size in ('6', '8'):
+            text = (GEN/f'PROOF-HBLFS{size}.md').read_text(encoding='utf-8')
+            self.assertNotIn('cover taps at 12 from heel are not modeled', text)
+            self.assertIn('Option C: M5 cover taps at 12 from heel go through each side wall', text)
+
     def test_the_checker_passes_two_taps_through_the_walls(self):
         for code, size in (('HBLFS6-C', '6'), ('HBLFSB8-C', '8')):
             rows = cover(code, *drawn(size))
@@ -163,6 +188,19 @@ class ShapeRevision(unittest.TestCase):
                           ('left cover tap from the base face', [thread(0, 4.4, at=(-12, 12.01)), threads[1]]),
                           ('left cover tap thread', [thread(0, 4.4, at=(-15, 12)), threads[1]])):
             self.assertFalse(cover('HBLFS8-C', faces, bad)[name][0], name)
+
+    def test_the_checker_fails_threads_that_run_through_both_walls(self):
+        """The two bores share one axis: a thread of full extent on either one covers both walls and the pocket between them."""
+        for code, size in (('HBLFS6-C', '6'), ('HBLFS8-C', '8')):
+            width, (faces, _) = check.SPEC[size]['width'], drawn(size)
+            back = {'designation': 'M5', 'axis': [-1, 0, 0], 'axis_point': [width, -12, 12], 'start': 0, 'end': width}
+            rows = cover(code, faces, [thread(0, width), back])
+            self.assertEqual({name for name, r in rows.items() if r[0] is True}, {'threads in all'}, rows)
+
+    def test_a_thread_given_from_its_far_side_reads_the_same(self):
+        faces, (left, _) = drawn('8')
+        right = {'designation': 'M5', 'axis': [-1, 0, 0], 'axis_point': [30, -12, 12], 'start': 0, 'end': 4.4}
+        self.assertEqual(cover('HBLFS8-C', faces, [left, right]), cover('HBLFS8-C', *drawn('8')))
 
     def test_a_bracket_without_option_c_has_no_taps(self):
         heel_round = bore(15, d=6)                               # the 8 series has its inner heel round on the axis of the taps

@@ -1,0 +1,111 @@
+# Every A with every number once, tapped; the types and the heights take turns: taps through, pilots through and blind.
+BLTB4-32-15
+BLTM4-38-20
+BLTA4-60-25
+BLTB4-75-80
+BLTM4-100-15
+BLTA4-125-20
+BLTB5-32-15
+BLTM5-38-20
+BLTA5-60-25
+BLTB5-75-30
+BLTM5-100-50
+BLTA5-125-15
+BLTB6-32-15
+BLTM6-38-25
+BLTA6-60-35
+BLTB6-75-40
+BLTM6-100-60
+BLTA6-125-15
+BLTB8-32-15
+BLTM8-38-30
+BLTA8-60-35
+BLTB8-75-45
+BLTM8-100-50
+BLTA8-125-80
+# The same with through holes; the lowest, a middle and the highest B.
+BLHB4-32-10
+BLHM4-38-30
+BLHS4-60-50
+BLHB4-75-10
+BLHM4-100-30
+BLHS4-125-50
+BLHB5-32-10
+BLHM5-38-35
+BLHS5-60-50
+BLHB5-75-10
+BLHM5-100-35
+BLHS5-125-50
+BLHB6-32-10
+BLHM6-38-40
+BLHS6-60-60
+BLHB6-75-10
+BLHM6-100-40
+BLHS6-125-60
+BLHB8-32-10
+BLHM8-38-55
+BLHS8-60-80
+BLHB8-75-10
+BLHM8-100-55
+BLHS8-125-80
+# Configurable outside sizes and hole position, each type; the ends of the ranges.
+FLTB4-32-16-6
+FLTM4-33-17-6
+FLTA4-125-24-35
+FLTS4-90-25-20
+FLTB5-47-20-15
+FLTM5-47-21-12
+FLTA5-125-30-35
+FLTS5-51-31-9
+FLTB6-32-24-7
+FLTA6-44-36-14
+FLTS6-86-37-35
+FLTB8-32-32-8
+FLTA8-120-48-35
+FLTS8-61-49-17
+FLTM8-125-80-8
+FLHB4-32-10-6
+FLHM5-86-50-35
+FLHA6-125-60-7
+FLHS8-32-80-8
+FLHA8-61-11-22
+FLHS4-41-49-12
+# Taps on one side only (NC), with every number; No. 8 with B 16 is open: M x 2 reaches the other face.
+BLTB4-38-15-NC
+BLTM5-60-25-NC
+BLTA6-32-50-NC
+BLTB8-75-80-NC
+FLTM8-60-16-15-NC
+FLTS8-60-17-15-NC
+# The part number examples of the page.
+BLTB4-38-25
+BLHM8-60-30
+FLTM6-78-35-30
+BLTA8-60-30-NC
+# Refused, with the reason both readers give.
+!BLTB3-38-25  # BLTB3-38-25: No. 3 is not listed (2019 US catalog p.2228); listed: 4, 5, 6, 8
+!BLTB4-40-25  # BLTB4-40-25: A 40 mm is not listed (2019 US catalog p.2228); listed: 32, 38, 60, 75, 100, 125; FLTB takes A in 1 mm steps
+!BLTB4-130-25  # BLTB4-130-25: A 130 mm is not listed (2019 US catalog p.2228); listed: 32, 38, 60, 75, 100, 125
+!BLHM8-60.5-30  # BLHM8-60.5-30: A 60.5 mm is not listed (2019 US catalog p.2228); listed: 32, 38, 60, 75, 100, 125
+!BLTB4-38-27  # BLTB4-38-27: B must be 15 to 80 mm in 5 mm steps for BLTB4 (2019 US catalog p.2228)
+!BLTB4-38-10  # BLTB4-38-10: B must be 15 to 80 mm in 5 mm steps for BLTB4 (2019 US catalog p.2228)
+!BLHB4-38-55  # BLHB4-38-55: B must be 10 to 50 mm in 5 mm steps for BLHB4 (2019 US catalog p.2228)
+!BLHB6-38-65  # BLHB6-38-65: B must be 10 to 60 mm in 5 mm steps for BLHB6 (2019 US catalog p.2228)
+!BLTB8-38-85  # BLTB8-38-85: B must be 15 to 80 mm in 5 mm steps for BLTB8 (2019 US catalog p.2228)
+!BLTB4-38-25-10  # BLTB4-38-25-10: X is printed for BLTB, not chosen (2019 US catalog p.2228); write BLTB4-38-25
+!FLTM6-78-35  # FLTM6-78-35: the hole position X is missing (2019 US catalog p.2228); write FLTM6-78-35-<X>, X 7 to 35 mm
+!FLTM6-78-35-NC  # FLTM6-78-35-NC: the hole position X is missing (2019 US catalog p.2228); write FLTM6-78-35-<X>-NC, X 7 to 35 mm
+!FLTM6-31-35-7  # FLTM6-31-35-7: A must be 32 to 125 mm in 1 mm steps (2019 US catalog p.2228)
+!FLTM6-78.5-35-30  # FLTM6-78.5-35-30: A must be 32 to 125 mm in 1 mm steps (2019 US catalog p.2228)
+!FLHB5-60-51-10  # FLHB5-60-51-10: B must be 10 to 50 mm in 1 mm steps for FLHB5 (2019 US catalog p.2228)
+!FLTM6-78-35-6  # FLTM6-78-35-6: X must be 7 to 35 mm in 1 mm steps for No. 6 (2019 US catalog p.2228)
+!FLTM6-78-35-36  # FLTM6-78-35-36: X must be 7 to 35 mm in 1 mm steps for No. 6 (2019 US catalog p.2228)
+!FLTM6-78-35-32  # FLTM6-78-35-32: A - 2 x X must be at least 16 mm, here it is 14 mm (2019 US catalog p.2228)
+!FLTB4-32-16-9  # FLTB4-32-16-9: A - 2 x X must be at least 16 mm, here it is 14 mm (2019 US catalog p.2228)
+!BLHB4-38-25-NC  # BLHB4-38-25-NC: NC is for the tapped types only (2019 US catalog p.2228)
+!BLTB4-38-25-KC  # BLTB4-38-25-KC: the alteration KC is not printed (2019 US catalog p.2228); printed: NC
+!BLTB43825  # `BLTB43825` is not a MISUMI spacer block ordering code
+!BLTB438-25  # BLTB438-25: did you mean BLTB4-38-25?
+!FLTM6-7835-30  # FLTM6-7835-30: the hole position X is missing (2019 US catalog p.2228); write FLTM6-7835-30-<X>, X 7 to 35 mm
+!BLTA8-60-30NC  # BLTA8-60-30NC: did you mean BLTA8-60-30-NC?
+!BLTB4-38  # `BLTB4-38` is not a MISUMI spacer block ordering code

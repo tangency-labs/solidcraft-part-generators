@@ -1,0 +1,19 @@
+== SMSTAM12-300
+PASS      one closed body                                       spec         1  got          1           [S1 2019 US p.2230]
+PASS      end next to the groove at x = 0                       spec         0  got     0.0000  +-0.002  [S1 2019 US p.2230]
+PASS      L, the other end                                      spec       300  got   300.0000  +-0.002  [S1 2019 US p.2230]
+PASS      D/2 toward -Y                                         spec        -6  got    -6.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 11.983 to 11.994
+PASS      D/2 toward +Y                                         spec         6  got     6.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 11.983 to 11.994
+PASS      D/2 toward -Z                                         spec        -6  got    -6.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 11.983 to 11.994
+PASS      D/2 toward +Z                                         spec         6  got     6.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 11.983 to 11.994
+PASS      edges of the diameter D at x                          spec 0.000, 16.000, 20.000, 300.000  got 0.000, 16.000, 20.000, 300.000           [S1 2019 US p.2230] both ends, and the two sides of the groove h wide about x = l
+PASS      groove bottom of the diameter (D1) inside the groove  spec       yes  got        yes           [S1 2019 US p.2230] a printed reference dimension
+PASS      edges of the bore (d) at x                            spec 0.000, 300.000  got 0.000, 300.000           [S1 2019 US p.2230] a printed reference dimension; open from end to end
+PASS      other round edges                                     spec         0  got          0           [S1 2019 US p.2230]
+PASS      radii of the cylinder faces                           spec 3.000, 5.000, 6.000  got 3.000, 5.000, 6.000           [S1 2019 US p.2230]
+PASS      threads                                               spec         0  got          0           [S1 2019 US p.2230]
+GAP       slope of the groove flanks                            spec drawn at 45 degrees  got          -           [S1 2019 US p.2230] measured from the drawing; never checked
+GAP       fit g6 of D                                           spec limits printed  got          -           [S1 2019 US p.2230] never checked
+GAP       material and hardness                                 spec 304 stainless steel  got          -           [S1 2019 US p.2230] never checked
+PASS      number of holes, counted on the page                  spec         1  got          1           [S1 p.2230] one bore (d) from end to end
+14/14 passed, 3 declared gaps (GAP rows: shown, not counted)

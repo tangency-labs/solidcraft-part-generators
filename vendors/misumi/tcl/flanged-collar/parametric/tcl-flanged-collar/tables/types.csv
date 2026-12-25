@@ -1,0 +1,22 @@
+key,form,grade,wall,alterations,t_margin,material,surface,hardness
+TCLB,std,standard,l,std,1,1045 carbon steel or equivalent,black oxide,none printed
+TCLM,std,standard,l,std,1,1045 carbon steel or equivalent,electroless nickel plating,none printed
+TCLA,std,standard,l,std,1,2017 aluminum alloy,clear anodize,none printed
+TCLSS,std,standard,l,std,1,304 stainless steel,none printed,none printed
+FTCLS,conf,standard,l,yes,1,1018 carbon steel or equivalent,none printed,none printed
+FTCLC,conf,standard,l,yes,1,1045 carbon steel or equivalent,none printed,none printed
+FTCLB,conf,standard,l,yes,1,1045 carbon steel or equivalent,black oxide,none printed
+FTCLM,conf,standard,l,yes,1,1045 carbon steel or equivalent,electroless nickel plating,none printed
+FTCLBB,conf,standard,dl,yes,2,C3604 brass (JIS),none printed,none printed
+FTCLA,conf,standard,l,anodized,1,2017 aluminum alloy,clear anodize,none printed
+FTCLAB,conf,standard,l,anodized,1,2017 aluminum alloy,black anodize,none printed
+FTCLSS,conf,standard,l,yes,1,304 stainless steel,none printed,none printed
+FTCLCH,conf,standard,l,hardened,1,1045 carbon steel or equivalent,none printed,45 to 50 HRC
+FTCLBH,conf,standard,l,hardened,1,1045 carbon steel or equivalent,black oxide,45 to 50 HRC
+FTCLMH,conf,standard,l,hardened,1,1045 carbon steel or equivalent,electroless nickel plating,45 to 50 HRC
+FTCLSK,conf,standard,dl,hardened,1,O1 tool steel,none printed,55 HRC or more
+FTCLSH,conf,standard,l,hardened,1,440C or 420 stainless steel,none printed,45 to 50 HRC
+FTCLMC,conf,precision,d,yes,1,1045 carbon steel or equivalent,none printed,none printed
+FTCLMB,conf,precision,d,yes,1,1045 carbon steel or equivalent,black oxide,none printed
+FTCLMM,conf,precision,d,yes,1,1045 carbon steel or equivalent,electroless nickel plating,none printed
+FTCMSH,conf,precision,d,hardened,1,440C or 420 stainless steel,none printed,45 to 50 HRC

@@ -1,0 +1,42 @@
+id = "skf.thrust.ball-bearing"
+name = "SKF single direction thrust ball bearings 511 and 512"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "51205"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Thrust ball bearing", "Single direction thrust bearing", "Axial bearing", "511", "512"]
+keywords = ["thrust bearing", "axial ball bearing", "51105", "51205", "shaft washer", "housing washer"]
+vendor   = "SKF"
+
+[[declares.matches]]
+id         = "thrust-ball-bearing"
+generator  = "thrust-ball-bearing"
+pattern    = '^(?P<series>511|512)(?P<bore>/\d{3}|\d{2})[ -]?(?P<suffix>M|F|)$'
+flags      = "i"
+confidence = "exact"
+params     = { series = "{series}", bore = "{bore}", suffix = "{suffix}" }
+examples          = ["51105", "51205", "51230M", "511/500F"]
+negative_examples = ["51305", "51105-2Z", "5110", "81105TN"]
+
+[inputs]
+series = { choices = ["511", "512"] }
+suffix = { choices = ["M", "F"] }
+
+[guarantee]
+not_guaranteed = [
+  "The thickness of the two washers is not printed. It is scaled from the drawing on p.472 against the printed height H (0.3094 of H), rounded down to 0.1 mm for each size, and is never checked.",
+  "The balls and the cage are one plain ring between the washers, as appearance; the raceway grooves of the washers are not drawn. The bearing does not turn.",
+  "The page draws rounded corners and prints the smallest chamfer r. The corners are drawn as straight 45 degree chamfers of exactly that size; the real corner is rounded and may be larger.",
+  "The page also draws rounded corners without a letter on both washers; they are not modeled.",
+  "The shaft washer (bore d) lies at x = H and the housing washer (bore D1, always larger than d) at x = 0; the shaft washer belongs against the shaft step.",
+  "Only the series 511 and 512 are made. The heavier series 513 and 514, the BA miniature bearings, the double direction bearings and the seat washers are outside this generator.",
+  "Clearance, tolerance, grease and heat treatment suffixes (P5, P6 ...) do not change the drawn shape and are refused: the tables print the designation without them.",
+  "The load ratings, the fatigue load limit, the speed ratings, the mass, the abutment sizes (da, Da, ra) and the calculation factors of the same table are not stored, not modeled and not checked. The minimum load factor A is not stored either."
+]

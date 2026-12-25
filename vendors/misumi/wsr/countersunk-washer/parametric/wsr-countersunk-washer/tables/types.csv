@@ -1,0 +1,9 @@
+key,form,material,surface
+WSRB,fixed,1045 carbon steel or equivalent,black oxide
+WSRM,fixed,1045 carbon steel or equivalent,electroless nickel plating
+WSRS,fixed,304 stainless steel,none printed
+FWSRC,conf,1045 carbon steel or equivalent,none printed
+FWSRB,conf,1045 carbon steel or equivalent,black oxide
+FWSRM,conf,1045 carbon steel or equivalent,electroless nickel plating
+FWSRA,conf,2017 aluminum alloy,clear anodize
+FWSRS,conf,304 stainless steel,none printed

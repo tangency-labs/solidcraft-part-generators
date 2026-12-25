@@ -1,0 +1,18 @@
+== FWZAB-D10-V8-P6-H48-T50
+PASS      one closed body                           spec         1  got          1           [S1 2019 US p.2316-2317]
+PASS      lower face at z = 0                       spec         0  got     0.0000  +-0.002  [S1 2019 US p.2316-2317]
+PASS      T, the upper face                         spec        50  got    50.0000  +-0.002  [S1 2019 US p.2316-2317] nominal; printed +-0.1
+PASS      D/2 toward -X                             spec        -5  got    -5.0000  +-0.002  [S1 2019 US p.2316-2317] nominal; printed 0 / -0.2
+PASS      D/2 toward +X                             spec         5  got     5.0000  +-0.002  [S1 2019 US p.2316-2317] nominal; printed 0 / -0.2
+PASS      D/2 toward -Y                             spec        -5  got    -5.0000  +-0.002  [S1 2019 US p.2316-2317] nominal; printed 0 / -0.2
+PASS      D/2 toward +Y                             spec         5  got     5.0000  +-0.002  [S1 2019 US p.2316-2317] nominal; printed 0 / -0.2
+PASS      edges of D at z                           spec 0.000, 50.000  got 0.000, 50.000           [S1 2019 US p.2316-2317]
+PASS      edges of the counterbore V at z           spec 2.000, 50.000  got 2.000, 50.000           [S1 2019 US p.2316-2317] H deep from the upper face
+PASS      edges of the hole P at z                  spec 0.000, 2.000  got 0.000, 2.000           [S1 2019 US p.2316-2317]
+PASS      other round edges                         spec         0  got          0           [S1 2019 US p.2316-2317]
+PASS      radii of the cylinder faces               spec 3.000, 4.000, 5.000  got 3.000, 4.000, 5.000           [S1 2019 US p.2316-2317]
+PASS      threads                                   spec         0  got          0           [S1 2019 US p.2316-2317]
+GAP       chamfers of the outside edges             spec C0.2 to 0.5, a range  got          -           [S1 2019 US p.2316-2317] never checked
+GAP       material, surface treatment and hardness  spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.2316-2317] never checked
+PASS      number of holes, counted on the page      spec         1  got          1           [S1 p.2316] one stepped hole: V, H deep from one face, and P on the same axis through the rest; no other hole in any of the figures
+14/14 passed, 2 declared gaps (GAP rows: shown, not counted)

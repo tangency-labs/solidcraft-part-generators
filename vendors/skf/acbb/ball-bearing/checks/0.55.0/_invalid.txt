@@ -1,0 +1,8 @@
+7205	7205 is no designation the SKF catalog prints; size 7205 (p.408) is printed as 7205 BE-2RZP, 7205 BEP, 7205 BEY, 7205 BECBP, 7205 BECBY, 7205 BECBM, 7205 BECBPH, 7205 ACCBM
+7205-2RS1	7205-2RS1 is no designation the SKF catalog prints; size 7205 (p.408) is printed as 7205 BE-2RZP, 7205 BEP, 7205 BEY, 7205 BECBP, 7205 BECBY, 7205 BECBM, 7205 BECBPH, 7205 ACCBM
+7205CD	7205-CD is no designation the SKF catalog prints; size 7205 (p.408) is printed as 7205 BE-2RZP, 7205 BEP, 7205 BEY, 7205 BECBP, 7205 BECBY, 7205 BECBM, 7205 BECBPH, 7205 ACCBM
+7324BEP	7324-BEP is no designation the SKF catalog prints; size 7324 (p.422) is printed as 7324 BCBM
+7205BECBP-DB	7205-BECBPDB is no designation the SKF catalog prints; size 7205 (p.408) is printed as 7205 BE-2RZP, 7205 BEP, 7205 BEY, 7205 BECBP, 7205 BECBY, 7205 BECBM, 7205 BECBPH, 7205 ACCBM
+7299BEP	7299BEP: not a size made here of SKF series 72 (catalog pp.406-423); made: 7200, 7201, 7202, 7203, 7204, 7205, 7206, 7207, 7208, 7209, 7210, 7211, 7212, 7213, 7214, 7215, 7216, 7217, 7218, 7219, 7220, 7221, 7222, 7224, 7226, 7228, 7230, 7232, 7234, 7236, 7238, 7240, 7244, 7248, 7256, 7260
+7105BEP	`7105BEP` is not a SKF single row angular contact ball bearings 72 and 73 ordering code
+7205--BEP	`7205--BEP` is not a SKF single row angular contact ball bearings 72 and 73 ordering code: unexpected '-' at character 6

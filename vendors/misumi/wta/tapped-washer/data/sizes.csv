@@ -1,0 +1,16 @@
+key,form,d,m,t,source,page,status
+fixed-10,fixed,10,2|3|4|5,3|5|8|10,S1,2318,published
+fixed-12,fixed,12,4|5|6,5|8|10|15,S1,2318,published
+fixed-16,fixed,16,5|6|8,5|8|10|15,S1,2318,published
+fixed-20,fixed,20,6|8|10,8|10|15|20,S1,2318,published
+fixed-30,fixed,30,8|10|12,10|15|20,S1,2318,published
+fixed-40,fixed,40,10|12|16,10|15|20,S1,2318,published
+fixed-50,fixed,50,16|20,15|20,S1,2318,published
+fixed-60,fixed,60,16|20,15|20,S1,2318,published
+tconf-6,tconf,6,2|3|4,3:20:0.5,S1,2318,published
+tconf-8,tconf,8,2|3|4,3:20:0.5,S1,2318,published
+tconf-10,tconf,10,2|3|4|5,3:20:0.5,S1,2318,published
+tconf-12,tconf,12,4|5|6,3.5:20:0.5,S1,2318,published
+tconf-16,tconf,16,5|6|8,3.5:20:0.5,S1,2318,published
+tconf-20,tconf,20,6|8|10,3.5:20:0.5,S1,2318,published
+tconf-30,tconf,30,8|10|12,3.5:20:0.5,S1,2318,published

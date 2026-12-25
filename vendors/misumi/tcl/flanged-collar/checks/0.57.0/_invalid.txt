@@ -1,0 +1,42 @@
+TCLB7-20-30	TCLB7-20-30: V 7 is not listed (2019 US catalog p.2330-2331); listed: 2, 3, 4, 5, 6, 8, 10, 12, 15, 16, 20, 25, 30
+TCLB2-12-10	TCLB2-12-10: D 12 is not listed for V 2 (2019 US catalog p.2330-2331); listed: 5, 6, 8, 10
+TCLB2-5-16.1	TCLB2-5-16.1: L 16.1 is not listed for V 2 (2019 US catalog p.2330-2331); listed: 10 to 16 in 0.1 mm steps
+TCLB6-20-60	TCLB6-20-60: L 60 is not listed for V 6 (2019 US catalog p.2330-2331); listed: 10 to 50 in 0.1 mm steps
+TCLB10-20-9.9	TCLB10-20-9.9: L 9.9 is not listed for V 10 (2019 US catalog p.2330-2331); listed: 10 to 100 in 0.1 mm steps
+TCLB10-20-60.05	TCLB10-20-60.05: L 60.05 is not listed for V 10 (2019 US catalog p.2330-2331); listed: 10 to 100 in 0.1 mm steps
+TCLB10-20-60-CC1	TCLB10-20-60-CC1: the standard types take no alteration (2019 US catalog p.2330-2331)
+FTCLB-V2.5-D10-H14-T4-L12	FTCLB-V2.5-D10-H14-T4-L12: V 2.5 is not listed (2019 US catalog p.2330-2331); listed: 2, 2.6, 3 to 55 in 0.5 mm steps
+FTCLB-V10-D20.5-H30-T4-L20	FTCLB-V10-D20.5-H30-T4-L20: D 20.5 is not listed (2019 US catalog p.2330-2331); listed: 4 to 20 in 0.5 mm steps, 21 to 60 in 1 mm steps
+FTCLB-V10-D20-H12-T4-L20	FTCLB-V10-D20-H12-T4-L20: H 12 is not listed for D 20 (2019 US catalog p.2330-2331); listed: 12.5 to 30 in 0.5 mm steps
+FTCLB-V5-D10-H20.5-T4-L20	FTCLB-V5-D10-H20.5-T4-L20: H 20.5 is not listed for D 10 (2019 US catalog p.2330-2331); listed: 6 to 20 in 0.5 mm steps
+FTCLB-V10-D20-H30-T4.5-L20	FTCLB-V10-D20-H30-T4.5-L20: T 4.5 is not listed (2019 US catalog p.2330-2331); listed: 1 to 20 in 1 mm steps
+FTCLMB-V10-D20-H30-T1.5-L20	FTCLMB-V10-D20-H30-T1.5-L20: T 1.5 is not listed for D 20 (2019 US catalog p.2330-2331); listed: 2 to 20 in 0.5 mm steps
+FTCLB-V10-D20-H30-T4-L100.1	FTCLB-V10-D20-H30-T4-L100.1: L 100.1 is not listed (2019 US catalog p.2330-2331); listed: 10 to 100 in 0.1 mm steps
+FTCLB-V10-D20-H30-T10-L10.9	FTCLB-V10-D20-H30-T10-L10.9: T must be 1 mm or more and at most L - 1 (2019 US catalog p.2330-2331)
+FTCLBB-V10-D20-H30-T1-L20	FTCLBB-V10-D20-H30-T1-L20: T must be 2 mm or more and at most L - 2 (2019 US catalog p.2330-2331)
+FTCLB-V10-D20-H21.5-T4-L20	FTCLB-V10-D20-H21.5-T4-L20: H must be D + 2 or more, 22 mm (2019 US catalog p.2330-2331)
+FTCLB-V18.5-D20-H30-T4-L20	FTCLB-V18.5-D20-H30-T4-L20: V 18.5 leaves too little wall (2019 US catalog p.2330-2331); D 20 with this L takes V up to 18
+FTCLB-V15-D20-H30-T4-L50.1	FTCLB-V15-D20-H30-T4-L50.1: V 15 leaves too little wall (2019 US catalog p.2330-2331); D 20 with this L takes V up to 14
+FTCLSK-V16.5-D20-H30-T4-L20	FTCLSK-V16.5-D20-H30-T4-L20: V 16.5 leaves too little wall (2019 US catalog p.2330-2331); D 20 with this L takes V up to 16
+FTCLB-V3-D20-H30-T4-L24.1	FTCLB-V3-D20-H30-T4-L24.1: L must be at most V x 8, 24 mm (2019 US catalog p.2330-2331)
+FTCLA-V10-D20-H30-T4-L20-VKC	FTCLA-V10-D20-H30-T4-L20-VKC: alterations are not offered for anodized collars such as FTCLA (2019 US catalog p.2330-2331)
+FTCLCH-V10-D20-H30-T4-L20-CC1	FTCLCH-V10-D20-H30-T4-L20-CC1: alterations are not offered for hardened collars such as FTCLCH (2019 US catalog p.2330-2331)
+FTCLB-V10-D20-H30-T4-L20-TSB	FTCLB-V10-D20-H30-T4-L20-TSB: TSB is for the precision grade (2019 US catalog p.2330-2331)
+FTCLMB-V10-D20-H30-T4-L20-TCB	FTCLMB-V10-D20-H30-T4-L20-TCB: TCB is for the standard grade (2019 US catalog p.2330-2331)
+FTCLB-V10-D20-H30-T4-L20-TCB-CC1	FTCLB-V10-D20-H30-T4-L20-TCB-CC1: one alteration per code, not TCB-CC1
+FTCLB-V10-D20-H30-T4-L20-SLC	FTCLB-V10-D20-H30-T4-L20-SLC: the alteration SLC is printed (2019 US catalog p.2330-2331) but not drawn here; drawn: CC; without a change of shape: TCB to TCE, TSA to TSE, VKC
+FTCLB-V10-D20-H30-T4-L20-MC3	FTCLB-V10-D20-H30-T4-L20-MC3: the alteration MC3 is printed (2019 US catalog p.2330-2331) but not drawn here; drawn: CC; without a change of shape: TCB to TCE, TSA to TSE, VKC
+FTCLB-V10-D20-H30-T4-L20-WCC2.5	FTCLB-V10-D20-H30-T4-L20-WCC2.5: the alteration WCC2.5 is not printed (2019 US catalog p.2330-2331)
+FTCLB-V10-D20-H30-T4-L20-KC	FTCLB-V10-D20-H30-T4-L20-KC: the alteration KC is not printed (2019 US catalog p.2330-2331)
+FTCLB-V10-D20-H30-T4-L20-CC4.5	FTCLB-V10-D20-H30-T4-L20-CC4.5: CC goes in 0.5 mm steps and stays under (D - V)/2 - 0.5, 4.5 mm (2019 US catalog p.2330-2331)
+FTCLB-V10-D20-H30-T4-L20-CC1.2	FTCLB-V10-D20-H30-T4-L20-CC1.2: CC goes in 0.5 mm steps and stays under (D - V)/2 - 0.5, 4.5 mm (2019 US catalog p.2330-2331)
+FTCLBB-V2.6-D10-H12-T3-L15-CC3.5	FTCLBB-V2.6-D10-H12-T3-L15-CC3.5: CC goes in 0.5 mm steps and stays under (D - V)/2 - 0.5, 3.2 mm (2019 US catalog p.2330-2331)
+FTCLB-V18-D20-H30-T4-L20-CC0.5	FTCLB-V18-D20-H30-T4-L20-CC0.5: CC goes in 0.5 mm steps and stays under (D - V)/2 - 0.5, 0.5 mm (2019 US catalog p.2330-2331)
+FTCLB-V10-D20-H30-T10-L11-CC1	FTCLB-V10-D20-H30-T10-L11-CC1: CC 1 does not fit on the 1 mm beyond the flange
+FTCLB-V3-D5-H8-T4-L12-VKC	FTCLB-V3-D5-H8-T4-L12-VKC: VKC needs D 6 and V 3 or more (2019 US catalog p.2330-2331)
+FTCLB-V9.5-D20-H30-T4-L50-VKC	FTCLB-V9.5-D20-H30-T4-L50-VKC: VKC needs L of at most V x 5, 47.5 mm (2019 US catalog p.2330-2331)
+FTCLB-V25-D30-H33-T4-L50-VKC	FTCLB-V25-D30-H33-T4-L50-VKC: VKC needs D - V of 6 mm or more for D 30 (2019 US catalog p.2330-2331)
+TCLB102060	`TCLB102060` is not a MISUMI flanged collar ordering code; written as in TCLB10-20-60
+FTCLB-V10.5D20-H30-T4-L23.8	FTCLB-V10.5D20-H30-T4-L23.8: did you mean FTCLB-V10.5-D20-H30-T4-L23.8?
+FTCLS-VMA4-D10-H13-T18	`FTCLS-VMA4-D10-H13-T18` is not a MISUMI flanged collar ordering code; written as in FTCLB-V10.5-D20-H30-T4-L23.8
+TCLB10-20	`TCLB10-20` is not a MISUMI flanged collar ordering code; written as in TCLB10-20-60

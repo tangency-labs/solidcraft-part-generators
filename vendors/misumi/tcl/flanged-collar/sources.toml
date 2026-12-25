@@ -1,0 +1,79 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "ec28e800482f463e39901706c3848122d2310b003e41d7f544e587da381ce4f0"
+catalogue = "MISUMI FA catalog 2019 US: Metal Collars, Flanged"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2330_003.pdf"
+pages = "2330-2331 (both pages of the PDF); newest edition: _003"
+
+[[dimension]]
+id = 1
+item = "Types with their grade, material, surface treatment and hardness"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2330 table at the top"
+status = "published"
+note = "data/types.csv; merged cells read as drawn."
+
+[[dimension]]
+id = 2
+item = "V, D and L of the standard types"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2330 Standard Flange"
+status = "published"
+note = "data/sizes.csv; the table of available types beside it gives the same ends of L."
+
+[[dimension]]
+id = 3
+item = "Flange of the standard types: D + 4 wide, 5 thick"
+value = ""
+source = ["S1"]
+source_text = "printed on the figure"
+page = "2330 Standard Type"
+status = "published"
+note = "data/limits.csv; both L and the 5 run from the flange face."
+
+[[dimension]]
+id = 4
+item = "V, D, H, T and L of the configurable types"
+value = ""
+source = ["S1"]
+source_text = "printed tables"
+page = "2330 Configurable Dimensions (Standard Grade), 2331 (Precision Grade)"
+status = "published"
+note = "data/fields.csv and data/ranges.csv; T in 1 mm steps for the standard grade, 0.5 mm for the precision grade."
+
+[[dimension]]
+id = 5
+item = "Least walls, H - D, T and L against V"
+value = ""
+source = ["S1"]
+source_text = "printed notes"
+page = "2330 and 2331 Machining Conditions"
+status = "published"
+note = "data/limits.csv and data/ranges.csv. The third condition, D/10 <= L, always holds for L from 10 and D to 60."
+
+[[dimension]]
+id = 6
+item = "Tolerance alterations TCB to TCE and TSA to TSE"
+value = ""
+source = ["S1"]
+source_text = "printed tables"
+page = "2331 Alterations"
+status = "published"
+note = "data/alterations.csv; the cell under TSC repeats the ordering code TSB, the heading is taken."
+
+[[dimension]]
+id = 7
+item = "Alterations VKC and CC, and the types that take none"
+value = ""
+source = ["S1"]
+source_text = "printed table and notes"
+page = "2331 Alterations"
+status = "published"
+note = "data/ranges.csv, column v_gap_h7, and data/limits.csv; CC in 0.5 mm steps, under (D - V)/2 - 0.5, on the end away from the flange as the figure draws it."

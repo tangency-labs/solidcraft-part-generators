@@ -1,0 +1,9 @@
+key,form,material,surface,source,page,status
+WSRB,fixed,1045 carbon steel or equivalent,black oxide,S1,2319,published
+WSRM,fixed,1045 carbon steel or equivalent,electroless nickel plating,S1,2319,published
+WSRS,fixed,304 stainless steel,none printed,S1,2319,published
+FWSRC,conf,1045 carbon steel or equivalent,none printed,S1,2319,published
+FWSRB,conf,1045 carbon steel or equivalent,black oxide,S1,2319,published
+FWSRM,conf,1045 carbon steel or equivalent,electroless nickel plating,S1,2319,published
+FWSRA,conf,2017 aluminum alloy,clear anodize,S1,2319,published
+FWSRS,conf,304 stainless steel,none printed,S1,2319,published

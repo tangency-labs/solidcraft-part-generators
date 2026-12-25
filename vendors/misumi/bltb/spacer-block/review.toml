@@ -1,0 +1,70 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "244e8a78515b91cf020e8ac7d23493994035bf1a"
+sources_hash = "sha256:8aceefd022ac44181a8b88acfd7ae1992aa0911e89f0bf87619b39402a8f10df"
+method = "Rendered p.2228 large and wrote down every type, size, drawing letter with the feature its extension lines end at, and the holes before opening the generator. Then compared data/ by script with that transcription, and traced each letter through the reader tables, the code reader, the recipe and the checker. The catalog PDF has the sha256 in sources.toml. The tap drills are not printed and were not compared with any source. Not checked: nothing was built or run, neither the design nor its check nor the code reader; the reader, the recipe and the checker were read as text."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "M, N, T for steel and stainless steel and for aluminum alloy, both B ranges and the smallest X of No. 4, 5, 6 and 8 agree in both size tables."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "X Dimension Details: all 24 cells agree; the cells of A 60, 75 and 100 are merged, and No. 4 and 5 share a column. X runs from each side face to the hole axis, the axis lies at T/2; the recipe puts the holes at x and a - x in the middle of T."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "A 32 to 125 and X up to 35 by 1 mm, A - 2 x X at least 16, B by 5 mm (standard) or 1 mm (configurable), B +-0.05 agree. A is the long side, B the height along the holes, T the thickness."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "M x 2 runs from the end face to the end of the full thread, from both ends (2x2-M). Up to B = M x 4 the taps go through: one threaded hole from face to face. Above that and up to B = M x 6 only the pilots go through: two threads from both ends, each M x 2 long, with plain drill between. The recipe rows taps, pilots and blind do this. The drill beyond the thread is drawn without a size, is left out and is named."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "All 14 types with material and surface treatment agree; BLTS and BLHA are dashes. 6063 stands in the size tables only."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "The figure keeps the two taps in the upper face and leaves the lower face plain, as the recipe does. NC has no limit on B, so No. 8 with B 15 or 16 is printed as offered, although a thread of 16 then reaches the other face. The note that taps go through up to B = M x 4 has no exception for NC, and the ordering example BLTA8-60-30-NC lies in that range; the figure shows blind taps and the generator follows it. not_guaranteed names this for the pilots only, not for the taps."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "The tap drills are the usual ones for coarse threads; the page prints M only, and this is named."
+
+[[holes]]
+codes = '(BLH|FLH).+'
+holes = 2
+source = "S1"
+page = "2228"
+note = "two through holes N, one near each end of A"
+
+[[holes]]
+codes = '(BLT|FLT)[BMAS](4-\d+-(1\d|2[0-4])|5-\d+-([12]\d|30)|6-\d+-([12]\d|3[0-6])|8-\d+-([123]\d|4[0-8]))(-\d+)?'
+holes = 2
+source = "S1"
+page = "2228"
+note = "B up to M x 6: two tapped holes that are open from end face to end face, by the note on taps and tap pilots"
+
+[[holes]]
+codes = '(BLT|FLT)[BMAS](4-\d+-(2[5-9]|[3-8]\d)|5-\d+-(3[1-9]|[4-8]\d)|6-\d+-(3[7-9]|[4-8]\d)|8-\d+-(49|[5-8]\d))(-\d+)?'
+holes = 4
+source = "S1"
+page = "2228"
+note = "B above M x 6: two blind tapped holes in each end face, printed 2x2-M; they do not meet"
+
+[[holes]]
+codes = '(BLT|FLT)[BMAS]\d-\d+-\d+(-\d+)?-NC'
+holes = 2
+source = "S1"
+page = "2228"
+note = "taps in the upper end face only: two tapped holes; No. 8 with B 15 or 16 is tapped through"

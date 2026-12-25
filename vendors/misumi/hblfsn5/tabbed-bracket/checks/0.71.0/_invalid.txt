@@ -1,0 +1,11 @@
+HBLFSN5C	HBLFSN5C: did you mean HBLFSN5-C?
+HBLFSN5-C-4	HBLFSN5-C-4: did you mean HBLFSN5-4-C?
+CHBLFSN5-4	CHBLFSN5-4: did you mean HBLFSN5-4?
+HBLFSNB5-SST	HBLFSNB5-SST: SST is not one printed alteration code of HBLFSNB5 (2019 US catalog p.2692); printed, one per part number: C, SET, SEU, SEP
+HBLFSN5-4-SEC	HBLFSN5-4-SEC: SEC is not one printed alteration code of HBLFSN5-4 (2019 US catalog p.2692); printed, one per part number: C, SET, SST, SEU, SSU, SEP, SSP
+HBLFSDK5-C	HBLFSDK5-C: no alteration is printed for HBLFSDK5 (2019 US catalog p.2694)
+HBLFSL5	HBLFSL5: HBLFSL5 is printed (2019 US catalog p.2692) but not made: the page prints dia 5.2 (isometric view) and dia 5.3 (side view) for the same screw holes
+HBLFSNT5	HBLFSNT5: HBLFSNT5 is printed (2019 US catalog p.2693) but not made: its cover is printed 33 long in its own views and 32 when mounted, and its wall thickness is not printed
+HBLFUD5	HBLFUD5: HBLFUD5 is printed (2019 US catalog p.2695) but not made: its back is hollow in the side view, and no view prints or shows how wide that hollow is; no depth is printed for its M5 threads either
+HBLFUD5-C	HBLFUD5-C: HBLFUD5 is printed (2019 US catalog p.2695) but not made: its back is hollow in the side view, and no view prints or shows how wide that hollow is; no depth is printed for its M5 threads either
+HABL5	HABL5: HABL5 is printed (2019 US catalog p.2694) but not made: it is a set of two plates and a screw, and the page does not print the hooks, the bends and how the parts sit in each other

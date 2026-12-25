@@ -1,0 +1,22 @@
+== FLHM5-86-50-35
+PASS      one closed body                                                        spec         1  got          1           [S1 2019 US p.2228]
+PASS      left side face at x = 0                                                spec         0  got     0.0000  +-0.002  [S1 2019 US p.2228]
+PASS      A, right side face                                                     spec        86  got    86.0000  +-0.002  [S1 2019 US p.2228]
+PASS      T/2, front face                                                        spec        -6  got    -6.0000  +-0.002  [S1 2019 US p.2228]
+PASS      T/2, rear face                                                         spec         6  got     6.0000  +-0.002  [S1 2019 US p.2228]
+PASS      lower end face at z = 0                                                spec         0  got     0.0000  +-0.002  [S1 2019 US p.2228]
+PASS      B, upper end face                                                      spec        50  got    50.0000  +-0.002  [S1 2019 US p.2228]
+PASS      hole centers                                                           spec         2  got          2           [S1 2019 US p.2228]
+PASS      left hole: X 35 mm from the left side face, T/2 from the wide faces    spec       yes  got        yes           [S1 2019 US p.2228]
+PASS      left hole: edges at z                                                  spec 0.000, 50.000  got 0.000, 50.000           [S1 2019 US p.2228] open on both end faces
+PASS      left hole: N                                                           spec       5.5  got     5.5000  +-0.002  [S1 2019 US p.2228]
+PASS      left hole: threads                                                     spec         0  got          0           [S1 2019 US p.2228]
+PASS      right hole: X 35 mm from the right side face, T/2 from the wide faces  spec       yes  got        yes           [S1 2019 US p.2228]
+PASS      right hole: edges at z                                                 spec 0.000, 50.000  got 0.000, 50.000           [S1 2019 US p.2228] open on both end faces
+PASS      right hole: N                                                          spec       5.5  got     5.5000  +-0.002  [S1 2019 US p.2228]
+PASS      right hole: threads                                                    spec         0  got          0           [S1 2019 US p.2228]
+PASS      threads of the block                                                   spec         0  got          0           [S1 2019 US p.2228]
+GAP       parallelism of the end faces                                           spec      0.02  got          -           [S1 2019 US p.2228] not geometry; never checked
+GAP       material                                                               spec 1018 carbon steel or equivalent  got          -           [S1 2019 US p.2228] not geometry; never checked
+GAP       number of holes, counted on the page                                   spec         2  got          -           [S1 p.2228] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+17/17 passed, 3 declared gaps (GAP rows: shown, not counted)

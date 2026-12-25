@@ -1,0 +1,15 @@
+key,form,holes,t_column,other,material,surface,page
+BLTB,standard,tapped,t_steel,FLTB,1018 carbon steel or equivalent,black oxide,2228
+BLTM,standard,tapped,t_steel,FLTM,1018 carbon steel or equivalent,electroless nickel plating,2228
+BLTA,standard,tapped,t_aluminum,FLTA,6063 aluminum alloy,clear anodize,2228
+BLHB,standard,through,t_steel,FLHB,1018 carbon steel or equivalent,black oxide,2228
+BLHM,standard,through,t_steel,FLHM,1018 carbon steel or equivalent,electroless nickel plating,2228
+BLHS,standard,through,t_steel,FLHS,304 stainless steel,none printed,2228
+FLTB,free,tapped,t_steel,,1018 carbon steel or equivalent,black oxide,2228
+FLTM,free,tapped,t_steel,,1018 carbon steel or equivalent,electroless nickel plating,2228
+FLTA,free,tapped,t_aluminum,,6063 aluminum alloy,clear anodize,2228
+FLTS,free,tapped,t_steel,,304 stainless steel,none printed,2228
+FLHB,free,through,t_steel,,1018 carbon steel or equivalent,black oxide,2228
+FLHM,free,through,t_steel,,1018 carbon steel or equivalent,electroless nickel plating,2228
+FLHA,free,through,t_aluminum,,6063 aluminum alloy,clear anodize,2228
+FLHS,free,through,t_steel,,304 stainless steel,none printed,2228

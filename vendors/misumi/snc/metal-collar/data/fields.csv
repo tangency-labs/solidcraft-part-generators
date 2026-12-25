@@ -1,0 +1,6 @@
+key,items,source,page,status
+V,3:58:0.5,S1,2328,published
+D,5:20:0.5|21:60:1,S1,2328,published
+L,10:100:0.5,S1,2328,published
+d_tolerance,G|H|N|X,S1,2328,published
+v_tolerance,H|N|X,S1,2328,published

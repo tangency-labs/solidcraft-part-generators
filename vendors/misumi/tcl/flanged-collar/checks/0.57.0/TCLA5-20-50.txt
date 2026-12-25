@@ -1,0 +1,18 @@
+== TCLA5-20-50
+PASS      one closed body                           spec         1  got          1           [S1 2019 US p.2330-2331]
+PASS      flange face at z = 0                      spec         0  got     0.0000  +-0.002  [S1 2019 US p.2330-2331]
+PASS      L, the other end                          spec        50  got    50.0000  +-0.002  [S1 2019 US p.2330-2331] nominal; the flange is part of L
+PASS      H/2 toward -X                             spec       -12  got   -12.0000  +-0.002  [S1 2019 US p.2330-2331] nominal; printed 0 / -0.2
+PASS      H/2 toward +X                             spec        12  got    12.0000  +-0.002  [S1 2019 US p.2330-2331] nominal; printed 0 / -0.2
+PASS      H/2 toward -Y                             spec       -12  got   -12.0000  +-0.002  [S1 2019 US p.2330-2331] nominal; printed 0 / -0.2
+PASS      H/2 toward +Y                             spec        12  got    12.0000  +-0.002  [S1 2019 US p.2330-2331] nominal; printed 0 / -0.2
+PASS      edges of the flange H at z                spec 0.000, 5.000  got 0.000, 5.000           [S1 2019 US p.2330-2331] T thick
+PASS      edges of D at z                           spec 5.000, 50.000  got 5.000, 50.000           [S1 2019 US p.2330-2331]
+PASS      edges of the bore V at z                  spec 0.000, 50.000  got 0.000, 50.000           [S1 2019 US p.2330-2331] through
+PASS      other round edges                         spec         0  got          0           [S1 2019 US p.2330-2331]
+PASS      radii of the cylinder faces               spec 2.500, 10.000, 12.000  got 2.500, 10.000, 12.000           [S1 2019 US p.2330-2331]
+PASS      threads                                   spec         0  got          0           [S1 2019 US p.2330-2331]
+GAP       chamfers of the outside edges             spec C0.5 or less, an upper limit  got          -           [S1 2019 US p.2330-2331] never checked
+GAP       material, surface treatment and hardness  spec 2017 aluminum alloy  got          -           [S1 2019 US p.2330-2331] never checked
+PASS      number of holes, counted on the page      spec         1  got          1           [S1 p.2330] one bore V from end to end through the flange and the plain part; the set screw holes of MC and WMC and the thread of VM and VMA belong to alterations that are refused
+14/14 passed, 2 declared gaps (GAP rows: shown, not counted)

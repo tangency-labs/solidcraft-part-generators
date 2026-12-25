@@ -1,0 +1,59 @@
+[meta]
+clean_room = "Public 2019 US catalog page only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "a31f1ba69e7bc60dd1797fea43d56efee00958903e6efd007af66dccc6de011f"
+catalogue = "MISUMI FA catalog 2019 US: Metal Washers, Countersunk / With Screw Holes"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2318.pdf"
+pages = "2319 (right page of the PDF 2318); no edition _002 is published"
+
+[[dimension]]
+id = 1
+item = "Types with their material and surface treatment"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2319 table at the top"
+status = "published"
+note = "data/types.csv; merged material cells read as drawn."
+
+[[dimension]]
+id = 2
+item = "D, T, E and V of the types with a fixed T"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2319 Countersunk / Standard"
+status = "published"
+note = "data/sizes.csv."
+
+[[dimension]]
+id = 3
+item = "D, V, E and T of the fully configurable types"
+value = ""
+source = ["S1"]
+source_text = "printed table and notes"
+page = "2319 Countersunk / Configurable Dimensions"
+status = "published"
+note = "data/fields.csv; V 2.0, 2.6 and 3 to 30 in 0.5 mm steps; E <= T; (D - V)/2 - E >= 2."
+
+[[dimension]]
+id = 4
+item = "Angle of the countersink"
+value = ""
+source = ["S1"]
+source_text = "printed on the figure"
+page = "2319 side view"
+status = "published"
+note = "data/limits.csv; E runs from the face with the wide end of the cone to the place where the cone meets the hole V."
+
+[[dimension]]
+id = 5
+item = "Alteration TKC"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "2319 Alterations"
+status = "published"
+note = "For the fully configurable countersunk types only."

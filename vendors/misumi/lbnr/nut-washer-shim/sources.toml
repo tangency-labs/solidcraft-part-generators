@@ -6,24 +6,24 @@ clean_room = "Clean-room: only MISUMI's public 2019 US FA catalog pages (text an
 
 [[source]]
 id = "S1"
-sha256 = "3a354ac4ef81a221dc144e5057feac91e2c672b09ca6a3babc0cfa616cedd4c0"
+sha256 = "c905744d57bb8731d3f4608fb43c6ac7f02e122a3a6a21274492e1bfb9fa195a"
 catalogue = "MISUMI FA catalog 2019 US: Nuts (LBNR, SLBNR, KNTR, SKNTR and the variants not modeled)"
-url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2428.pdf"
-pages = "2429 (right page of the PDF; the left page 2428 is self tapping screws)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2428_001.pdf"
+pages = "2429 (right page of the PDF; the left page 2428 is self tapping screws); newest edition _001, which changes only the material of ANN, not modeled"
 
 [[source]]
 id = "S2"
-sha256 = "1a4246cd9515ca3b9d8463be3d2a3abd87d6862862fd6e32c9372806458fd903"
+sha256 = "dc60056fd2f6300a2aaa26f942f2573ad898d72077fd115bd367a08873e42e4c"
 catalogue = "MISUMI FA catalog 2019 US: Flat Washers (PWF, SPWF), Spring Washers and Metal Washers"
-url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2434.pdf"
-pages = "2434 (left page of the PDF; the right page 2435 is lock washers)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2434_002.pdf"
+pages = "2434 (left page of the PDF; the right page 2435 is lock washers); newest edition _002, which changes only the spring washer materials and a lock washer note, not modeled"
 
 [[source]]
 id = "S3"
-sha256 = "70fed26824ac8150292dbe264e5822294924c59af99545135f6f78838020efb1"
+sha256 = "991fbc71d9ea1a81873c07330787312ce8f3e167680d20bb185d08e15b928f7a"
 catalogue = "MISUMI FA catalog 2019 US: Shim Rings, Standard (Sold Individually): CIMRS, CIMRB, CIMR"
-url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2346.pdf"
-pages = "2346 (left page of the PDF; the right page 2347 is shim ring packages)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2346_001.pdf"
+pages = "2346 (left page of the PDF; the right page 2347 is shim ring packages); newest edition _001, which changes only page 2347: T 0.15 and D 18 for d 6 belong to the packages and configurable rings, not to CIMRS"
 
 [[dimension]]
 id = 1

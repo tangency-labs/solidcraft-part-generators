@@ -1,0 +1,17 @@
+== MSTAM30-252-MN
+PASS      one closed body                       spec         1  got          1           [S1 2019 US p.2230]
+PASS      end next to the groove at x = 0       spec         0  got     0.0000  +-0.002  [S1 2019 US p.2230]
+PASS      L, the other end                      spec       252  got   252.0000  +-0.002  [S1 2019 US p.2230]
+PASS      D/2 toward -Y                         spec       -15  got   -15.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 29.98 to 29.993
+PASS      D/2 toward +Y                         spec        15  got    15.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 29.98 to 29.993
+PASS      D/2 toward -Z                         spec       -15  got   -15.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 29.98 to 29.993
+PASS      D/2 toward +Z                         spec        15  got    15.0000  +-0.002  [S1 2019 US p.2230] nominal; printed limits of D 29.98 to 29.993
+PASS      edges of the diameter D at x          spec 0.000, 252.000  got 0.000, 252.000           [S1 2019 US p.2230] MN: no groove
+PASS      edges of the bore (d) at x            spec 0.000, 252.000  got 0.000, 252.000           [S1 2019 US p.2230] a printed reference dimension; open from end to end
+PASS      other round edges                     spec         0  got          0           [S1 2019 US p.2230]
+PASS      radii of the cylinder faces           spec 8.000, 15.000  got 8.000, 15.000           [S1 2019 US p.2230]
+PASS      threads                               spec         0  got          0           [S1 2019 US p.2230]
+GAP       fit g6 of D                           spec limits printed  got          -           [S1 2019 US p.2230] never checked
+GAP       material and hardness                 spec 1045 carbon steel or equivalent  got          -           [S1 2019 US p.2230] never checked
+PASS      number of holes, counted on the page  spec         1  got          1           [S1 p.2230] one bore (d) from end to end
+13/13 passed, 2 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,11 @@
+key,value,meaning,source,page,status
+b_tolerance,0.05,B +-0.05 mm,S1,2228,labelled
+b_step_standard,5,"increment of B, standard types",S1,2228,labelled
+b_step_free,1,"increment of B, configurable types",S1,2228,labelled
+a_min,32,smallest A of the configurable types,S1,2228,labelled
+a_max,125,largest A of the configurable types,S1,2228,labelled
+x_max,35,largest X of the configurable types,S1,2228,labelled
+span_min,16,A - 2 x X is at least this,S1,2228,labelled
+tap_factor,2,thread depth M x 2 from each end face,S1,2228,labelled
+open_factor,4,the taps go through when B is M x 4 or less,S1,2228,labelled
+pilot_factor,6,the tap pilots go through when B is M x 6 or less,S1,2228,labelled

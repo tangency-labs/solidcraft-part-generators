@@ -1,0 +1,12 @@
+key,items
+fixed-D,10|12|14|15|20|30|40|50|60
+tconf-D,10|12|14|15|20|30
+tconf-H,1:18:0.5
+tconf-T,3:20:0.5
+conf-D,10:20:0.5|21:100:1
+conf-V,5:90:0.5
+conf-P,3:88:0.5
+conf-H,1:48:0.5
+conf-T,3:50:0.5
+walls-std,std1|std2
+walls-o1,o11|o12|o13|o14|o15

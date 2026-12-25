@@ -1,0 +1,5 @@
+key,m,n,t_steel,t_aluminum,b_min_tapped,b_max_tapped,b_min_through,b_max_through,x_min,source,page,status
+4,4,4.5,9,10,15,80,10,50,6,S1,2228,published
+5,5,5.5,12,12,15,80,10,50,6,S1,2228,published
+6,6,6.5,16,15,15,80,10,60,7,S1,2228,published
+8,8,9,22,20,15,80,10,80,8,S1,2228,published

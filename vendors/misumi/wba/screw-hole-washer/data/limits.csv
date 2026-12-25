@@ -1,0 +1,5 @@
+key,value,meaning,source,page,status
+gap,4,Q is at least V + d + 4,S1,2319,published
+fc_min,2,least FC,S1,2319,published
+fc_floor,2,"T - FC, the least floor under a blind hole",S1,2319,published
+fc_v_min,10,least V of a blind hole,S1,2319,published

@@ -1,0 +1,41 @@
+id = "misumi.wta.tapped-washer"
+name = "MISUMI tapped metal washers (WTAB, TWTAB and FWTAB types)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "WTAB20-8-10"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Tapped washer", "Threaded washer", "WTAB", "TWTAB", "FWTAB"]
+keywords = ["washer", "tapped washer", "threaded washer", "round nut", "threaded spacer"]
+vendor   = "MISUMI"
+
+[[declares.matches]]
+id         = "tapped-washer"
+generator  = "wta-tapped-washer"
+pattern    = '^(?P<type>T?WTA[BMS]|FWTA(?:AB|[CBMAS]))(?P<rest>[0-9.]+-[0-9.]+-[0-9.]+|-D[0-9.]+-M[0-9.]+-T[0-9.]+(?:-WSC\d+)?)$'
+flags      = "i"
+confidence = "exact"
+params     = { part_type = "{type}", rest = "{rest}" }
+examples          = ["WTAB12-6-5", "TWTAB12-6-5.5", "FWTAM-D20-M5-T4.5", "FWTAS-D15-M6-T15-WSC10"]
+negative_examples = ["WTAB12-6", "FWS-D20-V10-T5", "WZAS15-10"]
+
+[inputs]
+part_type = { choices = ["WTAB", "WTAM", "WTAS", "TWTAB", "TWTAM", "TWTAS", "FWTAC", "FWTAB", "FWTAM", "FWTAA", "FWTAAB", "FWTAS"] }
+d = { min = 6, max = 100 }
+t = { min = 3, max = 50 }
+
+[guarantee]
+not_guaranteed = [
+  "The two chamfers of the outside edges are printed as a range, C0.2 to 0.5, and are not drawn.",
+  "The tap drill is not printed (approximate). The thread is cosmetic, with the coarse pitch the page prints, and runs from face to face.",
+  "SolidCraft has no thread M2.6: FWTA washers with M2.6 have the bore at its tap drill and no thread feature.",
+  "The page prints a least WSC, M + 4, and no largest one. A width of D or more would cut nothing and is refused.",
+  "D (0 / -0.2) and T (+-0.1) are drawn at their nominal values. WSC has no printed tolerance.",
+  "Surface roughness, material and surface treatment are stated as printed and are never checked. The catalog prints no weight, so there is no mass check."
+]
