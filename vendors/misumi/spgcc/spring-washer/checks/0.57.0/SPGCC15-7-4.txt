@@ -1,0 +1,34 @@
+== SPGCC15-7-4
+PASS      one closed body                                           spec         1  got          1           [S1 2019 US p.2546]
+PASS      from X                                                    spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2546]
+PASS      to X                                                      spec         6  got     6.0000  +-0.005  [S1 2019 US p.2546]
+PASS      from Y                                                    spec     -7.45  got    -7.4500  +-0.005  [S1 2019 US p.2546]
+PASS      to Y                                                      spec      7.45  got     7.4500  +-0.005  [S1 2019 US p.2546]
+PASS      from Z                                                    spec     -7.45  got    -7.4500  +-0.005  [S1 2019 US p.2546]
+PASS      to Z                                                      spec      7.45  got     7.4500  +-0.005  [S1 2019 US p.2546]
+PASS      circular edges of the outline                             spec         7  got          7           [S1 2019 US p.2546]
+PASS      bore in the free end of the hub: x                        spec         0  got     0.0000  +-0.005  [S1 2019 US p.2546]
+PASS      bore in the free end of the hub: radius                   spec       2.1  got     2.1000  +-0.005  [S1 2019 US p.2546]
+PASS      free end of the hub, inner circle of the chamfer: x       spec         0  got    -0.0000  +-0.005  [S1 2019 US p.2546]
+PASS      free end of the hub, inner circle of the chamfer: radius  spec      2.45  got     2.4500  +-0.005  [S1 2019 US p.2546]
+PASS      free end of the hub, outer circle of the chamfer: x       spec         1  got     1.0000  +-0.005  [S1 2019 US p.2546]
+PASS      free end of the hub, outer circle of the chamfer: radius  spec      3.45  got     3.4500  +-0.005  [S1 2019 US p.2546]
+PASS      hub at the flange: x                                      spec         4  got     4.0000  +-0.005  [S1 2019 US p.2546]
+PASS      hub at the flange: radius                                 spec      3.45  got     3.4500  +-0.005  [S1 2019 US p.2546]
+PASS      flange, face at the hub: x                                spec         4  got     4.0000  +-0.005  [S1 2019 US p.2546]
+PASS      flange, face at the hub: radius                           spec      7.45  got     7.4500  +-0.005  [S1 2019 US p.2546]
+PASS      bore in the flange: x                                     spec         6  got     6.0000  +-0.005  [S1 2019 US p.2546]
+PASS      bore in the flange: radius                                spec       2.1  got     2.1000  +-0.005  [S1 2019 US p.2546]
+PASS      flange, outer face: x                                     spec         6  got     6.0000  +-0.005  [S1 2019 US p.2546]
+PASS      flange, outer face: radius                                spec      7.45  got     7.4500  +-0.005  [S1 2019 US p.2546]
+PASS      L free end of the hub to the outer face of the flange     spec         6  got     6.0000  +-0.005  [S1 2019 US p.2546]
+PASS      T flange                                                  spec         2  got     2.0000  +-0.005  [S1 2019 US p.2546]
+PASS      H flange diameter, middle of the printed limits 0/-0.2    spec      14.9  got    14.9000  +-0.005  [S1 2019 US p.2546]
+PASS      D hub diameter, middle of the printed limits 0/-0.2       spec       6.9  got     6.9000  +-0.005  [S1 2019 US p.2546]
+PASS      C1 on the free end of the hub                             spec         1  got     1.0000  +-0.005  [S1 2019 US p.2546]
+PASS      N bore, middle of the printed limits +0.1/+0.3            spec       4.2  got     4.2000  +-0.005  [S1 2019 US p.2546]
+PASS      volume from the printed letters                           spec     405.4  got   405.3859  +-0.00810772 [S1 2019 US p.2546] mm3; a tapped bore with its measured radius
+GAP       corner between hub and flange                             spec not checked  got          -           [S1 2019 US p.2546] printed as a limit, R0.5 or less; drawn sharp
+GAP       material, surface treatment, color and roughness          spec not checked  got          -           [S1 2019 US p.2546] stated on the page, not geometry
+PASS      number of holes, counted on the page                      spec         1  got          1           [S1 p.2546] one plain bore N, through hub and flange
+30/30 passed, 2 declared gaps (GAP rows: shown, not counted)

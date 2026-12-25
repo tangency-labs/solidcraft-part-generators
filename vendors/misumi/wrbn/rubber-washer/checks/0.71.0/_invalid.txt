@@ -1,0 +1,12 @@
+WRBN18-10-5	WRBN18-10-5: D 18 mm is not offered for WRBN (2019 US catalog p.2572); offered: 6, 8, 10, 12, 15, 20, 25, 30, 35, 40, 50, 60
+WRBNA20-16-5	WRBNA20-16-5: V 16 mm is not offered for WRBNA20 (2019 US catalog p.2572); offered: 5, 6, 8, 10, 12
+WRBF20-10-10	WRBF20-10-10: T 10 mm is not offered for WRBF20 (2019 US catalog p.2572); offered: 3, 5
+FWRBN-D101-V20-T5	FWRBN-D101-V20-T5: D 101 mm is outside the printed range 6 to 100 mm for FWRBN (2019 US catalog p.2572)
+FWRBC-D20-V15-T5	FWRBC-D20-V15-T5: V 15 mm is outside the printed range for D 20 mm (2019 US catalog p.2572): 0 for no hole, or 2 to 14 mm
+FWRBC-D7-V2-T5	FWRBC-D7-V2-T5: V 2 mm is outside the printed range for D 7 mm (2019 US catalog p.2572): 0 for no hole only
+FWRBR-D50-V8-T5	FWRBR-D50-V8-T5: V 8 mm is outside the printed range for D 50 mm (2019 US catalog p.2572): 0 for no hole, or 10 to 44 mm
+FWRBW-D20-V10-T11	FWRBW-D20-V10-T11: T 11 mm is outside the printed range 1 to 10 mm for FWRBW (2019 US catalog p.2572)
+FWUNS-D19-V3-T4.5	`FWUNS-D19-V3-T4.5` is not a MISUMI rubber washer ordering code; write FWUNS-D<D>-V<V>-T<T>, such as FWUNS-D35-V18-T8
+FWUNS19-3-5	`FWUNS19-3-5` is not a MISUMI rubber washer ordering code; write FWUNS-D<D>-V<V>-T<T>, such as FWUNS-D35-V18-T8
+WUNS-D19-V3-T5	`WUNSD19-V3-T5` is not a MISUMI rubber washer ordering code; write WUNS<D>-<V>-<T>, such as WUNS20-10-5
+WRBS20-10	`WRBS20-10` is not a MISUMI rubber washer ordering code; write WRBS<D>-<V>-<T>, such as WRBS20-10-5
