@@ -17,6 +17,7 @@ so the longest E depends on D and A; a refusal names it.
 
 Printed but refused, because they are not modeled: the alterations GDC, AC, DKM, DKP, DKG and DKH. The page's second example,
 `BLPSTTAG8-L29.3-38.3-A15`, has no E and is a misprint; it is refused too.
+Its example `LPSTAP6-L18.5-E4.0-A45-AC` is refused for its E: 4.0 leaves no tip of 0.73 mm on D 6 at 45 degrees, by the page's own limit. `codes.txt` has it with E1.0.
 
 ## What is modeled
 
