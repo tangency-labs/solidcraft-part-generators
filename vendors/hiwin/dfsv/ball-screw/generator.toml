@@ -50,5 +50,6 @@ not_guaranteed = [
   "The return tubes are one block of the printed largest width W and height H from the axis on each of the two sides where the drawing shows them (appearance, approximate); its length along the nut is scaled from the drawing.",
   "No fit length is printed for this type: the whole barrel is drawn at the nominal diameter D g6.",
   "The neck behind the flange, the edge chamfers and the recesses at the nut ends are drawn without a size and are left out.",
+  "The flat milled into the barrel under the return tubes is drawn without a size and is left out.",
   "Options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1, C2, Q1), left hand threads and any other start type are refused. Load ratings, preload, mass, material and accuracy are stated or left out and never checked."
 ]
