@@ -174,6 +174,7 @@ fn resolve(fields) {
     props.applicable_screw = cell("sizes", size, "screw");
     props.length_range = length_range(stroke);
     props.allowable_load = load_of(typ, size);
+    props.screw_length_note = "Screw length isn't printed in the catalog; we use stroke + 10 mm. Measure yours before you rely on it.";
     props.description = described(number, callout);
     #{ configuration: key, parameters: params, properties: props }
 }

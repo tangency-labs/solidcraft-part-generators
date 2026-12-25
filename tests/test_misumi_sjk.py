@@ -395,5 +395,22 @@ class Readers(unittest.TestCase):
                     self.assertIsNone(python[0])
 
 
+class ScrewLengthNote(unittest.TestCase):
+    def test_the_note_is_on_every_screw_jack_and_the_outside_is_printed(self):
+        """The drawn screw length is told on the part itself; the outside comes from the printed S + 10 of the nut and 10 of the head alone."""
+        note = "Screw length isn't printed in the catalog; we use stroke + 10 mm. Measure yours before you rely on it."
+        seen = 0
+        for code in (c.code for c in GEN.codes() if c.valid):
+            design, _ = rhai_reader.read(GEN.dir, code)
+            reply = READERS[design].parse(code)[0]
+            shown = reply['properties'].get('screw_length_note')
+            self.assertEqual(shown, note if code.startswith('SJK') else None, code)
+            seen += shown is not None
+        self.assertGreater(seen, 0)
+        recipe = {c['params']['name']: c['params']['expression'] for c in json.loads((GEN.dir / 'parametric/sjk-screw-jack/sjk-screw-jack.recipe.json').read_text())['commands']
+                  if c['command'] == 'parameters.add'}
+        self.assertEqual((recipe['length'], recipe['nut_h'], recipe['screw_l']), ('nut_h+head_h', 'stroke+10', 'stroke+10'))
+
+
 if __name__ == '__main__':
     unittest.main()
