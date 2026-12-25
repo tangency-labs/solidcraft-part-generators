@@ -1,0 +1,41 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-24"
+commit = "24ca6df6c5dcfe546fef8a53f44499402705c1d7"
+sources_hash = "sha256:e1648cf2cecbdb7b11673f3619c105629fd802400978d41249030bfd7f67927c"
+method = "Read the cited page rendered large before opening the generator, wrote down the feature each printed size ends at, then compared. Every data cell of the size tables was compared by script with values typed from the rendered page. Drawn-only sizes were recomputed from the vector coordinates of the PDF. The recipe was followed by hand from the data to each face, with left and right, front and back in words. The page has no newer edition (_001 and _002 answer 404). Not checked: the built part (nothing was built, no tool of the repository was run except the hash), the wording and the refusals of the code readers in SolidCraft, the facing pages, other editions of the catalog in other regions."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "2914: all 12 rows and 23 columns agree. A, F and J run along the extrusion, K across it; h and L start at the mounting face, H at the post bore. LCSA prints Ra 5, 6, 8, 6, 8, 9 for B + 2 = 12, 14, 18, 14, 18, 20: B/2, so 1 mm less than half the width; its ends are drawn as half circles. LCSBN prints half of B + 2. The model uses the printed Ra and names the 2 mm flat. The counterbore of the mounting holes is d1 in the drawing and b1 in the table; b1 is right: d1 (6.5) would be smaller than the hole b (6.6) on LCSBN6-8. The source note names it. h also carries a printed tolerance of +/-0.1, which not_guaranteed does not list beside those of D and K."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "2914: 5 and 6 are the base without the key, the key stands 1 out of the mounting face. Its four upright corners have Rb; the round Rb at the front edge of the base is left out and named."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "2914: B + 2 is printed in both top views. Across the extrusion the block is B wide on LCSA and E wide on LCSBN."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "2914: d and its counterbore d1 lie on one side of the slit, MA goes through the other. LCSA: bore across the extrusion, screw along it. LCSBN: bore along the extrusion, screw across it, mounting holes counterbored in the front. By calculation the counterbore ends L - h - H - d1/2 before the end face: 0.75 mm on the 6 and 8 mm posts, so it cuts 0.25 mm into the end round of 1 mm; exactly 1.0 mm on the 10 and 12 mm posts, so there it only touches the start of the round. This contact line is the place to look at first when the part is built."
+
+[[holes]]
+codes = 'LCSA(5-(6|8|10)|6-(8|10|12))'
+holes = 5
+source = "S1"
+page = "2914"
+note = "two mounting holes, the post bore, and the clamping screw across the slit: a counterbored hole on one side and a tapped hole on the other"
+
+[[holes]]
+codes = 'LCSBN(5-(6|8|10)|6-(8|10|12))'
+holes = 5
+source = "S1"
+page = "2914"
+note = "two counterbored mounting holes, the post bore, and the clamping screw across the slit: a counterbored hole on one side and a tapped hole on the other"
