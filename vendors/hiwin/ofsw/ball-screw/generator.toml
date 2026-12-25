@@ -1,0 +1,57 @@
+id = "hiwin.ofsw.ball-screw"
+name = "HIWIN OFSW ball screws, ground single nut with offset lead preload, round flange and return tubes inside the nut diameter"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.57.0"
+preview_code = "R32-10A1-OFSW-250-350-0.018"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Ball screw", "OFSW ball screw", "OFSW"]
+keywords = ["ball screw", "ground ball screw", "offset lead", "preloaded ball nut", "flanged ball nut", "external recirculation", "linear motion"]
+vendor   = "HIWIN"
+
+[[declares.matches]]
+id         = "nut"
+generator  = "ofsw-ball-screw"
+pattern    = '^(?P<start>1?R)(?P<dia>16|20|25|28|32|36|40|45|50|55|63|70)-(?P<turns>[0-9.]+[ABC][0-9])-OFSW$'
+flags      = "i"
+confidence = "exact"
+params     = { start = "{start}", dia = "{dia}", turns = "{turns}" }
+examples          = ["R32-10A1-OFSW", "1R32-10A1-OFSW"]
+negative_examples = ["R32-10A1-FSW", "2R32-10A1-OFSW"]
+
+[[declares.matches]]
+id         = "nut-on-shaft"
+generator  = "ofsw-ball-screw"
+pattern    = '^(?P<start>1?R)(?P<dia>16|20|25|28|32|36|40|45|50|55|63|70)-(?P<turns>[0-9.]+[ABC][0-9])-OFSW-(?P<tail>[0-9]+-[0-9]+-0\.0[0-9]+)$'
+flags      = "i"
+confidence = "exact"
+params     = { start = "{start}", dia = "{dia}", turns = "{turns}", tail = "{tail}" }
+examples          = ["R32-10A1-OFSW-800-1000-0.018"]
+negative_examples = ["R32-10A1-OFSW-1000", "R32-10A1-OFSW-800-1000-0.018-M"]
+
+[inputs]
+start = { choices = ["R", "1R"] }
+dia = { choices = ["16", "20", "25", "28", "32", "36", "40", "45", "50", "55", "63", "70"] }
+
+[guarantee]
+not_guaranteed = [
+  "The shaft is a plain cylinder at the nominal diameter (appearance, approximate) over the whole total length. Its ends are machined to the customer's drawing; none is printed for OFSW on p.82-83, so none is drawn. The thread length is stated on the part and not drawn, and the catalog does not say where along the shaft it lies.",
+  "The bore of the nut is drawn at the nominal diameter of the shaft (appearance, approximate). Screw and nut touch there and do not overlap. Ball groove, balls, ball return and wipers are left out.",
+  "The nut stands in the middle of the shaft: a chosen place, not a catalog dimension. The flange is on the left.",
+  "Longest shafts are those of Table 4.10 for the accuracy grade; longer ones are available upon request and are refused here.",
+  "Oil hole: its thread 1/8PT is printed; its distance from the flange face and its depth are scaled from the drawing (the smallest result over every printed length of the same view, rounded down to 0.1 mm). Its passage to the balls has no size and is left out.",
+  "The 1/8PT oil hole is a plain blind bore of 8.566 mm (approximate); the taper thread is not modeled.",
+  "Behind the fit length the barrel is printed D -0.1/-0.3 and is drawn at D -0.2, the middle. The fit diameter D g6 is drawn at its nominal size.",
+  "The neck behind the flange, the edge chamfers and the recesses at the nut ends are drawn without a size and are left out.",
+  "The barrel is drawn round. The flat on one side of it that holds the return tubes and their cover has no printed size and is left out.",
+  "Finished screws with machined ends (p.129 to p.142) are not made. Eight models are refused because those pages print another nut for them, and six because they are printed only as finished screws; data/refused.csv names each one.",
+  "The fourteen models with two thread starts of p.84 are not made and are refused with that reason.",
+  "16-5A1, 25-4B1, 25-4B2, 32-12A1, 32-12B1, 36-16B1: the printed 1/8PT oil hole is left out, because its place scaled from the drawing does not lie inside the flange.",
+  "Options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1, C2, Q1), left hand threads and more than one start are refused. Load ratings, preload, mass, material and accuracy are stated or left out and never checked."
+]

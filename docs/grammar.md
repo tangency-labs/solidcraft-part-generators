@@ -177,6 +177,22 @@ printed page numbers.
 Without the lengths the code is the nut alone; diameters 15 and 60 are offered only so. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
 C2, Q1) and every other start type.
 
+## hiwin.ofsw.ball-screw
+
+`{start}{diameter}-{lead}{turns}-OFSW[-{thread length}-{total length}-{accuracy}]`, for example `R32-10A1-OFSW-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the OFSW table, without the eight models of data/refused.csv that also stand on p.129 to p.142 | pp.82-83 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
 ## misumi.spj.hollow-shaft
 
 `{type}{D}-{L}[-M{thread}][-SC{n}][-DKC][-LKC]`, for example `SPJ20-350` or `SPTR30-730-M20-SC8`. Source: MISUMI FA catalog 2019 US, pp.276 and 277.

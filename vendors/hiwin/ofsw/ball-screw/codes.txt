@@ -1,0 +1,139 @@
+# The nut alone, one code for every printed size that is offered this way.
+R16-5B1-OFSW
+R16-5A1-OFSW
+R20-5B1-OFSW
+R20-5A2-OFSW
+R20-6B1-OFSW
+R25-4B1-OFSW
+R25-4B2-OFSW
+R25-5B1-OFSW
+R25-5A2-OFSW
+R25-5C1-OFSW
+R25-6A2-OFSW
+R25-6C1-OFSW
+R25-10A1-OFSW
+R28-5B1-OFSW
+R28-6A2-OFSW
+R32-5B1-OFSW
+R32-5A2-OFSW
+R32-5C1-OFSW
+R32-6B1-OFSW
+R32-6A2-OFSW
+R32-6C1-OFSW
+R32-8A2-OFSW
+R32-8C1-OFSW
+R32-10A1-OFSW
+R32-12A1-OFSW
+R32-12B1-OFSW
+R36-6B1-OFSW
+R36-6B2-OFSW
+R36-10A1-OFSW
+R36-16B1-OFSW
+R40-5B1-OFSW
+R40-6B2-OFSW
+R40-8B1-OFSW
+R40-8C1-OFSW
+R40-10C1-OFSW
+R40-16A1-OFSW
+R45-12B1-OFSW
+R50-5A2-OFSW
+R50-5A3-OFSW
+R50-6B2-OFSW
+R50-8B1-OFSW
+R50-8B2-OFSW
+R50-10C1-OFSW
+R50-12B1-OFSW
+R55-10C1-OFSW
+R55-12B1-OFSW
+R63-8A2-OFSW
+R63-10B2-OFSW
+R63-12B1-OFSW
+R63-16B1-OFSW
+R63-20A1-OFSW
+R70-10B1-OFSW
+R70-12B1-OFSW
+# On a shaft: the longest one of each diameter and a short one.
+R16-5A1-OFSW-1310-1410-0.018
+R16-5B1-OFSW-58-95-0.018
+R20-6B1-OFSW-1300-1400-0.008
+R20-5B1-OFSW-60-97-0.018
+R25-10A1-OFSW-900-1000-0.0035
+R25-4B1-OFSW-48-85-0.018
+R28-6A2-OFSW-2900-3000-0.023
+R28-5B1-OFSW-60-97-0.018
+R32-12B1-OFSW-2400-2500-0.012
+R32-5B1-OFSW-62-99-0.018
+R36-16B1-OFSW-1700-1800-0.005
+R36-6B1-OFSW-68-105-0.018
+R40-16A1-OFSW-2800-2900-0.006
+R40-5B1-OFSW-65-102-0.018
+R45-12B1-OFSW-3900-4000-0.018
+R45-12B1-OFSW-132-169-0.018
+R50-12B1-OFSW-4400-4500-0.008
+R50-5A2-OFSW-74-111-0.018
+R55-12B1-OFSW-1900-2000-0.0035
+R55-10C1-OFSW-130-167-0.018
+R63-20A1-OFSW-6800-6900-0.023
+R63-8A2-OFSW-108-145-0.018
+R70-12B1-OFSW-7000-7100-0.012
+R70-10B1-OFSW-112-149-0.018
+R32-10A1-OFSW-800-1000-0.018
+R32-10A1-OFSW-250-350-0.018
+1R32-10A1-OFSW-800-1000-0.018
+1R32-10A1-OFSW
+# Refused, with the reason both readers give.
+!R32-7T4-OFSW  # R32-7T4-OFSW: model 32-7T4 is not in the OFSW table (HIWIN S99TE22-2009 p.82-83); offered for diameter 32: 32-5B1, 32-5A2, 32-5C1, 32-6B1, 32-6A2, 32-6C1, 32-8A2, 32-8C1, 32-10A1, 32-12A1, 32-12B1
+!R40-10X9-OFSW  # R40-10X9-OFSW: model 40-10X9 is not in the OFSW table (HIWIN S99TE22-2009 p.82-83); offered for diameter 40: 40-5B1, 40-6B2, 40-8B1, 40-8C1, 40-10C1, 40-16A1
+!R32-10A1-OFSW-1000  # R32-10A1-OFSW-1000: after OFSW the code has <thread length>-<total length>-<accuracy>, such as R32-10A1-OFSW-800-1000-0.018, or nothing for the nut alone (HIWIN S99TE22-2009 p.39)
+!R32-10A1-OFSW-800-1000  # R32-10A1-OFSW-800-1000: after OFSW the code has <thread length>-<total length>-<accuracy>, such as R32-10A1-OFSW-800-1000-0.018, or nothing for the nut alone (HIWIN S99TE22-2009 p.39)
+!R32-10A1-OFSW-800-1000-0.018-X  # R32-10A1-OFSW-800-1000-0.018-X: after OFSW the code has <thread length>-<total length>-<accuracy>, such as R32-10A1-OFSW-800-1000-0.018, or nothing for the nut alone (HIWIN S99TE22-2009 p.39)
+!R32-10A1-OFSW-800.5-1000-0.018  # R32-10A1-OFSW-800.5-1000-0.018: thread length 800.5 is not a whole number of millimeters from 1 to 99999 (HIWIN S99TE22-2009 p.39)
+!R32-10A1-OFSW-800-0-0.018  # R32-10A1-OFSW-800-0-0.018: total length 0 is not a whole number of millimeters from 1 to 99999 (HIWIN S99TE22-2009 p.39)
+!R32-10A1-OFSW-800-1000-0.050  # R32-10A1-OFSW-800-1000-0.050: accuracy 0.050 is not offered (HIWIN S99TE22-2009 p.15); offered: 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023
+!R32-10A1-OFSW-800-1000-0.01  # R32-10A1-OFSW-800-1000-0.01: accuracy 0.01 is not offered (HIWIN S99TE22-2009 p.15); offered: 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023
+!R32-10A1-OFSW-800-1000-C5  # R32-10A1-OFSW-800-1000-C5: accuracy C5 is not offered (HIWIN S99TE22-2009 p.15); offered: 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023
+!R32-10A1-OFSW-1001-1000-0.018  # R32-10A1-OFSW-1001-1000-0.018: thread length 1001 mm is longer than total length 1000 mm (HIWIN S99TE22-2009 p.39)
+!R32-10A1-OFSW-89-1000-0.018  # R32-10A1-OFSW-89-1000-0.018: thread length 89 mm is shorter than the nut, 90 mm (HIWIN S99TE22-2009 p.82)
+!R32-10A1-OFSW-800-1201-0.0035  # R32-10A1-OFSW-800-1201-0.0035: total length 1201 mm is above 1200 mm, the longest shaft of diameter 32 at 0.0035, grade C0 (HIWIN S99TE22-2009 p.36)
+!R32-10A1-OFSW-800-3001-0.018  # R32-10A1-OFSW-800-3001-0.018: total length 3001 mm is above 3000 mm, the longest shaft of diameter 32 at 0.018, grade C5 (HIWIN S99TE22-2009 p.36)
+!R32-10A1-OFSW-800-1000-0.018-D  # R32-10A1-OFSW-800-1000-0.018-D: D, biaxial movement, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10A1-OFSW-800-1000-0.018
+!R32-10A1-OFSW-800-1000-0.018-M  # R32-10A1-OFSW-800-1000-0.018-M: M, stainless steel, upon request, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10A1-OFSW-800-1000-0.018
+!R32-10A1-OFSW-800-1000-0.018-H  # R32-10A1-OFSW-800-1000-0.018-H: H, hollow shaft, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10A1-OFSW-800-1000-0.018
+!R32-10A1-OFSW-800-1000-0.018-L  # R32-10A1-OFSW-800-1000-0.018-L: L, heavy load type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10A1-OFSW-800-1000-0.018
+!R32-10A1-OFSW-800-1000-0.018-DIN  # R32-10A1-OFSW-800-1000-0.018-DIN: DIN, DIN 69051 type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10A1-OFSW-800-1000-0.018
+!R32-10A1-OFSW-800-1000-0.018-E2  # R32-10A1-OFSW-800-1000-0.018-E2: E2, self-lubrication, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10A1-OFSW-800-1000-0.018
+!R32-10A1-OFSW-800-1000-0.018-R1  # R32-10A1-OFSW-800-1000-0.018-R1: R1, rotating nut, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10A1-OFSW-800-1000-0.018
+!R32-10A1-OFSW-800-1000-0.018-C1  # R32-10A1-OFSW-800-1000-0.018-C1: C1, cool type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10A1-OFSW-800-1000-0.018
+!R32-10A1-OFSW-800-1000-0.018-C2  # R32-10A1-OFSW-800-1000-0.018-C2: C2, cool type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10A1-OFSW-800-1000-0.018
+!R32-10A1-OFSW-800-1000-0.018-Q1  # R32-10A1-OFSW-800-1000-0.018-Q1: Q1, ball spacers, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10A1-OFSW-800-1000-0.018
+!R32-10A1-OFSW-M  # R32-10A1-OFSW-M: M, stainless steel, upon request, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10A1-OFSW
+!R28-5B2-OFSW  # R28-5B2-OFSW: two nuts are printed for model 28-5B2: diameter 55, length 96 and flange 85 (HIWIN S99TE22-2009 p.82) and diameter 55, length 86 and flange 85 in the finished screw with machined ends of the same code (p.129)
+!R32-8B1-OFSW  # R32-8B1-OFSW: two nuts are printed for model 32-8B1: diameter 66, length 92 and flange 100 (HIWIN S99TE22-2009 p.82) and diameter 66, length 82 and flange 100 in the finished screw with machined ends of the same code (p.133)
+!R32-10B1-OFSW  # R32-10B1-OFSW: two nuts are printed for model 32-10B1: diameter 74, length 110 and flange 108 (HIWIN S99TE22-2009 p.82) and diameter 74, length 100 and flange 108 in the finished screw with machined ends of the same code (p.134)
+!R40-5B2-OFSW  # R40-5B2-OFSW: two nuts are printed for model 40-5B2: diameter 68, length 95 and flange 102 (HIWIN S99TE22-2009 p.83) and diameter 67, length 89 and flange 101 in the finished screw with machined ends of the same code (p.136)
+!R40-10B1-OFSW  # R40-10B1-OFSW: two nuts are printed for model 40-10B1: diameter 84, length 110 and flange 125 (HIWIN S99TE22-2009 p.83) and diameter 82, length 103 and flange 124 in the finished screw with machined ends of the same code (p.138)
+!R40-12B1-OFSW  # R40-12B1-OFSW: two nuts are printed for model 40-12B1: the six bolt holes evenly spaced on the hole circle 106 (HIWIN S99TE22-2009 p.83) and four of them at 45 degrees from the two others in the finished screw with machined ends of the same code (p.139)
+!R45-10B1-OFSW  # R45-10B1-OFSW: two nuts are printed for model 45-10B1: diameter 88, length 110 and flange 132 (HIWIN S99TE22-2009 p.83) and diameter 88, length 103 and flange 132 in the finished screw with machined ends of the same code (p.140)
+!R50-10B2-OFSW  # R50-10B2-OFSW: two nuts are printed for model 50-10B2: diameter 94, length 170 and flange 135 (HIWIN S99TE22-2009 p.83) and diameter 93, length 163 and flange 135 in the finished screw with machined ends of the same code (p.142)
+!R28-6B2-OFSW  # R28-6B2-OFSW: model 28-6B2 is not in the OFSW nut table (HIWIN S99TE22-2009 p.82-83); it is printed only as a finished screw with machined ends (p.130), which is not made here
+!R32-5B2-OFSW  # R32-5B2-OFSW: model 32-5B2 is not in the OFSW nut table (HIWIN S99TE22-2009 p.82-83); it is printed only as a finished screw with machined ends (p.131), which is not made here
+!R32-6B2-OFSW  # R32-6B2-OFSW: model 32-6B2 is not in the OFSW nut table (HIWIN S99TE22-2009 p.82-83); it is printed only as a finished screw with machined ends (p.132), which is not made here
+!R36-10B1-OFSW  # R36-10B1-OFSW: model 36-10B1 is not in the OFSW nut table (HIWIN S99TE22-2009 p.82-83); it is printed only as a finished screw with machined ends (p.135), which is not made here
+!R40-8B2-OFSW  # R40-8B2-OFSW: model 40-8B2 is not in the OFSW nut table (HIWIN S99TE22-2009 p.82-83); it is printed only as a finished screw with machined ends (p.137), which is not made here
+!R50-10B1-OFSW  # R50-10B1-OFSW: model 50-10B1 is not in the OFSW nut table (HIWIN S99TE22-2009 p.82-83); it is printed only as a finished screw with machined ends (p.141), which is not made here
+!R36-20C1-OFSW  # R36-20C1-OFSW: model 36-20C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+!R40-20C1-OFSW  # R40-20C1-OFSW: model 40-20C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+!R40-20B2-OFSW  # R40-20B2-OFSW: model 40-20B2 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+!R45-20C1-OFSW  # R45-20C1-OFSW: model 45-20C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+!R45-20B2-OFSW  # R45-20B2-OFSW: model 45-20B2 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+!R45-25C1-OFSW  # R45-25C1-OFSW: model 45-25C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+!R50-20C1-OFSW  # R50-20C1-OFSW: model 50-20C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+!R50-20B2-OFSW  # R50-20B2-OFSW: model 50-20B2 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+!R50-25C1-OFSW  # R50-25C1-OFSW: model 50-25C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+!R50-30C1-OFSW  # R50-30C1-OFSW: model 50-30C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+!R55-20C1-OFSW  # R55-20C1-OFSW: model 55-20C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+!R55-20B2-OFSW  # R55-20B2-OFSW: model 55-20B2 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+!R55-25C1-OFSW  # R55-25C1-OFSW: model 55-25C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+!R55-30C1-OFSW  # R55-30C1-OFSW: model 55-30C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+!R32-10B1-OFSW-380-629-0.018  # R32-10B1-OFSW-380-629-0.018: two nuts are printed for model 32-10B1: diameter 74, length 110 and flange 108 (HIWIN S99TE22-2009 p.82) and diameter 74, length 100 and flange 108 in the finished screw with machined ends of the same code (p.134)
+!R36-10B1-OFSW-480-739-0.018  # R36-10B1-OFSW-480-739-0.018: model 36-10B1 is not in the OFSW nut table (HIWIN S99TE22-2009 p.82-83); it is printed only as a finished screw with machined ends (p.135), which is not made here
