@@ -1634,3 +1634,14 @@ LCSB5 and LCSB6 are refused with the present name, LCSBN5 and LCSBN6.
 | SET | the screws and nuts come with the stand | alteration table |
 
 HFLANK6, HFLANK8, HFLANB6 and HFLANB8 without a printed extrusion number are refused.
+
+## misumi.hfafst.slider
+
+`{type}{number}` in one word, for example `HFAFSTA6L`. Source: MISUMI FA catalog 2019 US, p.2909.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HFAFSTA: straight web; HFAFSTB: web with a T-shaped head | part table |
+| number | 5, 6, 8; 5L, 6L, 8L: the long slider of the same section | part table |
+
+Refused: the counterbored sliders HFAFSZA, HFAFSZB and HFBFSZB, because the step on their back has no printed width and length.

@@ -1,0 +1,51 @@
+format = "solidcraft-generator/2"
+id = "hfafst-key"
+name = "MISUMI sliders for aluminum extrusions, with a guide key"
+license = "CC0-1.0"
+model = "hfafst-key.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HFAFSTA5L", "HFAFSTA6L", "HFAFSTA8L", "HFAFSTA5", "HFAFSTA6", "HFAFSTA8"] }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}'
+
+[[template]]    # something behind the part number: refused
+pattern = '{part_type}{joined}'
+
+[rows."HFAFSTA5"]
+source = "S1"
+page = "2019 US p.2909"
+status = "needs_review"
+note = "Printed table row"
+
+[rows."HFAFSTA5L"]
+source = "S1"
+page = "2019 US p.2909"
+status = "needs_review"
+note = "Printed table row"
+
+[rows."HFAFSTA6"]
+source = "S1"
+page = "2019 US p.2909"
+status = "needs_review"
+note = "Printed table row"
+
+[rows."HFAFSTA6L"]
+source = "S1"
+page = "2019 US p.2909"
+status = "needs_review"
+note = "Printed table row"
+
+[rows."HFAFSTA8"]
+source = "S1"
+page = "2019 US p.2909"
+status = "needs_review"
+note = "Printed table row"
+
+[rows."HFAFSTA8L"]
+source = "S1"
+page = "2019 US p.2909"
+status = "needs_review"
+note = "Printed table row"

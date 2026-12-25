@@ -175,6 +175,10 @@ def drawn_prefixes(generator, prefixes):
         # LCSB is read only to be refused with its present name, LCSBN.
         return prefixes - set(generator.module('catalogue').REFUSED)
 
+    if generator.id == 'misumi.hfafst.slider':
+        # The counterbored sliders are read only to be refused.
+        return prefixes - set(generator.module('catalogue').REFUSED)
+
     if generator.id == 'misumi.hcbv.panel-bracket':
         # The brackets with a size pp.2899 and 2900 do not print, and the misprinted HCBAL5, are read only to be refused.
         return prefixes - set(generator.module('catalogue').REFUSED)
