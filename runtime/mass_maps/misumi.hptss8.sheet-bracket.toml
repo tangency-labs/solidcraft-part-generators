@@ -26,7 +26,7 @@ printed = 'mass_g'
 unit = 'g'
 material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
 limit = 5
-why = "Open: the printed mass rises by 34 g from the -45 plate to the -50 plate, while the printed sizes give 140 g."
+why = "Printed weight differs, dimensions checked: the printed mass rises by 34 g from the -45 plate to the -50 plate, while the printed sizes give 140 g."
 
 [[part]]
 codes = '(?P<key>(?P<ss>S?)HPTCUL8)(-SET)?'

@@ -7,7 +7,7 @@ also = ['{key}-S-{s_bore}']
 printed = 'mass'
 unit = 'g'
 material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
-why = "Open: the printed masses rise in uneven steps (140 g for 24, 25 and 26 teeth of SP25B), and both types print the same mass although their hubs differ."
+why = "Printed weight differs, dimensions checked: the printed masses rise in uneven steps (140 g for 24, 25 and 26 teeth of SP25B), and both types print the same mass although their hubs differ."
 
 [[part]]
 what = 'No. 35, 9 to 11 teeth'
@@ -18,7 +18,7 @@ also = ['{key}-S-{s_bore}']
 printed = 'mass'
 unit = 'g'
 material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
-why = "Open: the smallest sprockets come out up to 14 % light. Masses of 60 to 90 g are printed to 10 g, which explains up to 8 %."
+why = "Printed weight differs, dimensions checked: the smallest sprockets come out up to 14 % light. Masses of 60 to 90 g are printed to 10 g, which explains up to 8 %."
 
 [[part]]
 what = 'No. 35, 12 teeth and up'

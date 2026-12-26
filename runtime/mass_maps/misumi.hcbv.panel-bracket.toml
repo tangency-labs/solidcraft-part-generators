@@ -16,7 +16,7 @@ printed = 'mass_g'
 unit = 'g'
 material = 'austenitic stainless steel'
 limit = 5
-why = "Open: the page prints lower masses of their own for the stainless brackets. They differ from the steel ones, which agree, only in the thickness of the sheet."
+why = "Printed weight differs, dimensions checked: the page prints lower masses of their own for the stainless brackets. They differ from the steel ones, which agree, only in the thickness of the sheet."
 
 [[part]]
 codes = '(?P<key>HCBAB?[68]S?)(-SET)?'

@@ -16,4 +16,4 @@ printed = 'mass_g'
 unit = 'g'
 material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
 limit = 5
-why = "Open, but small: under 9 %. Every size of the outline is printed."
+why = "Printed weight differs, dimensions checked, but small: under 9 %. Every size of the outline is printed."

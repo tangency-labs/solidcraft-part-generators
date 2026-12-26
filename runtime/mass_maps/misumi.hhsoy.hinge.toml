@@ -14,7 +14,7 @@ find = '{no}'
 printed = 'mass'
 unit = 'g'
 material = 'austenitic stainless steel'
-why = "Open: the leaves and the pin follow the printed letters (p.3260) and come out 14 to 17 % heavy. The printed mass is close to that of the hinge without its pin (within 4 %); the page does not say that this is the reason."
+why = "Printed weight differs, dimensions checked: the leaves and the pin follow the printed letters (p.3260) and come out 14 to 17 % heavy. The printed mass is close to that of the hinge without its pin (within 4 %); the page does not say that this is the reason."
 
 [[part]]
 codes = 'HHSD(?P<no>\d.*)'
@@ -23,7 +23,7 @@ find = '{no}'
 printed = 'mass'
 unit = 'g'
 material = 'austenitic stainless steel'
-why = "Open: every dimension matches the page (p.3260), and the hinge comes out 31 to 40 % heavy. The printed mass is closer to that of the hinge without its pin, which is still 12 to 19 % heavier; the page does not say that this is the reason."
+why = "Printed weight differs, dimensions checked: every dimension matches the page (p.3260), and the hinge comes out 31 to 40 % heavy. The printed mass is closer to that of the hinge without its pin, which is still 12 to 19 % heavier; the page does not say that this is the reason."
 
 [[part]]
 codes = 'HHSP(?P<no>\d.*)'

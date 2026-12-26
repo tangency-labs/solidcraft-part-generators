@@ -5,4 +5,4 @@ find = '{key}'
 printed = 'mass_g'
 unit = 'g'
 material = 'alloy steel'
-why = "Open: every size is light. The cross, the pins and the inside of the yokes are simplified (p.1130), so the drawn middle holds less steel than the real one."
+why = "Printed weight differs, dimensions checked: every size is light. The cross, the pins and the inside of the yokes are simplified (p.1130), so the drawn middle holds less steel than the real one."

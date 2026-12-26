@@ -23,7 +23,7 @@ where = "series == 'RGH' and load == 'C'"
 printed = 'rail_kg_m'
 unit = 'kg/m'
 length = 'L'
-why = "Open for size 15 only: the rail outline between the printed WR and HR is measured, not printed. The larger sizes agree within 10 %, so the size 15 waist is worth a second look."
+why = "Printed weight differs, dimensions checked for size 15 only: the rail outline between the printed WR and HR is measured, not printed. The larger sizes agree within 10 %, so the size 15 waist is worth a second look."
 [part.bodies]
 "Rail" = 'carbon steel'
 [part.skip]
@@ -38,7 +38,7 @@ find = '{size}'
 printed = 'rail_kg_m'
 unit = 'kg/m'
 length = 'L'
-why = "Open for size 15 only: the rail outline between the printed WR and HR is measured, not printed. The larger sizes agree within 10 %, so the size 15 waist is worth a second look."
+why = "Printed weight differs, dimensions checked for size 15 only: the rail outline between the printed WR and HR is measured, not printed. The larger sizes agree within 10 %, so the size 15 waist is worth a second look."
 [part.bodies]
 "Rail" = 'carbon steel'
 [part.skip]

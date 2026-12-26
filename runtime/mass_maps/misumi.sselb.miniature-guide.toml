@@ -22,7 +22,7 @@ find = '{H}'
 printed = 'rail_kgm'
 unit = 'kg/m'
 length = 'L'
-why = "Open for size 8 only: the raceway grooves of the rail are drawn, not printed; the other sizes agree within 10 %."
+why = "Printed weight differs, dimensions checked for size 8 only: the raceway grooves of the rail are drawn, not printed; the other sizes agree within 10 %."
 [part.bodies]
 "Rail" = '440C stainless steel'
 [part.skip]

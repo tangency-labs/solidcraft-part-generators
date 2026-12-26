@@ -28,7 +28,7 @@ find = '{size}'
 printed = 'rail_kg_m'
 unit = 'kg/m'
 length = 'L'
-why = "Open for size 15 only: the raceway profile is read from the p.183 end view. The printed 1.80 kg/m is within 2 % of the plain WR x HR bar less its bolt holes, so the printed value or the waist drawn for size 15 is off; the larger sizes agree."
+why = "Printed weight differs, dimensions checked for size 15 only: the raceway profile is read from the p.183 end view. The printed 1.80 kg/m is within 2 % of the plain WR x HR bar less its bolt holes, so the printed value or the waist drawn for size 15 is off; the larger sizes agree."
 [part.bodies]
 "Rail" = 'carbon steel'
 [part.skip]

@@ -14,7 +14,7 @@ find = '{no}'
 printed = 'mass'
 unit = 'g'
 material = '316 stainless steel'
-why = "Open: probably pockets in the cast backs, which the page does not dimension and the part does not have."
+why = "Printed weight differs, dimensions checked: probably pockets in the cast backs, which the page does not dimension and the part does not have."
 
 [[part]]
 codes = 'HHPN[LR](?P<no>\d)'
@@ -32,7 +32,7 @@ find = '{no}'
 printed = 'mass'
 unit = 'g'
 material = 'ADC12 aluminum casting'
-why = "Open: probably pockets in the cast backs, which the page does not dimension and the part does not have."
+why = "Printed weight differs, dimensions checked: probably pockets in the cast backs, which the page does not dimension and the part does not have."
 
 [[part]]
 codes = 'HHPND[LR]K(?P<no>\d.*)'

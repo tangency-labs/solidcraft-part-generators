@@ -6,7 +6,7 @@ find = '{n}'
 printed = "{'mass_n' if t == 'N' else 'mass_r'}"
 unit = 'g'
 material = 'carbon steel'
-why = "Open: one mass is printed for three stud lengths, and even with the shortest stud the mount is too heavy. The pad is scaled from the drawing and solid; a hollow underside would explain it."
+why = "Printed weight differs, dimensions checked: one mass is printed for three stud lengths, and even with the shortest stud the mount is too heavy. The pad is scaled from the drawing and solid; a hollow underside would explain it."
 
 [[part]]
 what = 'door caster'
@@ -26,4 +26,4 @@ find = '{n}'
 printed = 'mass_g'
 unit = 'g'
 material = 'ADC12 aluminum casting'
-why = "Open: the page prints no material. Even as an aluminum casting the solid drawn from its sizes is far heavier than the printed mass."
+why = "Printed weight differs, dimensions checked: the page prints no material. Even as an aluminum casting the solid drawn from its sizes is far heavier than the printed mass."

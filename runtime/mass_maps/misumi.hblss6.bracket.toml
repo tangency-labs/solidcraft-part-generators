@@ -16,4 +16,4 @@ printed = 'mass_g'
 unit = 'g'
 material = 'aluminum alloy'
 limit = 5
-why = "Open, declared: the printed 60 x 60 x 26 frame with 5 mm legs weighs about 60 g in aluminum, not 100 and 110 g."
+why = "Printed weight differs, dimensions checked, declared: the printed 60 x 60 x 26 frame with 5 mm legs weighs about 60 g in aluminum, not 100 and 110 g."

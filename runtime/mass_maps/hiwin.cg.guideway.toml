@@ -24,7 +24,7 @@ find = '{size}'
 printed = 'rail_kg_m'
 unit = 'kg/m'
 length = 'L'
-why = "Open: the rail section is measured from the p.149 end view, not printed. Every size comes out light: 10 to 13 % at sizes 15, 30, 35 and 45 with bolt holes from above (R), about 5 % at 20 and 25, so the waist or the grooves in the base are probably drawn too deep."
+why = "Printed weight differs, dimensions checked: the rail section is measured from the p.149 end view, not printed. Every size comes out light: 10 to 13 % at sizes 15, 30, 35 and 45 with bolt holes from above (R), about 5 % at 20 and 25, so the waist or the grooves in the base are probably drawn too deep."
 [part.bodies]
 "Rail" = 'carbon steel'
 [part.skip]

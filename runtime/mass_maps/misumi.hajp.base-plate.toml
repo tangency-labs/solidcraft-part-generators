@@ -46,4 +46,4 @@ printed = 'mass'
 unit = 'kg'
 material = "{'carbon steel' if ss == '' else 'austenitic stainless steel'}"
 limit = 5
-why = "Open: the printed mass would fit a plate of 9 mm (No. 5) and 16 mm (No. 8), not the printed T of 6 and 12."
+why = "Printed weight differs, dimensions checked: the printed mass would fit a plate of 9 mm (No. 5) and 16 mm (No. 8), not the printed T of 6 and 12."

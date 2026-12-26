@@ -36,7 +36,7 @@ printed = 'mass_g'
 unit = 'g'
 material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
 limit = 5
-why = "Open: the printed mass fits a sheet of 2.3 mm within 1 %; the table gives 3.2 mm. Read that thickness again."
+why = "Printed weight differs, dimensions checked: the printed mass fits a sheet of 2.3 mm within 1 %; the page prints 3.2 mm for steel (read again, enlarged)."
 
 [[part]]
 codes = '(?P<key>(?P<ss>S?)HPTCUL6)(-SET)?'
@@ -46,7 +46,7 @@ printed = 'mass_g'
 unit = 'g'
 material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
 limit = 5
-why = "Open: the printed outline and thickness give a heavier gusset in steel; the stainless one, 2 mm thick, agrees. One mass is printed for both."
+why = "Printed weight differs, dimensions checked: the printed outline and thickness give a heavier gusset in steel; the stainless one, 2 mm thick, agrees. One mass is printed for both."
 
 [[part]]
 codes = '(?P<key>(?P<ss>S?)HPT(PS6|BD6-50))(-SET)?'
@@ -56,4 +56,4 @@ printed = 'mass_g'
 unit = 'g'
 material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
 limit = 5
-why = "Open, but small: under 9 %. Every size of the outline is printed."
+why = "Printed weight differs, dimensions checked, but small: under 9 %. Every size of the outline is printed."
