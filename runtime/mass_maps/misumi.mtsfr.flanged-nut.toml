@@ -1,0 +1,29 @@
+[[part]]
+what = 'two holes'
+codes = 'MTSN[RL](?P<d>\d+)'
+data = 'two_hole.csv'
+find = '{d}'
+printed = 'mass'
+unit = 'g'
+material = 'brass'
+why = "The thread is drawn as a bore at the diameter less the pitch, which leaves the thread space of the nut solid. Size 18 repeats the mass of size 20."
+
+[[part]]
+what = 'four holes'
+codes = 'MTSG[RL](?P<d>\d+)'
+data = 'four_hole.csv'
+find = '{d}'
+printed = 'mass'
+unit = 'g'
+material = 'brass'
+why = "The thread is drawn as a bore at the diameter less the pitch, which leaves the thread space of the nut solid. Size 18 repeats the mass of size 20."
+
+[[part]]
+what = 'square'
+codes = 'MTSCR(?P<d>\d+)'
+data = 'square.csv'
+find = '{d}'
+printed = 'mass'
+unit = 'g'
+material = 'brass'
+why = "The thread is drawn as a bore at the diameter less the pitch, which leaves the thread space of the nut solid."

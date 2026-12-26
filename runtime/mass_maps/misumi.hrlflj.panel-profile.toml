@@ -1,0 +1,31 @@
+[[part]]
+codes = '(?P<key>HRLFLJ\d)-(?P<L>\d+)'
+data = 'profiles.csv'
+find = '{key}'
+where = "family == 'rail'"
+printed = 'mass_kg_m'
+unit = 'kg/m'
+length = 'L'
+material = 'ABS'
+
+[[part]]
+codes = '(?P<key>HRLC[NS]\d)-(?P<L>\d+)'
+data = 'profiles.csv'
+find = '{key}'
+where = "family in 'connector|holder'"
+printed = 'mass_kg_m'
+unit = 'kg/m'
+length = 'L'
+material = 'polypropylene'
+why = "Repeated values: the page prints the masses of HRLCN5, 6 and 8 (0.045, 0.064 and 0.072 kg/m) again for HRLCS5, 6 and 8, whose section is smaller. HRLCN agrees within 2 %."
+
+[[part]]
+codes = '(?P<key>HRLFL|HFHR[FT]\d)(-\d{4})?-(?P<L>[\d.]+)'
+data = 'profiles.csv'
+find = '{key}'
+where = "family in 'slide_rail|door'"
+printed = 'mass_kg_m'
+unit = 'kg/m'
+length = 'L'
+material = 'aluminum alloy'
+limit = 5

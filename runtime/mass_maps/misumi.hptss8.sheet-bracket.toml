@@ -1,0 +1,39 @@
+[[part]]
+codes = '(?P<key>(?P<ss>S?)HPT((SS|LS|LD|BD|BDW)8|SSL?8-45))(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+limit = 5
+why = "Small, under 9 %: one mass is printed for steel and stainless steel, whose sheets differ in thickness."
+
+[[part]]
+codes = '(?P<key>(?P<ss>S?)HPTSSL8)(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+limit = 5
+why = "A doubled value: the page prints twice the mass of the strip with 2 holes, but the strip with 4 holes is longer than two of them (155 against 150 mm)."
+
+[[part]]
+codes = '(?P<key>(?P<ss>S?)HPTLD8-(45|50))(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+limit = 5
+why = "Open: the printed mass rises by 34 g from the -45 plate to the -50 plate, while the printed sizes give 140 g."
+
+[[part]]
+codes = '(?P<key>(?P<ss>S?)HPTCUL8)(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+limit = 5
+why = "Small: under 10 % in steel, and the stainless one agrees. One mass is printed for both."

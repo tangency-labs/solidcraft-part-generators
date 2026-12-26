@@ -1,0 +1,8 @@
+[[part]]
+codes = 'LMST(?P<key>\d+)'
+data = 'sizes.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = 'austenitic stainless steel'
+why = "One printed mass for each group of sizes: 1, 1.1 and 2.5 g."

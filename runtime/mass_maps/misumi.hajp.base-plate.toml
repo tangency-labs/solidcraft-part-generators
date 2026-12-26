@@ -1,0 +1,49 @@
+[[part]]
+codes = '(?P<f>HAJP)(?P<ss>(SS)?)(?P<no>\d+)'
+data = 'sizes.csv'
+find = '{f}-{no}'
+printed = 'mass'
+unit = 'kg'
+material = "{'carbon steel' if ss == '' else 'austenitic stainless steel'}"
+limit = 5
+why = "Small, under 10 %: one mass is printed for steel and stainless steel, to two digits."
+
+[[part]]
+codes = '(?P<f>HAJPC)(?P<ss>S?)(?P<no>5|6|2525|54040|6060|8080|9090)'
+data = 'sizes.csv'
+find = '{f}-{no}'
+printed = 'mass'
+unit = 'kg'
+material = "{'carbon steel' if ss == '' else 'austenitic stainless steel'}"
+limit = 5
+why = "Small, under 10 %: one mass is printed for steel and stainless steel, to two digits."
+
+[[part]]
+codes = '(?P<f>HAJPC)(?P<ss>S?)(?P<no>8|5050)'
+data = 'sizes.csv'
+find = '{f}-{no}'
+printed = 'mass'
+unit = 'kg'
+material = "{'carbon steel' if ss == '' else 'austenitic stainless steel'}"
+limit = 5
+why = "A shared cell: p.2921 prints 1.03 kg once for No. 8, 5050 and 6060. It fits 6060 and is too low for the two larger plates."
+
+[[part]]
+codes = '(?P<f>HAJPD)(?P<ss>S?)(?P<no>6)'
+data = 'sizes.csv'
+find = '{f}-{no}'
+printed = 'mass'
+unit = 'kg'
+material = "{'carbon steel' if ss == '' else 'austenitic stainless steel'}"
+limit = 5
+why = "Small, under 10 %: one mass is printed for steel and stainless steel, to two digits."
+
+[[part]]
+codes = '(?P<f>HAJPD)(?P<ss>S?)(?P<no>5|8)'
+data = 'sizes.csv'
+find = '{f}-{no}'
+printed = 'mass'
+unit = 'kg'
+material = "{'carbon steel' if ss == '' else 'austenitic stainless steel'}"
+limit = 5
+why = "Open: the printed mass would fit a plate of 9 mm (No. 5) and 16 mm (No. 8), not the printed T of 6 and 12."

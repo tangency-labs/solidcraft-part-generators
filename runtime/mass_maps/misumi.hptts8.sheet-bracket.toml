@@ -1,0 +1,19 @@
+[[part]]
+codes = '(?P<key>(?P<ss>S?)HPT(TS8|BS8|BD8-45|GS8))(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+limit = 5
+why = "Small, under 6 %: one mass is printed for steel and stainless steel, whose sheets differ in thickness."
+
+[[part]]
+codes = '(?P<key>(?P<ss>S?)HPT(TD8-45|PS8))(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+limit = 5
+why = "Open, but small: under 9 %. Every size of the outline is printed."

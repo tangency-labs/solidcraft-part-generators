@@ -1,0 +1,39 @@
+[[part]]
+codes = '(?P<key>(?P<ss>S?)HPT(SS|LD|TD|B[SD]|BDW|GS)5)(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+limit = 5
+why = "One printed mass for steel and stainless steel, whose sheets differ in thickness (2.3 or 3.2 mm against 2 or 3 mm); 10 and 11 g are printed to 1 g."
+
+[[part]]
+codes = '(?P<key>(?P<ss>S?)HPTSSL5)(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+limit = 5
+why = "A doubled value: the page prints twice the mass of the strip with 2 holes, but the strip with 4 holes is longer than two of them (80 against 72 mm)."
+
+[[part]]
+codes = '(?P<key>(?P<ss>S?)HPT[LT]S5)(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+limit = 5
+why = "Open: the printed mass fits a steel sheet of 2.3 mm, as the strips have, within 4 %. The table gives 3.2 mm for steel and 2 mm for stainless steel: read that thickness again."
+
+[[part]]
+codes = '(?P<key>(?P<ss>S?)HPTCUL5)(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+limit = 5
+why = "Open: the printed outline and thickness give a heavier gusset, in steel and in stainless steel. Read the outline of the slanted side again."
