@@ -185,6 +185,14 @@ jobs:
         run: |
           tools/rebuild-check vendors/hiwin/ag/guideway/parametric/ag-25c --old-ref "$AG_017" --code AG25C1R340/R340ZAPI
           tools/rebuild-check vendors/hiwin/ag/guideway/parametric/ag-20h --old-ref "$AG_017" --code AG20H1R220/R280Z0PI
+      - name: CG 0.1.1 blocks, rails and sets rebuild unchanged with the narrower code templates
+        env: { CG_011: 72abb90a2601ea2da70a8dc2be0c9813c5aa3aa8 }   # hiwin.cg.guideway/v0.1.1
+        run: |
+          D=vendors/hiwin/cg/guideway/parametric
+          tools/rebuild-check $D/cg-block --old-ref "$CG_011" --code CGH25CAZAC
+          tools/rebuild-check $D/cg-rail --old-ref "$CG_011" --code CGR25R1600C
+          tools/rebuild-check $D/cg-rail --old-ref "$CG_011" --code CGR25R280P+CS
+          tools/rebuild-check $D/cg-set --old-ref "$CG_011" --code CGH25CA2R1600ZAPII+DD+CS
       - name: WE 0.1.4 set with the letter M rebuilds unchanged
         env: { WE_014: 6c07785354bccd76f9edc79b6619668642376d9c }   # v0.5.6
         run: tools/rebuild-check vendors/hiwin/we/guideway/parametric/we-carriage --old-ref "$WE_014" --code WEH17CA1R1000Z0CM
