@@ -74,6 +74,9 @@ stored on its link, so a correction to the shape of a released part goes behind 
 - New sketches and features go after the last `config.row`, and nothing before the rows is added, removed or moved: SolidCraft numbers rows
   and features in the order they are made, and a saved link finds its row by that number.
 - The code reader passes the newest revision, so new input gets the corrected shape. The checker checks the newest shape only.
+- A revision is needed when a body, a face or a volume changes. A thread is only a marking on a hole or shank that is already there: its
+  length may be corrected in place, for saved parts too, when `tools/rebuild-check` shows identical faces and volume for saved parts of every
+  size it touches. The release note says what was wrong (`misumi.mtwz.support-unit`: 15.5 instead of 25 mm).
 - One exception, which a maintainer decides case by case: a correction that every saved part gets with its next link update, because the old
   shape leads to a wrong purchase or an unsafe joint (`hiwin.crg.guideway`: a thread modeled too deep, so the chosen screw bottoms out). It is
   drawn without a condition on `shape_revision` and touches only the feature that misleads. A test shows that revision 1 is otherwise the
