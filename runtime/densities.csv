@@ -1,0 +1,28 @@
+material,g_cm3,basis,source
+carbon steel,7.85,nominal,EN 1993-1-2 clause 3.2.2
+bearing steel,7.81,nominal,datasheets of 52100 / 100Cr6 / SUJ2
+alloy steel,7.85,nominal,as carbon steel
+austenitic stainless steel,7.93,nominal,JIS G 4304 (SUS304); EN 10088-1 prints 7.9
+316 stainless steel,7.98,nominal,JIS G 4304 (SUS316); EN 10088-1 prints 8.0
+440C stainless steel,7.7,nominal,EN 10088-1 (1.4125)
+430 stainless steel,7.7,nominal,EN 10088-1 (1.4016)
+gray cast iron,7.2,nominal,EN 1561 (EN-GJL-250)
+aluminum alloy,2.70,page,vendors/misumi/hfs/extrusion/data/materials.csv S30 (p.2): 6063; EN 1999-1-1 clause 3.2.5 uses the same
+5056 aluminum alloy,2.64,nominal,datasheets of EN AW-5056
+ADC12 aluminum casting,2.70,nominal,datasheets of ADC12 / 383
+514.0 aluminum casting,2.65,nominal,datasheets of 514.0 / AC7A
+AG40A zinc alloy,6.6,nominal,ASTM B86 (Zamak 3)
+brass,8.5,nominal,EN 1991-1-1 table A.4 (83 to 85 kN/m3)
+aluminum bronze,7.6,nominal,datasheets of CuAl10
+polyacetal,1.41,nominal,datasheets of POM copolymer
+nylon 6,1.14,nominal,datasheets of PA6
+ABS,1.05,nominal,datasheets of ABS
+phenol resin,1.4,nominal,datasheets of phenolic molding compound
+MC nylon,1.16,nominal,datasheets of cast PA6
+PPS resin,1.53,page,"MISUMI 2019 US p.851, Material Properties of Nuts (specific gravity)"
+polyurethane,1.25,nominal,datasheets of thermoplastic polyurethane
+chloroprene rubber,1.35,nominal,datasheets of filled chloroprene compounds
+EPDM rubber,1.2,nominal,datasheets of filled EPDM compounds
+end cap plastic,1.4,nominal,the kind of plastic is not printed; polyacetal is assumed
+polypropylene,0.90,nominal,datasheets of PP homopolymer
+UHMW polyethylene,0.94,nominal,datasheets of PE-UHMW
