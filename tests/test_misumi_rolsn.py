@@ -27,7 +27,7 @@ class Rolsn(Shared, Coded, unittest.TestCase):
     ID = 'misumi.rolsn.tapped-roller'
     KINDS = ['ROUS', 'ROLS', 'ROXXN']
     HOLES = 18
-    LONG, OTHER_BORE, TAPPED = 'ROUSN50-12-100', 15, 'ROUSN50-12-30'
+    LONG, OTHER_BORE, TAPPED, RELIEVED, STRADDLED = 'ROUSN50-12-100', 15, 'ROUSN50-12-30', 'ROLSN50-12-100', 'ROLSN50-12-50'
 
     def test_sizes_and_types(self):
         self.assertEqual({int(k): ([int(v) for v in str(r['bores']).split('|')], [int(v) for v in r['lengths'].split('|')], r['tap'])
@@ -64,6 +64,10 @@ class Rolsn(Shared, Coded, unittest.TestCase):
         for name, (_, _, _, hardness) in TYPES.items():
             code = f'{name}30-10-30-UDC'
             self.assertEqual(self.same(code)[0], code if hardness == 'A90' else None)
+
+    def test_the_printed_place_of_the_tapped_holes_is_a_catalog_row(self):
+        """p.1144 prints L/2; only the reach of the thread is our drawing."""
+        self.assertIs(self.results('ROUSN50-12-30')['tapped hole at L/2, +Z, up'], True)
 
     def test_a_crowned_roller_needs_its_crown(self):
         for code, body in (('ROCSN50-12-100', 'Core'), ('ROCUSN50-12-100', 'Lining')):

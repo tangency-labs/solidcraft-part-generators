@@ -187,6 +187,25 @@ class Shared:
     def failed(self, code, edit=None):
         return {name for name, ok in self.results(code, edit).items() if not ok}
 
+    def assert_reach(self, code, rows, slack=0):
+        """`rows`: the names of the rows that hold the threads of `code` to both walls, in the order of the threads. `slack`: the play of
+        the inner end."""
+        part = self.gen.parse(code)
+        solids, threads = replies(model(self.gen, code))
+        verdict = lambda cut: {r[1]: r[0] for r in self.checker.evaluate(part, solids, cut).rows}
+        right = verdict(threads)
+        self.assertEqual([right[name] for name in rows], ['GAP'] * len(rows), code)
+        self.assertEqual([name for name, ok in right.items() if not ok], [])
+        for name, thread in zip(rows, threads):
+            low, high = thread['start'], thread['end']
+            middle = (low + high) / 2
+            for start, end in ((middle - .05, middle + .05), (low, low + .1), (high - .1, high),
+                               (low, high - .5 - slack), (low + .5 + slack, high), (low, high + .5 + slack), (low - .5 - slack, high)):
+                cut = [dict(t, start=start, end=end) if t is thread else t for t in threads]
+                self.assertIs(verdict(cut)[name], False, (code, name, start, end))
+            crest = [dict(t, start=t['start'] + 4e-5 * (1 if t['start'] < 0 else -1), end=t['end'] + 4e-5 * (1 if t['end'] < 0 else -1)) for t in threads]
+            self.assertEqual(verdict(crest)[name], 'GAP')       # SolidCraft gives the ends of a thread on a round wall a hair inside it
+
     def python(self, code):
         try:
             return self.gen.parse(code).code, None
@@ -360,6 +379,13 @@ class Coded:
             for hole in m['bodies']['Lining']['holes']:
                 hole['side'] = -hole['side']
         self.assertIn('clearance hole opens on the +Z side only', self.failed(code, other_side))
+
+    def test_a_thread_that_stops_short_of_a_wall_fails(self):
+        """The tapped holes run through the wall of the core. The length is not printed: right, the row is a GAP and never a PASS."""
+        rows = ['thread through the wall of the core, +Z, up', 'thread through the wall of the core, -Y, toward the viewer']
+        self.assert_reach(self.TAPPED, rows)
+        self.assert_reach(self.RELIEVED, rows)
+        self.assert_reach(self.STRADDLED, rows, .5)     # a relief shorter than the hole is wide: the inner end may lie on d or on d + 1
 
     def test_a_loose_code_is_read_as_one_part(self):
         strict = self.LONG
