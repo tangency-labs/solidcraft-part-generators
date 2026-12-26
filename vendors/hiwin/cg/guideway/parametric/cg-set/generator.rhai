@@ -334,7 +334,9 @@ fn block_row(model) {
 }
 fn resolve(fields) {
     let prefix = fields.series + fields.size_code + fields.model_code;
-    let code = (prefix + fields.ordering_code).to_upper();
+    let rest = "";
+    if fields.ordering_code != () { rest = fields.ordering_code; }
+    let code = (prefix + rest).to_upper();
     let item = read_code(code);
     let values = #{ ordering: code };
     if item.kind != "rail" {

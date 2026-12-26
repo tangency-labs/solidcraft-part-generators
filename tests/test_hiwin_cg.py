@@ -250,6 +250,27 @@ class Readers(unittest.TestCase):
             with self.subTest(code=code):
                 self.assertEqual(rhai_reader.read(GEN.dir, code), (None, 'no template'))
 
+    def test_a_code_that_stops_after_the_model_letters_says_what_is_missing(self):
+        """Somebody who does not know the preload, accuracy or length yet gets the message, not silence."""
+        for code, word in (('CGH25CA', 'preload'), ('CGL30HA', 'preload'), ('CGW30HC', 'preload'), ('CGR25R', 'rail length'), ('CGR25T', 'rail length')):
+            for written in (code, code.lower()):
+                with self.subTest(code=written):
+                    design, message = rhai_reader.read(GEN.dir, written)
+                    self.assertIsNone(design)
+                    self.assertIn(word, message)
+                    with self.assertRaises(ValueError) as caught:
+                        CAT.parse(written)
+                    self.assertEqual(message, str(caught.exception))
+
+    def test_lower_case_reads_the_same(self):
+        for code in ('CGH25CAZAC', 'CGL25HAZ0H', 'CGW25CCZAP+DD+CS', 'CGR25R280P+CS', 'CGR25T280H', 'CGH25CA2R1600ZAPII+DD+CS'):
+            with self.subTest(code=code):
+                read = {name: reader.parse(code) for name, reader in rhai_reader.readers(GEN.dir).items()}
+                lower = {name: reader.parse(code.lower()) for name, reader in rhai_reader.readers(GEN.dir).items()}
+                drop = lambda got: got and ({k: v for k, v in got[0].items() if k != 'fields'} if got[0] else None, got[1])
+                self.assertEqual({n: drop(g) for n, g in read.items()}, {n: drop(g) for n, g in lower.items()})
+                self.assertEqual(rhai_reader.read(GEN.dir, code.lower()), (DESIGN[CAT.parse(code).kind], None))
+
     def test_a_refused_length_names_one_that_is_accepted(self):
         for code in ('CGR15R150P', 'CGR15R4020P', 'CGR45R100P', 'CGR45T9999H', 'CGH25CA2R1010ZAP', 'CGR30R90P'):
             with self.subTest(code=code), self.assertRaises(ValueError) as caught:
