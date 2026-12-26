@@ -333,7 +333,8 @@ fn block_row(model) {
     "A"
 }
 fn resolve(fields) {
-    let code = (fields.series + fields.ordering_code).to_upper();
+    let prefix = fields.series + fields.size_code + fields.model_code;
+    let code = (prefix + fields.ordering_code).to_upper();
     let item = read_code(code);
     let values = #{ ordering: code };
     if item.kind != "rail" {
@@ -359,6 +360,12 @@ fn resolve(fields) {
     #{ configuration: row, parameters: values, properties: #{ part_number: code, description: description, preload: item.preload, accuracy: item.accuracy } }
 }
 fn fields(configuration, parameters) {
-    #{ series: parameters.ordering.to_string().sub_string(0, 3), ordering_code: parameters.ordering.to_string().sub_string(3) }
+    let code = parameters.ordering.to_string();
+    let tail = code.sub_string(3);
+    let size = digits_of(tail);
+    let rest = after(tail, size.len());
+    let count = 2;
+    if code.starts_with("CGR") { count = 1; }
+    #{ series: code.sub_string(0, 3), size_code: size, model_code: head(rest, count), ordering_code: after(rest, count) }
 }
 fn design_name() { "assembly" }

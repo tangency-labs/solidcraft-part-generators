@@ -233,6 +233,23 @@ class Readers(unittest.TestCase):
                     if answer != 'no template':       # a prefix outside the design's series
                         self.assertEqual(answer, wanted)
 
+    def test_every_block_and_rail_length_is_read(self):
+        """The templates ask for a size and the model letters: every printed block form and every rail length still matches one design."""
+        codes = [m + z + a + end for m in CAT.BLOCKS for z in ('Z0', 'ZA') for a in 'CHP' for end in ('', '+DD', '+DD+CS')]
+        for size, row in CAT.RAILS.items():
+            pitch, end, most = float(row['P']), float(row['E']), int(CAT.RAIL_LENGTHS[size]['max_length'])
+            lengths = [2 * end + n * pitch for n in range(1, int((most - 2 * end) / pitch) + 1)]
+            codes += [f'CGR{size}{m}{int(x)}P' for x in lengths if x % 1 == 0 for m in 'RT']
+        for code in codes:
+            with self.subTest(code=code):
+                self.assertEqual(rhai_reader.read(GEN.dir, code), (DESIGN[CAT.parse(code).kind], None))
+
+    def test_codes_without_model_letters_are_left_to_other_makers(self):
+        """CGL-380 and CGR-380 are conveyor guide codes of MISUMI."""
+        for code in ('CGL-380', 'CGR-380', 'CGL-1000', 'CGR-150', 'CGL380', 'CGR380'):
+            with self.subTest(code=code):
+                self.assertEqual(rhai_reader.read(GEN.dir, code), (None, 'no template'))
+
     def test_a_refused_length_names_one_that_is_accepted(self):
         for code in ('CGR15R150P', 'CGR15R4020P', 'CGR45R100P', 'CGR45T9999H', 'CGH25CA2R1010ZAP', 'CGR30R90P'):
             with self.subTest(code=code), self.assertRaises(ValueError) as caught:
