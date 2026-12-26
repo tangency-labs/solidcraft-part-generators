@@ -14,9 +14,9 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 Templates and the ordering-code prefixes SolidCraft lists for each design:
 
-- `cg-block`: `{series}{size_code}{model_code}{ordering_code}`; prefixes: `CGH`, `CGL`, `CGW`.
-- `cg-rail`: `{series}{size_code}{model_code}{ordering_code}`; prefixes: `CGR`.
-- `cg-set`: `{series}{size_code}{model_code}{ordering_code}`; prefixes: `CGH`, `CGL`, `CGW`.
+- `cg-block`: `{series}{size_code}{model_code}[{ordering_code}]`; prefixes: `CGH`, `CGL`, `CGW`.
+- `cg-rail`: `{series}{size_code}{model_code}[{ordering_code}]`; prefixes: `CGR`.
+- `cg-set`: `{series}{size_code}{model_code}[{ordering_code}]`; prefixes: `CGH`, `CGL`, `CGW`.
 
 ## Based on
 
