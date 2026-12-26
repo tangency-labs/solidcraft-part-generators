@@ -26,3 +26,7 @@ End caps, seals, grease fitting, ports and strip width are appearance, approxima
 The page draws one side face of the block with its lube ports; the ports on the opposite side face are mirrored from it (approximate).
 
 Not made, endorsed or checked by HIWIN.
+
+The design templates require a size and model letters after the CG prefix. They therefore leave the numeric-only
+MISUMI CGL and CGR guide codes to their own generators. The reader reconstructs the same complete HIWIN code;
+this template restriction changes no dimensions or geometry.
