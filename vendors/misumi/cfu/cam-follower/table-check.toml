@@ -51,3 +51,28 @@ reason = "the row key of this comparison: a wrong value is reported as a missing
 csv = "data/sizes.csv"
 column = "pitch"
 reason = "printed as one cell with d, such as 5 x 0.8; tests/test_misumi_cfu.py reads the thread of every size"
+
+[[unchecked]]
+csv = "data/masses.csv"
+column = "key"
+reason = "the row key of the mass table"
+
+[[unchecked]]
+csv = "data/masses.csv"
+column = "mass_g"
+reason = "printed mass, evidence for tools/mass-compare only; never a dimension of the part"
+
+[[unchecked]]
+csv = "data/masses.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/masses.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/masses.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"
