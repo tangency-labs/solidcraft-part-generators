@@ -67,7 +67,7 @@
 {"command": "solid.cylinder", "params": {"diameter": "10.5 mm", "height": "6.5 mm", "base": ["body_l+plate_r-6.5 mm", "10 mm", "10 mm"], "axis": "X", "operation": "cut", "name": "CounterBore2", "targets": ["Stop plate"]}},
 {"command": "solid.cylinder", "params": {"diameter": "6.5 mm", "height": "plate_w/2", "base": ["body_l+plate_r-4.5 mm", "-plate_w/2", "clamp_z"], "axis": "Y", "operation": "cut", "name": "ClampClear", "targets": ["Stop plate"]}},
 {"command": "solid.cylinder", "params": {"diameter": "5 mm", "height": "plate_w/2", "base": ["body_l+plate_r-4.5 mm", 0, "clamp_z"], "axis": "Y", "operation": "cut", "name": "ClampTap", "targets": ["Stop plate"]}},
-{"command": "solid.thread", "params": {"faces": [{"body": "Stop plate", "point": [42.5, 8.25, 55.5]}], "single_face_selection": true, "designation": "M6", "extent": "length", "length": 15.5, "name": "ClampThread", "from": [42.5, 1000, 53]}},
+{"command": "solid.thread", "params": {"faces": [{"body": "Stop plate", "point": [42.5, 8.25, 55.5]}], "single_face_selection": true, "designation": "M6", "extent": "full", "name": "ClampThread", "from": [42.5, 1000, 53]}},
 {"command": "solid.cylinder", "params": {"diameter": "2*notch_r", "height": "plate_r", "base": ["body_l", "notch_y", "axis_h"], "axis": "X", "operation": "cut", "name": "Notch", "targets": ["Stop plate"]}},
 {"command": "solid.cylinder", "params": {"diameter": "6 mm", "height": "plate_r", "base": ["body_l", 0, "pin_z"], "axis": "X", "operation": "cut", "name": "PinHole", "targets": ["Stop plate"]}},
 {"command": "sketch.create", "params": {"plane": {"origin": ["sup_x", 0, 0], "x_dir": [0, 1, 0], "y_dir": [0, 0, 1]}, "name": "SupportSection"}},
