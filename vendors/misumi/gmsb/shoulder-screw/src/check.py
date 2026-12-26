@@ -3,7 +3,8 @@
 The axis is X and x = 0 is the seat, the face of the head (MSBY: of its collar) that looks at the thread. Every length is the place of a
 flat face that the printed extension lines touch, and every diameter comes from the area of such a face and from a cylinder:
   -E socket end of the head, -E + C hex floor, -2 back of the MSBY disk, 0 seat, L shoulder end face, L + F thread tip.
-With M = D the page draws no step at L: L is then only where the effective thread starts, F before the tip.
+With M = D the page draws no step at L: L is then only where the effective thread starts, F before the tip. With a step the page draws an
+undercut without a size before the thread; we draw the thread over all of F, and that is compared as our simplification (a GAP row).
 The hex has two flats across Y (left and right in the end view) and four at 60 degrees to them.
 """
 from math import pi, sqrt
@@ -106,7 +107,10 @@ def thread_rows(rows, part, threads, src):
     if part.equal:
         rows.num(f"{name}: starts at L", part.L, start, .01, src, "M = D: F is the effective thread")
     else:
-        rows.true(f"{name}: lies on the F end, not on the shoulder", start is not None and part.L - .01 <= start < part.L + part.F, src)
+        right = start is not None and abs(start - part.L) <= .01
+        rows.rows.append((GAP if right else False, f"{name}: runs from the shoulder, over all of F", f"{part.L:g}", "-" if start is None else f"{start:.4f}",
+                          "+-0.01", src, "our simplification: the page draws an undercut here without a size; compared with our drawing, not the "
+                          "catalog; a thread that starts later or on the shoulder fails"))
         gap(rows, "undercut between shoulder and thread", "no size", src, "drawn without a size and left out; the thread is drawn over all of F")
 
 
