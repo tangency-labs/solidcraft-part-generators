@@ -1,6 +1,6 @@
 # MISUMI round bar handles
 
-`misumi.uwasn.round-bar-handle` 0.2.0: handles bent from a 10 mm round bar or a 12 by 8 oval bar, from the MISUMI FA catalog 2019 US, pp.3240 and 3241. Every data row in `data/`
+`misumi.uwasn.round-bar-handle` 0.2.1: handles bent from a 10 mm round bar or a 12 by 8 oval bar, from the MISUMI FA catalog 2019 US, pp.3240 and 3241. Every data row in `data/`
 cites it. Not made, endorsed or checked by MISUMI.
 
 ## Codes
