@@ -185,6 +185,14 @@ jobs:
         run: |
           tools/rebuild-check vendors/hiwin/ag/guideway/parametric/ag-25c --old-ref "$AG_017" --code AG25C1R340/R340ZAPI
           tools/rebuild-check vendors/hiwin/ag/guideway/parametric/ag-20h --old-ref "$AG_017" --code AG20H1R220/R280Z0PI
+      - name: MTWZ 0.1.1 large stop plates keep their faces and volume when the clamp screw thread gets its full length
+        env: { MTWZ_011: misumi.mtwz.support-unit/v0.1.1 }
+        run: |
+          D=vendors/misumi/mtwz/support-unit/parametric/mtwz
+          tools/rebuild-check $D --old-ref "$MTWZ_011" --code MTWZ-LP12
+          tools/rebuild-check $D --old-ref "$MTWZ_011" --code MTWZ-LP15
+          tools/rebuild-check $D --old-ref "$MTWZ_011" --code MTWZ-LP15-SET
+          tools/rebuild-check $D --old-ref "$MTWZ_011" --code MTWZ-S15
       - name: WE 0.1.4 set with the letter M rebuilds unchanged
         env: { WE_014: 6c07785354bccd76f9edc79b6619668642376d9c }   # v0.5.6
         run: tools/rebuild-check vendors/hiwin/we/guideway/parametric/we-carriage --old-ref "$WE_014" --code WEH17CA1R1000Z0CM
