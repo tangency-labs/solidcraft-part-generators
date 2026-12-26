@@ -1,0 +1,45 @@
+[[part]]
+what = 'block'
+codes = '(?P<series>RG[HW])(?P<size>\d+)(?P<load>[CH])[AC](?!\d).*'
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = '{series}{size}{load}'
+printed = 'block_kg'
+unit = 'kg'
+why = "Hollow, declared: the block is drawn without its return ways and ball or roller channels, and the end caps as solid plastic. The kind of plastic is not printed."
+[part.bodies]
+"Block 1" = 'carbon steel'
+"*end envelope*" = 'end cap plastic'
+[part.skip]
+"*" = 'an option or the grease fitting'
+
+[[part]]
+what = 'rail'
+codes = 'RGR(?P<size>\d+)R(?P<L>[\d.]+).*'
+data = 'supplement.csv'
+key = '{series}{size}{load}'
+find = 'RGH{size}C'
+where = "series == 'RGH' and load == 'C'"
+printed = 'rail_kg_m'
+unit = 'kg/m'
+length = 'L'
+why = "Open for size 15 only: the rail outline between the printed WR and HR is measured, not printed. The larger sizes agree within 10 %, so the size 15 waist is worth a second look."
+[part.bodies]
+"Rail" = 'carbon steel'
+[part.skip]
+"*" = 'option'
+
+[[part]]
+what = 'rail, tapped from below'
+codes = 'RGR(?P<size>\d+)T(?P<L>[\d.]+).*'
+data = 'rails-bottom.csv'
+key = '{size}'
+find = '{size}'
+printed = 'rail_kg_m'
+unit = 'kg/m'
+length = 'L'
+why = "Open for size 15 only: the rail outline between the printed WR and HR is measured, not printed. The larger sizes agree within 10 %, so the size 15 waist is worth a second look."
+[part.bodies]
+"Rail" = 'carbon steel'
+[part.skip]
+"*" = 'option'

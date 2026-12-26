@@ -1,0 +1,41 @@
+[[part]]
+what = 'with handle, aluminum'
+codes = '(HOK|HBK|HOKP)(W|B)?(?P<d>\d+)(-\d+)?'
+data = 'handwheels.csv'
+find = '{d}'
+printed = 'mass_aluminum'
+unit = 'g'
+[part.bodies]
+"Handwheel" = '5056 aluminum alloy'
+"Handle" = 'nylon 6'
+
+[[part]]
+what = 'without handle, aluminum'
+codes = '(HOK|HBK)N(W|P)?(?P<d>\d+)(-\d+)?'
+data = 'handwheels.csv'
+find = '{d}'
+printed = 'mass_aluminum'
+unit = 'g'
+[part.bodies]
+"Handwheel" = '5056 aluminum alloy'
+
+[[part]]
+what = 'with handle, stainless'
+codes = '(HOK|HBK)S(?P<d>\d+)(-\d+)?'
+data = 'handwheels.csv'
+find = '{d}'
+also = ['HOKS{key}']
+printed = 'mass_stainless'
+unit = 'g'
+material = 'austenitic stainless steel'
+why = "One mass is printed for the wheel with and without its handle; the handle counts most on the smallest wheel (size 40), which agrees without it."
+
+[[part]]
+what = 'without handle, stainless'
+codes = '(HOK|HBK)NS(?P<d>\d+)(-\d+)?'
+data = 'handwheels.csv'
+find = '{d}'
+also = ['HOKNS{key}']
+printed = 'mass_stainless'
+unit = 'g'
+material = 'austenitic stainless steel'

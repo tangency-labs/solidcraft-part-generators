@@ -1,0 +1,43 @@
+[[part]]
+codes = 'SHPSNA(?P<no>\d)'
+data = 'slotted.csv'
+find = '{no}'
+printed = 'mass'
+unit = 'g'
+material = 'austenitic stainless steel'
+why = "Simplification, not read from the page: probably the clearances of the rolled knuckles. 10 to 12 %, just over the limit."
+
+[[part]]
+codes = 'SHHPSZ(?P<no>\d.*)'
+data = 'heavy.csv'
+find = '{no}'
+printed = 'mass'
+unit = 'g'
+material = '316 stainless steel'
+why = "Open: probably pockets in the cast backs, which the page does not dimension and the part does not have."
+
+[[part]]
+codes = 'HHPN[LR](?P<no>\d)'
+data = 'aluminum.csv'
+find = '{no}'
+printed = 'mass'
+unit = 'g'
+material = 'aluminum alloy'
+why = "Material: leaves and steel pin are computed in one material. Only size 6 is over the limit (33 g printed, 26 g computed)."
+
+[[part]]
+codes = 'HHPN[LR]K(-[BS])?(?P<no>\d.*)'
+data = 'cast.csv'
+find = '{no}'
+printed = 'mass'
+unit = 'g'
+material = 'ADC12 aluminum casting'
+why = "Open: probably pockets in the cast backs, which the page does not dimension and the part does not have."
+
+[[part]]
+codes = 'HHPND[LR]K(?P<no>\d.*)'
+data = 'mixed.csv'
+find = '{no}'
+printed = 'mass'
+unit = 'g'
+material = 'ADC12 aluminum casting'

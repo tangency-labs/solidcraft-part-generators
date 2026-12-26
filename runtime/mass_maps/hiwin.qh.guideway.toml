@@ -1,0 +1,30 @@
+[[part]]
+what = 'block'
+codes = '(?P<model>QH[HW]\d+[CH][ABC])Z.*'
+data = 'blocks.csv'
+find = '{model}'
+printed = 'block_kg'
+unit = 'kg'
+why = "Hollow, declared: the block is drawn without its return ways and ball or roller channels, and the end caps as solid plastic. The kind of plastic is not printed."
+[part.bodies]
+"Block 1" = 'carbon steel'
+"* end cap *" = 'end cap plastic'
+"* end seal *" = 'end cap plastic'
+[part.skip]
+"*nipple*" = 'grease nipple'
+"*scraper*" = 'option'
+"*spacer*" = 'option'
+"*second*" = 'option'
+
+[[part]]
+what = 'rail'
+codes = '(?P<model>QH[HW](?P<size>\d+)[CH][ABC])1R(?P<L>[\d.]+).*'
+data = 'rails.csv'
+find = '{size}'
+printed = 'rail_kg_m'
+unit = 'kg/m'
+length = 'L'
+[part.bodies]
+"Rail" = 'carbon steel'
+[part.skip]
+"Block 1*" = 'its own line'
