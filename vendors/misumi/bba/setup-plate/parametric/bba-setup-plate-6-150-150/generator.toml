@@ -1,0 +1,18 @@
+format = "solidcraft-generator/2"
+id = "bba-setup-plate-6-150-150"
+name = "MISUMI BBA setup plates"
+license = "CC0-1.0"
+model = "bba-setup-plate-6-150-150.sc"
+
+[inputs]
+
+[parameters]
+key = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = 'BBA{key}'
+
+[rows."6-150-150"]
+source = "S1"
+page = "2020"
+status = "needs_review"

@@ -1,0 +1,32 @@
+id = "misumi.sgl.guide-rail"
+name = "MISUMI SGL no-hole steel guide rails"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SGLN-22-3-300"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["no-hole steel guide rails", "SGL"]
+keywords = ["conveyor", "guide"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "sgl-guide-rail"
+generator = "sgl-guide-rail"
+pattern = '^(?P<type>SGL|SGLM)(?P<tail>[A-Z0-9.\-]+)$'
+flags = "i"
+confidence = "exact"
+params = { part_type = "{type}", tail = "{tail}" }
+examples = ["SGLN-22-3-300"]
+negative_examples = ["UNLISTED"]
+
+[inputs]
+part_type = { choices = ["SGL", "SGLM"] }
+
+[guarantee]
+not_guaranteed = ["Black finish or electroless nickel plating and surface roughness are not geometry.", "No SolidCraft build, dimensional proof, preview, or independent review has been performed."]

@@ -1,0 +1,24 @@
+BBA4-120-120
+BBA4-150-150
+BBA4-120-200
+BBA4-150-200
+BBA4-120-300
+BBA4-150-300
+BBA4-200-300
+BBA6-120-120
+BBA6-150-150
+BBA6-120-200
+BBA6-150-200
+BBA6-120-300
+BBA6-150-300
+BBA6-200-300
+!BBA4-120-150  # nonlisted combination, malformed size, or unprinted suffix
+!BBA5-120-120  # nonlisted combination, malformed size, or unprinted suffix
+!BBA4-150-120  # nonlisted combination, malformed size, or unprinted suffix
+!BBA4-200-120  # nonlisted combination, malformed size, or unprinted suffix
+!BBA4-120120  # nonlisted combination, malformed size, or unprinted suffix
+!BBA4-121-200  # nonlisted combination, malformed size, or unprinted suffix
+!BBA4-120-200-NC  # nonlisted combination, malformed size, or unprinted suffix
+!BBAA-120-200  # nonlisted combination, malformed size, or unprinted suffix
+!BBA4-200-200  # p.2020 prints 100 between the mounting holes, but F = 25 and the drawing with corner holes give 150
+!BBA6-200-200  # p.2020 prints 100 between the mounting holes, but F = 25 and the drawing with corner holes give 150

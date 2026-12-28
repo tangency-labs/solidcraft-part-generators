@@ -1,0 +1,32 @@
+id = "misumi.nlba.guide-strip"
+name = "MISUMI NLBA UHMW no-hole guide strips"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "NLBA5-25-1200"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["UHMW no-hole guide strips", "NLBA"]
+keywords = ["conveyor", "guide"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "nlba-guide-strip"
+generator = "nlba-guide-strip"
+pattern = '^(?P<type>NLBA)(?P<tail>[A-Z0-9.\-]+)$'
+flags = "i"
+confidence = "exact"
+params = { part_type = "{type}", tail = "{tail}" }
+examples = ["NLBA5-25-1200"]
+negative_examples = ["UNLISTED"]
+
+[inputs]
+part_type = { choices = ["NLBA"] }
+
+[guarantee]
+not_guaranteed = ["Material properties and surface roughness are not geometry.", "No SolidCraft build, dimensional proof, preview, or independent review has been performed."]

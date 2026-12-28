@@ -1,0 +1,36 @@
+format = "solidcraft-generator/2"
+id = "fsrp-chute-plate"
+name = "MISUMI FSRP flat chute plates"
+license = "CC0-1.0"
+model = "fsrp-chute-plate.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["FSRP"] }
+tail = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.\\-]" }
+
+[[template]]
+pattern = '{part_type}{tail}'
+
+[inputs]
+part_type = { choices = ["FSRP"] }
+
+[declares]
+keywords = ["guide", "conveyor"]
+
+[rows."0.8"]
+source = "S1"
+page = "1207"
+status = "needs_review"
+note = "Nominal printed dimensions; no geometry build or independent review yet"
+
+[rows."1.0"]
+source = "S1"
+page = "1207"
+status = "needs_review"
+note = "Nominal printed dimensions; no geometry build or independent review yet"
+
+[rows."1.5"]
+source = "S1"
+page = "1207"
+status = "needs_review"
+note = "Nominal printed dimensions; no geometry build or independent review yet"

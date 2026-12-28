@@ -1,0 +1,135 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "dabdef31384e181dedad4325ef20c7bd8ea0d72f"
+sources_hash = "sha256:2583463dbbaa5b3f0f128f11061f7c11094b51011928dbcb38c3e8338d938d56"
+method = "Inspected the local catalog drawings with pypdfium2 and recorded dimension endpoints, sides and hole counts before opening the generator folders; sealed those notes. Compared every data CSV cell by script with the separate sealed reading or explicit page-based derivations and metadata, and reread differing cells and correction rows on enlarged page images. Read the current recipes, code readers, checker sources, row maps and README against those features. Rechecked the page 1086 length endpoints on a larger rendering after the initial notes. Supplied PDF hashes match the cited editions. Nothing was built; no SolidCraft, geometric check, lint or test was run. Hole counts describe the page, not a measured solid. Second look on 2026-12-26 compared rows 2 and 6 with the local p.2020 drawing and table, redid the E/F arithmetic for all 14 retained sizes, and traced the conflict declarations and current feature checks without building or running tests."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Page 2020: the 14 retained rows have B as full horizontal width, A as full vertical height, and T = 10 between broad faces. The two 200 by 200 rows are now refused rather than modeled. No corner cut is printed."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Second look on p.2020: F and 100 end at the same mounting axes in drawings (1)-(3); F runs horizontally from the side edge, E vertically from the end edge. For B=200 and 300, F=25 would give B-2F=150 and 250, contradicting 100. The centered 100 pitch, the rectangular drawings and their note support x=+/-50, hence actual F=50 and 100. I agree with following that drawing and note and declaring only F for the ten retained rectangular codes, rather than moving the holes. The 120/150 squares satisfy 10+100+10=120 and 25+100+25=150; both 200 squares remain refused. The checker independently measures each mounting wall and counterbore side/depth before reporting the F conflict. This resolves the review objection as a declared source conflict, not as agreement with table F."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Page 2020: both M4 and M6 are printed for eight A/B pairs. The current subset retains seven pairs per thread size. For these pairs the thread counts are 21, 21, 31, 31, 51, 51, 73, plus four mounting holes; centered 25 pitch and through taps agree with the section. Hole coordinates were compared individually, conditional on the mounting-pitch choice recorded in row 2."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Page 2020 gives no tap-drill diameters. The chosen 3.3 and 5 diameters are approximate and the checker leaves them as GAP."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Page 2020: aluminum alloy and black anodize agree as descriptive properties; they are not measured geometry."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Compared the p.2020 E/F extension lines and merged table cells with every row of edges.csv, conflicts.csv and the checker. Both M4 and M6 retain E=10 for A=120 and E=25 for A=150 or 200; the mounting Y coordinates are +/-50 or +/-75 accordingly. All 14 E values and both sides of E are ordinary numeric checks against the built box and mounting-wall axes. The four 120/150 square codes also check both sides of F normally. Exactly ten declarations name F for B=200 with A=120/150 or B=300 with A=120/150/200, for both threads; no E or nonconflicting F is exempted. With the retained axes, F is 50 or 100 versus printed 25. Rows.conflict reports it separately from passes and fails a declaration if F returns within 0.005 of 25. The drawing and centered-pitch note justify keeping these axes; neither edge offsets nor holes are adjusted to pass the conflicting cell."
+
+[[holes]]
+codes = "BBA4-120-120"
+holes = 25
+source = "S1"
+page = "2020"
+note = "21 threaded holes; 4 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores. Mounting axes follow the drawing100 callout conditionally; table F conflict remains unresolved."
+
+[[holes]]
+codes = "BBA4-150-150"
+holes = 25
+source = "S1"
+page = "2020"
+note = "21 threaded holes; 4 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores. Mounting axes follow the drawing100 callout conditionally; table F conflict remains unresolved."
+
+[[holes]]
+codes = "BBA4-120-200"
+holes = 35
+source = "S1"
+page = "2020"
+note = "31 threaded holes; 4 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores. Mounting axes follow the drawing100 callout conditionally; table F conflict remains unresolved."
+
+[[holes]]
+codes = "BBA4-150-200"
+holes = 35
+source = "S1"
+page = "2020"
+note = "31 threaded holes; 4 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores. Mounting axes follow the drawing100 callout conditionally; table F conflict remains unresolved."
+
+[[holes]]
+codes = "BBA4-120-300"
+holes = 55
+source = "S1"
+page = "2020"
+note = "51 threaded holes; 4 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores. Mounting axes follow the drawing100 callout conditionally; table F conflict remains unresolved."
+
+[[holes]]
+codes = "BBA4-150-300"
+holes = 55
+source = "S1"
+page = "2020"
+note = "51 threaded holes; 4 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores. Mounting axes follow the drawing100 callout conditionally; table F conflict remains unresolved."
+
+[[holes]]
+codes = "BBA4-200-300"
+holes = 77
+source = "S1"
+page = "2020"
+note = "73 threaded holes; 4 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores. Mounting axes follow the drawing100 callout conditionally; table F conflict remains unresolved."
+
+[[holes]]
+codes = "BBA6-120-120"
+holes = 25
+source = "S1"
+page = "2020"
+note = "21 threaded holes; 4 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores. Mounting axes follow the drawing100 callout conditionally; table F conflict remains unresolved."
+
+[[holes]]
+codes = "BBA6-150-150"
+holes = 25
+source = "S1"
+page = "2020"
+note = "21 threaded holes; 4 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores. Mounting axes follow the drawing100 callout conditionally; table F conflict remains unresolved."
+
+[[holes]]
+codes = "BBA6-120-200"
+holes = 35
+source = "S1"
+page = "2020"
+note = "31 threaded holes; 4 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores. Mounting axes follow the drawing100 callout conditionally; table F conflict remains unresolved."
+
+[[holes]]
+codes = "BBA6-150-200"
+holes = 35
+source = "S1"
+page = "2020"
+note = "31 threaded holes; 4 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores. Mounting axes follow the drawing100 callout conditionally; table F conflict remains unresolved."
+
+[[holes]]
+codes = "BBA6-120-300"
+holes = 55
+source = "S1"
+page = "2020"
+note = "51 threaded holes; 4 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores. Mounting axes follow the drawing100 callout conditionally; table F conflict remains unresolved."
+
+[[holes]]
+codes = "BBA6-150-300"
+holes = 55
+source = "S1"
+page = "2020"
+note = "51 threaded holes; 4 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores. Mounting axes follow the drawing100 callout conditionally; table F conflict remains unresolved."
+
+[[holes]]
+codes = "BBA6-200-300"
+holes = 77
+source = "S1"
+page = "2020"
+note = "73 threaded holes; 4 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores. Mounting axes follow the drawing100 callout conditionally; table F conflict remains unresolved."

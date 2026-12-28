@@ -1,0 +1,7 @@
+[[rows]]
+designs = ["nlba-guide-strip"]
+data = "sizes.csv"
+key = "{key}"
+[rows.values]
+width = "width"
+height = "height"

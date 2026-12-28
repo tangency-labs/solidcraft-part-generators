@@ -1,0 +1,7 @@
+[[rows]]
+designs = ["cgr-round-guide"]
+data = "sizes.csv"
+key = "{key}"
+[rows.values]
+width = "width"
+height = "height"

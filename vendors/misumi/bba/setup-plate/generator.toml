@@ -1,0 +1,35 @@
+id = "misumi.bba.setup-plate"
+name = "MISUMI BBA setup plates"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "BBA4-120-120"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["BBA setup plates"]
+keywords = ["catalog accessory", "machine frame"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "bba"
+generator = "bba-setup-plate-4-120-120"
+pattern = '^BBA[0-9]+(?:-[0-9]+)*$'
+flags = "i"
+confidence = "exact"
+examples = ["BBA4-120-120", "BBA4-150-150"]
+negative_examples = ["BBA", "BBAA"]
+
+[inputs]
+size = { choices = ["4-120-120", "4-150-150", "4-120-200", "4-150-200", "4-120-300", "4-150-300", "4-200-300", "6-120-120", "6-150-150", "6-120-200", "6-150-200", "6-120-300", "6-150-300", "6-200-300"] }
+
+[guarantee]
+not_guaranteed = [
+  "Tap-drill diameters are appearance choices, not catalog dimensions; they are GAP rows and never checked against nominal taps. Threads are semantic annotations, not helical geometry.",
+  "Material, finish and roughness are catalog descriptions; finish thickness and unprinted edge treatments are omitted. No dimensions are scaled.",
+  "No SolidCraft build, preview, spec-check record, proof or independent review exists yet. Associated stages, screws and shafts are omitted."
+]

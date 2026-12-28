@@ -1,0 +1,32 @@
+id = "misumi.cgl.angle-rail"
+name = "MISUMI CGL conveyor angle guide rails"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "CGL-380"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["conveyor angle guide rails", "CGL"]
+keywords = ["conveyor", "guide"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "cgl-angle-rail"
+generator = "cgl-angle-rail"
+pattern = '^(?P<type>CGL)-(?P<tail>[A-Z0-9.\-]+)$'
+flags = "i"
+confidence = "exact"
+params = { part_type = "{type}", tail = "{tail}" }
+examples = ["CGL-380"]
+negative_examples = ["UNLISTED"]
+
+[inputs]
+part_type = { choices = ["CGL"] }
+
+[guarantee]
+not_guaranteed = ["Bend radii are drawn but not dimensioned; omitted, with a sharp bend. Bend radius and volume are never checked.", "Polish is on the outside (+Z) of the horizontal leg; surface finish is not geometry.", "No SolidCraft build, dimensional proof, preview, or independent review has been performed."]

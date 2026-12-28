@@ -1,0 +1,32 @@
+id = "misumi.nll.rail-shield"
+name = "MISUMI NLL L-shaped UHMW rail shields"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "NLL3-800"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["L-shaped UHMW rail shields", "NLL"]
+keywords = ["conveyor", "guide"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "nll-rail-shield"
+generator = "nll-rail-shield"
+pattern = '^(?P<type>NLL)(?P<tail>[A-Z0-9.\-]+)$'
+flags = "i"
+confidence = "exact"
+params = { part_type = "{type}", tail = "{tail}" }
+examples = ["NLL3-800"]
+negative_examples = ["UNLISTED"]
+
+[inputs]
+part_type = { choices = ["NLL"] }
+
+[guarantee]
+not_guaranteed = ["Material properties, straightening after delivery in rolls, and surface finish are not geometry.", "No SolidCraft build, dimensional proof, preview, or independent review has been performed."]
