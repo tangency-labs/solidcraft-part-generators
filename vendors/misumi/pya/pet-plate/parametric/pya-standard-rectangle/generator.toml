@@ -1,0 +1,168 @@
+format = "solidcraft-generator/2"
+id = "pya-standard-rectangle"
+name = "MISUMI standard PET plates"
+license = "CC0-1.0"
+model = "pya-standard-rectangle.sc"
+
+[inputs]
+
+[parameters]
+part_type = { type = "choice", values = ["PYA", "PYBA", "PYDA", "PYTA", "PYBTA", "L-PYA", "L-PYBA", "L-PYDA", "L-PYTA", "L-PYBTA"] }
+rest = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}\-{rest}'
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."PYA-1"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PYA-2"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PYA-3"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PYA-4"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PYA-5"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PYA-8"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PYBA-3"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PYBA-4"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PYBA-5"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PYDA-3"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PYDA-5"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PYTA-3"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PYTA-5"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PYBTA-3"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PYBTA-5"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."L-PYA-3"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."L-PYA-5"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."L-PYBA-3"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."L-PYBA-5"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."L-PYDA-3"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."L-PYDA-5"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."L-PYTA-3"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."L-PYTA-5"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."L-PYBTA-3"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."L-PYBTA-5"]
+source = "S1"
+page = "2019 US p.3074"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"

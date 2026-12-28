@@ -1,0 +1,19 @@
+PAAL-600-400-1
+PAAL-600-400-1.5
+PAAL-600-400-2
+PAAL-600-400-3
+PAAL-600-400-5
+!PAAL-49-50-1  # A below its printed range
+!PAAL-1201-50-1  # A above its printed range
+!PAAL-1200-49-1  # B below its printed range
+!PAAL-1200-1001-1  # B above its printed range
+!PAAL-600-400-9.9  # T is not a printed selection
+!PAAL-0600-400-1  # leading zero in A
+!PAAL-600.5-400-1  # fractional A
+!PAAL-SIZE-400-1  # letters in A
+!PAAL-600-SIZE-1  # letters in B
+!PAAL-600-400-SIZE  # letters in T
+!PAAL-600-400-1-CN10  # altered rectangle is not modeled
+!PAAL4H-600-400-1  # pre-drilled type is not modeled
+!PAALC-600-400-3.2  # diamond tread geometry is not modeled; use PAAL for a plain panel
+!PAAL600-400-1  # missing separator after the type

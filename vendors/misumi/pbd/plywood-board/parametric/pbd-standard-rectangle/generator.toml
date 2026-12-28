@@ -1,0 +1,51 @@
+format = "solidcraft-generator/2"
+id = "pbd-standard-rectangle"
+name = "MISUMI standard rectangular plywood boards"
+license = "CC0-1.0"
+model = "pbd-standard-rectangle.sc"
+
+[inputs]
+
+[parameters]
+part_type = { type = "choice", values = ["PBD", "MPBD"] }
+rest = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{rest}'
+
+[rows."PBD-12"]
+source = "S1"
+page = "2019 US p.3052"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PBD-16"]
+source = "S1"
+page = "2019 US p.3052"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PBD-20"]
+source = "S1"
+page = "2019 US p.3052"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."MPBD-10"]
+source = "S1"
+page = "2019 US p.3052"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."MPBD-15"]
+source = "S1"
+page = "2019 US p.3052"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."MPBD-20"]
+source = "S1"
+page = "2019 US p.3052"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"

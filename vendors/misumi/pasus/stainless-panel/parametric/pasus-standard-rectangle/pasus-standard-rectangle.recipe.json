@@ -1,0 +1,257 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "PASUS",
+        "unit": "text",
+        "comment": "Ordering type"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "code_text",
+        "expression": "PASUS-600-400-3",
+        "unit": "text",
+        "comment": "Canonical ordering code"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width",
+        "expression": "600",
+        "unit": "mm",
+        "comment": "A, outer end face to outer end face"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "height",
+        "expression": "400",
+        "unit": "mm",
+        "comment": "B, outer side face to outer side face"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thick",
+        "expression": "3",
+        "unit": "mm",
+        "comment": "T, bottom to top broad face"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Panel"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "Outline"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "width",
+            0
+          ],
+          [
+            "width",
+            "height"
+          ],
+          [
+            0,
+            "height"
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Outline",
+        "distance": "thick",
+        "operation": "new",
+        "body_name": "Main",
+        "name": "StandardRectangle"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "part_type",
+          "code_text",
+          "width",
+          "height",
+          "thick"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PASUS-0.8",
+        "values": {
+          "param:thick": "0.8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PASUS-1",
+        "values": {
+          "param:thick": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PASUS-1.2",
+        "values": {
+          "param:thick": "1.2"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PASUS-1.5",
+        "values": {
+          "param:thick": "1.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PASUS-2",
+        "values": {
+          "param:thick": "2"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PASUS-2.5",
+        "values": {
+          "param:thick": "2.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PASUS-3",
+        "values": {
+          "param:thick": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PHSUS-0.8",
+        "values": {
+          "param:thick": "0.8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PHSUS-1",
+        "values": {
+          "param:thick": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PHSUS-1.2",
+        "values": {
+          "param:thick": "1.2"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PHSUS-1.5",
+        "values": {
+          "param:thick": "1.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PHSUS-2",
+        "values": {
+          "param:thick": "2"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PHSUS-2.5",
+        "values": {
+          "param:thick": "2.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PHSUS-3",
+        "values": {
+          "param:thick": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PMSUS-1",
+        "values": {
+          "param:thick": "1"
+        }
+      }
+    },
+    {
+      "command": "config.activate",
+      "params": {
+        "row": "PASUS-3"
+      }
+    }
+  ]
+}

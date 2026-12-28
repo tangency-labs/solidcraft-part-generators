@@ -1,0 +1,21 @@
+HFPAL-3-600-400
+HFPALT-3-600-400
+HFPSTW-3-600-400
+HFPSTB-3-600-400
+!HFPAL-3-49-50  # A below its printed range
+!HFPAL-3-1801-50  # A above its printed range
+!HFPAL-3-1800-49  # B below its printed range
+!HFPAL-3-1800-901  # B above its printed range
+!HFPAL-9.9-600-400  # T is not a printed selection
+!HFPAL-3-0600-400  # leading zero in A
+!HFPAL-3-600.5-400  # fractional A
+!HFPAL-3-SIZE-400  # letters in A
+!HFPAL-3-600-SIZE  # letters in B
+!HFPAL-SIZE-600-400  # letters in T
+!HFPAL-3-600-400-CN10  # altered rectangle is not modeled
+!HFPAL4H-3-600-400  # pre-drilled type is not modeled
+HFPSLW-5-600-400
+!HFPAPA-3-600-400  # HFPAPA is not modeled: the catalog does not specify the perforation origin at the cut edges; use an unperforated HFPAL standard rectangle
+!HFPAPB-3-600-400  # HFPAPB is not modeled: the catalog does not specify the perforation origin at the cut edges; use an unperforated HFPAL standard rectangle
+!HFPAL-3-50-51  # A must be at least B
+!HFPAL3-600-400  # missing separator after the type

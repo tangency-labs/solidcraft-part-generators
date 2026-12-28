@@ -1,0 +1,36 @@
+format = "solidcraft-generator/2"
+id = "past-standard-rectangle"
+name = "MISUMI standard steel panels"
+license = "CC0-1.0"
+model = "past-standard-rectangle.sc"
+
+[inputs]
+
+[parameters]
+part_type = { type = "choice", values = ["PAST"] }
+rest = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}\-{rest}'
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."PAST-1"]
+source = "S1"
+page = "2019 US p.3034"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PAST-1.6"]
+source = "S1"
+page = "2019 US p.3034"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PAST-2.3"]
+source = "S1"
+page = "2019 US p.3034"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"

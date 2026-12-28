@@ -1,0 +1,2 @@
+key,thicknesses,a_min,a_max,b_min,b_max,ordered,material,surface,example,source,page,status,ab_tol,large_ab_tol,large_ab_above
+PAST,1|1.6|2.3,50,1200,50,1000,yes,1018 carbon steel or equivalent,Zinc plating,PAST-600-400-1,S1,3034,published,.5,1,1000

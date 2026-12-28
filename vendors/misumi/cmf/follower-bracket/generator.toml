@@ -1,0 +1,33 @@
+id = "misumi.cmf.follower-bracket"
+name = "MISUMI CMF standard follower brackets"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "CMFB6-25"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["CMF standard follower brackets"]
+keywords = ["follower-bracket"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "cmf-follower-bracket"
+generator = "cmf-follower-bracket"
+pattern = '^(?P<typ>CMFB|CMFS|CMF)(?P<size>\d[0-9.]*)-(?P<value>[A-Za-z0-9.]+)(?:-(?P<alt>[A-Za-z0-9]+))?$'
+flags = "i"
+confidence = "exact"
+params = { part_type = "{typ}", size = "{size}", alt = "{alt}", value = "{value}" }
+examples = ["CMFB6-25"]
+negative_examples = ["NOTACODE", "CMFLB5-28"]
+
+[inputs]
+part_type = { choices = ["CMFB", "CMF", "CMFS"] }
+height = { min = 12, max = 40 }
+
+[guarantee]
+not_guaranteed = ["Mounting counterbores d1 open on TOP, depth t measured from z=H. d2 continues through to the bottom. H=h+top. Unspecified edge breaks, material, roughness and finish are not checked; no follower or mounting hardware is included."]

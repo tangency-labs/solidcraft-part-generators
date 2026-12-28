@@ -1,0 +1,69 @@
+format = "solidcraft-generator/2"
+id = "edc-shaft-end-cap"
+name = "MISUMI EDC shaft end caps"
+license = "CC0-1.0"
+model = "edc-shaft-end-cap.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["EDCB", "EDCM", "EDCS"] }
+size = { type = "choice", values = ["10", "12", "15", "17", "20", "25", "30", "35", "40"] }
+alt = { type = "text", min = 1, max = 32, escape = "[A-Za-z0-9]" }
+
+[[template]]
+pattern = '{part_type}{size}[\-{alt}]'
+
+[inputs]
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.1056"
+status = "needs_review"
+note = "Printed catalog size"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.1056"
+status = "needs_review"
+note = "Printed catalog size"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.1056"
+status = "needs_review"
+note = "Printed catalog size"
+
+[rows."17"]
+source = "S1"
+page = "2019 US p.1056"
+status = "needs_review"
+note = "Printed catalog size"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.1056"
+status = "needs_review"
+note = "Printed catalog size"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.1056"
+status = "needs_review"
+note = "Printed catalog size"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.1056"
+status = "needs_review"
+note = "Printed catalog size"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.1056"
+status = "needs_review"
+note = "Printed catalog size"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.1056"
+status = "needs_review"
+note = "Printed catalog size"

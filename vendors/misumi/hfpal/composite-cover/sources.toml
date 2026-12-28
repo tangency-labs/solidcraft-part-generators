@@ -1,0 +1,47 @@
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA catalog 2019 US: composite cover panels"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_3036.pdf"
+sha256 = "9f96345d4508635ca219f22c5f147a032eb694e6f895a98a67fe8aad48e3f0b5"
+fetched = "2026-12-26"
+pages = "3036 standard type drawing and size table; 3037 continuation"
+
+[[dimension]]
+id = 1
+item = "A and B envelope ranges, whole millimeter increments and type availability"
+value = ""
+source = ["S1"]
+source_text = "printed standard type table"
+page = "3036 Standard Type table and drawing"
+status = "published"
+note = "data/types.csv. A is the X extent; B is the Y extent. Only standard rectangles are offered."
+
+[[dimension]]
+id = 2
+item = "T selection and thickness tolerance"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing label"
+page = "3036 Standard Type and accuracy tables"
+status = "published"
+note = "data/sizes.csv. T is the distance between the two outer broad faces along Z. No nominal thickness is inferred from another size."
+
+[[dimension]]
+id = 3
+item = "Envelope tolerance, materials and finishes"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing label"
+page = "3036 accuracy and material tables; 3037 continuation"
+status = "published"
+note = "Finishes and material structure are metadata only; never checked as geometry."
+
+[[dimension]]
+id = 4
+item = "HFPSLW thickness tolerance conflict"
+value = ""
+source = ["S1"]
+source_text = "printed accuracy and characteristic tables"
+page = "3036 accuracy table and 3037 Characteristic Values table"
+status = "published"
+note = "HFPSLW nominal thickness is 5 mm in both tables and is offered. The p.3036 general accuracy panel gives +/-0.3 mm; the p.3037 characteristic table gives +/-0.5 mm. Neither thickness tolerance is checked; it is a declared GAP. data/sizes.csv leaves t_tol empty rather than choosing one claim."

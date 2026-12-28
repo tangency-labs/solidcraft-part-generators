@@ -1,0 +1,32 @@
+id = "misumi.edc.shaft-end-cap"
+name = "MISUMI EDC shaft end caps"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "EDCB10"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["EDC shaft end caps"]
+keywords = ["shaft-end-cap"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "edc-shaft-end-cap"
+generator = "edc-shaft-end-cap"
+pattern = '^(?P<typ>EDCB|EDCM|EDCS)(?P<size>[A-Za-z0-9.]+)(?:-(?P<alt>[A-Za-z0-9]+))?$'
+flags = "i"
+confidence = "exact"
+params = { part_type = "{typ}", size = "{size}", alt = "{alt}" }
+examples = ["EDCB10"]
+negative_examples = ["NOTACODE"]
+
+[inputs]
+part_type = { choices = ["EDCB", "EDCM", "EDCS"] }
+
+[guarantee]
+not_guaranteed = ["Recess opens on the right (x=T); its floor is x=T-F. Ds is a reference rim diameter. R0.5max at the internal root is omitted. Surface roughness and finish are not checked; no screws are included."]

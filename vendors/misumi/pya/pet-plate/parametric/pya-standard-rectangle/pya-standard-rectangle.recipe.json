@@ -1,0 +1,347 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "PYA",
+        "unit": "text",
+        "comment": "Ordering type"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "code_text",
+        "expression": "PYA-600-400-8",
+        "unit": "text",
+        "comment": "Canonical ordering code"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width",
+        "expression": "600",
+        "unit": "mm",
+        "comment": "A, outer end face to outer end face"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "height",
+        "expression": "400",
+        "unit": "mm",
+        "comment": "B, outer side face to outer side face"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thick",
+        "expression": "8",
+        "unit": "mm",
+        "comment": "T, bottom to top broad face"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Panel"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "Outline"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "width",
+            0
+          ],
+          [
+            "width",
+            "height"
+          ],
+          [
+            0,
+            "height"
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Outline",
+        "distance": "thick",
+        "operation": "new",
+        "body_name": "Main",
+        "name": "StandardRectangle"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "part_type",
+          "code_text",
+          "width",
+          "height",
+          "thick"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PYA-1",
+        "values": {
+          "param:thick": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PYA-2",
+        "values": {
+          "param:thick": "2"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PYA-3",
+        "values": {
+          "param:thick": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PYA-4",
+        "values": {
+          "param:thick": "4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PYA-5",
+        "values": {
+          "param:thick": "5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PYA-8",
+        "values": {
+          "param:thick": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PYBA-3",
+        "values": {
+          "param:thick": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PYBA-4",
+        "values": {
+          "param:thick": "4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PYBA-5",
+        "values": {
+          "param:thick": "5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PYDA-3",
+        "values": {
+          "param:thick": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PYDA-5",
+        "values": {
+          "param:thick": "5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PYTA-3",
+        "values": {
+          "param:thick": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PYTA-5",
+        "values": {
+          "param:thick": "5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PYBTA-3",
+        "values": {
+          "param:thick": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PYBTA-5",
+        "values": {
+          "param:thick": "5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "L-PYA-3",
+        "values": {
+          "param:thick": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "L-PYA-5",
+        "values": {
+          "param:thick": "5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "L-PYBA-3",
+        "values": {
+          "param:thick": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "L-PYBA-5",
+        "values": {
+          "param:thick": "5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "L-PYDA-3",
+        "values": {
+          "param:thick": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "L-PYDA-5",
+        "values": {
+          "param:thick": "5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "L-PYTA-3",
+        "values": {
+          "param:thick": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "L-PYTA-5",
+        "values": {
+          "param:thick": "5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "L-PYBTA-3",
+        "values": {
+          "param:thick": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "L-PYBTA-5",
+        "values": {
+          "param:thick": "5"
+        }
+      }
+    },
+    {
+      "command": "config.activate",
+      "params": {
+        "row": "PYA-8"
+      }
+    }
+  ]
+}

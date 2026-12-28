@@ -1,0 +1,40 @@
+format = "solidcraft-generator/2"
+id = "cmf-follower-bracket"
+name = "MISUMI CMF standard follower brackets"
+license = "CC0-1.0"
+model = "cmf-follower-bracket.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CMFB", "CMF", "CMFS"] }
+size = { type = "choice", values = ["6", "8", "10", "12"] }
+alt = { type = "text", min = 1, max = 32, escape = "[A-Za-z0-9]" }
+value = { type = "text", min = 1, max = 24, escape = "[A-Za-z0-9.]" }
+
+[[template]]
+pattern = '{part_type}{size}\-{value}[\-{alt}]'
+
+[inputs]
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.1082"
+status = "needs_review"
+note = "Printed catalog size"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.1082"
+status = "needs_review"
+note = "Printed catalog size"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.1082"
+status = "needs_review"
+note = "Printed catalog size"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.1082"
+status = "needs_review"
+note = "Printed catalog size"
