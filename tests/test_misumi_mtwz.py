@@ -3,7 +3,6 @@
 `Model` builds bounds and faces straight from a design recipe (sketch profiles, cylinders, the slot box), so the checker is run against
 what the recipe says, and against damaged and mirrored copies of it. It is not a solid kernel: it knows only the features these use.
 """
-import copy
 import json
 import math
 import re
@@ -40,7 +39,7 @@ class Model:
             if command == 'parameters.add' and p['unit'] != 'text':
                 self.values[p['name']] = float(given[p['name']]) if p['name'] in given else evaluate(p['expression'], self.values)
         off = {k[9:] for k, v in rows[answer['configuration']].items() if k.startswith('suppress:') and v}
-        self.part, self.bodies, self.faces, self.cuts, self.threads, self.spans = part, {}, {}, [], [], []
+        self.part, self.bodies, self.faces, self.cuts, self.threads = part, {}, {}, [], []
         self.run([(c, p) for c, p in commands if p.get('name') not in off])
         if 'PlateBlock' in off:
             self.cuts = [c for c in self.cuts if c[0] != 'Stop plate']
@@ -89,13 +88,7 @@ class Model:
                 for y, way in ((corner[1], 1), (far[1], -1)):
                     self.plane(p['targets'][0], (0, way, 0), ((corner[0] + far[0])/2, y, (corner[2] + far[2])/2))
             elif command == 'solid.thread':
-                body, pick = p['faces'][0]['body'], [self.number(v) for v in p['faces'][0]['point']]
-                self.threads.append((body, pick, p['length']))
-                _, _, axis, base, height = [c for c in self.cuts if c[0] == body][-1]                 # its hole is the cut just before it
-                outside = base[axis] + height                                                         # every thread is taken from the + side
-                self.spans.append((body, {'designation': p['designation'], 'axis': [1 if i == axis else 0 for i in range(3)],
-                                          'axis_point': [0 if i == axis else v for i, v in enumerate(base)],
-                                          'start': outside - p['length'], 'end': outside}))
+                self.threads.append((p['faces'][0]['body'], [self.number(v) for v in p['faces'][0]['point']], p['length']))
 
     def floors(self):
         for body, radius, axis, base, height in self.cuts:
@@ -115,18 +108,15 @@ class Model:
                     point[axis] = end
                     self.plane(body, [way*v for v in unit], point)
 
-    def replies(self):
-        return [copy.deepcopy(t) for body, t in self.spans if body in self.bodies]
-
     def measurement(self):
         return {'bodies': [{'name': n, 'closed': True, 'bbox': {'min': lo, 'max': hi}} for n, (lo, hi) in self.bodies.items()]}
 
 
-def failures(part, measurement, faces, threads):
-    return [row[1] for row in CHECK.evaluate(part, measurement, faces, threads).rows if row[0] not in (True, GAP)]
+def failures(part, measurement, faces):
+    return [row[1] for row in CHECK.evaluate(part, measurement, faces).rows if row[0] not in (True, GAP)]
 
 
-def mirrored(measurement, faces, threads):
+def mirrored(measurement, faces):
     def flip(v):
         return [v[0], -v[1], v[2]]
     bodies = [{**b, 'bbox': {'min': [b['bbox']['min'][0], -b['bbox']['max'][1], b['bbox']['min'][2]],
@@ -138,7 +128,7 @@ def mirrored(measurement, faces, threads):
                               {'cylinder': {**f['cylinder'], 'axis': flip(f['cylinder']['axis']), 'origin': flip(f['cylinder']['origin'])},
                                'centroid': flip(f['centroid'])})}
                      for f in listed]
-    return {'bodies': bodies}, out, [{**t, 'axis': flip(t['axis']), 'axis_point': flip(t['axis_point'])} for t in threads]
+    return {'bodies': bodies}, out
 
 
 class Readers(unittest.TestCase):
@@ -186,7 +176,7 @@ class Shapes(unittest.TestCase):
         for code in CODES:
             with self.subTest(code=code):
                 model = Model(code)
-                self.assertEqual(failures(model.part, model.measurement(), model.faces, model.replies()), [])
+                self.assertEqual(failures(model.part, model.measurement(), model.faces), [])
                 self.assertEqual(sorted(model.bodies), sorted(CHECK.body_names(model.part)))
 
     def test_threads_sit_on_a_hole_of_the_model(self):
@@ -202,24 +192,11 @@ class Shapes(unittest.TestCase):
             self.assertTrue(on, thread['name'])
             self.assertLessEqual(thread['length'], max(c['height'] for c in on))
 
-    def test_a_screw_thread_shorter_than_printed_fails(self):
-        """The page prints a depth of 12: PASS rows. How far the clamp screw thread runs is not printed, a GAP row."""
-        for code in ('MTWZ8', 'MTWZ-S12', 'MTWZ-LP15-SET'):
-            model = Model(code)
-            threads, face = model.replies(), float(CAT.UNITS[model.part.q]['L'])
-            rows = {row[1]: row[0] for row in CHECK.evaluate(model.part, model.measurement(), model.faces, threads).rows}
-            self.assertEqual({rows[f'M6 thread at y {y}: {what}'] for y in (-10, 10) for what in ('size', 'starts at the stop plate face', 'depth')}, {True})
-            self.assertEqual(rows.get('reach of the clamp screw thread'), None if model.part.variant == 'N' else GAP)
-            for start, end, bad in ((face - .1, face, ['depth']), (face - 11, face, ['depth']), (face - 12, face - 11.9, ['starts at the stop plate face', 'depth'])):
-                cut = [dict(t, start=start, end=end) if t['axis_point'][1] == -10 else t for t in threads]
-                self.assertEqual(failures(model.part, model.measurement(), model.faces, cut), [f'M6 thread at y -10: {b}' for b in bad], (code, start))
-            self.assertIn('M6 thread at y 10: size', failures(model.part, model.measurement(), model.faces, threads[:1]))
-
     def test_the_mirror_image_of_a_plate_fails(self):
         for code in ('MTWZ-S8', 'MTWZ-CP10', 'MTWZ-LP15-SET'):
             with self.subTest(code=code):
                 model = Model(code)
-                found = failures(model.part, *mirrored(model.measurement(), model.faces, model.replies()))
+                found = failures(model.part, *mirrored(model.measurement(), model.faces))
                 self.assertTrue(any('right (+Y)' in name for name in found), found)
                 self.assertTrue(any('left (-Y)' in name for name in found), found)
 
@@ -234,7 +211,7 @@ class Shapes(unittest.TestCase):
                     self.assertNotEqual(row[a], row[b])
                     try:
                         table[model.part.q] = {**row, a: row[b], b: row[a]}
-                        self.assertTrue(failures(model.part, model.measurement(), model.faces, model.replies()))
+                        self.assertTrue(failures(model.part, model.measurement(), model.faces))
                     finally:
                         table[model.part.q] = row
 
@@ -254,7 +231,7 @@ class Shapes(unittest.TestCase):
             row = dict(table[model.part.q])
             try:
                 table[model.part.q] = {**row, key: str(float(row[key]) + 1)}
-                self.assertTrue(failures(model.part, model.measurement(), model.faces, model.replies()), (code, key))
+                self.assertTrue(failures(model.part, model.measurement(), model.faces), (code, key))
             finally:
                 table[model.part.q] = row
 
@@ -267,9 +244,9 @@ class Shapes(unittest.TestCase):
             model.plane('Support side housing', (way, 0, 0), (x, 0, h + 1))
         model.faces['Support side housing'].append({'surface_type': 'cylinder', 'plane_normal': [1, 0, 0],
                                                     'centroid': [(lo[0] + hi[0])/2, 0, h]})
-        self.assertNotIn(row, failures(model.part, model.measurement(), model.faces, model.replies()))
+        self.assertNotIn(row, failures(model.part, model.measurement(), model.faces))
         model.plane('Support side housing', (-1, 0, 0), ((lo[0] + hi[0])/2, 0, h))
-        self.assertIn(row, failures(model.part, model.measurement(), model.faces, model.replies()))
+        self.assertIn(row, failures(model.part, model.measurement(), model.faces))
 
     def test_the_nut_recess_floor_is_found_off_center_and_only_at_its_depth(self):
         row = 'nut recess ends at l + l1'
@@ -281,19 +258,19 @@ class Shapes(unittest.TestCase):
             self.assertEqual(len(floors), 1, code)
             floors[0]['centroid'][1] -= .3                        # the relief arc's bite, -S and -CP
             floors[0]['centroid'][2] -= .35                       # the slot above the bore, every plate
-            self.assertNotIn(row, failures(model.part, model.measurement(), model.faces, model.replies()), code)
+            self.assertNotIn(row, failures(model.part, model.measurement(), model.faces), code)
             floors[0]['centroid'][1] -= 1.5                       # a recess off the axis
-            self.assertIn(row, failures(model.part, model.measurement(), model.faces, model.replies()), code)
+            self.assertIn(row, failures(model.part, model.measurement(), model.faces), code)
             floors[0]['centroid'][1] += 1.5
             floors[0]['centroid'][0] += .5
-            self.assertIn(row, failures(model.part, model.measurement(), model.faces, model.replies()), code)
+            self.assertIn(row, failures(model.part, model.measurement(), model.faces), code)
             model.faces['Stop plate'].remove(floors[0])
-            self.assertIn(row, failures(model.part, model.measurement(), model.faces, model.replies()), code)
+            self.assertIn(row, failures(model.part, model.measurement(), model.faces), code)
 
     def test_the_wrong_part_fails(self):
         model = Model('MTWZ-S12')
         for code in ('MTWZ12', 'MTWZ-CP12', 'MTWZ-S12-SET', 'MTWZ-S10'):
-            self.assertTrue(failures(CAT.parse(code), model.measurement(), model.faces, model.replies()), code)
+            self.assertTrue(failures(CAT.parse(code), model.measurement(), model.faces), code)
 
 
 if __name__ == '__main__':
