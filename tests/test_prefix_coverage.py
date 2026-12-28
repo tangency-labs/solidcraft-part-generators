@@ -166,10 +166,10 @@ def drawn_prefixes(generator, prefixes):
         return prefixes - set(generator.module('catalogue').NOT_OFFERED)
     if generator.id == 'misumi.unka.universal-joint':
         # The rubber covers are read only so that they reach their refusal: only their outside diameter is printed.
-        return prefixes - {'CSC'}    if generator.id == 'misumi.hfpal.composite-cover':
+        return prefixes - {'CSC'}
+    if generator.id == 'misumi.hfpal.composite-cover':
         # The perforated covers are routed to explicit refusals.
         return prefixes - set(generator.module('catalogue').REFUSALS)
-
     if generator.id == 'misumi.hnfjn.compact-mounts':
         # The isometric-only anchors are read only so that they reach their "not modeled" refusal.
         return prefixes - {'HFSANK', 'HFSANKW'}
