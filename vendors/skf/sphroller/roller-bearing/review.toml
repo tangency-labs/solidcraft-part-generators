@@ -1,0 +1,25 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "dabdef31384e181dedad4325ef20c7bd8ea0d72f"
+sources_hash = "sha256:a1e804bd660eeb6d71b1732aeab8004a7ed4fb34d3b3504afab87ae3de4b390f"
+method = "Read local PDF drawings rendered with pypdfium2 and recorded dimension endpoints and sides for all families before opening any generator folder; sealed those endpoint notes with SHA-256. Compared every data CSV cell by script with the supplied sealed independent reading where represented, explicitly distinguishing code metadata, declared appearance choices and derived values from printed dimensions. Reread changed rows and source claims on the local page images, then statically traced the recipe, Rhai reader, Python reader, checker and row map. Compared mapped configuration values and reader-table projections by a separate script. Nothing was built or measured in SolidCraft; no geometry check, lint or test suite was run. Hole entries are catalog readings, not measured hole lists. No person review is asserted. Second look on 2026-12-26 compared the open corner row with local page images, the current minimum-value rule, all three required disclosures and the recipe/checker feature endpoints; this was a static review without builds."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 99 offered designations and d/D/B, approximate d2/D1, b/K, minimum r1,2 and page cells equal the sealed reading of pp.792-813. The 83 tapered refusals match printed counterparts. All 15 added cylindrical sealed refusals were reread on pp.798,800,802,804,806,808: each -2CS5/VT143 designation is printed and is now explicitly refused as not modeled. The special 22205/20 E designation retains its printed slash in the designation and uses a normalized key."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Second look: compared p.37, the bore/outside corner labels on p.792 and r1,2 min on p.793 with the recipe and src/check.py expected/evaluate. For 22205/20 E, d=20, D=52, B=18 and r=1 give face diameters 22/50 and cylinder endpoints x=1/17 at the marked corners. Corner row names say printed minimum; the Corner shape GAP excludes actual rounding and tolerance; sources.toml dimension 1 allows rounded or larger corners. All three disclosures are present. The lubrication omissions remain explicit. Exact endpoints check the minimum representation only, not the manufactured profile."
+
+[[holes]]
+codes = "(?:222|223)[A-Z0-9]+"
+holes = 5
+source = "S1"
+page = "776,790,792-813"
+note = "Two coaxial openings in the separate rings plus three radial round lubrication through holes in the outer ring, explicitly stated for E and W33. The three radial holes are not modeled, as disclosed. Hole diameter K is printed but full placement and groove depth are not. Omitted cage pockets are not counted."
+not_modeled = 3

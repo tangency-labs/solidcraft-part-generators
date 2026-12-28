@@ -1,0 +1,990 @@
+format = "solidcraft-generator/2"
+id = "ir-inner-ring"
+name = "SKF Needle roller bearing inner rings IR"
+license = "CC0-1.0"
+model = "ir-inner-ring.sc"
+
+[inputs]
+
+[parameters]
+shaft = { type = "text", min = 1, max = 12 }
+race = { type = "text", min = 1, max = 12 }
+series = { type = "choice", values = ["IR"] }
+size = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.]+" }
+tail = { type = "text", min = 1, max = 12 }
+extra = { type = "text", min = 1, max = 12 }
+
+[[template]]
+pattern = '{series}{shaft}x{race}x{size}[-{tail}][-{extra}]'
+
+[rows."IR5X8X12"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR5X8X16"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR6X9X12"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR6X9X16"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR7X10X10p5"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR7X10X12"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR7X10X16"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR8X12X10IS1"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR8X12X10p5"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR8X12X12p5"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR9X12X12"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR9X12X16"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR10X13X12p5"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR10X14X13"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR10X14X16"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR10X14X20"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR12X15X12"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR12X15X12p5"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR12X15X16"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR12X15X16p5"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR12X15X22p5"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR12X16X13"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR12X16X16"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR12X16X20"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR12X16X22"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR14X17X17"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR15X18X16"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR15X18X16p5"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR15X19X16"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR15X19X20"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR15X20X13"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR15X20X23"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR17X20X16"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR17X20X16p5"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR17X20X20"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR17X20X20p5"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR17X20X30p5"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR17X22X13"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR17X22X16"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR17X22X23"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR17X24X20"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR20X24X16"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR20X24X20"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR20X25X17"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR20X25X20"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR20X25X20p5"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR20X25X26p5"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR20X25X30"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR20X25X38p5"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR20X28X20"]
+source = "S1"
+page = "SKF catalog p.660"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR22X26X16"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR22X26X20"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR22X28X17"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR22X28X20"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR22X28X20p5"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR22X28X30"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR25X29X20"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR25X29X30"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR25X30X17"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR25X30X20"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR25X30X20p5"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR25X30X26p5"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR25X30X30"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR25X30X32"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR25X30X38p5"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR25X32X22"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR28X32X17"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR28X32X20"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR28X32X30"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR30X35X13"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR30X35X16"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR30X35X17"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR30X35X20"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR30X35X20p5"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR30X35X26"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR30X35X30"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR30X37X22"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR32X37X20"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR32X37X30"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR32X40X20"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR32X40X36"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR35X40X17"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR35X40X20"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR35X40X20p5"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR35X40X30"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR35X42X36"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR35X43X22"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR38X43X20"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR38X43X30"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR40X45X17"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR40X45X20"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR40X45X20p5"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR40X45X30"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR40X48X22"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR40X48X40"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR40X50X22"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR42X47X20"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR42X47X30"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR45X50X25"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR45X50X25p5"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR45X50X35"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR45X52X22"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR45X52X40"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR45X55X22"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR50X55X25"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR50X55X35"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR50X58X22"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR50X58X40"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR50X60X25"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR50X60X28"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR55X60X25"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR55X60X35"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR55X63X25"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR55X63X45"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR55X65X28"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR60X68X25"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR60X68X35"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR60X68X45"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR60X70X25"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR60X70X28"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR65X72X25"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR65X72X45"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR65X73X35"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR65X75X28"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR70X80X25"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR70X80X30"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR70X80X35"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR70X80X54"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR75X85X25"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR75X85X35"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR75X85X54"]
+source = "S1"
+page = "SKF catalog p.661"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR200X220X50"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR220X240X50"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR240X265X60"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR80X90X25"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR80X90X30"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR80X90X35"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR80X90X54"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR85X95X26"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR85X95X36"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR85X100X35"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR85X100X63"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR90X100X26"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR90X100X30"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR90X100X36"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR90X105X35"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR95X105X26"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR100X110X40"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR100X115X40"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR110X120X30"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR110X125X40"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR120X130X30"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR120X135X45"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR130X145X35"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR130X150X50"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR140X155X35"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR140X160X50"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR150X165X40"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR160X175X40"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR170X185X45"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR180X195X45"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."IR190X210X50"]
+source = "S1"
+page = "SKF catalog p.662"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"

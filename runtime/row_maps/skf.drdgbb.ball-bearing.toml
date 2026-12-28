@@ -1,0 +1,13 @@
+[[rows]]
+designs = ["drdgbb-ball-bearing"]
+data = "bearings.csv"
+key = '{replace(key, ".", "p")}'
+codes = ["{key}"]
+[rows.values]
+bore_d = "d"
+outer_d = "D"
+width_b = "B"
+corner_r = "r"
+inner_shoulder = "d1"
+outer_shoulder = "D1"
+rolling_inset = 'cell("appearance.csv", "value", "name", "rolling_inset")'

@@ -1,0 +1,39 @@
+[meta]
+clean_room = "Only the public SKF rolling bearings catalog was used. No vendor CAD, code or images are included."
+
+[[source]]
+id = "S1"
+sha256 = "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2"
+catalogue = "SKF Rolling bearings, PUB BU/P1 17000/1 EN, October 2018, product table 12.1"
+url = "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf"
+pages = "printed pp.906-909; printed p.37; PDF pages are printed pages plus 2"
+
+[[dimension]]
+id = 1
+item = "Offered designations and printed d, D, B, r, Ea, Eb, Dw, AS_thickness; data/bearings.csv cites each row and continuation page"
+value = ""
+source = ["S1"]
+source_text = "printed product table and dimension drawing"
+page = "906-909"
+status = "published"
+note = "AS thickness is printed as 1 mm on the drawing; B is for LS. Ea and Eb are support limits, not steps."
+
+[[dimension]]
+id = 2
+item = "AXK rollers and cage are one annulus bounded by d, D and Dw (appearance, approximate). Ea and Eb are stored raceway support limits, not modeled steps. AS is a separate 1 mm washer. LS has a printed 45 degree bore corner marked r1 on its back face (x=B), p.907. The outside corner is drawn the same by our choice and is never checked. WS, GS, AXW and assembled stacks are outside scope."
+value = ""
+source = ["S1"]
+source_text = "appearance choices and omissions"
+page = "906-909"
+status = "approximate"
+note = "Never checked as a catalog dimension."
+
+[[dimension]]
+id = 3
+item = "Interpretation of the printed minimum chamfer size"
+value = ""
+source = ["S1"]
+source_text = "Chamfer dimensions"
+page = "37"
+status = "published"
+note = "Minimum radial and axial corner extents are modeled as straight 45 degree chamfers of the minimum size. For LS, only the bore corner is marked 45 degrees and r1 on p.907; the matching outside corner is our choice, never checked. Rounded shape and larger permitted extents are not claimed."

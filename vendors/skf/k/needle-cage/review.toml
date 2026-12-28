@@ -1,0 +1,24 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:437a3bffaa07d75e207f71e733f1366bb803d11649ffe67af6938b997f13b64a"
+method = "Read local PDF drawings rendered with pypdfium2 and recorded dimension endpoints and sides for all families before opening any generator folder; sealed those endpoint notes with SHA-256. Compared every data CSV cell by script with the supplied sealed independent reading where represented, explicitly distinguishing code metadata, declared appearance choices and derived values from printed dimensions. Reread changed rows and source claims on the local page images, then statically traced the recipe, Rhai reader, Python reader, checker and row map. Compared mapped configuration values and reader-table projections by a separate script. Nothing was built or measured in SolidCraft; no geometry check, lint or test suite was run. Hole entries are catalog readings, not measured hole lists. No person review is asserted."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 119 designations and Fw/Ew/U and page cells equal the sealed reading of pp.614-617. TN belongs only to its printed rows. Fw and Ew are inward/outward roller envelopes, U spans the cage ends. No corner-size column or chamfer label is printed."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "The corrected README, source description and Rhai reader no longer claim printed corner sizes. The recipe has a square-ended annular proxy. The checker now searches for Fw/Ew without a prescribed axial location and leaves end openings and extra-circle inventory as GAP. Individual rollers, cage pockets and operational clearance remain disclosed appearance omissions; no manufactured cage diameter is inferred."
+
+[[holes]]
+codes = "K[0-9]+X[0-9]+X[0-9]+(?:TN)?"
+holes = 1
+source = "S1"
+page = "614-617"
+note = "One central axial through opening in the assembly; no separate drilled, threaded or counterbored hole is specified. Cage pockets and individual rollers are omitted, with no per-size count inferred from the section."

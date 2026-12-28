@@ -1,0 +1,37 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "7b07bf3c7c5b8e366a12d9c0f95ff19252c3724b"
+sources_hash = "sha256:3f2392c7561499019efade563842463a15ae0113865c149f168bd59ce5fe4e0a"
+method = "Read local PDF drawings rendered with pypdfium2 and recorded dimension endpoints and sides for all families before opening any generator folder; sealed those endpoint notes with SHA-256. Compared every data CSV cell by script with the supplied sealed independent reading where represented, explicitly distinguishing code metadata, declared appearance choices and derived values from printed dimensions. Reread changed rows and source claims on the local page images, then statically traced the recipe, Rhai reader, Python reader, checker and row map. Compared mapped configuration values and reader-table projections by a separate script. Nothing was built or measured in SolidCraft; no geometry check, lint or test suite was run. Hole entries are catalog readings, not measured hole lists. No person review is asserted. Second look on 2026-12-26 compared the open corner row with local page images, the current minimum-value rule, all three required disclosures and the recipe/checker feature endpoints; this was a static review without builds. Current reread on 2026-12-26: independently read the local page images for row 3 of drdgbb, hk, ir and axk, and rows 1 and 2 of ir; compared feature endpoints, small and large examples, recipes, checkers, sources and part descriptions under the printed minimum and maximum rule. No builds or tests were run for this reread."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 83 designations and Fw/D/C/r min values and page cells equal the sealed reading of pp.618-623. The TN and .2RS choices are row-specific. BK is described on p.585 but no BK size row is supplied by table 7.2, so the refusal accurately distinguishes the absent size evidence from the existence of BK."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Page 618 puts Fw at the inward roller envelope and C across the whole cup, not across the rollers. The corrected checker searches for Fw without prescribing its axial position and leaves end-face apertures and full profile-circle inventory as GAP. The annular proxy and omitted cup lips, cage, rollers, seals and lubrication passages are disclosed. The five double-row sizes each show one additional lubrication hole; its diameter and clocking are not printed."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Compared p.37 and the cup-outside corner labels and r min column on pp.618-623 with the recipe, src/check.py, sources.toml, README.md and generator.rhai. HK 0306 TN has r=0.3, giving outside face diameter 5.9 and cylinder endpoints x=0.3/5.7; HK 6032 has r=0.8, giving 66.4 and x=0.8/31.2. The bore proxy is Fw, not another corner marked r. The checker labels the cup corner rows printed minimum, its GAP explicitly leaves actual corner shape, size and tolerance unchecked, and source dimension 3 disclaims rounded shape and larger permitted extents. README.md describes the straight minimum-size chamfers and the reader discloses the annular proxy and omitted cup details. The three-part rule is met without claiming an actual production corner size."
+
+[[holes]]
+codes = "HK(?!(?:1522|1622|2030|2538|3038)$)[0-9]+(?:TN|2RS)?"
+holes = 1
+source = "S1"
+page = "618,620,622"
+note = "One axial through opening, open at both cup ends. No separate lubrication hole is specified for these rows. Cage pockets and seals are omitted and their unspecified counts are not inferred."
+
+[[holes]]
+codes = "HK(?:1522|1622|2030|2538|3038)"
+holes = 2
+source = "S1"
+page = "618,620"
+note = "One central axial opening plus one radial lubrication through hole in the cup at axial center, from the double-row drawing and footnote. The radial hole is not modeled; its diameter and angular clocking are not printed. Omitted cage pockets are not counted."
+not_modeled = 1

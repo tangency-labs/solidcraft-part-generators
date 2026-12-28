@@ -1,0 +1,32 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = scaled from the drawing; approximate = appearance, not printed by SKF.
+
+[meta]
+clean_room = "Clean-room: only SKF's public catalog Rolling bearings (text, printed product tables and dimension drawings). No SKF CAD, logos or photos were used and nothing was compared against SKF CAD."
+
+[[source]]
+id = "S1"
+sha256 = "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2"
+catalogue = "SKF catalogue: Rolling bearings, PUB BU/P1 17000/1 EN, October 2018 (copyright SKF Group 2018)"
+url = "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf"
+pages = "printed pp.450-457 and p.37"
+
+[[dimension]]
+id = 1
+item = "Dimensions d, D, B, d1, D1, r12"
+value = ""
+source = ["S1"]
+source_text = "printed product table 4.1 and dimension drawing"
+page = "450-457"
+status = "published"
+note = "Each data row cites its principal and detail page. Shoulder diameters marked approximately equal by SKF are appearance, never checked. Chamfers use the printed minimum, with straight 45 degree faces; the real corner may be rounded or larger."
+
+[[dimension]]
+id = 2
+item = "Letters and feature endpoints"
+value = ""
+source = ["S1"]
+source_text = "dimensioned section above product table 4.1"
+page = "450-457"
+status = "published"
+note = "d: inner ring bore; D: outer ring outside; B: the two end faces of both rings; r1,2: bore and outside end corners. Open shoulders d1/D1 and sealed shoulders d2/D2 (stored as d1/D1) are approximate. All requested rings are axially symmetric."

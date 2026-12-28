@@ -1,0 +1,31 @@
+id = "skf.sphroller.roller-bearing"
+name = "SKF spherical roller bearings 222 and 223"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "2220520E"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["SKF spherical roller bearings 222 and 223"]
+keywords = ["rolling bearing", "catalog bearing"]
+vendor = "SKF"
+
+[[declares.matches]]
+id = "sphroller-roller-bearing"
+generator = "sphroller-roller-bearing"
+pattern = '^(222|223)\d{2}(?:/?20)?[ ./-]?(?:E|EJA|CCJA|CC|CA)(?:[ ./-]?W33)?(?:[ ./-]?VA40[0-9])?$'
+flags = "i"
+confidence = "exact"
+examples = ["2220520E", "22308EVA405"]
+negative_examples = ["2220520EC3"]
+
+[inputs]
+series = { choices = ["222", "223"] }
+
+[guarantee]
+not_guaranteed = ["Only printed cylindrical-bore designations of series 222 and 223 are offered, including 22205/20 E and the printed W33/VA405 variants. Tapered-bore K variants are refused. The 15 printed cylindrical-bore -2CS5/VT143 versions of these series are refused as sealed versions, not modeled.", "Rolling elements, cages, spherical raceways and seals are omitted (appearance, approximate). Rings are plain annuli; the bearing does not articulate or turn.", "Shoulder diameters d2/D1 are approximate in the catalog and are GAP rows, never checked. No unprinted sizes are inferred or scaled.", "The lubrication groove width b and lubrication hole diameter K are stored, not drawn or checked: E and W33 bearings have three lubrication holes (pp.776, 790), but groove depth and hole positions are not printed. W33 and VA405 internals are not reproduced.", "Corners use straight 45 degree chamfers of the printed minimum r1,2. Actual rounding, mass, load ratings, acceleration, speed ratings and abutment recommendations are not checked. Unlisted clearance, heat treatment and grease suffixes are refused."]

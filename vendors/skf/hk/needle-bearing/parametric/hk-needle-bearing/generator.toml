@@ -1,0 +1,514 @@
+format = "solidcraft-generator/2"
+id = "hk-needle-bearing"
+name = "SKF Drawn cup needle roller bearings HK"
+license = "CC0-1.0"
+model = "hk-needle-bearing.sc"
+
+[inputs]
+
+[parameters]
+series = { type = "choice", values = ["HK", "BK"] }
+size = { type = "text", min = 1, max = 40 }
+tail = { type = "text", min = 1, max = 12 }
+extra = { type = "text", min = 1, max = 12 }
+
+[[template]]
+pattern = '{series}{size}[-{tail}][-{extra}]'
+
+[rows."HK0306TN"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK0408"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK0509"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK0608"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK0609"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK0709"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK0808"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK0810"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK08122RS"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK0908"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK0910"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK0912"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK1010"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK1012"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK10142RS"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK1015"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK1210"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK1212"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK12162RS"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK1312"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK1412"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK1512"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK1516"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK1522"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK1612"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK1616"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK16202RS"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK1622"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK1712"]
+source = "S1"
+page = "SKF catalog p.618"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK1812"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK18162RS"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK1816"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK2010"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK2012"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK20162RS"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK2016"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK20202RS"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK2020"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK2030"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK2210"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK2212"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK22162RS"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK2216"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK22202RS"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK2220"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK2512"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK25162RS"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK2516"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK25202RS"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK2520"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK2526"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK25302RS"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK2538"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK2816"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK28202RS"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK2820"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK3012"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK30162RS"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK3016"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK3020"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK3026"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK3038"]
+source = "S1"
+page = "SKF catalog p.620"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK3512"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK3516"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK35202RS"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK3520"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK4012"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK40162RS"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK4016"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK40202RS"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK4020"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK4512"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK4516"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK45202RS"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK4520"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK5020"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK50242RS"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK5025"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK5520"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK5528"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK6012"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK6020"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."HK6032"]
+source = "S1"
+page = "SKF catalog p.622"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"

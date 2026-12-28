@@ -1,0 +1,12 @@
+[[rows]]
+designs = ["saball-ball-bearing"]
+data = "bearings.csv"
+key = "{key}"
+codes = ["{key}"]
+[rows.values]
+bore_d = "d"
+outer_d = "D"
+width_b = "B"
+inner_shoulder_d = "d1"
+outer_shoulder_d = "D1"
+corner_r = "r12"

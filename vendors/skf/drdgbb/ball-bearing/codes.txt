@@ -1,0 +1,41 @@
+4200ATN9
+4201ATN9
+4301ATN9
+4202ATN9
+4302ATN9
+4203ATN9
+4303ATN9
+4204ATN9
+4304ATN9
+4205ATN9
+4305ATN9
+4206ATN9
+4306ATN9
+4207ATN9
+4307ATN9
+4208ATN9
+4308ATN9
+4209ATN9
+4309ATN9
+4210ATN9
+4310ATN9
+4211ATN9
+4311ATN9
+4212ATN9
+4312ATN9
+4213ATN9
+4313ATN9
+4214ATN9
+4215ATN9
+4315ATN9
+4216ATN9
+4217ATN9
+4218ATN9
+!4200  # Unlisted size or suffix; see the catalog designation and refusal.
+!4200ATN9C3  # Unlisted size or suffix; see the catalog designation and refusal.
+!4200ATN9S1  # Unlisted size or suffix; see the catalog designation and refusal.
+!4200ATN9MT33  # Unlisted size or suffix; see the catalog designation and refusal.
+!4200ATN9P6  # Unlisted size or suffix; see the catalog designation and refusal.
+!4300ATN9  # Unlisted size or suffix; see the catalog designation and refusal.
+!4205ATN9C3  # Unlisted size or suffix; see the catalog designation and refusal.
+!4205ZZ  # Unlisted size or suffix; see the catalog designation and refusal.

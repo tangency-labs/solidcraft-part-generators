@@ -1,0 +1,197 @@
+format = "solidcraft-generator/2"
+id = "axk-as-washer"
+name = "SKF AS catalog component"
+license = "CC0-1.0"
+model = "axk-as-washer.sc"
+
+[inputs]
+
+[parameters]
+lead = { type = "choice", values = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"] }
+series = { type = "choice", values = ["AS"] }
+size = { type = "text", min = 1, max = 40 }
+tail = { type = "text", min = 1, max = 12 }
+extra = { type = "text", min = 1, max = 12 }
+
+[[template]]
+pattern = '{series}{lead}{size}[-{tail}][-{extra}]'
+
+[rows."AS0414"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS0515"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS0619"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS0821"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS1024"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS1226"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS1528"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS1730"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS2035"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS2542"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS3047"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS3552"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS4060"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS4565"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS5070"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS5578"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS6085"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS6590"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS7095"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS75100"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS80105"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS85110"]
+source = "S1"
+page = "SKF catalog p.907"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS90120"]
+source = "S1"
+page = "SKF catalog p.909"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS100135"]
+source = "S1"
+page = "SKF catalog p.909"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS110145"]
+source = "S1"
+page = "SKF catalog p.909"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS120155"]
+source = "S1"
+page = "SKF catalog p.909"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS130170"]
+source = "S1"
+page = "SKF catalog p.909"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS140180"]
+source = "S1"
+page = "SKF catalog p.909"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS150190"]
+source = "S1"
+page = "SKF catalog p.909"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"
+
+[rows."AS160200"]
+source = "S1"
+page = "SKF catalog p.909"
+status = "needs_review"
+note = "Printed catalog dimensions; no model built"

@@ -1,0 +1,64 @@
+format = "solidcraft-generator/2"
+id = "rfc-roller-follower-pin"
+name = "MISUMI RFC straight roller follower pins"
+license = "CC0-1.0"
+model = "rfc-roller-follower-pin.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["RFC", "RFCS"] }
+size = { type = "choice", values = ["5", "6", "8", "10", "12", "15", "17", "20"] }
+alt = { type = "text", min = 1, max = 32, escape = "[A-Za-z0-9]" }
+value = { type = "text", min = 1, max = 24, escape = "[A-Za-z0-9.]" }
+
+[[template]]
+pattern = '{part_type}{size}\-{value}[\-{alt}]'
+
+[inputs]
+
+[rows."5"]
+source = "S1"
+page = "2019 US p.1086"
+status = "needs_review"
+note = "Printed catalog size"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.1086"
+status = "needs_review"
+note = "Printed catalog size"
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.1086"
+status = "needs_review"
+note = "Printed catalog size"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.1086"
+status = "needs_review"
+note = "Printed catalog size"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.1086"
+status = "needs_review"
+note = "Printed catalog size"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.1086"
+status = "needs_review"
+note = "Printed catalog size"
+
+[rows."17"]
+source = "S1"
+page = "2019 US p.1086"
+status = "needs_review"
+note = "Printed catalog size"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.1086"
+status = "needs_review"
+note = "Printed catalog size"

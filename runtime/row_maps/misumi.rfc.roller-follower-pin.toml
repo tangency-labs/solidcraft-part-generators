@@ -1,0 +1,10 @@
+[[rows]]
+designs = ["rfc-roller-follower-pin"]
+data = "sizes.csv"
+key = "{key}"
+codes = ["RFC{D}-30"]
+[rows.values]
+shaft_d = "D + (lower + upper) / 2"
+groove_d = "d"
+groove_w = "m"
+end_offset = "M"

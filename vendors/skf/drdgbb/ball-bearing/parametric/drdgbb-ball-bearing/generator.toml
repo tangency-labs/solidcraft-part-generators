@@ -1,0 +1,214 @@
+format = "solidcraft-generator/2"
+id = "drdgbb-ball-bearing"
+name = "SKF Double row deep groove ball bearings 42 and 43"
+license = "CC0-1.0"
+model = "drdgbb-ball-bearing.sc"
+
+[inputs]
+
+[parameters]
+series = { type = "choice", values = ["42", "43"] }
+size = { type = "text", min = 1, max = 40 }
+tail = { type = "text", min = 1, max = 12 }
+extra = { type = "text", min = 1, max = 12 }
+
+[[template]]
+pattern = '{series}{size}[-{tail}][-{extra}]'
+
+[rows."4200ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4201ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4301ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4202ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4302ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4203ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4303ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4204ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4304ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4205ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4305ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4206ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4306ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4207ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4307ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4208ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4308ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4209ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4309ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4210ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4310ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4211ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4311ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4212ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4312ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4213ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4313ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4214ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4215ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4315ATN9"]
+source = "S1"
+page = "SKF catalog p.334"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4216ATN9"]
+source = "S1"
+page = "SKF catalog p.336"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4217ATN9"]
+source = "S1"
+page = "SKF catalog p.336"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"
+
+[rows."4218ATN9"]
+source = "S1"
+page = "SKF catalog p.336"
+status = "needs_review"
+note = "Printed catalog dimensions; appearance is not checked; no model built"

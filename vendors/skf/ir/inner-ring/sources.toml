@@ -1,0 +1,39 @@
+[meta]
+clean_room = "Only the public SKF rolling bearings catalog was used. No vendor CAD, code or images are included."
+
+[[source]]
+id = "S1"
+sha256 = "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2"
+catalogue = "SKF Rolling bearings, PUB BU/P1 17000/1 EN, October 2018, product table 7.11"
+url = "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf"
+pages = "printed pp.660-662; printed p.37; PDF pages are printed pages plus 2"
+
+[[dimension]]
+id = 1
+item = "Offered designations and printed d, F, B, r; data/bearings.csv cites each row and continuation page"
+value = ""
+source = ["S1"]
+source_text = "printed product table and dimension drawing"
+page = "660-662"
+status = "published"
+note = "The recipe parameters map to these printed letters; omitted detail is listed in not_guaranteed."
+
+[[dimension]]
+id = 2
+item = "The outside raceway is a cylinder F over the full width with square ends. The shallow lead-ins drawn at both ends have no printed size and are omitted, as is the IS1 lubrication hole (appearance, approximate)."
+value = ""
+source = ["S1"]
+source_text = "appearance choices and omissions"
+page = "660-662"
+status = "approximate"
+note = "Never checked as a catalog dimension."
+
+[[dimension]]
+id = 3
+item = "Interpretation of the printed minimum chamfer size"
+value = ""
+source = ["S1"]
+source_text = "Chamfer dimensions"
+page = "37"
+status = "published"
+note = "r1,2 is marked at the bore corner only (p.660). Minimum radial and axial corner extents are modeled there as straight 45 degree chamfers of the minimum size. Rounded shape and larger permitted extents are not claimed."

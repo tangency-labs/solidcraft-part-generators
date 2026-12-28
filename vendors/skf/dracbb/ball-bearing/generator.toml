@@ -1,0 +1,31 @@
+id = "skf.dracbb.ball-bearing"
+name = "SKF double row angular contact ball bearings 32 and 33"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "3200ATN9"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["SKF double row angular contact ball bearings 32 and 33"]
+keywords = ["rolling bearing", "catalog bearing"]
+vendor = "SKF"
+
+[[declares.matches]]
+id = "dracbb-ball-bearing"
+generator = "dracbb-ball-bearing"
+pattern = '^(32|33)\d{2}[ ./-]?(?:A[ ./-]?(?:TN9|2Z|2RS1)?|D[ ./-]?(?:J1|MA|TN9))$'
+flags = "i"
+confidence = "exact"
+examples = ["3200ATN9", "3302ATN9"]
+negative_examples = ["3200ATN9C3"]
+
+[inputs]
+series = { choices = ["32", "33"] }
+
+[guarantee]
+not_guaranteed = ["Only designations in tables 3.2 and 3.3 are offered. Unlisted clearance, heat treatment, grease and tolerance suffixes are refused.", "DNRCBM snap ring versions are refused: table 7 does not print the snap ring gap geometry. No complete snap ring solid is inferred.", "Rolling elements, cages, shields, seals, raceways and split inner ring details are omitted (appearance, approximate). Rings are plain annuli and do not turn.", "Shoulders d2/D2 for some A bearings and d1/D1 for other A bearings (3212 A and 3312 A upward) and D bearings are approximate in the catalog and never checked; the selected values are stored as shoulder_inner/shoulder_outer. No size is scaled.", "Corners are straight 45 degree chamfers of the printed r1,2 minimum. The load-center spacing a is stored, not drawn or checked. Mass, load ratings, speed ratings and abutment recommendations are not checked."]

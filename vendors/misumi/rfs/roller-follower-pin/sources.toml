@@ -1,0 +1,30 @@
+[meta]
+clean_room = "Public catalog only; no vendor CAD or other CAD implementation."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA Catalog 2019 US"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1086.pdf"
+sha256 = "f65779218bf8628c34ca9d72bc0f44ba70480588c7580ce0ddaa9720bd2c30de"
+fetched = "2026-12-26"
+pages = "1086"
+
+[[dimension]]
+id = 1
+item = "D, low, high, d, m, M, T, H, lower, upper; availability and code form"
+value = ""
+source = ["S1"]
+source_text = "Printed dimensional table and drawing labels"
+page = "1086 RFS flanged roller follower pins table and drawing"
+status = "published"
+note = "data/sizes.csv; Flange is at LEFT, x=0..T. L spans the inner flange face to the inner groove wall; overall length is T + L + M. M runs from the right end face to the inner groove wall and includes width m. Root R0.3 or less is omitted. Shaft uses the middle of the printed g6 limits. Groove d and m use their printed nominal values. Undimensioned end chamfers are omitted. Material and roughness are not checked; retaining rings are not included."
+
+[[dimension]]
+id = 2
+item = "Material and surface treatment by ordering prefix"
+value = ""
+source = ["S1"]
+source_text = "Printed type table"
+page = "1086 material table"
+status = "published"
+note = "data/types.csv; no geometry is inferred from treatment."

@@ -1,0 +1,42 @@
+# Where every number of this generator comes from. One [[source]] per document, one [[dimension]] per cited item.
+# status: labelled / published = printed; derived = scaled from the drawing; approximate = appearance, not printed by SKF.
+
+[meta]
+clean_room = "Clean-room: only SKF's public catalog Rolling bearings (text, printed product tables and dimension drawings). No SKF CAD, logos or photos were used and nothing was compared against SKF CAD."
+
+[[source]]
+id = "S1"
+sha256 = "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2"
+catalogue = "SKF catalogue: Rolling bearings, PUB BU/P1 17000/1 EN, October 2018 (copyright SKF Group 2018)"
+url = "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf"
+pages = "printed pp.486-489 and p.37"
+
+[[dimension]]
+id = 1
+item = "Printed dimensions d, D, H, B, D1, r12 and r34"
+value = ""
+source = ["S1"]
+source_text = "printed product table 5.3 and dimension drawing"
+page = "486-489"
+status = "published"
+note = "Each data row cites its principal and detail page. Shoulder diameters marked approximately equal by SKF are appearance, never checked. Chamfers use the printed minimum, with straight 45 degree faces; the real corner may be rounded or larger."
+
+[[dimension]]
+id = 2
+item = "Housing washer thickness and shaft washer outside diameter, scaled separately for every printed size"
+value = ""
+source = ["S1"]
+source_text = "scaled from the dimensioned section, drawing coordinates rounded to 0.1 PDF point"
+page = "486, section above table 5.3"
+status = "derived"
+note = "Axial references H=42.3 pt and B=8.4 pt; housing thickness=7.6 pt. The shaft washer outside and D share the same drawing line (93.6 pt). For each size use min(H/42.3,B/8.4)*7.6 for housing thickness and D only for shaft washer outside, rounded down to 0.1 mm. data/scaled.csv is derived and never checked. The shaft washer is centered by the drawing's symmetry; this position is not a printed dimension."
+
+[[dimension]]
+id = 3
+item = "Letters and feature endpoints"
+value = ""
+source = ["S1"]
+source_text = "dimensioned section above product table 5.3"
+page = "486"
+status = "published"
+note = "d: shaft washer bore; D: housing washer outside; H: outside housing face to outside housing face; B: shaft washer thickness. D1 is the approximate housing washer bore; r1,2 marks housing outside corners; r3,4 marks shaft washer bore corners. The housing bore corner uses the same size as the housing outside corner by our choice. Only housing D and shaft d are diameter checks. The washer arrangement is symmetric."

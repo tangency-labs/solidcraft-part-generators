@@ -1,0 +1,19 @@
+[[rows]]
+designs = ["thrustdd-ball-bearing"]
+data = "bearings.csv"
+key = "{key}"
+codes = ["{key}"]
+[rows.values]
+bore_d = "d"
+outer_d = "D"
+height_h = "H"
+shaft_width_b = "B"
+housing_bore_d = "D1"
+housing_corner_r = "r12"
+shaft_corner_r = "r34"
+housing_width = "scaled.housing_t"
+shaft_outer_d = "scaled.shaft_D"
+
+[rows.join.scaled]
+data = "scaled.csv"
+key = "{key}"
