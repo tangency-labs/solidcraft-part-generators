@@ -1,0 +1,36 @@
+id = "misumi.xplt.adapter-plate"
+name = "MISUMI XPLT stage adapter plates"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "XPLT40"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["XPLT stage adapter plates"]
+keywords = ["catalog accessory", "machine frame"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "xplt"
+generator = "xplt-adapter-plate-40"
+pattern = '^XPLT[0-9]+(?:-[0-9]+)*$'
+flags = "i"
+confidence = "exact"
+examples = ["XPLT40", "XPLT60"]
+negative_examples = ["XPLT", "XPLTA"]
+
+[inputs]
+size = { choices = ["40", "60", "80"] }
+
+[guarantee]
+not_guaranteed = [
+  "XPLT40: 9-M3 Depth 5 specifies thread depth, not the blind-bore bottom depth or shape. Blind-floor, bore-end, total flat-face-count and volume claims are GAP rows; the M3 designation, location and 5 mm thread depth stay checked.",
+  "Tap-drill diameters are appearance choices, not catalog dimensions; they are GAP rows and never checked against nominal taps. Threads are semantic annotations, not helical geometry.",
+  "Material, finish and roughness are catalog descriptions; finish thickness and unprinted edge treatments are omitted. No dimensions are scaled.",
+  "No SolidCraft build, preview, spec-check record, proof or independent review exists yet. Associated stages, screws and shafts are omitted."
+]

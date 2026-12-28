@@ -1,0 +1,111 @@
+format = "solidcraft-generator/2"
+id = "sfgkrr-shaft"
+name = "MISUMI SFGKRR g6 grooved keyway shafts"
+license = "CC0-1.0"
+model = "sfgkrr-shaft.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SFGKRR", "NSFGKRR", "PSFGKRR", "SSFGKRR"] }
+d = { type = "int", min = 1, max = 99 }
+rest = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9.\\-]" }
+
+[inputs]
+
+[[template]]
+pattern = '{part_type}[A:accessory]{d}\-{rest}'
+
+[rows."8"]
+source = "S1"
+page = "2019 US p.861"
+status = "needs_review"
+note = "Printed size; chosen root radius disclosed as GAP"
+
+[rows."10"]
+source = "S1"
+page = "2019 US p.861"
+status = "needs_review"
+note = "Printed size; chosen root radius disclosed as GAP"
+
+[rows."12"]
+source = "S1"
+page = "2019 US p.861"
+status = "needs_review"
+note = "Printed size; chosen root radius disclosed as GAP"
+
+[rows."13"]
+source = "S1"
+page = "2019 US p.861"
+status = "needs_review"
+note = "Printed size; chosen root radius disclosed as GAP"
+
+[rows."15"]
+source = "S1"
+page = "2019 US p.861"
+status = "needs_review"
+note = "Printed size; chosen root radius disclosed as GAP"
+
+[rows."16"]
+source = "S1"
+page = "2019 US p.861"
+status = "needs_review"
+note = "Printed size; chosen root radius disclosed as GAP"
+
+[rows."17"]
+source = "S1"
+page = "2019 US p.861"
+status = "needs_review"
+note = "Printed size; chosen root radius disclosed as GAP"
+
+[rows."18"]
+source = "S1"
+page = "2019 US p.861"
+status = "needs_review"
+note = "Printed size; chosen root radius disclosed as GAP"
+
+[rows."20"]
+source = "S1"
+page = "2019 US p.861"
+status = "needs_review"
+note = "Printed size; chosen root radius disclosed as GAP"
+
+[rows."22"]
+source = "S1"
+page = "2019 US p.861"
+status = "needs_review"
+note = "Printed size; chosen root radius disclosed as GAP"
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.861"
+status = "needs_review"
+note = "Printed size; chosen root radius disclosed as GAP"
+
+[rows."30"]
+source = "S1"
+page = "2019 US p.861"
+status = "needs_review"
+note = "Printed size; chosen root radius disclosed as GAP"
+
+[rows."35"]
+source = "S1"
+page = "2019 US p.861"
+status = "needs_review"
+note = "Printed size; chosen root radius disclosed as GAP"
+
+[rows."40"]
+source = "S1"
+page = "2019 US p.861"
+status = "needs_review"
+note = "Printed size; chosen root radius disclosed as GAP"
+
+[rows."50"]
+source = "S1"
+page = "2019 US p.861"
+status = "needs_review"
+note = "Printed size; chosen root radius disclosed as GAP"
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.861"
+status = "needs_review"
+note = "Printed size; fit sign resolved against corroborating catalog table; chosen root radius is GAP"

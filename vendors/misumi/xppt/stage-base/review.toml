@@ -1,0 +1,53 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:89b7d00bf9c4ff8703572057c173e023195d9dcc3b9e55070b65bea6950de735"
+method = "Inspected the local catalog drawings with pypdfium2 and recorded dimension endpoints, sides and hole counts before opening the generator folders; sealed those notes. Compared every data CSV cell by script with the separate sealed reading or explicit page-based derivations and metadata, and reread differing cells and correction rows on enlarged page images. Read the current recipes, code readers, checker sources, row maps and README against those features. Rechecked the page 1086 length endpoints on a larger rendering after the initial notes. Supplied PDF hashes match the cited editions. Nothing was built; no SolidCraft, geometric check, lint or test was run. Hole counts describe the page, not a measured solid."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Page 2031: widths 24.8/24.8/40, height 50, thickness 10 and four C2 corners match."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Page 2031: size 1 has four front 3.5/6 counterbores depth 8 on 11 by 36 pitch and two opposite-face 4.5/8 counterbores depth 5.4 on 22 vertical pitch. Sizes 2 and 3 have the two large counterbores on the shown face instead. Every bore and tap coordinate, opening side and recipe cut span agrees."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Page 2031: three sizes; center M12 with pitch 1.0 on each. The stored M12x1 designation has the same pitch as the printed M12xP1.0. Size 2 has two M4 at vertical pitch 36; size 3 has four M4 on 20 by 25 pitch. Thread depths are unspecified and use the disclosed through interpretation."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Page 2031 does not dimension the chosen 11 or 3.3 tap drills. They remain approximate GAP values, distinct from the printed thread sizes and center pitch."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Page 2031: aluminum alloy and black anodize agree as descriptive properties."
+
+[[holes]]
+codes = "XPPT1"
+holes = 7
+source = "S1"
+page = "2031"
+note = "1 threaded holes; 4 front/top counterbores; 2 opposite/back counterbores. Count holes, not extra cylinders for counterbores."
+
+[[holes]]
+codes = "XPPT2"
+holes = 5
+source = "S1"
+page = "2031"
+note = "3 threaded holes; 2 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores."
+
+[[holes]]
+codes = "XPPT3"
+holes = 7
+source = "S1"
+page = "2031"
+note = "5 threaded holes; 2 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores."

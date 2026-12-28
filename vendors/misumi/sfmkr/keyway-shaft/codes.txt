@@ -1,0 +1,51 @@
+SFMKR6-200-KA30-A50
+NSFMKR6-200-KA30-A50
+PSFMKR6-200-KA30-A50
+SFMKR8-200-KA30-A50
+NSFMKR8-200-KA30-A50
+PSFMKR8-200-KA30-A50
+SSFMKR8-200-KA30-A50
+SFMKR10-200-KA30-A50
+NSFMKR10-200-KA30-A50
+PSFMKR10-200-KA30-A50
+SSFMKR10-200-KA30-A50
+SFMKR12-200-KA30-A50
+NSFMKR12-200-KA30-A50
+PSFMKR12-200-KA30-A50
+SSFMKR12-200-KA30-A50
+SFMKR15-200-KA30-A50
+NSFMKR15-200-KA30-A50
+PSFMKR15-200-KA30-A50
+SSFMKR15-200-KA30-A50
+SFMKR20-200-KA30-A50
+NSFMKR20-200-KA30-A50
+PSFMKR20-200-KA30-A50
+SSFMKR20-200-KA30-A50
+SFMKR25-200-KA30-A50
+NSFMKR25-200-KA30-A50
+PSFMKR25-200-KA30-A50
+SSFMKR25-200-KA30-A50
+SFMKR30-200-KA30-A50
+NSFMKR30-200-KA30-A50
+PSFMKR30-200-KA30-A50
+SSFMKR30-200-KA30-A50
+SFMKR35-200-KA30-A50
+NSFMKR35-200-KA30-A50
+PSFMKR35-200-KA30-A50
+SSFMKR35-200-KA30-A50
+!SFMKR7-200-KA30-A50  # D is not a printed size for this series.
+!SFMKR20-14.9-KA1-A8  # L is outside the printed range for this diameter.
+!SFMKR20-1000.1-KA30-A50  # L is outside the printed range for this diameter.
+!SFMKR20-200.01-KA30-A50  # L takes 0.1 mm steps; keyway and groove positions and A take whole millimeters.
+!SFMKR20-200-KA30.1-A50  # L takes 0.1 mm steps; keyway and groove positions and A take whole millimeters.
+!SFMKR20-200-KA30-A5  # A must be at least nominal b and at most 100 mm.
+!SFMKR20-200-KA30-A101  # A must be at least nominal b and at most 100 mm.
+!SFMKR20-200-KA190-A50  # The keyway must lie within the printed axial limits.
+!SFMKR20-200-KA0-A50  # End-open keyways and keyways touching a groove or end bevel are not modeled.
+!SFMKR20-200-KA30-A50-KB100-B20  # Extra keyways and alterations are not modeled.
+!SFMKR20-200-KA30-A50-FC100-G10  # Extra keyways and alterations are not modeled.
+!SFMKR20-200-KA30-A50-UNKNOWN  # Extra keyways and alterations are not modeled.
+!SFMKR20-200-KAFOO-A50  # L takes 0.1 mm steps; keyway and groove positions and A take whole millimeters.
+!SFMKR20-200-KA30  # Use L-KA<KA>-A<A>, with F<F>-S<S> before KA for grooved types.
+!SFMKR20-200-A50-KA30  # Use L-KA<KA>-A<A>, with F<F>-S<S> before KA for grooved types.
+!SSFMKR6-200-KA30-A50  # This diameter is not offered in stainless steel for this series.

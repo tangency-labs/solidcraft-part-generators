@@ -1,0 +1,8 @@
+XPLTE40
+XPLTE60
+!XPLTE50  # nonlisted combination, malformed size, or unprinted suffix
+!XPLTE80  # nonlisted combination, malformed size, or unprinted suffix
+!XPLTE60-R  # nonlisted combination, malformed size, or unprinted suffix
+!XPLTEA  # nonlisted combination, malformed size, or unprinted suffix
+!XPLTE4  # nonlisted combination, malformed size, or unprinted suffix
+!XPLTE040  # nonlisted combination, malformed size, or unprinted suffix

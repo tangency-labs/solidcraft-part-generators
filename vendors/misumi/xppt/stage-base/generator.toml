@@ -1,0 +1,35 @@
+id = "misumi.xppt.stage-base"
+name = "MISUMI XPPT stage bases"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "XPPT1"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["XPPT stage bases"]
+keywords = ["catalog accessory", "machine frame"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "xppt"
+generator = "xppt-stage-base-1"
+pattern = '^XPPT[0-9]+(?:-[0-9]+)*$'
+flags = "i"
+confidence = "exact"
+examples = ["XPPT1", "XPPT2"]
+negative_examples = ["XPPT", "XPPTA"]
+
+[inputs]
+size = { choices = ["1", "2", "3"] }
+
+[guarantee]
+not_guaranteed = [
+  "Tap-drill diameters are appearance choices, not catalog dimensions; they are GAP rows and never checked against nominal taps. Threads are semantic annotations, not helical geometry.",
+  "Material, finish and roughness are catalog descriptions; finish thickness and unprinted edge treatments are omitted. No dimensions are scaled.",
+  "No SolidCraft build, preview, spec-check record, proof or independent review exists yet. Associated stages, screws and shafts are omitted."
+]

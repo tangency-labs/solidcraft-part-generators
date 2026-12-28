@@ -3314,3 +3314,104 @@ Refused: every other thread size or rectangle, incomplete fields and extra alter
 Prefixes: `FCL`, `FCLH`, `PFCL`, `PFCLH`, `GFCL`, `FCLS`, `FCLSH`, `GFCLSH`. D is 3 to 20 in whole millimeters. L is 5 to min(200, 20D), limited to 100 for D3 to D5, in 0.1 mm steps. Require DKC (h6); base g6 and all other end shapes are not modeled.
 
 Refused: other sizes, length increments finer than 0.1 mm, and unsupported options. Only AA pins with DKC (h6) are offered; base g6 pins and ends B through H are not modeled. Optional centering holes, identification grooves and unspecified edge breaks are omitted. Nominal D is permitted by h6; its numeric tolerance band, roughness, hardness and finish are not checked.
+
+## misumi.xplte.adapter-plate
+
+`XPLTE{No.}`, No. 40 or 60 (2019 US p.2021). These are the 6 mm thick XY-stage adapter plates.
+Refused: other sizes, letters in the size field and suffixes. XPLT codes belong to their separate family.
+
+## misumi.xplt.adapter-plate
+
+`XPLT{No.}`, No. 40, 60 or 80 (2019 US p.2022). These are the 8 mm thick adapter plates.
+Refused: other sizes, letters and suffixes. XPLTE codes belong to their separate family.
+
+## misumi.xjp.adapter-plate
+
+`XJP{No.}`, No. 25, 36 or 40 (2019 US p.2030). No.25 has actual width 24.8 mm; ordering XJP24.8 is refused.
+Other sizes and suffixes are refused. The secondary counterbores of XJP36 open on the opposite side.
+
+## misumi.xppt.stage-base
+
+`XPPT{No.}`, No. 1, 2 or 3 (2019 US p.2031). The central thread is M12x1, with the printed fine pitch.
+Refused: other numbers, leading zeros and suffixes. Primary counterbores open on the opposite side for No.1 and on the displayed plan side for No.2/3.
+
+## misumi.sfmkr.keyway-shaft
+
+`{type}{D}-{L}-KA{KA}-A{A}`. Source: MISUMI 2019 US, pp.856-857. Common details: p.853.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SFMKR, NSFMKR, PSFMKR, SSFMKR | type table |
+| D | 6, 8, 10, 12, 15, 20, 25, 30, 35 | size table; stainless exclusions apply |
+| L | Printed range of its D row, in 0.1 mm steps | size and availability tables |
+| KA, A | Whole millimeters, nominal b <= A <= 100; closed keyway clear of bevels | keyway table and longitudinal view |
+
+Refused: extra or end-open keyways, all alterations, supplied retaining rings, unavailable stainless sizes, and unprinted sizes or increments. See the generator README for source conflicts. No SolidCraft build or proof has been performed.
+
+## misumi.sfhkr.keyway-shaft
+
+`{type}{D}-{L}-KA{KA}-A{A}`. Source: MISUMI 2019 US, pp.856-857. Common details: p.853.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SFHKR, NSFHKR, PSFHKR, SSFHKR | type table |
+| D | 6, 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 50 | size table; stainless exclusions apply |
+| L | Printed range of its D row, in 0.1 mm steps | size and availability tables |
+| KA, A | Whole millimeters, nominal b <= A <= 100; closed keyway clear of bevels | keyway table and longitudinal view |
+
+Refused: extra or end-open keyways, all alterations, supplied retaining rings, unavailable stainless sizes, and unprinted sizes or increments. See the generator README for source conflicts. No SolidCraft build or proof has been performed.
+
+## misumi.sfgkr.keyway-shaft
+
+`{type}{D}-{L}-KA{KA}-A{A}`. Source: MISUMI 2019 US, pp.856-857. Common details: p.853.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SFGKR, NSFGKR, PSFGKR, SSFGKR | type table |
+| D | 6, 8, 10, 12, 13, 15, 16, 17, 18, 20, 22, 25, 30, 35, 40, 50 | size table; stainless exclusions apply |
+| L | Printed range of its D row, in 0.1 mm steps | size and availability tables |
+| KA, A | Whole millimeters, nominal b <= A <= 100; closed keyway clear of bevels | keyway table and longitudinal view |
+
+Refused: extra or end-open keyways, all alterations, supplied retaining rings, unavailable stainless sizes, and unprinted sizes or increments. See the generator README for source conflicts. No SolidCraft build or proof has been performed.
+
+## misumi.sfmkrr.grooved-keyway-shaft
+
+`{type}{D}-{L}-F{F}-S{S}-KA{KA}-A{A}`. Source: MISUMI 2019 US, pp.860-861. Common details: p.853.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SFMKRR, NSFMKRR, PSFMKRR, SSFMKRR | type table |
+| D | 6, 8, 10, 12, 15, 20, 25, 30, 35 | size table; stainless exclusions apply |
+| L | Printed range of its D row, in 0.1 mm steps | size and availability tables |
+| F, S | D-row minimum to 150, whole millimeters; locate the inner groove walls | size table and longitudinal view |
+| KA, A | Whole millimeters, nominal b <= A <= 100; closed keyway clear of bevels and groove walls | keyway table and longitudinal view |
+
+Refused: extra or end-open keyways, all alterations, supplied retaining rings, unavailable stainless sizes, and unprinted sizes or increments. See the generator README for source conflicts. No SolidCraft build or proof has been performed.
+
+## misumi.sfhkrr.grooved-keyway-shaft
+
+`{type}{D}-{L}-F{F}-S{S}-KA{KA}-A{A}`. Source: MISUMI 2019 US, pp.860-861. Common details: p.853.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SFHKRR, NSFHKRR, PSFHKRR, SSFHKRR | type table |
+| D | 6, 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 50 | size table; stainless exclusions apply |
+| L | Printed range of its D row, in 0.1 mm steps | size and availability tables |
+| F, S | D-row minimum to 150, whole millimeters; locate the inner groove walls | size table and longitudinal view |
+| KA, A | Whole millimeters, nominal b <= A <= 100; closed keyway clear of bevels and groove walls | keyway table and longitudinal view |
+
+Refused: extra or end-open keyways, all alterations, supplied retaining rings, unavailable stainless sizes, and unprinted sizes or increments. See the generator README for source conflicts. No SolidCraft build or proof has been performed.
+
+## misumi.sfgkrr.grooved-keyway-shaft
+
+`{type}{D}-{L}-F{F}-S{S}-KA{KA}-A{A}`. Source: MISUMI 2019 US, pp.860-861. Common details: p.853.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SFGKRR, NSFGKRR, PSFGKRR, SSFGKRR | type table |
+| D | 6, 8, 10, 12, 13, 15, 16, 17, 18, 20, 22, 25, 30, 35, 40, 50 | size table; stainless exclusions apply |
+| L | Printed range of its D row, in 0.1 mm steps | size and availability tables |
+| F, S | D-row minimum to 150, whole millimeters; locate the inner groove walls | size table and longitudinal view |
+| KA, A | Whole millimeters, nominal b <= A <= 100; closed keyway clear of bevels and groove walls | keyway table and longitudinal view |
+
+Refused: extra or end-open keyways, all alterations, supplied retaining rings, unavailable stainless sizes, and unprinted sizes or increments. See the generator README for source conflicts. No SolidCraft build or proof has been performed.

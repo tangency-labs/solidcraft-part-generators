@@ -1,0 +1,4 @@
+key,width,height,thick,chamfer,tap_11,at_y_11,bore_4_5,counterbore_8,counterdepth_5_4,at_x_5_5,at_y_18,bore_3_5,counterbore_6,counterdepth_8,source,page,status,tap_3_3,at_x_10,at_y_12_5
+1,24.8,50,10,2,11,11,4.5,8,5.4,5.5,18,3.5,6,8,S1,2031,derived,,,
+2,24.8,50,10,2,11,11,4.5,8,5.4,,18,,,,S1,2031,derived,3.3,,
+3,40,50,10,2,11,11,4.5,8,5.4,,,,,,S1,2031,derived,3.3,10,12.5

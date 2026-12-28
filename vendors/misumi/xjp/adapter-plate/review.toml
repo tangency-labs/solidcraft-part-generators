@@ -1,0 +1,53 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:5d9f8bdbe7f56165c773588b4b8667ca882ab0fa96f3d482a28a11d2d3336ec2"
+method = "Inspected the local catalog drawings with pypdfium2 and recorded dimension endpoints, sides and hole counts before opening the generator folders; sealed those notes. Compared every data CSV cell by script with the separate sealed reading or explicit page-based derivations and metadata, and reread differing cells and correction rows on enlarged page images. Read the current recipes, code readers, checker sources, row maps and README against those features. Rechecked the page 1086 length endpoints on a larger rendering after the initial notes. Supplied PDF hashes match the cited editions. Nothing was built; no SolidCraft, geometric check, lint or test was run. Hole counts describe the page, not a measured solid."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Page 2030: widths 24.8/36/40, heights 50/45/50, thickness 6 and four C2 corners match all rows."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Page 2030: size 25 has two front 4.5/8 counterbores depth 4.4 and two M4 through taps. Size 36 has four front 4.5/8 counterbores depth 4.4 on 25 by 15 pitch and four opposite-face 3.5/6 counterbores depth 4 on 11 by 36 pitch. Size 40 has four front mounting counterbores on 25 by 40 pitch and four M4 through taps on 25 by 20 pitch. Every hole coordinate and recipe opening side agrees."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Page 2030: only XJP25/36/40; size 36 has no taps, and M4 through is explicit for sizes 25 and 40."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Page 2030 does not dimension the 3.3 tap drill. It is approximate and a checker GAP."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Page 2030: aluminum alloy and black anodize agree as descriptive properties."
+
+[[holes]]
+codes = "XJP25"
+holes = 4
+source = "S1"
+page = "2030"
+note = "2 threaded holes; 2 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores."
+
+[[holes]]
+codes = "XJP36"
+holes = 8
+source = "S1"
+page = "2030"
+note = "0 threaded holes; 4 front/top counterbores; 4 opposite/back counterbores. Count holes, not extra cylinders for counterbores."
+
+[[holes]]
+codes = "XJP40"
+holes = 8
+source = "S1"
+page = "2030"
+note = "4 threaded holes; 4 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores."

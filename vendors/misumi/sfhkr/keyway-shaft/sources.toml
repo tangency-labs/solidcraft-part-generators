@@ -1,0 +1,81 @@
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA catalog 2019 US: Rotary Shafts"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0856_001.pdf"
+sha256 = "9d931019d46d69fa5e0c76134de4ff8e62bb04c66d4f0187ee0f9560dc55b90c"
+pages = "856-857"
+retrieved = "2026-12-25"
+
+[[source]]
+id = "S2"
+catalogue = "MISUMI FA catalog 2019 US: Rotary Shafts"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0852.pdf"
+sha256 = "aae4fed2e9673056f972150d792d00cf838e8d840aa227a2d0382f7568bd3d66"
+pages = "853"
+retrieved = "2026-12-25"
+
+[[dimension]]
+id = 1
+item = "D and its limits, L range, b and its limits, t and its upper deviation, root radius interval and orderable types"
+value = ""
+source = ["S1"]
+source_text = "printed tables and dimension labels"
+page = "856-857, type and size tables, keyway detail and availability tables"
+status = "published"
+note = "data/sizes.csv and data/types.csv; reference b is drawn within its printed tolerance."
+
+[[dimension]]
+id = 2
+item = "C0.5 at both shaft ends; KA and A; closed keyway location"
+value = ""
+source = ["S1"]
+source_text = "dimension labels and ordering table"
+page = "856, longitudinal and end views"
+status = "labelled"
+note = "One keyway modeled. The full keyway length includes its semicircular ends."
+
+[[dimension]]
+id = 3
+item = "General dimension tolerance and common shaft accuracy information"
+value = ""
+source = ["S2"]
+source_text = "printed common detail tables"
+page = "853, detailed retaining groove and general tolerance tables"
+status = "published"
+note = "General tolerance extends through 1000 mm."
+
+[[dimension]]
+id = 4
+item = "Chosen root radius within the printed interval"
+value = ""
+source = ["S1"]
+source_text = "choice inside printed interval"
+page = "856, detailed keyway dimensions"
+status = "approximate"
+note = "Midpoint of r_min and r_max; disclosed as chosen, never an exact PASS. No scaled values."
+
+[[source]]
+id = "S3"
+catalogue = "MISUMI FA catalog 2019 US: Rotary Shafts"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0858_002.pdf"
+sha256 = "d00a1fff9b6cc3c6c47fee5c0a793f595f0373cd182dce0643321c33eb1b2cb5"
+pages = "858, h7 D8 and D10 tolerance table"
+retrieved = "2026-12-26"
+
+[[source]]
+id = "S4"
+catalogue = "MISUMI FA catalog 2019 US: Rotary Shafts"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0860_001.pdf"
+sha256 = "076a885043db9d19c75a803d073d75086e8d299a1135513b209bf24d4388911f"
+pages = "860, h7 D8 and D10 tolerance table"
+retrieved = "2026-12-26"
+
+[[dimension]]
+id = 5
+item = "h7 D8 and D10 lower deviation sign"
+value = ""
+source = ["S1", "S3", "S4"]
+source_text = "printed fit tables"
+page = "856 h7 size table; 858 and 860 h7 tolerance tables"
+status = "published"
+note = "p.856 prints 0 / 0.015 with a missing minus sign; pp.858 and 860 print 0 / -0.015 for the same h7 sizes. D8 and D10 are offered using 0 / -0.015 mm. Other dimensions and availability come from p.856."

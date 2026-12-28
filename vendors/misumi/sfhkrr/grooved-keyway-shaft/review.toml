@@ -1,0 +1,39 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:7c7744c1a7acb23f113f476b47766b8441793721c6890d296252416ddb3c0769"
+method = "Inspected the local catalog drawings with pypdfium2 and recorded dimension endpoints, sides and hole counts before opening the generator folders; sealed those notes. Compared every data CSV cell by script with the separate sealed reading or explicit page-based derivations and metadata, and reread differing cells and correction rows on enlarged page images. Read the current recipes, code readers, checker sources, row maps and README against those features. Rechecked the page 1086 length endpoints on a larger rendering after the initial notes. Supplied PDF hashes match the cited editions. Nothing was built; no SolidCraft, geometric check, lint or test was run. Hole counts describe the page, not a measured solid."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Page 860: every main-table size, fit, length bound, keyway width and depth agrees, except the explicitly corroborated sign cases recorded separately where applicable. All four retained material/finish types match. The differing sealed r cells were reread on the drawing table: D12 uses 0.08-0.16, D25 and D30 use 0.16-0.25, matching current data. The availability grid groups lengths into bands; its bullet in a band does not state that every length in that band is sold. Exact ordering bounds govern the retained subset. Additional keyways and alterations are declared unmodeled."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Page 860: L spans both shaft end faces; KA starts at the left end and ends at the left keyway extremity; A includes rounded ends. b is transverse slot width and t is radial depth from the outside tangent to the floor. Recipe and checker use one +Z keyway, correct sidewalls and both C0.5 end bevels. Closed keyways stay clear of end bevels. F reaches the inner/right wall of the left groove and S the inner/left wall of the right groove; recipe widths extend toward the respective ends, and the checker measures those inner walls."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Page 853: general tolerance bands >2-6 +/-0.1, >6-30 +/-0.2, >30-120 +/-0.3, >120-400 +/-0.5, >400-1000 +/-0.8 agree. Production roughness and accuracy remain unchecked. Every groove d, m and deviation cell matches the cited page 853. D10 m upper deviation is now +0.14, not +0.10. The differing sealed D18 root deviation was reread as -0.11 on page 853. Page 858 instead gives D10 m deviation +0.10; this review affirms page 853 only, not equivalence of the two tables. At D50 current m=2.2 matches page 853, whereas page 858 prints 1.9; the two published widths remain inconsistent."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Page 860 prints an interval for wall-floor root radius r, not a selected radius or longitudinal keyway end radius. The chosen midpoint is disclosed as GAP; the checker only checks membership in the printed interval, not exact equality to the choice."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "The groove rows cite page 853 directly and match its own printed values, including corrected D10 +0.14/0. The other table on page 858 prints +0.10/0 for D10 and m=1.9 for D50 instead of page 853 m=2.2. Those alternatives are not silently treated as identical."
+
+[[holes]]
+codes = "(?:N|P|S)?SFHKRR[0-9]{1,2}-.*"
+holes = 0
+source = "S1"
+page = "860"
+note = "All printed shaft sizes on p.860: zero round, threaded, through, or blind drilled holes; no entry side. One to three surface keyway pockets enter radially from the same side and are not holes. Recipe makes one pocket, matching its declared subset. Two annular outside retaining-ring grooves, one at each end, are not holes. Supplied rings are refused and not part of this recipe."
