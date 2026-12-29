@@ -31,7 +31,7 @@ type = { choices = ["HBLFSR6"] }
 [guarantee]
 not_guaranteed = [
   "Side wall thickness, upright thickness, the heights of the two tips and the free edge between them are not printed: scaled from the figure, rounded down to 0.1 mm (approximate).",
-  "The foot slot's two ends are printed; its width is scaled from the isometric view. The upright slot's width is printed; its two ends are scaled from the side view (approximate).",
+  "The foot slot's square end and the center of its round end are printed; its width is scaled from the isometric view. The upright slot's width is printed; its two ends are scaled from the side view (approximate).",
   "Width and height of the foot's long tab are printed. Its length, the whole long tab of the upright and the end tabs are scaled from the figure (approximate).",
   "The side-to-side place of the foot's end tabs is chosen: no view shows it.",
   "The shallow relief behind the upright is scaled (0.4 deep). The one under the foot is left out: no view shows its width.",
