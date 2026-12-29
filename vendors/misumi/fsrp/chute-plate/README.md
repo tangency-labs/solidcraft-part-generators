@@ -1,6 +1,6 @@
 # MISUMI FSRP flat chute plates
 
-Draft recipe, code reader, and independent catalog-data checker for FSRP0.8-300-200.
+Example code: FSRP0.8-300-200.
 Source: 2019 US catalog pp.1206–1207, S1 in sources.toml.
 
 Folded FSRPA/FSRPB and welded FSRPAW/FSRPBW/FSRPVW forms are not modeled.

@@ -1,6 +1,6 @@
 # MISUMI NLBA UHMW no-hole guide strips
 
-Draft recipe, code reader, and independent catalog-data checker for NLBA5-25-1200.
+Example code: NLBA5-25-1200.
 Source: 2019 US catalog pp.1202–1203, S1 in sources.toml.
 
 Counterbored NLBB/NLBBF rails and TCC/LCC/RCC alterations are outside this generator.
