@@ -1,0 +1,41 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:149f9d053dae958cac7028f3928b210c135c4b8863bc9377e5437231a1db9857"
+method = "Inspected the local catalog drawings with pypdfium2 and recorded dimension endpoints, sides and hole counts before opening the generator folders; sealed those notes. Compared every data CSV cell by script with the separate sealed reading or explicit page-based derivations and metadata, and reread differing cells and correction rows on enlarged page images. Read the current recipes, code readers, checker sources, row maps and README against those features. Rechecked the page 1086 length endpoints on a larger rendering after the initial notes. Supplied PDF hashes match the cited editions. Nothing was built; no SolidCraft, geometric check, lint or test was run. Hole counts describe the page, not a measured solid."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Page 3036: HFPAL/HFPALT/HFPSTW/HFPSTB use T3, and the restored HFPSLW uses T5. All five use A50-1800, B50-900, integer millimeters and A>=B. Nonperforated standard rectangles have no holes; perforated and machined variants remain excluded. A and B cover the full outline; T covers both broad faces. Recipe and readers preserve those endpoints."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Pages 3036-3037 consistently specify nominal HFPSLW thickness 5. The added size row and type row were reread on the standard, availability and characteristic tables. Its t_tol is intentionally empty; other retained types use T3 and +/-0.3. The checker measures nominal T5 and separately records the tolerance conflict as GAP."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "The printed envelope tolerances and the material and finish descriptions agree. The checker measures A/B/T on outer faces, with the lower left bottom corner as datum; coatings, layers and material properties remain metadata. No one-sided geometric feature is invented."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Page 3036 gives general thickness tolerance +/-0.3; page 3037 gives HFPSLW +/-0.5. Nominal thickness is 5 on both pages. The current generator offers the nominal part, discloses both tolerances and leaves that manufacturing tolerance unchecked; it no longer refuses HFPSLW."
+
+[[holes]]
+codes = "(HFPAL|HFPALT|HFPSTW|HFPSTB)-3-[0-9]+-[0-9]+"
+holes = 0
+source = "S1"
+page = "3036"
+note = "Nonperforated standard rectangles; drilled variants are excluded."
+
+[[holes]]
+codes = "HFPSLW-5-[0-9]+-[0-9]+"
+holes = 0
+source = "S1"
+page = "3036-3037"
+note = "The restored 5 mm nonperforated standard rectangle has no holes."

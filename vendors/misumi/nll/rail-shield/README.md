@@ -1,0 +1,17 @@
+# MISUMI NLL L-shaped UHMW rail shields
+
+Example code: NLL3-800.
+Source: 2019 US catalog pp.1204, S1 in sources.toml.
+
+Other shield profiles on the spread belong to other series and are not claimed.
+
+NLL3 and NLL5 are offered with integer L 50–9900 (19,702 ordering codes). The full height is 20 mm; the vertical walls are 3/5 mm thick, and the projecting top lip is 2 mm thick.
+
+Dimensions are nominal; the printed limits of L (and A/B for FSRP) are stored in data/sizes.csv.
+The part lies along +X from zero, in positive Y and Z, with its vertical wall at Y=0 and its lip at the top (+Z). Finish is appearance only.
+
+The extension lines for 20 span the full height. The 3/5 labels span the vertical wall; the 5/7 labels span the full width, and 2 spans the top lip. The return projects toward +Y at +Z. This is not a U section.
+
+Not guaranteed: Material properties, straightening after delivery in rolls, and surface finish are not geometry.
+
+Not made, endorsed or checked by MISUMI.

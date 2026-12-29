@@ -1,0 +1,9 @@
+[[part]]
+codes = '(?P<key>(?P<ss>S?)HBLP?BSL?5|(?P<post>HABLBS5))'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'carbon steel' if ss == '' and post == '' else 'austenitic stainless steel'}"
+limit = 5
+why = "Rounding and scaled features: masses of 6 to 17 g are printed to 1 g, one for steel and stainless steel, and tongues, flanges and slants are scaled from the figures."

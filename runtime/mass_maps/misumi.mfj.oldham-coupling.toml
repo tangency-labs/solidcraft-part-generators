@@ -1,0 +1,21 @@
+[[part]]
+codes = '(?P<type>MFJC?)([WLR]K)?(?P<D>\d+)-.*'
+data = 'masses.csv'
+find = '{type}{D}'
+printed = 'mass_g'
+unit = 'g'
+why = "One printed mass for every bore of a size; the steel screws are not drawn."
+[part.bodies]
+"Hub*" = 'aluminum alloy'
+"Spacer" = 'polyacetal'
+
+[[part]]
+what = 'high rigidity'
+codes = '(?P<type>MFJC?GWK)(?P<D>\d+)-.*'
+data = 'masses.csv'
+find = '{type}{D}'
+printed = 'mass_g'
+unit = 'g'
+[part.bodies]
+"Hub*" = 'austenitic stainless steel'
+"Spacer" = 'aluminum bronze'

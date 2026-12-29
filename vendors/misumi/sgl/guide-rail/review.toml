@@ -1,0 +1,24 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:63440b77e530b3afbf4cdf513b8e9d15921dc46c91c5ad63f20ba8d6320b7824"
+method = "Read local PDF drawings rendered with pypdfium2 and recorded dimension endpoints and sides for all families before opening any generator folder; sealed those endpoint notes with SHA-256. Compared every data CSV cell by script with the supplied sealed independent reading where represented, explicitly distinguishing code metadata, declared appearance choices and derived values from printed dimensions. Reread changed rows and source claims on the local page images, then statically traced the recipe, Rhai reader, Python reader, checker and row map. Compared mapped configuration values and reader-table projections by a separate script. Nothing was built or measured in SolidCraft; no geometry check, lint or test suite was run. Hole entries are catalog readings, not measured hole lists. No person review is asserted."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 16 B/T combinations and L limits equal the sealed p.1292 reading: B22/25/32/38,T3/5/6/10,L50-1000 step1 +2/0. N explicitly means no holes. The recipe is a rectangular box with L/B/T mapped to X/Y/Z. The 2H-5H forms are explicitly refused as not modeled, rather than falsely counted as absent from the catalog. Their G starts at the lower long edge and V/W/X/Y/Z each start at the left end."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "The duplicate drawing and table on p.1205 were reread directly. Their dimensions, increments, N and hole choices equal p.1292 and the sealed reading. Both show the no-hole example SGLN-22-3-300. SGLL is not an ordering-table type."
+
+[[holes]]
+codes = "SGLM?N-[0-9]+-[0-9]+-[0-9]+"
+holes = 0
+source = "S1"
+page = "1292"
+note = "N explicitly means no holes, also confirmed on p.1205. Printed 2H-5H patterns have 2-5 through holes but are refused as not modeled."

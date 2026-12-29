@@ -1,0 +1,14 @@
+{"commands": [
+{"command": "parameters.add", "params": {"name": "part_type", "expression": "FSRP", "unit": "text", "comment": "Ordering text"}},
+{"command": "parameters.add", "params": {"name": "tail_code", "expression": "1.5-300-200", "unit": "text", "comment": "Ordering text"}},
+{"command": "parameters.add", "params": {"name": "length", "expression": "300", "unit": "mm", "comment": "Nominal catalog dimension; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "width", "expression": "200", "unit": "mm", "comment": "Nominal catalog dimension; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "height", "expression": "1.5", "unit": "mm", "comment": "Nominal catalog dimension; see sources.toml"}},
+{"command": "component.create", "params": {"name": "flat chute plates"}},
+{"command": "solid.box", "params": {"name": "Plate", "length": "length", "width": "width", "height": "height", "corner": [0, 0, 0], "body_name": "Main", "operation": "new"}},
+{"command": "config.configure", "params": {"params": ["part_type", "tail_code", "length", "width", "height"], "features": []}},
+{"command": "config.row", "params": {"name": "0.8", "values": {"param:width": "200", "param:height": "0.8"}}},
+{"command": "config.row", "params": {"name": "1.0", "values": {"param:width": "200", "param:height": "1"}}},
+{"command": "config.row", "params": {"name": "1.5", "values": {"param:width": "200", "param:height": "1.5"}}},
+{"command": "config.activate", "params": {"row": "1.5"}}
+]}

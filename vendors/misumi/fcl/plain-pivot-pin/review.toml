@@ -1,0 +1,29 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:6f7b3d89fec13bb0582f9784d96d48a2c46d2df54a96584aa4d497a2de6a580c"
+method = "Inspected the local catalog drawings with pypdfium2 and recorded dimension endpoints, sides and hole counts before opening the generator folders; sealed those notes. Compared every data CSV cell by script with the separate sealed reading or explicit page-based derivations and metadata, and reread differing cells and correction rows on enlarged page images. Read the current recipes, code readers, checker sources, row maps and README against those features. Rechecked the page 1086 length endpoints on a larger rendering after the initial notes. Supplied PDF hashes match the cited editions. Nothing was built; no SolidCraft, geometric check, lint or test was run. Hole counts describe the page, not a measured solid."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Pages 950-951: D3 through D20 and L5 through min(200,20D) agree for all 18 rows. Both readers now allow one decimal place for L and pass it unchanged to the cylinder length, including 20.1. Only AA with DKC is modeled; base g6 and ends B through H remain declared scope exclusions. Optional centering holes and identification grooves are undimensioned and omitted."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Page 950: all eight material and finish prefixes agree. Hardening and finish are descriptive, with no geometry inferred."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Page 951: DKC changes the outside fit to h6, and the citation now names 951. The page supplies no numeric h6 limits. The model selects nominal D and explicitly leaves the manufacturing tolerance band unchecked; no numeric band was reconstructed from this page."
+
+[[holes]]
+codes = "(G?FCL(SH|S|H)?|PFCLH?)AA-D[0-9]+-L[0-9.]+-DKC"
+holes = 0
+source = "S1"
+page = "950-951"
+note = "AA has zero mandatory holes. Catalog warns optional centering holes may be present depending on dimensions; number and sizes not printed. Recipe has none, omission declared. B/F end machining is excluded."

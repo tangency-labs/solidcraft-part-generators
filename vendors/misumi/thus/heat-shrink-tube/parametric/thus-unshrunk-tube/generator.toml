@@ -1,0 +1,31 @@
+format = "solidcraft-generator/2"
+id = "thus-unshrunk-tube"
+name = "MISUMI THUS unshrunk heat-shrink tubes"
+license = "CC0-1.0"
+model = "thus-unshrunk-tube.sc"
+
+[parameters]
+nominal = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9.]" }
+
+[[template]]
+pattern = 'THUS{nominal}'
+
+[rows."0.8"]
+source = "S1"
+page = "1980"
+status = "needs_review"
+
+[rows."1.0"]
+source = "S1"
+page = "1980"
+status = "needs_review"
+
+[rows."1.5"]
+source = "S1"
+page = "1980"
+status = "needs_review"
+
+[rows."2.0"]
+source = "S1"
+page = "1980"
+status = "needs_review"

@@ -1,0 +1,9 @@
+key,material,surface,source,page,status
+FCL,1045 Carbon Steel or Equivalent,Black Oxide,S1,950,published
+FCLH,1045 Carbon Steel or Equivalent,Black Oxide,S1,950,published
+PFCL,1045 Carbon Steel or Equivalent,Electroless Nickel Plating,S1,950,published
+PFCLH,1045 Carbon Steel or Equivalent,Electroless Nickel Plating,S1,950,published
+GFCL,1045 Carbon Steel or Equivalent,Hard Chrome Plating,S1,950,published
+FCLS,304 Stainless Steel,None,S1,950,published
+FCLSH,440C Stainless Steel or Equivalent,None,S1,950,published
+GFCLSH,440C Stainless Steel or Equivalent,Hard Chrome Plating,S1,950,published

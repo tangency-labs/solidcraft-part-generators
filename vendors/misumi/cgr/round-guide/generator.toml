@@ -1,0 +1,32 @@
+id = "misumi.cgr.round-guide"
+name = "MISUMI CGR round rod work guides"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "CGR-380"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["round rod work guides", "CGR"]
+keywords = ["conveyor", "guide"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "cgr-round-guide"
+generator = "cgr-round-guide"
+pattern = '^(?P<type>CGR)-(?P<tail>[A-Z0-9.\-]+)$'
+flags = "i"
+confidence = "exact"
+params = { part_type = "{type}", tail = "{tail}" }
+examples = ["CGR-380"]
+negative_examples = ["UNLISTED"]
+
+[inputs]
+part_type = { choices = ["CGR"] }
+
+[guarantee]
+not_guaranteed = ["The drawing calls out 2-C without a chamfer size; both chamfers are omitted. Chamfers and volume are never checked.", "Surface roughness and material properties are not geometry."]

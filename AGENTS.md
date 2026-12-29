@@ -40,6 +40,8 @@ tools/tables <dir>                             # the design tables, from data/
 tools/row-check <dir>                          # every design row against data/; a new parameter needs a line in runtime/row_maps/<id>.toml
 tools/model <dir>                              # build the design(s) from the recipe(s)
 tools/check <dir>                              # a generator change: commit the new checks/<version>/
+tools/mass-compare <dir>                       # where the page prints a mass: a second look at the shape, never a check row; a new generator needs
+                                               # runtime/mass_maps/<id>.toml, or a line in none.toml there
 tools/proof <code> --public                    # the proof page (stays local) and the drawing-free PROOF-<CODE>.md to commit; its summary goes in the pull request
 tools/preview <dir> && tools/provenance <dir>
 tools/lint && tools/provenance --check && tools/build-index --check && tools/workshop --check

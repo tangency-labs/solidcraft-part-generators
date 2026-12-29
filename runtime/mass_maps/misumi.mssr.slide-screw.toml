@@ -1,0 +1,23 @@
+[[part]]
+what = 'nut'
+codes = 'MSSRN(?P<no>\d+)'
+data = 'masses.csv'
+find = '{no}'
+printed = 'nut_g'
+unit = 'g'
+material = 'PPS resin'
+why = "Rounding: nuts of 3 to 8 g are printed to 1 g, and leads of one shape print different masses (4 or 5 g, 7 or 8 g)."
+
+[[part]]
+what = 'screw'
+codes = 'MSSR(?P<no>\d+)-(?P<L>\d+)'
+data = 'masses.csv'
+find = '{no}'
+printed = 'screw_g_per_100mm'
+unit = 'g/100mm'
+length = 'L'
+why = "The thread is drawn as a plain cylinder, one shape for every lead; the printed mass changes with the lead."
+[part.bodies]
+"Screw" = 'austenitic stainless steel'
+[part.skip]
+"Nut" = 'its own line'

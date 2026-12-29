@@ -20,7 +20,7 @@ class Rousp(Shared, Coded, unittest.TestCase):
     ID = 'misumi.rousp.press-fit-roller'
     KINDS = ['ROUS', 'ROMA', 'ROASP']
     HOLES = 6
-    LONG, OTHER_BORE, TAPPED = 'ROUSP30-8-50', 10, 'ROUSP50-12-30-MC'
+    LONG, OTHER_BORE, TAPPED, RELIEVED, STRADDLED = 'ROUSP30-8-50', 10, 'ROUSP50-12-30-MC', 'ROUSP30-8-50-MC', 'ROUSP50-12-50-MC'
 
     def test_sizes_and_types(self):
         self.assertEqual({int(k): ([int(v) for v in str(r['bores']).split('|')], [int(v) for v in r['lengths'].split('|')], r['tap'])
@@ -56,6 +56,16 @@ class Rousp(Shared, Coded, unittest.TestCase):
             for alt in ('MC', 'UDC'):
                 code = f'{name}30-10-30-{alt}'
                 self.assertEqual(self.same(code)[0], code if alt in allowed else None)
+
+    def test_the_place_of_the_tapped_holes_is_not_a_catalog_value(self):
+        """p.1155 draws the holes at mid-length without a dimension: the row is a GAP, and another place still fails."""
+        names = {'tapped hole at L/2, +Z, up', 'tapped hole at L/2, -Y, toward the viewer'}
+        self.assertEqual({self.results('ROUSP50-12-30-MC')[name] for name in names}, {'GAP'})
+
+        def moved(m):
+            for hole in m['bodies']['Core']['holes']:
+                hole['x'] += .01
+        self.assertLessEqual(names, self.failed('ROUSP50-12-30-MC', moved))
 
     def test_the_baked_rollers_are_left_to_their_own_generator(self):
         for code in ('ROUS30-8-30', 'ROMA30-8-30'):

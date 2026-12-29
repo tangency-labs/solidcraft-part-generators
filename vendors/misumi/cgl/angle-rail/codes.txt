@@ -1,0 +1,16 @@
+CGL-150
+CGL-300
+CGL-305
+CGL-500
+CGL-505
+CGL-750
+CGL-755
+CGL-1000
+CGL-380
+!CGL-149  # length is outside the printed range or increment on p.1293
+!CGL-151  # length is outside the printed range or increment on p.1293
+!CGL-1005  # length is outside the printed range or increment on p.1293
+!CGL-150.5  # length must be written as whole millimeters
+!CGL-X  # length must be written as whole millimeters
+!CGL-0150  # length must be written as whole millimeters
+!CGL-380-2  # use CGL-380 with the printed size fields and separators

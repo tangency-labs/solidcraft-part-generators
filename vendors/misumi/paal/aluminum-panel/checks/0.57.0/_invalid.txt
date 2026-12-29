@@ -1,0 +1,14 @@
+PAAL-49-50-1	A is outside the printed range 50 to 1200 mm
+PAAL-1201-50-1	A is outside the printed range 50 to 1200 mm
+PAAL-1200-49-1	B is outside the printed range 50 to 1000 mm
+PAAL-1200-1001-1	B is outside the printed range 50 to 1000 mm
+PAAL-600-400-9.9	T is not offered for PAAL; printed T values: 1|1.5|2|3|5
+PAAL-0600-400-1	A and B must be whole millimeters without leading zeros; use PAAL-600-400-1
+PAAL-600.5-400-1	A and B must be whole millimeters without leading zeros; use PAAL-600-400-1
+PAAL-SIZE-400-1	A and B must be whole millimeters without leading zeros; use PAAL-600-400-1
+PAAL-600-SIZE-1	A and B must be whole millimeters without leading zeros; use PAAL-600-400-1
+PAAL-600-400-SIZE	T is not offered for PAAL; printed T values: 1|1.5|2|3|5
+PAAL-600-400-1-CN10	Only the unmachined standard rectangle is modeled; use PAAL-600-400-1
+PAAL4H-600-400-1	Only the unmachined standard rectangle is modeled; use PAAL-600-400-1
+PAALC-600-400-3.2	Only the unmachined standard rectangle is modeled; use PAAL-600-400-1
+PAAL600-400-1	Only the unmachined standard rectangle is modeled; use PAAL-600-400-1

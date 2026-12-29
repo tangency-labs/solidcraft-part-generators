@@ -1,0 +1,3 @@
+key,thicknesses,a_min,a_max,b_min,b_max,ordered,material,surface,example,source,page,status,ab_tol,large_ab_tol,large_ab_above
+PBD,12|16|20,200,1200,200,1000,no,Laminated plywood (poplar),Uncoated,PBD12-600-400,S1,3052,published,.5,,
+MPBD,10|15|20,200,1200,200,1000,no,Laminated plywood (poplar) with melamine on both sides,Gray melamine,MPBD10-600-400-S,S1,3052,published,.5,,

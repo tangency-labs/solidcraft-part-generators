@@ -1,0 +1,7 @@
+# T is the selected catalog thickness. A and B are bounded code inputs.
+[[rows]]
+designs = ["pya-standard-rectangle"]
+data = "sizes.csv"
+key = "{key}"
+[rows.values]
+thick = "T"

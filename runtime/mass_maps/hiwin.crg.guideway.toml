@@ -1,0 +1,35 @@
+[[part]]
+what = 'block'
+codes = '(?P<model>CRG[HLW]\d+[CH][ABC])(?!\d).*'
+data = 'blocks.csv'
+key = '{model}'
+find = '{model}'
+printed = 'block_kg'
+unit = 'kg'
+why = "Hollow, declared: the block is drawn without its return ways and ball or roller channels, and the end caps as solid plastic. The kind of plastic is not printed."
+[part.bodies]
+"Block 1" = 'carbon steel'
+"Block 1 front cap" = 'end cap plastic'
+"Block 1 rear cap" = 'end cap plastic'
+"*end seal*" = 'end cap plastic'
+[part.skip]
+"*nipple" = 'grease nipple'
+"*second seal*" = 'seal of an option'
+"*projection*" = 'appearance'
+"*scraper*" = 'option'
+"Cover strip" = 'option'
+
+[[part]]
+what = 'rail'
+codes = 'CRGR(?P<size>\d+)R(?P<L>[\d.]+).*'
+data = 'rails.csv'
+key = '{size}'
+find = '{size}'
+printed = 'rail_kg_m'
+unit = 'kg/m'
+length = 'L'
+why = "Printed weight differs, dimensions checked for size 15 only: the raceway profile is read from the p.183 end view. The printed 1.80 kg/m is within 2 % of the plain WR x HR bar less its bolt holes, so the printed value or the waist drawn for size 15 is off; the larger sizes agree."
+[part.bodies]
+"Rail" = 'carbon steel'
+[part.skip]
+"Cover strip" = 'the cover strip is an option'

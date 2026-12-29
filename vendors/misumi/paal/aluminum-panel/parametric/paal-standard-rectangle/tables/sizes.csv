@@ -1,0 +1,6 @@
+key,type,T,t_tol,source,page,status
+PAAL-1,PAAL,1,0.06,S1,3030,published
+PAAL-1.5,PAAL,1.5,0.09,S1,3030,published
+PAAL-2,PAAL,2,0.09,S1,3030,published
+PAAL-3,PAAL,3,0.1,S1,3030,published
+PAAL-5,PAAL,5,0.12,S1,3030,published

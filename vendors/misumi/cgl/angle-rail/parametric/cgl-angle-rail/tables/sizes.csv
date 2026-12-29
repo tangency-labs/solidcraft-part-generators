@@ -1,0 +1,2 @@
+key,width,height,wall,lip,corner,length_min,length_max,length_step,length_lower,length_upper,source,page,status
+standard,8,10,1.5,1.5,2,150,1000,5,0,1,S1,1293,published

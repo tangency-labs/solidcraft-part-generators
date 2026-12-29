@@ -1,6 +1,6 @@
 # MISUMI press-fit straight rollers
 
-`misumi.rousp.press-fit-roller` 0.1.0: straight rollers whose core is pressed into a cover of urethane, foam urethane or rubber sponge. Source: MISUMI FA catalog 2019 US,
+`misumi.rousp.press-fit-roller` 0.1.1: straight rollers whose core is pressed into a cover of urethane, foam urethane or rubber sponge. Source: MISUMI FA catalog 2019 US,
 p.1155. Every data row in `data/` cites it. Not made, endorsed or checked by MISUMI.
 
 ## Codes

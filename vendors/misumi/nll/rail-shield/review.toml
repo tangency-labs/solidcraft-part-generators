@@ -1,0 +1,19 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:f592d9e417ccfacb4db82ea40e28beea525ebc2374e4687e84aa0ff102e42de9"
+method = "Read local PDF drawings rendered with pypdfium2 and recorded dimension endpoints and sides for all families before opening any generator folder; sealed those endpoint notes with SHA-256. Compared every data CSV cell by script with the supplied sealed independent reading where represented, explicitly distinguishing code metadata, declared appearance choices and derived values from printed dimensions. Reread changed rows and source claims on the local page images, then statically traced the recipe, Rhai reader, Python reader, checker and row map. Compared mapped configuration values and reader-table projections by a separate script. Nothing was built or measured in SolidCraft; no geometry check, lint or test suite was run. Hole entries are catalog readings, not measured hole lists. No person review is asserted."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All two size rows and limits equal the sealed p.1204 reading: NLL3 web3/full width5; NLL5 web5/full width7; both full height20 and top lip2; L50-9900 step1 +10/0. The recipe places the web at Y=0 and the lip at the top toward +Y, with the open region below. The checker uses full width/height rather than unprinted B/T labels and measures the wall and underside of the top lip separately. There are no holes."
+
+[[holes]]
+codes = "NLL[35]-[0-9]+"
+holes = 0
+source = "S1"
+page = "1204"
+note = "No holes in either L section; the region below the top lip is open and is not a blind pocket."

@@ -1,0 +1,7 @@
+[[rows]]
+designs = ["fcl-plain-pivot-pin"]
+data = "sizes.csv"
+key = "{key}"
+codes = ["FCLAA-D{D}-L20-DKC"]
+[rows.values]
+shaft_d = "D"

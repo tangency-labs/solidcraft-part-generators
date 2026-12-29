@@ -1,0 +1,32 @@
+id = "misumi.fsrp.chute-plate"
+name = "MISUMI FSRP flat chute plates"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FSRP0.8-300-200"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["flat chute plates", "FSRP"]
+keywords = ["conveyor", "guide"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "fsrp-chute-plate"
+generator = "fsrp-chute-plate"
+pattern = '^(?P<type>FSRP)(?P<tail>[A-Z0-9.\-]+)$'
+flags = "i"
+confidence = "exact"
+params = { part_type = "{type}", tail = "{tail}" }
+examples = ["FSRP0.8-300-200"]
+negative_examples = ["UNLISTED"]
+
+[inputs]
+part_type = { choices = ["FSRP"] }
+
+[guarantee]
+not_guaranteed = ["One-sided polish is on +Z; protective film and finish are not modeled or checked."]

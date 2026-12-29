@@ -1,0 +1,9 @@
+[[part]]
+codes = '(?P<key>M?F?L?BR?\d+A?|M?FL\d+A?)ZZ'
+data = 'masses.csv'
+find = '{key}'
+also = ['{key}ZZ']
+printed = 'mass_g'
+unit = 'g'
+material = 'bearing steel'
+why = "Hollow, declared: the bearing is drawn as solid rings without the empty space between the balls."

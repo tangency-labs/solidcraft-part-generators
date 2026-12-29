@@ -1,0 +1,10 @@
+THUS0.8
+THUS1.0
+THUS1.5
+THUS2.0
+!THUS1  # nominal label is 1.0; use THUS1.0
+!THUS2  # nominal label is 2.0; use THUS2.0
+!THUS3.0  # nominal label not offered
+!THUS1.2  # nominal label not offered
+!THUSA  # nominal label must be a printed number
+!THUS1.0-20  # fixed length is not part of the ordering code

@@ -1,0 +1,19 @@
+PBD12-600-400
+PBD16-600-400
+PBD20-600-400
+MPBD10-600-400-S
+MPBD15-600-400-S
+MPBD20-600-400-S
+!PBD12-199-200  # A below its printed range
+!PBD12-1201-200  # A above its printed range
+!PBD12-1200-199  # B below its printed range
+!PBD12-1200-1001  # B above its printed range
+!PBD9.9-600-400  # T is not a printed selection
+!PBD12-0600-400  # leading zero in A
+!PBD12-600.5-400  # fractional A
+!PBD12-SIZE-400  # letters in A
+!PBD12-600-SIZE  # letters in B
+!PBDSIZE-600-400  # letters in T
+!PBD12-600-400-CN10  # altered rectangle is not modeled
+!PBD4H12-600-400  # pre-drilled type is not modeled
+!MPBD10-600-400-G  # MPBD color is S only

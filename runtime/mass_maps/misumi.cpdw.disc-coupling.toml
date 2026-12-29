@@ -1,0 +1,11 @@
+[[part]]
+codes = '(?P<key>CPD[WTDS]\d+)-.*'
+data = 'masses.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+why = "Hollow: the thin disc packs and the gaps between them are drawn as solid stainless discs. The hubs alone come out about right."
+[part.bodies]
+"Hub*" = 'aluminum alloy'
+"Spacer" = 'aluminum alloy'
+"Disc*" = 'austenitic stainless steel'

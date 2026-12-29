@@ -1,0 +1,37 @@
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA catalog 2019 US: steel panels"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_3034.pdf"
+sha256 = "1b8211471d4b309fb8a908ea72e5c7b141c9cf8035e232146a471bdaf507a003"
+fetched = "2026-12-26"
+pages = "3034 standard type drawing and size table; 3035 continuation"
+
+[[dimension]]
+id = 1
+item = "A and B envelope ranges, whole millimeter increments and type availability"
+value = ""
+source = ["S1"]
+source_text = "printed standard type table"
+page = "3034 Standard Type table and drawing"
+status = "published"
+note = "data/types.csv. A is the X extent; B is the Y extent. Only standard rectangles are offered."
+
+[[dimension]]
+id = 2
+item = "T selection and thickness tolerance"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing label"
+page = "3034 Standard Type and accuracy tables"
+status = "published"
+note = "data/sizes.csv. T is the distance between the two outer broad faces along Z. No nominal thickness is inferred from another size."
+
+[[dimension]]
+id = 3
+item = "Envelope tolerance, materials and finishes"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing label"
+page = "3034 accuracy and material tables; 3035 continuation"
+status = "published"
+note = "Finishes and material structure are metadata only; never checked as geometry."

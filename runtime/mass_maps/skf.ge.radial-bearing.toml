@@ -1,0 +1,21 @@
+[[part]]
+what = 'bore 4 to 8'
+codes = '(?P<key>GE[4-8][A-Z][A-Z0-9]*)'
+data = 'bearings.csv'
+find = '{key}'
+also = ['{key}']
+printed = 'mass'
+unit = 'kg'
+material = 'bearing steel'
+why = "Rounding: masses of 3 to 8 g are printed to 1 g."
+
+[[part]]
+what = 'bore 10 and up'
+codes = '(?P<key>GE\d\d[A-Z][A-Z0-9]*)'
+data = 'bearings.csv'
+find = '{key}'
+also = ['{key}']
+printed = 'mass'
+unit = 'kg'
+material = 'bearing steel'
+why = "Doubtful printed values: the dimensions of sizes 15 and 17 agree with the printed ones, and sizes 12 and 20, drawn the same way, match their mass within 3 %. The printed mass of these two, the same in both series (ES and C), is the odd one; they come out 14 and 16 % light."

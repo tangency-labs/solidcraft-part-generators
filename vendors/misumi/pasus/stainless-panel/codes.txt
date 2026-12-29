@@ -1,0 +1,29 @@
+PASUS-600-400-0.8
+PASUS-600-400-1
+PASUS-600-400-1.2
+PASUS-600-400-1.5
+PASUS-600-400-2
+PASUS-600-400-2.5
+PASUS-600-400-3
+PHSUS-600-400-0.8
+PHSUS-600-400-1
+PHSUS-600-400-1.2
+PHSUS-600-400-1.5
+PHSUS-600-400-2
+PHSUS-600-400-2.5
+PHSUS-600-400-3
+PMSUS-600-400-1
+!PASUS-49-50-0.8  # A below its printed range
+!PASUS-1201-50-0.8  # A above its printed range
+!PASUS-1200-49-0.8  # B below its printed range
+!PASUS-1200-1001-0.8  # B above its printed range
+!PASUS-600-400-9.9  # T is not a printed selection
+!PASUS-0600-400-0.8  # leading zero in A
+!PASUS-600.5-400-0.8  # fractional A
+!PASUS-SIZE-400-0.8  # letters in A
+!PASUS-600-SIZE-0.8  # letters in B
+!PASUS-600-400-SIZE  # letters in T
+!PASUS-600-400-0.8-CN10  # altered rectangle is not modeled
+!PASUS4H-600-400-0.8  # pre-drilled type is not modeled
+!PASUS-50-51-0.8  # A must be at least B
+!PASUS600-400-0.8  # missing separator after the type

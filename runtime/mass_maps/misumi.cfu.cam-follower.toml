@@ -1,0 +1,8 @@
+[[part]]
+codes = 'C\w+?(?P<size>\d+-\d+)'
+data = 'masses.csv'
+find = '{size}'
+printed = 'mass_g'
+unit = 'g'
+material = 'bearing steel'
+why = "Hollow: the space between the needles and the clearances inside the roller are drawn solid, and the stud thread as its full cylinder."
