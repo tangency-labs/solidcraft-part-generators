@@ -76,7 +76,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "2497, Part Number Alterations"
 status = "published"
-note = "refused: the thread sizes and the thread length M x 2 are printed, the tap drill is not"
+note = "data/tapped_sizes.csv: fixed threads and depth M x 2; MC at the left end, WMC at both. Blank/dashed cells refused; D25/V6 conflicts with the size table. No short through-thread rule is printed."
 
 [[dimension]]
 id = 8
@@ -87,3 +87,13 @@ source_text = "printed table"
 page = "2497, type table"
 status = "published"
 note = "data/types.csv"
+
+[[dimension]]
+id = 9
+item = "Usual coarse tap drills and unprinted bore-end shapes"
+value = ""
+source = ["S1"]
+source_text = "not printed"
+page = "2497, Part Number Alterations"
+status = "approximate"
+note = "data/taps.csv: chosen drills; mouth and shoulder counts, bore-end positions and flat planes, and dependent volume are never checked (GAP). M5/V4 and M12/V10 already have that bore diameter at the modeled V midpoint"

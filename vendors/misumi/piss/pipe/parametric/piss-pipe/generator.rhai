@@ -1,4 +1,15 @@
 // MISUMI pipes: 2019 US catalog p.2497. The checker gives the same words (src/catalogue.py).
+fn cell(tbl, key, column) {
+    let value = table(tbl, key, column);
+    if value == () || value.to_string() == "" {
+        let name = tbl;
+        name += "/" + key;
+        name += "/" + column + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + name);
+    }
+    value.to_string()
+}
+fn tnum(tbl, key, column) { parse_float(cell(tbl, key, column)) }
 fn is_digit(c) { c != "" && "0123456789".contains(c) }
 fn chars(text) {
     let all = [];
@@ -43,15 +54,25 @@ fn number_like(text) {
     for c in all { if !is_digit(c) { return false; } }
     true
 }
+fn alteration_like(text) {
+    if text == "" { return false; }
+    for c in chars(text) {
+        if !"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".contains(c) { return false; }
+    }
+    true
+}
 // [D, V or t, L, ending] as text, () when the code is not written as the catalog prints it.
 fn pieces(second, rest) {
     let parts = rest.split("-");
-    if parts.len() < 3 || parts.len() > 4 { return (); }
+    if parts.len() < 3 { return (); }
     if !whole_like(parts[0], 2) || !number_like(parts[1]) || !whole_like(parts[2], 4) { return (); }
+    if parts.len() == 3 { return [parts[0], parts[1], parts[2], ""]; }
+    if second == "wall" { return (); }
     let ending = "";
-    if parts.len() == 4 {
-        ending = parts[3];
-        if second == "wall" || !["LKC", "MC", "WMC"].contains(ending) { return (); }
+    for i in 3..parts.len() {
+        if !alteration_like(parts[i]) { return (); }
+        if ending != "" { ending += "-"; }
+        ending += parts[i];
     }
     [parts[0], parts[1], parts[2], ending]
 }
@@ -70,6 +91,13 @@ fn check_size(typ, size, number) {
 }
 fn check_inner(typ, key, size, inner, number) {
     let letter = if key.starts_with("bore") { "V" } else { "t" };
+    if key == "bore-25" && inner == "6" {
+        let text = number + ": V 6 is printed in the alteration table but absent from all three size tables for D 25 mm ";
+        // Replace only the V field, preserving L and the requested alteration.
+        let rest = number.sub_string(typ.len());
+        rest = rest.sub_string(5);
+        refuse("invalid", text + page(typ) + "; use the offered V 8: " + typ + "25-8-" + rest);
+    }
     let offered = table("sizes", key, "offered");
     if !has(offered, inner) {
         let text = number + ": " + letter;
@@ -80,8 +108,8 @@ fn check_inner(typ, key, size, inner, number) {
     }
 }
 fn check_length(typ, key, size, length, number) {
-    let low = table("sizes", key, "l_min");
-    let high = table("sizes", key, "l_max");
+    let low = tnum("sizes", key, "l_min").to_int();
+    let high = tnum("sizes", key, "l_max").to_int();
     if length >= low && length <= high { return; }
     let text = number + ": L " + length.to_string();
     text += " mm is outside the printed range " + low.to_string();
@@ -95,19 +123,57 @@ fn check_wall(typ, size, inner, length, number) {
     text += page(typ) + ", so this wall is not modeled; the next one is ";
     refuse("invalid", text + typ + size + "-1-" + length);
 }
-fn check_ending(typ, plain, length, ending, number) {
-    if ending == "MC" || ending == "WMC" {
-        let text = number + ": tapped ends of pipes are not modeled, the page prints no tap drill for them ";
-        refuse("invalid", text + page(typ) + "; without them: " + plain);
+fn check_alteration(typ, plain, ending, number) {
+    let tap = ending.starts_with("MC") || ending.starts_with("WMC");
+    if tap && !["MC", "WMC"].contains(ending) && !ending.contains("-") {
+        let right = if ending.starts_with("WMC") { "WMC" } else { "MC" };
+        let text = number + ": the thread is fixed by D and V, not a number after " + right;
+        text += " " + page(typ);
+        refuse("invalid", text + "; write " + plain + "-" + right);
     }
+    if ending.contains("-") {
+        let text = number + ": combined alterations are not printed " + page(typ);
+        refuse("invalid", text + "; choose one of MC, WMC or LKC");
+    }
+    if !["", "MC", "WMC", "LKC"].contains(ending) {
+        let text = number + ": alteration " + ending + " is not printed ";
+        refuse("invalid", text + page(typ) + "; choose MC, WMC or LKC");
+    }
+}
+fn check_tap(typ, size, inner, length, ending, number, plain) {
+    let key = size + "-" + inner;
+    if table("tapped_sizes", key, "offered") != "yes" {
+        let text = number + ": " + ending + " is not offered for D " + size;
+        text += ", V " + inner + " " + page(typ);
+        refuse("invalid", text + "; without it: " + plain);
+    }
+    let depth = tnum("tapped_sizes", key, "M").to_int();
+    depth = depth * tnum("tapped_sizes", key, "depth_factor").to_int();
+    let reach = if ending == "WMC" { 2 * depth } else { depth };
+    if length <= reach {
+        let text = number + ": " + ending + " needs L greater than " + reach.to_string();
+        text += " mm to leave separate thread ends " + page(typ);
+        refuse("not_modelled", text + "; through threads are not printed; without it: " + plain);
+    }
+}
+fn check_ending(typ, size, inner, length, ending, number) {
+    let plain = typ + size + "-" + inner + "-" + length.to_string();
+    check_alteration(typ, plain, ending, number);
+    if ["MC", "WMC"].contains(ending) { check_tap(typ, size, inner, length, ending, number, plain); }
     if ending == "LKC" && (length < 100 || length > 500) {
         refuse("invalid", number + ": LKC is printed for L 100 to 500 mm " + page(typ) + "; without it: " + plain);
     }
+}
+fn tap_row(size, inner, ending) {
+    if !["MC", "WMC"].contains(ending) { return "PLAIN"; }
+    let key = size + "-" + inner;
+    ending + cell("tapped_sizes", key, "M")
 }
 fn summary(typ, number, second) {
     let text = "MISUMI " + number + " pipe, 2019 US catalog p.";
     text += table("types", typ, "page").to_string() + ".";
     if second == "bore" { text += " The edges, printed as C0.5 or less, are drawn sharp."; }
+    text += " Tap drills are usual coarse drills, not printed dimensions.";
     text + " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI."
 }
 fn resolve(fields) {
@@ -126,13 +192,13 @@ fn resolve(fields) {
     check_inner(typ, key, size, inner, number);
     check_length(typ, key, size, length, number);
     check_wall(typ, size, inner, found[2], number);
-    check_ending(typ, typ + size + "-" + inner + "-" + found[2], length, found[3], number);
+    check_ending(typ, size, inner, length, found[3], number);
     let outside = parse_int(size);
     let hole = parse_float(inner);
-    let row = "PLAIN";
+    let row = tap_row(size, inner, found[3]);
     if second == "wall" {
         hole = outside - 2.0 * hole;
-        row = if outside <= table("ends", "C05", "d_to") { "C05" } else { "C10" };
+        row = if outside <= tnum("ends", "C05", "d_to") { "C05" } else { "C10" };
     }
     let params = #{ part_type: typ, rest_code: rest, pipe_d: outside, hole_d: hole, length: length };
     let props = #{ part_number: number, material: table("types", typ, "material"), surface: table("types", typ, "surface"), description: summary(typ, number, second) };

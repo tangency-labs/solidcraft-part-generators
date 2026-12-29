@@ -1,61 +1,80 @@
 reviewer_kind = "ai"
-reviewer = "independent second reader"
-author = "generator author"
-date = "2026-12-24"
-commit = "dcc144dadc61b027dbee950036fbffbef1614c2c"
-sources_hash = "sha256:7b2434422ccf3fd6ca5285f3c815de2fa5a09e3a6b5959909055b3925acefdc7"
-method = "Read the catalog page first, rendered large, and wrote down for every letter the feature its extension lines end at and the number of holes; only then opened the generator. A script compared a separate transcription of the printed tables with every row of data/ and with what the Python code reader accepts and refuses (62000 codes; the only differences are the refused PIPS wall of 0.5 mm and the refused MC and WMC). The recipe and the SolidCraft code reader were read line by line. NOT checked: nothing was built, no check, table, lint or test tool was run, the SolidCraft code reader was not executed, and no person has reviewed this. After the author corrected the reason for refusing tapped ends, another independent reader read p.2497 again and compared row 7 with every file."
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:d6f6287e153bba0cfc3c7d87ac7681b38dea4ba34e46322ac8d6067dd80dce3e"
+method = "Read local PDF drawings rendered with pypdfium2 and recorded dimension endpoints and sides for all families before opening any generator folder; sealed those endpoint notes with SHA-256. Compared every data CSV cell by script with the supplied sealed independent reading where represented, explicitly distinguishing code metadata, declared appearance choices and derived values from printed dimensions. Reread changed rows and source claims on the local page images, then statically traced the recipe, Rhai reader, Python reader, checker and row map. Compared mapped configuration values and reader-table projections by a separate script. Nothing was built or measured in SolidCraft; no geometry check, lint or test suite was run. Hole entries are catalog readings, not measured hole lists. No person review is asserted. PIPS was missing from the supplied sealed transcription, so its twelve size rows, drawing and type data were freshly read from p.2497."
 
 [[row]]
 id = 1
 verdict = "agree"
-note = "2497: 11 D with their V for PISS, PISK and PISN (three printed blocks, all equal) and 12 D with their t for PIPS compared, with L. V 6 for D 25 stands in the tap table (M10) but not in the size table; refusing it follows the size table. PIPS with t 0.5 is printed for D 3, 4, 5, 6, 8, 10 and 13: the data has it, both readers refuse it. C0.5 on that wall ends the outside bevel at the bore, so the refusal has a true reason, and it is named under not_guaranteed."
+note = "All 11 D/V rows equal the sealed p.2497 reading in all three PISS/PISK/PISN tables. D25 offers V8/10/12/15/16/20 and D30 V10/20/25. PIPS was absent from that sealed CSV; all 12 D/t rows and L maxima were freshly reread on p.2497 and compared cell by cell. They agree, including the seven printed t0.5 choices truthfully refused as not modeled because C0.5 leaves no end face. Base V-pipe L is 10-1000, step1."
 
 [[row]]
 id = 2
 verdict = "agree"
-note = "D -0.1/-0.2 and V +0.1/+0.3 stand at the letters of the first drawing, D +/-0.5 at the second. The recipe rows hold the middles, -0.15, +0.2 and 0."
+note = "Page 2497 directly confirms D -0.1/-0.2 and V +0.3/+0.1 for V pipes and D +/-0.5 for PIPS. The recipe and readers apply the arithmetic midpoints -0.15 and +0.2, while PIPS remains nominal. Tapping does not introduce new printed D/V limits; V is retained away from the tapped regions."
 
 [[row]]
 id = 3
 verdict = "agree"
-note = "C Dimension of PIPS: D3 to D16 0.5, D20 to D30 1.0. The row prints More Than D3; D 3 has no other row and belongs to it, as in the rod tables. 2-C points at the outside edge; the bore edge is drawn sharp."
+note = "The p.2497 PIPS table gives outside C0.5 for D3-16 and C1.0 for D20-30. The two outside rims carry 2-C; the bore rims have no chamfer callout. Existing outside chamfer interpretation remains true after the tapped changes."
 
 [[row]]
 id = 4
 verdict = "agree"
-note = "2-C0.5 or less is printed twice, one leader at the outside edge and one at the bore edge. A limit, not a size: drawn sharp, and not_guaranteed says so."
+note = "On p.2497 the V-pipe drawing has two separate 2-C0.5-or-less leaders: one at the OD rims and one at the bore rims. Those are maximum bounds, not a fixed magnitude. Their declared sharp omission remains GAP."
 
 [[row]]
 id = 5
 verdict = "agree"
-note = "L: extension lines at the two end faces, both drawings. D: at the outside. V: at the two dashed bore lines. t: from the outside line to the dashed bore line. The recipe uses V as the bore and D - 2t as the bore of PIPS."
+note = "The p.2497 extension lines put L between end planes, D across outside tangencies, V across the through bore and PIPS t radially from bore to outside. Recipe and readers use those features. MC is at x=0; WMC adds the opposite end. The tapped-end bore-end geometry is approximate and no longer passed by the checker as a printed shoulder location."
 
 [[row]]
 id = 6
 verdict = "agree"
-note = "LKC: 100-300 +/-0.05, 301-500 +/-0.10, not applicable above 500. Printed for PISS, PISK and PISN only; the readers refuse it for PIPS and for L below 100."
+note = "Page 2497 LKC gives L100-300 +/-0.05 and L301-500 +/-0.10, unavailable above500. It supplies no LKC tolerance below100. Both readers enforce 100-500 and refuse PIPS alterations; LKC changes no geometry."
 
 [[row]]
 id = 7
 verdict = "agree"
-note = "2497 prints a thread size for each D and V and the thread length M x 2, but no tap drill, so MC and WMC are refused for that reason. The reason now stands the same in the data, the refusals, the README and the generator (corrected after the first reading, read again on the page)."
+note = "All 36 thread cells and 2M depth factors in tapped_sizes.csv equal the sealed grid reading and were reread on p.2497. MC taps one end and WMC both ends. All blanks/dashes remain refused. D25/V6 has M10 in the alteration grid but V6 is absent from all three size tables; the disclosed inconsistency remains refused. The pipe page has no short through-thread rule; MC L>2M and WMC L>4M are declared modeling limits, not transferred rules from the facing hex-rod page."
 
 [[row]]
 id = 8
 verdict = "agree"
-note = "2497: four types compared. The page prints 1050 Steel or Equivalent; the data adds the word carbon. PIPS is 304 stainless steel, drawn pipe. The page also says that the end faces of PISK and PISN are not surface treated, which the generator does not mention."
+note = "The p.2497 type and material table confirms PISS untreated, PISK black oxide, PISN electroless nickel plated, all 1050 steel equivalent; PIPS is 304 stainless steel drawn pipe. The page says PISK/PISN end faces are untreated; no plating thickness or finish geometry is claimed. Existing material/surface data remain true."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Page 2497 prints thread designation and 2M thread depth, but no drill diameter, pilot shoulder size or pilot termination shape. taps.csv remains explicitly approximate. The corrected checker now makes mouth/shoulder counts, bore-end edge positions, axial flat planes and dependent tapped volume GAP, retaining printed D/V/L and thread designation/depth checks. This signs off the declared omission and separation of checks, not the chosen drills or flat shoulders as catalog values."
 
 [[holes]]
-codes = 'PIS[SKN].+'
+codes = "PIS[SKN][0-9]+-[0-9]+-[0-9]+(?:-LKC)?"
 holes = 1
 source = "S1"
 page = "2497"
-note = "one bore V from end to end; tapped ends (MC, WMC) are refused, and they would not add a hole"
+note = "One concentric round through bore V. Two inner and two outer end-edge chamfer limits add no holes."
 
 [[holes]]
-codes = 'PIPS.+'
+codes = "PIS[SKN][0-9]+-[0-9]+-[0-9]+-MC"
 holes = 1
 source = "S1"
 page = "2497"
-note = "one bore from end to end, D - 2t"
+note = "One continuous through bore with one tapped end at the left face, depth 2M. The tapped enlargement belongs to the same axis and wall and is not another hole."
+
+[[holes]]
+codes = "PIS[SKN][0-9]+-[0-9]+-[0-9]+-WMC"
+holes = 1
+source = "S1"
+page = "2497"
+note = "One continuous through bore with two tapped end regions, each 2M from its own end face. This is one stepped bore, not two disconnected holes. No overlap rule is inferred."
+
+[[holes]]
+codes = "PIPS[0-9]+-[0-9.]+-[0-9]+"
+holes = 1
+source = "S1"
+page = "2497"
+note = "One round axial through bore D-2t. Two outside chamfers add no holes. Freshly reread directly on the page because PIPS was absent from the sealed CSV."

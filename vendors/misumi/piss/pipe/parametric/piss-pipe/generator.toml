@@ -32,3 +32,114 @@ source = "S1"
 page = "2019 US p.2497"
 status = "needs_review"
 note = "Printed C 1.0 on both ends"
+
+[inputs]
+part_type = { choices = ["PISS", "PISK", "PISN", "PIPS"] }
+
+[rows."MC4"]
+source = "S1"
+page = "2019 US p.2497"
+status = "needs_review"
+note = "MC: M4, depth 2M; tap drill is unprinted appearance"
+
+[rows."MC5"]
+source = "S1"
+page = "2019 US p.2497"
+status = "needs_review"
+note = "MC: M5, depth 2M; tap drill is unprinted appearance"
+
+[rows."MC6"]
+source = "S1"
+page = "2019 US p.2497"
+status = "needs_review"
+note = "MC: M6, depth 2M; tap drill is unprinted appearance"
+
+[rows."MC8"]
+source = "S1"
+page = "2019 US p.2497"
+status = "needs_review"
+note = "MC: M8, depth 2M; tap drill is unprinted appearance"
+
+[rows."MC10"]
+source = "S1"
+page = "2019 US p.2497"
+status = "needs_review"
+note = "MC: M10, depth 2M; tap drill is unprinted appearance"
+
+[rows."MC12"]
+source = "S1"
+page = "2019 US p.2497"
+status = "needs_review"
+note = "MC: M12, depth 2M; tap drill is unprinted appearance"
+
+[rows."MC16"]
+source = "S1"
+page = "2019 US p.2497"
+status = "needs_review"
+note = "MC: M16, depth 2M; tap drill is unprinted appearance"
+
+[rows."MC18"]
+source = "S1"
+page = "2019 US p.2497"
+status = "needs_review"
+note = "MC: M18, depth 2M; tap drill is unprinted appearance"
+
+[rows."MC20"]
+source = "S1"
+page = "2019 US p.2497"
+status = "needs_review"
+note = "MC: M20, depth 2M; tap drill is unprinted appearance"
+
+[rows."WMC4"]
+source = "S1"
+page = "2019 US p.2497"
+status = "needs_review"
+note = "WMC: M4, depth 2M; tap drill is unprinted appearance"
+
+[rows."WMC5"]
+source = "S1"
+page = "2019 US p.2497"
+status = "needs_review"
+note = "WMC: M5, depth 2M; tap drill is unprinted appearance"
+
+[rows."WMC6"]
+source = "S1"
+page = "2019 US p.2497"
+status = "needs_review"
+note = "WMC: M6, depth 2M; tap drill is unprinted appearance"
+
+[rows."WMC8"]
+source = "S1"
+page = "2019 US p.2497"
+status = "needs_review"
+note = "WMC: M8, depth 2M; tap drill is unprinted appearance"
+
+[rows."WMC10"]
+source = "S1"
+page = "2019 US p.2497"
+status = "needs_review"
+note = "WMC: M10, depth 2M; tap drill is unprinted appearance"
+
+[rows."WMC12"]
+source = "S1"
+page = "2019 US p.2497"
+status = "needs_review"
+note = "WMC: M12, depth 2M; tap drill is unprinted appearance"
+
+[rows."WMC16"]
+source = "S1"
+page = "2019 US p.2497"
+status = "needs_review"
+note = "WMC: M16, depth 2M; tap drill is unprinted appearance"
+
+[rows."WMC18"]
+source = "S1"
+page = "2019 US p.2497"
+status = "needs_review"
+note = "WMC: M18, depth 2M; tap drill is unprinted appearance"
+
+[rows."WMC20"]
+source = "S1"
+page = "2019 US p.2497"
+status = "needs_review"
+note = "WMC: M20, depth 2M; tap drill is unprinted appearance"

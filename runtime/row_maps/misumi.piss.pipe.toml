@@ -8,6 +8,8 @@ key = "{key}"
 d_dev = "mid(d_lower, d_upper)"
 v_dev = "mid(v_lower, v_upper)"
 [rows.unchecked]
+tap_d = "no tapped end: the new features are suppressed"
+tap_l = "no tapped end: the new features are suppressed"
 cham = "the page prints an upper limit only (C0.5 or less), so these pipes have no chamfer"
 
 [[rows]]
@@ -19,4 +21,25 @@ key = "{key}"
 d_dev = "mid(d_lower, d_upper)"
 cham = "C"
 [rows.unchecked]
+tap_d = "no tapped end: the new features are suppressed"
+tap_l = "no tapped end: the new features are suppressed"
 v_dev = "PIPS prints the wall t, not a bore with limits: always 0"
+
+[[rows]]
+designs = ["piss-pipe"]
+match = "W?MC[0-9]+"
+data = "taps.csv"
+key = "{key}"
+[rows.join.end]
+data = "ends.csv"
+key = "{key}"
+find = "PLAIN"
+[rows.values]
+d_dev = "mid(end.d_lower, end.d_upper)"
+v_dev = "mid(end.v_lower, end.v_upper)"
+pipe_d = "D"
+hole_d = "V"
+tap_d = "drill"
+tap_l = "M * depth_factor"
+[rows.unchecked]
+cham = "C0.5 or less is an upper limit; both chamfer features are suppressed"
