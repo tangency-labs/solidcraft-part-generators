@@ -24,7 +24,8 @@ PASS      D outside                                       spec        15  got   
 PASS      t wall                                          spec         1  got     1.0000  +-0.005  [S1 2019 US p.2497]
 PASS      C on the left end                               spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.2497]
 PASS      C on the right end                              spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.2497]
+PASS      threads                                         spec         0  got          0           [S1 2019 US p.2497]
 PASS      volume from the printed letters                 spec      5486  got  5486.2680  +-0.109725 [S1 2019 US p.2497] mm3
 GAP       material, surface treatment and roughness       spec not checked  got          -           [S1 2019 US p.2497] stated on the page, not geometry
 GAP       number of holes, counted on the page            spec         1  got          -           [S1 p.2497] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
-26/26 passed, 2 declared gaps (GAP rows: shown, not counted)
+27/27 passed, 2 declared gaps (GAP rows: shown, not counted)

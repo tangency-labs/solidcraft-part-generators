@@ -249,7 +249,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI standard rectangular plywood boards](vendors/misumi/pbd/plywood-board/) | misumi.pbd.plywood-board | 0.1.0 | Reviewed | 6 | PBD, MPBD |
 | [MISUMI cast pillow blocks and diamond flange units (PBT, PBR, HBT, HBR, PDR, PDB and PDRCP)](vendors/misumi/pbt/pillow-block/) | misumi.pbt.pillow-block | 0.1.0 | Reviewed | 81 | HBT, HBR, HBRS, HBRSX, PBT, … |
 | [MISUMI clamp plates (PCWN, PCW, PCWJ), shims (CPWC) and grub screw sets with a swivel pad (SGBS, SGTS, SGTP, SGKS, SGKG, SGKA)](vendors/misumi/pcwn/clamp-plate/) | misumi.pcwn.clamp-plate | 0.1.0 | Reviewed | 96 | SGBS, SGBSN, PCWN, PCW, PCWJ, … |
-| [MISUMI pipes (PISS, PISK, PISN, PIPS)](vendors/misumi/piss/pipe/) | misumi.piss.pipe | 0.1.0 | Reviewed | 103 | PISS, PISK, PISN, PIPS |
+| [MISUMI pipes (PISS, PISK, PISN, PIPS)](vendors/misumi/piss/pipe/) | misumi.piss.pipe | 0.2.0 | Reviewed | 146 | PISS, PISK, PISN, PIPS |
 | [MISUMI micro spring pins and spring plungers, JJPPN and PJ types](vendors/misumi/pjl/spring-plunger/) | misumi.pjl.spring-plunger | 0.1.2 | Reviewed | 42 | JJPPN, PJLH, PJLR, PJHR, PJLTP, … |
 | [MISUMI precision lock nuts (PLN and PLNY)](vendors/misumi/pln/precision-lock-nut/) | misumi.pln.precision-lock-nut | 0.1.0 | Reviewed | 28 | PLN, PLNY |
 | [MISUMI indexing plungers: lever, switch lever, push button and plate mounted (PMXRB, PXVB, PMXSR, PMXPB, PXSP)](vendors/misumi/pmxrb/indexing-plunger/) | misumi.pmxrb.indexing-plunger | 0.1.0 | Reviewed | 42 | PXVB, PXVBK, SPXVB, SPXVBK, PMXRB, … |
