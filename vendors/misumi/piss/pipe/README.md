@@ -7,7 +7,7 @@ p.2497. Every data row in `data/` cites it. Not made, endorsed or checked by MIS
 
 - `<type><D>-<V>-<L>` for PISS (1050 steel), PISK (black oxide) and PISN (electroless nickel plating): `PISS20-10-400`. `-LKC` at the end asks for the
   tighter length tolerance, for L 100 to 500; the shape is the same.
-- `-MC` taps the left end of a PISS, PISK or PISN pipe; `-WMC` taps both ends. The D/V alteration cell fixes the metric coarse thread and its depth of 2M. For example, `PISS20-8-400-MC` has a left M10 thread 20 mm deep. Do not append a thread number.
+- `-MC` taps one end of a PISS, PISK or PISN pipe, drawn at the left (the page says only "one end"); `-WMC` taps both ends. The D/V alteration cell fixes the metric coarse thread and its depth of 2M. For example, `PISS20-8-400-MC` has a left M10 thread 20 mm deep. Do not append a thread number.
 - `PIPS<D>-<t>-<L>` for 304 stainless steel drawn pipe: `PIPS4-1-125`.
 
 L is in 1 mm steps. Each D takes the bores or walls printed for it. A code that is not offered is refused with the reason, in the same words from

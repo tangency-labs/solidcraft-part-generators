@@ -173,7 +173,7 @@ fn summary(typ, number, second) {
     let text = "MISUMI " + number + " pipe, 2019 US catalog p.";
     text += table("types", typ, "page").to_string() + ".";
     if second == "bore" { text += " The edges, printed as C0.5 or less, are drawn sharp."; }
-    text += " Tap drills are usual coarse drills, not printed dimensions.";
+    if number.ends_with("MC") { text += " Tap drills are usual coarse drills, not printed dimensions."; }
     text + " https://us.misumi-ec.com/ Not made, endorsed or checked by MISUMI."
 }
 fn resolve(fields) {
