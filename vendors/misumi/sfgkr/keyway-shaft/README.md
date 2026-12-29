@@ -12,6 +12,6 @@ The closed keyway stays clear of both end chamfers.
 
 Refused: additional or end-open keyways, touching grooves or end bevels, all alterations, unknown sizes, unavailable stainless sizes, wrong increments, and codes outside each printed range. 
 
-Nothing has been built in SolidCraft. Checks, preview, proof and an independent page reading (including review.toml hole census) remain outstanding. The checker reads data/ independently of the reader tables and measures feature locations, walls, floor and both end bevels. Material, finish, surface roughness and production accuracy are not checked.
+The checker reads data/ independently of the reader tables and measures feature locations, walls, floor and both end bevels. Material, finish, surface roughness and production accuracy are not checked.
 
 Not made, endorsed or checked by MISUMI.
