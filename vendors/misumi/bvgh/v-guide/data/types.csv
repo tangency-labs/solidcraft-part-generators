@@ -1,0 +1,11 @@
+key,design,name,material,surface,hardness,temperature,source,page,status
+BVGH,bvgh-wheel,90 degree V-guide wheel,52100 bearing steel,none printed,60 to 62 HRC min.,0 to 100 C,S1,724,published
+BVGHS,bvgh-wheel,90 degree V-guide wheel,440C stainless steel equivalent,none printed,58 to 60 HRC min.,0 to 100 C,S1,724,published
+BVGHT,bvgh-wheel,90 degree V-guide wheel,440C stainless steel equivalent,none printed,58 to 60 HRC min.,-30 to 260 C,S1,724,published
+BVGBS,bvgh-bushing,90 degree V-guide bushing,303 stainless steel,none printed,none printed,none printed,S1,725,published
+BVGTNL,bvgh-single-track,90 degree V-guide single-sided track,1045 carbon steel equivalent,none printed,53 HRC min. (90 degree edge),none printed,S1,725,published
+BVGTNSL,bvgh-single-track,90 degree V-guide single-sided track,420 stainless steel equivalent,none printed,40 HRC min. (90 degree edge),none printed,S1,725,published
+BVGUR,bvgh-double-track,90 degree V-guide double-sided track,1045 carbon steel equivalent,black oxide,58 HRC min. (90 degree edge),none printed,S1,725,published
+BVGURS,bvgh-double-track,90 degree V-guide double-sided track,440C stainless steel equivalent,none printed,52 HRC min. (90 degree edge),none printed,S1,725,published
+BVGU,bvgh-set-1,90 degree V-guide unit with one carriage,plate 5052 aluminum alloy; rail BVGUR,plate black anodize,none printed,none printed,S1,724,published
+BV2GU,bvgh-set-2,90 degree V-guide unit with two carriages,plate 5052 aluminum alloy; rail BVGUR,plate black anodize,none printed,none printed,S1,724,published

@@ -1,0 +1,110 @@
+# One row per printed size of p.724 and p.725. The round nose is scaled from the drawing (data/noses.csv).
+[[rows]]
+designs = ["bvgh-wheel"]
+data = "wheels.csv"
+key = "{key}"
+[rows.values]
+tip_d = "A"
+wheel_w = "B"
+bore_d = "d"
+mdw_in = "mdw_inside"
+mdw_out = "mdw_outside"
+relief_w = "G"
+relief_h = "H"
+
+[[rows]]
+designs = ["bvgh-bushing"]
+data = "bushings.csv"
+key = "{key}"
+[rows.values]
+total_l = "L"
+shank_d = "D"
+head_b = "B"
+bore_d = "d"
+head_l = "l1"
+bore_offset = 'X if X != "" else 0'
+"suppress:RoundHead" = 'spec == "E"'
+"suppress:HexHead" = 'spec == "C"'
+
+[[rows]]
+designs = ["bvgh-single-track"]
+data = "single-tracks.csv"
+key = "{key}"
+[rows.join.shape]
+data = "noses.csv"
+key = "{key}"
+find = "{key}"
+[rows.values]
+track_h = "E"
+track_t = "F"
+leg_to_v = "G"
+lip_step = "J"
+lip_h = "MD"
+hole_d = "D"
+hole_drop = "B1"
+nose_h = "shape.nose"
+
+[[rows]]
+designs = ["bvgh-double-track"]
+data = "double-tracks.csv"
+key = "{key}"
+[rows.values]
+rail_w = "W"
+rail_w1 = "W1"
+rail_t = "T"
+rail_hole_d = "d"
+
+# A set: its own row, and the rows of the wheel, bushings and screw it names.
+[[rows]]
+designs = ["bvgh-set-1", "bvgh-set-2"]
+data = "sets.csv"
+key = "{key}"
+[rows.join.roller]
+data = "wheels.csv"
+key = "{key}"
+find = "{wheel}"
+[rows.join.fixed]
+data = "bushings.csv"
+key = "BVGBS{key}"
+find = "{fixed_bushing}"
+[rows.join.adjusting]
+data = "bushings.csv"
+key = "BVGBS{key}"
+find = "{adjusting_bushing}"
+[rows.join.cap]
+data = "screws.csv"
+key = "{key}"
+find = "{screw}"
+[rows.values]
+rail_w = "W"
+rail_w1 = "W1"
+rail_t = "T"
+rail_hole_d = "d"
+plate_a = "A"
+plate_b = "B"
+mount_x = "X1"
+axle_x = "X2"
+mount_y = "Y1"
+axle_y = "Y2"
+mount_d = "thread(d1)"
+axle_d = "thread(d2)"
+plate_e = "E"
+plate_f = "F"
+screw_end = "H"
+tip_d = "roller.A"
+wheel_w = "roller.B"
+bore_d = "roller.d"
+mdw_in = "roller.mdw_inside"
+mdw_out = "roller.mdw_outside"
+relief_w = "roller.G"
+relief_h = "roller.H"
+shank_d = "fixed.D"
+bush_l = "fixed.L"
+bush_b = "fixed.B"
+bush_d = "fixed.d"
+bush_head = "fixed.l1"
+bush_x = "adjusting.X"
+screw_d = "cap.M"
+screw_l = "cap.L"
+head_d = "cap.A"
+head_h = "cap.E"

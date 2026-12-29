@@ -1,0 +1,9 @@
+key,value,meaning,source,page,status
+length_step,50,step of L of every track and set,S1,725,published
+hole_end,20,end face to the first hole axis at both ends of every track (N) and set rail,S1,724,labelled
+hole_pitch,50,hole to hole along every track (P) and set rail,S1,724,labelled
+corner,2,chamfer C of the four corners of the carriage plate in the plan view,S1,724,labelled
+wheel_D_tolerance,0.051,tolerance of the wheel diameter D (both ways),S1,724,labelled
+wheel_d_lower,-0.0076,lower deviation of the wheel bore d; the upper one is 0,S1,724,labelled
+lip_radius_max,0.254,largest radius of the inner corner under the lip of a single-sided track; drawn sharp,S1,725,labelled
+carriage_gap,5,distance between the plates of two carriages (illustration),S1,not printed (illustration only),approximate

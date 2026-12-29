@@ -1,0 +1,35 @@
+format = "solidcraft-generator/2"
+id = "bvgh-set-1"
+name = "MISUMI BVGU 90 degree V-guide units with one carriage"
+license = "CC0-1.0"
+model = "bvgh-set-1.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BVGU"] }
+no_code = { type = "text", min = 1, max = 6, escape = "[0-9A-Za-z]" }
+length_code = { type = "text", min = 1, max = 12, escape = "[0-9A-Za-z.]" }
+joined = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{no_code}\-{length_code}'
+
+[[template]]    # a part is missing or a hyphen is: refused, with the code it stands for
+pattern = '{part_type}{joined}'
+
+[rows."25"]
+source = "S1"
+page = "2019 US p.724"
+status = "needs_review"
+note = "Printed plate, rail, wheels, bushings and screws; positions on the rail are an illustration"
+
+[rows."25L"]
+source = "S1"
+page = "2019 US p.724"
+status = "needs_review"
+note = "Printed plate, rail, wheels, bushings and screws; positions on the rail are an illustration"
+
+[rows."44"]
+source = "S1"
+page = "2019 US p.724"
+status = "needs_review"
+note = "Printed plate, rail, wheels, bushings and screws; positions on the rail are an illustration"
