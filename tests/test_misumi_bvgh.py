@@ -131,7 +131,7 @@ class Turned(Shape):
         return max(here, default=None)
 
     def reply(self):
-        for place in sorted({round(p, 9) for part in self.parts for p in part[:2]}):
+        for place in sorted({round(p, 9) for part in [*self.parts, *([self.hexagon] if self.hexagon else [])] for p in part[:2]}):
             before, after = self.outside(place, -1), self.outside(place, 1)
             if type(before) is not type(after) or before != after and abs(before - after) > 1e-9:
                 self.flat(unit(self.axis), spot(self.axis, place, *self.center))
@@ -480,6 +480,12 @@ class Codes(unittest.TestCase):
         self.assertEqual(cat.parse('BVGURS25-90').part_type, 'BVGURS')
         self.assertEqual(cat.parse('BVGHS1').part_type, 'BVGHS')
         for code in ('BVGUR30-90', 'BVGURS30-90', 'BVGHS9', 'BVGURX-90', 'BVGHX1'):
+            self.assertIsNone(self.same(code)[0])
+
+    def test_a_hyphen_after_the_type_bvgurs(self):
+        self.assertEqual(self.same('BVGURS-25640')[1], 'BVGURS25640: did you mean BVGURS25-640?')
+        self.assertEqual(self.same('BVGURS-25-640'), ('BVGURS25-640', None))
+        for code in ('BVGURS-640', 'BVGUR-S-640', 'BVGURS-C'):
             self.assertIsNone(self.same(code)[0])
 
     def test_both_readers_agree_on_garbled_codes(self):

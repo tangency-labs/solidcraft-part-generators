@@ -141,6 +141,7 @@ fn resolve(fields) {
     if fields.joined != () { suggest(typ, fields.joined.to_upper()); }
     let no = fields.no_code.to_upper();
     let text = fields.length_code.to_upper();
+    if typ + no == "BVGURS" { suggest("BVGURS", text); }          // BVGURS-25640 is the type BVGURS, not BVGUR with the No. S
     if !starts_with_digit(no) { unreadable(typ + no + "-" + text); }
     let wrong = problem(typ, no, text);
     if wrong != "" { refuse("invalid", wrong); }

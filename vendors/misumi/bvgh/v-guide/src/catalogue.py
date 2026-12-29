@@ -171,6 +171,8 @@ def parse(code: str, **opts) -> Part:
     if not (m := TYPE.match(text)):
         raise NotPrinted(f"`{text}` is not a {NAMES[WHEEL]} ordering code")
     typ, rest = m[1], m[2]
+    if typ == "BVGUR" and re.fullmatch(r"S-[0-9A-Z.]{1,12}", rest):       # SolidCraft cannot tell BVGUR-S-640 from BVGURS-640: one message
+        typ, rest = "BVGURS", rest[2:]
     design = TYPES[typ]["design"]
     generic = f"is not a {NAMES[design]} ordering code"
     if design == WHEEL:
