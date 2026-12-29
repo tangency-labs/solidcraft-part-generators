@@ -11,23 +11,20 @@ tail = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.\\-]" }
 [[template]]
 pattern = '{part_type}{tail}'
 
-[declares]
-keywords = ["guide", "conveyor"]
-
 [rows."0.8"]
 source = "S1"
 page = "1207"
 status = "needs_review"
-note = "Nominal printed dimensions; no geometry build or independent review yet"
+note = "Nominal printed dimensions"
 
 [rows."1.0"]
 source = "S1"
 page = "1207"
 status = "needs_review"
-note = "Nominal printed dimensions; no geometry build or independent review yet"
+note = "Nominal printed dimensions"
 
 [rows."1.5"]
 source = "S1"
 page = "1207"
 status = "needs_review"
-note = "Nominal printed dimensions; no geometry build or independent review yet"
+note = "Nominal printed dimensions"
