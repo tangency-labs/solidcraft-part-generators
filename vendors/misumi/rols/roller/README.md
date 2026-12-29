@@ -1,6 +1,6 @@
 # MISUMI rollers, straight and crowned
 
-`misumi.rols.roller` 0.1.0: the plain and lined rollers with a through bore, straight or crowned, in 36 types. Source: MISUMI FA catalog 2019 US, p.1142
+`misumi.rols.roller` 0.1.1: the plain and lined rollers with a through bore, straight or crowned, in 36 types. Source: MISUMI FA catalog 2019 US, p.1142
 (types, drawings, sizes) and p.1143 (example, availability, alterations). Every data row in `data/` cites it. Not made, endorsed or checked by MISUMI.
 
 ## Codes
