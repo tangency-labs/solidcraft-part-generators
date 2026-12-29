@@ -31,12 +31,13 @@ faces. The bracket has no left or right hand.
 
 ## What is modeled
 
-Printed and checked: both leg lengths, the width, the foot's thickness, both ends of the foot slot, the width of the upright slot, the
+Printed and checked: both leg lengths, the width, the foot's thickness, the square end of the foot slot (11.7) and the
+center of its round end (22.3), the width of the upright slot, the
 width and height of the foot's long tab, and the place of the M5 threads.
 
 Not printed, scaled from the figure and marked approximate: side walls, upright thickness, the free edge, the width of the foot slot, the
 ends of the upright slot, the length of the long tabs, the upright's long tab, the end tabs and the shallow relief behind the upright.
-The figure's two views put the round end of the upright slot at 22.3 and at 23.0; the smaller is used.
+The figure's two views put the center of the upright slot's round end at 22.3 and at 23.0; the smaller is used.
 
 Chosen: the side-to-side place of the foot's end tabs, and the 4.2 tap drill. Left out: the relief under the foot, whose width no view
 shows, the narrow rib on the foot's long tab, casting draft and rounds.
