@@ -114,6 +114,8 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI bearing spacers for the outer ring (CLBS and CLBT, with their B, M and S types)](vendors/misumi/clbs/bearing-spacer/) | misumi.clbs.bearing-spacer | 0.1.0 | Reviewed | 62 | CLBS, CLBSB, CLBSM, CLBSS, CLBT, … |
 | [MISUMI bearing spacers for the inner ring (CLBU and CLBP, with their B, M and S types)](vendors/misumi/clbu/bearing-spacer/) | misumi.clbu.bearing-spacer | 0.1.1 | Reviewed | 76 | CLBU, CLBUB, CLBUM, CLBUS, CLBP, … |
 | [MISUMI side mounting brackets for stand posts: cast (CLTBD, CLPBD), slotted (CLN), compact (CLC), block (CLH)](vendors/misumi/cltbd/stand-bracket/) | misumi.cltbd.stand-bracket | 0.1.0 | Reviewed | 84 | CLHB, CLHNM, CLHBM, CLHAM, CLHS, … |
+| [MISUMI CMF standard follower brackets](vendors/misumi/cmf/follower-bracket/) | misumi.cmf.follower-bracket | 0.1.0 | Reviewed | 12 | CMFB, CMF, CMFS |
+| [MISUMI CMFL L-shaped follower brackets](vendors/misumi/cmfl/follower-bracket/) | misumi.cmfl.follower-bracket | 0.1.0 | Reviewed | 15 | CMFLB, CMFL, CMFLS |
 | [MISUMI precision pivot pins, cotter pin](vendors/misumi/cmg/pivot-pin/) | misumi.cmg.pivot-pin | 0.1.0 | Reviewed | 76 | CMG, CMGH, SCMG, CLGN, CLGHN, … |
 | [MISUMI plate centering pins (CMPA, BCMPA, SCMPA)](vendors/misumi/cmpa/centering-pin/) | misumi.cmpa.centering-pin | 0.1.0 | Reviewed | 27 | CMPA, BCMPA, SCMPA |
 | [MISUMI disc couplings, clamping (CPDW, CPDT, CPDD, CPDS)](vendors/misumi/cpdw/disc-coupling/) | misumi.cpdw.disc-coupling | 0.1.1 | Reviewed | 23 | CPDW, CPDT, CPDD, CPDS |
@@ -124,6 +126,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI DIN rails (DNR), C-shaped sensor rails (SERCC), simple strip brackets (EYST) and grounding blocks (ETB)](vendors/misumi/dnr/din-rail/) | misumi.dnr.din-rail | 0.1.0 | Reviewed | 14 | ETB3, ETB6, ETB12, DNR274, DNR314, … |
 | [MISUMI idler sprockets with hub and two bearings (DRCBW, DRCSBW)](vendors/misumi/drcbw/idler-sprocket/) | misumi.drcbw.idler-sprocket | 0.1.0 | Reviewed | 83 | DRCBW, DRCSBW |
 | [MISUMI electroconductive rubber feet (ECRK, ECRKC)](vendors/misumi/ecrk/rubber-foot/) | misumi.ecrk.rubber-foot | 0.1.0 | Reviewed | 14 | ECRK, ECRKC |
+| [MISUMI EDC shaft end caps](vendors/misumi/edc/shaft-end-cap/) | misumi.edc.shaft-end-cap | 0.1.0 | Reviewed | 27 | EDCB, EDCM, EDCS |
 | [MISUMI leveling bolts (FJKB square end, FJKC hexagon end, FJKF flanged tip)](vendors/misumi/fjkb/leveling-bolt/) | misumi.fjkb.leveling-bolt | 0.1.0 | Reviewed | 35 | FJKF, FJKC, FJKCF, FJKCS, FJKB, … |
 | [MISUMI metal collars with configurable dimensions (FNCL and FAC types)](vendors/misumi/fncl/metal-collar/) | misumi.fncl.metal-collar | 0.1.0 | Reviewed | 61 | FNCL, FNCLC, FNCLB, FNCLM, FNCLR, … |
 | [MISUMI fine U nuts (FUNT, FUNTC and FUNTS self-locking bearing nuts)](vendors/misumi/funt/fine-u-nut/) | misumi.funt.fine-u-nut | 0.1.0 | Reviewed | 36 | FUNT, FUNTC, FUNTS |
@@ -171,6 +174,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI gas springs HFGSS and FRGSS, and HFGSS brackets](vendors/misumi/hfgss/gas-spring/) | misumi.hfgss.gas-spring | 0.1.0 | Reviewed | 29 | FRGSSA, FRGSSB, HFBRA, HFBRB, HFGSSA, … |
 | [MISUMI aluminum angles, channels, flat bars and rectangular tubes cut to length (HFHL, HFHC, HFHF, HFHQ)](vendors/misumi/hfhl/aluminum-profile/) | misumi.hfhl.aluminum-profile | 0.1.0 | Reviewed | 53 | HFHL, HFHC, HFHF, HFHQ |
 | [MISUMI L-shaped anchor stands for aluminum extrusions (HFLANK, HFLANB)](vendors/misumi/hflank/anchor-stand/) | misumi.hflank.anchor-stand | 0.1.0 | Reviewed | 16 | HFLANK6-3030, HFLANK6-3060, HFLANK8-4040, HFLANK8-4080, HFLANB6-3030, … |
+| [MISUMI standard composite cover panels](vendors/misumi/hfpal/composite-cover/) | misumi.hfpal.composite-cover | 0.1.0 | Reviewed | 5 | HFPAL, HFPALT, HFPSTW, HFPSTB, HFPSLW, … |
 | [MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10](vendors/misumi/hfs/extrusion/) | misumi.hfs.extrusion | 0.20.4 | Reviewed | 552 | CAF5, HFS5, HFSB5, HFSP5, HFSY5, … |
 | [MISUMI anchor stands for aluminum extrusions (HFTANK, HFTANM)](vendors/misumi/hftank/anchor-stand/) | misumi.hftank.anchor-stand | 0.1.0 | Reviewed | 16 | HFTANK6-3030, HFTANK6-3060, HFTANK8-4040, HFTANK8-4080, HFTANM6-3030, … |
 | [MISUMI hinges: offset holes HHSOY, stepped HHPSSD and HHSD, spring HHSP, torque HHPT and HHPTF](vendors/misumi/hhsoy/hinge/) | misumi.hhsoy.hinge | 0.1.0 | Reviewed | 22 | HHPTF, HHPTFB, HHSD, HHSOY, HHSP, … |
@@ -232,6 +236,10 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI countersunk neodymium magnets (NHXCC, NHXCS)](vendors/misumi/nhxc/countersunk-magnet/) | misumi.nhxc.countersunk-magnet | 0.1.0 | Reviewed | 48 | NHXCC, NHXCCH, NHXCS, NHXCSH |
 | [MISUMI plastic knobs (mushroom, butterfly, wing, three, star, cross, five and six lobed)](vendors/misumi/nmm/plastic-knob/) | misumi.nmm.plastic-knob | 0.1.0 | Reviewed | 69 | NWGMC, NTM, NTLF, NKPM, NKPF, … |
 | [MISUMI US oil-free bushings](vendors/misumi/ofb/oil-free-bushing/) | misumi.ofb.oil-free-bushing | 0.1.5 | Checked | 189 | SHFZ, MPGZ, SHBZ, SHBR, SHTNZ, … |
+| [MISUMI standard aluminum panels](vendors/misumi/paal/aluminum-panel/) | misumi.paal.aluminum-panel | 0.1.0 | Reviewed | 5 | PAAL |
+| [MISUMI standard steel panels](vendors/misumi/past/steel-panel/) | misumi.past.steel-panel | 0.1.0 | Reviewed | 3 | PAST |
+| [MISUMI standard stainless steel panels](vendors/misumi/pasus/stainless-panel/) | misumi.pasus.stainless-panel | 0.1.0 | Reviewed | 15 | PASUS, PHSUS, PMSUS |
+| [MISUMI standard rectangular plywood boards](vendors/misumi/pbd/plywood-board/) | misumi.pbd.plywood-board | 0.1.0 | Reviewed | 6 | PBD, MPBD |
 | [MISUMI cast pillow blocks and diamond flange units (PBT, PBR, HBT, HBR, PDR, PDB and PDRCP)](vendors/misumi/pbt/pillow-block/) | misumi.pbt.pillow-block | 0.1.0 | Reviewed | 81 | HBT, HBR, HBRS, HBRSX, PBT, … |
 | [MISUMI clamp plates (PCWN, PCW, PCWJ), shims (CPWC) and grub screw sets with a swivel pad (SGBS, SGTS, SGTP, SGKS, SGKG, SGKA)](vendors/misumi/pcwn/clamp-plate/) | misumi.pcwn.clamp-plate | 0.1.0 | Reviewed | 96 | SGBS, SGBSN, PCWN, PCW, PCWJ, … |
 | [MISUMI pipes (PISS, PISK, PISN, PIPS)](vendors/misumi/piss/pipe/) | misumi.piss.pipe | 0.1.0 | Reviewed | 103 | PISS, PISK, PISN, PIPS |
@@ -239,6 +247,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI precision lock nuts (PLN and PLNY)](vendors/misumi/pln/precision-lock-nut/) | misumi.pln.precision-lock-nut | 0.1.0 | Reviewed | 28 | PLN, PLNY |
 | [MISUMI indexing plungers: lever, switch lever, push button and plate mounted (PMXRB, PXVB, PMXSR, PMXPB, PXSP)](vendors/misumi/pmxrb/indexing-plunger/) | misumi.pmxrb.indexing-plunger | 0.1.0 | Reviewed | 42 | PXVB, PXVBK, SPXVB, SPXVBK, PMXRB, … |
 | [MISUMI indexing plungers with knob: PXA, PMXA, FPXA, PXT, PXSA, PXSAN, PMXSB and PXAL types](vendors/misumi/pxa/indexing-plunger/) | misumi.pxa.indexing-plunger | 0.1.0 | Reviewed | 132 | PMXA, PMXK, PMXYA, PMXYK, PMXSB, … |
+| [MISUMI standard PET plates](vendors/misumi/pya/pet-plate/) | misumi.pya.pet-plate | 0.1.0 | Reviewed | 25 | PYA, PYBA, PYDA, PYTA, PYBTA, … |
 | [MISUMI rods with selectable or configurable outer diameter (RDOC, RDOS, FRDOC and their other materials)](vendors/misumi/rdoc/rod/) | misumi.rdoc.rod | 0.1.0 | Reviewed | 51 | RDOC, RDOB, RDOM, RDSS, RDSSB, … |
 | [MISUMI hexagonal rods (RDRC, RDRF, RDRS, RDRG, RDRA)](vendors/misumi/rdrc/hexagonal-rod/) | misumi.rdrc.hexagonal-rod | 0.1.0 | Reviewed | 46 | RDRC, RDRF, RDRS, RDRG, RDRA |
 | [MISUMI rack gears (RGEA standard lengths, RGEAL and LRGEA configurable lengths)](vendors/misumi/rgea/rack-gear/) | misumi.rgea.rack-gear | 0.1.0 | Reviewed | 90 | RGEA, RGEAR, RGEAS, RGEAB, RGEAM, … |
@@ -331,15 +340,6 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [SKF single row cylindrical roller bearings NU 2 and NU 3](vendors/skf/nu/roller-bearing/) | skf.nu.roller-bearing | 0.1.0 | Reviewed | 72 | NU2, NU3 |
 | [SKF thin section deep groove ball bearings 618 and 619](vendors/skf/thin/ball-bearing/) | skf.thin.ball-bearing | 0.1.0 | Reviewed | 134 | 618, 619 |
 | [SKF single direction thrust ball bearings 511 and 512](vendors/skf/thrust/ball-bearing/) | skf.thrust.ball-bearing | 0.1.0 | Reviewed | 89 | 511, 512 |
-| [MISUMI CMF standard follower brackets](vendors/misumi/cmf/follower-bracket/) | misumi.cmf.follower-bracket | 0.1.0 | Reviewed | 12 | CMFB, CMF, CMFS |
-| [MISUMI CMFL L-shaped follower brackets](vendors/misumi/cmfl/follower-bracket/) | misumi.cmfl.follower-bracket | 0.1.0 | Reviewed | 15 | CMFLB, CMFL, CMFLS |
-| [MISUMI EDC shaft end caps](vendors/misumi/edc/shaft-end-cap/) | misumi.edc.shaft-end-cap | 0.1.0 | Reviewed | 27 | EDCB, EDCM, EDCS |
-| [MISUMI standard composite cover panels](vendors/misumi/hfpal/composite-cover/) | misumi.hfpal.composite-cover | 0.1.0 | Reviewed | 5 | HFPAL, HFPALT, HFPSTW, HFPSTB, HFPSLW, … |
-| [MISUMI standard aluminum panels](vendors/misumi/paal/aluminum-panel/) | misumi.paal.aluminum-panel | 0.1.0 | Reviewed | 5 | PAAL |
-| [MISUMI standard steel panels](vendors/misumi/past/steel-panel/) | misumi.past.steel-panel | 0.1.0 | Reviewed | 3 | PAST |
-| [MISUMI standard stainless steel panels](vendors/misumi/pasus/stainless-panel/) | misumi.pasus.stainless-panel | 0.1.0 | Reviewed | 15 | PASUS, PHSUS, PMSUS |
-| [MISUMI standard rectangular plywood boards](vendors/misumi/pbd/plywood-board/) | misumi.pbd.plywood-board | 0.1.0 | Reviewed | 6 | PBD, MPBD |
-| [MISUMI standard PET plates](vendors/misumi/pya/pet-plate/) | misumi.pya.pet-plate | 0.1.0 | Reviewed | 25 | PYA, PYBA, PYDA, PYTA, PYBTA, … |
 
 <!-- generators:end -->
 
