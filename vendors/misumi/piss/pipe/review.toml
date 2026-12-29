@@ -1,15 +1,15 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-26"
-commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
-sources_hash = "sha256:d6f6287e153bba0cfc3c7d87ac7681b38dea4ba34e46322ac8d6067dd80dce3e"
-method = "Read local PDF drawings rendered with pypdfium2 and recorded dimension endpoints and sides for all families before opening any generator folder; sealed those endpoint notes with SHA-256. Compared every data CSV cell by script with the supplied sealed independent reading where represented, explicitly distinguishing code metadata, declared appearance choices and derived values from printed dimensions. Reread changed rows and source claims on the local page images, then statically traced the recipe, Rhai reader, Python reader, checker and row map. Compared mapped configuration values and reader-table projections by a separate script. Nothing was built or measured in SolidCraft; no geometry check, lint or test suite was run. Hole entries are catalog readings, not measured hole lists. No person review is asserted. PIPS was missing from the supplied sealed transcription, so its twelve size rows, drawing and type data were freshly read from p.2497."
+date = "2026-12-28"
+commit = "18c8faba8a902925dc97e5ac05dc7213970e2b68"
+sources_hash = "sha256:60c80a57a7091f68a4868231fd8a4c216044ac996abbd6ae9b97ea7af6f93c48"
+method = "Rendered p.2497 with pypdfium2 and wrote an own reading of both pipe tables, the drawings and the alterations before opening the generator folder; zoomed the PIPS drawing and table again before signing. Then compared the data CSVs, reader tables, README, generator.toml, checker, Python reader, codes.txt and the recipe with that reading; the recipe configuration rows, thread commands and reader tables also by script. Ran the Python reader alone over a cross product of codes and compared what it accepts and the values it returns with the reading. The Rhai reader was read, not run. Read the later changes to the README, the Rhai description and sources.toml. Nothing was built or measured in SolidCraft, and no check, lint or test suite was run; the committed check records did not yet hold the tapped volume row, and the split of the double-tapped bore on 0.57.0 was not reproduced. The other catalog edition that sources.toml mentions was not opened. No person reviewed it."
 
 [[row]]
 id = 1
 verdict = "agree"
-note = "All 11 D/V rows equal the sealed p.2497 reading in all three PISS/PISK/PISN tables. D25 offers V8/10/12/15/16/20 and D30 V10/20/25. PIPS was absent from that sealed CSV; all 12 D/t rows and L maxima were freshly reread on p.2497 and compared cell by cell. They agree, including the seven printed t0.5 choices truthfully refused as not modeled because C0.5 leaves no end face. Base V-pipe L is 10-1000, step1."
+note = "The D/V table of PISS, PISK and PISN and the D/t table and L ranges of PIPS equal the own p.2497 reading, size by size. D25 offers V 8/10/12/15/16/20 and D30 V 10/20/25. The t 0.5 walls of PIPS are offered on the page and refused as not modeled because C0.5 leaves no end face. L of the V pipes is 10-1000 in steps of 1."
 
 [[row]]
 id = 2
@@ -29,7 +29,7 @@ note = "On p.2497 the V-pipe drawing has two separate 2-C0.5-or-less leaders: on
 [[row]]
 id = 5
 verdict = "agree"
-note = "The p.2497 extension lines put L between end planes, D across outside tangencies, V across the through bore and PIPS t radially from bore to outside. Recipe and readers use those features. MC is at x=0; WMC adds the opposite end. The tapped-end bore-end geometry is approximate and no longer passed by the checker as a printed shoulder location."
+note = "The p.2497 drawings put L between the end faces, D across the outside, V across the through bore and the PIPS t from bore to outside, and the recipe and checker use those features. The page says MC taps one end without naming a side; it is drawn at the left and the model puts it at x=0. WMC adds the other end. The bore-end geometry of a tapped end is appearance and is not checked as a printed shoulder location."
 
 [[row]]
 id = 6
@@ -39,7 +39,7 @@ note = "Page 2497 LKC gives L100-300 +/-0.05 and L301-500 +/-0.10, unavailable a
 [[row]]
 id = 7
 verdict = "agree"
-note = "All 36 thread cells and 2M depth factors in tapped_sizes.csv equal the sealed grid reading and were reread on p.2497. MC taps one end and WMC both ends. All blanks/dashes remain refused. D25/V6 has M10 in the alteration grid but V6 is absent from all three size tables; the disclosed inconsistency remains refused. The pipe page has no short through-thread rule; MC L>2M and WMC L>4M are declared modeling limits, not transferred rules from the facing hex-rod page."
+note = "All 36 cells of tapped_sizes.csv and the depth of 2M equal the own reading of the alteration table. MC taps one end and WMC both ends. Blank and dashed cells are refused. D25/V6 shows M10 in the alteration table but V 6 is in none of the three size tables, so the disclosed refusal stays. The page has no rule for thread regions that meet; MC L>2M and WMC L>4M are declared modeling limits."
 
 [[row]]
 id = 8
@@ -49,7 +49,7 @@ note = "The p.2497 type and material table confirms PISS untreated, PISK black o
 [[row]]
 id = 9
 verdict = "agree"
-note = "Page 2497 prints thread designation and 2M thread depth, but no drill diameter, pilot shoulder size or pilot termination shape. taps.csv remains explicitly approximate. The corrected checker now makes mouth/shoulder counts, bore-end edge positions, axial flat planes and dependent tapped volume GAP, retaining printed D/V/L and thread designation/depth checks. This signs off the declared omission and separation of checks, not the chosen drills or flat shoulders as catalog values."
+note = "p.2497 gives the thread size and the depth of 2M, and no dimension for the drill diameter, drill depth, shoulder or drill end; the drawing shows a drill running past the thread with a pointed end. The drills in taps.csv stay approximate and the flat end at 2M is appearance. Mouth and shoulder counts, bore-end positions, flat planes and the exact volume are GAP. The volume of a tapped pipe is held between limits from printed values: at most the untapped pipe, at least the pipe with M bored out over 2M at each tapped end."
 
 [[holes]]
 codes = "PIS[SKN][0-9]+-[0-9]+-[0-9]+(?:-LKC)?"
@@ -78,4 +78,4 @@ codes = "PIPS[0-9]+-[0-9.]+-[0-9]+"
 holes = 1
 source = "S1"
 page = "2497"
-note = "One round axial through bore D-2t. Two outside chamfers add no holes. Freshly reread directly on the page because PIPS was absent from the sealed CSV."
+note = "One round axial through bore D-2t. Two outside chamfers add no holes. Read directly on the page."
