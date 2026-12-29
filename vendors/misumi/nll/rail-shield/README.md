@@ -16,7 +16,4 @@ The extension lines for 20 span the full height. The 3/5 labels span the vertica
 
 Not guaranteed: Material properties, straightening after delivery in rolls, and surface finish are not geometry.
 
-Nothing has been built in SolidCraft. Build, measurement, preview, proof, and independent
-catalog review remain outstanding. No review or check record is supplied.
-
 Not made, endorsed or checked by MISUMI.
