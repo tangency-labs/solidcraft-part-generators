@@ -9,7 +9,7 @@ from pathlib import Path
 FILE = "release-packs.toml"
 MAX_ENTRIES = 20_000        # zip entries, folders included (crates/ui-egui/src/workshop/library.rs)
 MAX_UNPACKED = 4 * 1024**3  # bytes (same file)
-MAX_PACKAGES = 256          # generator packages SolidCraft lists from one library (crates/engine/src/generator/installed.rs)
+MAX_PACKAGES = 1024         # generator packages SolidCraft lists from one library (crates/engine/src/generator/installed.rs)
 MAX_ASSET = 2 * 1024**3     # GitHub's limit for one release file, and the parts index's (scripts/check.py)
 
 
