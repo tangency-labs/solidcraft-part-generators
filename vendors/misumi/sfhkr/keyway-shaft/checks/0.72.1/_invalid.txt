@@ -1,0 +1,15 @@
+SFHKR7-200-KA30-A50	D is not a printed size for this series.
+SFHKR20-14.9-KA1-A8	L is outside the printed range for this diameter.
+SFHKR20-1000.1-KA30-A50	L is outside the printed range for this diameter.
+SFHKR20-200.01-KA30-A50	L takes 0.1 mm steps; keyway and groove positions and A take whole millimeters.
+SFHKR20-200-KA30.1-A50	L takes 0.1 mm steps; keyway and groove positions and A take whole millimeters.
+SFHKR20-200-KA30-A5	A must be at least nominal b and at most 100 mm.
+SFHKR20-200-KA30-A101	A must be at least nominal b and at most 100 mm.
+SFHKR20-200-KA190-A50	The keyway must lie within the printed axial limits.
+SFHKR20-200-KA0-A50	End-open keyways and keyways touching a groove or end bevel are not modeled.
+SFHKR20-200-KA30-A50-KB100-B20	Extra keyways and alterations are not modeled.
+SFHKR20-200-KA30-A50-FC100-G10	Extra keyways and alterations are not modeled.
+SFHKR20-200-KA30-A50-UNKNOWN	Extra keyways and alterations are not modeled.
+SFHKR20-200-KAFOO-A50	L takes 0.1 mm steps; keyway and groove positions and A take whole millimeters.
+SFHKR20-200-KA30	Use L-KA<KA>-A<A>, with F<F>-S<S> before KA for grooved types.
+SFHKR20-200-A50-KA30	Use L-KA<KA>-A<A>, with F<F>-S<S> before KA for grooved types.

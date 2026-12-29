@@ -1,0 +1,5 @@
+XPPT0	XPPT0: size is not listed on 2019 US p.2031; listed: 1, 2, 3
+XPPT4	XPPT4: size is not listed on 2019 US p.2031; listed: 1, 2, 3
+XPPT2-R	XPPT2-R: size is not listed on 2019 US p.2031; listed: 1, 2, 3
+XPPTA	XPPTA: size is not listed on 2019 US p.2031; listed: 1, 2, 3
+XPPT01	XPPT01: size is not listed on 2019 US p.2031; listed: 1, 2, 3
