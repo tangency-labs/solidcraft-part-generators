@@ -11,101 +11,98 @@ tail = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.\\-]" }
 [[template]]
 pattern = '{part_type}{tail}'
 
-[declares]
-keywords = ["guide", "conveyor"]
-
 [rows."22-3"]
 source = "S1"
 page = "1292"
 status = "needs_review"
-note = "Nominal printed dimensions; no geometry build or independent review yet"
+note = "Nominal printed dimensions"
 
 [rows."22-5"]
 source = "S1"
 page = "1292"
 status = "needs_review"
-note = "Nominal printed dimensions; no geometry build or independent review yet"
+note = "Nominal printed dimensions"
 
 [rows."22-6"]
 source = "S1"
 page = "1292"
 status = "needs_review"
-note = "Nominal printed dimensions; no geometry build or independent review yet"
+note = "Nominal printed dimensions"
 
 [rows."22-10"]
 source = "S1"
 page = "1292"
 status = "needs_review"
-note = "Nominal printed dimensions; no geometry build or independent review yet"
+note = "Nominal printed dimensions"
 
 [rows."25-3"]
 source = "S1"
 page = "1292"
 status = "needs_review"
-note = "Nominal printed dimensions; no geometry build or independent review yet"
+note = "Nominal printed dimensions"
 
 [rows."25-5"]
 source = "S1"
 page = "1292"
 status = "needs_review"
-note = "Nominal printed dimensions; no geometry build or independent review yet"
+note = "Nominal printed dimensions"
 
 [rows."25-6"]
 source = "S1"
 page = "1292"
 status = "needs_review"
-note = "Nominal printed dimensions; no geometry build or independent review yet"
+note = "Nominal printed dimensions"
 
 [rows."25-10"]
 source = "S1"
 page = "1292"
 status = "needs_review"
-note = "Nominal printed dimensions; no geometry build or independent review yet"
+note = "Nominal printed dimensions"
 
 [rows."32-3"]
 source = "S1"
 page = "1292"
 status = "needs_review"
-note = "Nominal printed dimensions; no geometry build or independent review yet"
+note = "Nominal printed dimensions"
 
 [rows."32-5"]
 source = "S1"
 page = "1292"
 status = "needs_review"
-note = "Nominal printed dimensions; no geometry build or independent review yet"
+note = "Nominal printed dimensions"
 
 [rows."32-6"]
 source = "S1"
 page = "1292"
 status = "needs_review"
-note = "Nominal printed dimensions; no geometry build or independent review yet"
+note = "Nominal printed dimensions"
 
 [rows."32-10"]
 source = "S1"
 page = "1292"
 status = "needs_review"
-note = "Nominal printed dimensions; no geometry build or independent review yet"
+note = "Nominal printed dimensions"
 
 [rows."38-3"]
 source = "S1"
 page = "1292"
 status = "needs_review"
-note = "Nominal printed dimensions; no geometry build or independent review yet"
+note = "Nominal printed dimensions"
 
 [rows."38-5"]
 source = "S1"
 page = "1292"
 status = "needs_review"
-note = "Nominal printed dimensions; no geometry build or independent review yet"
+note = "Nominal printed dimensions"
 
 [rows."38-6"]
 source = "S1"
 page = "1292"
 status = "needs_review"
-note = "Nominal printed dimensions; no geometry build or independent review yet"
+note = "Nominal printed dimensions"
 
 [rows."38-10"]
 source = "S1"
 page = "1292"
 status = "needs_review"
-note = "Nominal printed dimensions; no geometry build or independent review yet"
+note = "Nominal printed dimensions"
