@@ -1,6 +1,6 @@
 # MISUMI straight rollers with set screw holes
 
-`misumi.ronus.set-screw-roller` 0.1.0: lined rollers whose core stands out of the lining at one end or at both, with two set screw holes in each bare end. 17 types. Source: MISUMI
+`misumi.ronus.set-screw-roller` 0.1.1: lined rollers whose core stands out of the lining at one end or at both, with two set screw holes in each bare end. 17 types. Source: MISUMI
 FA catalog 2019 US, p.1154. Every data row in `data/` cites it. Not made, endorsed or checked by MISUMI.
 
 ## Codes

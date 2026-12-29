@@ -29,4 +29,4 @@ negative_examples = ["UNLISTED"]
 part_type = { choices = ["FSRP"] }
 
 [guarantee]
-not_guaranteed = ["One-sided polish is on +Z; protective film and finish are not modeled or checked.", "No SolidCraft build, dimensional proof, preview, or independent review has been performed."]
+not_guaranteed = ["One-sided polish is on +Z; protective film and finish are not modeled or checked."]

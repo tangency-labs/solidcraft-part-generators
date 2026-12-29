@@ -1,0 +1,5 @@
+XPLT50	XPLT50: size is not listed on 2019 US p.2022; listed: 40, 60, 80
+XPLT100	XPLT100: size is not listed on 2019 US p.2022; listed: 40, 60, 80
+XPLT60-R	XPLT60-R: size is not listed on 2019 US p.2022; listed: 40, 60, 80
+XPLT4	XPLT4: size is not listed on 2019 US p.2022; listed: 40, 60, 80
+XPLT040	`XPLT040` is not a MISUMI XPLT stage adapter plates ordering code

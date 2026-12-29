@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-23"
-commit = "778fcade0c1f694cf2f7f321712ee6c1ef2853d6"
-sources_hash = "sha256:d0064b61a58474339643cbb3af004ce858226cfcd2063d2e8674cde06e2835a9"
-method = "Rendered the spread pp.1116-1117 (cited PDF, pinned sha256 matches, no later edition on the server) and enlarged every view and table. Read the two faces of every letter, the screw and keyway sides and the whole of each table from the images before opening data/, recipe, readers or checker. Then compared sizes, bore lists, keyway rows, LDC ranges and special sizes with data/ by script, read the keyway view's line positions from the PDF paths, and read the recipe, both code readers and the checker. No geometry was built in SolidCraft."
+date = "2026-12-28"
+commit = "36c78b822eae946216efd1e75c5fdab9068730da"
+sources_hash = "sha256:942dcfb11e1ed8f82531fa3c6d974fd8b6e41ddb7e008fbd49c55454c2298a34"
+method = "Rendered the spread pp.1116-1117 (cited PDF, pinned sha256 matches, no later edition on the server) and enlarged every view and table. Read the two faces of every letter, the screw and keyway sides and the whole of each table from the images before opening data/, recipe, readers or checker. Then compared sizes, bore lists, keyway rows, LDC ranges and special sizes with data/ by script, read the keyway view's line positions from the PDF paths, and read the recipe, both code readers and the checker. No geometry was built in SolidCraft. Addition of 2026-12-28: the 6 rows of data/masses.csv read against the printed mass column of p.1117 by another reader than their writer, all agree; the rest of data/ and sources.toml is unchanged since the reading above."
 
 [[row]]
 id = 1

@@ -47,5 +47,6 @@ edition MISUMI serves as a text PDF; its current product pages are script-render
   words from SolidCraft and the checker. No accepted code changed.
 
 - **0.1.3, changed:** the part number example is cited to p.1431, where it is printed. No part or accepted code changed.
+- **0.1.4, changed:** the printed masses are recorded in `data/masses.csv`, as evidence only. No part or accepted code changed.
 
 Not made, endorsed or checked by MISUMI.

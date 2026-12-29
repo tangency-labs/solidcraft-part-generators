@@ -26,7 +26,7 @@
 {"command": "sketch.arc.three_point", "params": {"start": ["key_at+slot_b/2", "slot_b/2"], "through": ["key_at", 0], "end": ["key_at+slot_b/2", "-slot_b/2"]}},
 {"command": "sketch.finish", "params": {}},
 {"command": "solid.extrude", "params": {"distance": "shaft_d", "operation": "cut", "targets": ["Main"], "name": "ClosedKeyway"}},
-{"command": "solid.fillet", "params": {"edges": [["key_at+key_len/2", "slot_b/2", "shaft_d/2-slot_t"], ["key_at+key_len/2", "-slot_b/2", "shaft_d/2-slot_t"]], "radius": "root_r", "name": "KeywayRootRounds"}},
+{"command": "solid.fillet", "params": {"edges": [[55.0, 6.98925, 19.4915], [55.0, -6.98925, 19.4915]], "radius": "root_r", "name": "KeywayRootRounds"}},
 {"command": "config.configure", "params": {"params": ["part_type", "size_code", "rest_code", "shaft_d", "slot_b", "slot_t", "root_r", "groove_d", "groove_m", "length", "key_at", "key_len", "chamfer", "left_inner", "right_inner"], "features": []}},
 {"command": "config.row", "params": {"name": "6", "values": {"param:shaft_d": "5.992", "param:slot_b": "1.9835", "param:slot_t": "1.2", "param:root_r": "0.12", "param:groove_d": "5", "param:groove_m": "0.7"}}},
 {"command": "config.row", "params": {"name": "8", "values": {"param:shaft_d": "7.9905", "param:slot_b": "2.9835", "param:slot_t": "1.8", "param:root_r": "0.12", "param:groove_d": "7", "param:groove_m": "0.9"}}},

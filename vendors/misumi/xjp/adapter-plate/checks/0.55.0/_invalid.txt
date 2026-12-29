@@ -1,0 +1,6 @@
+XJP24.8	XJP24.8: size is not listed on 2019 US p.2030; listed: 25, 36, 40
+XJP30	XJP30: size is not listed on 2019 US p.2030; listed: 25, 36, 40
+XJP36-R	XJP36-R: size is not listed on 2019 US p.2030; listed: 25, 36, 40
+XJPA	XJPA: size is not listed on 2019 US p.2030; listed: 25, 36, 40
+XJP3	XJP3: size is not listed on 2019 US p.2030; listed: 25, 36, 40
+XJP040	XJP040: size is not listed on 2019 US p.2030; listed: 25, 36, 40

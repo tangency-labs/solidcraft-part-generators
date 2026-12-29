@@ -1,0 +1,13 @@
+PBD12-199-200	A is outside the printed range 200 to 1200 mm
+PBD12-1201-200	A is outside the printed range 200 to 1200 mm
+PBD12-1200-199	B is outside the printed range 200 to 1000 mm
+PBD12-1200-1001	B is outside the printed range 200 to 1000 mm
+PBD9.9-600-400	T is not offered for PBD; printed T values: 12|16|20
+PBD12-0600-400	A and B must be whole millimeters without leading zeros; use PBD12-600-400
+PBD12-600.5-400	A and B must be whole millimeters without leading zeros; use PBD12-600-400
+PBD12-SIZE-400	A and B must be whole millimeters without leading zeros; use PBD12-600-400
+PBD12-600-SIZE	A and B must be whole millimeters without leading zeros; use PBD12-600-400
+PBDSIZE-600-400	T is not offered for PBD; printed T values: 12|16|20
+PBD12-600-400-CN10	Only the unmachined standard rectangle is modeled; use PBD12-600-400
+PBD4H12-600-400	T is not offered for PBD; printed T values: 12|16|20
+MPBD10-600-400-G	MPBD color must be S (gray); use MPBD10-600-400-S

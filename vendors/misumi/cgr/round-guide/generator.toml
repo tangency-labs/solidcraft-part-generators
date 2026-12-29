@@ -29,4 +29,4 @@ negative_examples = ["UNLISTED"]
 part_type = { choices = ["CGR"] }
 
 [guarantee]
-not_guaranteed = ["The drawing calls out 2-C without a chamfer size; both chamfers are omitted. Chamfers and volume are never checked.", "Surface roughness and material properties are not geometry.", "No SolidCraft build, dimensional proof, preview, or independent review has been performed."]
+not_guaranteed = ["The drawing calls out 2-C without a chamfer size; both chamfers are omitted. Chamfers and volume are never checked.", "Surface roughness and material properties are not geometry."]

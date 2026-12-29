@@ -1,0 +1,10 @@
+[[part]]
+codes = '(?P<key>CPJK?\d+)-.*'
+data = 'masses.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+why = "One printed mass for every bore of a size; the steel screws are not drawn and the spider is drawn solid."
+[part.bodies]
+"Hub*" = 'aluminum alloy'
+"Spider" = 'polyurethane'

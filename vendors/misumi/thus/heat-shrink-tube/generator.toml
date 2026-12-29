@@ -30,6 +30,5 @@ nominal = { choices = ["0.8", "1.0", "1.5", "2.0"] }
 [guarantee]
 not_guaranteed = [
   "Unshrunk tube only; the after-shrinking dimensions describe another state and are never checked against this model.",
-  "Material and color are catalog descriptions, not geometric guarantees. No thermal recovery, flexibility or physical tolerances are simulated.",
-  "No SolidCraft build, preview, spec-check record or independent review exists yet."
+  "Material and color are catalog descriptions, not geometric guarantees. No thermal recovery, flexibility or physical tolerances are simulated."
 ]

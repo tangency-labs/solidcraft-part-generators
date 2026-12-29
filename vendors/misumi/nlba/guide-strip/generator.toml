@@ -29,4 +29,4 @@ negative_examples = ["UNLISTED"]
 part_type = { choices = ["NLBA"] }
 
 [guarantee]
-not_guaranteed = ["Material properties and surface roughness are not geometry.", "No SolidCraft build, dimensional proof, preview, or independent review has been performed."]
+not_guaranteed = ["Material properties and surface roughness are not geometry."]

@@ -1,0 +1,10 @@
+[[part]]
+codes = '(?P<key>HFH[LCFQ]\d+-[\d.]+)-(?P<L>\d+)'
+data = 'profiles.csv'
+find = '{key}'
+also = ['{key}-1000']
+printed = 'mass_kg_m'
+unit = 'kg/m'
+length = 'L'
+material = 'aluminum alloy'
+limit = 5

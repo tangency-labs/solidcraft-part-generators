@@ -32,5 +32,5 @@ not_guaranteed = [
   "XPLT40: 9-M3 Depth 5 specifies thread depth, not the blind-bore bottom depth or shape. Blind-floor, bore-end, total flat-face-count and volume claims are GAP rows; the M3 designation, location and 5 mm thread depth stay checked.",
   "Tap-drill diameters are appearance choices, not catalog dimensions; they are GAP rows and never checked against nominal taps. Threads are semantic annotations, not helical geometry.",
   "Material, finish and roughness are catalog descriptions; finish thickness and unprinted edge treatments are omitted. No dimensions are scaled.",
-  "No SolidCraft build, preview, spec-check record, proof or independent review exists yet. Associated stages, screws and shafts are omitted."
+  "Associated stages, screws and shafts are omitted."
 ]

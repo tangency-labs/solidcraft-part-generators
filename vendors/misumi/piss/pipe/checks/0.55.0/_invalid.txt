@@ -5,10 +5,53 @@ PIPS16-1-100	PIPS16-1-100: t 1 mm is not offered for PIPS16 (2019 US catalog p.2
 PIPS8-0.5-100	PIPS8-0.5-100: the printed chamfer C0.5 on a wall of t 0.5 mm leaves no end face (2019 US catalog p.2497), so this wall is not modeled; the next one is PIPS8-1-100
 PISN20-10-1001	PISN20-10-1001: L 1001 mm is outside the printed range 10 to 1000 mm for PISN20 (2019 US catalog p.2497)
 PIPS5-1-251	PIPS5-1-251: L 251 mm is outside the printed range 10 to 250 mm for PIPS5 (2019 US catalog p.2497)
-PISS20-8-400-MC	PISS20-8-400-MC: tapped ends of pipes are not modeled, the page prints no tap drill for them (2019 US catalog p.2497); without them: PISS20-8-400
-PISK25-8-400-WMC	PISK25-8-400-WMC: tapped ends of pipes are not modeled, the page prints no tap drill for them (2019 US catalog p.2497); without them: PISK25-8-400
 PISS20-10-99-LKC	PISS20-10-99-LKC: LKC is printed for L 100 to 500 mm (2019 US catalog p.2497); without it: PISS20-10-99
 PIPS20-3-200-LKC	`PIPS20-3-200-LKC` is not a MISUMI pipe ordering code; write PIPS<D>-<t>-<L>, such as PIPS4-1-125
 PISS20-400	`PISS20-400` is not a MISUMI pipe ordering code; write PISS<D>-<V>-<L>, such as PISS20-10-400
 PISS20-10-400.5	`PISS20-10-400.5` is not a MISUMI pipe ordering code; write PISS<D>-<V>-<L>, such as PISS20-10-400
 PIPS4-1	`PIPS4-1` is not a MISUMI pipe ordering code; write PIPS<D>-<t>-<L>, such as PIPS4-1-125
+PISS6-4-200-MC	PISS6-4-200-MC: MC is not offered for D 6, V 4 (2019 US catalog p.2497); without it: PISS6-4-200
+PISS8-5-200-WMC	PISS8-5-200-WMC: WMC is not offered for D 8, V 5 (2019 US catalog p.2497); without it: PISS8-5-200
+PISS10-5-200-MC	PISS10-5-200-MC: MC is not offered for D 10, V 5 (2019 US catalog p.2497); without it: PISS10-5-200
+PISS10-6-200-MC	PISS10-6-200-MC: MC is not offered for D 10, V 6 (2019 US catalog p.2497); without it: PISS10-6-200
+PISS10-8-200-MC	PISS10-8-200-MC: MC is not offered for D 10, V 8 (2019 US catalog p.2497); without it: PISS10-8-200
+PISS12-8-200-MC	PISS12-8-200-MC: MC is not offered for D 12, V 8 (2019 US catalog p.2497); without it: PISS12-8-200
+PISS12-10-200-WMC	PISS12-10-200-WMC: WMC is not offered for D 12, V 10 (2019 US catalog p.2497); without it: PISS12-10-200
+PISS13-10-200-MC	PISS13-10-200-MC: MC is not offered for D 13, V 10 (2019 US catalog p.2497); without it: PISS13-10-200
+PISS14-10-200-WMC	PISS14-10-200-WMC: WMC is not offered for D 14, V 10 (2019 US catalog p.2497); without it: PISS14-10-200
+PISS15-10-200-MC	PISS15-10-200-MC: MC is not offered for D 15, V 10 (2019 US catalog p.2497); without it: PISS15-10-200
+PISS15-12-200-WMC	PISS15-12-200-WMC: WMC is not offered for D 15, V 12 (2019 US catalog p.2497); without it: PISS15-12-200
+PISS16-12-200-MC	PISS16-12-200-MC: MC is not offered for D 16, V 12 (2019 US catalog p.2497); without it: PISS16-12-200
+PISS20-12-200-MC	PISS20-12-200-MC: MC is not offered for D 20, V 12 (2019 US catalog p.2497); without it: PISS20-12-200
+PISS20-15-200-MC	PISS20-15-200-MC: MC is not offered for D 20, V 15 (2019 US catalog p.2497); without it: PISS20-15-200
+PISS20-16-200-WMC	PISS20-16-200-WMC: WMC is not offered for D 20, V 16 (2019 US catalog p.2497); without it: PISS20-16-200
+PISS25-20-200-MC	PISS25-20-200-MC: MC is not offered for D 25, V 20 (2019 US catalog p.2497); without it: PISS25-20-200
+PISS30-20-200-WMC	PISS30-20-200-WMC: WMC is not offered for D 30, V 20 (2019 US catalog p.2497); without it: PISS30-20-200
+PISS30-25-200-MC	PISS30-25-200-MC: MC is not offered for D 30, V 25 (2019 US catalog p.2497); without it: PISS30-25-200
+PISS25-6-200-MC	PISS25-6-200-MC: V 6 is printed in the alteration table but absent from all three size tables for D 25 mm (2019 US catalog p.2497); use the offered V 8: PISS25-8-200-MC
+PISS20-8-400-MC8	PISS20-8-400-MC8: the thread is fixed by D and V, not a number after MC (2019 US catalog p.2497); write PISS20-8-400-MC
+PISS20-8-400-WMC12	PISS20-8-400-WMC12: the thread is fixed by D and V, not a number after WMC (2019 US catalog p.2497); write PISS20-8-400-WMC
+PISS20-8-400-MC-LKC	PISS20-8-400-MC-LKC: combined alterations are not printed (2019 US catalog p.2497); choose one of MC, WMC or LKC
+PISS20-8-400-LKC-MC	PISS20-8-400-LKC-MC: combined alterations are not printed (2019 US catalog p.2497); choose one of MC, WMC or LKC
+PISS20-8-400-MC-WMC	PISS20-8-400-MC-WMC: combined alterations are not printed (2019 US catalog p.2497); choose one of MC, WMC or LKC
+PISS20-8-400-XC	PISS20-8-400-XC: alteration XC is not printed (2019 US catalog p.2497); choose MC, WMC or LKC
+PIPS20-3-200-MC	`PIPS20-3-200-MC` is not a MISUMI pipe ordering code; write PIPS<D>-<t>-<L>, such as PIPS4-1-125
+PIPS20-3-200-WMC	`PIPS20-3-200-WMC` is not a MISUMI pipe ordering code; write PIPS<D>-<t>-<L>, such as PIPS4-1-125
+PISS6-3-8-MC	PISS6-3-8-MC: L 8 mm is outside the printed range 10 to 1000 mm for PISS6 (2019 US catalog p.2497)
+PISS8-4-10-MC	PISS8-4-10-MC: MC needs L greater than 10 mm to leave separate thread ends (2019 US catalog p.2497); through threads are not printed; without it: PISS8-4-10
+PISS14-4-12-MC	PISS14-4-12-MC: MC needs L greater than 12 mm to leave separate thread ends (2019 US catalog p.2497); through threads are not printed; without it: PISS14-4-12
+PISS12-5-16-MC	PISS12-5-16-MC: MC needs L greater than 16 mm to leave separate thread ends (2019 US catalog p.2497); through threads are not printed; without it: PISS12-5-16
+PISS13-8-20-MC	PISS13-8-20-MC: MC needs L greater than 20 mm to leave separate thread ends (2019 US catalog p.2497); through threads are not printed; without it: PISS13-8-20
+PISS16-10-24-MC	PISS16-10-24-MC: MC needs L greater than 24 mm to leave separate thread ends (2019 US catalog p.2497); through threads are not printed; without it: PISS16-10-24
+PISS25-12-32-MC	PISS25-12-32-MC: MC needs L greater than 32 mm to leave separate thread ends (2019 US catalog p.2497); through threads are not printed; without it: PISS25-12-32
+PISS25-15-36-MC	PISS25-15-36-MC: MC needs L greater than 36 mm to leave separate thread ends (2019 US catalog p.2497); through threads are not printed; without it: PISS25-15-36
+PISS25-16-40-MC	PISS25-16-40-MC: MC needs L greater than 40 mm to leave separate thread ends (2019 US catalog p.2497); through threads are not printed; without it: PISS25-16-40
+PISS6-3-16-WMC	PISS6-3-16-WMC: WMC needs L greater than 16 mm to leave separate thread ends (2019 US catalog p.2497); through threads are not printed; without it: PISS6-3-16
+PISS8-4-20-WMC	PISS8-4-20-WMC: WMC needs L greater than 20 mm to leave separate thread ends (2019 US catalog p.2497); through threads are not printed; without it: PISS8-4-20
+PISS14-4-24-WMC	PISS14-4-24-WMC: WMC needs L greater than 24 mm to leave separate thread ends (2019 US catalog p.2497); through threads are not printed; without it: PISS14-4-24
+PISS12-5-32-WMC	PISS12-5-32-WMC: WMC needs L greater than 32 mm to leave separate thread ends (2019 US catalog p.2497); through threads are not printed; without it: PISS12-5-32
+PISS13-8-40-WMC	PISS13-8-40-WMC: WMC needs L greater than 40 mm to leave separate thread ends (2019 US catalog p.2497); through threads are not printed; without it: PISS13-8-40
+PISS16-10-48-WMC	PISS16-10-48-WMC: WMC needs L greater than 48 mm to leave separate thread ends (2019 US catalog p.2497); through threads are not printed; without it: PISS16-10-48
+PISS25-12-64-WMC	PISS25-12-64-WMC: WMC needs L greater than 64 mm to leave separate thread ends (2019 US catalog p.2497); through threads are not printed; without it: PISS25-12-64
+PISS25-15-72-WMC	PISS25-15-72-WMC: WMC needs L greater than 72 mm to leave separate thread ends (2019 US catalog p.2497); through threads are not printed; without it: PISS25-15-72
+PISS25-16-80-WMC	PISS25-16-80-WMC: WMC needs L greater than 80 mm to leave separate thread ends (2019 US catalog p.2497); through threads are not printed; without it: PISS25-16-80

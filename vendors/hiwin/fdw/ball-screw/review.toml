@@ -1,0 +1,59 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-25"
+commit = "a0c8731e19a0838d30f27336fb54672ae7738388"
+sources_hash = "sha256:0714e9efc7c75cef0f91d802b457e6c24f595fde7ce6b7a4d2edc004adee971d"
+method = "Read the drawing on p.64 (rendered large) before opening the recipe, the checker or the README, and wrote down where each letter ends and the angle of every hole; the same drawing stands on pp.65 and 66. Compared all 111 table rows with data/sizes.csv by script from the page text. Took the line ends of the drawing from the PDF again and redid the scaled values. Compared the 106 design rows and the reader's tables with data/. No model was built and no test was run."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "pp.64-66: 111 rows, every d, lead, circuits, D, L, F, T, E, X, Y, Z and S agrees with sizes.csv, in the printed order. The only empty cell is S of 40-5B1, where the page prints a dash."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.64. Side view: flange at the left, barrel to the right, oil hole and return tubes toward the reader. L from the left flange face to the barrel end (+-1.5), T the flange, Z from the left flange face, Y the counterbore open in that face, X the bore on the barrel side, S from the barrel side of the flange to the line on the barrel, D g6 on that length, D -0.1/-0.3 behind it and on the second nut. End view, seen on the left flange face: oil hole at the right (0 degrees), bolt holes at 30, 90, 150, 210, 270 and 330 degrees on E. The recipe has the flange at the left, the barrel to +X, the oil hole to +Z and the bolt holes at the same angles from it, so it is not mirrored. It draws D for S and D -0.2 behind it, and the README says so."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.64: 1/8PT OIL HOLE, without a condition on T; all rows carry 1/8PT."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Measured again: T 18.72, S 22.36, Z 8.02, L 161.65, oil hole axis 9.36 from the left flange face; F 93.34, E 74.38, X 8.02, Y 13.85, oil hole depth 14.58 points. The note's numbers are the same lengths in a unit 0.13 percent smaller, so every ratio agrees. Each value is the smallest result, rounded down; where the result falls on a full 0.1 mm the two readings differ by 0.1 mm at most. README, reader and checker call it scaled."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "The page prints the thread only; 8.566 mm is marked approximate and not from the page."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Finished screws: p.123 32-10B2 length 190 against 182; p.124 36-10B2 diameter 75, length 193; p.125 40-10B2 diameter 82, length 193, flange 124; p.126 40-12B2 the same diameters with four of the six holes 45 degrees from the two others. p.65 prints a dash for S of 40-5B1. No other FDW model has a second nut, and the rolled screws have no FDW table."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.36 Table 4.10 read as an image: the C0 to C6 cells of diameters 16 to 100 agree with lengths.csv, compared by script with the values typed from the page. Remark, no wrong value: Table 4.10 prints C0 to C3 for diameters 50 and 55 and C0 to C4 from 63 up on gray, 'Please consult with HIWIN in this area'. The generator makes shafts in those cells and does not repeat that note."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.15 Table 4.2, row for 300 mm: 3.5, 5, 6, 8, 12, 18, 23 (0.001 mm) for C0 to C6; the HIWIN row of Table 4.3 prints the same."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "p.39 prints start type, R, diameter, lead, turns, nut letters, thread length, total length, lead deviation in 300 mm, note. The finished screws write R32-10B2-FDW-380-659-0.018 in the same order. E2, R1, C1, C2, Q1 (optional functions), D, M, H, L (note) and DIN (note 6) are printed there, and the refusals name them as printed."
+
+[[holes]]
+codes = '1?R.+-FDW(-.+)?'
+holes = 8
+source = "S1"
+page = "64"
+note = "end view: six counterbored bolt holes at 30, 90, 150, 210, 270 and 330 degrees, the oil hole in the rim at 0 degrees, and the bore of the nut. The slotted circles on the barrel are screws, not holes."

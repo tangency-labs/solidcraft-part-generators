@@ -3,7 +3,8 @@
 Frame: the axis is X. The core runs from x = 0 to its total length L + B or L + 2B; the bare end with the set screw holes is at x = 0,
 and a second one at the far end of the types with holes at both ends. The lining is a body of its own from x = B to x = B + L. The holes
 open to +Z (up on the page) and to -Y (toward the viewer of the side view). Checked from the faces, edges, boxes and threads: both bodies'
-places, D, T, the core D - 2T, the bore d with its relief, and every thread: size, place at B/2 and side.
+places, D, T, the core D - 2T, the bore d with its relief, and every thread: size, place at B/2 and side. That a thread runs
+through the whole wall is not printed: compared with our drawing.
 """
 import math
 
@@ -76,15 +77,32 @@ def bore_rows(rows, part, faces, circles, src):
         rows.true(f"relief ends at x = {x:g}, 2 x d from the end face", has_ring(circles, wide / 2, x) and has_ring(circles, part.bore / 2, x), src)
 
 
+def wall_reach_row(rows, name, hits, axis, sign, hole, inner, outer, src):
+    """The thread runs through the whole wall. No length is printed, so this row compares with our drawing: a GAP row, never a catalog
+    PASS, and a thread that stops short fails it. On a round wall SolidCraft may give an end anywhere between the wall at the hole's
+    axis and the wall at its rim, so each end has that range; `inner` is (smallest, largest) radius of the wall inside."""
+    rim = lambda radius: math.sqrt(radius ** 2 - (hole / 2) ** 2)
+    got, right = "-", False
+    if len(hits) == 1:
+        thread = hits[0]
+        low, high = sorted(sign * (thread["axis_point"][axis] + thread["axis"][axis] * thread[end]) for end in ("start", "end"))
+        got = f"{low:.3f} to {high:.3f}"
+        right = rim(inner[0]) - BAND <= low <= inner[1] + BAND and rim(outer) - BAND <= high <= outer + BAND
+    rows.rows.append((GAP if right else False, name, f"{inner[1]:g} to {outer:g}", got, "", src,
+                      "distance from the roller axis; no thread length is printed: compared with our drawing, not the catalog; a thread that "
+                      "stops short fails"))
+
+
 def thread_rows(rows, part, threads, src):
     size, count = part.thread, 2 * part.ends
     rows.eq("threads", " ".join([size] * count), " ".join(str(t.get("designation")) for t in threads), src, f"{count}-M")
-    middles = [opened(t) for t in threads]
     for station in part.stations:
         for name, axis, sign in (("+Z, up", 2, 1), ("-Y, toward the viewer", 1, -1)):
-            hits = [m for m in middles if part.bore / 2 - .5 < sign * m[axis] < part.core / 2 + .5 and abs(m[3 - axis]) < BAND
-                    and abs(m[0] - station) < part.collar / 2]
-            rows.num(f"set screw hole at x = {station:g}, B/2 from its end, {name}", station, hits[0][0] if len(hits) == 1 else None, BAND, src)
+            hits = [t for t in threads if part.bore / 2 - .5 < sign * opened(t)[axis] < part.core / 2 + .5 and abs(opened(t)[3 - axis]) < BAND
+                    and abs(opened(t)[0] - station) < part.collar / 2]
+            rows.num(f"set screw hole at x = {station:g}, B/2 from its end, {name}", station, opened(hits[0])[0] if len(hits) == 1 else None, BAND, src)
+            wall_reach_row(rows, f"thread at x = {station:g} through the wall of the core, {name}", hits, axis, sign, DRILLS[size],
+                           (part.bore / 2, part.bore / 2), part.core / 2, src)
     rows.rows.append((GAP, f"tap drill of {size} (mm)", f"{DRILLS[size]:g}", "-", "", src, "not printed; appearance, approximate; never checked"))
 
 

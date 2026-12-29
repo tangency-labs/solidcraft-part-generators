@@ -77,6 +77,19 @@ review:
 
 It proves that the design holds the numbers in `data/`, not that `data/` holds the numbers on the page; that is what the re-read is for.
 
+## The printed mass
+
+Where the catalog prints a mass, `tools/mass-compare <folder>` compares it with the drawn part's volume times the density of the printed
+material. Before you mark a review, read each line over its limit and its `why` (`runtime/mass_maps/<generator id>.toml`):
+
+- "Hollow, declared" must also stand in `not_guaranteed`, and the page must show the hollow.
+- "Open" means that nothing on the page explains the difference yet: read the dimensions of that row again first.
+- "outside", "unread" and "missing" lines name what was not compared: codes in no group, rows no code reaches, rows without a printed mass.
+- A `note` under a line says what the computed volume leaves out.
+- The densities marked `nominal` in `runtime/densities.csv` are usual values, not printed ones; a few percent mean nothing.
+
+A mass that agrees does not prove a shape, and one that differs does not disprove it. It is never a PASS row.
+
 ## Declared source conflicts
 
 Sometimes a catalog contradicts itself. The printed dimensions, the printed area (or mass) and the printed moments cannot all be

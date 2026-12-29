@@ -19,7 +19,8 @@ PASS      L end face to end face                             spec        10  got
 PASS      D outside, middle of the printed limits -0.1/-0.2  spec     13.85  got    13.8500  +-0.005  [S1 2019 US p.2497]
 PASS      V bore, middle of the printed limits +0.1/+0.3     spec       8.2  got     8.2000  +-0.005  [S1 2019 US p.2497]
 GAP       edges, C0.5 or less                                spec not checked  got          -           [S1 2019 US p.2497] no size printed, only a limit; drawn sharp
+PASS      threads                                            spec         0  got          0           [S1 2019 US p.2497]
 PASS      volume from the printed letters                    spec     978.5  got   978.4687  +-0.0195694 [S1 2019 US p.2497] mm3
 GAP       material, surface treatment and roughness          spec not checked  got          -           [S1 2019 US p.2497] stated on the page, not geometry
 GAP       number of holes, counted on the page               spec         1  got          -           [S1 p.2497] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
-20/20 passed, 3 declared gaps (GAP rows: shown, not counted)
+21/21 passed, 3 declared gaps (GAP rows: shown, not counted)

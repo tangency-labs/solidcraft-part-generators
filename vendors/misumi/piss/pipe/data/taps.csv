@@ -1,0 +1,19 @@
+key,end,M,depth_factor,drill,enlarge,meaning,source,page,status,D,V
+MC4,MC,4,2,3.3,1,usual coarse tap drill; not a catalog dimension,S1,2497,approximate,6,3
+MC5,MC,5,2,4.2,0,usual coarse tap drill; not a catalog dimension,S1,2497,approximate,8,4
+MC6,MC,6,2,5,1,usual coarse tap drill; not a catalog dimension,S1,2497,approximate,14,4
+MC8,MC,8,2,6.8,1,usual coarse tap drill; not a catalog dimension,S1,2497,approximate,12,5
+MC10,MC,10,2,8.5,1,usual coarse tap drill; not a catalog dimension,S1,2497,approximate,13,8
+MC12,MC,12,2,10.2,0,usual coarse tap drill; not a catalog dimension,S1,2497,approximate,16,10
+MC16,MC,16,2,14,1,usual coarse tap drill; not a catalog dimension,S1,2497,approximate,25,12
+MC18,MC,18,2,15.5,1,usual coarse tap drill; not a catalog dimension,S1,2497,approximate,25,15
+MC20,MC,20,2,17.5,1,usual coarse tap drill; not a catalog dimension,S1,2497,approximate,25,16
+WMC4,WMC,4,2,3.3,1,usual coarse tap drill; not a catalog dimension,S1,2497,approximate,6,3
+WMC5,WMC,5,2,4.2,0,usual coarse tap drill; not a catalog dimension,S1,2497,approximate,8,4
+WMC6,WMC,6,2,5,1,usual coarse tap drill; not a catalog dimension,S1,2497,approximate,14,4
+WMC8,WMC,8,2,6.8,1,usual coarse tap drill; not a catalog dimension,S1,2497,approximate,12,5
+WMC10,WMC,10,2,8.5,1,usual coarse tap drill; not a catalog dimension,S1,2497,approximate,13,8
+WMC12,WMC,12,2,10.2,0,usual coarse tap drill; not a catalog dimension,S1,2497,approximate,16,10
+WMC16,WMC,16,2,14,1,usual coarse tap drill; not a catalog dimension,S1,2497,approximate,25,12
+WMC18,WMC,18,2,15.5,1,usual coarse tap drill; not a catalog dimension,S1,2497,approximate,25,15
+WMC20,WMC,20,2,17.5,1,usual coarse tap drill; not a catalog dimension,S1,2497,approximate,25,16

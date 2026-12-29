@@ -1,0 +1,90 @@
+# Where every number of this generator comes from. S1 is printed page = PDF page - 4.
+[meta]
+clean_room = "Public HIWIN catalog only; no CAD, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "2741777802b68b1f572a614fbf2a2abe1a57ef7ed1a0eccef99d8af9d8247099"
+catalogue = "HIWIN \"Ballscrews Technical Information\", form S99TE22-2009"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Ballscrew-Catalog-1.pdf"
+pages = "p.88-97 (miniature FSI, one page per model), p.39 (nomenclature); printed page numbers, PDF page = printed + 4. The PDF is encrypted without a password for reading"
+
+[[dimension]]
+id = 1
+item = "Shaft diameter, lead and circuits"
+value = ""
+source = ["S1"]
+source_text = "printed drawing and table"
+page = "p.88-97, drawing title and Ballscrew Data"
+status = "published"
+note = "data/sizes.csv. One page per model."
+
+[[dimension]]
+id = 2
+item = "Left end: journal, fine thread M6x0.75 to M12x1, bearing seat, collar with its chamfer and two flats, neck"
+value = ""
+source = ["S1"]
+source_text = "printed drawing"
+page = "p.88-97, side view and section Q-Q"
+status = "published"
+note = "data/screw.csv, left_d to neck_l. The thread length is printed from the step. The flats are printed back from the right face of the collar. neck_l is printed in parentheses. collar_cr is worked out: C is 45 degrees; 14-4T3 prints 0.5 along the axis at 30 degrees to it."
+
+[[dimension]]
+id = 3
+item = "Right end: shoulder chamfer, journal and ring groove; on 6-1.0T3 no journal but a center hole M2.5x0.45, 5 deep"
+value = ""
+source = ["S1"]
+source_text = "printed drawing"
+page = "p.88-97, side view"
+status = "published"
+note = "data/screw.csv, right_c to end_depth. The length of the groove, 6.8, 7.9 or 9.15, runs from the shoulder to its far wall and holds its width. p.92-95 print no chamfer at the shoulder."
+
+[[dimension]]
+id = 4
+item = "Nut: barrel, flange with two flats, bolt holes and their circle"
+value = ""
+source = ["S1"]
+source_text = "printed drawing"
+page = "p.88-97, side view and D-D view"
+status = "published"
+note = "data/nut.csv. The flange is on the side of the collar."
+
+[[dimension]]
+id = 5
+item = "Bolt holes 30 degrees from the vertical axis"
+value = ""
+source = ["S1"]
+source_text = "printed drawing"
+page = "p.88, D-D view, the same on every page"
+status = "published"
+note = "data/rules.csv"
+
+[[dimension]]
+id = 6
+item = "Stroke, L1, L2 and L3 of every code"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "p.88-97, code table"
+status = "published"
+note = "data/offers.csv. L2 is L1 plus the length in parentheses; L3 is L2 plus both ends. Accuracy 0.008, grade C3, on every page."
+
+[[dimension]]
+id = 7
+item = "Bore of the tapped center hole"
+value = ""
+source = ["S1"]
+source_text = "derived from the printed thread"
+page = "p.88"
+status = "derived"
+note = "data/threads.csv, column drill: 2.5 - 0.45. Not a printed dimension."
+
+[[dimension]]
+id = 8
+item = "Ordering code; note letters and optional functions"
+value = ""
+source = ["S1"]
+source_text = "printed figure"
+page = "p.39 HIWIN Ballscrew Nomenclature"
+status = "published"
+note = "data/marks.csv"

@@ -1,0 +1,11 @@
+[[part]]
+codes = '\w+-.*'
+data = 'profiles.csv'
+find = '{row}'
+printed = 'published_mass'
+unit = 'kg/m'
+record = 'cross-section area vs drawing'
+area = true
+material = 'aluminum alloy'
+limit = 5
+why = "100100: the declared conflict in conflicts.csv. HFSP5: the row carries the printed mass of the plain HFS5 profile, and the HFSP5 section is 6 to 7 % lighter."

@@ -1,0 +1,16 @@
+HFPAL-3-49-50	A is outside the printed range 50 to 1800 mm
+HFPAL-3-1801-50	A is outside the printed range 50 to 1800 mm
+HFPAL-3-1800-49	B is outside the printed range 50 to 900 mm
+HFPAL-3-1800-901	B is outside the printed range 50 to 900 mm
+HFPAL-9.9-600-400	T is not offered for HFPAL; printed T values: 3
+HFPAL-3-0600-400	A and B must be whole millimeters without leading zeros; use HFPAL-3-600-400
+HFPAL-3-600.5-400	A and B must be whole millimeters without leading zeros; use HFPAL-3-600-400
+HFPAL-3-SIZE-400	A and B must be whole millimeters without leading zeros; use HFPAL-3-600-400
+HFPAL-3-600-SIZE	A and B must be whole millimeters without leading zeros; use HFPAL-3-600-400
+HFPAL-SIZE-600-400	T is not offered for HFPAL; printed T values: 3
+HFPAL-3-600-400-CN10	Only the unmachined standard rectangle is modeled; use HFPAL-3-600-400
+HFPAL4H-3-600-400	Only the unmachined standard rectangle is modeled; use HFPAL-3-600-400
+HFPAPA-3-600-400	HFPAPA is not modeled: the catalog does not specify the perforation origin at the cut edges; use an unperforated HFPAL standard rectangle
+HFPAPB-3-600-400	HFPAPB is not modeled: the catalog does not specify the perforation origin at the cut edges; use an unperforated HFPAL standard rectangle
+HFPAL-3-50-51	The catalog requires A >= B; exchange A and B
+HFPAL3-600-400	Only the unmachined standard rectangle is modeled; use HFPAL-3-600-400

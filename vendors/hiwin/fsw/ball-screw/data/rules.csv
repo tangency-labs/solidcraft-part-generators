@@ -1,0 +1,6 @@
+key,value,meaning,source,page,status
+holes,6,bolt holes in the flange,S1,58,labelled
+hole_first,30,degrees from the oil hole to the first bolt hole,S1,58,labelled
+hole_step,60,degrees from one bolt hole to the next,S1,58,labelled
+barrel_high,-0.1,upper limit of the nut diameter behind the fit length,S1,58,labelled
+barrel_low,-0.3,lower limit of the nut diameter behind the fit length,S1,58,labelled

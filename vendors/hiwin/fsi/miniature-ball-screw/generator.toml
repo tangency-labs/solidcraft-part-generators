@@ -1,0 +1,44 @@
+id = "hiwin.fsi.miniature-ball-screw"
+name = "HIWIN FSI miniature ground ball screws, complete with both machined ends"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.57.0"
+preview_code = "R8-2T3-FSI-80-138-0.008"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Miniature ball screw", "FSI miniature ball screw", "FSI"]
+keywords = ["ball screw", "miniature ball screw", "ground ball screw", "finished ball screw", "ball nut", "machined ends", "linear motion"]
+vendor   = "HIWIN"
+
+[[declares.matches]]
+id         = "miniature"
+generator  = "fsi-miniature-ball-screw"
+pattern    = '^(?P<start>1?R)(?P<model>6-1\.0T3|8-1\.0T3|8-1\.5T3|8-2T3|10-2T3|10-2\.5T3|12-2T3|12-2\.5T3|14-2T3|14-4T3)-FSI-(?P<tail>[0-9]+-[0-9]+-0\.008)$'
+flags      = "i"
+confidence = "exact"
+params     = { start = "{start}", model = "{model}", tail = "{tail}" }
+examples          = ["R8-2T3-FSI-110-168-0.008", "R6-1.0T3-FSI-65-105-0.008"]
+negative_examples = ["R8-2T3-FSI", "R8-2T3-FSI-110-168-0.018", "R8-2.5T3-FSI-110-168-0.008"]
+
+[inputs]
+start = { choices = ["R", "1R"] }
+model = { choices = ["6-1.0T3", "8-1.0T3", "8-1.5T3", "8-2T3", "10-2T3", "10-2.5T3", "12-2T3", "12-2.5T3", "14-2T3", "14-4T3"] }
+
+[guarantee]
+not_guaranteed = [
+  "The ball thread is a plain cylinder at the printed shaft diameter (appearance, approximate). Ball groove, balls, ball return and wipers are left out, and so is the incomplete thread beside the neck.",
+  "The bore of the nut is not printed and is drawn at the shaft diameter (appearance, approximate). Screw and nut touch there and do not overlap.",
+  "The nut stands in the middle of the ball thread: a chosen place, not a catalog dimension.",
+  "Chamfers with a printed size are drawn. The other edges of the screw and all edges of the nut have chamfers without a size on the page; they are left sharp.",
+  "Corner radii are printed as R0.4 at the thread step and R0.2 or less at the collar and the right shoulder; these corners are drawn sharp.",
+  "The neck behind the flange and the recesses for the wipers are drawn without a size and are left out.",
+  "Every size is nominal; the printed limits of journals, seats, flats, grooves and threads are not modeled.",
+  "6-1.0T3: the tapped center hole is as deep as its printed thread, 5 mm; the drill point beyond it has no size. Its bore is the thread less its printed pitch. L1 cannot be seen on this model, because the shaft has the same diameter before the ball thread.",
+  "14-2T3: the page prints stroke 250 beside L1 335 mm, where the other rows of the table step by 50 mm; the stroke is stated on the part and used for nothing.",
+  "Only the printed pairs of lengths and accuracy 0.008 are made. The nut alone, the miniature FSB and FSW screws (p.98-103), options and note letters of p.39 are not made. Load ratings, preload, drag torque and accuracy are never checked."
+]

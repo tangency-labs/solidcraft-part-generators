@@ -1,0 +1,53 @@
+[[part]]
+codes = 'HHSOY(?P<no>\d.*)'
+data = 'offset.csv'
+find = '{no}'
+printed = 'mass'
+unit = 'g'
+material = 'austenitic stainless steel'
+why = "Simplification: one body in one material; size 75 is 12 % heavy, the others agree."
+
+[[part]]
+codes = 'HHPSSD(?P<no>\d.*)'
+data = 'stepped.csv'
+find = '{no}'
+printed = 'mass'
+unit = 'g'
+material = 'austenitic stainless steel'
+why = "Printed weight differs, dimensions checked: the leaves and the pin follow the printed letters (p.3260) and come out 14 to 17 % heavy. The printed mass is close to that of the hinge without its pin (within 4 %); the page does not say that this is the reason."
+
+[[part]]
+codes = 'HHSD(?P<no>\d.*)'
+data = 'double.csv'
+find = '{no}'
+printed = 'mass'
+unit = 'g'
+material = 'austenitic stainless steel'
+why = "Printed weight differs, dimensions checked: every dimension matches the page (p.3260), and the hinge comes out 31 to 40 % heavy. The printed mass is closer to that of the hinge without its pin, which is still 12 to 19 % heavier; the page does not say that this is the reason."
+
+[[part]]
+codes = 'HHSP(?P<no>\d.*)'
+data = 'spring.csv'
+find = '{no}'
+printed = 'mass'
+unit = 'g'
+material = 'austenitic stainless steel'
+why = "HHSP20: a wrong printed value, 11.5 g is impossible for a 20 x 14 x 0.5 hinge; 1.15 g would fit better. HHSP38 and HHSP51: the spring is not drawn."
+
+[[part]]
+codes = 'HHPT(?P<no>\d.*)'
+data = 'torque.csv'
+find = '{no}'
+printed = 'mass'
+unit = 'g'
+material = 'austenitic stainless steel'
+why = "Material and rounding: leaves and pin are one appearance body computed in one material."
+
+[[part]]
+codes = 'HHPTFB?(?P<no>\d.*)'
+data = 'adjustable.csv'
+find = '{no}'
+printed = 'mass'
+unit = 'g'
+material = 'aluminum alloy'
+why = "Material and hollow: the aluminum housing is drawn solid around its plastic bushing and pin."

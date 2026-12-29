@@ -112,6 +112,12 @@ class Ronus(Shared, unittest.TestCase):
             m['threads'].pop()
         self.assertIn('threads', self.failed(code, one_gone))
 
+    def test_a_thread_that_stops_short_of_a_wall_fails(self):
+        """The set screw holes run through the wall of the core. The length is not printed: right, the row is a GAP and never a PASS."""
+        names = [f'thread at x = {x} through the wall of the core, {side}' for x in (5, 95) for side in ('+Z, up', '-Y, toward the viewer')]
+        self.assert_reach('ROENUS50-15-80-T5', names)
+        self.assertIs(self.results('ROENUS50-15-80-T5')['set screw hole at x = 5, B/2 from its end, +Z, up'], True)     # B/2 is printed
+
     def test_one_end_is_not_both_ends(self):
         """The holes and the bare end are at x = 0; the part turned end for end, or with two bare ends, fails."""
         code = 'ROEKUS50-15-80-T5'

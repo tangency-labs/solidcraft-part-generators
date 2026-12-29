@@ -1,0 +1,32 @@
+== PISK20-10-200-MC
+PASS      one closed body                                                           spec         1  got          1           [S1 2019 US p.2497]
+PASS      from X                                                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.2497]
+PASS      to X                                                                      spec       200  got   200.0000  +-0.005  [S1 2019 US p.2497]
+PASS      from Y                                                                    spec    -9.925  got    -9.9250  +-0.005  [S1 2019 US p.2497]
+PASS      to Y                                                                      spec     9.925  got     9.9250  +-0.005  [S1 2019 US p.2497]
+PASS      from Z                                                                    spec    -9.925  got    -9.9250  +-0.005  [S1 2019 US p.2497]
+PASS      to Z                                                                      spec     9.925  got     9.9250  +-0.005  [S1 2019 US p.2497]
+PASS      circular edges of the outline                                             spec         2  got          2           [S1 2019 US p.2497]
+PASS      left end, outside: x                                                      spec         0  got     0.0000  +-0.005  [S1 2019 US p.2497]
+PASS      left end, outside: radius                                                 spec     9.925  got     9.9250  +-0.005  [S1 2019 US p.2497]
+PASS      right end, outside: x                                                     spec       200  got   200.0000  +-0.005  [S1 2019 US p.2497]
+PASS      right end, outside: radius                                                spec     9.925  got     9.9250  +-0.005  [S1 2019 US p.2497]
+GAP       left thread: bore mouth and shoulder                                      spec not checked  got          -           [S1 2019 US p.2497] count and shape are not printed
+GAP       bore outline edge count and positions                                     spec not checked  got          -           [S1 2019 US p.2497] bore-end shape is not printed
+PASS      L end face to end face                                                    spec       200  got   200.0000  +-0.005  [S1 2019 US p.2497]
+PASS      D outside, middle of the printed limits -0.1/-0.2                         spec     19.85  got    19.8500  +-0.005  [S1 2019 US p.2497]
+PASS      V bore, middle of the printed limits +0.1/+0.3                            spec      10.2  got    10.2000  +-0.005  [S1 2019 US p.2497]
+GAP       edges, C0.5 or less                                                       spec not checked  got          -           [S1 2019 US p.2497] no size printed, only a limit; drawn sharp
+PASS      threads                                                                   spec         1  got          1           [S1 2019 US p.2497]
+PASS      left thread: size                                                         spec       M12  got        M12           [S1 2019 US p.2497]
+PASS      left thread: from x                                                       spec         0  got     0.0000  +-0.01   [S1 2019 US p.2497]
+PASS      left thread: to x                                                         spec        24  got    24.0000  +-0.01   [S1 2019 US p.2497]
+GAP       end faces and annular bore shoulders                                      spec not checked  got          -           [S1 2019 US p.2497] bore-end shape and flat annular shoulders are not printed
+GAP       flats normal to the pipe axis                                             spec not checked  got          -           [S1 2019 US p.2497] bore-end shape and flat annular shoulders are not printed
+GAP       axial flat positions                                                      spec not checked  got          -           [S1 2019 US p.2497] bore-end shape and flat annular shoulders are not printed
+GAP       tap drill diameter and pilot end shape                                    spec not checked  got          -           [S1 2019 US p.2497] usual coarse drill, not printed
+GAP       volume from the printed letters                                           spec not checked  got          -           [S1 2019 US p.2497] depends on the unprinted tap drill and bore-end shape
+PASS      volume, no more than the untapped pipe and no less than with M bored out  spec 4.517e+04  got 45550.3446  +-377.525 [S1 2019 US p.2497] mm3; limits from the printed D, V, L, M and 2M
+GAP       material, surface treatment and roughness                                 spec not checked  got          -           [S1 2019 US p.2497] stated on the page, not geometry
+PASS      number of holes, counted on the page                                      spec         1  got          1           [S1 p.2497] One continuous through bore with one tapped end at the left face, depth 2M. The tapped enlargement belongs to the same axis and wall and is not another hole.
+21/21 passed, 9 declared gaps (GAP rows: shown, not counted)

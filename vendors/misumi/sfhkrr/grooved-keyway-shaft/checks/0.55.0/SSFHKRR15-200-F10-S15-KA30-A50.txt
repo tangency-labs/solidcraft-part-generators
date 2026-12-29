@@ -1,0 +1,29 @@
+== SSFHKRR15-200-F10-S15-KA30-A50
+PASS      one closed shaft                       spec         1  got          1           [S1 2019 US p.860]
+PASS      left end X                             spec         0  got    -0.0000  +-1e-05  [S1 2019 US p.860]
+PASS      L end to end                           spec       200  got   200.0000  +-0.5    [S2 2019 US p.853]
+PASS      D shaft cylinder                       spec     14.99  got    14.9910  +-0.009  [S1 2019 US p.860]
+PASS      D envelope Y                           spec     14.99  got    14.9910  +-0.009  [S1 2019 US p.860]
+PASS      D envelope Z                           spec     14.99  got    14.9910  +-0.009  [S1 2019 US p.860]
+PASS      t +Z crest to keyway floor             spec      3.05  got     3.0000  +-0.05   [S1 2019 US p.860]
+PASS      b -1Y keyway wall from center          spec     2.493  got     2.4925  +-0.0075 [S1 2019 US p.860]
+PASS      b +1Y keyway wall from center          spec     2.493  got     2.4925  +-0.0075 [S1 2019 US p.860]
+PASS      closed keyway end cylinders            spec         2  got          2           [S1 2019 US p.860]
+PASS      KA left end to keyway start            spec        30  got    30.0000  +-0.2    [S2 2019 US p.853]
+PASS      A complete keyway length               spec        50  got    50.0000  +-0.3    [S2 2019 US p.853]
+PASS      keyway root round walls                spec         2  got          2           [S1 2019 US p.860]
+PASS      r root rounds inside printed interval  spec       yes  got        yes           [S1 2019 US p.860]
+GAP       r chosen keyway root radius            spec     0.205  got     0.2050           [S1 2019 US p.860] DECLARED GAP: chosen midpoint; never checked as an exact dimension
+PASS      C0.5 left radial leg                   spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.860]
+PASS      C0.5 left axial leg                    spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.860]
+PASS      C0.5 right radial leg                  spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.860]
+PASS      C0.5 right axial leg                   spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.860]
+PASS      F left groove inner wall               spec        10  got    10.0000  +-0.2    [S2 2019 US p.853]
+PASS      m left groove width                    spec      1.22  got     1.1500  +-0.07   [S2 2019 US p.853]
+PASS      d left groove root                     spec     14.25  got    14.3000  +-0.055  [S2 2019 US p.853]
+PASS      S right groove inner wall              spec        15  got    15.0000  +-0.2    [S2 2019 US p.853]
+PASS      m right groove width                   spec      1.22  got     1.1500  +-0.07   [S2 2019 US p.853]
+PASS      d right groove root                    spec     14.25  got    14.3000  +-0.055  [S2 2019 US p.853]
+GAP       material, finish and roughness         spec    stated  got          -           [S1 2019 US p.860] not geometry; never checked
+GAP       number of holes, counted on the page   spec         0  got          -           [S1 p.860] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+24/24 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,37 @@
+[[part]]
+codes = 'HFGSS-(?P<tip>[ABC])-(?P<stroke>\d+)-N\d+'
+data = 'hfgss.csv'
+find = '{stroke}'
+printed = 'mass_g'
+unit = 'g'
+material = 'carbon steel'
+why = "Hollow: the gas-filled tube is drawn as a solid cylinder. Its wall is not printed."
+
+[[part]]
+codes = 'FRGSS-(?P<tip>[AB])-(?P<stroke>\d+)-\d+'
+data = 'frgss.csv'
+find = '{stroke}'
+printed = 'mass_g'
+unit = 'g'
+material = 'austenitic stainless steel'
+why = "Hollow: the gas-filled tube is drawn as a solid cylinder. Its wall is not printed."
+
+[[part]]
+codes = 'HFBRA'
+data = 'hfbra.csv'
+find = 'HFBRA'
+printed = 'mass_g'
+unit = 'g'
+material = 'carbon steel'
+limit = 5
+why = "Rounding and simplification: printed to 1 g, and the bend, collar and pin are simplified."
+
+[[part]]
+codes = 'HFBRB'
+data = 'hfbrb.csv'
+find = 'HFBRB'
+printed = 'mass_g'
+unit = 'g'
+material = 'carbon steel'
+limit = 5
+why = "Rounding and simplification: printed to 1 g, and the bend, collar and pin are simplified."

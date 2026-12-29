@@ -1,0 +1,6 @@
+THUS1	THUS1: did you mean THUS1.0?
+THUS2	THUS2: did you mean THUS2.0?
+THUS3.0	THUS3.0: nominal No. is not listed on 2019 US p.1980; listed: 0.8, 1.0, 1.5, 2.0
+THUS1.2	THUS1.2: nominal No. is not listed on 2019 US p.1980; listed: 0.8, 1.0, 1.5, 2.0
+THUSA	THUSA: nominal No. is not listed on 2019 US p.1980; listed: 0.8, 1.0, 1.5, 2.0
+THUS1.0-20	`THUS1.0-20` is not a MISUMI THUS unshrunk heat-shrink tubes ordering code

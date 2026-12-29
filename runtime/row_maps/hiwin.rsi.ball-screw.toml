@@ -1,0 +1,14 @@
+# One row per printed size of the nut table. Lengths and the nut's place come from the code and are in no row.
+[[rows]]
+designs = ["rsi-ball-screw"]
+data = "sizes.csv"
+key = "{key}"
+codes = ["R{key}-RSI"]
+[rows.values]
+d = 'd'
+nut_l = 'nut_l'
+nut_d = 'nut_d'
+key_l = 'key_l'
+key_w = 'key_w'
+key_h = 'key_h'
+key_x = 'key_x'

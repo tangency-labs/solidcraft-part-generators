@@ -1,0 +1,14 @@
+PASUS-49-50-0.8	A is outside the printed range 50 to 1200 mm
+PASUS-1201-50-0.8	A is outside the printed range 50 to 1200 mm
+PASUS-1200-49-0.8	B is outside the printed range 50 to 1000 mm
+PASUS-1200-1001-0.8	B is outside the printed range 50 to 1000 mm
+PASUS-600-400-9.9	T is not offered for PASUS; printed T values: 0.8|1|1.2|1.5|2|2.5|3
+PASUS-0600-400-0.8	A and B must be whole millimeters without leading zeros; use PASUS-600-400-0.8
+PASUS-600.5-400-0.8	A and B must be whole millimeters without leading zeros; use PASUS-600-400-0.8
+PASUS-SIZE-400-0.8	A and B must be whole millimeters without leading zeros; use PASUS-600-400-0.8
+PASUS-600-SIZE-0.8	A and B must be whole millimeters without leading zeros; use PASUS-600-400-0.8
+PASUS-600-400-SIZE	T is not offered for PASUS; printed T values: 0.8|1|1.2|1.5|2|2.5|3
+PASUS-600-400-0.8-CN10	Only the unmachined standard rectangle is modeled; use PASUS-600-400-0.8
+PASUS4H-600-400-0.8	Only the unmachined standard rectangle is modeled; use PASUS-600-400-0.8
+PASUS-50-51-0.8	The catalog requires A >= B; exchange A and B
+PASUS600-400-0.8	Only the unmachined standard rectangle is modeled; use PASUS-600-400-0.8

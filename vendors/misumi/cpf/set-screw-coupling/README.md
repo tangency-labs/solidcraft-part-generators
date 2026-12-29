@@ -1,6 +1,6 @@
 # MISUMI sleeved set screw couplings
 
-`misumi.cpf.set-screw-coupling` 0.1.0: two set screw casings with a serrated polyurethane sleeve between them (CPF, D 16, 20, 25 and 32).
+`misumi.cpf.set-screw-coupling` 0.1.1: two set screw casings with a serrated polyurethane sleeve between them (CPF, D 16, 20, 25 and 32).
 Source: MISUMI FA catalog 2019 US, p.1120. Every data row in `data/` cites it. Not made, endorsed or checked by MISUMI.
 
 ## Codes

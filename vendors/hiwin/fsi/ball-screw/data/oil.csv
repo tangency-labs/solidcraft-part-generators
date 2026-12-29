@@ -1,0 +1,6 @@
+key,designation,drill,meaning,source,page,status
+M3x0.5,M3,2.5,"tapped, the bore is the thread less its printed pitch",S1,67,derived
+M4x0.7,M4,3.3,"tapped, the bore is the thread less its printed pitch",S1,67,derived
+M6x1,M6,5,"tapped, the bore is the thread less its printed pitch",S1,67,derived
+1/8PT,,8.566,taper pipe thread drawn as a plain bore of its usual minor diameter; not from the page,S1,67,approximate
+none,,5,no oil hole thread is printed for this flange thickness: no hole is drawn and the bore value is not used,S1,67,approximate

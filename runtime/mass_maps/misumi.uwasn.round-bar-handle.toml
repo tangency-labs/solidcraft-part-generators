@@ -1,0 +1,16 @@
+[[part]]
+codes = '(?P<key>UGFN\d+)'
+data = 'masses.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = 'EPDM rubber'
+why = "Material: the threaded brass inserts are not a body of their own; the whole grip is computed as rubber."
+
+[[part]]
+codes = 'USAST(?P<S>S?)(?P<L>\d+)'
+data = 'masses.csv'
+find = 'USAST{L}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if S == 'S' else 'carbon steel'}"

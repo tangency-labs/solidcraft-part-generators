@@ -1,0 +1,28 @@
+[[part]]
+what = 'block'
+codes = '(?P<series>EG[HW])(?P<size>\d+)(?P<load>[SC])[AB](Z.*)?'
+data = 'masses.csv'
+key = '{series}{size}'
+find = '{series}{size}'
+also = ["{series}{size}S{'A' if series == 'EGH' else 'B'}", "{series}{size}C{'A' if series == 'EGH' else 'B'}"]
+printed = "{'long_kg' if load == 'C' else 'short_kg'}"
+unit = 'kg'
+why = "Hollow, declared: the block is drawn without its return ways and ball or roller channels, and the end caps as solid plastic. The kind of plastic is not printed."
+[part.bodies]
+"Block 1" = 'carbon steel'
+"Block 1 End *" = 'end cap plastic'
+[part.skip]
+"*Grease*" = 'grease nipple'
+
+[[part]]
+what = 'rail'
+codes = 'EGR(?P<size>\d+)R(?P<L>[\d.]+)M?'
+data = 'masses.csv'
+key = '{series}{size}'
+find = 'EGH{size}'
+where = "series == 'EGH'"
+printed = 'rail_kg_m'
+unit = 'kg/m'
+length = 'L'
+[part.bodies]
+"Rail" = 'carbon steel'

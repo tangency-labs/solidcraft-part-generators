@@ -1,0 +1,26 @@
+== SGLN-32-3-300
+PASS      one closed body                                                                     spec         1  got          1           [S1 2019 US p.1292]
+PASS      L envelope                                                                          spec       301  got   300.0000  +-1      [S1 2019 US p.1292] printed limits
+PASS      B envelope                                                                          spec        32  got    32.0000  +-0.005  [S1 2019 US p.1292] nominal; no manufacturing tolerance inferred
+PASS      T envelope                                                                          spec         3  got     3.0000  +-0.005  [S1 2019 US p.1292] nominal; no manufacturing tolerance inferred
+PASS      origin X                                                                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.1292] orientation convention
+PASS      origin Y                                                                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.1292] orientation convention
+PASS      origin Z                                                                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.1292] orientation convention
+PASS      start end (-X) planes                                                               spec         1  got          1           [S1 2019 US p.1292]
+PASS      start end (-X) position 1                                                           spec         0  got     0.0000  +-0.005  [S1 2019 US p.1292]
+PASS      far end (+X) planes                                                                 spec         1  got          1           [S1 2019 US p.1292]
+PASS      far end (+X) position 1                                                             spec       300  got   300.0000  +-0.005  [S1 2019 US p.1292]
+PASS      lower width edge (-Y) planes                                                        spec         1  got          1           [S1 2019 US p.1292]
+PASS      lower width edge (-Y) position 1                                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.1292]
+PASS      upper width edge (+Y) planes                                                        spec         1  got          1           [S1 2019 US p.1292]
+PASS      upper width edge (+Y) position 1                                                    spec        32  got    32.0000  +-0.005  [S1 2019 US p.1292]
+PASS      back broad face (-Z) planes                                                         spec         1  got          1           [S1 2019 US p.1292]
+PASS      back broad face (-Z) position 1                                                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.1292]
+PASS      front broad face (+Z) planes                                                        spec         1  got          1           [S1 2019 US p.1292]
+PASS      front broad face (+Z) position 1                                                    spec         3  got     3.0000  +-0.005  [S1 2019 US p.1292]
+PASS      six flat faces                                                                      spec         6  got          6           [S1 2019 US p.1292]
+PASS      volume from printed dimensions                                                      spec  2.88e+04  got 28800.0000  +-0.0288 [S1 2019 US p.1292]
+PASS      no cylindrical holes                                                                spec         0  got          0           [S1 2019 US p.1292]
+GAP       Black finish or electroless nickel plating and surface roughness are not geometry.  spec         -  got          -           [S1 2019 US p.1292] never checked
+PASS      number of holes, counted on the page                                                spec         0  got          0           [S1 p.1292] N explicitly means no holes, also confirmed on p.1205. Printed 2H-5H patterns have 2-5 through holes but are refused as not modeled.
+23/23 passed, 1 declared gap (GAP rows: shown, not counted)
