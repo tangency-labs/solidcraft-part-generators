@@ -81,6 +81,27 @@ class IndexListing(unittest.TestCase):
         self.assertEqual(il.pick_listing_pr(prs, path, pins.get)["number"], 10)
         self.assertIsNone(il.pick_listing_pr(prs[:1], path, pins.get))
 
+    def test_a_pull_request_that_also_changes_the_index_gets_no_version(self):
+        path = il.listing_path(LIB)
+        both = {"number": 5, "headRefName": "tracking", "files": [{"path": path}, {"path": "schema/library.schema.json"}]}
+        only = {"number": 10, "headRefName": "pin", "files": [{"path": path}]}
+        pins = {"tracking": "v0.5.9", "pin": "v0.4.7"}
+        self.assertEqual(il.pick_listing_pr([both, only], path, pins.get)["number"], 10)
+        self.assertIsNone(il.pick_listing_pr([both], path, pins.get))
+
+    def test_keys_the_index_does_not_know_are_left_out(self):
+        rel = {"tag": "v1.0.0", "asset": "a.zip", "sha256": "0", "size": 1, "commit": "0", "artwork": {"asset": "a.png"}}
+        pinned = {"required": ["tag", "asset", "sha256"], "properties": dict.fromkeys(["tag", "asset", "sha256", "size", "commit"], {})}
+        track = {"required": ["track"], "properties": {"track": {}, "artwork": {}}}
+        def schema(*forms):
+            return json.dumps({"properties": {"release": {"oneOf": list(forms)} if len(forms) > 1 else forms[0]}})
+        plain = {k: v for k, v in rel.items() if k != "artwork"}
+        self.assertEqual(il.accepted(rel, schema(pinned)), plain)
+        self.assertEqual(il.accepted(rel, schema(pinned, track)), plain)
+        pinned["properties"]["artwork"] = {}
+        self.assertEqual(il.accepted(rel, schema(pinned)), rel)
+        self.assertEqual(il.accepted(rel, None), rel)
+
     def test_a_new_release_updates_the_open_pull_request_in_place(self):
         import tempfile
         from pathlib import Path

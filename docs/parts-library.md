@@ -41,7 +41,9 @@ tools/release --tag v<version> --notes dist/release-notes.md  # notes only, from
   bracket and a nut, 512x256); rerun it when one of those previews changes. `tools/release` attaches it as
   `part-generators-card-<version>.png` and pins it in the manifest as `release.artwork` (asset, sha256, size, width,
   height). It must be a PNG of at most 256 KiB and 64 to 1024 pixels a side (`runtime/card.py`, the index's limits);
-  `tools/lint` checks it.
+  `tools/lint` checks it. `tools/release --open-index-pr` leaves the picture out of the listing until the index's own schema
+  has that field. It updates only an open pull request that changes nothing but our listing file; a change to the index
+  itself is a pull request of its own.
 
 Layout of the zip:
 
