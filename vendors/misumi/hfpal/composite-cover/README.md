@@ -1,6 +1,6 @@
 # MISUMI standard composite cover panels
 
-Draft generator based only on the public 2019 US catalog, printed p.3036 and its continuation.
+Based only on the public 2019 US catalog, printed p.3036 and its continuation.
 5 sample codes cover every type and thickness row. A and B use the printed whole millimeter ranges in data/types.csv.
 A must be at least B. Only the listed standard rectangular types are offered: HFPAL, HFPALT, HFPSTW, HFPSTB, HFPSLW.
 Ordering form: {type}-{T}-{A}-{B}. Example: `HFPAL-3-600-400`.
