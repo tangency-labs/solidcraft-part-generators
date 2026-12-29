@@ -4,9 +4,6 @@ name = "SKF double direction thrust ball bearings 522 and 523"
 license = "CC0-1.0"
 model = "thrustdd-ball-bearing.sc"
 
-[inputs]
-series = { choices = ["522", "523"] }
-
 [parameters]
 series = { type = "choice", values = ["522", "523"] }
 bore = { type = "text", min = 2, max = 2 }

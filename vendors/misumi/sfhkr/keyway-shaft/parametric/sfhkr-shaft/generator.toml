@@ -9,8 +9,6 @@ part_type = { type = "choice", values = ["SFHKR", "NSFHKR", "PSFHKR", "SSFHKR"] 
 d = { type = "int", min = 1, max = 99 }
 rest = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9.\\-]" }
 
-[inputs]
-
 [[template]]
 pattern = '{part_type}{d}\-{rest}'
 

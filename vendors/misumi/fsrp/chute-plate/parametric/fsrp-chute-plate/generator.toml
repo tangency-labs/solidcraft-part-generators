@@ -11,9 +11,6 @@ tail = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.\\-]" }
 [[template]]
 pattern = '{part_type}{tail}'
 
-[inputs]
-part_type = { choices = ["FSRP"] }
-
 [declares]
 keywords = ["guide", "conveyor"]
 

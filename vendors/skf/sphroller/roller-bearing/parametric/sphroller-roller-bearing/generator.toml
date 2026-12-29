@@ -4,9 +4,6 @@ name = "SKF spherical roller bearings 222 and 223"
 license = "CC0-1.0"
 model = "sphroller-roller-bearing.sc"
 
-[inputs]
-series = { choices = ["222", "223"] }
-
 [parameters]
 reduced = { type = "choice", values = ["20"] }
 series = { type = "choice", values = ["222", "223"] }

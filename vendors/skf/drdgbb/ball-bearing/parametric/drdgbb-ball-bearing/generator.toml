@@ -4,8 +4,6 @@ name = "SKF Double row deep groove ball bearings 42 and 43"
 license = "CC0-1.0"
 model = "drdgbb-ball-bearing.sc"
 
-[inputs]
-
 [parameters]
 series = { type = "choice", values = ["42", "43"] }
 size = { type = "text", min = 1, max = 40 }

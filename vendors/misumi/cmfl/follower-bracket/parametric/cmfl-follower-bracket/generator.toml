@@ -13,8 +13,6 @@ value = { type = "text", min = 1, max = 24, escape = "[A-Za-z0-9.]" }
 [[template]]
 pattern = '{part_type}{size}\-{value}[\-{alt}]'
 
-[inputs]
-
 [rows."5"]
 source = "S1"
 page = "2019 US p.1082"

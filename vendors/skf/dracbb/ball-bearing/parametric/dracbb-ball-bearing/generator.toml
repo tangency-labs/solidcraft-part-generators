@@ -4,9 +4,6 @@ name = "SKF double row angular contact ball bearings 32 and 33"
 license = "CC0-1.0"
 model = "dracbb-ball-bearing.sc"
 
-[inputs]
-series = { choices = ["32", "33"] }
-
 [parameters]
 series = { type = "choice", values = ["32", "33"] }
 bore = { type = "text", min = 2, max = 2 }

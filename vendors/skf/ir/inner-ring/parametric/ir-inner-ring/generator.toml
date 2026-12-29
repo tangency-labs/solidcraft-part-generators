@@ -4,8 +4,6 @@ name = "SKF Needle roller bearing inner rings IR"
 license = "CC0-1.0"
 model = "ir-inner-ring.sc"
 
-[inputs]
-
 [parameters]
 shaft = { type = "text", min = 1, max = 12 }
 race = { type = "text", min = 1, max = 12 }

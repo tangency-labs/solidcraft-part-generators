@@ -4,9 +4,6 @@ name = "SKF self-aligning ball bearings 12, 13, 22 and 23"
 license = "CC0-1.0"
 model = "saball-ball-bearing.sc"
 
-[inputs]
-series = { choices = ["12", "13", "22", "23"] }
-
 [parameters]
 series = { type = "choice", values = ["12", "13", "22", "23"] }
 bore = { type = "text", min = 2, max = 2 }

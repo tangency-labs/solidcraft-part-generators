@@ -4,8 +4,6 @@ name = "SKF Drawn cup needle roller bearings HK"
 license = "CC0-1.0"
 model = "hk-needle-bearing.sc"
 
-[inputs]
-
 [parameters]
 series = { type = "choice", values = ["HK", "BK"] }
 size = { type = "text", min = 1, max = 40 }

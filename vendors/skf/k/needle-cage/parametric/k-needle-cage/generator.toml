@@ -4,8 +4,6 @@ name = "SKF Needle roller and cage assemblies K"
 license = "CC0-1.0"
 model = "k-needle-cage.sc"
 
-[inputs]
-
 [parameters]
 shaft = { type = "text", min = 1, max = 12 }
 race = { type = "text", min = 1, max = 12 }
