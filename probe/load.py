@@ -17,7 +17,7 @@ base.mkdir(parents=True, exist_ok=True)
 for n in (0, 100, 256, 500, len(src)):
     home = base / f"h{n}"
     for i, d in enumerate(src[:n]):
-        to = home / f"solidcraft/parts-libraries/lib{i // 250}/1.0.0/G/Generators" / d.name
+        to = home / f"solidcraft/parts-libraries/lib{i // 250}/1.0.0/G/Generators" / f"{i:03}-{d.name}"
         shutil.copytree(d, to, ignore=shutil.ignore_patterns("*.recipe.json", "*.py"))
         m = tomllib.loads((to / "generator.toml").read_text())
         if not (to / m["model"]).exists(): (to / m["model"]).write_bytes(b"")
@@ -27,5 +27,5 @@ for n in (0, 100, 256, 500, len(src)):
     got = res[0] or {}
     print(f"{n} packages installed: listed {len(got.get('generators', []))}, skipped {len(got.get('skipped', []))}, "
           f"median {sorted(r[0] for r in runs)[2]:.2f} s, peak {max(r[1] for r in runs):.0f} MB", [s[:160] for s in got.get("skipped", [])[:2]], flush=True)
-    code = [run(home, [{"command": "generator.parse", "params": {"code": "HFS5-2020-300"}}]) for _ in range(5)]
+    code = [run(home, [{"command": "generator.insert", "params": {"code": "HFS5-2020-300"}}]) for _ in range(5)]
     print(f"    find a code without naming a generator: median {sorted(r[0] for r in code)[2]:.2f} s, peak {max(r[1] for r in code):.0f} MB", str(code[0][2])[:200], flush=True)
