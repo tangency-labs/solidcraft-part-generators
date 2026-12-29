@@ -110,15 +110,10 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI extra low and ultra low head screws (CBSS, CBSTSR, CBSSE and their types)](vendors/misumi/cbss/low-head-screw/) | misumi.cbss.low-head-screw | 0.1.0 | Reviewed | 71 | CBSS, CBSM, CBSA, CBSR, CBSTS, … |
 | [MISUMI support units, square, standard (C-BSW fixed side, C-BSW-SET both sides, C-BUN support side)](vendors/misumi/cbsw/support-unit/) | misumi.cbsw.support-unit | 0.1.0 | Reviewed | 22 | C-BSW, C-BUN, CBSW, CBUN |
 | [MISUMI precision pivot pins, straight, retaining ring](vendors/misumi/cdg/pivot-pin/) | misumi.cdg.pivot-pin | 0.1.0 | Reviewed | 75 | CDG, CDGH, SCDG, CCG, CCGH, … |
-<<<<<<< HEAD
-| [MISUMI cam followers, standard, d 5 to 10 (CFUR, CFU, CFFR, CFR and stainless and low dust forms)](vendors/misumi/cfu/cam-follower/) | misumi.cfu.cam-follower | 0.1.1 | Reviewed | 18 | CFUR, CFURS, CFURC, CFU, CFUS, … |
+| [MISUMI cam followers, standard, d 5 to 10 (CFUR, CFU, CFFR, CFR and stainless and low dust forms)](vendors/misumi/cfu/cam-follower/) | misumi.cfu.cam-follower | 0.1.2 | Reviewed | 18 | CFUR, CFURS, CFURC, CFU, CFUS, … |
 | [MISUMI CGL conveyor angle guide rails](vendors/misumi/cgl/angle-rail/) | misumi.cgl.angle-rail | 0.1.0 | Reviewed | 9 | CGL |
 | [MISUMI CGR round rod work guides](vendors/misumi/cgr/round-guide/) | misumi.cgr.round-guide | 0.1.0 | Reviewed | 9 | CGR |
-| [MISUMI casters: plate mount (CKZJ, CKZK, CGZJ) and screw-in (CSTUN, CSTUNS)](vendors/misumi/ckz/caster/) | misumi.ckz.caster | 0.1.0 | Reviewed | 47 | CKZJ, CKZK, CGZJ, CSTUN, CSTUNS, … |
-=======
-| [MISUMI cam followers, standard, d 5 to 10 (CFUR, CFU, CFFR, CFR and stainless and low dust forms)](vendors/misumi/cfu/cam-follower/) | misumi.cfu.cam-follower | 0.1.2 | Reviewed | 18 | CFUR, CFURS, CFURC, CFU, CFUS, … |
 | [MISUMI casters: plate mount (CKZJ, CKZK, CGZJ) and screw-in (CSTUN, CSTUNS)](vendors/misumi/ckz/caster/) | misumi.ckz.caster | 0.1.1 | Reviewed | 47 | CKZJ, CKZK, CGZJ, CSTUN, CSTUNS, … |
->>>>>>> origin/printed-masses
 | [MISUMI bearing spacers for the outer ring (CLBS and CLBT, with their B, M and S types)](vendors/misumi/clbs/bearing-spacer/) | misumi.clbs.bearing-spacer | 0.1.0 | Reviewed | 62 | CLBS, CLBSB, CLBSM, CLBSS, CLBT, … |
 | [MISUMI bearing spacers for the inner ring (CLBU and CLBP, with their B, M and S types)](vendors/misumi/clbu/bearing-spacer/) | misumi.clbu.bearing-spacer | 0.1.1 | Reviewed | 76 | CLBU, CLBUB, CLBUM, CLBUS, CLBP, … |
 | [MISUMI side mounting brackets for stand posts: cast (CLTBD, CLPBD), slotted (CLN), compact (CLC), block (CLH)](vendors/misumi/cltbd/stand-bracket/) | misumi.cltbd.stand-bracket | 0.1.0 | Reviewed | 84 | CLHB, CLHNM, CLHBM, CLHAM, CLHS, … |
