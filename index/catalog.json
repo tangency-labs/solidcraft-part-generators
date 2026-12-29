@@ -17850,7 +17850,7 @@
   {
    "id": "misumi.piss.pipe",
    "name": "MISUMI pipes (PISS, PISK, PISN, PIPS)",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -17873,12 +17873,12 @@
     "PISN",
     "PIPS"
    ],
-   "valid_codes": 103,
+   "valid_codes": 146,
    "matches": [
     {
      "id": "pipe",
      "generator": "piss-pipe",
-     "pattern": "^(?P<type>PIS[SKN]|PIPS)(?P<rest>[1-9]\\d?-\\d{1,2}(?:\\.5)?-[1-9]\\d{1,3}(?:-LKC)?)$",
+     "pattern": "^(?P<type>PIS[SKN]|PIPS)(?P<rest>[1-9]\\d?-\\d{1,2}(?:\\.5)?-[1-9]\\d{0,3}(?:-(?:LKC|W?MC))?)$",
      "flags": "i",
      "confidence": "exact",
      "params": {
@@ -17887,7 +17887,9 @@
      },
      "examples": [
       "PISS20-10-400",
-      "PIPS4-1-125"
+      "PIPS4-1-125",
+      "PISS20-8-400-MC",
+      "PISK25-16-200-WMC"
      ],
      "negative_examples": [
       "PISS20-400",
@@ -17897,7 +17899,7 @@
    ],
    "path": "vendors/misumi/piss/pipe",
    "level": "Reviewed",
-   "sources_hash": "sha256:7b2434422ccf3fd6ca5285f3c815de2fa5a09e3a6b5959909055b3925acefdc7"
+   "sources_hash": "sha256:d6f6287e153bba0cfc3c7d87ac7681b38dea4ba34e46322ac8d6067dd80dce3e"
   },
   {
    "id": "misumi.pjl.spring-plunger",
