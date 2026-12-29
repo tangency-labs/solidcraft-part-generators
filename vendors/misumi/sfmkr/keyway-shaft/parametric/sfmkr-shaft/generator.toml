@@ -7,7 +7,7 @@ model = "sfmkr-shaft.sc"
 [parameters]
 part_type = { type = "choice", values = ["SFMKR", "NSFMKR", "PSFMKR", "SSFMKR"] }
 d = { type = "int", min = 1, max = 99 }
-rest = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9.\\-]" }
+rest = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.\\-]" }
 
 [[template]]
 pattern = '{part_type}{d}\-{rest}'
