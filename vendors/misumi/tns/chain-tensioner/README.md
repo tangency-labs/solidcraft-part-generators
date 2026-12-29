@@ -1,6 +1,6 @@
 # MISUMI chain tensioner link bars and slide plates for tension
 
-`misumi.tns.chain-tensioner` 0.1.0: the link bar tensioners TNSRL and TNSNL (a clamp bar with its tension pin) and the slide plates SDPT.
+`misumi.tns.chain-tensioner` 0.1.1: the link bar tensioners TNSRL and TNSNL (a clamp bar with its tension pin) and the slide plates SDPT.
 Source: MISUMI FA catalog 2019 US, p.1530. Every data row in `data/` cites it. Not made, endorsed or checked by MISUMI.
 
 ## Codes

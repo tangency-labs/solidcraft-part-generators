@@ -3253,7 +3253,7 @@
   {
    "id": "misumi.bch.ball-roller",
    "name": "MISUMI ball rollers and ball roller units (BCHG to BCHH, BUHL, BUHA)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -8924,7 +8924,7 @@
   {
    "id": "misumi.gmsb.shoulder-screw",
    "name": "MISUMI shoulder bolts and low head shoulder screws (GMSB, GDMSB, LMSB, FMSB, MSBY and their types)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -19202,7 +19202,7 @@
   {
    "id": "misumi.pjl.spring-plunger",
    "name": "MISUMI micro spring pins and spring plungers, JJPPN and PJ types",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -20496,7 +20496,7 @@
   {
    "id": "misumi.rolsn.tapped-roller",
    "name": "MISUMI tapped rollers, straight and crowned (ROLSN, ROUSN, ROCSN and 9 other types)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -20668,7 +20668,7 @@
   {
    "id": "misumi.ronus.set-screw-roller",
    "name": "MISUMI straight rollers with set screw holes (RONUS, ROEKUS, ROENUS and 14 other types)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -21546,7 +21546,7 @@
   {
    "id": "misumi.rousp.press-fit-roller",
    "name": "MISUMI press-fit straight rollers (ROUSP, ROUAP, ROMAP, ROSAP)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -27168,7 +27168,7 @@
   {
    "id": "misumi.tns.chain-tensioner",
    "name": "MISUMI chain tensioner link bars (TNSRL, TNSNL) and slide plates for tension (SDPT)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",

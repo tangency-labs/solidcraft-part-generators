@@ -139,7 +139,12 @@ def built(code):
             grow(body, (behind, -radius, -radius), (0, radius, radius))
             circle(body, 0, 0.0, (0, 0), radius)
         if kind == 'solid.thread':
-            threads.append({'designation': p['designation']})
+            _, axis, centre, _, start, end, _ = next(s for s in solids if s[6] == name.replace('Tap', 'Stud'))       # extent full: the whole stud
+            along, line = [0.0] * 3, [0.0] * 3
+            along[axis] = 1.0
+            for i, c in zip([i for i in range(3) if i != axis], centre):
+                line[i] = c
+            threads.append({'designation': p['designation'], 'axis': along, 'axis_point': line, 'start': start, 'end': end})
     for body, axis, centre, radius, start, end, _ in solids:
         if radius is None:
             continue
@@ -156,8 +161,8 @@ def built(code):
         for where, step in ((start, -1), (end, 1)):
             probe = where + step * 1e-4
             inner = where - step * 1e-4
-            covered = any(o[0] == body and o[1] == axis and o[4] <= probe <= o[5] and (o[3] is None or o[3] == radius
-                          or o[3] > radius and o[4] <= inner <= o[5]) and (o[2] is None or o[2] == centre) for o in solids)
+            covered = any(o[0] == body and o[1] == axis and o[4] <= probe <= o[5] and (o[3] == radius
+                          or (o[3] is None or o[3] > radius) and o[4] <= inner <= o[5]) and (o[2] is None or o[2] == centre) for o in solids)
             flush = step == -1 and any(o[0] == body and o[3] is None and o[4] == where for o in solids)    # one face with the flange
             if not covered and not flush:
                 circle(body, axis, where, centre, radius)
@@ -216,6 +221,9 @@ def mirrored(shape):
         for edge in group:
             for point in edge.values():
                 point[0] *= -1
+    for thread in threads:
+        for key in ('axis', 'axis_point'):
+            thread[key][0] *= -1
     return measurement, faces, edges, threads
 
 
@@ -284,6 +292,40 @@ class Shape(unittest.TestCase):
             for a, b in pairs:
                 wrong = changed(changed(part, a, part.values[b]), b, part.values[a])
                 self.assertNotEqual(failures(wrong, shape), [], (code, a, b))
+
+    def test_a_stud_thread_that_stops_short_fails(self):
+        """The reach of the thread and M at the root are our drawing (the relief is left out): right, GAP rows and never a PASS."""
+        for code, name in (('BCHG24', 'stud'), ('BCHO32', 'stud'), ('BCHT42', 'stud'), ('BCHH50', 'stud'), ('BUHL200', 'roller 3, stud')):
+            part, (measurement, faces, edges, threads) = GEN.parse(code), built(code)
+            reach, root = f'{name}: thread from the free end to the root', f'{name}: M diameter at the root'
+            verdict = {r[1]: label(r[0]) for r in checker.evaluate(part, measurement, faces, edges, threads).rows}
+            self.assertEqual((verdict[reach], verdict[root], verdict[f'{name}: M diameter at the free end']), ('GAP', 'GAP', 'PASS'), code)
+            at = 2 if code == 'BUHL200' else 0
+            low, high = threads[at]['start'], threads[at]['end']
+            for start, end in ((low, low + .1), (high - .1, high), (low, high - 1), (low + 1, high), (low, high + 1)):
+                cut = copy.deepcopy(threads)
+                cut[at].update(start=start, end=end)
+                self.assertEqual(failures(part, (measurement, faces, edges, cut)), [reach], (code, start, end))
+            beside = copy.deepcopy(threads)
+            beside[at]['axis_point'][1] += 1
+            self.assertEqual(failures(part, (measurement, faces, edges, beside)), [reach], code)
+
+    def test_the_wrong_shank_fails(self):
+        """A shank thinner at one end only, under a thread of the right name."""
+        for code, name, axis in (('BCHG24', 'stud', 0), ('BUHL200', 'roller 1, stud', 2)):
+            part, shape = GEN.parse(code), built(code)
+            size, where = (6, (-12, 0)) if axis == 0 else (16, (part.height - part.stud_len, part.height))
+            centre = (0, 0) if axis == 0 else (part.end, 0)
+            for place, end in zip(where, ('free end', 'root')):
+                measurement, faces, edges, threads = copy.deepcopy(shape)
+                body = 'Roller' if axis == 0 else 'Roller1'
+                others = [i for i in range(3) if i != axis]
+                for edge in edges[body]:
+                    if all(abs(p[axis] - place) < 1e-6 and abs(math.dist([p[i] for i in others], centre) - size / 2) < 1e-6 for p in edge.values()):
+                        for p in edge.values():
+                            for i, c in zip(others, centre):
+                                p[i] = c + (p[i] - c) * .9
+                self.assertEqual(failures(part, (measurement, faces, edges, threads)), [f'{name}: M diameter at the {end}'], (code, end))
 
     def test_the_lip_reading(self):
         """The other reading of h1 (a lip h1 high) is not what is drawn."""

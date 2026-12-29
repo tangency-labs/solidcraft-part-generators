@@ -1,6 +1,6 @@
 id = "misumi.rolsn.tapped-roller"
 name = "MISUMI tapped rollers, straight and crowned (ROLSN, ROUSN, ROCSN and 9 other types)"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "ROUSN50-12-50"
