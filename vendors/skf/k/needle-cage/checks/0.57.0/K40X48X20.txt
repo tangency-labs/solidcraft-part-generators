@@ -1,0 +1,19 @@
+== K40X48X20
+PASS      closed bodies                              spec      Main  got       Main           [S1 SKF catalog pp.616, 616]
+PASS      Assembly first face x=0                    spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.616, 616]
+PASS      Assembly U overall width                   spec        20  got    20.0000  +-0.005  [S1 SKF catalog pp.616, 616]
+PASS      Assembly outside envelope Y                spec        48  got    48.0000  +-0.005  [S1 SKF catalog pp.616, 616]
+PASS      Assembly outside envelope Z                spec        48  got    48.0000  +-0.005  [S1 SKF catalog pp.616, 616]
+PASS      Main: first face x=0                       spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.616, 616]
+PASS      Main: U at last face                       spec        20  got    20.0000  +-0.005  [S1 SKF catalog pp.616, 616]
+PASS      Main: radial envelope Y                    spec        48  got    48.0000  +-0.005  [S1 SKF catalog pp.616, 616]
+PASS      Main: centered on axis Y                   spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.616, 616]
+PASS      Main: radial envelope Z                    spec        48  got    48.0000  +-0.005  [S1 SKF catalog pp.616, 616]
+PASS      Main: centered on axis Z                   spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.616, 616]
+PASS      Main: Fw inward roller envelope diameter   spec        40  got    40.0000  +-0.005  [S1 SKF catalog pp.616, 616] roller envelope; axial position is not printed
+PASS      Main: Ew outward roller envelope diameter  spec        48  got    48.0000  +-0.005  [S1 SKF catalog pp.616, 616] roller envelope; axial position is not printed
+GAP       Main: extra profile circles                spec not printed  got          -           [S1 SKF catalog pp.616, 616] The catalog does not specify a complete profile-circle inventory; never checked.
+GAP       End-face openings                          spec not printed  got          -           [S1 SKF catalog pp.616, 616] Roller envelope diameters do not specify end-face openings; cup lips and cage end profiles are not dimensioned.
+GAP       Appearance and omitted details             spec not printed  got          -           [S1 SKF catalog pp.616, 616] Cage pockets, individual rollers, roller count and rounded details are omitted; annular appearance only.
+PASS      number of holes, counted on the page       spec         1  got          1           [S1 p.614-617] One central axial through opening in the assembly; no separate drilled, threaded or counterbored hole is specified. Cage pockets and individual rollers are omitted, with no per-size count inferred from the section.
+14/14 passed, 3 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,31 @@
+2220520EC3	2220520EC3: not a printed designation; offered for 22205/20: 22205/20 E; unlisted clearance, heat treatment and grease suffixes are refused
+2220520ES1	2220520ES1: not a printed designation; offered for 22205/20: 22205/20 E; unlisted clearance, heat treatment and grease suffixes are refused
+2220520EGJN	2220520EGJN: not a printed designation; offered for 22205/20: 22205/20 E; unlisted clearance, heat treatment and grease suffixes are refused
+22299	22299: not a printed size of SKF spherical roller bearings 222 and 223; use a designation from the cited product table
+222AA	222AA: not a printed size of SKF spherical roller bearings 222 and 223; use a designation from the cited product table
+22205/20	2220520: not a printed designation; offered for 22205/20: 22205/20 E; unlisted clearance, heat treatment and grease suffixes are refused
+22205EK	22205EK: tapered bore is outside this cylindrical-bore generator; use 22205 E for the cylindrical bore
+22206EK	22206EK: tapered bore is outside this cylindrical-bore generator; use 22206 E for the cylindrical bore
+22207EK	22207EK: tapered bore is outside this cylindrical-bore generator; use 22207 E for the cylindrical bore
+22208EK	22208EK: tapered bore is outside this cylindrical-bore generator; use 22208 E for the cylindrical bore
+22308EK	22308EK: tapered bore is outside this cylindrical-bore generator; use 22308 E for the cylindrical bore
+22209EK	22209EK: tapered bore is outside this cylindrical-bore generator; use 22209 E for the cylindrical bore
+22309EK	22309EK: tapered bore is outside this cylindrical-bore generator; use 22309 E for the cylindrical bore
+22210EK	22210EK: tapered bore is outside this cylindrical-bore generator; use 22210 E for the cylindrical bore
+22310EK	22310EK: tapered bore is outside this cylindrical-bore generator; use 22310 E for the cylindrical bore
+22211EK	22211EK: tapered bore is outside this cylindrical-bore generator; use 22211 E for the cylindrical bore
+22324-2CS5/VT143	223242CS5VT143: sealed version, not modeled
+22326-2CS5/VT143	223262CS5VT143: sealed version, not modeled
+22228-2CS5/VT143	222282CS5VT143: sealed version, not modeled
+22328-2CS5/VT143	223282CS5VT143: sealed version, not modeled
+22230-2CS5/VT143	222302CS5VT143: sealed version, not modeled
+22330-2CS5/VT143	223302CS5VT143: sealed version, not modeled
+22232-2CS5/VT143	222322CS5VT143: sealed version, not modeled
+22332-2CS5/VT143	223322CS5VT143: sealed version, not modeled
+22234-2CS5/VT143	222342CS5VT143: sealed version, not modeled
+22236-2CS5/VT143	222362CS5VT143: sealed version, not modeled
+22238-2CS5/VT143	222382CS5VT143: sealed version, not modeled
+22338-2CS5/VT143	223382CS5VT143: sealed version, not modeled
+22240-2CS5/VT143	222402CS5VT143: sealed version, not modeled
+22244-2CS5/VT143	222442CS5VT143: sealed version, not modeled
+22344-2CS5/VT143	223442CS5VT143: sealed version, not modeled

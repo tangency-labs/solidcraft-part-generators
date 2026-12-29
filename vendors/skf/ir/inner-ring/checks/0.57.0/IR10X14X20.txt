@@ -1,0 +1,21 @@
+== IR10X14X20
+PASS      closed bodies                                      spec      Main  got       Main           [S1 SKF catalog pp.660, 660]
+PASS      Assembly first face x=0                            spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.660, 660]
+PASS      Assembly B overall width                           spec        20  got    20.0000  +-0.005  [S1 SKF catalog pp.660, 660]
+PASS      Assembly outside envelope Y                        spec        14  got    14.0000  +-0.005  [S1 SKF catalog pp.660, 660]
+PASS      Assembly outside envelope Z                        spec        14  got    14.0000  +-0.005  [S1 SKF catalog pp.660, 660]
+PASS      Main: first face x=0                               spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.660, 660]
+PASS      Main: B at last face                               spec        20  got    20.0000  +-0.005  [S1 SKF catalog pp.660, 660]
+PASS      Main: radial envelope Y                            spec        14  got    14.0000  +-0.005  [S1 SKF catalog pp.660, 660]
+PASS      Main: centered on axis Y                           spec         0  got    -0.0000  +-0.005  [S1 SKF catalog pp.660, 660]
+PASS      Main: radial envelope Z                            spec        14  got    14.0000  +-0.005  [S1 SKF catalog pp.660, 660]
+PASS      Main: centered on axis Z                           spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.660, 660]
+PASS      Main: d bore, first end of chamfer                 spec        10  got    10.0000  +-0.005  [S1 SKF catalog pp.660, 660] circle at x=0.3
+PASS      Main: r (printed minimum) bore corner, first face  spec      10.6  got    10.6000  +-0.005  [S1 SKF catalog pp.660, 660] circle at x=0
+PASS      Main: d bore, last end of chamfer                  spec        10  got    10.0000  +-0.005  [S1 SKF catalog pp.660, 660] circle at x=19.7
+PASS      Main: r (printed minimum) bore corner, last face   spec      10.6  got    10.6000  +-0.005  [S1 SKF catalog pp.660, 660] circle at x=20
+GAP       Main: extra profile circles                        spec not printed  got          -           [S1 SKF catalog pp.660, 660] The catalog does not specify a complete profile-circle inventory; never checked.
+GAP       Outside lead-ins                                   spec not printed  got          -           [S1 SKF catalog pp.660, 660] r1,2 is marked at the bore corner only (p.660); the lead-ins of the raceway have no printed size and are omitted.
+GAP       Appearance and omitted details                     spec not printed  got          -           [S1 SKF catalog pp.660, 660] Raceway lead-ins and IS1 lubrication hole are omitted; straight chamfers at the printed minimum; actual corner shape, size and tolerance are not checked.
+PASS      number of holes, counted on the page               spec         1  got          1           [S1 p.660-662] One round unthreaded axial through bore, accessible from both ends. No additional mounting holes, flanges or counterbores shown for plain IR.
+16/16 passed, 3 declared gaps (GAP rows: shown, not counted)

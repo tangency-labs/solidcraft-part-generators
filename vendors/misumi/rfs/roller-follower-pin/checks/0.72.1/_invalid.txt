@@ -1,0 +1,9 @@
+RFS5-19	RFS5-19: length is outside the printed range 20 to 44 (2019 US catalog p.1086)
+RFS5-45	RFS5-45: length is outside the printed range 20 to 44 (2019 US catalog p.1086)
+RFS5-20.5	RFS5-20.5: use whole millimeters for length (2019 US catalog p.1086)
+RFS5-A	RFS5-A: use whole millimeters for length (2019 US catalog p.1086)
+RFS5-0	RFS5-0: use whole millimeters for length (2019 US catalog p.1086)
+RFS5-000	RFS5-000: use whole millimeters for length (2019 US catalog p.1086)
+RFS5-9999999999999999999	RFS5-9999999999999999999: use whole millimeters for length (2019 US catalog p.1086)
+RFS5-30-ZZ	RFS5-30-ZZ: option ZZ is not printed; use RFS5-30 (2019 US catalog p.1086)
+RFS99-30	`RFS99-30` is not a MISUMI RFS flanged roller follower pins ordering code

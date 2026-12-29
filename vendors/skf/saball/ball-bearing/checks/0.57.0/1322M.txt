@@ -1,0 +1,24 @@
+== 1322M
+PASS      closed rings                                                        spec Inner ring, Outer ring  got Inner ring, Outer ring           [S1 SKF catalog pp.456-457]
+PASS      Inner ring: left axial end                                          spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.456-457]
+PASS      Inner ring: right axial end                                         spec        50  got    50.0000  +-0.005  [S1 SKF catalog pp.456-457]
+PASS      Outer ring: left axial end                                          spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.456-457]
+PASS      Outer ring: right axial end                                         spec        50  got    50.0000  +-0.005  [S1 SKF catalog pp.456-457]
+PASS      Outer ring: outside along Y                                         spec       240  got   240.0000  +-0.005  [S1 SKF catalog pp.456-457]
+PASS      Outer ring: outside along Z                                         spec       240  got   240.0000  +-0.005  [S1 SKF catalog pp.456-457]
+PASS      Inner ring: d bore at left (x = 0)                                  spec       110  got   110.0000  +-0.005  [S1 SKF catalog pp.456-457] circle at x = 3
+PASS      Inner ring: r1,2 (printed minimum) bore corner at left (x = 0)      spec       116  got   116.0000  +-0.005  [S1 SKF catalog pp.456-457] circle at x = 0
+GAP       Inner ring: d1/d2 shoulder at left (x = 0)                          spec       154  got      154.0           [S1 SKF catalog pp.456-457] SKF marks this shoulder approximate; never checked
+PASS      Inner ring: d bore at right (x = B)                                 spec       110  got   110.0000  +-0.005  [S1 SKF catalog pp.456-457] circle at x = 47
+PASS      Inner ring: r1,2 (printed minimum) bore corner at right (x = B)     spec       116  got   116.0000  +-0.005  [S1 SKF catalog pp.456-457] circle at x = 50
+GAP       Inner ring: d1/d2 shoulder at right (x = B)                         spec       154  got      154.0           [S1 SKF catalog pp.456-457] SKF marks this shoulder approximate; never checked
+PASS      Outer ring: D outside at left (x = 0)                               spec       240  got   240.0000  +-0.005  [S1 SKF catalog pp.456-457] circle at x = 3
+PASS      Outer ring: r1,2 (printed minimum) outside corner at left (x = 0)   spec       234  got   234.0000  +-0.005  [S1 SKF catalog pp.456-457] circle at x = 0
+GAP       Outer ring: D1/D2 shoulder at left (x = 0)                          spec       203  got      203.0           [S1 SKF catalog pp.456-457] SKF marks this shoulder approximate; never checked
+PASS      Outer ring: D outside at right (x = B)                              spec       240  got   240.0000  +-0.005  [S1 SKF catalog pp.456-457] circle at x = 47
+PASS      Outer ring: r1,2 (printed minimum) outside corner at right (x = B)  spec       234  got   234.0000  +-0.005  [S1 SKF catalog pp.456-457] circle at x = 50
+GAP       Outer ring: D1/D2 shoulder at right (x = B)                         spec       203  got      203.0           [S1 SKF catalog pp.456-457] SKF marks this shoulder approximate; never checked
+GAP       Internal geometry                                                   spec not dimensioned  got          -           [S1 SKF catalog pp.456-457] Rolling elements, cage, seals and raceways omitted; appearance, approximate; never checked
+GAP       Corner shape                                                        spec printed minimum  got          -           [S1 SKF catalog pp.456-457] Straight chamfers represent minimum dimensions; actual rounding and tolerance not checked
+PASS      number of holes, counted on the page                                spec         2  got          2           [S1 p.450,452,454,456] One inner-ring shaft bore and one coaxial outer-ring raceway opening. No mounting holes or threads in these accepted series. Cage, balls and seals are omitted; pocket counts are not specified. The separate 130/139 lubrication designs are outside scope.
+16/16 passed, 6 declared gaps (GAP rows: shown, not counted)

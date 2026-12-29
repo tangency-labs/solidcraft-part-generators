@@ -1,0 +1,8 @@
+HK0306	HK0306: the table prints HK 0306 TN; the TN suffix is required
+BK1010	BK is described on p.585 but has no offered sizes in SKF product table 7.2 (pp.618-623); no closed-end dimensions are supplied
+HK0306TNC3	HK0306TNC3: unlisted designation or suffix; printed: HK 0306 TN
+HK0306TNS1	HK0306TNS1: unlisted designation or suffix; printed: HK 0306 TN
+HK0306TNMT33	HK0306TNMT33: unlisted designation or suffix; printed: HK 0306 TN
+HK0306TNP6	HK0306TNP6: unlisted designation or suffix; printed: HK 0306 TN
+HK9999	HK9999: no offered size in SKF catalog pp.618-623; only printed designations are accepted
+HK1012RS	HK1012RS: unlisted designation or suffix; printed: HK 1012

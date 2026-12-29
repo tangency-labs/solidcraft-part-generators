@@ -1,0 +1,20 @@
+== AXK4060
+PASS      closed bodies                         spec      Main  got       Main           [S1 SKF catalog pp.906, 906]
+PASS      Assembly first face x=0               spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.906, 906]
+PASS      Assembly Dw overall width             spec         3  got     3.0000  +-0.005  [S1 SKF catalog pp.906, 906]
+PASS      Assembly outside envelope Y           spec        60  got    60.0000  +-0.005  [S1 SKF catalog pp.906, 906]
+PASS      Assembly outside envelope Z           spec        60  got    60.0000  +-0.005  [S1 SKF catalog pp.906, 906]
+PASS      Main: first face x=0                  spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.906, 906]
+PASS      Main: Dw at last face                 spec         3  got     3.0000  +-0.005  [S1 SKF catalog pp.906, 906]
+PASS      Main: radial envelope Y               spec        60  got    60.0000  +-0.005  [S1 SKF catalog pp.906, 906]
+PASS      Main: centered on axis Y              spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.906, 906]
+PASS      Main: radial envelope Z               spec        60  got    60.0000  +-0.005  [S1 SKF catalog pp.906, 906]
+PASS      Main: centered on axis Z              spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.906, 906]
+PASS      Main: d bore, first face              spec        40  got    40.0000  +-0.005  [S1 SKF catalog pp.906, 906] circle at x=0
+PASS      Main: D outside, first face           spec        60  got    60.0000  +-0.005  [S1 SKF catalog pp.906, 906] circle at x=0
+PASS      Main: d bore, last face               spec        40  got    40.0000  +-0.005  [S1 SKF catalog pp.906, 906] circle at x=3
+PASS      Main: D outside, last face            spec        60  got    60.0000  +-0.005  [S1 SKF catalog pp.906, 906] circle at x=3
+GAP       Main: extra profile circles           spec not printed  got          -           [S1 SKF catalog pp.906, 906] The catalog does not specify a complete profile-circle inventory; never checked.
+GAP       Appearance and omitted details        spec not printed  got          -           [S1 SKF catalog pp.906, 906] AXK roller/cage detail is appearance; Ea and Eb are support limits, not part steps. Straight chamfers at the printed minimum (LS); actual corner shape, size and tolerance are not checked.
+GAP       number of holes, counted on the page  spec         1  got          -           [S1 p.906,908] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+15/15 passed, 3 declared gaps (GAP rows: shown, not counted)

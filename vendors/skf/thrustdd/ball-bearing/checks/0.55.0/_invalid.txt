@@ -1,0 +1,5 @@
+52202C3	52202C3: not a printed designation; offered for 52202: 52202; unlisted clearance, heat treatment and grease suffixes are refused
+52202S1	52202S1: not a printed designation; offered for 52202: 52202; unlisted clearance, heat treatment and grease suffixes are refused
+52202GJN	52202GJN: not a printed designation; offered for 52202: 52202; unlisted clearance, heat treatment and grease suffixes are refused
+52299	52299: not a printed size of SKF double direction thrust ball bearings 522 and 523; use a designation from the cited product table
+522AA	522AA: not a printed size of SKF double direction thrust ball bearings 522 and 523; use a designation from the cited product table

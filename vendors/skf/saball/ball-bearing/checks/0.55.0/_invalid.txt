@@ -1,0 +1,16 @@
+1200ETN9C3	1200ETN9C3: not a printed designation; offered for 1200: 1200 ETN9; unlisted clearance, heat treatment and grease suffixes are refused
+1200ETN9S1	1200ETN9S1: not a printed designation; offered for 1200: 1200 ETN9; unlisted clearance, heat treatment and grease suffixes are refused
+1200ETN9GJN	1200ETN9GJN: not a printed designation; offered for 1200: 1200 ETN9; unlisted clearance, heat treatment and grease suffixes are refused
+1299	1299: not a printed size of SKF self-aligning ball bearings 12, 13, 22 and 23; use a designation from the cited product table
+12AA	12AA: not a printed size of SKF self-aligning ball bearings 12, 13, 22 and 23; use a designation from the cited product table
+1200	1200: not a printed designation; offered for 1200: 1200 ETN9; unlisted clearance, heat treatment and grease suffixes are refused
+1204EKTN9	1204EKTN9: tapered bore is outside this cylindrical-bore generator; use 1204 ETN9 for the cylindrical bore
+1205EKTN9	1205EKTN9: tapered bore is outside this cylindrical-bore generator; use 1205 ETN9 for the cylindrical bore
+2205E2RS1KTN9	2205E2RS1KTN9: tapered bore is outside this cylindrical-bore generator; use 2205 E-2RS1TN9 for the cylindrical bore
+2205EKTN9	2205EKTN9: tapered bore is outside this cylindrical-bore generator; use 2205 ETN9 for the cylindrical bore
+1305EKTN9	1305EKTN9: tapered bore is outside this cylindrical-bore generator; use 1305 ETN9 for the cylindrical bore
+2305E2RS1KTN9	2305E2RS1KTN9: tapered bore is outside this cylindrical-bore generator; use 2305 E-2RS1TN9 for the cylindrical bore
+2305EKTN9	2305EKTN9: tapered bore is outside this cylindrical-bore generator; use 2305 ETN9 for the cylindrical bore
+1206EKTN9	1206EKTN9: tapered bore is outside this cylindrical-bore generator; use 1206 ETN9 for the cylindrical bore
+2206E2RS1KTN9	2206E2RS1KTN9: tapered bore is outside this cylindrical-bore generator; use 2206 E-2RS1TN9 for the cylindrical bore
+2206EKTN9	2206EKTN9: tapered bore is outside this cylindrical-bore generator; use 2206 ETN9 for the cylindrical bore
