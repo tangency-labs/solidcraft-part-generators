@@ -1738,6 +1738,18 @@ pp.1474 and 1475 (Spur Gears, Pressure Angle 20 degrees, Module 0.8).
 
 Refused: the tapped types from 51 teeth on (l2 is not printed), brass where the page prints a dash for its strength, and every alteration.
 
+## misumi.hblfsr6.tabbed-bracket
+
+`HBLFSR6[-{alteration}]`, for example `HBLFSR6` or `HBLFSR6-C`. Source: MISUMI FA catalog 2019 US, pp.2736 and 2737.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HBLFSR6 | p.2736 part table |
+| alteration | one of C, SET, SST, SEU, SSU, SEP, SSP, SEC | p.2736 alteration tables |
+
+Refused: a missing hyphen (the refusal gives the code meant), any other alteration, and HBLFSNK6, HBLFSNE6, HBLFSH6 and HABL6, each with
+the reason.
+
 ## misumi.hblts845.extruded-bracket
 
 `{type}[-{alteration}]`, for example `HBLTSW8` or `HBLTD8-45-C`. Source: MISUMI FA catalog 2019 US, pp.2820 and 2821.
@@ -3638,3 +3650,22 @@ Refused: other sizes, fractional length values, and unsupported options. L spans
 Prefixes: `RFS`, `RFSS`. D is 5, 6, 8, 10, 12, 15, 17 or 20. L is respectively 20–44, 22–46, 22–47, 25–48, 25–48, 25–52, 25–58 or 25–68, in whole millimeters. L spans the inner flange face to the inner groove wall; overall length is T + L + M. M includes groove width m and locates the right groove inboard wall from the right end.
 
 Refused: other sizes, fractional length values, and unsupported options. Flange is at LEFT, x=0..T. L spans the inner flange face to the inner groove wall; overall length is T + L + M. M runs from the right end face to the inner groove wall and includes width m. Root R0.3 or less is omitted. Shaft uses the middle of the printed g6 limits. Groove d and m use their printed nominal values. Undimensioned end chamfers are omitted. Material and roughness are not checked; retaining rings are not included.
+
+## misumi.bvgh.v-guide
+
+`{type}{No.}` for a wheel, `{type}{No.}-{specification}` for a bushing and `{type}{No.}-[MTC]{L}` for a track or a set, for example `BVGH3`, `BVGBS1-E`,
+`BVGTNL1-640`, `BVGTNL1-MTC740`, `BVGUR25-90` or `BVGU25-840`. Source: MISUMI FA catalog 2019 US, pp.724 and 725.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type (wheel) | BVGH (bearing steel), BVGHS (stainless steel, rubber seal), BVGHT (stainless steel, to 260 C) | p.724 type table |
+| type (bushing) | BVGBS | p.725 |
+| type (track) | single-sided: BVGTNL (carbon steel), BVGTNSL (stainless steel); double-sided: BVGUR (carbon steel, black oxide), BVGURS (stainless steel) | p.725 type tables |
+| type (set) | BVGU (rail with one carriage), BV2GU (rail with two carriages) | p.724 |
+| No. | wheels, bushings and single-sided tracks: 1, 2, 3; double-sided tracks: 25, 44; sets: 25, 25L, 44 | pp.724, 725 |
+| specification | C (fixed) or E (eccentric) | p.725 |
+| L | 50 mm steps from 90 mm: to 1790 for the single-sided tracks, to 1740 for the double-sided tracks and the sets; BV2GU from 140 (No. 25) or 240 (No. 25L and 44) | pp.724, 725 |
+| MTC | before L, BVGTNL only: electroless nickel plating | p.725 Alteration |
+
+Refused: any other No., specification or L (the refusal names the printed list, range or both neighbors), MTC on any other type, and the shortest BV2GU
+rails, on which the wheels of two carriages do not all stand. A code that lacks its hyphen, L or specification is answered with the right code.

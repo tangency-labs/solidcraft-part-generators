@@ -4759,6 +4759,176 @@
    "sources_hash": "sha256:79e9b085f6dd5300e3d764fac5ff6d0cf0b0f21db791a9593abd7e9269061065"
   },
   {
+   "id": "misumi.bvgh.v-guide",
+   "name": "MISUMI 90 degree V-guide wheels, bushings, tracks and carriage sets (BVGH, BVGBS, BVGTNL, BVGUR, BVGU, BV2GU)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "V-guide wheel",
+    "V-guide track",
+    "V-guide carriage",
+    "90 degree V-guide",
+    "Track roller"
+   ],
+   "keywords": [
+    "v-guide",
+    "v wheel",
+    "v rail",
+    "guide wheel",
+    "track roller",
+    "eccentric bushing",
+    "carriage",
+    "linear guide"
+   ],
+   "prefixes": [
+    "BVGBS",
+    "BVGUR",
+    "BVGURS",
+    "BVGU",
+    "BV2GU",
+    "BVGTNL",
+    "BVGTNSL",
+    "BVGH",
+    "BVGHS",
+    "BVGHT"
+   ],
+   "valid_codes": 42,
+   "matches": [
+    {
+     "id": "bvgh-wheel",
+     "generator": "bvgh-wheel",
+     "pattern": "^(?P<type>BVGH[ST]?)(?P<no>[123])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "no_code": "{no}"
+     },
+     "examples": [
+      "BVGH3",
+      "BVGHS1",
+      "BVGHT2"
+     ],
+     "negative_examples": [
+      "BVGH",
+      "BVGH4",
+      "BVGBS1-C"
+     ]
+    },
+    {
+     "id": "bvgh-bushing",
+     "generator": "bvgh-bushing",
+     "pattern": "^(?P<type>BVGBS)(?P<no>[123])-(?P<spec>[CE])$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "no_code": "{no}",
+      "spec_code": "{spec}"
+     },
+     "examples": [
+      "BVGBS1-E",
+      "BVGBS3-C"
+     ],
+     "negative_examples": [
+      "BVGBS1",
+      "BVGBS1-D",
+      "BVGH1"
+     ]
+    },
+    {
+     "id": "bvgh-single-track",
+     "generator": "bvgh-single-track",
+     "pattern": "^(?P<type>BVGTNS?L)(?P<no>[123])-(?P<length>(?:MTC)?\\d{2,4})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "no_code": "{no}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "BVGTNL1-640",
+      "BVGTNL1-MTC740",
+      "BVGTNSL3-90"
+     ],
+     "negative_examples": [
+      "BVGTNL1",
+      "BVGTNL4-640",
+      "BVGUR25-90"
+     ]
+    },
+    {
+     "id": "bvgh-double-track",
+     "generator": "bvgh-double-track",
+     "pattern": "^(?P<type>BVGURS?)(?P<no>25|44)-(?P<length>\\d{2,4})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "no_code": "{no}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "BVGUR25-90",
+      "BVGURS44-1740"
+     ],
+     "negative_examples": [
+      "BVGUR25",
+      "BVGUR25L-90",
+      "BVGU25-90"
+     ]
+    },
+    {
+     "id": "bvgh-set-1",
+     "generator": "bvgh-set-1",
+     "pattern": "^(?P<type>BVGU)(?P<no>25L?|44)-(?P<length>\\d{2,4})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "no_code": "{no}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "BVGU25-840",
+      "BVGU25L-240"
+     ],
+     "negative_examples": [
+      "BVGU25",
+      "BVGU30-840",
+      "BV2GU25-840"
+     ]
+    },
+    {
+     "id": "bvgh-set-2",
+     "generator": "bvgh-set-2",
+     "pattern": "^(?P<type>BV2GU)(?P<no>25L?|44)-(?P<length>\\d{3,4})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "no_code": "{no}",
+      "length_code": "{length}"
+     },
+     "examples": [
+      "BV2GU25-840",
+      "BV2GU44-240"
+     ],
+     "negative_examples": [
+      "BV2GU25",
+      "BV2GU30-840",
+      "BVGU25-840"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bvgh/v-guide",
+   "level": "Reviewed",
+   "sources_hash": "sha256:29258bac75fd8ae4ce50e3c3d4434b6754b9368a23058f66e71be78ecaf14268"
+  },
+  {
    "id": "misumi.catch.door-catch",
    "name": "MISUMI door catches: MGCC and MGCCU magnetic catches, JMCG resin catches",
    "version": "0.1.0",
@@ -10226,6 +10396,58 @@
    "path": "vendors/misumi/hblfsn5/tabbed-bracket",
    "level": "Reviewed",
    "sources_hash": "sha256:e3c90a6c4f484b5f4be084efadd26e8aab2e757ce41878d2f2af25032a399439"
+  },
+  {
+   "id": "misumi.hblfsr6.tabbed-bracket",
+   "name": "MISUMI nut-fixing tabbed bracket for 6 series extrusions (HBLFSR6)",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Tabbed bracket",
+    "Nut-fixing bracket"
+   ],
+   "keywords": [
+    "bracket",
+    "aluminum frame",
+    "extrusion bracket",
+    "slot 8",
+    "30 series",
+    "6 series"
+   ],
+   "prefixes": [
+    "HBLFSR6",
+    "HBLFSNK6",
+    "HBLFSNE6",
+    "HBLFSH6",
+    "HABL6"
+   ],
+   "valid_codes": 4,
+   "matches": [
+    {
+     "id": "nut-fixing-bracket",
+     "generator": "hblfsr6-nut-fixing-bracket",
+     "pattern": "^HBLFSR6(?:-(?:C|SET|SST|SEU|SSU|SEP|SSP|SEC))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "HBLFSR6",
+      "HBLFSR6-C",
+      "HBLFSR6-SEC"
+     ],
+     "negative_examples": [
+      "HBLFSR5",
+      "HBLFSR6C",
+      "HBLFSNK6",
+      "HABL6"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/hblfsr6/tabbed-bracket",
+   "level": "Reviewed",
+   "sources_hash": "sha256:8425ca907cc1bfe11022447cc34d8601823a3bd855ba406522dddbbf2e1f5a2c"
   },
   {
    "id": "misumi.hblss.bracket",

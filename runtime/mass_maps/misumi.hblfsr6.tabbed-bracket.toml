@@ -1,0 +1,10 @@
+[[part]]
+codes = '(?P<key>HBLFSR6)(-S(ET|ST|EU|SU|EP|SP|EC))?'
+data = 'types.csv'
+find = '{key}'
+also = ['{key}']
+printed = 'mass_g'
+unit = 'g'
+material = 'ADC12 aluminum casting'
+limit = 5
+why = "Declared: the draft, rounds and reliefs of the casting have no printed size and are left out, and the walls are scaled from the figure."

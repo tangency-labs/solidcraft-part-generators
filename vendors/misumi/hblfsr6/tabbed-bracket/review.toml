@@ -1,0 +1,66 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer (second reader)"
+author = "AI writing lane"
+date = "2026-12-29"
+commit = "a71dfef56ef1e6959aca4bcd713ccd16b593ce12"
+sources_hash = "sha256:8425ca907cc1bfe11022447cc34d8601823a3bd855ba406522dddbbf2e1f5a2c"
+method = "Pages 2736 and 2737 rendered large from the pinned PDF and read (tables, every drawing dimension with the ends of its lines, holes) before any file of the generator was opened; scaled sizes compared with the vector paths of the side and back views. Then data/, sources.toml, the recipe, the code parser, src/check.py and the README were compared with that reading. No geometry was built and no SolidCraft tool was run."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "28 and 28 from the corner of the mounting faces, 20 wide (10 + 10), M5 axis 12 and 12."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "4.5 is printed only at the toe of the isometric view; the SR6 side view draws the floor 4.0 high and the toe's front edge about 2.5 to 3.1 high. Foot thickness is the better reading (the HBLFSH6 side view on page 2737 dimensions 4.5 to its floor) but the SR6 drawing alone does not prove it, as the note says."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "11.7 ends on the flat inner end of the foot slot (also the face of the long tab), 15 and 22.3 on center lines; 22.3 is the center of the round end, so the slot ends at 25.4."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "6.2 in the back view."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "8 wide, 4 high in the back view; the side view draws it higher."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "15 g, CBM6-12 x 2, HNTT6-6 x 2, 1176 N, ADC12, no surface treatment."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "C and all seven sets are listed for HBLFSR6."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "The parts are left out on purpose. The reason for HBLFSH6 is true of page 2737: no thickness for upright and side walls, no toe corner size, and no view shows how wide its tabs are."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "The upright's long tab, 4.8, is scaled from its own side view (4.96 pt at 1.0335 pt/mm, rounded down). That view draws the foot's tab, printed 4, at the same height, so the real tab may be lower; the size is marked as measured. The other scaled values agree within the reading accuracy."
+
+[[holes]]
+codes = 'HBLFSR6(-(SET|SST|SEU|SSU|SEP|SSP|SEC))?'
+holes = 0
+source = "S1"
+page = "2736"
+note = "both screw openings are slots; the side wall circles are labeled M5 only when option C is specified"
+
+[[holes]]
+codes = 'HBLFSR6-C'
+holes = 2
+source = "S1"
+page = "2736"
+note = "one M5 tap in each side wall"

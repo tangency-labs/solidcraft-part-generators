@@ -1,0 +1,8 @@
+HBLFSR6C	HBLFSR6C: did you mean HBLFSR6-C?
+HBLFSR6-X	HBLFSR6-X: X is not one printed alteration code of HBLFSR6 (2019 US catalog p.2736); printed, one per part number: C, SET, SST, SEU, SSU, SEP, SSP, SEC
+HBLFSR6-C-SET	HBLFSR6-C-SET: C-SET is not one printed alteration code of HBLFSR6 (2019 US catalog p.2736); printed, one per part number: C, SET, SST, SEU, SSU, SEP, SSP, SEC
+HBLFSNK6	HBLFSNK6: HBLFSNK6 is printed (2019 US catalog p.2736) but not made: its side view draws hollows behind both legs and no view prints or shows how wide they are
+HBLFSNE6	HBLFSNE6: HBLFSNE6 is printed (2019 US catalog p.2736) but not made: its side view draws hollows behind both legs and no view prints or shows how wide they are
+HBLFSNK6-C	HBLFSNK6-C: HBLFSNK6 is printed (2019 US catalog p.2736) but not made: its side view draws hollows behind both legs and no view prints or shows how wide they are
+HBLFSH6	HBLFSH6: HBLFSH6 is printed (2019 US catalog p.2737) but not made: the page prints no thickness for its upright and side walls, no size for the corner of its toe, and no view shows how wide its tabs are
+HABL6	HABL6: HABL6 is printed (2019 US catalog p.2737) but not made: it is a set of a joint plate, a joint bracket and a screw, and the page does not print the hook, the bends and how the parts sit in each other

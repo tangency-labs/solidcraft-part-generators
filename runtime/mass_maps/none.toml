@@ -48,6 +48,7 @@
 "misumi.bssc.ball-screw" = "p.770 uses the word mass, but prints no value for a size."
 "misumi.btg.belt-guide" = "The cited pages print no mass, as the generator says."
 "misumi.bvf.bearing-cover" = "The cited pages print no mass, as the generator says."
+"misumi.bvgh.v-guide" = "The cited pages print no mass."
 "misumi.cb.cap-screw" = "The cited pages print no mass."
 "misumi.cbbt.cover-screw" = "The cited pages print no mass."
 "misumi.cbd.fulcrum-pin" = "The cited pages print no mass."

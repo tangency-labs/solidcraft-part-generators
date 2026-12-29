@@ -1,0 +1,29 @@
+== BVGHS2
+PASS      closed bodies                                                       spec     Wheel  got      Wheel           [S1 2019 US p.724]
+PASS      front half (-X), A over the land                                    spec     30.73  got    30.7330  +-0.005  [S1 2019 US p.724]
+PASS      front half (-X), B/2, middle of the V to the side face              spec      5.55  got     5.5495  +-0.005  [S1 2019 US p.724]
+PASS      front half (-X), MDW Inside, where the inner flanks meet            spec      12.7  got    12.7000  +-0.005  [S1 2019 US p.724]
+PASS      front half (-X), MDW Outside, where the extended outer bevels meet  spec     18.24  got    18.2360  +-0.005  [S1 2019 US p.724]
+PASS      front half (-X), inner flank, half of the 90 degrees                spec        45  got    45.0000  +-0.1    [S1 2019 US p.724]
+PASS      front half (-X), outer bevel, 45 degrees                            spec        45  got    45.0000  +-0.1    [S1 2019 US p.724]
+PASS      front half (-X), D at the corner of bevel and side face             spec      25.4  got    25.3730  +-0.051  [S1 2019 US p.724] printed +-0.051
+GAP       front half (-X), (D) between E and F, where the relief walls end    spec      25.4  got    25.4000           [S1 2019 US p.724] DECLARED GAP: printed in parentheses here, a reference size
+GAP       front half (-X), K land                                             spec     0.229  got     0.2030           [S1 2019 US p.724] DECLARED GAP: one K is printed for all sizes; A, MDW Inside and MDW Outside give MDW Inside + MDW Outside - A, and these fit sizes are kept
+GAP       front half (-X), (G)/2 relief groove                                spec       0.7  got     0.7000           [S1 2019 US p.724] DECLARED GAP: a printed reference size, subject to change
+PASS      front half (-X), d at the side face                                 spec     9.521  got     9.5250  +-0.003801 [S1 2019 US p.724] printed limits 9.5174 to 9.525 mm
+PASS      back half (+X), A over the land                                     spec     30.73  got    30.7330  +-0.005  [S1 2019 US p.724]
+PASS      back half (+X), B/2, middle of the V to the side face               spec      5.55  got     5.5495  +-0.005  [S1 2019 US p.724]
+PASS      back half (+X), MDW Inside, where the inner flanks meet             spec      12.7  got    12.7000  +-0.005  [S1 2019 US p.724]
+PASS      back half (+X), MDW Outside, where the extended outer bevels meet   spec     18.24  got    18.2360  +-0.005  [S1 2019 US p.724]
+PASS      back half (+X), inner flank, half of the 90 degrees                 spec        45  got    45.0000  +-0.1    [S1 2019 US p.724]
+PASS      back half (+X), outer bevel, 45 degrees                             spec        45  got    45.0000  +-0.1    [S1 2019 US p.724]
+PASS      back half (+X), D at the corner of bevel and side face              spec      25.4  got    25.3730  +-0.051  [S1 2019 US p.724] printed +-0.051
+GAP       back half (+X), (D) between E and F, where the relief walls end     spec      25.4  got    25.4000           [S1 2019 US p.724] DECLARED GAP: printed in parentheses here, a reference size
+GAP       back half (+X), K land                                              spec     0.229  got     0.2030           [S1 2019 US p.724] DECLARED GAP: one K is printed for all sizes; A, MDW Inside and MDW Outside give MDW Inside + MDW Outside - A, and these fit sizes are kept
+GAP       back half (+X), (G)/2 relief groove                                 spec       0.7  got     0.7000           [S1 2019 US p.724] DECLARED GAP: a printed reference size, subject to change
+PASS      back half (+X), d at the side face                                  spec     9.521  got     9.5250  +-0.003801 [S1 2019 US p.724] printed limits 9.5174 to 9.525 mm
+PASS      d bore wall                                                         spec     9.521  got     9.5250  +-0.003801 [S1 2019 US p.724] printed limits 9.5174 to 9.525 mm
+GAP       (H) relief groove, balls, inner ring, shields                       spec reference or not printed  got          -           [S1 2019 US p.724] never checked
+GAP       material, hardness, surface                                         spec 440C stainless steel equivalent  got          -           [S1 2019 US p.724] stated as printed; never checked
+GAP       number of holes, counted on the page                                spec         1  got          -           [S1 p.724] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+18/18 passed, 9 declared gaps (GAP rows: shown, not counted)

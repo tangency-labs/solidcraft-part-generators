@@ -1,0 +1,136 @@
+[meta]
+clean_room = "Public 2019 US catalog pages only; no CAD, no dimensions from another region's catalog, no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "0b5e9a4006ac459ed539e76dbd7ad66dadc48be0d0ca926e644703a6f02cbb5f"
+catalogue = "MISUMI FA catalog 2019 US: 90 degree V-Guide Units; Units / Wheels, Bushings / Single-Sided / Double-Sided Tracks"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0724_001.pdf"
+pages = "724 (left page of the PDF) and 725 (right page)"
+
+[[source]]
+id = "S2"
+sha256 = "96aa8f676241692a30fa870c09ee12e8c45b71e757ce075d8ec0c919886b8df1"
+catalogue = "MISUMI FA catalog 2019 US: Hexagon Socket Head Cap Screws (CB)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2378.pdf"
+pages = "2378 (left page of the PDF)"
+
+[[dimension]]
+id = 1
+item = "Wheels No. 1 to 3 of BVGH, BVGHS and BVGHT: A, B, d, D, MDW Inside, MDW Outside, (G), (H), K, loads and seal"
+value = ""
+source = ["S1"]
+source_text = "printed table and wheel drawing"
+page = "724 table and drawing of the 90 degree V-guide wheel"
+status = "published"
+note = "data/wheels.csv. D +-0.051 is dimensioned on the side view at the corners of bevel and side face and equals two MDW Inside; between the points E and F, where the relief walls end, the page prints (D) in parentheses, a reference size. (G) and (H) are reference sizes. K is printed as 0.229 for every size, while MDW Inside + MDW Outside - A gives 0.228, 0.203 and 0.305 for No. 1, 2 and 3; those three sizes are kept. The note below the table changes the seal of BVGHS No. 2 and 3."
+
+[[dimension]]
+id = 2
+item = "Tolerances of the wheel: D +-0.051, d 0/-0.0076; the 90 degree V and the 45 degree outer bevels"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "724 drawing of the 90 degree V-guide wheel"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 3
+item = "Bushings No. 1 to 3, fixed (C) and eccentric (E): L, D, B, d with its tolerance, X, l1, H and applicable screw"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "725 BVGBS table and drawings"
+status = "published"
+note = "data/bushings.csv. H is the middle of the wheel to the plate when assembled, no size of the bushing. X is measured toward a corner of the hexagon, as the end view shows."
+
+[[dimension]]
+id = 4
+item = "Single-sided tracks No. 1 to 3: L 90 to 1790 in 50 mm steps, E, F, G, J, MD, D, B1, N, P"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "725 BVGTNL and BVGTNSL table and drawing"
+status = "published"
+note = "data/single-tracks.csv. Number of holes: (L - 40)/50 + 1."
+
+[[dimension]]
+id = 5
+item = "Round nose of the single-sided tracks, top below the 90 degree point: 0.2, 0.4 and 0.4 mm"
+value = ""
+source = ["S1"]
+source_text = "scaled from the vector drawing"
+page = "725 section of the single-sided track"
+status = "derived"
+note = "data/noses.csv: in the drawing the nose is 0.899 points high; E is 31.955, MD 10.371, B1 10.777 and D 9.919 points. For each No. the smallest of the four printed-size ratios is used and rounded down to 0.1 mm."
+
+[[dimension]]
+id = 6
+item = "Inner corner under the lip of the single-sided tracks: R0.254 or less, drawn sharp"
+value = "0.254"
+source = ["S1"]
+source_text = "drawing label"
+page = "725 section of the single-sided track"
+status = "labelled"
+note = "data/drawing.csv"
+
+[[dimension]]
+id = 7
+item = "Double-sided tracks 25 and 44: L 90 to 1740 in 50 mm steps, (W), W1, T, N, P, d"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "725 BVGUR and BVGURS table and drawing"
+status = "published"
+note = "data/double-tracks.csv. W1 is the dimension at the intersection of the 90 degree flanks; the edges are rounded to W, which the page prints in parentheses, a reference size; it is a declared gap in the check of these tracks."
+
+[[dimension]]
+id = 8
+item = "Sets No. 25, 25L and 44: rail W, W1, d, T; plate A, B, X1, X2, Y1, Y2, d1, d2, E; F and H; the wheels, bushings and screws of each set"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "724 BVGU and BV2GU table and drawings"
+status = "published"
+note = "data/sets.csv. Fixed bushings on one long side, adjusting bushings on the other."
+
+[[dimension]]
+id = 9
+item = "Plate corners 4-C2; first hole 20 mm from the rail end, hole pitch 50 mm"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "724 drawings of the unit"
+status = "labelled"
+note = "data/drawing.csv. N is printed as 20 +-1.0 on the drawings and as +-0.01 in the tables of p.725."
+
+[[dimension]]
+id = 10
+item = "Types, materials, hardness, surface treatment and temperature range; alteration MTC for BVGTNL only"
+value = ""
+source = ["S1"]
+source_text = "printed table"
+page = "724 and 725 type tables, Alteration table"
+status = "published"
+note = "data/types.csv and data/alterations.csv"
+
+[[dimension]]
+id = 11
+item = "Screws of the sets: CB3-22 (head diameter 5.5, height 3) and CB6-25 (head diameter 10, height 6)"
+value = ""
+source = ["S2"]
+source_text = "drawing and table"
+page = "2378 CB"
+status = "labelled"
+note = "data/screws.csv"
+
+[[dimension]]
+id = 12
+item = "Distance between the plates of two carriages: 5 mm"
+value = "5"
+source = ["S1"]
+source_text = "not printed; an illustration"
+page = "724 drawing of the unit shows one carriage"
+status = "approximate"
+note = "data/drawing.csv. The shortest BV2GU rails that are made, 140 mm for No. 25 and 240 mm for No. 25L and 44, are the same for any gap from 0 to 15 mm."

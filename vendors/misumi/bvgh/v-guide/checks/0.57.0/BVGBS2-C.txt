@@ -1,0 +1,18 @@
+== BVGBS2-C
+PASS      closed bodies                           spec   Bushing  got    Bushing           [S1 2019 US p.725]
+PASS      flat faces square to the axis           spec         3  got          3           [S1 2019 US p.725] two ends and the back of the head
+PASS      head end face at x = 0                  spec         0  got     0.0000  +-0.005  [S1 2019 US p.725]
+PASS      L end face to end face                  spec     17.24  got    17.2400  +-0.005  [S1 2019 US p.725]
+PASS      l1 head, from its end face to its back  spec      6.45  got     6.4500  +-0.005  [S1 2019 US p.725]
+PASS      D shank at the back of the head         spec      9.52  got     9.5200  +-0.005  [S1 2019 US p.725]
+PASS      D shank at its free end (+X)            spec      9.52  got     9.5200  +-0.005  [S1 2019 US p.725]
+PASS      B round head at its end face            spec        13  got    13.0000  +-0.005  [S1 2019 US p.725]
+PASS      B round head at its back                spec        13  got    13.0000  +-0.005  [S1 2019 US p.725]
+PASS      d bore                                  spec     6.009  got     6.0000  +-0.009001 [S1 2019 US p.725] printed limits 6 to 6.018 mm
+PASS      X bore axis above the shank axis (+Z)   spec         0  got     0.0000  +-0.005  [S1 2019 US p.725] fixed bushing: no X is printed
+PASS      bore axis beside the shank axis (Y)     spec         0  got     0.0000  +-0.005  [S1 2019 US p.725]
+PASS      the bore goes through                   spec       yes  got        yes           [S1 2019 US p.725]
+GAP       chamfers of head and shank              spec drawn, no size printed  got          -           [S1 2019 US p.725] left out; never checked
+GAP       material, hardness, surface             spec 303 stainless steel  got          -           [S1 2019 US p.725] stated as printed; never checked
+PASS      number of holes, counted on the page    spec         1  got          1           [S1 p.725] the through bore
+14/14 passed, 2 declared gaps (GAP rows: shown, not counted)

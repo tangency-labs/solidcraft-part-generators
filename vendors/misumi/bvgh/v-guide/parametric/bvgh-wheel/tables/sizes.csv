@@ -1,0 +1,10 @@
+key,seal,radial_load,thrust_load,K
+BVGH1,metal shield,1220,252,0.229
+BVGH2,metal shield,2650,625,0.229
+BVGH3,metal shield,5900,1701,0.229
+BVGHS1,nitrile rubber,1220,252,0.229
+BVGHS2,nitrile rubber metal shield,2650,625,0.229
+BVGHS3,nitrile rubber metal shield,5900,1701,0.229
+BVGHT1,metal shield,1013,209,0.229
+BVGHT2,metal shield,2200,519,0.229
+BVGHT3,metal shield,4897,1412,0.229
