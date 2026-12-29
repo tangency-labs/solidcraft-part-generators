@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.72.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-26); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.72.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-28); not reviewed by a person.
 
 ## Ordering codes
 
@@ -43,12 +43,12 @@ Data tables (every row cites a source id and page):
 - `data/taps.csv`: 18 rows
 - `data/types.csv`: 4 rows
 
-Sources hash: `sha256:d6f6287e153bba0cfc3c7d87ac7681b38dea4ba34e46322ac8d6067dd80dce3e` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:60c80a57a7091f68a4868231fd8a4c216044ac996abbd6ae9b97ea7af6f93c48` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.72.1: 3468 of 3468 dimension rows match, over 146 codes.
+   - SolidCraft 0.72.1: 3511 of 3511 dimension rows match, over 146 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
@@ -156,53 +156,53 @@ Sources hash: `sha256:d6f6287e153bba0cfc3c7d87ac7681b38dea4ba34e46322ac8d6067dd8
    | `PIPS4-1-125` | - | 28/28 | `checks/0.72.1/PIPS4-1-125.txt` |
    | `PISS20-8-100-LKC` | - | 22/22 | `checks/0.72.1/PISS20-8-100-LKC.txt` |
    | `PISN20-8-500-LKC` | - | 22/22 | `checks/0.72.1/PISN20-8-500-LKC.txt` |
-   | `PISS6-3-200-MC` | - | 20/20 | `checks/0.72.1/PISS6-3-200-MC.txt` |
-   | `PISK8-3-200-WMC` | - | 23/23 | `checks/0.72.1/PISK8-3-200-WMC.txt` |
-   | `PISN8-4-200-MC` | - | 20/20 | `checks/0.72.1/PISN8-4-200-MC.txt` |
-   | `PISS10-3-200-WMC` | - | 23/23 | `checks/0.72.1/PISS10-3-200-WMC.txt` |
-   | `PISK10-4-200-MC` | - | 20/20 | `checks/0.72.1/PISK10-4-200-MC.txt` |
-   | `PISN12-3-200-WMC` | - | 23/23 | `checks/0.72.1/PISN12-3-200-WMC.txt` |
-   | `PISS12-4-200-MC` | - | 20/20 | `checks/0.72.1/PISS12-4-200-MC.txt` |
-   | `PISK12-5-200-WMC` | - | 23/23 | `checks/0.72.1/PISK12-5-200-WMC.txt` |
-   | `PISN12-6-200-MC` | - | 20/20 | `checks/0.72.1/PISN12-6-200-MC.txt` |
-   | `PISS13-5-200-WMC` | - | 23/23 | `checks/0.72.1/PISS13-5-200-WMC.txt` |
-   | `PISK13-6-200-MC` | - | 20/20 | `checks/0.72.1/PISK13-6-200-MC.txt` |
-   | `PISN13-8-200-WMC` | - | 23/23 | `checks/0.72.1/PISN13-8-200-WMC.txt` |
-   | `PISS14-4-200-MC` | - | 20/20 | `checks/0.72.1/PISS14-4-200-MC.txt` |
-   | `PISK14-5-200-WMC` | - | 23/23 | `checks/0.72.1/PISK14-5-200-WMC.txt` |
-   | `PISN14-6-200-MC` | - | 20/20 | `checks/0.72.1/PISN14-6-200-MC.txt` |
-   | `PISS14-8-200-WMC` | - | 23/23 | `checks/0.72.1/PISS14-8-200-WMC.txt` |
-   | `PISK15-4-200-MC` | - | 20/20 | `checks/0.72.1/PISK15-4-200-MC.txt` |
-   | `PISN15-5-200-WMC` | - | 23/23 | `checks/0.72.1/PISN15-5-200-WMC.txt` |
-   | `PISS15-6-200-MC` | - | 20/20 | `checks/0.72.1/PISS15-6-200-MC.txt` |
-   | `PISK15-8-200-WMC` | - | 23/23 | `checks/0.72.1/PISK15-8-200-WMC.txt` |
-   | `PISN16-4-200-MC` | - | 20/20 | `checks/0.72.1/PISN16-4-200-MC.txt` |
-   | `PISS16-5-200-WMC` | - | 23/23 | `checks/0.72.1/PISS16-5-200-WMC.txt` |
-   | `PISK16-6-200-MC` | - | 20/20 | `checks/0.72.1/PISK16-6-200-MC.txt` |
-   | `PISN16-8-200-WMC` | - | 23/23 | `checks/0.72.1/PISN16-8-200-WMC.txt` |
-   | `PISS16-10-200-MC` | - | 20/20 | `checks/0.72.1/PISS16-10-200-MC.txt` |
-   | `PISK20-5-200-WMC` | - | 23/23 | `checks/0.72.1/PISK20-5-200-WMC.txt` |
-   | `PISN20-6-200-MC` | - | 20/20 | `checks/0.72.1/PISN20-6-200-MC.txt` |
-   | `PISS20-8-200-WMC` | - | 23/23 | `checks/0.72.1/PISS20-8-200-WMC.txt` |
-   | `PISK20-10-200-MC` | - | 20/20 | `checks/0.72.1/PISK20-10-200-MC.txt` |
-   | `PISN25-8-200-WMC` | - | 23/23 | `checks/0.72.1/PISN25-8-200-WMC.txt` |
-   | `PISS25-10-200-MC` | - | 20/20 | `checks/0.72.1/PISS25-10-200-MC.txt` |
-   | `PISK25-12-200-WMC` | - | 23/23 | `checks/0.72.1/PISK25-12-200-WMC.txt` |
-   | `PISN25-15-200-MC` | - | 20/20 | `checks/0.72.1/PISN25-15-200-MC.txt` |
-   | `PISS25-16-200-WMC` | - | 23/23 | `checks/0.72.1/PISS25-16-200-WMC.txt` |
-   | `PISK30-10-200-MC` | - | 20/20 | `checks/0.72.1/PISK30-10-200-MC.txt` |
-   | `PISS25-12-200-MC` | - | 20/20 | `checks/0.72.1/PISS25-12-200-MC.txt` |
-   | `PISS25-16-200-MC` | - | 20/20 | `checks/0.72.1/PISS25-16-200-MC.txt` |
-   | `PISS8-4-200-WMC` | - | 23/23 | `checks/0.72.1/PISS8-4-200-WMC.txt` |
-   | `PISS14-4-200-WMC` | - | 23/23 | `checks/0.72.1/PISS14-4-200-WMC.txt` |
-   | `PISS16-10-200-WMC` | - | 23/23 | `checks/0.72.1/PISS16-10-200-WMC.txt` |
-   | `PISS25-15-200-WMC` | - | 23/23 | `checks/0.72.1/PISS25-15-200-WMC.txt` |
-   | `PISS20-8-400-MC` | - | 20/20 | `checks/0.72.1/PISS20-8-400-MC.txt` |
-   | `PISK25-8-400-WMC` | - | 23/23 | `checks/0.72.1/PISK25-8-400-WMC.txt` |
+   | `PISS6-3-200-MC` | - | 21/21 | `checks/0.72.1/PISS6-3-200-MC.txt` |
+   | `PISK8-3-200-WMC` | - | 24/24 | `checks/0.72.1/PISK8-3-200-WMC.txt` |
+   | `PISN8-4-200-MC` | - | 21/21 | `checks/0.72.1/PISN8-4-200-MC.txt` |
+   | `PISS10-3-200-WMC` | - | 24/24 | `checks/0.72.1/PISS10-3-200-WMC.txt` |
+   | `PISK10-4-200-MC` | - | 21/21 | `checks/0.72.1/PISK10-4-200-MC.txt` |
+   | `PISN12-3-200-WMC` | - | 24/24 | `checks/0.72.1/PISN12-3-200-WMC.txt` |
+   | `PISS12-4-200-MC` | - | 21/21 | `checks/0.72.1/PISS12-4-200-MC.txt` |
+   | `PISK12-5-200-WMC` | - | 24/24 | `checks/0.72.1/PISK12-5-200-WMC.txt` |
+   | `PISN12-6-200-MC` | - | 21/21 | `checks/0.72.1/PISN12-6-200-MC.txt` |
+   | `PISS13-5-200-WMC` | - | 24/24 | `checks/0.72.1/PISS13-5-200-WMC.txt` |
+   | `PISK13-6-200-MC` | - | 21/21 | `checks/0.72.1/PISK13-6-200-MC.txt` |
+   | `PISN13-8-200-WMC` | - | 24/24 | `checks/0.72.1/PISN13-8-200-WMC.txt` |
+   | `PISS14-4-200-MC` | - | 21/21 | `checks/0.72.1/PISS14-4-200-MC.txt` |
+   | `PISK14-5-200-WMC` | - | 24/24 | `checks/0.72.1/PISK14-5-200-WMC.txt` |
+   | `PISN14-6-200-MC` | - | 21/21 | `checks/0.72.1/PISN14-6-200-MC.txt` |
+   | `PISS14-8-200-WMC` | - | 24/24 | `checks/0.72.1/PISS14-8-200-WMC.txt` |
+   | `PISK15-4-200-MC` | - | 21/21 | `checks/0.72.1/PISK15-4-200-MC.txt` |
+   | `PISN15-5-200-WMC` | - | 24/24 | `checks/0.72.1/PISN15-5-200-WMC.txt` |
+   | `PISS15-6-200-MC` | - | 21/21 | `checks/0.72.1/PISS15-6-200-MC.txt` |
+   | `PISK15-8-200-WMC` | - | 24/24 | `checks/0.72.1/PISK15-8-200-WMC.txt` |
+   | `PISN16-4-200-MC` | - | 21/21 | `checks/0.72.1/PISN16-4-200-MC.txt` |
+   | `PISS16-5-200-WMC` | - | 24/24 | `checks/0.72.1/PISS16-5-200-WMC.txt` |
+   | `PISK16-6-200-MC` | - | 21/21 | `checks/0.72.1/PISK16-6-200-MC.txt` |
+   | `PISN16-8-200-WMC` | - | 24/24 | `checks/0.72.1/PISN16-8-200-WMC.txt` |
+   | `PISS16-10-200-MC` | - | 21/21 | `checks/0.72.1/PISS16-10-200-MC.txt` |
+   | `PISK20-5-200-WMC` | - | 24/24 | `checks/0.72.1/PISK20-5-200-WMC.txt` |
+   | `PISN20-6-200-MC` | - | 21/21 | `checks/0.72.1/PISN20-6-200-MC.txt` |
+   | `PISS20-8-200-WMC` | - | 24/24 | `checks/0.72.1/PISS20-8-200-WMC.txt` |
+   | `PISK20-10-200-MC` | - | 21/21 | `checks/0.72.1/PISK20-10-200-MC.txt` |
+   | `PISN25-8-200-WMC` | - | 24/24 | `checks/0.72.1/PISN25-8-200-WMC.txt` |
+   | `PISS25-10-200-MC` | - | 21/21 | `checks/0.72.1/PISS25-10-200-MC.txt` |
+   | `PISK25-12-200-WMC` | - | 24/24 | `checks/0.72.1/PISK25-12-200-WMC.txt` |
+   | `PISN25-15-200-MC` | - | 21/21 | `checks/0.72.1/PISN25-15-200-MC.txt` |
+   | `PISS25-16-200-WMC` | - | 24/24 | `checks/0.72.1/PISS25-16-200-WMC.txt` |
+   | `PISK30-10-200-MC` | - | 21/21 | `checks/0.72.1/PISK30-10-200-MC.txt` |
+   | `PISS25-12-200-MC` | - | 21/21 | `checks/0.72.1/PISS25-12-200-MC.txt` |
+   | `PISS25-16-200-MC` | - | 21/21 | `checks/0.72.1/PISS25-16-200-MC.txt` |
+   | `PISS8-4-200-WMC` | - | 24/24 | `checks/0.72.1/PISS8-4-200-WMC.txt` |
+   | `PISS14-4-200-WMC` | - | 24/24 | `checks/0.72.1/PISS14-4-200-WMC.txt` |
+   | `PISS16-10-200-WMC` | - | 24/24 | `checks/0.72.1/PISS16-10-200-WMC.txt` |
+   | `PISS25-15-200-WMC` | - | 24/24 | `checks/0.72.1/PISS25-15-200-WMC.txt` |
+   | `PISS20-8-400-MC` | - | 21/21 | `checks/0.72.1/PISS20-8-400-MC.txt` |
+   | `PISK25-8-400-WMC` | - | 24/24 | `checks/0.72.1/PISK25-8-400-WMC.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 57.
 
-2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-26 (9 rows agree, 0 corrected). Valid for the current sources.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer on 2026-12-28 (9 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -212,7 +212,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The edges of PISS, PISK and PISN are drawn sharp: the page prints only "C0.5 or less".
 - D and V of PISS, PISK and PISN are drawn at the middle of their printed limits; a real pipe lies anywhere within them.
 - PIPS is drawn at its nominal D; the printed limits are +/-0.5 mm. The edges of its bore are drawn sharp, as on the page.
-- Tap drills and bore-end shapes are not printed; their mouths, shoulders, flat planes and dependent volume are GAP, never checked.
+- The tap drill of a tapped end and the shoulder behind its thread are not printed in the catalog. They are drawn as appearance; their mouths, shoulders, flat planes and exact volume are GAP, never checked.
 - M5 on V4 and M12 on V10 use the existing bore; no additional drill cut is needed at the modeled midpoint of the V limits.
 - Short pipes whose thread regions meet, combined alterations, unlisted tap cells, D25/V6 and all PIPS alterations are refused.
 - PIPS with a wall of 0.5 mm is refused because its printed C0.5 leaves no end face.
@@ -226,7 +226,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.piss.pipe",
   "version": "0.2.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:d6f6287e153bba0cfc3c7d87ac7681b38dea4ba34e46322ac8d6067dd80dce3e"
+  "sources_hash": "sha256:60c80a57a7091f68a4868231fd8a4c216044ac996abbd6ae9b97ea7af6f93c48"
 }
 ```
 

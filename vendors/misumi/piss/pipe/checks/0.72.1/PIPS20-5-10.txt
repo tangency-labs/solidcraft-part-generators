@@ -27,5 +27,5 @@ PASS      C on the right end                              spec         1  got   
 PASS      threads                                         spec         0  got          0           [S1 2019 US p.2497]
 PASS      volume from the printed letters                 spec      2295  got  2295.4570  +-0.0459091 [S1 2019 US p.2497] mm3
 GAP       material, surface treatment and roughness       spec not checked  got          -           [S1 2019 US p.2497] stated on the page, not geometry
-PASS      number of holes, counted on the page            spec         1  got          1           [S1 p.2497] One round axial through bore D-2t. Two outside chamfers add no holes. Freshly reread directly on the page because PIPS was absent from the sealed CSV.
+PASS      number of holes, counted on the page            spec         1  got          1           [S1 p.2497] One round axial through bore D-2t. Two outside chamfers add no holes. Read directly on the page.
 28/28 passed, 1 declared gap (GAP rows: shown, not counted)
