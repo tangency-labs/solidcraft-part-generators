@@ -1,6 +1,6 @@
 # MISUMI CGL conveyor angle guide rails
 
-Draft recipe, code reader, and independent catalog-data checker for CGL-380.
+Example code: CGL-380.
 Source: 2019 US catalog pp.1293, S1 in sources.toml.
 
 No size is inferred for the unprinted bend radii.

@@ -1,6 +1,6 @@
 # MISUMI SGL no-hole steel guide rails
 
-Draft recipe, code reader, and independent catalog-data checker for SGLN-22-3-300.
+Example code: SGLN-22-3-300.
 Source: 2019 US catalog pp.1292, S1 in sources.toml.
 
 2H/3H/4H/5H hole patterns are not modeled; only N is offered.

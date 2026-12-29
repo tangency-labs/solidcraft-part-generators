@@ -1,6 +1,6 @@
 # MISUMI CGR round rod work guides
 
-Draft recipe, code reader, and independent catalog-data checker for CGR-380.
+Example code: CGR-380.
 Source: 2019 US catalog pp.1293, S1 in sources.toml.
 
 No size is inferred for the unspecified end chamfers.

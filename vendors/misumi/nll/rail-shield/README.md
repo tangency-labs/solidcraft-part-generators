@@ -1,6 +1,6 @@
 # MISUMI NLL L-shaped UHMW rail shields
 
-Draft recipe, code reader, and independent catalog-data checker for NLL3-800.
+Example code: NLL3-800.
 Source: 2019 US catalog pp.1204, S1 in sources.toml.
 
 Other shield profiles on the spread belong to other series and are not claimed.
