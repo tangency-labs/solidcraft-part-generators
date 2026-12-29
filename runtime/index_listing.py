@@ -36,6 +36,16 @@ def with_release(text: str, release: dict) -> str:
     return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
 
 
+def accepted(release: dict, schema: str | None) -> dict:
+    """The `release` block without the optional keys the index's own schema (its text) does not know: its pinned form allows no
+    other key, so a card picture (`artwork`) sent before the index has that field makes the whole listing invalid."""
+    if not schema:
+        return release
+    rel = json.loads(schema).get("properties", {}).get("release", {})
+    forms = [f["properties"] for f in rel.get("oneOf", [rel]) if "tag" in f.get("required", []) and f.get("properties")]
+    return {k: v for k, v in release.items() if any(k in f for f in forms)} if forms else release
+
+
 def branch(lib: dict) -> str:
     """The branch a NEW listing pull request is opened on. An open one is updated in place, whatever its branch."""
     return f"{lib['library']}-listing"
@@ -107,11 +117,11 @@ def pinned_tag(text: str | None) -> str | None:
 
 
 def pick_listing_pr(prs: list[dict], path: str, pinned_at) -> dict | None:
-    """The open listing pull request: among open pull requests that change `path`, the oldest whose branch pins a
-    release (pinned_at(head branch) -> tag or None). Pull requests that change the listing for another reason (e.g. to
-    make it track the latest release) pin nothing and are left alone."""
+    """The open listing pull request: among open pull requests that change `path` and nothing else, the oldest whose branch
+    pins a release (pinned_at(head branch) -> tag or None). A pull request that also changes the index itself (its schema,
+    checks or workflows) needs a decision of its own, so a version is never pushed onto it."""
     for pr in sorted(prs, key=lambda p: p["number"]):
-        if path in {f["path"] for f in pr.get("files", [])} and pinned_at(pr["headRefName"]):
+        if {f["path"] for f in pr.get("files", [])} == {path} and pinned_at(pr["headRefName"]):
             return pr
     return None
 
@@ -178,6 +188,8 @@ def open_pr(lib: dict, manifest: Path, index: str = INDEX) -> int:
             subprocess.run([*git, "remote", "set-url", "origin", f"https://x-access-token:{token}@github.com/{index}.git"], check=True)
         p = repo / listing_path(lib)
         old = json.loads(p.read_text())["release"]["tag"] if p.exists() else None
+        schema = repo / "schema" / "library.schema.json"
+        m["release"] = accepted(m["release"], schema.read_text() if schema.is_file() else None)
         text = with_release(p.read_text(), m["release"]) if p.exists() else json.dumps(m, indent=2, ensure_ascii=False) + "\n"
         if p.exists() and text == p.read_text():
             print(f"index: already lists {tag}")
