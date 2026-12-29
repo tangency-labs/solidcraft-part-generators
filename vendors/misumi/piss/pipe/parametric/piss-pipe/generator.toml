@@ -33,9 +33,6 @@ page = "2019 US p.2497"
 status = "needs_review"
 note = "Printed C 1.0 on both ends"
 
-[inputs]
-part_type = { choices = ["PISS", "PISK", "PISN", "PIPS"] }
-
 [rows."MC4"]
 source = "S1"
 page = "2019 US p.2497"
