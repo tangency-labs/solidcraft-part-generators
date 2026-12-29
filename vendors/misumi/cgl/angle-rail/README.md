@@ -16,7 +16,4 @@ The 8 and 10 labels span the full horizontal and vertical legs. The 1.5 label sp
 
 Not guaranteed: Bend radii are drawn but not dimensioned; omitted, with a sharp bend. Bend radius and volume are never checked. Polish is on the outside (+Z) of the horizontal leg; surface finish is not geometry.
 
-Nothing has been built in SolidCraft. Build, measurement, preview, proof, and independent
-catalog review remain outstanding. No review or check record is supplied.
-
 Not made, endorsed or checked by MISUMI.

@@ -16,7 +16,4 @@ The 12 label spans opposite outside tangencies of the round rod. L is end-plane 
 
 Not guaranteed: The drawing calls out 2-C without a chamfer size; both chamfers are omitted. Chamfers and volume are never checked. Surface roughness and material properties are not geometry.
 
-Nothing has been built in SolidCraft. Build, measurement, preview, proof, and independent
-catalog review remain outstanding. No review or check record is supplied.
-
 Not made, endorsed or checked by MISUMI.

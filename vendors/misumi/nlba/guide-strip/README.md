@@ -16,7 +16,4 @@ T is Z, W is Y, and L is X. All six faces are square, with no one-sided feature.
 
 Not guaranteed: Material properties and surface roughness are not geometry.
 
-Nothing has been built in SolidCraft. Build, measurement, preview, proof, and independent
-catalog review remain outstanding. No review or check record is supplied.
-
 Not made, endorsed or checked by MISUMI.

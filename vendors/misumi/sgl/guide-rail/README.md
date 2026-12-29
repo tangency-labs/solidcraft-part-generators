@@ -16,7 +16,4 @@ B is Y, T is Z, and L is X. N has no hole coordinates. For refused hole forms, G
 
 Not guaranteed: Black finish or electroless nickel plating and surface roughness are not geometry.
 
-Nothing has been built in SolidCraft. Build, measurement, preview, proof, and independent
-catalog review remain outstanding. No review or check record is supplied.
-
 Not made, endorsed or checked by MISUMI.
