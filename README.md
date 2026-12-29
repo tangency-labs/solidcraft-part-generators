@@ -331,6 +331,15 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [SKF single row cylindrical roller bearings NU 2 and NU 3](vendors/skf/nu/roller-bearing/) | skf.nu.roller-bearing | 0.1.0 | Reviewed | 72 | NU2, NU3 |
 | [SKF thin section deep groove ball bearings 618 and 619](vendors/skf/thin/ball-bearing/) | skf.thin.ball-bearing | 0.1.0 | Reviewed | 134 | 618, 619 |
 | [SKF single direction thrust ball bearings 511 and 512](vendors/skf/thrust/ball-bearing/) | skf.thrust.ball-bearing | 0.1.0 | Reviewed | 89 | 511, 512 |
+| [MISUMI CMF standard follower brackets](vendors/misumi/cmf/follower-bracket/) | misumi.cmf.follower-bracket | 0.1.0 | Reviewed | 12 | CMFB, CMF, CMFS |
+| [MISUMI CMFL L-shaped follower brackets](vendors/misumi/cmfl/follower-bracket/) | misumi.cmfl.follower-bracket | 0.1.0 | Reviewed | 15 | CMFLB, CMFL, CMFLS |
+| [MISUMI EDC shaft end caps](vendors/misumi/edc/shaft-end-cap/) | misumi.edc.shaft-end-cap | 0.1.0 | Reviewed | 27 | EDCB, EDCM, EDCS |
+| [MISUMI standard composite cover panels](vendors/misumi/hfpal/composite-cover/) | misumi.hfpal.composite-cover | 0.1.0 | Reviewed | 5 | HFPAL, HFPALT, HFPSTW, HFPSTB, HFPSLW, … |
+| [MISUMI standard aluminum panels](vendors/misumi/paal/aluminum-panel/) | misumi.paal.aluminum-panel | 0.1.0 | Reviewed | 5 | PAAL |
+| [MISUMI standard steel panels](vendors/misumi/past/steel-panel/) | misumi.past.steel-panel | 0.1.0 | Reviewed | 3 | PAST |
+| [MISUMI standard stainless steel panels](vendors/misumi/pasus/stainless-panel/) | misumi.pasus.stainless-panel | 0.1.0 | Reviewed | 15 | PASUS, PHSUS, PMSUS |
+| [MISUMI standard rectangular plywood boards](vendors/misumi/pbd/plywood-board/) | misumi.pbd.plywood-board | 0.1.0 | Reviewed | 6 | PBD, MPBD |
+| [MISUMI standard PET plates](vendors/misumi/pya/pet-plate/) | misumi.pya.pet-plate | 0.1.0 | Reviewed | 25 | PYA, PYBA, PYDA, PYTA, PYBTA, … |
 
 <!-- generators:end -->
 
