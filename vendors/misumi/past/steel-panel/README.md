@@ -1,6 +1,6 @@
 # MISUMI standard steel panels
 
-Draft generator based only on the public 2019 US catalog, printed p.3034 and its continuation.
+Based only on the public 2019 US catalog, printed p.3034 and its continuation.
 3 sample codes cover every type and thickness row. A and B use the printed whole millimeter ranges in data/types.csv.
 A must be at least B. Only the listed standard rectangular types are offered: PAST.
 Ordering form: {type}-{A}-{B}-{T}. Example: `PAST-600-400-1`.
