@@ -3,13 +3,13 @@ reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-25"
 commit = "a0c8731e19a0838d30f27336fb54672ae7738388"
-sources_hash = "sha256:9e5accd48aa8126cdac6ff7e1754ee175c61d60df51e8fd62b09d0e21edcc24a"
-method = "Rendered the pages 15, 36, 39, 74 and 75 of the catalog and wrote down from the drawing where each letter begins and ends, which side each feature is on and the holes of the end view, before opening the recipe and the check. Compared the data tables with the text of the pages by script and read unclear cells by eye. Compared the rows of the recipe and of the code reader with the data by script. Measured the scaled sizes again from the coordinates of the vector drawing. Not done: no part was built or measured, tools/check and tools/row-check were not run, and the hole counts were not compared with a built part."
+sources_hash = "sha256:82223aaf22ee4c4f69727e8882966f2f74ffbc0e3127355d7251bdf6a1d0b2cb"
+method = "Rendered the pages 15, 36, 39, 74 and 75 of the catalog and wrote down from the drawing where each letter begins and ends, which side each feature is on and the holes of the end view, before opening the recipe and the check. Compared the data tables with the text of the pages by script and read unclear cells by eye. Compared the rows of the recipe and of the code reader with the data by script. Measured the scaled sizes again from the coordinates of the vector drawing. Not done: no part was built or measured, tools/check and tools/row-check were not run, and the hole counts were not compared with a built part. On 2026-12-28 another reader compared the change that removed the smaller nut diameter and RDI's fit for D, and the recipe, with the saved notes of 2026-12-25, not with the page."
 
 [[row]]
 id = 1
 verdict = "agree"
-note = "pp.74-75: 61 models, 305 cells of data/sizes.csv and also model, diameter, lead, circuits and page compared with the page text by script: no difference, no printed model missing. Where two nut diameters are printed the larger one is the size and the smaller one stands in its own column; the README and not_guaranteed say that the larger one is drawn."
+note = "pp.74-75: 61 models, 305 cells of data/sizes.csv and also model, diameter, lead, circuits and page compared with the page text by script: no difference, no printed model missing. Where two nut diameters are printed the larger one is the size and is in the table. The smaller one is no longer in data/sizes.csv (column removed on 2026-12-28); the README and not_guaranteed say that the larger one is drawn."
 
 [[row]]
 id = 2

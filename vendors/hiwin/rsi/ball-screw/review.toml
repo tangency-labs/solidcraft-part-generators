@@ -3,13 +3,13 @@ reviewer = "independent second reader"
 author = "generator author"
 date = "2026-12-25"
 commit = "a0c8731e19a0838d30f27336fb54672ae7738388"
-sources_hash = "sha256:c3dc145161f09f4e62a997b488583b83810c2b1a70a6994567107cb5d9132ed3"
-method = "Rendered the pages 15, 36, 39, 70 and 71 of the catalog and wrote down from the drawing where each letter begins and ends, which side each feature is on and the holes of the end view, before opening the recipe and the check. Compared the data tables with the text of the pages by script and read unclear cells by eye. Compared the rows of the recipe and of the code reader with the data by script. Not done: no part was built or measured, tools/check and tools/row-check were not run, and the hole counts were not compared with a built part."
+sources_hash = "sha256:169339f9700b3d82f92242b11e3ebea77b3ed68884845d1fc9cd37b50e89419c"
+method = "Rendered the pages 15, 36, 39, 70 and 71 of the catalog and wrote down from the drawing where each letter begins and ends, which side each feature is on and the holes of the end view, before opening the recipe and the check. Compared the data tables with the text of the pages by script and read unclear cells by eye. Compared the rows of the recipe and of the code reader with the data by script. Not done: no part was built or measured, tools/check and tools/row-check were not run, and the hole counts were not compared with a built part. On 2026-12-28 another reader compared the change that removed the smaller nut diameter and refused one model, and the recipe, with the saved notes of 2026-12-25, not with the page."
 
 [[row]]
 id = 1
 verdict = "agree"
-note = "pp.70-71: 61 models, 366 cells of data/sizes.csv and also model, diameter, lead, circuits and page compared with the page text by script: no difference, no printed model missing. Where two nut diameters are printed the larger one is the size and the smaller one stands in its own column; the README and not_guaranteed say that the larger one is drawn. 2 K1 + K = L in every row."
+note = "pp.70-71: 61 models, 366 cells of data/sizes.csv and also model, diameter, lead, circuits and page compared with the page text by script: no difference, no printed model missing. Where two nut diameters are printed the larger one is the size and is in the table. The smaller one is no longer in data/sizes.csv (column removed on 2026-12-28); the README and not_guaranteed say that the larger one is drawn. Model 16-2T4 stays in the table and is refused through data/refused.csv: its second nut diameter could not be confirmed. 2 K1 + K = L in every row."
 
 [[row]]
 id = 2
