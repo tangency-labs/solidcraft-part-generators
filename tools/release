@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tools/release [--pack ID] [--out DIR] [--tag TAG] [--commit SHA] [--keep] [--jobs N]: pack the parts-library release described in library.toml.
 
-With release-packs.toml a release is several zips: the library itself, with the generator packages and one ready-made part of each
+With release-packs.toml a release is several zips: the library itself, with the generator packages and one ready-made design (.sc) of each
 generator (plain tools/release; SolidCraft's Parts Library panel hides packages, so without those parts it would look empty), and one
 zip of all ready-made parts per pack (--pack ID), each made by a run of its own. Without that file the library holds everything.
 
@@ -104,7 +104,7 @@ if a.summary:
             reports.append(json.loads(f.read_text()))
         else:
             missing.append(name)
-    print("| File | Families | Parts (.sc and .step) | Packages | Entries | MB | Unpacked MB | Minutes |\n|---|---|---|---|---|---|---|---|")
+    print("| File | Families | Parts | Packages | Entries | MB | Unpacked MB | Minutes |\n|---|---|---|---|---|---|---|---|")
     for r in reports:
         print(f"| {r['asset']} | {r['families']} | {r['codes']} | {len(r['packages'])} | {r['entries']} | {r['size'] / 1e6:.0f} | {r['unpacked'] / 1e6:.0f} | {r['seconds'] / 60:.0f} |")
     wrong = [f"missing: {m}" for m in missing] + release_packs.uncovered(reports)
@@ -171,6 +171,11 @@ for g in members[pack["id"]] if pack else registry.generators():
             print(line, flush=True)
         else:
             problems.append(line)
+    if one_part:
+        # The Parts Library panel draws a STEP file's tile from the model, and with SolidCraft 0.77.0 that tile, and often the design's
+        # beside it, stayed blank. A design carries its own picture; the STEP files are in the packs.
+        for step in gdir.glob("*.step"):
+            step.unlink()
     designs[g.id] = {tomllib.loads((g.dir / "parametric" / d / "generator.toml").read_text())["id"]: k for d, k in made.items() if d}
     shutil.copyfile(g.dir / "PROVENANCE.md", gdir / "README.md")
     if (g.dir / "preview.png").exists():
@@ -208,8 +213,8 @@ if not one_part:
 else:
     body = [f"Version {ver}, built with SolidCraft {sc.VER}. Each generator makes parts from the manufacturer's published catalog dimensions.",
             "Its PROVENANCE.md says which catalog pages its numbers come from, how they were verified, and what is not guaranteed",
-            "(appearance details such as colors and unprinted chamfers). One tested part of each family is here ready-made, as .sc and STEP;",
-            f"all of them are in the catalog-parts-*.zip files of the same release: {lib['homepage']}/releases/tag/{tag}."]
+            "(appearance details such as colors and unprinted chamfers). One tested part of each family is here ready-made, as .sc;",
+            f"all of them, as .sc and STEP, are in the catalog-parts-*.zip files of the same release: {lib['homepage']}/releases/tag/{tag}."]
 lines = [f"# {title}", "", lib["description"], "", *body, "", *table]
 for v, f, g, level, n in rows:
     lines.append(f"| {v}/{f} | `{g.id}` {g.manifest['version']} | {level} | {n} |")
