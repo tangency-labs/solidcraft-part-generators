@@ -1,0 +1,17 @@
+{"commands": [
+{"command": "parameters.add", "params": {"name": "nominal", "expression": "2.0", "unit": "text"}},
+{"command": "parameters.add", "params": {"name": "inner_d", "expression": "2.3", "unit": "mm"}},
+{"command": "parameters.add", "params": {"name": "thick", "expression": "0.1", "unit": "mm"}},
+{"command": "parameters.add", "params": {"name": "length", "expression": "20", "unit": "mm"}},
+{"command": "component.create", "params": {"name": "Unshrunk tube"}},
+{"command": "sketch.create", "params": {"plane": "XY", "name": "TubeSection"}},
+{"command": "sketch.line", "params": {"points": [[0, "inner_d/2"], ["length", "inner_d/2"], ["length", "inner_d/2+thick"], [0, "inner_d/2+thick"]], "closed": true}},
+{"command": "sketch.finish", "params": {}},
+{"command": "solid.revolve", "params": {"sketch": "TubeSection", "axis": "X", "angle": "360 deg", "name": "TubeRevolve", "body_name": "Main"}},
+{"command": "config.configure", "params": {"params": ["inner_d", "thick", "length"], "features": []}},
+{"command": "config.row", "params": {"name": "0.8", "values": {"param:inner_d": "0.8", "param:thick": "0.1", "param:length": "20"}}},
+{"command": "config.row", "params": {"name": "1.0", "values": {"param:inner_d": "1.4", "param:thick": "0.1", "param:length": "20"}}},
+{"command": "config.row", "params": {"name": "1.5", "values": {"param:inner_d": "1.9", "param:thick": "0.1", "param:length": "20"}}},
+{"command": "config.row", "params": {"name": "2.0", "values": {"param:inner_d": "2.3", "param:thick": "0.1", "param:length": "20"}}},
+{"command": "config.activate", "params": {"row": "2.0"}}
+]}

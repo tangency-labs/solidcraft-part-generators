@@ -3251,6 +3251,45 @@
    "sources_hash": "sha256:b54dd9a40a5e741fbb451a8c0bc5d2eff82abfa62b68f359c9226a03a40c3681"
   },
   {
+   "id": "misumi.bba.setup-plate",
+   "name": "MISUMI BBA setup plates",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "BBA setup plates"
+   ],
+   "keywords": [
+    "catalog accessory",
+    "machine frame"
+   ],
+   "prefixes": [
+    "BBA"
+   ],
+   "valid_codes": 14,
+   "matches": [
+    {
+     "id": "bba",
+     "generator": "bba-setup-plate-4-120-120",
+     "pattern": "^BBA[0-9]+(?:-[0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "BBA4-120-120",
+      "BBA4-150-150"
+     ],
+     "negative_examples": [
+      "BBA",
+      "BBAA"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/bba/setup-plate",
+   "level": "Reviewed",
+   "sources_hash": "sha256:2583463dbbaa5b3f0f128f11061f7c11094b51011928dbcb38c3e8338d938d56"
+  },
+  {
    "id": "misumi.bch.ball-roller",
    "name": "MISUMI ball rollers and ball roller units (BCHG to BCHH, BUHL, BUHA)",
    "version": "0.1.1",
@@ -5622,6 +5661,90 @@
    "sources_hash": "sha256:31f74bf18ddb675a5dcae6ca7be9a049f361eb6f48f29fb582b6a3a0af4147dd"
   },
   {
+   "id": "misumi.cgl.angle-rail",
+   "name": "MISUMI CGL conveyor angle guide rails",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "conveyor angle guide rails",
+    "CGL"
+   ],
+   "keywords": [
+    "conveyor",
+    "guide"
+   ],
+   "prefixes": [
+    "CGL"
+   ],
+   "valid_codes": 9,
+   "matches": [
+    {
+     "id": "cgl-angle-rail",
+     "generator": "cgl-angle-rail",
+     "pattern": "^(?P<type>CGL)-(?P<tail>[A-Z0-9.\\-]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "CGL-380"
+     ],
+     "negative_examples": [
+      "UNLISTED"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cgl/angle-rail",
+   "level": "Reviewed",
+   "sources_hash": "sha256:23211d1bea2a4f1d762f0d1aaee578307728a00e46b7e5992990efdb4d3e9ca8"
+  },
+  {
+   "id": "misumi.cgr.round-guide",
+   "name": "MISUMI CGR round rod work guides",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "round rod work guides",
+    "CGR"
+   ],
+   "keywords": [
+    "conveyor",
+    "guide"
+   ],
+   "prefixes": [
+    "CGR"
+   ],
+   "valid_codes": 9,
+   "matches": [
+    {
+     "id": "cgr-round-guide",
+     "generator": "cgr-round-guide",
+     "pattern": "^(?P<type>CGR)-(?P<tail>[A-Z0-9.\\-]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "CGR-380"
+     ],
+     "negative_examples": [
+      "UNLISTED"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cgr/round-guide",
+   "level": "Reviewed",
+   "sources_hash": "sha256:b2eae6fa2f6ff526b5b24c2c68aa05a521e0464e82423fcbb5b658ebb8c5891c"
+  },
+  {
    "id": "misumi.ckz.caster",
    "name": "MISUMI casters: plate mount (CKZJ, CKZK, CGZJ) and screw-in (CSTUN, CSTUNS)",
    "version": "0.1.1",
@@ -6917,6 +7040,55 @@
    "sources_hash": "sha256:d7df0375ca1f2365003c53c61c9e06f0deac7cf64bebb3890696e6f27a088d0c"
   },
   {
+   "id": "misumi.fcl.plain-pivot-pin",
+   "name": "MISUMI FCL AA plain pivot pins",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "FCL AA plain pivot pins"
+   ],
+   "keywords": [
+    "plain-pivot-pin"
+   ],
+   "prefixes": [
+    "FCL",
+    "FCLH",
+    "PFCL",
+    "PFCLH",
+    "GFCL",
+    "FCLS",
+    "FCLSH",
+    "GFCLSH"
+   ],
+   "valid_codes": 146,
+   "matches": [
+    {
+     "id": "fcl-plain-pivot-pin",
+     "generator": "fcl-plain-pivot-pin",
+     "pattern": "^(?P<typ>GFCLSH|PFCLH|FCLSH|PFCL|GFCL|FCLH|FCLS|FCL)AA-D(?P<size>[A-Za-z0-9.]+)-L(?P<value>[A-Za-z0-9.]+)(?:-(?P<alt>[A-Za-z0-9]+))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{typ}",
+      "size": "{size}",
+      "alt": "{alt}",
+      "value": "{value}"
+     },
+     "examples": [
+      "FCLAA-D3-L20-DKC"
+     ],
+     "negative_examples": [
+      "NOTACODE"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/fcl/plain-pivot-pin",
+   "level": "Reviewed",
+   "sources_hash": "sha256:6f7b3d89fec13bb0582f9784d96d48a2c46d2df54a96584aa4d497a2de6a580c"
+  },
+  {
    "id": "misumi.fjkb.leveling-bolt",
    "name": "MISUMI leveling bolts (FJKB square end, FJKC hexagon end, FJKF flanged tip)",
    "version": "0.1.0",
@@ -7128,6 +7300,48 @@
    "path": "vendors/misumi/fncl/metal-collar",
    "level": "Reviewed",
    "sources_hash": "sha256:ddc6810d26fa7efe5d18dd59a68b70fda9e3a3558f9fcd7450975d9b0834c4bc"
+  },
+  {
+   "id": "misumi.fsrp.chute-plate",
+   "name": "MISUMI FSRP flat chute plates",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "flat chute plates",
+    "FSRP"
+   ],
+   "keywords": [
+    "conveyor",
+    "guide"
+   ],
+   "prefixes": [
+    "FSRP"
+   ],
+   "valid_codes": 7,
+   "matches": [
+    {
+     "id": "fsrp-chute-plate",
+     "generator": "fsrp-chute-plate",
+     "pattern": "^(?P<type>FSRP)(?P<tail>[A-Z0-9.\\-]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "FSRP0.8-300-200"
+     ],
+     "negative_examples": [
+      "UNLISTED"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/fsrp/chute-plate",
+   "level": "Reviewed",
+   "sources_hash": "sha256:74442a821963890caaee0385d946a9d74900ce5221de4e661489a088bd48fa55"
   },
   {
    "id": "misumi.funt.fine-u-nut",
@@ -18414,6 +18628,90 @@
    "sources_hash": "sha256:f92bede5cb983d55ac92ba037257ea2aedb6292bcbfcd260d6ebc5fa85294056"
   },
   {
+   "id": "misumi.nlba.guide-strip",
+   "name": "MISUMI NLBA UHMW no-hole guide strips",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "UHMW no-hole guide strips",
+    "NLBA"
+   ],
+   "keywords": [
+    "conveyor",
+    "guide"
+   ],
+   "prefixes": [
+    "NLBA"
+   ],
+   "valid_codes": 28,
+   "matches": [
+    {
+     "id": "nlba-guide-strip",
+     "generator": "nlba-guide-strip",
+     "pattern": "^(?P<type>NLBA)(?P<tail>[A-Z0-9.\\-]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "NLBA5-25-1200"
+     ],
+     "negative_examples": [
+      "UNLISTED"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/nlba/guide-strip",
+   "level": "Reviewed",
+   "sources_hash": "sha256:fec073927c6fa096dc51f52cd9d4040aacd9b46d433ea147ab1b9f4224c28b6d"
+  },
+  {
+   "id": "misumi.nll.rail-shield",
+   "name": "MISUMI NLL L-shaped UHMW rail shields",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "L-shaped UHMW rail shields",
+    "NLL"
+   ],
+   "keywords": [
+    "conveyor",
+    "guide"
+   ],
+   "prefixes": [
+    "NLL"
+   ],
+   "valid_codes": 4,
+   "matches": [
+    {
+     "id": "nll-rail-shield",
+     "generator": "nll-rail-shield",
+     "pattern": "^(?P<type>NLL)(?P<tail>[A-Z0-9.\\-]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "NLL3-800"
+     ],
+     "negative_examples": [
+      "UNLISTED"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/nll/rail-shield",
+   "level": "Reviewed",
+   "sources_hash": "sha256:f592d9e417ccfacb4db82ea40e28beea525ebc2374e4687e84aa0ff102e42de9"
+  },
+  {
    "id": "misumi.nmm.plastic-knob",
    "name": "MISUMI plastic knobs (mushroom, butterfly, wing, three, star, cross, five and six lobed)",
    "version": "0.1.0",
@@ -23694,6 +23992,49 @@
    "sources_hash": "sha256:46ad2163d6ca68d82f6ae93ab55d6388a67ce869c93308d48432c886fdbb842f"
   },
   {
+   "id": "misumi.sgl.guide-rail",
+   "name": "MISUMI SGL no-hole steel guide rails",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "no-hole steel guide rails",
+    "SGL"
+   ],
+   "keywords": [
+    "conveyor",
+    "guide"
+   ],
+   "prefixes": [
+    "SGL",
+    "SGLM"
+   ],
+   "valid_codes": 34,
+   "matches": [
+    {
+     "id": "sgl-guide-rail",
+     "generator": "sgl-guide-rail",
+     "pattern": "^(?P<type>SGL|SGLM)(?P<tail>[A-Z0-9.\\-]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{type}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "SGLN-22-3-300"
+     ],
+     "negative_examples": [
+      "UNLISTED"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sgl/guide-rail",
+   "level": "Reviewed",
+   "sources_hash": "sha256:63440b77e530b3afbf4cdf513b8e9d15921dc46c91c5ad63f20ba8d6320b7824"
+  },
+  {
    "id": "misumi.sgra.gib",
    "name": "MISUMI grooved gibs (SGRA and SGRB)",
    "version": "0.1.0",
@@ -27164,6 +27505,47 @@
    "path": "vendors/misumi/tfzb/ptfe-bushing",
    "level": "Reviewed",
    "sources_hash": "sha256:e9e6d86f03956f8718ba67cbc4db6a2772ed3d384ee05b576da3944627b50e87"
+  },
+  {
+   "id": "misumi.thus.heat-shrink-tube",
+   "name": "MISUMI THUS unshrunk heat-shrink tubes",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "THUS unshrunk heat-shrink tubes"
+   ],
+   "keywords": [
+    "catalog accessory",
+    "machine frame"
+   ],
+   "prefixes": [
+    "THUS"
+   ],
+   "valid_codes": 4,
+   "matches": [
+    {
+     "id": "thus",
+     "generator": "thus-heat-shrink-tube",
+     "pattern": "^THUS[0-9.]+$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "THUS0.8",
+      "THUS1.0",
+      "THUS1.5",
+      "THUS2.0"
+     ],
+     "negative_examples": [
+      "THUS",
+      "THUSA"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/thus/heat-shrink-tube",
+   "level": "Reviewed",
+   "sources_hash": "sha256:aaf7ea911bd84ff96f73355ddc67f3c554af2969f5d616d24187ab6b2cc7265b"
   },
   {
    "id": "misumi.tns.chain-tensioner",

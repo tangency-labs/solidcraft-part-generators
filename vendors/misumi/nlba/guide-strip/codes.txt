@@ -1,0 +1,37 @@
+NLBA3-10-100
+NLBA20-40-1800
+NLBA3-10-300
+NLBA3-15-300
+NLBA3-20-300
+NLBA3-25-300
+NLBA5-15-300
+NLBA5-20-300
+NLBA5-25-300
+NLBA5-30-300
+NLBA5-35-300
+NLBA8-20-300
+NLBA8-25-300
+NLBA8-30-300
+NLBA8-35-300
+NLBA8-40-300
+NLBA10-20-300
+NLBA10-25-300
+NLBA10-30-300
+NLBA10-35-300
+NLBA10-40-300
+NLBA15-25-300
+NLBA15-30-300
+NLBA15-35-300
+NLBA15-40-300
+NLBA20-30-300
+NLBA20-35-300
+NLBA20-40-300
+!NLBA3-30-100  # size combination is not listed on p.1202
+!NLBA4-15-100  # size combination is not listed on p.1202
+!NLBA5-25-99  # length is outside the printed range or increment on p.1202
+!NLBA5-25-1801  # length is outside the printed range or increment on p.1202
+!NLBA5-25-100.5  # length must be written as whole millimeters
+!NLBA5-25-X  # length must be written as whole millimeters
+!NLBA5-25100  # missing separator; use 5-25-100
+!NLBA5-25-100-TCC5  # use NLBA5-25-1200 with the printed size fields and separators
+!NLBA05-25-100  # size combination is not listed on p.1202

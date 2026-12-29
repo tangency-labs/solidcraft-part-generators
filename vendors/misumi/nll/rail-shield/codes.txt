@@ -1,0 +1,11 @@
+NLL3-50
+NLL5-9900
+NLL3-300
+NLL5-300
+!NLL4-100  # size combination is not listed on p.1204
+!NLL3-49  # length is outside the printed range or increment on p.1204
+!NLL5-9901  # length is outside the printed range or increment on p.1204
+!NLL3-100.5  # length must be written as whole millimeters
+!NLL3-X  # length must be written as whole millimeters
+!NLL3-0100  # length must be written as whole millimeters
+!NLL3100  # missing separator; use 3-100

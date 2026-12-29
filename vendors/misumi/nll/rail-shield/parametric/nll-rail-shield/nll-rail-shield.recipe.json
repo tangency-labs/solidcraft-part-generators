@@ -1,0 +1,18 @@
+{"commands": [
+{"command": "parameters.add", "params": {"name": "part_type", "expression": "NLL", "unit": "text", "comment": "Ordering text"}},
+{"command": "parameters.add", "params": {"name": "tail_code", "expression": "5-300", "unit": "text", "comment": "Ordering text"}},
+{"command": "parameters.add", "params": {"name": "length", "expression": "300", "unit": "mm", "comment": "Nominal catalog dimension; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "width", "expression": "7", "unit": "mm", "comment": "Nominal catalog dimension; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "height", "expression": "20", "unit": "mm", "comment": "Nominal catalog dimension; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "wall", "expression": "5", "unit": "mm", "comment": "Nominal catalog dimension; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "lip", "expression": "2", "unit": "mm", "comment": "Nominal catalog dimension; see sources.toml"}},
+{"command": "component.create", "params": {"name": "L-shaped UHMW rail shields"}},
+{"command": "sketch.create", "params": {"plane": "YZ", "name": "RailSection"}},
+{"command": "sketch.line", "params": {"points": [[0, 0], ["wall", 0], ["wall", "height-lip"], ["width", "height-lip"], ["width", "height"], [0, "height"]], "closed": true}},
+{"command": "sketch.finish", "params": {}},
+{"command": "solid.extrude", "params": {"name": "Rail", "distance": "length", "body_name": "Main", "operation": "new"}},
+{"command": "config.configure", "params": {"params": ["part_type", "tail_code", "length", "width", "height", "wall", "lip"], "features": []}},
+{"command": "config.row", "params": {"name": "3", "values": {"param:width": "5", "param:height": "20", "param:wall": "3", "param:lip": "2"}}},
+{"command": "config.row", "params": {"name": "5", "values": {"param:width": "7", "param:height": "20", "param:wall": "5", "param:lip": "2"}}},
+{"command": "config.activate", "params": {"row": "5"}}
+]}

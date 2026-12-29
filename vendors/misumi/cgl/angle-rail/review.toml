@@ -1,0 +1,24 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:23211d1bea2a4f1d762f0d1aaee578307728a00e46b7e5992990efdb4d3e9ca8"
+method = "Read local PDF drawings rendered with pypdfium2 and recorded dimension endpoints and sides for all families before opening any generator folder; sealed those endpoint notes with SHA-256. Compared every data CSV cell by script with the supplied sealed independent reading where represented, explicitly distinguishing code metadata, declared appearance choices and derived values from printed dimensions. Reread changed rows and source claims on the local page images, then statically traced the recipe, Rhai reader, Python reader, checker and row map. Compared mapped configuration values and reader-table projections by a separate script. Nothing was built or measured in SolidCraft; no geometry check, lint or test suite was run. Hole entries are catalog readings, not measured hole lists. No person review is asserted."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All size and limit cells equal the sealed p.1293 reading: overall width 8, overall height 10, uniform wall/lip 1.5, C2, L150-1000 in steps of 5 with +1/0. The recipe puts the web at Y=0 and top leg toward +Y at +Z. Four separate C2 cuts occur at the two free-edge corners of each leg. The corrected checker uses overall width/height rather than unprinted B/T labels. Its plane checks locate the wall, lip and four cuts on those same features."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "The p.1293 bend is drawn rounded but has no printed radius. The sharp bend is declared an omission; no radius or dependent volume is passed as a printed dimension. No holes are shown."
+
+[[holes]]
+codes = "CGL-[0-9]+"
+holes = 0
+source = "S1"
+page = "1293"
+note = "No holes in the angle section or length views. Four C2 free-edge corner clips are open cuts, not holes."

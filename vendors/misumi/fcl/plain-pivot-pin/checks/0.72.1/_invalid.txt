@@ -1,0 +1,10 @@
+FCLAA-D3-L4-DKC	FCLAA-D3-L4-DKC: length is outside the printed range 5 to 60 (2019 US catalog p.951)
+FCLAA-D3-L61-DKC	FCLAA-D3-L61-DKC: length is outside the printed range 5 to 60 (2019 US catalog p.951)
+FCLAA-D3-L20.01-DKC	FCLAA-D3-L20.01-DKC: use 0.1 mm steps for length (2019 US catalog p.951)
+FCLAA-D3-LA-DKC	FCLAA-D3-LA-DKC: use 0.1 mm steps for length (2019 US catalog p.951)
+FCLAA-D3-L0-DKC	FCLAA-D3-L0-DKC: use 0.1 mm steps for length (2019 US catalog p.951)
+FCLAA-D3-L000-DKC	FCLAA-D3-L000-DKC: use 0.1 mm steps for length (2019 US catalog p.951)
+FCLAA-D3-L9999999999999999999-DKC	FCLAA-D3-L9999999999999999999-DKC: use 0.1 mm steps for length (2019 US catalog p.951)
+FCLAA-D3-L20	FCLAA-D3-L20: only the DKC h6 version is modeled; use FCLAA-D3-L20-DKC (2019 US catalog p.951)
+FCLAA-D3-L20-LKC	FCLAA-D3-L20-LKC: only the DKC h6 version is modeled; use FCLAA-D3-L20-DKC (2019 US catalog p.951)
+FCLAA-D99-L20-DKC	`FCLAA-D99-L20-DKC` is not a MISUMI FCL AA plain pivot pins ordering code

@@ -1,0 +1,84 @@
+
+[[rows]]
+designs = ["bba-setup-plate-4-120-120"]
+data = "parameters.csv"
+key = "{key}"
+same = true
+
+[[rows]]
+designs = ["bba-setup-plate-4-150-150"]
+data = "parameters.csv"
+key = "{key}"
+same = true
+
+[[rows]]
+designs = ["bba-setup-plate-4-120-200"]
+data = "parameters.csv"
+key = "{key}"
+same = true
+
+[[rows]]
+designs = ["bba-setup-plate-4-150-200"]
+data = "parameters.csv"
+key = "{key}"
+same = true
+
+[[rows]]
+designs = ["bba-setup-plate-4-120-300"]
+data = "parameters.csv"
+key = "{key}"
+same = true
+
+[[rows]]
+designs = ["bba-setup-plate-4-150-300"]
+data = "parameters.csv"
+key = "{key}"
+same = true
+
+[[rows]]
+designs = ["bba-setup-plate-4-200-300"]
+data = "parameters.csv"
+key = "{key}"
+same = true
+
+[[rows]]
+designs = ["bba-setup-plate-6-120-120"]
+data = "parameters.csv"
+key = "{key}"
+same = true
+
+[[rows]]
+designs = ["bba-setup-plate-6-150-150"]
+data = "parameters.csv"
+key = "{key}"
+same = true
+
+[[rows]]
+designs = ["bba-setup-plate-6-120-200"]
+data = "parameters.csv"
+key = "{key}"
+same = true
+
+[[rows]]
+designs = ["bba-setup-plate-6-150-200"]
+data = "parameters.csv"
+key = "{key}"
+same = true
+
+[[rows]]
+designs = ["bba-setup-plate-6-120-300"]
+data = "parameters.csv"
+key = "{key}"
+same = true
+
+[[rows]]
+designs = ["bba-setup-plate-6-150-300"]
+data = "parameters.csv"
+key = "{key}"
+same = true
+
+[[rows]]
+designs = ["bba-setup-plate-6-200-300"]
+data = "parameters.csv"
+key = "{key}"
+same = true

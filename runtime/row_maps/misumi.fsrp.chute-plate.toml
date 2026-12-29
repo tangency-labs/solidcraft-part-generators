@@ -1,0 +1,7 @@
+[[rows]]
+designs = ["fsrp-chute-plate"]
+data = "sizes.csv"
+key = "{key}"
+[rows.values]
+width = "width"
+height = "height"
