@@ -2,14 +2,14 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer (second reader)"
 author = "AI writing lane"
 date = "2026-12-29"
-commit = "1cbc406b88c357d84c64407aaa18b99669d6c39a"
-sources_hash = "sha256:5de0699f24f9deda6fc956a64323ea32fabe62e7ee34c60f113bd9e44b29caeb"
+commit = "a71dfef56ef1e6959aca4bcd713ccd16b593ce12"
+sources_hash = "sha256:29258bac75fd8ae4ce50e3c3d4434b6754b9368a23058f66e71be78ecaf14268"
 method = "Pages 724, 725 and 2378 rendered large from the pinned PDFs and read cell by cell (every table, every drawing dimension, the hole counts) before any file of the generator was opened; then data/, sources.toml, the recipes, the code parser, src/check.py and the README were compared with that reading. The scaled track nose was compared by eye and pixel count on a 9x render. No geometry was built and no SolidCraft tool was run."
 
 [[row]]
 id = 1
 verdict = "agree"
-note = "All cells of data/wheels.csv match the printed table: A, B, d, D, MDW Inside and Outside, (G), (H), one merged K 0.229, loads, seals. A, MDW Inside and MDW Outside give lands of 0.228, 0.203 and 0.305 mm, so K fits No. 1 only, as the note says. The drawing dimensions D twice: (D), in parentheses, between E and F in the groove detail, and D +-0.051 on the side view, whose lines are at the corners of bevel and side face. src/check.py declares the corner row a GAP and says the page does not dimension D there; that is wrong (it followed an earlier mistaken remark of this review) and the row should be compared again."
+note = "All cells of data/wheels.csv match the printed table: A, B, d, D, MDW Inside and Outside, (G), (H), one merged K 0.229, loads, seals. A, MDW Inside and MDW Outside give lands of 0.228, 0.203 and 0.305 mm, so K fits No. 1 only. The side view dimensions D +-0.051 at the corners of bevel and side face; the groove detail prints (D) between E and F, a reference size. The note says so, and src/check.py compares D at the corners and declares (D) a GAP."
 
 [[row]]
 id = 2

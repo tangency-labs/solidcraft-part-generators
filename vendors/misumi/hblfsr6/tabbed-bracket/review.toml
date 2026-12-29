@@ -2,8 +2,8 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer (second reader)"
 author = "AI writing lane"
 date = "2026-12-29"
-commit = "1cbc406b88c357d84c64407aaa18b99669d6c39a"
-sources_hash = "sha256:4794efa29a278c8987b1f192c8d76b1a3aedf1b21d11f3227784069c41eca036"
+commit = "a71dfef56ef1e6959aca4bcd713ccd16b593ce12"
+sources_hash = "sha256:8425ca907cc1bfe11022447cc34d8601823a3bd855ba406522dddbbf2e1f5a2c"
 method = "Pages 2736 and 2737 rendered large from the pinned PDF and read (tables, every drawing dimension with the ends of its lines, holes) before any file of the generator was opened; scaled sizes compared with the vector paths of the side and back views. Then data/, sources.toml, the recipe, the code parser, src/check.py and the README were compared with that reading. No geometry was built and no SolidCraft tool was run."
 
 [[row]]
@@ -44,7 +44,7 @@ note = "C and all seven sets are listed for HBLFSR6."
 [[row]]
 id = 8
 verdict = "agree"
-note = "The parts are left out on purpose. The reason for HBLFSH6 is true of page 2737. Unprinted walls and toe alone would not set it apart from HBLFSR6, which is scaled; what does is that no view of HBLFSH6 shows the width of its tabs."
+note = "The parts are left out on purpose. The reason for HBLFSH6 is true of page 2737: no thickness for upright and side walls, no toe corner size, and no view shows how wide its tabs are."
 
 [[row]]
 id = 9
