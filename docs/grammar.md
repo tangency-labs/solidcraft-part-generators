@@ -2531,7 +2531,7 @@ Refused: every other size, with the printed ones named.
 
 ## misumi.piss.pipe
 
-`{type}{D}-{V}-{L}`, optionally with `-LKC`, and `PIPS{D}-{t}-{L}`: `PISS20-10-400`, `PIPS4-1-125`. Source: MISUMI FA catalog 2019 US, p.2497.
+`{type}{D}-{V}-{L}`, optionally with `-LKC`, `-MC` or `-WMC`, and `PIPS{D}-{t}-{L}`: `PISS20-10-400`, `PISS20-8-400-MC`, `PIPS4-1-125`. Source: MISUMI FA catalog 2019 US, p.2497.
 
 | Field | Allowed values | Source |
 | --- | --- | --- |
@@ -2540,8 +2540,9 @@ Refused: every other size, with the printed ones named.
 | V, t | the bores 3 to 25 or walls 1 to 6 printed for D | p.2497 size tables |
 | L | 1 mm steps, 10 to 1000; PIPS up to 250, 500, 900 or 1000 by D | p.2497 size tables |
 | LKC | L 100 to 500, not for PIPS | Part Number Alterations |
+| MC, WMC | a tapped left end or both ends, the thread printed for D and V; L over 2M (MC) or 4M (WMC); not for PIPS or with LKC | Part Number Alterations |
 
-Refused: MC and WMC (no tap drill printed), PIPS with t 0.5 (the printed chamfer takes the whole wall).
+Refused: MC and WMC where the table prints no thread, D25 with V 6 (not in the size tables), PIPS with t 0.5 (the printed chamfer takes the whole wall).
 
 ## misumi.spgcc.spring-washer
 
