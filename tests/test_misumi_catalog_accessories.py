@@ -57,7 +57,7 @@ class CatalogAccessories(unittest.TestCase):
             for design,reader in readers.items():
                 pkg=g.dir/'parametric'/design
                 manifest=tomllib.loads((pkg/'generator.toml').read_text())
-                self.assertIn('inputs',manifest)
+                self.assertNotIn('inputs',manifest)  # SolidCraft refuses a package with an inputs table
                 self.assertNotIn('meta',manifest)
                 self.assertEqual(rhai_static.check((pkg/'generator.rhai').read_text()),[],design)
                 for name,expected in g.module('tables').tables(design).items():
