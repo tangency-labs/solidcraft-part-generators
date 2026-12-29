@@ -31,6 +31,5 @@ part_type = { choices = ["SFMKRR", "NSFMKRR", "PSFMKRR", "SSFMKRR"] }
 not_guaranteed = [
  "One closed keyway only, on +Z. Extra keyways, end-open keyways, alterations and supplied retaining rings are refused.",
  "The shaft diameter and keyway width are modeled at the middle of the printed limits; keyway depth is nominal. Root radius is chosen at the middle of its printed interval (chosen value, GAP; never checked as an exact dimension).",
- "Material, finish, roughness and manufacturing accuracy are not geometry checks. No mass is inferred.",
- "No SolidCraft build, preview, proof or independent review has been performed."
+ "Material, finish, roughness and manufacturing accuracy are not geometry checks. No mass is inferred."
 ]
