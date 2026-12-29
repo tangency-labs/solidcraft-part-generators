@@ -7,7 +7,8 @@ name: release
 on:
   push:
     tags: ["v*"]
-  workflow_dispatch:    # a rehearsal: builds, checks and packs everything the same way and publishes nothing
+  workflow_dispatch:    # a rehearsal: builds, checks and packs everything the same way and publishes nothing. A library with too many
+                        # generator packages stops a release before it builds; a rehearsal reports it and fails in its last step
 permissions:
   contents: write
 env:
@@ -56,7 +57,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
       - name: Pillow, for the small pictures in the packed designs (runtime/design_picture.py; HPND license)
         run: python3 -m pip install pillow==13.0.0
-      - run: tools/release --tag "$TAG" --commit "${GITHUB_SHA}"
+      - run: tools/release --tag "$TAG" --commit "${GITHUB_SHA}" ${{ github.event_name != 'push' && '--rehearsal' || '' }}
       - run: tools/workshop --tag "$TAG"
       - uses: actions/upload-artifact@v4
         with: { name: release-library, path: dist, compression-level: 0, retention-days: 7 }
@@ -99,15 +100,15 @@ jobs:
         with: { python-version: "3.12" }
       - uses: actions/download-artifact@v4
         with: { pattern: "release-*", path: dist, merge-multiple: true }
-      - name: Every file is there, and every ready-made part has its generator in the library
+      - name: Checksums, and release files fit GitHub's limit of 1000
+        run: |
+          (cd dist && sha256sum -c -- *.zip.sha256)
+          n=$(find dist -type f ! -name '*.report.json' | wc -l); echo "$n files"; [ "$n" -le 1000 ]
+      - name: Every file is there, SolidCraft takes it, and every ready-made part has its generator in the library
         run: |
           set -o pipefail
           tools/release --summary dist | tee -a "$GITHUB_STEP_SUMMARY"
-          (cd dist && sha256sum -c -- *.zip.sha256)
           rm dist/*.report.json
-      - name: Release files fit GitHub's limit of 1000
-        run: |
-          n=$(find dist -type f | wc -l); echo "$n files"; [ "$n" -le 1000 ]
       - name: GitHub release
         if: github.event_name == 'push'
         run: |

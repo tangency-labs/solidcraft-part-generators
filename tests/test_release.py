@@ -458,6 +458,18 @@ vendors = ["w"]
                 self.assertIn(why, r.stderr)
                 self.assertFalse(list((self.root / "dist").glob("*.zip")))
 
+    def test_a_rehearsal_packs_too_many_packages_and_the_summary_refuses_them(self):
+        self.two_vendors()
+        limits = self.root / "runtime/release_packs.py"
+        limits.write_text(limits.read_text().replace("MAX_PACKAGES = 256", "MAX_PACKAGES = 1"))
+        for args in (("--rehearsal",), ("--pack", "first"), ("--pack", "rest")):
+            r = self.run_(*args)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        r = self.run_("--summary", "dist")
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("REFUSED  parts-2.3.4.zip: 2 generator packages; SolidCraft lists 1 ", r.stdout)
+        self.assertEqual(r.stdout.count("| catalog-parts-"), 2)
+
     def test_every_family_of_this_repository_is_in_one_pack(self):
         r = run_tool(toolrepo.REPO, "release", "--packs")
         self.assertEqual(r.returncode, 0, r.stderr)
