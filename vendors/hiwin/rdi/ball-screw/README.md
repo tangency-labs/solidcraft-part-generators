@@ -24,7 +24,7 @@ Two bodies, `Nut` and `Screw`, or `Nut` alone. The axis is X. The keyways are on
 
 | Letter | Feature | Where |
 | --- | --- | --- |
-| D | outside diameter g6 of both nuts | whole length |
+| D | outside diameter of both nuts | whole length |
 | L | length of the double nut, printed +-1.5 | both ends |
 | K | length of each keyway over its round ends | side view, one keyway in the left and one in the right half |
 | W | width of the keyways, P9 | end view |

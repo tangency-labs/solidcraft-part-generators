@@ -430,21 +430,3 @@ source = "S1"
 page = "p.73"
 status = "needs_review"
 note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
-
-[rows."100-16T4"]
-source = "S1"
-page = "p.73"
-status = "needs_review"
-note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
-
-[rows."100-16T6"]
-source = "S1"
-page = "p.73"
-status = "needs_review"
-note = "Nut table and drawing; the oil hole has no printed place, depth or bore"
-
-[rows."100-20T4"]
-source = "S1"
-page = "p.73"
-status = "needs_review"
-note = "Nut table and drawing; the oil hole has no printed place, depth or bore"

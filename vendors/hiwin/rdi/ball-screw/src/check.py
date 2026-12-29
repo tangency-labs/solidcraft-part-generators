@@ -88,7 +88,7 @@ def nut_rows(rows, part, body, faces, edges, threads, src):
     at = lambda v: sorted(r for r, q in found if v is not None and abs(q - v) < .001)
     first, last = at(left), at(right)
     for name, circles in (("left", first), ("right", last)):
-        rows.num(f"D: nut diameter g6 at the {name} end", n["nut_d"], twice(circles[-1]) if circles else None, TOL, src, "nominal")
+        rows.num(f"D: nut diameter at the {name} end", n["nut_d"], twice(circles[-1]) if circles else None, TOL, src, "nominal")
     rows.num("D: nut diameter across Y", n["nut_d"], minus(corner(body, "max", 1), corner(body, "min", 1)), TOL, src)
     rows.eq("places of circles along the nut", 2, len(uniq([q for r, q in found if r > part.d / 2 + .01], tol=.001)), src, "no flange and no step")
     key_rows(rows, part, faces, edges, left, right, src)
@@ -127,7 +127,6 @@ def evaluate(part, measurement, faces, edges, threads):
         rows.rows.append((GAP, "thread length and accuracy", f"{part.thread_l}, {part.accuracy}", "-", "", "S1 p.39", "stated on the part, not drawn"))
     for name, spec, why in (("edge chamfers and wiper recesses", "drawn without a size", "left out"),
                             ("ball groove, balls and ball return", "appearance", "left out; screw and nut meet in a plain cylinder"),
-                            ("smallest nut diameter available", f"{part.nut['nut_d_min'] or 'none printed'}", "the larger printed diameter is drawn"),
                             ("groove between the two nuts", "drawn without a size", "left out: one body"),):
         rows.rows.append((GAP, name, spec, "-", "", src, why))
     return rows

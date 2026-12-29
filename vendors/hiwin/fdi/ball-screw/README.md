@@ -14,6 +14,8 @@ Examples: `R32-10T4-FDI`, `R32-10T4-FDI-800-1000-0.018`. `1R` is the same single
 (mm per 300 mm, grades C0 to C6). The longest shaft comes from Table 4.10, by diameter and grade.
 For diameters 50 and 55 in the grades C0 to C3, and from 63 up in C0 to C4, the table asks to consult HIWIN.
 
+Left out: models 100-16T4, 100-16T6, 100-20T4. They are in the table, but the second nut diameter could not be confirmed.
+
 Refused, with the reason: models that are not in the table, lengths over Table 4.10, a thread shorter than the nut or longer than the shaft, and
 the printed options and note letters D, M, H, L, DIN, E2, R1, C1, C2 and Q1.
 

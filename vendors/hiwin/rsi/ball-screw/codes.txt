@@ -1,5 +1,4 @@
 # The nut alone, one code for every printed size that is offered this way.
-R16-2T4-RSI
 R16-5T3-RSI
 R16-5T4-RSI
 R20-5T3-RSI
@@ -62,7 +61,7 @@ R100-16T6-RSI
 R100-20T4-RSI
 # On a shaft: the longest one of each diameter and a short one.
 R16-5T4-RSI-1310-1410-0.018
-R16-2T4-RSI-25-62-0.018
+R16-5T3-RSI-40-77-0.018
 R20-6T4-RSI-1300-1400-0.008
 R20-5T3-RSI-41-78-0.018
 R25-6T4-RSI-900-1000-0.0035
@@ -109,3 +108,5 @@ R32-10T4-RSI-250-350-0.018
 !R32-10T4-RSI-800-1000-0.018-C2  # R32-10T4-RSI-800-1000-0.018-C2: C2, cool type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-RSI-800-1000-0.018
 !R32-10T4-RSI-800-1000-0.018-Q1  # R32-10T4-RSI-800-1000-0.018-Q1: Q1, ball spacers, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-RSI-800-1000-0.018
 !R32-10T4-RSI-M  # R32-10T4-RSI-M: M, stainless steel, upon request, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-RSI
+!R16-2T4-RSI  # R16-2T4-RSI: model 16-2T4 is in the RSI table (HIWIN S99TE22-2009 p.70) but is not offered here: its second nut diameter could not be confirmed
+!R16-2T4-RSI-25-62-0.018  # R16-2T4-RSI-25-62-0.018: model 16-2T4 is in the RSI table (HIWIN S99TE22-2009 p.70) but is not offered here: its second nut diameter could not be confirmed

@@ -17,7 +17,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "p.74-75 table"
 status = "published"
-note = "data/sizes.csv. Two D values in one row: the note under the table calls the smaller one the minimum nut diameter available."
+note = "data/sizes.csv. Two D values in one row: the note under the table calls the smaller one the minimum nut diameter available; only the larger one is in the table."
 
 [[dimension]]
 id = 2

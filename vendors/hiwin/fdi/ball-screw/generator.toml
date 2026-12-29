@@ -46,7 +46,7 @@ not_guaranteed = [
   "The nut stands in the middle of the shaft: a chosen place, not a catalog dimension. The flange is on the left.",
   "Longest shafts are those of Table 4.10 for the accuracy grade; longer ones are available upon request and are refused here.",
   "For diameters 50 and 55 in the grades C0 to C3 and from 63 up in C0 to C4 (accuracy 0.0035 to 0.008, from 63 up to 0.012), Table 4.10 asks to consult HIWIN before ordering.",
-  "Where the table prints two nut diameters, the larger one is drawn. The catalog calls the smaller one the minimum nut diameter available and prints no code for it; the smaller value is named in the part description.",
+  "Where the table prints two nut diameters, the larger one is drawn. The catalog calls the smaller one the minimum nut diameter available and prints no code for it; the smaller value is not stated on the part. Models 100-16T4, 100-16T6, 100-20T4 are refused: the second nut diameter could not be confirmed.",
   "Oil hole: thread by flange thickness is printed; its distance from the flange face and its depth are scaled from the drawing (the smallest result over every printed length of the same view, rounded down to 0.1 mm). Its passage to the balls has no size and is left out.",
   "1/8PT oil holes (flange 12 mm and thicker) are a plain blind bore of 8.566 mm (approximate); the taper thread is not modeled. M6 oil holes are tapped, their bore is the thread less its printed pitch.",
   "Behind the fit length the barrel is printed D -0.1/-0.3 and is drawn at D -0.2, the middle. The fit diameter D g6 is drawn at its nominal size.",

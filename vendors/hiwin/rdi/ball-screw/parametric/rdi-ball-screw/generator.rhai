@@ -150,8 +150,6 @@ fn summary(number, size, parts) {
         desc += " Nut alone, without a shaft.";
     }
     desc += " The nut's bore is drawn at the nominal diameter; grooves, balls and wipers are left out.";
-    let least = table("sizes", size, "nut_d_min");
-    if least != () { desc += " The larger printed nut diameter is drawn; the catalog also names " + least.to_string() + " mm as the smallest available."; }
     desc += " The place of the two keyways along the nut is scaled from the drawing, not a printed dimension.";
     desc += " The two nuts are one body; the groove between them has no printed size and is left out.";
     desc + " https://hiwin.com/ Not made, endorsed or checked by HIWIN."

@@ -166,7 +166,6 @@ def evaluate(part, measurement, faces, edges, threads):
         rows.rows.append((GAP, "thread length and accuracy", f"{part.thread_l}, {part.accuracy}", "-", "", "S1 p.39", "stated on the part, not drawn"))
     for name, spec, why in (("neck behind the flange, edge chamfers, wiper recesses", "drawn without a size", "left out"),
                             ("ball groove, balls and ball return", "appearance", "left out; screw and nut meet in a plain cylinder"),
-                            ("smallest nut diameter available", f"{part.nut['nut_d_min'] or 'none printed'}", "the larger printed diameter is drawn"),
                             ("groove between the two nuts", "drawn without a size", "left out: one body"),):
         rows.rows.append((GAP, name, spec, "-", "", src, why))
     return rows

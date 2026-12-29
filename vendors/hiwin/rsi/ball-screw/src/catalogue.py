@@ -24,6 +24,7 @@ def _load(name, text=()):
 
 
 SIZES = _load("sizes.csv", ("turns",))
+REFUSED = _load("refused.csv", ("reason",))
 LENGTHS = _load("lengths.csv")
 ACCURACY = _load("accuracy.csv")
 MARKS = _load("marks.csv")
@@ -62,7 +63,7 @@ def diameter(size):
 
 
 def offered(d):
-    return [k for k in SIZES if diameter(k) == d]
+    return [k for k in SIZES if diameter(k) == d and k not in REFUSED]
 
 
 def code_of(start, size, tail=""):
@@ -104,6 +105,8 @@ def lengths_problem(name, size, parts):
 def problem(start, size, tail):
     """Why the catalog does not offer the code, or "" when it does. generator.rhai gives the same words."""
     name = code_of(start, size, tail)
+    if size in REFUSED:
+        return f"{name}: {REFUSED[size]['reason']}"
     if size not in SIZES:
         d = diameter(size)
         return f"{name}: model {size} is not in the RSI table {at_page(TABLE_PAGES)}; offered for diameter {d}: {', '.join(offered(d))}"

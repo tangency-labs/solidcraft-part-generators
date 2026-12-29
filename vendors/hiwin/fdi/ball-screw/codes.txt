@@ -68,9 +68,6 @@ R80-20T3-FDI
 R80-20T4-FDI
 R100-12T4-FDI
 R100-12T6-FDI
-R100-16T4-FDI
-R100-16T6-FDI
-R100-20T4-FDI
 # On a shaft: the longest one of each diameter and a short one.
 R16-5T4-FDI-1310-1410-0.018
 R16-5T3-FDI-78-115-0.018
@@ -92,7 +89,7 @@ R63-12T6-FDI-5900-6000-0.008
 R63-6T4-FDI-115-152-0.018
 R80-20T4-FDI-1900-2000-0.0035
 R80-10T4-FDI-172-209-0.018
-R100-20T4-FDI-9900-10000-0.023
+R100-12T6-FDI-9900-10000-0.023
 R100-12T4-FDI-190-227-0.018
 R32-10T4-FDI-800-1000-0.018
 R32-10T4-FDI-250-350-0.018
@@ -124,3 +121,6 @@ R32-10T4-FDI-250-350-0.018
 !R32-10T4-FDI-800-1000-0.018-C2  # R32-10T4-FDI-800-1000-0.018-C2: C2, cool type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FDI-800-1000-0.018
 !R32-10T4-FDI-800-1000-0.018-Q1  # R32-10T4-FDI-800-1000-0.018-Q1: Q1, ball spacers, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FDI-800-1000-0.018
 !R32-10T4-FDI-M  # R32-10T4-FDI-M: M, stainless steel, upon request, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FDI
+!R100-16T4-FDI  # R100-16T4-FDI: model 100-16T4 is in the FDI table (HIWIN S99TE22-2009 p.73) but is not offered here: its second nut diameter could not be confirmed
+!R100-16T6-FDI  # R100-16T6-FDI: model 100-16T6 is in the FDI table (HIWIN S99TE22-2009 p.73) but is not offered here: its second nut diameter could not be confirmed
+!R100-20T4-FDI-9900-10000-0.023  # R100-20T4-FDI-9900-10000-0.023: model 100-20T4 is in the FDI table (HIWIN S99TE22-2009 p.73) but is not offered here: its second nut diameter could not be confirmed

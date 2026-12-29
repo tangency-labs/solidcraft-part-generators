@@ -121,6 +121,8 @@ fn lengths_problem(name, size, parts) {
 // Why the catalog does not offer the code, or "" when it does. The checker gives the same words (src/catalogue.py).
 fn problem(start, size, tail) {
     let name = code_of(start, size, tail);
+    let reason = table("refused", size, "reason");
+    if reason != () { return name + ": " + reason; }
     if table("sizes", size, "d") == () { return unknown(name, size); }
     if tail == "" { return ""; }
     let option = marked(start, size, tail);
@@ -150,8 +152,6 @@ fn summary(number, size, parts) {
         desc += " Nut alone, without a shaft.";
     }
     desc += " The nut's bore is drawn at the nominal diameter; grooves, balls and wipers are left out.";
-    let least = table("sizes", size, "nut_d_min");
-    if least != () { desc += " The larger printed nut diameter is drawn; the catalog also names " + least.to_string() + " mm as the smallest available."; }
     desc += " Place, depth and bore of the oil hole are scaled or derived, not printed dimensions; its passage to the balls is left out.";
     desc += " The two nuts are one body; the groove between them has no printed size and is left out.";
     desc + " https://hiwin.com/ Not made, endorsed or checked by HIWIN."

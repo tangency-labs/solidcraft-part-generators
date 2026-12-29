@@ -18,7 +18,6 @@
 {"command": "solid.box", "params": {"name": "KeywayMiddle", "corner": ["nut_x+key_x+key_w/2", "-key_w/2", "nut_d/2-key_h"], "length": "key_l-key_w", "width": "key_w", "height": "key_h+1", "operation": "cut", "targets": ["Nut"]}},
 {"command": "solid.cylinder", "params": {"name": "Screw", "diameter": "d", "height": "length", "base": [0, 0, 0], "axis": "X", "operation": "new", "body_name": "Screw"}},
 {"command": "config.configure", "params": {"params": ["ordering", "has_screw", "d", "nut_l", "nut_d", "key_l", "key_w", "key_h", "key_x", "length", "nut_x"], "features": []}},
-{"command": "config.row", "params": {"name": "16-2T4", "values": {"param:d": "16", "param:nut_l": "25", "param:nut_d": "25", "param:key_l": "20", "param:key_w": "3", "param:key_h": "1.8", "param:key_x": "2.5"}}},
 {"command": "config.row", "params": {"name": "16-5T3", "values": {"param:d": "16", "param:nut_l": "40", "param:nut_d": "30", "param:key_l": "20", "param:key_w": "3", "param:key_h": "1.8", "param:key_x": "10"}}},
 {"command": "config.row", "params": {"name": "16-5T4", "values": {"param:d": "16", "param:nut_l": "46", "param:nut_d": "30", "param:key_l": "20", "param:key_w": "3", "param:key_h": "1.8", "param:key_x": "13"}}},
 {"command": "config.row", "params": {"name": "20-5T3", "values": {"param:d": "20", "param:nut_l": "41", "param:nut_d": "34", "param:key_l": "20", "param:key_w": "3", "param:key_h": "1.8", "param:key_x": "10.5"}}},

@@ -17,12 +17,6 @@ pattern = '{start}{dia}\-{turns}\-RSI[\-{tail}]'
 [[template]]    # an option written right after the type, as p.39 writes E2
 pattern = '{start}{dia}\-{turns}\-RSI{tail}'
 
-[rows."16-2T4"]
-source = "S1"
-page = "p.70"
-status = "needs_review"
-note = "Nut table and drawing; keyway on the +Z side"
-
 [rows."16-5T3"]
 source = "S1"
 page = "p.70"
