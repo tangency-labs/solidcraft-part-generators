@@ -61,14 +61,27 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [HIWIN AG angle linear guideway](vendors/hiwin/ag/guideway/) | hiwin.ag.guideway | 0.1.11 | Reviewed | 10 | AG20C, AG20H, AG25C, AG25H, AG30C, … |
 | [HIWIN CG ball guideway: rail, block or rail with blocks](vendors/hiwin/cg/guideway/) | hiwin.cg.guideway | 0.1.2 | Reviewed | 82 | CGH, CGL, CGW, CGR |
 | [HIWIN CRG roller guideway: rail, block or rail with blocks](vendors/hiwin/crg/guideway/) | hiwin.crg.guideway | 0.2.2 | Reviewed | 168 | CRGH, CRGL, CRGW, CRGR |
+| [HIWIN DFSV ball screws, ground high lead double start nut with flange and return tubes above the nut](vendors/hiwin/dfsv/ball-screw/) | hiwin.dfsv.ball-screw | 0.1.0 | Reviewed | 17 | 2R, R, 1R |
 | [HIWIN EG low-profile linear guideway: rail, block or rail with blocks](vendors/hiwin/eg/guideway/) | hiwin.eg.guideway | 0.3.0 | Reviewed | 23 | EGH, EGW, EGR |
+| [HIWIN FDI ball screws, ground double nut with flange and internal ball return](vendors/hiwin/fdi/ball-screw/) | hiwin.fdi.ball-screw | 0.1.0 | Reviewed | 95 | R, 1R |
+| [HIWIN FDV ball screws, ground double nut with flange and return tubes above the nut](vendors/hiwin/fdv/ball-screw/) | hiwin.fdv.ball-screw | 0.1.0 | Reviewed | 127 | R, 1R |
+| [HIWIN FDW ball screws, ground double nut with round flange and return tubes inside the nut diameter](vendors/hiwin/fdw/ball-screw/) | hiwin.fdw.ball-screw | 0.1.0 | Reviewed | 138 | R, 1R |
+| [HIWIN FSH ball screws, ground high lead single nut with flange and end caps](vendors/hiwin/fsh/ball-screw/) | hiwin.fsh.ball-screw | 0.1.0 | Reviewed | 22 | R, 1R |
+| [HIWIN FSI ball screws, ground single nut with flange and internal ball return](vendors/hiwin/fsi/ball-screw/) | hiwin.fsi.ball-screw | 0.1.0 | Reviewed | 105 | R, 1R |
+| [HIWIN FSI miniature ground ball screws, complete with both machined ends](vendors/hiwin/fsi/miniature-ball-screw/) | hiwin.fsi.miniature-ball-screw | 0.1.0 | Reviewed | 44 | R, 1R |
+| [HIWIN FSV ball screws, ground single nut with flange and return tubes above the nut](vendors/hiwin/fsv/ball-screw/) | hiwin.fsv.ball-screw | 0.1.0 | Reviewed | 129 | R, 1R |
+| [HIWIN FSW ball screws, ground single nut with round flange and return tubes inside the nut diameter](vendors/hiwin/fsw/ball-screw/) | hiwin.fsw.ball-screw | 0.1.0 | Reviewed | 128 | R, 1R |
 | [HIWIN HG heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/hg/guideway/) | hiwin.hg.guideway | 0.2.3 | Reviewed | 98 | HGH, HGL, HGW, HGR |
 | [HIWIN MG miniature linear guide: rail with blocks](vendors/hiwin/mg/rail-set/) | hiwin.mg.rail-set | 0.2.1 | Reviewed | 26 | MGN7, MGN9, MGN12, MGN15, MGW |
+| [HIWIN OFSI ball screws, ground single nut with offset lead preload, flange and internal ball return](vendors/hiwin/ofsi/ball-screw/) | hiwin.ofsi.ball-screw | 0.1.0 | Reviewed | 50 | R, 1R |
+| [HIWIN OFSW ball screws, ground single nut with offset lead preload, round flange and return tubes inside the nut diameter](vendors/hiwin/ofsw/ball-screw/) | hiwin.ofsw.ball-screw | 0.1.0 | Reviewed | 81 | R, 1R |
 | [HIWIN QE quiet low-profile guideway](vendors/hiwin/qe/guideway/) | hiwin.qe.guideway | 0.2.4 | Reviewed | 185 | QEH, QEW |
 | [HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/qh/guideway/) | hiwin.qh.guideway | 0.2.3 | Reviewed | 101 | QH |
 | [HIWIN QR roller guideway: block or rail with blocks](vendors/hiwin/qr/guideway/) | hiwin.qr.guideway | 0.1.1 | Reviewed | 62 | QRH, QRL, QRW |
 | [HIWIN QW quiet wide-rail guideway](vendors/hiwin/qw/guideway/) | hiwin.qw.guideway | 0.3.0 | Reviewed | 22 | QWH, QWW |
+| [HIWIN RDI ball screws, ground round double nut with two keyways and internal ball return](vendors/hiwin/rdi/ball-screw/) | hiwin.rdi.ball-screw | 0.1.0 | Reviewed | 83 | R, 1R |
 | [HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks](vendors/hiwin/rg/guideway/) | hiwin.rg.guideway | 0.3.2 | Reviewed | 207 | RGH, RGW, RGR |
+| [HIWIN RSI ball screws, ground round single nut with keyway and internal ball return](vendors/hiwin/rsi/ball-screw/) | hiwin.rsi.ball-screw | 0.1.0 | Reviewed | 82 | R, 1R |
 | [HIWIN WE wide linear guideway: rail, block or rail with blocks](vendors/hiwin/we/guideway/) | hiwin.we.guideway | 0.3.0 | Reviewed | 47 | WER, WEH, WEW |
 | [LDO MGN miniature linear rail with one carriage (SLR stainless and MGN)](vendors/ldo/mgn/rail-set/) | ldo.mgn.rail-set | 0.2.4 | Reviewed | 16 | SLR, LDO |
 | [MISUMI angular contact bearings with housings (ABGCB and ABGC), back-to-back pair and deep groove bearing](vendors/misumi/abg/angular-housing/) | misumi.abg.angular-housing | 0.1.0 | Reviewed | 108 | ABGC, ABGCB |

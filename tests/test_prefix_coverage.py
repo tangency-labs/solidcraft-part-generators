@@ -33,6 +33,9 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'hiwin.ag.guideway':
         # AG20C has no dimension row in catalog p.210 and the reader refuses it.
         return prefixes - {'AG20C'}
+    if generator.id == 'hiwin.dfsv.ball-screw':
+        # R and 1R are read only so that they reach their refusal, which names the 2R code: DFSV screws have two thread starts.
+        return prefixes - {'R', '1R'}
     if generator.id == 'misumi.lb.linear-bushing':
         # Economy (E-, C-) and the pending US types are claimed only so that they reach an explicit
         # refusal; the reader rejects them as not modeled, so they have no valid example.

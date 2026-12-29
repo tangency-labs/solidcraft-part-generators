@@ -220,6 +220,80 @@
    "sources_hash": "sha256:eaf852051558598fb54798b90b670e72f3080873d5d83212ccde4691eedcb93a"
   },
   {
+   "id": "hiwin.dfsv.ball-screw",
+   "name": "HIWIN DFSV ball screws, ground high lead double start nut with flange and return tubes above the nut",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ball screw",
+    "DFSV ball screw",
+    "DFSV"
+   ],
+   "keywords": [
+    "ball screw",
+    "ground ball screw",
+    "high lead",
+    "double start",
+    "ball nut",
+    "flanged ball nut",
+    "return tube",
+    "external recirculation",
+    "linear motion"
+   ],
+   "prefixes": [
+    "2R",
+    "R",
+    "1R"
+   ],
+   "valid_codes": 17,
+   "matches": [
+    {
+     "id": "nut",
+     "generator": "dfsv-ball-screw",
+     "pattern": "^(?P<start>2R)(?P<dia>16|20|25|32|40)-(?P<turns>[0-9.]+A[0-9])-DFSV$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}"
+     },
+     "examples": [
+      "2R32-32A2-DFSV"
+     ],
+     "negative_examples": [
+      "2R32-32A2-FSV",
+      "1R32-32A2-DFSV"
+     ]
+    },
+    {
+     "id": "nut-on-shaft",
+     "generator": "dfsv-ball-screw",
+     "pattern": "^(?P<start>2R)(?P<dia>16|20|25|32|40)-(?P<turns>[0-9.]+A[0-9])-DFSV-(?P<tail>[0-9]+-[0-9]+-0\\.0[0-9]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "2R32-32A2-DFSV-800-1000-0.018"
+     ],
+     "negative_examples": [
+      "2R32-32A2-DFSV-1000",
+      "2R32-32A2-DFSV-800-1000-0.018-M"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/dfsv/ball-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:b5155dee3a41d7fa67b23d23213525d71aa0ff1a849e39edfac4a6ac817dc3f6"
+  },
+  {
    "id": "hiwin.eg.guideway",
    "name": "HIWIN EG low-profile linear guideway: rail, block or rail with blocks",
    "version": "0.3.0",
@@ -323,6 +397,598 @@
    "path": "vendors/hiwin/eg/guideway",
    "level": "Reviewed",
    "sources_hash": "sha256:f039c578acc5d885dc415fc7b5881ede227ab3b36c9acf0a3322608f1c303004"
+  },
+  {
+   "id": "hiwin.fdi.ball-screw",
+   "name": "HIWIN FDI ball screws, ground double nut with flange and internal ball return",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ball screw",
+    "FDI ball screw",
+    "FDI"
+   ],
+   "keywords": [
+    "ball screw",
+    "ground ball screw",
+    "double nut",
+    "preloaded ball nut",
+    "flanged ball nut",
+    "linear motion"
+   ],
+   "prefixes": [
+    "R",
+    "1R"
+   ],
+   "valid_codes": 95,
+   "matches": [
+    {
+     "id": "nut",
+     "generator": "fdi-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>16|20|25|28|32|40|45|50|63|80|100)-(?P<turns>[0-9.]+T[0-9])-FDI$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}"
+     },
+     "examples": [
+      "R32-10T4-FDI",
+      "1R32-10T4-FDI"
+     ],
+     "negative_examples": [
+      "R32-10T4-FSI",
+      "2R32-10T4-FDI"
+     ]
+    },
+    {
+     "id": "nut-on-shaft",
+     "generator": "fdi-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>16|20|25|28|32|40|45|50|63|80|100)-(?P<turns>[0-9.]+T[0-9])-FDI-(?P<tail>[0-9]+-[0-9]+-0\\.0[0-9]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "R32-10T4-FDI-800-1000-0.018"
+     ],
+     "negative_examples": [
+      "R32-10T4-FDI-1000",
+      "R32-10T4-FDI-800-1000-0.018-M"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/fdi/ball-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:b12bcc5784fab2d6d45eac3c977fbdbcf71f9687af691bf0241bd047368de066"
+  },
+  {
+   "id": "hiwin.fdv.ball-screw",
+   "name": "HIWIN FDV ball screws, ground double nut with flange and return tubes above the nut",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ball screw",
+    "FDV ball screw",
+    "FDV"
+   ],
+   "keywords": [
+    "ball screw",
+    "ground ball screw",
+    "double nut",
+    "preloaded ball nut",
+    "flanged ball nut",
+    "return tube",
+    "linear motion"
+   ],
+   "prefixes": [
+    "R",
+    "1R"
+   ],
+   "valid_codes": 127,
+   "matches": [
+    {
+     "id": "nut",
+     "generator": "fdv-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>16|20|25|28|32|36|40|45|50|55|63|70|80|100)-(?P<turns>[0-9.]+[ABC][0-9])-FDV$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}"
+     },
+     "examples": [
+      "R32-10B1-FDV",
+      "1R32-10B1-FDV"
+     ],
+     "negative_examples": [
+      "R32-10B1-FDW",
+      "2R32-10B1-FDV"
+     ]
+    },
+    {
+     "id": "nut-on-shaft",
+     "generator": "fdv-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>16|20|25|28|32|36|40|45|50|55|63|70|80|100)-(?P<turns>[0-9.]+[ABC][0-9])-FDV-(?P<tail>[0-9]+-[0-9]+-0\\.0[0-9]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "R32-10B1-FDV-800-1000-0.018"
+     ],
+     "negative_examples": [
+      "R32-10B1-FDV-1000",
+      "R32-10B1-FDV-800-1000-0.018-M"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/fdv/ball-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:11dfd0e152e2162a631972f697eee4baedcf039fd9ceefa4a782fb3987536a9d"
+  },
+  {
+   "id": "hiwin.fdw.ball-screw",
+   "name": "HIWIN FDW ball screws, ground double nut with round flange and return tubes inside the nut diameter",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ball screw",
+    "FDW ball screw",
+    "FDW"
+   ],
+   "keywords": [
+    "ball screw",
+    "ground ball screw",
+    "double nut",
+    "preloaded ball nut",
+    "flanged ball nut",
+    "external recirculation",
+    "linear motion"
+   ],
+   "prefixes": [
+    "R",
+    "1R"
+   ],
+   "valid_codes": 138,
+   "matches": [
+    {
+     "id": "nut",
+     "generator": "fdw-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>16|20|25|28|32|36|40|45|50|55|63|70|80|100)-(?P<turns>[0-9.]+[ABC][0-9])-FDW$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}"
+     },
+     "examples": [
+      "R32-10B1-FDW",
+      "1R32-10B1-FDW"
+     ],
+     "negative_examples": [
+      "R32-10B1-FSW",
+      "2R32-10B1-FDW"
+     ]
+    },
+    {
+     "id": "nut-on-shaft",
+     "generator": "fdw-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>16|20|25|28|32|36|40|45|50|55|63|70|80|100)-(?P<turns>[0-9.]+[ABC][0-9])-FDW-(?P<tail>[0-9]+-[0-9]+-0\\.0[0-9]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "R32-10B1-FDW-800-1000-0.018"
+     ],
+     "negative_examples": [
+      "R32-10B1-FDW-1000",
+      "R32-10B1-FDW-800-1000-0.018-M"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/fdw/ball-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:0714e9efc7c75cef0f91d802b457e6c24f595fde7ce6b7a4d2edc004adee971d"
+  },
+  {
+   "id": "hiwin.fsh.ball-screw",
+   "name": "HIWIN FSH ball screws, ground high lead single nut with flange and end caps",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ball screw",
+    "FSH ball screw",
+    "FSH"
+   ],
+   "keywords": [
+    "ball screw",
+    "ground ball screw",
+    "high lead",
+    "ball nut",
+    "flanged ball nut",
+    "end cap",
+    "linear motion"
+   ],
+   "prefixes": [
+    "R",
+    "1R"
+   ],
+   "valid_codes": 22,
+   "matches": [
+    {
+     "id": "nut",
+     "generator": "fsh-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>15|16|20|25|32|40|50)-(?P<turns>[0-9.]+S[0-9])-FSH$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}"
+     },
+     "examples": [
+      "R32-32S2-FSH",
+      "1R32-32S2-FSH"
+     ],
+     "negative_examples": [
+      "R32-32S2-FSI",
+      "2R32-32S2-FSH"
+     ]
+    },
+    {
+     "id": "nut-on-shaft",
+     "generator": "fsh-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>15|16|20|25|32|40|50)-(?P<turns>[0-9.]+S[0-9])-FSH-(?P<tail>[0-9]+-[0-9]+-0\\.0[0-9]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "R32-32S2-FSH-800-1000-0.018"
+     ],
+     "negative_examples": [
+      "R32-32S2-FSH-1000",
+      "R32-32S2-FSH-800-1000-0.018-M"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/fsh/ball-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:1f32256b1afa569957d27ad053847dcde9c5a823a17b47605be0a2a4168230d2"
+  },
+  {
+   "id": "hiwin.fsi.ball-screw",
+   "name": "HIWIN FSI ball screws, ground single nut with flange and internal ball return",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ball screw",
+    "FSI ball screw",
+    "FSI"
+   ],
+   "keywords": [
+    "ball screw",
+    "ground ball screw",
+    "ball nut",
+    "flanged ball nut",
+    "internal recirculation",
+    "linear motion"
+   ],
+   "prefixes": [
+    "R",
+    "1R"
+   ],
+   "valid_codes": 105,
+   "matches": [
+    {
+     "id": "nut",
+     "generator": "fsi-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>16|20|25|32|40|50|63|80|100)-(?P<turns>[0-9.]+T[0-9])-FSI$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}"
+     },
+     "examples": [
+      "R32-10T4-FSI",
+      "1R32-10T4-FSI"
+     ],
+     "negative_examples": [
+      "R32-10T4-FSV",
+      "2R32-10T4-FSI"
+     ]
+    },
+    {
+     "id": "nut-on-shaft",
+     "generator": "fsi-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>16|20|25|32|40|50|63|80|100)-(?P<turns>[0-9.]+T[0-9])-FSI-(?P<tail>[0-9]+-[0-9]+-0\\.0[0-9]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "R32-10T4-FSI-800-1000-0.018"
+     ],
+     "negative_examples": [
+      "R32-10T4-FSI-1000",
+      "R32-10T4-FSI-800-1000-0.018-M"
+     ]
+    },
+    {
+     "id": "small-nut",
+     "generator": "fsi-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<small>8-2\\.5T3|14-2\\.54T3)-FSI$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "small": "{small}"
+     },
+     "examples": [
+      "R8-2.5T3-FSI",
+      "R14-2.54T3-FSI"
+     ],
+     "negative_examples": [
+      "R14-4T3-FSI",
+      "R8-2T3-FSI"
+     ]
+    },
+    {
+     "id": "small-nut-on-shaft",
+     "generator": "fsi-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<small>8-2\\.5T3)-FSI-(?P<tail>[0-9]+-[0-9]+-0\\.0[0-9]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "small": "{small}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "R8-2.5T3-FSI-150-250-0.018"
+     ],
+     "negative_examples": [
+      "R8-2.5T3-FSI-250",
+      "R14-2.54T3-FSI-150-250-0.018"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/fsi/ball-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:f45bcb8cdeb69b67248aea903d17230921c58c432c4bb355a357e03483dc24db"
+  },
+  {
+   "id": "hiwin.fsi.miniature-ball-screw",
+   "name": "HIWIN FSI miniature ground ball screws, complete with both machined ends",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Miniature ball screw",
+    "FSI miniature ball screw",
+    "FSI"
+   ],
+   "keywords": [
+    "ball screw",
+    "miniature ball screw",
+    "ground ball screw",
+    "finished ball screw",
+    "ball nut",
+    "machined ends",
+    "linear motion"
+   ],
+   "prefixes": [
+    "R",
+    "1R"
+   ],
+   "valid_codes": 44,
+   "matches": [
+    {
+     "id": "miniature",
+     "generator": "fsi-miniature-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<model>6-1\\.0T3|8-1\\.0T3|8-1\\.5T3|8-2T3|10-2T3|10-2\\.5T3|12-2T3|12-2\\.5T3|14-2T3|14-4T3)-FSI-(?P<tail>[0-9]+-[0-9]+-0\\.008)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "model": "{model}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "R8-2T3-FSI-110-168-0.008",
+      "R6-1.0T3-FSI-65-105-0.008"
+     ],
+     "negative_examples": [
+      "R8-2T3-FSI",
+      "R8-2T3-FSI-110-168-0.018",
+      "R8-2.5T3-FSI-110-168-0.008"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/fsi/miniature-ball-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:3507ac8a9b19c0457f9d225bd1c6066144db679dffcb599c3d46f47d1c1150b6"
+  },
+  {
+   "id": "hiwin.fsv.ball-screw",
+   "name": "HIWIN FSV ball screws, ground single nut with flange and return tubes above the nut",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ball screw",
+    "FSV ball screw",
+    "FSV"
+   ],
+   "keywords": [
+    "ball screw",
+    "ground ball screw",
+    "ball nut",
+    "flanged ball nut",
+    "return tube",
+    "external recirculation",
+    "linear motion"
+   ],
+   "prefixes": [
+    "R",
+    "1R"
+   ],
+   "valid_codes": 129,
+   "matches": [
+    {
+     "id": "nut",
+     "generator": "fsv-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>16|20|25|28|32|36|40|45|50|55|63|70|80|100)-(?P<turns>[0-9.]+[ABC][0-9])-FSV$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}"
+     },
+     "examples": [
+      "R32-6B2-FSV",
+      "1R32-6B2-FSV"
+     ],
+     "negative_examples": [
+      "R32-6B2-FSI",
+      "2R32-6B2-FSV"
+     ]
+    },
+    {
+     "id": "nut-on-shaft",
+     "generator": "fsv-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>16|20|25|28|32|36|40|45|50|55|63|70|80|100)-(?P<turns>[0-9.]+[ABC][0-9])-FSV-(?P<tail>[0-9]+-[0-9]+-0\\.0[0-9]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "R32-6B2-FSV-800-1000-0.018"
+     ],
+     "negative_examples": [
+      "R32-6B2-FSV-1000",
+      "R32-6B2-FSV-800-1000-0.018-M"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/fsv/ball-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:d699bbf4494fce322cdba0ceb89dbb923824ff100af522727ceddddd7ae03e8f"
+  },
+  {
+   "id": "hiwin.fsw.ball-screw",
+   "name": "HIWIN FSW ball screws, ground single nut with round flange and return tubes inside the nut diameter",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ball screw",
+    "FSW ball screw",
+    "FSW"
+   ],
+   "keywords": [
+    "ball screw",
+    "ground ball screw",
+    "ball nut",
+    "flanged ball nut",
+    "external recirculation",
+    "linear motion"
+   ],
+   "prefixes": [
+    "R",
+    "1R"
+   ],
+   "valid_codes": 128,
+   "matches": [
+    {
+     "id": "nut",
+     "generator": "fsw-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>12|14|15|16|20|25|28|32|36|40|45|50|55|60|63|70|80|100)-(?P<turns>[0-9.]+[ABC][0-9])-FSW$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}"
+     },
+     "examples": [
+      "R32-10B2-FSW",
+      "1R32-10B2-FSW"
+     ],
+     "negative_examples": [
+      "R32-10B2-FSV",
+      "2R32-10B2-FSW"
+     ]
+    },
+    {
+     "id": "nut-on-shaft",
+     "generator": "fsw-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>12|14|15|16|20|25|28|32|36|40|45|50|55|60|63|70|80|100)-(?P<turns>[0-9.]+[ABC][0-9])-FSW-(?P<tail>[0-9]+-[0-9]+-0\\.0[0-9]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "R32-10B2-FSW-800-1000-0.018"
+     ],
+     "negative_examples": [
+      "R32-10B2-FSW-1000",
+      "R32-10B2-FSW-800-1000-0.018-M"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/fsw/ball-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:23964025b1007f26430e4b99e44fe4593a25f597869810d57e47941c54f69e9d"
   },
   {
    "id": "hiwin.hg.guideway",
@@ -515,6 +1181,150 @@
    "path": "vendors/hiwin/mg/rail-set",
    "level": "Reviewed",
    "sources_hash": "sha256:b04a7de97964b04d437e1e60f3c5293790c96dc0d2abd1ca36f19971ce9aa0d0"
+  },
+  {
+   "id": "hiwin.ofsi.ball-screw",
+   "name": "HIWIN OFSI ball screws, ground single nut with offset lead preload, flange and internal ball return",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ball screw",
+    "OFSI ball screw",
+    "OFSI"
+   ],
+   "keywords": [
+    "ball screw",
+    "ground ball screw",
+    "offset lead",
+    "preloaded ball nut",
+    "flanged ball nut",
+    "internal recirculation",
+    "linear motion"
+   ],
+   "prefixes": [
+    "R",
+    "1R"
+   ],
+   "valid_codes": 50,
+   "matches": [
+    {
+     "id": "nut",
+     "generator": "ofsi-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>20|25|32|36|40|50|63)-(?P<turns>[0-9.]+T[0-9])-OFSI$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}"
+     },
+     "examples": [
+      "R32-10T3-OFSI",
+      "1R32-10T3-OFSI"
+     ],
+     "negative_examples": [
+      "R32-10T3-FSI",
+      "2R32-10T3-OFSI"
+     ]
+    },
+    {
+     "id": "nut-on-shaft",
+     "generator": "ofsi-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>20|25|32|36|40|50|63)-(?P<turns>[0-9.]+T[0-9])-OFSI-(?P<tail>[0-9]+-[0-9]+-0\\.0[0-9]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "R32-10T3-OFSI-800-1000-0.018"
+     ],
+     "negative_examples": [
+      "R32-10T3-OFSI-1000",
+      "R32-10T3-OFSI-800-1000-0.018-M"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/ofsi/ball-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:f25f0701a282f348fea7f425a3f9459ff3efd230fbc4e040b48680cec1e8f905"
+  },
+  {
+   "id": "hiwin.ofsw.ball-screw",
+   "name": "HIWIN OFSW ball screws, ground single nut with offset lead preload, round flange and return tubes inside the nut diameter",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ball screw",
+    "OFSW ball screw",
+    "OFSW"
+   ],
+   "keywords": [
+    "ball screw",
+    "ground ball screw",
+    "offset lead",
+    "preloaded ball nut",
+    "flanged ball nut",
+    "external recirculation",
+    "linear motion"
+   ],
+   "prefixes": [
+    "R",
+    "1R"
+   ],
+   "valid_codes": 81,
+   "matches": [
+    {
+     "id": "nut",
+     "generator": "ofsw-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>16|20|25|28|32|36|40|45|50|55|63|70)-(?P<turns>[0-9.]+[ABC][0-9])-OFSW$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}"
+     },
+     "examples": [
+      "R32-10A1-OFSW",
+      "1R32-10A1-OFSW"
+     ],
+     "negative_examples": [
+      "R32-10A1-FSW",
+      "2R32-10A1-OFSW"
+     ]
+    },
+    {
+     "id": "nut-on-shaft",
+     "generator": "ofsw-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>16|20|25|28|32|36|40|45|50|55|63|70)-(?P<turns>[0-9.]+[ABC][0-9])-OFSW-(?P<tail>[0-9]+-[0-9]+-0\\.0[0-9]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "R32-10A1-OFSW-800-1000-0.018"
+     ],
+     "negative_examples": [
+      "R32-10A1-OFSW-1000",
+      "R32-10A1-OFSW-800-1000-0.018-M"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/ofsw/ball-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:ea6b6a16f818b19dca421ac7355952d8e811256852362a0753959de90c957fb3"
   },
   {
    "id": "hiwin.qe.guideway",
@@ -733,6 +1543,78 @@
    "sources_hash": "sha256:b3b56ad16d185e1b05649b78d33d15642869a55a0afe5a2e5a811c3d52be1423"
   },
   {
+   "id": "hiwin.rdi.ball-screw",
+   "name": "HIWIN RDI ball screws, ground round double nut with two keyways and internal ball return",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ball screw",
+    "RDI ball screw",
+    "RDI"
+   ],
+   "keywords": [
+    "ball screw",
+    "ground ball screw",
+    "double nut",
+    "preloaded ball nut",
+    "round ball nut",
+    "cylindrical ball nut",
+    "linear motion"
+   ],
+   "prefixes": [
+    "R",
+    "1R"
+   ],
+   "valid_codes": 83,
+   "matches": [
+    {
+     "id": "nut",
+     "generator": "rdi-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>16|20|25|32|40|50|63|80|100)-(?P<turns>[0-9.]+T[0-9])-RDI$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}"
+     },
+     "examples": [
+      "R32-10T4-RDI",
+      "1R32-10T4-RDI"
+     ],
+     "negative_examples": [
+      "R32-10T4-RSI",
+      "2R32-10T4-RDI"
+     ]
+    },
+    {
+     "id": "nut-on-shaft",
+     "generator": "rdi-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>16|20|25|32|40|50|63|80|100)-(?P<turns>[0-9.]+T[0-9])-RDI-(?P<tail>[0-9]+-[0-9]+-0\\.0[0-9]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "R32-10T4-RDI-800-1000-0.018"
+     ],
+     "negative_examples": [
+      "R32-10T4-RDI-1000",
+      "R32-10T4-RDI-800-1000-0.018-M"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/rdi/ball-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:82223aaf22ee4c4f69727e8882966f2f74ffbc0e3127355d7251bdf6a1d0b2cb"
+  },
+  {
    "id": "hiwin.rg.guideway",
    "name": "HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks",
    "version": "0.3.2",
@@ -842,6 +1724,78 @@
    "path": "vendors/hiwin/rg/guideway",
    "level": "Reviewed",
    "sources_hash": "sha256:8055de943d6a2396fb38cfc14b15b34fb27e8775ca986b94ed2666ff000b3577"
+  },
+  {
+   "id": "hiwin.rsi.ball-screw",
+   "name": "HIWIN RSI ball screws, ground round single nut with keyway and internal ball return",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Ball screw",
+    "RSI ball screw",
+    "RSI"
+   ],
+   "keywords": [
+    "ball screw",
+    "ground ball screw",
+    "ball nut",
+    "round ball nut",
+    "cylindrical ball nut",
+    "internal recirculation",
+    "linear motion"
+   ],
+   "prefixes": [
+    "R",
+    "1R"
+   ],
+   "valid_codes": 82,
+   "matches": [
+    {
+     "id": "nut",
+     "generator": "rsi-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>16|20|25|32|40|50|63|80|100)-(?P<turns>[0-9.]+T[0-9])-RSI$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}"
+     },
+     "examples": [
+      "R32-10T4-RSI",
+      "1R32-10T4-RSI"
+     ],
+     "negative_examples": [
+      "R32-10T4-FSI",
+      "2R32-10T4-RSI"
+     ]
+    },
+    {
+     "id": "nut-on-shaft",
+     "generator": "rsi-ball-screw",
+     "pattern": "^(?P<start>1?R)(?P<dia>16|20|25|32|40|50|63|80|100)-(?P<turns>[0-9.]+T[0-9])-RSI-(?P<tail>[0-9]+-[0-9]+-0\\.0[0-9]+)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "start": "{start}",
+      "dia": "{dia}",
+      "turns": "{turns}",
+      "tail": "{tail}"
+     },
+     "examples": [
+      "R32-10T4-RSI-800-1000-0.018"
+     ],
+     "negative_examples": [
+      "R32-10T4-RSI-1000",
+      "R32-10T4-RSI-800-1000-0.018-M"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/rsi/ball-screw",
+   "level": "Reviewed",
+   "sources_hash": "sha256:169339f9700b3d82f92242b11e3ebea77b3ed68884845d1fc9cd37b50e89419c"
   },
   {
    "id": "hiwin.we.guideway",

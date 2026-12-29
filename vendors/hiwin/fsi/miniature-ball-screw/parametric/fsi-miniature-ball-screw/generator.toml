@@ -1,0 +1,81 @@
+format = "solidcraft-generator/2"
+id = "fsi-miniature-ball-screw"
+name = "HIWIN FSI miniature ball screws"
+license = "CC0-1.0"
+min_solidcraft = "0.57.0"
+model = "fsi-miniature-ball-screw.sc"
+
+[parameters]
+start = { type = "choice", values = ["R", "1R"] }
+model = { type = "choice", values = ["6-1.0T3", "8-1.0T3", "8-1.5T3", "8-2T3", "10-2T3", "10-2.5T3", "12-2T3", "12-2.5T3", "14-2T3", "14-4T3", "6-1T3", "8-1T3"] }
+alone = { type = "choice", values = ["6-1.0T3", "8-1.0T3", "8-1.5T3", "8-2T3", "10-2T3", "10-2.5T3", "12-2T3", "12-2.5T3", "14-2T3", "6-1T3", "8-1T3"] }
+tail = { type = "text", min = 1, max = 80, escape = "[A-Za-z0-9.-]" }
+
+[[template]]    # <thread length>-<total length>-<accuracy>; the code reader refuses the rest with its reason
+pattern = '{start}{model}\-FSI\-{tail}'
+
+[[template]]    # an option written right after the type, as p.39 writes E2
+pattern = '{start}{model}\-FSI{tail}'
+
+[[template]]    # no lengths: refused with the printed codes. R14-4T3-FSI is left to the nut table of p.67 (hiwin.fsi.ball-screw)
+pattern = '{start}{alone}\-FSI'
+
+[rows."6-1.0T3"]
+source = "S1"
+page = "p.88"
+status = "needs_review"
+note = "Drawing and code table of this model; fine thread and collar on the left"
+
+[rows."8-1.0T3"]
+source = "S1"
+page = "p.89"
+status = "needs_review"
+note = "Drawing and code table of this model; fine thread and collar on the left"
+
+[rows."8-1.5T3"]
+source = "S1"
+page = "p.90"
+status = "needs_review"
+note = "Drawing and code table of this model; fine thread and collar on the left"
+
+[rows."8-2T3"]
+source = "S1"
+page = "p.91"
+status = "needs_review"
+note = "Drawing and code table of this model; fine thread and collar on the left"
+
+[rows."10-2T3"]
+source = "S1"
+page = "p.92"
+status = "needs_review"
+note = "Drawing and code table of this model; fine thread and collar on the left"
+
+[rows."10-2.5T3"]
+source = "S1"
+page = "p.93"
+status = "needs_review"
+note = "Drawing and code table of this model; fine thread and collar on the left"
+
+[rows."12-2T3"]
+source = "S1"
+page = "p.94"
+status = "needs_review"
+note = "Drawing and code table of this model; fine thread and collar on the left"
+
+[rows."12-2.5T3"]
+source = "S1"
+page = "p.95"
+status = "needs_review"
+note = "Drawing and code table of this model; fine thread and collar on the left"
+
+[rows."14-2T3"]
+source = "S1"
+page = "p.96"
+status = "needs_review"
+note = "Drawing and code table of this model; fine thread and collar on the left"
+
+[rows."14-4T3"]
+source = "S1"
+page = "p.97"
+status = "needs_review"
+note = "Drawing and code table of this model; fine thread and collar on the left"
