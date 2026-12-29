@@ -37,7 +37,7 @@ not_guaranteed = [
   "The edges of PISS, PISK and PISN are drawn sharp: the page prints only \"C0.5 or less\".",
   "D and V of PISS, PISK and PISN are drawn at the middle of their printed limits; a real pipe lies anywhere within them.",
   "PIPS is drawn at its nominal D; the printed limits are +/-0.5 mm. The edges of its bore are drawn sharp, as on the page.",
-  "Tap drills and bore-end shapes are not printed; their mouths, shoulders, flat planes and dependent volume are GAP, never checked.",
+  "The tap drill of a tapped end and the shoulder behind its thread are not printed in the catalog. They are drawn as appearance; their mouths, shoulders, flat planes and exact volume are GAP, never checked.",
   "M5 on V4 and M12 on V10 use the existing bore; no additional drill cut is needed at the modeled midpoint of the V limits.",
   "Short pipes whose thread regions meet, combined alterations, unlisted tap cells, D25/V6 and all PIPS alterations are refused.",
   "PIPS with a wall of 0.5 mm is refused because its printed C0.5 leaves no end face.",

@@ -3,7 +3,7 @@
 The pipe lies along X as the page draws it, its left end at x = 0. L ends at the two end faces, D at the round outside, V at the bore, t between
 the bore and the outside. C is on the outside edge of both ends of PIPS; the edges of the bore are drawn sharp there.
 MC is measured at the left end and WMC at both ends, each 2M deep. Tap drills, bore-end shapes,
-flat shoulders and the volume depending on them are unprinted GAP values.
+flat shoulders and the exact volume depending on them are unprinted GAP values; the volume is held between limits from printed values.
 """
 import math
 
@@ -135,6 +135,12 @@ def evaluate(part, measurement, edges, faces=(), threads=()):
             gap(rows, name, src, why)
         gap(rows, "tap drill diameter and pilot end shape", src, "usual coarse drill, not printed")
         gap(rows, "volume from the printed letters", src, "depends on the unprinted tap drill and bore-end shape")
+        # The exact volume is not printed, its limits are: tapping takes away nothing at the least, and at the most a bore of the
+        # thread's own diameter M over the printed depth of every tapped end.
+        whole = math.pi / 4 * (D * D - bore * bore) * L
+        slack = sum(math.pi / 4 * (float(part.thread[1:]) ** 2 - bore * bore) * (high - low) for _, low, high in part.bores)
+        rows.num("volume, no more than the untapped pipe and no less than with M bored out", whole - slack / 2, body.get("volume_mm3"),
+                 slack / 2 + whole * 2e-5, src, "mm3; limits from the printed D, V, L, M and 2M")
     else:
         volume = turned([place[1:] for place in outside]) - math.pi * bore * bore / 4 * L
         rows.num("volume from the printed letters", volume, body.get("volume_mm3"), volume * 2e-5, src, "mm3")
