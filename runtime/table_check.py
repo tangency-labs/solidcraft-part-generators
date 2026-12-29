@@ -693,22 +693,26 @@ def cached_pdf(url, cache):
 def review_problem(gen):
     """Why review.toml does not carry an exemption with `reviewed = true`; None if it does.
 
-    The exemption stands only while another reader's review is of exactly the current sources.toml and data/*.csv.
+    On top of the rules for the Reviewed level (runtime/provenance.py) the review names its author and agrees with every row.
     """
     from types import SimpleNamespace
-    from runtime.provenance import sources_hash
-    path = gen/'review.toml'
-    if not path.exists():
-        return 'no review.toml'
-    review = tomllib.loads(path.read_text())
-    rows = review.get('row', [])
-    if not rows or any(row.get('verdict') != 'agree' for row in rows):
-        return 'review.toml does not agree with every row'
-    if not review.get('reviewer') or review['reviewer'] == review.get('author'):
-        return 'review.toml names no reader other than the author'
-    if review.get('sources_hash') != sources_hash(SimpleNamespace(dir=gen)):
-        return 'the data changed after the review; another reader must compare the rows again'
-    return None
+    from runtime.provenance import review_problems
+    try:
+        problems = review_problems(SimpleNamespace(dir=gen))
+        if problems is None:
+            return 'no review.toml'
+        review = tomllib.loads((gen/'review.toml').read_text())
+        rows = review.get('row', [])
+        names = [str(review.get(key) or '').strip().casefold() for key in ('reviewer', 'author')]
+        if not all(names):
+            problems.append('review.toml must name the reviewer and the author')
+        elif names[0] == names[1] and 'the reviewer is the author' not in problems:
+            problems.append('the reviewer is the author')
+        if not rows or any(row.get('verdict') != 'agree' for row in rows):
+            problems.append('the review does not agree with every row')
+    except (ValueError, TypeError, AttributeError, KeyError, OSError) as error:
+        return f'review.toml or sources.toml cannot be read ({type(error).__name__}: {error})'
+    return '; '.join(problems) or None
 
 
 def coverage(gen, root):

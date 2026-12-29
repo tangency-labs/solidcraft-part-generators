@@ -226,49 +226,67 @@ class CoverageTests(unittest.TestCase):
             (gen/'data').mkdir(parents=True)
             (gen/'generator.toml').write_text('')
             sources, sizes, review = gen/'sources.toml', gen/'data/sizes.csv', gen/'review.toml'
-            sources.write_text('[[source]]\nid="S1"\nurl="https://example.invalid/a.pdf"\n')
+            sources.write_text('[[source]]\nid="S1"\nurl="https://example.invalid/a.pdf"\n'
+                               '[[dimension]]\nid=1\n[[dimension]]\nid=2\n')
             sizes.write_text('model,D\nA,30\nB,34\n')
+            # A map is present on purpose: only the exemption keeps the tool from fetching the catalog.
+            (gen/'table-check.toml').write_text('[[table]]\ncsv="data/sizes.csv"\nsource="S1"\npage="1"\npdf_page=1\n')
+            rows = '[[row]]\nid=1\nverdict="agree"\n[[row]]\nid=2\nverdict="agree"\n'
 
-            def write_review(verdict='agree', reviewer='Reader', stamp=None):
-                stamp = stamp or sources_hash(SimpleNamespace(dir=gen))
-                review.write_text(f'reviewer="{reviewer}"\nauthor="Author"\nsources_hash="{stamp}"\n'
-                                  f'[[row]]\nid=1\nverdict="agree"\n[[row]]\nid=2\nverdict="{verdict}"\n')
+            def write_review(rows=rows, reviewer='reviewer="Reader"', author='author="Author"', kind='ai'):
+                stamp = sources_hash(SimpleNamespace(dir=gen))
+                review.write_text(f'reviewer_kind="{kind}"\n{reviewer}\n{author}\nsources_hash="{stamp}"\n{rows}')
 
             def run(*args):
                 out, err = io.StringIO(), io.StringIO()
                 with patch('runtime.table_check.__file__', str(root/'runtime/table_check.py')), \
                         patch('runtime.table_check.urlopen', side_effect=AssertionError('downloaded a catalog')), \
+                        patch.dict('sys.modules', pypdf=SimpleNamespace(PdfReader=None)), \
                         contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-                    return int(main(list(args))), out.getvalue(), err.getvalue()
+                    return int(main([*args, '--cache', str(root/'cache')])), out.getvalue(), err.getvalue()
 
-            self.assertEqual(run('--verify')[0], 1)  # no review yet
+            def refused(reason):
+                code, _, err = run('--verify')
+                self.assertEqual(code, 1, reason)
+                self.assertIn('hiwin.fsi.ball-screw: table-check exemption refused: ', err)
+                self.assertIn(reason, err)
+
+            refused('no review.toml')
             write_review()
             code, out, _ = run('--verify')
             self.assertEqual(code, 0)
             self.assertIn('hiwin.fsi.ball-screw: exempt (S1)', out)
+            self.assertEqual(run()[0], 0)  # the comparison skips it and fetches nothing
 
+            changed = 'changed after the review'
             good = sizes.read_text()
-            sizes.write_text(good.replace('34', '35'))  # one changed cell
-            code, _, err = run('--verify')
-            self.assertEqual(code, 1)
-            self.assertIn('the data changed after the review', err)
-            sizes.write_text(good + 'C,40\n')  # one more row
-            self.assertEqual(run('--verify')[0], 1)
+            for data in (good.replace('34', '35'), good + 'C,40\n'):  # one changed cell, one more row
+                sizes.write_text(data)
+                refused(changed)
             sizes.write_text(good)
             (gen/'data/extra.csv').write_text('a\n1\n')  # one more table
-            self.assertEqual(run('--verify')[0], 1)
+            refused(changed)
             (gen/'data/extra.csv').unlink()
             self.assertEqual(run('--verify')[0], 0)
 
-            for wrong in (dict(verdict='disagree'), dict(reviewer='Author'), dict(reviewer='')):
+            for wrong, reason in (
+                    (dict(rows=rows.replace('id=2\nverdict="agree"', 'id=2\nverdict="corrected"')), 'does not agree with every row'),
+                    (dict(rows='[[row]]\nid=1\nverdict="agree"\n'), 'not reviewed: 2'),
+                    (dict(rows=''), 'does not agree with every row'),
+                    (dict(rows='row=1\n'), 'cannot be read'),
+                    (dict(rows='[row]\nid=1\n'), 'cannot be read'),
+                    (dict(rows='broken\n'), 'cannot be read'),
+                    (dict(author=''), 'must name the reviewer and the author'),
+                    (dict(reviewer=''), 'must name the reviewer and the author'),
+                    (dict(reviewer='reviewer="author "'), 'the reviewer is the author'),
+                    (dict(kind='other'), 'reviewer_kind')):
                 write_review(**wrong)
-                self.assertEqual(run('--verify')[0], 1, wrong)
+                refused(reason)
+
             write_review()
-            try:
-                import pypdf  # noqa: F401
-            except ImportError:
-                return
-            self.assertEqual(run()[0], 0)  # the comparison itself skips it and downloads nothing
+            allow.write_text('exempt = []\n')  # without the entry the tool goes for the catalog
+            with self.assertRaisesRegex(AssertionError, 'downloaded a catalog'):
+                run()
 
     def test_reviewed_exemptions_are_the_13_ball_screws(self):
         import tomllib
