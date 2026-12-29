@@ -1,0 +1,11 @@
+[[part]]
+codes = 'S?LHBB(?P<style>[WSL])F?(?P<d>\d+)[LGH]?'
+data = 'masses.csv'
+find = "{'double' if style == 'W' else 'medium' if style == 'S' else 'long'}-{d}"
+printed = 'mass_g'
+unit = 'g'
+why = "Hollow, declared: the two bushings inside the block are drawn as plain tubes, without the ball circuits and the plastic retainer."
+[part.bodies]
+"Block" = 'aluminum alloy'
+"Bushing?" = 'bearing steel'
+"GreaseFitting" = 'carbon steel'

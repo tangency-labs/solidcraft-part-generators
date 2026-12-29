@@ -264,3 +264,28 @@ reason = "read from the views, no printed number; pinned in tests/test_misumi_cp
 csv = "data/views.csv"
 column = "status"
 reason = "read from the views, no printed number; pinned in tests/test_misumi_cpj.py"
+
+[[unchecked]]
+csv = "data/masses.csv"
+column = "key"
+reason = "the row key of the mass table"
+
+[[unchecked]]
+csv = "data/masses.csv"
+column = "mass_g"
+reason = "printed mass, evidence for tools/mass-compare only; never a dimension of the part"
+
+[[unchecked]]
+csv = "data/masses.csv"
+column = "source"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/masses.csv"
+column = "page"
+reason = "citation metadata, not a printed dimension"
+
+[[unchecked]]
+csv = "data/masses.csv"
+column = "status"
+reason = "citation metadata, not a printed dimension"

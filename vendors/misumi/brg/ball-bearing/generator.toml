@@ -1,6 +1,6 @@
 id = "misumi.brg.ball-bearing"
 name = "MISUMI small deep groove ball bearings: B and BR double shielded, FL and MFL double shielded with flange"
-version = "0.1.1"
+version = "0.1.2"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "B625ZZ"

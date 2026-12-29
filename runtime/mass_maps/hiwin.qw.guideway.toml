@@ -1,0 +1,30 @@
+[[part]]
+what = 'block'
+codes = '(?P<model>QW[HW]\d+C[AC])Z.*'
+data = 'dimensions.csv'
+key = '{model}:{label}'
+find = '{model}:block_kg'
+where = "label == 'block_kg'"
+printed = 'value'
+unit = 'kg'
+why = "Material and hollow: the end caps are part of the one block body and are computed as steel, and the return ways and ball channels are not drawn."
+[part.bodies]
+"Block" = 'carbon steel'
+[part.skip]
+"Nipple" = 'grease nipple'
+"*" = 'option'
+
+[[part]]
+what = 'rail'
+codes = '(?P<model>QW[HW]\d+C[AC])\dR(?P<L>[\d.]+).*'
+data = 'dimensions.csv'
+key = '{model}:{label}'
+find = '{model}:rail_kg_m'
+where = "label == 'rail_kg_m'"
+printed = 'value'
+unit = 'kg/m'
+length = 'L'
+[part.bodies]
+"Rail" = 'carbon steel'
+[part.skip]
+"*" = 'the blocks have their own line'

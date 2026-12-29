@@ -1,6 +1,6 @@
 id = "misumi.mfj.oldham-coupling"
 name = "MISUMI large bore Oldham couplings (MFJ, MFJC and keyed and high rigidity types)"
-version = "0.2.0"
+version = "0.2.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "MFJC55-20-25"

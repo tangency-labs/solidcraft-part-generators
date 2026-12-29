@@ -1,0 +1,43 @@
+[[part]]
+codes = 'HD(?P<type>[HF])(?P<d>\d+)'
+data = 'hdh-hdf.csv'
+find = '{d}'
+printed = "{'mass_hdh' if type == 'H' else 'mass_hdf'}"
+unit = 'g'
+why = "Hollow: the bearing is drawn as solid rings without the empty space between the balls, and the back of the cast housing is drawn full."
+[part.bodies]
+"Housing" = 'gray cast iron'
+"Bearing" = 'bearing steel'
+
+[[part]]
+codes = 'HDHCP(?P<d>\d+)'
+data = 'hdhcp.csv'
+find = '{d}'
+printed = 'mass'
+unit = 'g'
+why = "Hollow: the bearing is drawn as solid rings without the empty space between the balls, and the back of the cast housing is drawn full."
+[part.bodies]
+"Housing" = 'gray cast iron'
+"Bearing" = 'bearing steel'
+
+[[part]]
+codes = 'HDMC(?P<d>\d+)'
+data = 'hdmc.csv'
+find = '{d}'
+printed = 'mass'
+unit = 'g'
+why = "A wrong shape, probably, for sizes 12 to 20 (all four 21 to 22 % light): the front view on p.1053 shows the raised middle reaching out between the four holes, and it is drawn as a plain round boss. The printed masses fall by 50 g from size 12 to 20, just what the larger bore takes away (47 g). Sizes 40 to 50 are heavy because the bearing is drawn as solid rings."
+[part.bodies]
+"Housing" = 'gray cast iron'
+"Bearing" = 'bearing steel'
+
+[[part]]
+codes = 'HDTKP(?P<d>\d+)'
+data = 'hdtkp.csv'
+find = '{d}'
+printed = 'mass'
+unit = 'g'
+why = "Hollow: the bearing is drawn as solid rings without the empty space between the balls, and the back of the cast housing is drawn full."
+[part.bodies]
+"Housing" = 'gray cast iron'
+"Bearing" = 'bearing steel'

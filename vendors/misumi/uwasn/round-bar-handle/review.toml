@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-23"
-commit = "fda51b339de7abfa1d80d213a9493c10c502e504"
-sources_hash = "sha256:560af3018ee3b251781cebee5154f870e2353a6f3039da11d336354af629a010"
-method = "Second agent read the rendered 2019 US pp.3240-3241 spread and the drawing paths before the writer's notes, then compared every table and drawing dimension. Rows 11-13 (the oval grip handles, added later by another agent) were read the same way, from the page before that writer's notes. Read again 2026-12-23, the changes for SolidCraft up to commit 82bbc7b8: pp.3240-3241 spread looked at again: the grips stand above the mounting face, which the recipes now draw by negating the XZ sketch's v. No row changed."
+date = "2026-12-28"
+commit = "36c78b822eae946216efd1e75c5fdab9068730da"
+sources_hash = "sha256:ff5a810fe7eb63ca9772762b16b34355a7616265b9ce2a8ee3c178628597f73f"
+method = "Second agent read the rendered 2019 US pp.3240-3241 spread and the drawing paths before the writer's notes, then compared every table and drawing dimension. Rows 11-13 (the oval grip handles, added later by another agent) were read the same way, from the page before that writer's notes. Read again 2026-12-23, the changes for SolidCraft up to commit 82bbc7b8: pp.3240-3241 spread looked at again: the grips stand above the mounting face, which the recipes now draw by negating the XZ sketch's v. No row changed. Addition of 2026-12-28: the 9 rows of data/masses.csv read against the printed mass column of pp.3240 and 3241 by another reader than their writer, all agree; the rest of data/ and sources.toml is unchanged since the reading above."
 
 [[row]]
 id = 1

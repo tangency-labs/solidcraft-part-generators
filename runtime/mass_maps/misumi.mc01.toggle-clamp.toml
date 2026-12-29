@@ -1,0 +1,8 @@
+[[part]]
+codes = '(?P<key>MC0[14]H?-(?P<ss>S?)\w+)'
+data = ['flange.csv', 'straight.csv']
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+why = "Simplification, declared: the linkage is appearance. Uprights, pivot block and handle grip are plain blocks, and link plates, pins and nuts are left out."

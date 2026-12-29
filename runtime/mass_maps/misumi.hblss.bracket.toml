@@ -1,0 +1,21 @@
+[[part]]
+codes = '(?P<key>HBLSS5|HBLSSB5|HBLSDB?5|HBLST5|HBLBL5)(-S(ET|ST|EU|SU|EP|SP|EC))?'
+data = 'types.csv'
+find = '{key}'
+where = "kind in 'angle|block'"
+printed = 'mass_g'
+unit = 'g'
+material = 'aluminum alloy'
+limit = 5
+why = "Rounding and a scaled feature: 10 g is printed to 1 g, and the thickness of the upright is scaled from the figure."
+
+[[part]]
+codes = '(?P<key>HBLPL5-4040)'
+data = 'types.csv'
+find = '{key}'
+where = "kind == 'plate'"
+printed = 'mass_g'
+unit = 'g'
+material = 'carbon steel'
+limit = 5
+why = "Scaled features: the counterbores in the back have no printed depth."

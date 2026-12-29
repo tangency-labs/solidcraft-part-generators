@@ -1,0 +1,39 @@
+[[part]]
+what = 'ball point'
+codes = '(?P<key>SGBSN?\d+-\d+)'
+data = 'masses.csv'
+find = '{key}'
+also = ['{key}']
+printed = 'mass_g'
+unit = 'g'
+why = "Simplification: the thread is drawn as a full cylinder, which is about 23 % more than a real thread of these sizes, and the socket, neck and pad bore are scaled and rounded down."
+[part.bodies]
+"Screw" = 'carbon steel'
+"Pad" = 'polyacetal'
+
+[[part]]
+what = 'thrust point'
+codes = '(?P<key>SGTS\d+-\d+|SGTP\d+-\d+)'
+data = 'masses.csv'
+find = '{key}'
+also = ['{key}']
+printed = 'mass_g'
+unit = 'g'
+why = "Simplification and doubtful values: the thread is drawn as a full cylinder, and the printed mass jumps from 98 to 154 g for SGTS12 (L 80 to 100) and from 159 to 259 g for SGTS16 (L 80 to 100), as the generator declares. SGTP12 and SGTP16 jump at the same lengths."
+[part.bodies]
+"Screw" = 'carbon steel'
+"Pad" = 'carbon steel'
+
+[[part]]
+what = 'thrust point with cap'
+codes = '(?P<key>SGTPP\d+-\d+)'
+data = 'masses.csv'
+find = '{key}'
+also = ['{key}']
+printed = 'mass_g'
+unit = 'g'
+why = "Simplification and doubtful values: the thread is drawn as a full cylinder, and the printed mass jumps for SGTPP12 and SGTPP16 from L 80 to 100 as it does for SGTS."
+[part.bodies]
+"Screw" = 'carbon steel'
+"Pad" = 'carbon steel'
+"Cap" = 'polyacetal'

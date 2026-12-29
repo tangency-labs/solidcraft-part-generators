@@ -1,0 +1,9 @@
+[[part]]
+codes = '(?P<type>TBN|TUN)\d+(?P<p>MXL|XL|L|H)-(?P<w>\d+)'
+data = 'masses.csv'
+find = '{type}-{p}'
+printed = 'g_per_m_per_10mm * part.belt_w / 10'
+unit = 'g/m'
+length = 'part.belt_len'
+material = "{'chloroprene rubber' if type == 'TBN' else 'polyurethane'}"
+why = "Hollow, declared: the teeth are drawn as a strip of full belt thickness, without the gaps between them."

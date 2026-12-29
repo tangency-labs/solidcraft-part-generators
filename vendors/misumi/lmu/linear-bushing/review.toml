@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-22"
-commit = "b27b2dbdb10611f541454f33a2e71b425d63aefe"
-sources_hash = "sha256:855ebd3a0c7dfc5d97054d8f462be6506ebfa2d67faeecc2722ba4c045b71ce2"
-method = "Rendered page 375 (the right page of the cited PDF, pinned sha256 matches) at 288 dpi, read both dimension tables, the type table and the enlarged drawing as images. Compared every cell of data/bushings.csv, data/types.csv and data/appearance.csv and every number in the item texts with the page. No geometry was built."
+date = "2026-12-28"
+commit = "36c78b822eae946216efd1e75c5fdab9068730da"
+sources_hash = "sha256:5e7225def3d030d60b0f56d56be162091ed554f054e65b76ca6f3a2c33f15453"
+method = "Rendered page 375 (the right page of the cited PDF, pinned sha256 matches) at 288 dpi, read both dimension tables, the type table and the enlarged drawing as images. Compared every cell of data/bushings.csv, data/types.csv and data/appearance.csv and every number in the item texts with the page. No geometry was built. Addition of 2026-12-28: the 30 rows of data/masses.csv read against the printed mass column of p.375 by another reader than their writer, all agree; the rest of data/ and sources.toml is unchanged since the reading above."
 
 [[row]]
 id = 1

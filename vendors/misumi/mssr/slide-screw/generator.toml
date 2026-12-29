@@ -1,6 +1,6 @@
 id = "misumi.mssr.slide-screw"
 name = "MISUMI miniature slide screws with resin nut (MSSRA, MSSRW, MSSR, MSSRN) and the nut bracket MSSRH"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "MSSRA812-300-S10-Q5"

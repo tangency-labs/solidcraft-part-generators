@@ -1,0 +1,9 @@
+[[part]]
+codes = '(?P<key>HFTAN[KM][68]-\d+)(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = 'carbon steel'
+limit = 5
+why = "Printed weight differs, dimensions checked: tube, base and wall are printed, and the masses come out up to 16 % heavy and up to 11 % light, with no order by size or type."

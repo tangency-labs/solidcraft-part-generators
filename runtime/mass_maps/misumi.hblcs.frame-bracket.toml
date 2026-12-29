@@ -1,0 +1,21 @@
+[[part]]
+codes = '(?P<key>(?P<ss>S?)HBLBC[AB][56])'
+data = 'types.csv'
+find = '{key}'
+where = "design == 'hblcs-blind-corner'"
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+limit = 5
+why = "Declared: the recess drawn in the inner face of the end plate has no printed size and is left out. One mass is printed for steel and stainless steel."
+
+[[part]]
+codes = '(?P<key>HBL(45|135)T[SD]5)(-S(ET|ST|EU|SU|EP|SP|EC))?'
+data = 'types.csv'
+find = '{key}'
+where = "design != 'hblcs-blind-corner'"
+printed = 'mass_g'
+unit = 'g'
+material = 'aluminum alloy'
+limit = 5
+why = "Scaled features: the walls, webs and the diagonal are scaled from the drawing and rounded down."
