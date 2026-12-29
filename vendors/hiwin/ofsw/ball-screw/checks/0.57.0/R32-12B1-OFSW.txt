@@ -1,0 +1,50 @@
+== R32-12B1-OFSW
+PASS      closed bodies                                                                             spec       Nut  got        Nut           [S1 p.82]
+PASS      L: nut length, flange face to barrel end                                                  spec       117  got   117.0000  +-0.002  [S1 p.82]
+PASS      F: flange diameter at the left face of the nut                                            spec       108  got   108.0000  +-0.002  [S1 p.82] the flange is on the left end of the nut
+PASS      T: flange thickness, left face to the barrel side                                         spec        18  got    18.0000  +-0.002  [S1 p.82]
+PASS      F: flange, from the axis down to the rim                                                  spec        54  got    54.0000  +-0.002  [S1 p.82]
+PASS      D: fit diameter g6 next to the flange                                                     spec        74  got    74.0000  +-0.002  [S1 p.82] nominal
+PASS      S: fit length, barrel side of the flange to the step                                      spec        15  got    15.0000  +-0.002  [S1 p.82]
+PASS      barrel diameter at the right end of the nut                                               spec       yes  got        yes           [S1 p.82] printed D -0.1/-0.3
+PASS      steps along the outside of the nut                                                        spec         4  got          4           [S1 p.82] flange faces, end of S, barrel end
+PASS      bolt hole 30 degrees from the oil hole: X, on the hole circle E                           spec         9  got     9.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 30 degrees from the oil hole: X opens on the barrel side of the flange          spec         0  got     0.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 30 degrees from the oil hole: Y counterbore                                     spec        14  got    14.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 30 degrees from the oil hole: Y opens in the flange face away from the barrel   spec         0  got     0.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 30 degrees from the oil hole: Z counterbore depth from that face                spec       8.5  got     8.5000  +-0.002  [S1 p.82]
+PASS      bolt hole 90 degrees from the oil hole: X, on the hole circle E                           spec         9  got     9.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 90 degrees from the oil hole: X opens on the barrel side of the flange          spec         0  got     0.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 90 degrees from the oil hole: Y counterbore                                     spec        14  got    14.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 90 degrees from the oil hole: Y opens in the flange face away from the barrel   spec         0  got     0.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 90 degrees from the oil hole: Z counterbore depth from that face                spec       8.5  got     8.5000  +-0.002  [S1 p.82]
+PASS      bolt hole 150 degrees from the oil hole: X, on the hole circle E                          spec         9  got     9.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 150 degrees from the oil hole: X opens on the barrel side of the flange         spec         0  got     0.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 150 degrees from the oil hole: Y counterbore                                    spec        14  got    14.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 150 degrees from the oil hole: Y opens in the flange face away from the barrel  spec         0  got     0.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 150 degrees from the oil hole: Z counterbore depth from that face               spec       8.5  got     8.5000  +-0.002  [S1 p.82]
+PASS      bolt hole 210 degrees from the oil hole: X, on the hole circle E                          spec         9  got     9.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 210 degrees from the oil hole: X opens on the barrel side of the flange         spec         0  got     0.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 210 degrees from the oil hole: Y counterbore                                    spec        14  got    14.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 210 degrees from the oil hole: Y opens in the flange face away from the barrel  spec         0  got     0.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 210 degrees from the oil hole: Z counterbore depth from that face               spec       8.5  got     8.5000  +-0.002  [S1 p.82]
+PASS      bolt hole 270 degrees from the oil hole: X, on the hole circle E                          spec         9  got     9.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 270 degrees from the oil hole: X opens on the barrel side of the flange         spec         0  got     0.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 270 degrees from the oil hole: Y counterbore                                    spec        14  got    14.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 270 degrees from the oil hole: Y opens in the flange face away from the barrel  spec         0  got     0.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 270 degrees from the oil hole: Z counterbore depth from that face               spec       8.5  got     8.5000  +-0.002  [S1 p.82]
+PASS      bolt hole 330 degrees from the oil hole: X, on the hole circle E                          spec         9  got     9.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 330 degrees from the oil hole: X opens on the barrel side of the flange         spec         0  got     0.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 330 degrees from the oil hole: Y counterbore                                    spec        14  got    14.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 330 degrees from the oil hole: Y opens in the flange face away from the barrel  spec         0  got     0.0000  +-0.002  [S1 p.82]
+PASS      bolt hole 330 degrees from the oil hole: Z counterbore depth from that face               spec       8.5  got     8.5000  +-0.002  [S1 p.82]
+PASS      cylinders along X off the axis in the nut                                                 spec        12  got         12           [S1 p.82]
+PASS      threads in the part                                                                       spec         0  got          0           [S1 p.82] 1/8PT is printed, but the place scaled from the drawing does not lie inside this flange: no hole is drawn and the bore value is not used
+PASS      bores along Z                                                                             spec         0  got          0           [S1 p.82] left out
+GAP       oil hole                                                                                  spec     1/8PT  got          -           [S1 p.82] 1/8PT is printed, but the place scaled from the drawing does not lie inside this flange: no hole is drawn and the bore value is not used
+GAP       nut bore                                                                                  spec        32  got    32.0000           [S1 p.82] DECLARED GAP: not printed; drawn at the nominal diameter of the shaft
+GAP       neck behind the flange, edge chamfers, wiper recesses                                     spec drawn without a size  got          -           [S1 p.82] left out
+GAP       ball groove, balls and ball return                                                        spec appearance  got          -           [S1 p.82] left out; screw and nut meet in a plain cylinder
+GAP       flat of the barrel with the return tubes and their cover                                  spec drawn without a size  got          -           [S1 p.82] left out: the barrel is round
+PASS      number of holes, counted on the page                                                      spec         7  got          7           [S1 p.82] the page shows 8, 1 of them not modeled: end view: six counterbored bolt holes at 30, 90, 150, 210, 270 and 330 degrees, the oil hole in the rim at 0 degrees, and the bore of the nut. The oil hole is not modeled on these six models.
+43/43 passed, 5 declared gaps (GAP rows: shown, not counted)

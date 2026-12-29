@@ -1,0 +1,29 @@
+key,reason
+28-5B2,"two nuts are printed for model 28-5B2: diameter 55, length 96 and flange 85 (HIWIN S99TE22-2009 p.82) and diameter 55, length 86 and flange 85 in the finished screw with machined ends of the same code (p.129)"
+32-8B1,"two nuts are printed for model 32-8B1: diameter 66, length 92 and flange 100 (HIWIN S99TE22-2009 p.82) and diameter 66, length 82 and flange 100 in the finished screw with machined ends of the same code (p.133)"
+32-10B1,"two nuts are printed for model 32-10B1: diameter 74, length 110 and flange 108 (HIWIN S99TE22-2009 p.82) and diameter 74, length 100 and flange 108 in the finished screw with machined ends of the same code (p.134)"
+40-5B2,"two nuts are printed for model 40-5B2: diameter 68, length 95 and flange 102 (HIWIN S99TE22-2009 p.83) and diameter 67, length 89 and flange 101 in the finished screw with machined ends of the same code (p.136)"
+40-10B1,"two nuts are printed for model 40-10B1: diameter 84, length 110 and flange 125 (HIWIN S99TE22-2009 p.83) and diameter 82, length 103 and flange 124 in the finished screw with machined ends of the same code (p.138)"
+40-12B1,two nuts are printed for model 40-12B1: the six bolt holes evenly spaced on the hole circle 106 (HIWIN S99TE22-2009 p.83) and four of them at 45 degrees from the two others in the finished screw with machined ends of the same code (p.139)
+45-10B1,"two nuts are printed for model 45-10B1: diameter 88, length 110 and flange 132 (HIWIN S99TE22-2009 p.83) and diameter 88, length 103 and flange 132 in the finished screw with machined ends of the same code (p.140)"
+50-10B2,"two nuts are printed for model 50-10B2: diameter 94, length 170 and flange 135 (HIWIN S99TE22-2009 p.83) and diameter 93, length 163 and flange 135 in the finished screw with machined ends of the same code (p.142)"
+28-6B2,"model 28-6B2 is not in the OFSW nut table (HIWIN S99TE22-2009 p.82-83); it is printed only as a finished screw with machined ends (p.130), which is not made here"
+32-5B2,"model 32-5B2 is not in the OFSW nut table (HIWIN S99TE22-2009 p.82-83); it is printed only as a finished screw with machined ends (p.131), which is not made here"
+32-6B2,"model 32-6B2 is not in the OFSW nut table (HIWIN S99TE22-2009 p.82-83); it is printed only as a finished screw with machined ends (p.132), which is not made here"
+36-10B1,"model 36-10B1 is not in the OFSW nut table (HIWIN S99TE22-2009 p.82-83); it is printed only as a finished screw with machined ends (p.135), which is not made here"
+40-8B2,"model 40-8B2 is not in the OFSW nut table (HIWIN S99TE22-2009 p.82-83); it is printed only as a finished screw with machined ends (p.137), which is not made here"
+50-10B1,"model 50-10B1 is not in the OFSW nut table (HIWIN S99TE22-2009 p.82-83); it is printed only as a finished screw with machined ends (p.141), which is not made here"
+36-20C1,model 36-20C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+40-20C1,model 40-20C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+40-20B2,model 40-20B2 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+45-20C1,model 45-20C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+45-20B2,model 45-20B2 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+45-25C1,model 45-25C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+50-20C1,model 50-20C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+50-20B2,model 50-20B2 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+50-25C1,model 50-25C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+50-30C1,model 50-30C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+55-20C1,model 55-20C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+55-20B2,model 55-20B2 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+55-25C1,model 55-25C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here
+55-30C1,model 55-30C1 is printed with two thread starts (HIWIN S99TE22-2009 p.84); only single start screws are made here

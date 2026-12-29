@@ -35,6 +35,212 @@ caps (p.82, sizes 12 and 15) are the `caps` insert option, not part of the code.
 
 A refused MGW code names the rule and the code to order. The `caps` option covers sizes 12, 14 and 15.
 
+## hiwin.fsi.ball-screw
+
+`{start}{diameter}-{lead}{turns}-FSI[-{thread length}-{total length}-{accuracy}]`, for example `R32-10T4-FSI-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the FSI table, without 14-4T3 and 16-2.5T4 | pp.67-69 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.fsv.ball-screw
+
+`{start}{diameter}-{lead}{turns}-FSV[-{thread length}-{total length}-{accuracy}]`, for example `R32-6B2-FSV-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the FSV table | pp.55-57 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone; 12 models with another rolled nut (p.162) need the lengths and an accuracy up to 0.018. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.rsi.ball-screw
+
+`{start}{diameter}-{lead}{turns}-RSI[-{thread length}-{total length}-{accuracy}]`, for example `R32-10T4-RSI-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the RSI table | pp.70-71 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.fdi.ball-screw
+
+`{start}{diameter}-{lead}{turns}-FDI[-{thread length}-{total length}-{accuracy}]`, for example `R32-10T4-FDI-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the FDI table | pp.72-73 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.fsi.miniature-ball-screw
+
+`{start}{model}-FSI-{thread length}-{total length}-0.008`, for example `R8-2T3-FSI-110-168-0.008`. Source: HIWIN S99TE22-2009, printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39 |
+| model | 6-1.0T3, 8-1.0T3, 8-1.5T3, 8-2T3, 10-2T3, 10-2.5T3, 12-2T3, 12-2.5T3, 14-2T3, 14-4T3 | p.88-97 |
+| thread length, total length | only the pairs of the model's own code table | p.88-97 |
+| accuracy | 0.008 | p.88-97 |
+
+The lengths are required: these screws are printed only complete, with both ends machined. Refused: 6-1T3 and 8-1T3 with the printed spelling
+named, and the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1, C2, Q1).
+
+## hiwin.fdw.ball-screw
+
+`{start}{diameter}-{lead}{turns}-FDW[-{thread length}-{total length}-{accuracy}]`, for example `R32-10B1-FDW-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the FDW table, without 32-10B2, 36-10B2, 40-5B1, 40-10B2 and 40-12B2 | pp.64-66 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.fdv.ball-screw
+
+`{start}{diameter}-{lead}{turns}-FDV[-{thread length}-{total length}-{accuracy}]`, for example `R32-10B1-FDV-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the FDV table | pp.61-63 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.rdi.ball-screw
+
+`{start}{diameter}-{lead}{turns}-RDI[-{thread length}-{total length}-{accuracy}]`, for example `R32-10T4-RDI-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the RDI table | pp.74-75 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.fsw.ball-screw
+
+`{start}{diameter}-{lead}{turns}-FSW[-{thread length}-{total length}-{accuracy}]`, for example `R32-10B2-FSW-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the FSW table, without the ten models of data/refused.csv that also stand on p.99 to p.117 | pp.58-60 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone; diameters 15 and 60 are offered only so. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.ofsw.ball-screw
+
+`{start}{diameter}-{lead}{turns}-OFSW[-{thread length}-{total length}-{accuracy}]`, for example `R32-10A1-OFSW-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the OFSW table, without the eight models of data/refused.csv that also stand on p.129 to p.142 | pp.82-83 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.ofsi.ball-screw
+
+`{start}{diameter}-{lead}{turns}-OFSI[-{thread length}-{total length}-{accuracy}]`, for example `R32-10T3-OFSI-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the OFSI table | p.85 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.dfsv.ball-screw
+
+`{start}{diameter}-{lead}{turns}-DFSV[-{thread length}-{total length}-{accuracy}]`, for example `2R32-32A2-DFSV-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | 2R (double start, the D of DFSV) | p.39 |
+| diameter, lead, turns | the models of the DFSV table | p.87 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.fsh.ball-screw
+
+`{start}{diameter}-{lead}{turns}-FSH[-{thread length}-{total length}-{accuracy}]`, for example `R32-32S2-FSH-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the FSH table, without the five models of data/refused.csv | p.86 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
 ## misumi.spj.hollow-shaft
 
 `{type}{D}-{L}[-M{thread}][-SC{n}][-DKC][-LKC]`, for example `SPJ20-350` or `SPTR30-730-M20-SC8`. Source: MISUMI FA catalog 2019 US, pp.276 and 277.
@@ -2325,7 +2531,7 @@ Refused: every other size, with the printed ones named.
 
 ## misumi.piss.pipe
 
-`{type}{D}-{V}-{L}`, optionally with `-LKC`, and `PIPS{D}-{t}-{L}`: `PISS20-10-400`, `PIPS4-1-125`. Source: MISUMI FA catalog 2019 US, p.2497.
+`{type}{D}-{V}-{L}`, optionally with `-LKC`, `-MC` or `-WMC`, and `PIPS{D}-{t}-{L}`: `PISS20-10-400`, `PISS20-8-400-MC`, `PIPS4-1-125`. Source: MISUMI FA catalog 2019 US, p.2497.
 
 | Field | Allowed values | Source |
 | --- | --- | --- |
@@ -2334,8 +2540,9 @@ Refused: every other size, with the printed ones named.
 | V, t | the bores 3 to 25 or walls 1 to 6 printed for D | p.2497 size tables |
 | L | 1 mm steps, 10 to 1000; PIPS up to 250, 500, 900 or 1000 by D | p.2497 size tables |
 | LKC | L 100 to 500, not for PIPS | Part Number Alterations |
+| MC, WMC | a tapped left end or both ends, the thread printed for D and V; L over 2M (MC) or 4M (WMC); not for PIPS or with LKC | Part Number Alterations |
 
-Refused: MC and WMC (no tap drill printed), PIPS with t 0.5 (the printed chamfer takes the whole wall).
+Refused: MC and WMC where the table prints no thread, D25 with V 6 (not in the size tables), PIPS with t 0.5 (the printed chamfer takes the whole wall).
 
 ## misumi.spgcc.spring-washer
 

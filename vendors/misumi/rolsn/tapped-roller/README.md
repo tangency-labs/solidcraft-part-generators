@@ -1,6 +1,6 @@
 # MISUMI tapped rollers, straight and crowned
 
-`misumi.rolsn.tapped-roller` 0.1.0: the rollers with two tapped holes for set screws at mid-length, plain or lined, straight or crowned, in 12 types. Source: MISUMI FA
+`misumi.rolsn.tapped-roller` 0.1.1: the rollers with two tapped holes for set screws at mid-length, plain or lined, straight or crowned, in 12 types. Source: MISUMI FA
 catalog 2019 US, p.1144. Every data row in `data/` cites it. Not made, endorsed or checked by MISUMI.
 
 ## Codes

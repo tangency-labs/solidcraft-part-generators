@@ -1,14 +1,16 @@
 """MISUMI pipes (PISS, PISK, PISN, PIPS): ordering-code parser and catalog dimensions.
 
 Source (every number is in data/*.csv, each row citing sources.toml): S1, MISUMI FA catalog 2019 US, p.2497. Public catalog pages only;
-no MISUMI CAD. Codes: <type><D>-<V>-<L>, with -LKC for the tighter length tolerance, and PIPS<D>-<t>-<L>.
+no MISUMI CAD. Codes: <type><D>-<V>-<L>, with -LKC for the tighter length tolerance, -MC or -WMC for the fixed thread,
+and PIPS<D>-<t>-<L> without alterations.
 
 Letters. L runs from end face to end face, D is the outside, V the bore of PISS, PISK and PISN, t the wall of PIPS. C is the chamfer on the
 outside edge of both ends of PIPS.
+MC is at the left end, WMC at both ends, each 2M deep; M is fixed by the D/V alteration cell.
 """
 from __future__ import annotations
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from runtime.table import read_csv
@@ -24,11 +26,13 @@ def _load(name):
 TYPES = _load("types.csv")
 SIZES = _load("sizes.csv")
 ENDS = _load("ends.csv")
+TAPPED = _load("tapped_sizes.csv")
+TAPS = _load("taps.csv")
 
 NAMES = "|".join(sorted(TYPES, key=len, reverse=True))
 HYPHEN = re.compile(rf"({NAMES})-([A-Z0-9][A-Z0-9.\-]{{0,39}})")
 JOINED = re.compile(rf"({NAMES})(?:[ _/.](?=[A-Z0-9]))?([A-Z0-9][A-Z0-9.\-]{{0,39}})")
-REST = re.compile(r"([1-9][0-9]?)-([0-9]{1,2}(?:\.[0-9])?)-([1-9][0-9]{0,3})(?:-(LKC|W?MC))?")
+REST = re.compile(r"([1-9][0-9]?)-([0-9]{1,2}(?:\.[0-9])?)-([1-9][0-9]{0,3})(?:-([A-Z0-9]+(?:-[A-Z0-9]+)*))?")
 
 
 @dataclass
@@ -43,6 +47,10 @@ class Pipe:
     bore: float            # as drawn: the middle of the printed limits of V, or D - 2t
     chamfer: float         # 0 where the page only says "C0.5 or less"
     close: bool            # LKC
+    end: str = ""          # MC at the left, WMC at both ends
+    thread: str = ""
+    drill: float = 0.0     # unprinted usual drill, never a checked dimension
+    bores: list = field(default_factory=list)  # (name, low x, high x) of each thread
     material: str = ""
     surface: str = ""
     source: str = ""
@@ -79,14 +87,30 @@ def problem(typ, size, inner, length, ending, number):
     if size not in offered(typ):
         return f"{number}: D {size} mm is not offered for {typ} {page}; offered: {', '.join(offered(typ))}"
     row = SIZES[f"{second(typ)}-{size}"]
+    if second(typ) == "bore" and size == "25" and inner == "6":
+        return f"{number}: V 6 is printed in the alteration table but absent from all three size tables for D 25 mm {page}; use the offered V 8: {typ}25-8-{length}" + (f"-{ending}" if ending else "")
     if inner not in split(row["offered"]):
         return f"{number}: {letter} {inner} mm is not offered for {typ}{size} {page}; offered: {', '.join(split(row['offered']))}"
     if not int(row["l_min"]) <= length <= int(row["l_max"]):
         return f"{number}: L {length} mm is outside the printed range {row['l_min']} to {row['l_max']} mm for {typ}{size} {page}"
     if typ == "PIPS" and inner == "0.5":
         return f"{number}: the printed chamfer C0.5 on a wall of t 0.5 mm leaves no end face {page}, so this wall is not modeled; the next one is {typ}{size}-1-{length}"
+    plain = f"{typ}{size}-{inner}-{length}"
+    if ending.startswith(("MC", "WMC")) and ending not in ("MC", "WMC") and "-" not in ending:
+        right = "WMC" if ending.startswith("WMC") else "MC"
+        return f"{number}: the thread is fixed by D and V, not a number after {right} {page}; write {plain}-{right}"
+    if "-" in ending:
+        return f"{number}: combined alterations are not printed {page}; choose one of MC, WMC or LKC"
+    if ending not in ("", "MC", "WMC", "LKC"):
+        return f"{number}: alteration {ending} is not printed {page}; choose MC, WMC or LKC"
     if ending in ("MC", "WMC"):
-        return f"{number}: tapped ends of pipes are not modeled, the page prints no tap drill for them {page}; without them: {typ}{size}-{inner}-{length}"
+        tap = TAPPED.get(f"{size}-{inner}")
+        if not tap or tap["offered"] != "yes":
+            return f"{number}: {ending} is not offered for D {size}, V {inner} {page}; without it: {plain}"
+        depth = int(tap["M"]) * int(tap["depth_factor"])
+        reach = depth * (2 if ending == "WMC" else 1)
+        if length <= reach:
+            return f"{number}: {ending} needs L greater than {reach} mm to leave separate thread ends {page}; through threads are not printed; without it: {plain}"
     if ending == "LKC" and not 100 <= length <= 500:
         return f"{number}: LKC is printed for L 100 to 500 mm {page}; without it: {typ}{size}-{inner}-{length}"
     return ""
@@ -112,8 +136,15 @@ def parse(code: str, **opts) -> Pipe:
     by_bore = second(typ) == "bore"
     end = ENDS["PLAIN" if by_bore else "C05" if int(size) <= int(ENDS["C05"]["d_to"]) else "C10"]
     D, value = float(size), float(inner)
+    tap = TAPPED[f"{size}-{inner}"] if ending in ("MC", "WMC") else None
+    m = tap["M"] if tap else ""
+    depth = float(m) * float(tap["depth_factor"]) if tap else 0
+    bores = [("left thread", 0.0, depth)] if tap else []
+    if ending == "WMC":
+        bores.append(("right thread", length - depth, float(length)))
     return Pipe(code=number, type=typ, D=D, V=value if by_bore else 0.0, t=0.0 if by_bore else value, length=float(length), outer=D + middle(end, "d"),
                 bore=value + middle(end, "v") if by_bore else D - 2 * value, chamfer=float(end["C"] or 0), close=ending == "LKC",
+                end=ending if tap else "", thread="M" + m if tap else "", drill=float(TAPS[ending + m]["drill"]) if tap else 0.0, bores=bores,
                 material=TYPES[typ]["material"], surface=TYPES[typ]["surface"], source=TYPES[typ]["source"], page=TYPES[typ]["page"])
 
 

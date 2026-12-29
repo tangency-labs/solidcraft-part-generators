@@ -4,7 +4,7 @@ Frame: the axis is X, the end faces are at x = 0 and x = L. One body for the cor
 tapped holes open to +Z (up on the page) and to -Y (toward the viewer of the side view). Checked, each from the faces, edges, box and
 threads of the inserted bodies: L; D; the core under the lining and with it the lining thickness of 3 mm; the bore d at both ends; the
 crown of 0.3 at both ends or a straight outside; the relief d + 1 from 2 x d to L - 2 x d; the thread size, its place at L/2, its two
-sides and the clearance M + 1 through the lining.
+sides and the clearance M + 1 through the lining. That the thread runs through the whole wall is not printed: compared with our drawing.
 """
 import math
 
@@ -123,18 +123,37 @@ def bore_rows(rows, part, faces, circles, src):
         rows.true(f"relief ends at x = {x:g}, 2 x d from the end face", has_ring(circles, wide / 2, x) and has_ring(circles, part.bore / 2, x), src)
 
 
+def wall_reach_row(rows, name, hits, axis, sign, hole, inner, outer, src):
+    """The thread runs through the whole wall. No length is printed, so this row compares with our drawing: a GAP row, never a catalog
+    PASS, and a thread that stops short fails it. On a round wall SolidCraft may give an end anywhere between the wall at the hole's
+    axis and the wall at its rim, so each end has that range; `inner` is (smallest, largest) radius of the wall inside."""
+    rim = lambda radius: math.sqrt(radius ** 2 - (hole / 2) ** 2)
+    got, right = "-", False
+    if len(hits) == 1:
+        thread = hits[0]
+        low, high = sorted(sign * (thread["axis_point"][axis] + thread["axis"][axis] * thread[end]) for end in ("start", "end"))
+        got = f"{low:.3f} to {high:.3f}"
+        right = rim(inner[0]) - BAND <= low <= inner[1] + BAND and rim(outer) - BAND <= high <= outer + BAND
+    rows.rows.append((GAP if right else False, name, f"{inner[1]:g} to {outer:g}", got, "", src,
+                      "distance from the roller axis; no thread length is printed: compared with our drawing, not the catalog; a thread that "
+                      "stops short fails"))
+
+
 def tapped_rows(rows, part, lining_faces, lining_edges, threads, src):
     size = part.thread
     rows.eq("threads", f"{size} {size}" if size else "none", " ".join(str(t.get("designation")) for t in threads) or "none", src)
     if not size:
         return
-    middles = [opened(t) for t in threads]
     inner, outer = part.bore / 2, part.core / 2
+    wide = inner + DRAWING["relief_over"] / 2 if part.relief else inner
+    straddled = part.length / 2 - DRAWING["bore_land"] * part.bore < DRILLS[size] / 2       # a relief shorter than the hole is wide
+    middle = (inner if straddled else wide, wide)
     for name, axis, sign in (("+Z, up", 2, 1), ("-Y, toward the viewer", 1, -1)):
         other = 3 - axis
-        hits = [m for m in middles if inner - .5 < sign * m[axis] < outer + .5 and abs(m[other]) < BAND]
-        rows.num(f"tapped hole at L/2, {name}", part.length / 2, hits[0][0] if len(hits) == 1 else None, BAND, src,
+        hits = [t for t in threads if inner - .5 < sign * opened(t)[axis] < outer + .5 and abs(opened(t)[other]) < BAND]
+        rows.num(f"tapped hole at L/2, {name}", part.length / 2, opened(hits[0])[0] if len(hits) == 1 else None, BAND, src,
                  "the two holes are 90 degrees apart")
+        wall_reach_row(rows, f"thread through the wall of the core, {name}", hits, axis, sign, DRILLS[size], middle, outer, src)
     if part.lined:
         clear = int(size[1:]) + DRAWING["clearance_over"]
         for side, sign in (("Z", 1), ("Y", -1)):

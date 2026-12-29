@@ -2,7 +2,7 @@
 
 The part lies along X with the pin fully out: pin nose at x = 0, body on +X. Every surface is expected at its own place and side: plane
 faces across the axis by position and the side they face, coaxial cylinders by diameter and the middle of their length (the PJTP pin by the area of its wall), flats and hexagon
-faces by their distance from the axis, whether they face away from it, and position along it. Springs are not drawn. A size the page does
+faces by their distance from the axis, whether they face away from it, and position along it. Threads by size and both ends. Springs are not drawn. A size the page does
 not print (scaled or appearance) is never compared: a surface that has one is found by its place or type, and the size is a GAP row.
 """
 import math
@@ -46,6 +46,42 @@ def expected(part):
     return cylinders, planes, flats
 
 
+def wanted_threads(part):
+    """[(what, designation, from, to, printed)] along X. The page prints L1 as the threaded length of the body and L2 as the depth of the tapped
+    pin end. On JJPPN it prints the length L of the M sleeve, not how far the thread runs on it: that is our drawing. Sizes for which it
+    prints no coarse pitch are plain."""
+    v = part.values
+    if part.family == "pjlh" or part.family == "jjppn" and v["size"] == 2:
+        return []
+    size = f"M{v['size']:g}"
+    if part.family == "jjppn":
+        start = v["m"] + v["b"] + v["l1"] + v["t"]
+        return [("thread over the M sleeve", size, start, start + v["l"], False)]
+    found = [("body thread, L1 long from the body face", size, v["stroke"], v["stroke"] + v["l1"], True)]
+    if part.family == "pjtp":
+        found.append(("thread in the pin end, L2 deep", v["tap"], 0, v["l2"], True))
+    return found
+
+
+def thread_rows(rows, part, threads, src):
+    wanted = wanted_threads(part)
+    text = lambda names: ", ".join(sorted(names)) or "none"
+    rows.eq("threads, where the page prints a coarse pitch", text(w[1] for w in wanted), text(str(t.get("designation")) for t in threads), src)
+    for what, size, start, stop, printed in wanted:
+        spans = [sorted(t["axis_point"][0] + t["axis"][0] * t[k] for k in ("start", "end")) for t in threads
+                 if t.get("designation") == size and abs(t["axis"][0]) > .999999 and math.hypot(*t["axis_point"][1:]) < TOL]
+        span = spans[0] if len(spans) == 1 else (None, None)
+        if printed:
+            rows.num(f"{what}: {size} starts at x", start, span[0], .01, src)
+            rows.num(f"{what}: {size} ends at x", stop, span[1], .01, src)
+            continue
+        right = None not in span and abs(span[0] - start) <= .01 and abs(span[1] - stop) <= .01
+        rows.rows.append((GAP if right else False, f"{what}: {size} from x to x", f"{start:g} to {stop:g}",
+                          "-" if None in span else f"{span[0]:.3f} to {span[1]:.3f}", "+-0.01", src,
+                          "the page prints the length of the sleeve, not of its thread; compared with our drawing, not the catalog; a shorter "
+                          "thread fails"))
+
+
 def surfaces(faces):
     cylinders, planes, flats = [], [], []
     for face in faces:
@@ -84,7 +120,7 @@ def nose_radius(part, edges):
     return min(xs, default=None)
 
 
-def evaluate(part, measurement, faces, edges=()):
+def evaluate(part, measurement, faces, edges, threads):
     rows, v = Rows(), part.values
     src = f"{part.source} 2019 US p.{part.page}"
     bodies = measurement.get("bodies", [])
@@ -115,6 +151,7 @@ def evaluate(part, measurement, faces, edges=()):
         rows.eq("flat faces across the pin nose (it is a ball end)", 0, sum(1 for x, s in planes if s == -1 and abs(x) <= TOL), src)
         want = v["r"] - math.sqrt(v["r"] ** 2 - (v["h"] / 2) ** 2)
         rows.num("R ball nose (where its arcs on the hexagon faces begin)", want, nose_radius(part, edges), .02, src, "R %g" % v["r"])
+    thread_rows(rows, part, threads, src)
     scaled = [name + " diameter" for name, diameter, _, _ in want_cylinders if diameter is None]
     for name in scaled + (["depth of the B hex socket"] if part.family == "pjr" else []):
         rows.rows.append((GAP, name, "not printed", "-", "", src, "scaled from the drawing; never checked"))
@@ -124,7 +161,7 @@ def evaluate(part, measurement, faces, edges=()):
 
 def check(part, design, out):
     commands = [{"command": "inspect.measure", "params": {}}, {"command": "model.faces", "params": {"body": part.code}},
-                {"command": "model.edges", "params": {"body": part.code}}]
+                {"command": "model.edges", "params": {"body": part.code}}, {"command": "model.threads", "params": {}}]
     result = run_measure(design, commands, out, "spring-plunger")
     reply = lambda at, key: result[at][key] if isinstance(result[at], dict) else result[at][0][key]
-    return evaluate(part, result[0], reply(1, "faces"), reply(2, "edges"))
+    return evaluate(part, result[0], reply(1, "faces"), reply(2, "edges"), reply(3, "threads"))

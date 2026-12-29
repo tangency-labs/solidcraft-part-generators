@@ -327,6 +327,12 @@ HIWIN generators must have a map and a current pass record for verification and
 release. This requirement applies only to HIWIN for now; MISUMI generators
 without maps are not refused yet. Catalogs without a text layer may be listed
 in `tools/table-check-exempt.toml` with the generator id, source id, and reason.
+A catalog file that isn't read by machine may be listed there with `reviewed = true`,
+when another reader compared the rows. That exemption holds only while `review.toml`
+names a reader other than the author, has the verdict `agree` for every dimension row
+(`corrected` is not enough), and its `sources_hash` matches the current data: after any change
+to `sources.toml` or `data/*.csv`, `tools/table-check --verify` fails until another
+reader has compared the rows again.
 Exemptions are reported explicitly and do not count as comparison passes.
 
 

@@ -1,0 +1,11 @@
+key,oil_x,oil_depth,source,page,status
+15-20S1,4,4.2,S1,86,derived
+20-20S4,5,4.8,S1,86,derived
+25-25S2,5.6,5.8,S1,86,derived
+25-25S4,5.6,5.8,S1,86,derived
+32-32S2,7.5,7.9,S1,86,derived
+32-32S4,7.5,6.4,S1,86,derived
+40-40S2,8.5,9.7,S1,86,derived
+40-40S4,8.5,9.7,S1,86,derived
+50-50S2,10,11.7,S1,86,derived
+50-50S4,10,11.7,S1,86,derived

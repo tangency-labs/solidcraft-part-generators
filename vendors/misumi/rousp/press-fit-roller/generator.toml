@@ -1,6 +1,6 @@
 id = "misumi.rousp.press-fit-roller"
 name = "MISUMI press-fit straight rollers (ROUSP, ROUAP, ROMAP, ROSAP)"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "ROUSP50-12-30-MC"
