@@ -23,7 +23,7 @@ class Rols(Shared, Coded, unittest.TestCase):
     ID = 'misumi.rols.roller'
     KINDS = ['ROUSN', 'ROLAU', 'ROUSP', 'ROXX']
     HOLES = 18
-    LONG, OTHER_BORE, TAPPED = 'ROUS50-12-100', 15, 'ROUS50-12-30-MC'
+    LONG, OTHER_BORE, TAPPED, RELIEVED, STRADDLED = 'ROUS50-12-100', 15, 'ROUS50-12-30-MC', 'ROLS50-12-100-MC', 'ROLS50-12-50-MC'
 
     def test_sizes(self):
         self.assertEqual({int(k): ([int(v) for v in str(r['bores']).split('|')], [int(v) for v in r['lengths'].split('|')], (r['l_min'], r['l_max']), r['tap'])
@@ -101,6 +101,13 @@ class Rols(Shared, Coded, unittest.TestCase):
             step = m['bodies']['Lining']['steps'][0]
             m['bodies']['Lining'].update(crown=(step[0], step[1], step[2] - .3, step[2]), steps=[])
         self.assertIn('D outside diameter of the straight roller', self.failed('ROUS50-12-100', crowned))
+
+    def test_a_thread_that_stops_short_of_a_wall_fails(self):
+        """The tapped holes run through the wall of the core. The length is not printed: right, the row is a GAP and never a PASS."""
+        rows = ['thread through the wall of the core, +Z, up', 'thread through the wall of the core, -Y, toward the viewer']
+        self.assert_reach(self.TAPPED, rows)
+        self.assert_reach(self.RELIEVED, rows)
+        self.assert_reach(self.STRADDLED, rows, .5)     # a relief shorter than the hole is wide: the inner end may lie on d or on d + 1
 
     def test_the_tapped_types_are_left_to_their_own_generator(self):
         for code in ('ROLSN30-8-30', 'ROCUSN30-8-30'):
