@@ -2,6 +2,7 @@
 import copy
 import json
 import hashlib
+import math
 import unittest
 
 from runtime import recipe_static, registry, rhai_static
@@ -192,7 +193,7 @@ class TappedPipes(unittest.TestCase):
                     if edge['start'][1] == inner and 0 < edge['start'][0] < part.length:
                         for point in edge.values():
                             point[0] += 1
-                shape[0]['bodies'][0]['volume_mm3'] += 100
+                shape[0]['bodies'][0]['volume_mm3'] -= 20
                 self.assertEqual(failed(code, shape), set(), code)
                 rows = {r[1]: r for r in checker.evaluate(part, *shape).rows}
                 for name in ('bore outline edge count and positions', 'end faces and annular bore shoulders',
@@ -207,6 +208,19 @@ class TappedPipes(unittest.TestCase):
                              'D outside, middle of the printed limits -0.1/-0.2',
                              'V bore, middle of the printed limits +0.1/+0.3'):
                     self.assertIs(rows[name][0], True, code)
+
+    def test_tapped_volume_stays_between_its_printed_limits(self):
+        name = 'volume, no more than the untapped pipe and no less than with M bored out'
+        for size, m in (('6-3', 4), ('8-4', 5), ('20-8', 10), ('16-10', 12)):
+            for end, ends in (('MC', 1), ('WMC', 2)):
+                code = f'PISS{size}-200-{end}'
+                part = GEN.parse(code)
+                whole = math.pi / 4 * (part.outer ** 2 - part.bore ** 2) * 200
+                least = whole - ends * math.pi / 4 * (m ** 2 - part.bore ** 2) * 2 * m
+                for volume, bad in ((whole, set()), (least, set()), (whole * 1.001, {name}), (least - whole * .001, {name}), (None, {name})):
+                    shape = copy.deepcopy(built(code))
+                    shape[0]['bodies'][0]['volume_mm3'] = volume
+                    self.assertEqual(failed(code, shape), bad, (code, volume))
 
     def test_bore_shoulders_may_be_nonplanar_or_have_extra_rings(self):
         code = 'PISS20-8-200-WMC'
