@@ -1,6 +1,6 @@
 id = "misumi.cpr.rigid-coupling"
 name = "MISUMI rigid couplings, set screw and clamping (CPR, CPRS, CPRC, CPRSC)"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "CPRC25-8-10"

@@ -1,6 +1,6 @@
 # MISUMI TBN and TUN timing belts, MXL, XL, L and H
 
-`misumi.tbn.timing-belt` 0.1.0: the endless belts of pp.1434 and 1435 of MISUMI's 2019 US catalog. `TBN` is chloroprene rubber, `TUN`
+`misumi.tbn.timing-belt` 0.1.1: the endless belts of pp.1434 and 1435 of MISUMI's 2019 US catalog. `TBN` is chloroprene rubber, `TUN`
 polyurethane. Every data row in `data/` cites its source. Not made, endorsed or checked by MISUMI.
 
 ## Codes

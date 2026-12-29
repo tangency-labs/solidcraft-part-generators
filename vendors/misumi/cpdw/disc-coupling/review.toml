@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-22"
-commit = "87d8f5803389673cceef4c9b1915e8a4242d8ac9"
-sources_hash = "sha256:6ec2b4d10734b36970821bf7f16eaa936e087575cdd1ff0d247c53e61c72d933"
-method = "p.1096 (edition _001) rendered and read before the data, recipe or notes of the writer were opened; tables also compared by script with the text layer. Screw sides checked on the side and end views. Reader, checker and tests read and run. No geometry was built."
+date = "2026-12-28"
+commit = "36c78b822eae946216efd1e75c5fdab9068730da"
+sources_hash = "sha256:417ed7430c529b0b4187b5b38e13c822cf2a015c3dc546116794d10678bf0e2a"
+method = "p.1096 (edition _001) rendered and read before the data, recipe or notes of the writer were opened; tables also compared by script with the text layer. Screw sides checked on the side and end views. Reader, checker and tests read and run. No geometry was built. Addition of 2026-12-28: the 18 rows of data/masses.csv read against the printed mass column of p.1096 by another reader than their writer, all agree; the rest of data/ and sources.toml is unchanged since the reading above."
 
 [[row]]
 id = 1

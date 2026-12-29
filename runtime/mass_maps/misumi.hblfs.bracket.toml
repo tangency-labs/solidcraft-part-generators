@@ -1,0 +1,9 @@
+[[part]]
+codes = 'HBLFSB?(?P<size>\d)'
+data = 'sizes.csv'
+find = '{size}'
+printed = 'mass_g'
+unit = 'g'
+material = 'ADC12 aluminum casting'
+limit = 5
+why = "Hollow, declared: the reliefs in the back of the casting are not modeled; the side views on pp.2735 and 2777 draw them without a size."

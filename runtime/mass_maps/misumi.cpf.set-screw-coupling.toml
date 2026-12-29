@@ -1,0 +1,10 @@
+[[part]]
+codes = 'CPF(?P<D>\d+)-.*'
+data = 'masses.csv'
+find = '{D}'
+printed = 'mass_g'
+unit = 'g'
+why = "Material, a contradiction on the page: it says aluminum alloy, but even a solid aluminum bar of the full outline (16 diameter, 27 long: 14.7 g) is lighter than the printed 22 g. The mass fits a steel or zinc body. It does not question the shape."
+[part.bodies]
+"Casing*" = 'aluminum alloy'
+"Sleeve" = 'polyurethane'

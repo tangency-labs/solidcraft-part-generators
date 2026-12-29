@@ -1,0 +1,9 @@
+[[part]]
+codes = '(?P<key>LMUW?\d+)'
+data = 'masses.csv'
+find = '{key}'
+also = ['{key}']
+printed = 'mass_g'
+unit = 'g'
+material = 'bearing steel'
+why = "Hollow, declared: the bushing is drawn as a plain tube, without the ball circuits and the plastic retainer."

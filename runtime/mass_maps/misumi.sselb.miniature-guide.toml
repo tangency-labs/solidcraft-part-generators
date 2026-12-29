@@ -1,0 +1,30 @@
+[[part]]
+what = 'block'
+codes = 'SSELB(?P<H>\d+)-(?P<L>\d+)'
+data = 'sizes.csv'
+key = '{H}'
+find = '{H}'
+printed = 'block_kg'
+unit = 'kg'
+why = "Hollow: the ball channels of the block are not drawn. Only size 20 is over the limit."
+[part.bodies]
+"Block 1" = '440C stainless steel'
+"End cap 1 *" = 'end cap plastic'
+[part.skip]
+"Rail" = 'its own line'
+
+[[part]]
+what = 'rail'
+codes = 'SSELB(?P<H>\d+)-(?P<L>\d+)'
+data = 'sizes.csv'
+key = '{H}'
+find = '{H}'
+printed = 'rail_kgm'
+unit = 'kg/m'
+length = 'L'
+why = "Printed weight differs, dimensions checked for size 8 only: the raceway grooves of the rail are drawn, not printed; the other sizes agree within 10 %."
+[part.bodies]
+"Rail" = '440C stainless steel'
+[part.skip]
+"Block 1" = 'its own line'
+"End cap 1 *" = 'its own line'

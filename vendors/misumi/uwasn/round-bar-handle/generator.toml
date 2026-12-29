@@ -1,6 +1,6 @@
 id = "misumi.uwasn.round-bar-handle"
 name = "MISUMI round bar handles (UGFN, UWASN, UWASNB, UWANSS, UWANG, UWANSG, USAST, USASTS)"
-version = "0.2.0"
+version = "0.2.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "UWASN110"

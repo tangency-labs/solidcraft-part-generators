@@ -1,0 +1,29 @@
+[[part]]
+what = 'mount'
+codes = 'HNFJ(?P<t>[NR])(?P<n>\d+-\d+)-\d+'
+data = 'mounts.csv'
+find = '{n}'
+printed = "{'mass_n' if t == 'N' else 'mass_r'}"
+unit = 'g'
+material = 'carbon steel'
+why = "Printed weight differs, dimensions checked: one mass is printed for three stud lengths, and even with the shortest stud the mount is too heavy. The pad is scaled from the drawing and solid; a hollow underside would explain it."
+
+[[part]]
+what = 'door caster'
+codes = 'SQCM(?P<n>\d+)'
+data = 'door.csv'
+find = '{n}'
+printed = 'mass_g'
+unit = 'g'
+material = 'carbon steel'
+why = "Simplification, declared: plate, caster and rubber wheel are one solid, computed in steel, and the shape of the caster is appearance."
+
+[[part]]
+what = 'anchor foot'
+codes = 'HFDANK(?P<n>\d+)(-SET|-SST)?'
+data = 'anchor.csv'
+find = '{n}'
+printed = 'mass_g'
+unit = 'g'
+material = 'ADC12 aluminum casting'
+why = "Printed weight differs, dimensions checked: the page prints no material. Even as an aluminum casting the solid drawn from its sizes is far heavier than the printed mass."

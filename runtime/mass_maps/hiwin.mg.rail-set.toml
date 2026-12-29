@@ -1,0 +1,72 @@
+[[part]]
+what = 'block'
+codes = 'MGN(?P<size>\d+)(?P<load>[CH])\dR(?P<L>[\d.]+).*'
+data = 'blocks.csv'
+key = '{size}{block}'
+find = '{size}{load}'
+printed = 'block_kg'
+unit = 'kg'
+why = "Hollow, declared: the block is drawn without its return ways and ball or roller channels, and the end caps as solid plastic. The kind of plastic is not printed."
+[part.bodies]
+"Block 1" = '440C stainless steel'
+"End region 1 *" = 'end cap plastic'
+"Seal lip 1 *" = 'end cap plastic'
+[part.skip]
+"Rail" = 'its own line'
+"* 2" = 'the second block'
+"* 2 *" = 'the second block'
+"Grease nipple*" = 'grease nipple'
+
+[[part]]
+what = 'rail'
+codes = 'MGN(?P<size>\d+)(?P<load>[CH])\dR(?P<L>[\d.]+).*'
+data = 'rails.csv'
+key = '{size}'
+find = '{size}'
+printed = 'rail_kgm'
+unit = 'kg/m'
+length = 'L'
+[part.bodies]
+"Rail" = '440C stainless steel'
+[part.skip]
+"Block*" = 'its own line'
+"End region*" = 'its own line'
+"Seal lip*" = 'its own line'
+"Grease nipple*" = 'grease nipple'
+
+[[part]]
+what = 'block'
+codes = 'MGW(?P<size>\d+)(?P<load>[CH])\dR(?P<L>[\d.]+).*'
+data = 'mgw_blocks.csv'
+key = '{size}{block}'
+find = '{size}{load}'
+also = ['MGW{size}{block}1R270Z0C']
+printed = 'block_kg'
+unit = 'kg'
+why = "Hollow, declared: the block is drawn without its return ways and ball or roller channels, and the end caps as solid plastic. The kind of plastic is not printed. Sizes 2 and 3 weigh 2 to 4 g and are printed to 1 g."
+[part.bodies]
+"Block 1" = '440C stainless steel'
+"End region 1 *" = 'end cap plastic'
+"Seal lip 1 *" = 'end cap plastic'
+[part.skip]
+"Rail" = 'its own line'
+"* 2" = 'the second block'
+"* 2 *" = 'the second block'
+"Grease nipple*" = 'grease nipple'
+
+[[part]]
+what = 'rail'
+codes = 'MGW(?P<size>\d+)(?P<load>[CH])\dR(?P<L>[\d.]+).*'
+data = 'mgw_rails.csv'
+key = '{size}'
+find = '{size}'
+printed = 'rail_kgm'
+unit = 'kg/m'
+length = 'L'
+[part.bodies]
+"Rail" = '440C stainless steel'
+[part.skip]
+"Block*" = 'its own line'
+"End region*" = 'its own line'
+"Seal lip*" = 'its own line'
+"Grease nipple*" = 'grease nipple'

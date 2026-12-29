@@ -1,0 +1,49 @@
+[[part]]
+what = 'straight'
+codes = '(?P<S>S?)LMU(?![KT]|R?T).*'
+data = 'sizes.csv'
+find = '{row}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'440C stainless steel' if S == 'S' else 'bearing steel'}"
+why = "Hollow, declared: the bushing is drawn as a plain tube, without the ball circuits and the plastic retainer."
+
+[[part]]
+what = 'short'
+codes = '(?P<S>S?)LMUT.*'
+data = 'short_sizes.csv'
+find = '{row}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'440C stainless steel' if S == 'S' else 'bearing steel'}"
+why = "Hollow, declared: the bushing is drawn as a plain tube, without the ball circuits and the plastic retainer."
+
+[[part]]
+what = 'compact'
+codes = '(?P<S>S?)LMK.*'
+data = 'compact_sizes.csv'
+find = '{row}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'440C stainless steel' if S == 'S' else 'bearing steel'}"
+why = "Hollow, declared: the bushing is drawn as a plain tube, without the ball circuits and the plastic retainer."
+
+[[part]]
+what = 'round flange'
+codes = '(?P<S>S?)LHFR.*'
+data = 'flange_single_performance.csv'
+find = '{row}'
+printed = 'round_mass_g'
+unit = 'g'
+material = "{'440C stainless steel' if S == 'S' else 'bearing steel'}"
+why = "Hollow, declared: the bushing is drawn as a plain tube, without the ball circuits and the plastic retainer."
+
+[[part]]
+what = 'square flange'
+codes = '(?P<S>S?)LHFS.*'
+data = 'flange_single_performance.csv'
+find = '{row}'
+printed = 'square_mass_g'
+unit = 'g'
+material = "{'440C stainless steel' if S == 'S' else 'bearing steel'}"
+why = "Hollow, declared: the bushing is drawn as a plain tube, without the ball circuits and the plastic retainer."
