@@ -60,6 +60,8 @@ tools/release --tag v<version> --notes dist/release-notes.md  # notes only, from
 - Before a tag, start the `release` workflow by hand on `main`: it builds, checks and packs the release the same way and
   publishes nothing. It also builds one packed part of every generator again, one after another, and compares them
   (`tools/release-compare`): spec check, hole count, measured body and STEP geometry must be the same.
+  A library with more than 256 generator packages stops a release before it builds anything; a rehearsal packs it all the same,
+  runs to its last step and fails there with the reason.
 - The card picture (`library.toml` `card` = `library-card.png`) is what SolidCraft's 'Find libraries…' panel shows on the
   library's card. It is our own render: `tools/card` builds it from three generators' `preview.png` (an extrusion, a
   bracket and a nut, 512x256); rerun it when one of those previews changes. `tools/release` attaches it as
