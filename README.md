@@ -383,6 +383,8 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [SKF thin section deep groove ball bearings 618 and 619](vendors/skf/thin/ball-bearing/) | skf.thin.ball-bearing | 0.1.0 | Reviewed | 134 | 618, 619 |
 | [SKF single direction thrust ball bearings 511 and 512](vendors/skf/thrust/ball-bearing/) | skf.thrust.ball-bearing | 0.1.0 | Reviewed | 89 | 511, 512 |
 | [SKF double direction thrust ball bearings 522 and 523](vendors/skf/thrustdd/ball-bearing/) | skf.thrustdd.ball-bearing | 0.1.0 | Reviewed | 38 | 522, 523 |
+| [MISUMI 90 degree V-guide wheels, bushings, tracks and carriage sets (BVGH, BVGBS, BVGTNL, BVGUR, BVGU, BV2GU)](vendors/misumi/bvgh/v-guide/) | misumi.bvgh.v-guide | 0.1.0 | Reviewed | 42 | BVGBS, BVGUR, BVGURS, BVGU, BV2GU, … |
+| [MISUMI nut-fixing tabbed bracket for 6 series extrusions (HBLFSR6)](vendors/misumi/hblfsr6/tabbed-bracket/) | misumi.hblfsr6.tabbed-bracket | 0.1.0 | Reviewed | 4 | HBLFSR6, HBLFSNK6, HBLFSNE6, HBLFSH6, HABL6 |
 
 <!-- generators:end -->
 
