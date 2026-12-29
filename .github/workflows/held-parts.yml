@@ -5,11 +5,11 @@ on:
       old_ref: { description: "unused here", required: true }
       corrected: { description: "unused here", default: "" }
       sc_ver: { description: "SolidCraft release", default: "0.77.0" }
-permissions: { contents: read }
+permissions: { contents: read, actions: read }
 jobs:
   probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 30
     env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
@@ -22,15 +22,7 @@ jobs:
           done
           python3 -m pip install pillow==13.0.0
           ls "$RUNNER_TEMP"/sc/*/bin
-      - name: library
-        env: { SC_VER: "0.57.0" }
-        run: |
-          export SC_CLI="$RUNNER_TEMP/sc/solidcraft-0.57.0-linux-x86_64/bin/solidcraft-cli"
-          tools/release > "$RUNNER_TEMP/release.log" || { tail -40 "$RUNNER_TEMP/release.log"; exit 1; }
-          tail -2 "$RUNNER_TEMP/release.log"
-          python3 -c 'import json,sys;r=json.load(open(sys.argv[1]));print({k:(len(v) if isinstance(v,(list,dict)) else v) for k,v in r.items()})' dist/*.report.json
-      - uses: actions/upload-artifact@v4
-        with: { name: library, path: dist, compression-level: 0, retention-days: 7 }
+      - run: gh run download 52568956572 -n library -D dist
       - name: installer
         run: |
           bash probe/installer/fetch.sh "v0.77.0"
@@ -41,7 +33,7 @@ jobs:
           find "$RUNNER_TEMP/libs" -maxdepth 4 | head -20
       - name: panel
         run: |
-          sudo apt-get update -q; sudo apt-get install -y -q xvfb imagemagick dbus-x11 libgl1-mesa-dri libegl1 libgtk-3-0t64 libxkbcommon-x11-0 > /dev/null
+          sudo apt-get update -q; sudo apt-get install -y -q xvfb imagemagick dbus-x11 libgl1-mesa-dri libegl1 libgtk-3-0t64 libxkbcommon-x11-0 xdotool > /dev/null
           root=$(dirname "$(find "$RUNNER_TEMP/libs" -type d -name 'Catalog parts' | head -1)")
           python3 -u probe/panel.py "$RUNNER_TEMP/sc/solidcraft-0.77.0-linux-x86_64/bin/solidcraft" "$root" "$RUNNER_TEMP/shots"
       - if: always()

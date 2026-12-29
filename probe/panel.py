@@ -31,15 +31,27 @@ try:
         except OSError: time.sleep(1)
     time.sleep(5)
     print("panel", json.dumps(call("engine.execute", {"command": "view.parts_library", "params": {"visible": True}}))[:300])
-    bare = root.parent / "bare"
-    shutil.copytree(root, bare, ignore=lambda d, names: [n for n in names if Path(d).name == "Catalog parts" and n not in ("Generators", "README.md", "LICENSE")])
-    shot("1-generators-only", bare, "Catalog parts")
-    shot("2-one-part-each", root, "Catalog parts")
-    vendors = sorted(d.name for d in (root / "Catalog parts").iterdir() if d.is_dir() and d.name != "Generators")
-    print(vendors)
-    shot("3-vendor", root, f"Catalog parts/{vendors[-1]}")
-    family = sorted((root / "Catalog parts" / vendors[-1]).iterdir())[0].name
-    shot("4-family", root, f"Catalog parts/{vendors[-1]}/{family}")
+    from PIL import Image
+    import io, hashlib, zipfile
+    def wiggle(name):
+        for i in range(40):
+            subprocess.run(["xdotool", "mousemove", str(700 + i * 5), "300"], env=env, check=True); time.sleep(0.5)
+        subprocess.run(["import", "-window", "root", str(out / f"{name}.png")], env=env, check=True)
+    top = root / "Catalog parts"
+    # the same designs with the picture in full color, as SolidCraft writes it
+    twin = root.parent / "twin" / "twin"; twin.mkdir(parents=True)
+    for q in sorted(top.glob("SKF/*/*.sc"))[:4]:
+        shutil.copy(q, twin / f"{q.stem}-palette.sc")
+        with zipfile.ZipFile(q) as a, zipfile.ZipFile(twin / f"{q.stem}-full.sc", "w") as z:
+            im = io.BytesIO(); Image.open(io.BytesIO(a.read("cache/thumbnail.png"))).convert("RGBA").save(im, "PNG"); im = im.getvalue()
+            for i in a.infolist():
+                d = a.read(i)
+                if i.filename == "cache/thumbnail.png": d = im
+                if i.filename == "cache/thumbnail.json": d = json.dumps(json.loads(d) | {"payload": hashlib.sha256(im).hexdigest()}).encode()
+                z.writestr(i, d)
+    shot("5-twins-still", root.parent / "twin", "twin"); wiggle("5-twins-mouse")
+    for n, sub in (("6-skf", "SKF/ACBB ball-bearing"), ("7-misumi", "MISUMI/" + sorted(d.name for d in (top / "MISUMI").iterdir() if d.is_dir())[0]), ("8-hiwin", "HIWIN/" + sorted(d.name for d in (top / "HIWIN").iterdir() if d.is_dir())[0])):
+        shot(n + "-still", root, f"Catalog parts/{sub}"); wiggle(n + "-mouse")
 finally:
     try: os.killpg(p.pid, signal.SIGTERM)
     except ProcessLookupError: pass
