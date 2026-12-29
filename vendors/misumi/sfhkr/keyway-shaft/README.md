@@ -6,7 +6,7 @@ Lengths follow the ordering tables; the availability grids on pp.857 and 861 are
 
 The shaft axis is +X, left end x=0, keyway on +Z. One closed keyway is offered for the printed diameters and length ranges, in the four material/finish types where sold. Codes use `SFHKR<D>-<L>-KA<KA>-A<A>`.
 
-D and b use the midpoint of their printed tolerance limits, t its nominal value. A includes the rounded ends. The root radius is a chosen midpoint within the printed interval, a declared GAP. No drawing scaling is used. Root fillet topology has not been built or verified.
+D and b use the midpoint of their printed tolerance limits, t its nominal value. A includes the rounded ends. The root radius is a chosen midpoint within the printed interval, a declared GAP. No drawing scaling is used.
 
 The closed keyway stays clear of both end chamfers.
 
