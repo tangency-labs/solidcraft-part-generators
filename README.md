@@ -293,7 +293,13 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI D cut compact shaft collars (slit and split)](vendors/misumi/sdsj/d-cut-collar/) | misumi.sdsj.d-cut-collar | 0.1.0 | Reviewed | 42 | SDSJ, PSDSJ, SSCDSJ, SDNJ, PSDNJ, … |
 | [MISUMI cable carriers with slit](vendors/misumi/se/cable-carrier/) | misumi.se.cable-carrier | 0.1.0 | Reviewed | 43 | SE045F, SZ045F, SE08F, SZ08F, SE14F, … |
 | [MISUMI US stepped shafts and shafts with retaining ring grooves](vendors/misumi/sfa/stepped-shaft/) | misumi.sfa.stepped-shaft | 0.1.2 | Reviewed | 197 | SFAH, SSFAH, PSFAH, PSSFAH, RSFAH, … |
+| [MISUMI SFGKR g6 straight keyway shafts](vendors/misumi/sfgkr/keyway-shaft/) | misumi.sfgkr.keyway-shaft | 0.1.0 | Reviewed | 60 | SFGKR, NSFGKR, PSFGKR, SSFGKR |
+| [MISUMI SFGKRR g6 grooved keyway shafts](vendors/misumi/sfgkrr/grooved-keyway-shaft/) | misumi.sfgkrr.grooved-keyway-shaft | 0.1.0 | Reviewed | 60 | SFGKRR, NSFGKRR, PSFGKRR, SSFGKRR |
+| [MISUMI SFHKR h7 straight keyway shafts](vendors/misumi/sfhkr/keyway-shaft/) | misumi.sfhkr.keyway-shaft | 0.1.0 | Reviewed | 48 | SFHKR, NSFHKR, PSFHKR, SSFHKR |
+| [MISUMI SFHKRR h7 grooved keyway shafts](vendors/misumi/sfhkrr/grooved-keyway-shaft/) | misumi.sfhkrr.grooved-keyway-shaft | 0.1.0 | Reviewed | 48 | SFHKRR, NSFHKRR, PSFHKRR, SSFHKRR |
 | [MISUMI US precision linear shafts](vendors/misumi/sfj/shaft/) | misumi.sfj.shaft | 0.1.6 | Reviewed | 207 | SFPG, SFPH, SSFPG, SSFPH, PSFPG, … |
+| [MISUMI SFMKR h9 straight keyway shafts](vendors/misumi/sfmkr/keyway-shaft/) | misumi.sfmkr.keyway-shaft | 0.1.0 | Reviewed | 35 | SFMKR, NSFMKR, PSFMKR, SSFMKR |
+| [MISUMI SFMKRR h9 grooved keyway shafts](vendors/misumi/sfmkrr/grooved-keyway-shaft/) | misumi.sfmkrr.grooved-keyway-shaft | 0.1.0 | Reviewed | 35 | SFMKRR, NSFMKRR, PSFMKRR, SSFMKRR |
 | [MISUMI shafts for tension, push type and pull type](vendors/misumi/sfmrps/tension-shaft/) | misumi.sfmrps.tension-shaft | 0.1.0 | Reviewed | 73 | NSFMRPL, SFMRPL, PSFMRPL, SSFMRPL, NSFMRPS, … |
 | [MISUMI D5 straight rotary shafts (SFMR, SFHR and SFR families), plain or with a set screw flat](vendors/misumi/sfr/rotary-shaft/) | misumi.sfr.rotary-shaft | 0.1.3 | Reviewed | 65 | NSFMR, SFMR, PSFMR, SSFMR, NSFHR, … |
 | [MISUMI rotary shafts with one stepped end (SFRMHP, SFRMGP, SFRHP, SFRP, with their N, P and SS types, and HFRP)](vendors/misumi/sfrhp/stepped-rotary-shaft/) | misumi.sfrhp.stepped-rotary-shaft | 0.1.0 | Reviewed | 71 | NSFRMHP, SFRMHP, PSFRMHP, SSFRMHP, NSFRMGP, … |
@@ -355,6 +361,10 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI countersunk metal washers (WSRB and FWSRC types)](vendors/misumi/wsr/countersunk-washer/) | misumi.wsr.countersunk-washer | 0.1.0 | Reviewed | 38 | WSRB, WSRM, WSRS, FWSRC, FWSRB, … |
 | [MISUMI tapped metal washers (WTAB, TWTAB and FWTAB types)](vendors/misumi/wta/tapped-washer/) | misumi.wta.tapped-washer | 0.1.0 | Reviewed | 91 | WTAB, WTAM, WTAS, TWTAB, TWTAM, … |
 | [MISUMI counterbored metal washers (WZAB, TWZAB and FWZAB types)](vendors/misumi/wz/counterbored-washer/) | misumi.wz.counterbored-washer | 0.1.0 | Reviewed | 61 | WZAB, WZAM, WZAS, WZABH, WZAMH, … |
+| [MISUMI XJP XY-axis adapter plates](vendors/misumi/xjp/adapter-plate/) | misumi.xjp.adapter-plate | 0.1.0 | Reviewed | 3 | XJP |
+| [MISUMI XPLT stage adapter plates](vendors/misumi/xplt/adapter-plate/) | misumi.xplt.adapter-plate | 0.1.0 | Reviewed | 3 | XPLT |
+| [MISUMI XPLTE XY-stage adapter plates](vendors/misumi/xplte/adapter-plate/) | misumi.xplte.adapter-plate | 0.1.0 | Reviewed | 2 | XPLTE |
+| [MISUMI XPPT stage bases](vendors/misumi/xppt/stage-base/) | misumi.xppt.stage-base | 0.1.0 | Reviewed | 3 | XPPT |
 | [SKF single row angular contact ball bearings 72 and 73](vendors/skf/acbb/ball-bearing/) | skf.acbb.ball-bearing | 0.1.0 | Reviewed | 69 | 72, 73 |
 | [SKF single row deep groove ball bearings 60, 62 and 63](vendors/skf/dgbb/ball-bearing/) | skf.dgbb.ball-bearing | 0.1.0 | Reviewed | 138 | 60, 62, 63 |
 | [SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2](vendors/skf/ge/radial-bearing/) | skf.ge.radial-bearing | 0.1.4 | Reviewed | 11 | GE |

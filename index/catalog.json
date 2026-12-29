@@ -23113,6 +23113,180 @@
    "sources_hash": "sha256:b256db9af9fd7ea96a04eb05b3f61016aa525cbc540f4ce7d6f8fb2754e6011c"
   },
   {
+   "id": "misumi.sfgkr.keyway-shaft",
+   "name": "MISUMI SFGKR g6 straight keyway shafts",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Rotary shaft",
+    "Keyway shaft",
+    "g6"
+   ],
+   "keywords": [
+    "rotary shaft",
+    "closed keyway"
+   ],
+   "prefixes": [
+    "SFGKR",
+    "NSFGKR",
+    "PSFGKR",
+    "SSFGKR"
+   ],
+   "valid_codes": 60,
+   "matches": [
+    {
+     "id": "sfgkr-shaft",
+     "generator": "sfgkr-shaft",
+     "pattern": "^(NSFGKR|PSFGKR|SSFGKR|SFGKR)[0-9]{1,2}-.*$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "SFGKR20-200-KA30-A50"
+     ],
+     "negative_examples": [
+      "OTHER20-200",
+      "SFGKR20"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sfgkr/keyway-shaft",
+   "level": "Reviewed",
+   "sources_hash": "sha256:2790f26928b9743f7811498d8d9c4c0e9a151ee6129726dbe38464a48eb2f93f"
+  },
+  {
+   "id": "misumi.sfgkrr.grooved-keyway-shaft",
+   "name": "MISUMI SFGKRR g6 grooved keyway shafts",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Rotary shaft",
+    "Keyway shaft",
+    "g6"
+   ],
+   "keywords": [
+    "rotary shaft",
+    "closed keyway",
+    "retaining groove"
+   ],
+   "prefixes": [
+    "SFGKRR",
+    "NSFGKRR",
+    "PSFGKRR",
+    "SSFGKRR"
+   ],
+   "valid_codes": 60,
+   "matches": [
+    {
+     "id": "sfgkrr-shaft",
+     "generator": "sfgkrr-shaft",
+     "pattern": "^(NSFGKRR|PSFGKRR|SSFGKRR|SFGKRR)A?[0-9]{1,2}-.*$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "SFGKRR20-200-F10-S15-KA30-A50"
+     ],
+     "negative_examples": [
+      "OTHER20-200",
+      "SFGKRR20"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sfgkrr/grooved-keyway-shaft",
+   "level": "Reviewed",
+   "sources_hash": "sha256:4a7ef7dfa1117bbff8158c1f43dc58b88cdd62e1ad40c27bab7df04e393c4381"
+  },
+  {
+   "id": "misumi.sfhkr.keyway-shaft",
+   "name": "MISUMI SFHKR h7 straight keyway shafts",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Rotary shaft",
+    "Keyway shaft",
+    "h7"
+   ],
+   "keywords": [
+    "rotary shaft",
+    "closed keyway"
+   ],
+   "prefixes": [
+    "SFHKR",
+    "NSFHKR",
+    "PSFHKR",
+    "SSFHKR"
+   ],
+   "valid_codes": 48,
+   "matches": [
+    {
+     "id": "sfhkr-shaft",
+     "generator": "sfhkr-shaft",
+     "pattern": "^(NSFHKR|PSFHKR|SSFHKR|SFHKR)[0-9]{1,2}-.*$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "SFHKR20-200-KA30-A50"
+     ],
+     "negative_examples": [
+      "OTHER20-200",
+      "SFHKR20"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sfhkr/keyway-shaft",
+   "level": "Reviewed",
+   "sources_hash": "sha256:a51afed5bbb4cc98512a9dfe8cecdc5cf51744544f126411c973aa7f0b299b51"
+  },
+  {
+   "id": "misumi.sfhkrr.grooved-keyway-shaft",
+   "name": "MISUMI SFHKRR h7 grooved keyway shafts",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Rotary shaft",
+    "Keyway shaft",
+    "h7"
+   ],
+   "keywords": [
+    "rotary shaft",
+    "closed keyway",
+    "retaining groove"
+   ],
+   "prefixes": [
+    "SFHKRR",
+    "NSFHKRR",
+    "PSFHKRR",
+    "SSFHKRR"
+   ],
+   "valid_codes": 48,
+   "matches": [
+    {
+     "id": "sfhkrr-shaft",
+     "generator": "sfhkrr-shaft",
+     "pattern": "^(NSFHKRR|PSFHKRR|SSFHKRR|SFHKRR)A?[0-9]{1,2}-.*$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "SFHKRR20-200-F10-S15-KA30-A50"
+     ],
+     "negative_examples": [
+      "OTHER20-200",
+      "SFHKRR20"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sfhkrr/grooved-keyway-shaft",
+   "level": "Reviewed",
+   "sources_hash": "sha256:7c7744c1a7acb23f113f476b47766b8441793721c6890d296252416ddb3c0769"
+  },
+  {
    "id": "misumi.sfj.shaft",
    "name": "MISUMI US precision linear shafts",
    "version": "0.1.6",
@@ -23415,6 +23589,93 @@
    "path": "vendors/misumi/sfj/shaft",
    "level": "Reviewed",
    "sources_hash": "sha256:507f9d5d28192478b35f12927fba21c5b285f2998c9a4616d41040b096953938"
+  },
+  {
+   "id": "misumi.sfmkr.keyway-shaft",
+   "name": "MISUMI SFMKR h9 straight keyway shafts",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Rotary shaft",
+    "Keyway shaft",
+    "h9"
+   ],
+   "keywords": [
+    "rotary shaft",
+    "closed keyway"
+   ],
+   "prefixes": [
+    "SFMKR",
+    "NSFMKR",
+    "PSFMKR",
+    "SSFMKR"
+   ],
+   "valid_codes": 35,
+   "matches": [
+    {
+     "id": "sfmkr-shaft",
+     "generator": "sfmkr-shaft",
+     "pattern": "^(NSFMKR|PSFMKR|SSFMKR|SFMKR)[0-9]{1,2}-.*$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "SFMKR20-200-KA30-A50"
+     ],
+     "negative_examples": [
+      "OTHER20-200",
+      "SFMKR20"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sfmkr/keyway-shaft",
+   "level": "Reviewed",
+   "sources_hash": "sha256:ef8935333bbf6c0bee1499d28a32c29a4a8817c75697f796161cab68a24f3501"
+  },
+  {
+   "id": "misumi.sfmkrr.grooved-keyway-shaft",
+   "name": "MISUMI SFMKRR h9 grooved keyway shafts",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Rotary shaft",
+    "Keyway shaft",
+    "h9"
+   ],
+   "keywords": [
+    "rotary shaft",
+    "closed keyway",
+    "retaining groove"
+   ],
+   "prefixes": [
+    "SFMKRR",
+    "NSFMKRR",
+    "PSFMKRR",
+    "SSFMKRR"
+   ],
+   "valid_codes": 35,
+   "matches": [
+    {
+     "id": "sfmkrr-shaft",
+     "generator": "sfmkrr-shaft",
+     "pattern": "^(NSFMKRR|PSFMKRR|SSFMKRR|SFMKRR)A?[0-9]{1,2}-.*$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "SFMKRR20-200-F10-S15-KA30-A50"
+     ],
+     "negative_examples": [
+      "OTHER20-200",
+      "SFMKRR20"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/sfmkrr/grooved-keyway-shaft",
+   "level": "Reviewed",
+   "sources_hash": "sha256:9b5aee576a3f1df9a85017a413a4852eb1d9b3a276775bbb02438fc5c19956ab"
   },
   {
    "id": "misumi.sfmrps.tension-shaft",
@@ -28788,6 +29049,162 @@
    "path": "vendors/misumi/wz/counterbored-washer",
    "level": "Reviewed",
    "sources_hash": "sha256:a7158cc5ba3d219b5b7b5d84d38d30d410411c664b358c82ce4db4a475c174ea"
+  },
+  {
+   "id": "misumi.xjp.adapter-plate",
+   "name": "MISUMI XJP XY-axis adapter plates",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "XJP XY-axis adapter plates"
+   ],
+   "keywords": [
+    "catalog accessory",
+    "machine frame"
+   ],
+   "prefixes": [
+    "XJP"
+   ],
+   "valid_codes": 3,
+   "matches": [
+    {
+     "id": "xjp",
+     "generator": "xjp-adapter-plate-25",
+     "pattern": "^XJP[0-9]+(?:-[0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "XJP25",
+      "XJP36"
+     ],
+     "negative_examples": [
+      "XJP",
+      "XJPA"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/xjp/adapter-plate",
+   "level": "Reviewed",
+   "sources_hash": "sha256:5d9f8bdbe7f56165c773588b4b8667ca882ab0fa96f3d482a28a11d2d3336ec2"
+  },
+  {
+   "id": "misumi.xplt.adapter-plate",
+   "name": "MISUMI XPLT stage adapter plates",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "XPLT stage adapter plates"
+   ],
+   "keywords": [
+    "catalog accessory",
+    "machine frame"
+   ],
+   "prefixes": [
+    "XPLT"
+   ],
+   "valid_codes": 3,
+   "matches": [
+    {
+     "id": "xplt",
+     "generator": "xplt-adapter-plate-40",
+     "pattern": "^XPLT[0-9]+(?:-[0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "XPLT40",
+      "XPLT60"
+     ],
+     "negative_examples": [
+      "XPLT",
+      "XPLTA"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/xplt/adapter-plate",
+   "level": "Reviewed",
+   "sources_hash": "sha256:695e45630b5f24487ff664468f61560ee969a31c75e843e6415ca98b5d2e775d"
+  },
+  {
+   "id": "misumi.xplte.adapter-plate",
+   "name": "MISUMI XPLTE XY-stage adapter plates",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "XPLTE XY-stage adapter plates"
+   ],
+   "keywords": [
+    "catalog accessory",
+    "machine frame"
+   ],
+   "prefixes": [
+    "XPLTE"
+   ],
+   "valid_codes": 2,
+   "matches": [
+    {
+     "id": "xplte",
+     "generator": "xplte-adapter-plate-40",
+     "pattern": "^XPLTE[0-9]+(?:-[0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "XPLTE40",
+      "XPLTE60"
+     ],
+     "negative_examples": [
+      "XPLTE",
+      "XPLTEA"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/xplte/adapter-plate",
+   "level": "Reviewed",
+   "sources_hash": "sha256:d081252e6c5b8172dcb23c9b38dcca143b56725e41bc983e4a5a74ae1a636776"
+  },
+  {
+   "id": "misumi.xppt.stage-base",
+   "name": "MISUMI XPPT stage bases",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "XPPT stage bases"
+   ],
+   "keywords": [
+    "catalog accessory",
+    "machine frame"
+   ],
+   "prefixes": [
+    "XPPT"
+   ],
+   "valid_codes": 3,
+   "matches": [
+    {
+     "id": "xppt",
+     "generator": "xppt-stage-base-1",
+     "pattern": "^XPPT[0-9]+(?:-[0-9]+)*$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "XPPT1",
+      "XPPT2"
+     ],
+     "negative_examples": [
+      "XPPT",
+      "XPPTA"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/xppt/stage-base",
+   "level": "Reviewed",
+   "sources_hash": "sha256:89b7d00bf9c4ff8703572057c173e023195d9dcc3b9e55070b65bea6950de735"
   },
   {
    "id": "skf.acbb.ball-bearing",
