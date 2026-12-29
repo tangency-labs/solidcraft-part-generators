@@ -4,6 +4,8 @@ import shlex
 import subprocess
 import tomllib
 
+from . import release_packs
+
 
 def git(root, *args):
     return subprocess.run(["git", "-C", str(root), *args], check=True,
@@ -64,7 +66,15 @@ def render(root, target):
     summary = subprocess.run(["git", "-C", str(root), "show", f"{commit}:release-notes/{target}.md"],
                              capture_output=True, text=True)
     if summary.returncode == 0 and summary.stdout.strip():
-        lines += ["## What changed", "", summary.stdout.strip(), "", "## Generators", ""]
+        lines += ["## What changed", "", summary.stdout.strip(), ""]
+    # The files, from the tagged commit too.
+    shown = subprocess.run(["git", "-C", str(root), "show", f"{commit}:{release_packs.FILE}"], capture_output=True, text=True)
+    if shown.returncode == 0:
+        lines += ["## Ready-made parts", "", "One .sc and one STEP file per tested code, in the same release:", ""]
+        lines += [f"- `{release_packs.asset(p, target.removeprefix('v'))}`: {p['name']}" for p in release_packs.parse(shown.stdout)]
+        lines += [""]
+    if len(lines) > 2:
+        lines += ["## Generators", ""]
     lines += [f"Compared with {previous}." if previous else "First release; all generators are listed.", ""]
     unchanged = 0
     empty = ("none", set(), set(), None)

@@ -1,6 +1,7 @@
 # The parts-library release of this repository: what tools/release packs and the manifest it writes for the SolidCraft parts index
-# (tangency-labs/solidcraft-parts, docs/manifest.md there). The release holds one native design (.sc) and one STEP file per valid
-# code in each generator's codes.txt: only codes whose spec check passes on the SolidCraft release they were built with.
+# (tangency-labs/solidcraft-parts, docs/manifest.md there). The library holds the generator packages. The ready-made parts, one
+# native design (.sc) and one STEP file per valid code in each generator's codes.txt, are in the packs beside it (release-packs.toml):
+# only codes whose spec check passes on the SolidCraft release they were built with.
 # Listed in the parts index only once a generator is Checked and released (docs/parts-library.md).
 
 manifest_version = 1
@@ -11,7 +12,7 @@ version = "0.5.9"                           # release tag "v<version>", asset "<
 name = "Catalog parts"
 folder = "Catalog parts"                    # the one top-level folder in the zip, as the Parts Library panel shows it
 license = "Apache-2.0"
-description = "Parts generated from manufacturers' published catalog dimensions by ordering code, each part spec-checked. Not affiliated with or endorsed by the manufacturers."
+description = "Enter a manufacturer's ordering code and get the part, generated from the published catalog dimensions. Not affiliated with or endorsed by the manufacturers."
 tags = []                 # at most 12 (parts index schema)
 homepage = "https://github.com/tangency-labs/solidcraft-part-generators"
 card = "library-card.png"                   # the card picture in SolidCraft's 'Find libraries…' panel (runtime/card.py, tools/card)

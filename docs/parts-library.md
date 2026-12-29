@@ -5,15 +5,36 @@ SolidCraft's Parts Library panel and the Workshop (workshop.solidcraft.io) list 
 file in the index (`libraries/<publisher>/<library>.json`); the Workshop reads the index every hour and lists the library under
 `/part/<publisher>/<library>`. It does not copy the zip: clients download the release asset and check its SHA-256.
 
-This repository ships such a release. It contains every valid code of every Checked (or higher) generator's `codes.txt` as a
-native design and a STEP file, each spec-checked on the file shipped. Since v0.5.2 it also includes generator packages under
-`Catalog parts/Generators/`. On a SolidCraft release that supports library generator packages, installing the library makes
-them available to **Insert From Ordering Code** and the Parts Library panel hides the package folders. Host-side Python checkers and build scripts are not shipped.
+This repository ships such a release, in two kinds of files:
+
+- **The library**, `part-generators-<version>.zip`: the generator packages, under `Catalog parts/Generators/`. This is the one
+  listing in the index. Installing it makes the packages available to **Insert From Ordering Code**; the Parts Library panel
+  hides package folders. Host-side Python checkers and build scripts are not shipped.
+- **The packs**, `catalog-parts-<pack>-<version>.zip`: every valid code of every Checked (or higher) generator's `codes.txt` as a
+  native design and a STEP file, each spec-checked on the file shipped. They are downloads on the same GitHub release and are not
+  listed. `release-packs.toml` says which series go into which pack; every generator is in exactly one.
+
+Up to v0.5.9 one zip held both.
+
+## Limits of one library
+
+SolidCraft sets these for an installed library, and `runtime/release_packs.py` repeats them. `tools/release` refuses a file over any of them:
+
+| Limit | What SolidCraft does over it |
+|---|---|
+| 20,000 zip entries, folders included | refuses to install the library (v0.5.9 has 25,706) |
+| 4 GiB unpacked | refuses to install the library |
+| 256 generator packages | offers the first 256 and leaves the others out without a message |
+
+A release file on GitHub may have at most 2 GiB, and a release at most 1,000 files.
 
 ## Make a release
 
 ```
 tools/release                 # -> dist/part-generators-<version>.zip, .zip.sha256, -card-<version>.png, dist/tangency-labs/part-generators.json
+tools/release --packs         # the packs, with their families and codes; builds nothing
+tools/release --pack bearings-motors   # -> dist/catalog-parts-bearings-motors-<version>.zip and .zip.sha256
+tools/release --summary dist  # size, entries and time of every file; fails when one is missing or a part's generator is in none
 tools/release --keep          # also keep the unpacked folder to look at
 tools/release --tag v<version> --notes dist/release-notes.md  # notes only, from committed tags
 ```
@@ -31,8 +52,11 @@ tools/release --tag v<version> --notes dist/release-notes.md  # notes only, from
   `schema/parts-library.schema.json` (a copy of the index's schema).
 - The zip is reproducible: sorted entries, one fixed timestamp for all (`SOURCE_DATE_EPOCH` if it is set, else 1980-01-01).
 - `min_solidcraft` is the SolidCraft release the designs were built and checked with (`SC_VER`).
-- `.github/workflows/release.yml` does the same on a pushed tag and attaches the zip, its `.sha256`, the manifest and the
-  card picture to the GitHub release.
+- `.github/workflows/release.yml` does the same on a pushed tag: the library and the packs in jobs of their own, at most three
+  packs at a time. Only when all of them pass does it attach the zips, their `.sha256`, the manifest and the card picture to the
+  GitHub release.
+- A pack must stay well under 2 GB and 5 hours (a job may run 6). When one grows too large, move some of its series to a new
+  `[[pack]]`. A new MISUMI series needs a line in `release-packs.toml`; without it `tools/release` and the tests refuse.
 - Before a tag, start the `release` workflow by hand on `main`: it builds, checks and packs the release the same way and
   publishes nothing. It also builds one packed part of every generator again, one after another, and compares them
   (`tools/release-compare`): spec check, hole count, measured body and STEP geometry must be the same.
@@ -45,14 +69,18 @@ tools/release --tag v<version> --notes dist/release-notes.md  # notes only, from
   has that field. It updates only an open pull request that changes nothing but our listing file; a change to the index
   itself is a pull request of its own.
 
-Layout of the zip:
+Layout of the zips:
 
 ```
+catalog-parts-<pack>-<version>.zip
+└── Catalog parts/
+    ├── README <pack>.md  LICENSE
+    └── <Vendor>/<SERIES> <generator>/
+        └── <code>.sc  <code>.step  ...  README.md (its PROVENANCE.md)  preview.png (optional)
+
 part-generators-<version>.zip
 └── Catalog parts/
     ├── README.md  LICENSE
-    ├── <Vendor>/<SERIES> <generator>/
-    │   └── <code>.sc  <code>.step  ...  README.md (its PROVENANCE.md)  preview.png (optional)
     └── Generators/<id>/
         ├── generator.toml
         ├── generator.rhai (when used)

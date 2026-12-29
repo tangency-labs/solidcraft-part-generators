@@ -431,18 +431,20 @@ SolidCraft 0.55.0, 0.57.0 and 0.77.0.
 
 ## Parts-library release
 
-`library.toml` and `tools/release` pack every Checked generator into one parts-library release for SolidCraft's Parts
-Library and the Workshop (`docs/parts-library.md`). With no generators, `tools/release` refuses: there is nothing to release.
+`library.toml` and `tools/release` pack every Checked generator into a parts library for SolidCraft's Parts Library and the
+Workshop, and their ready-made parts into the packs of `release-packs.toml` (`docs/parts-library.md`). With no generators, `tools/release` refuses: there is nothing to release.
 
 ## What a release contains
 
-Since v0.5.2, `part-generators-<version>.zip` contains both static parts and generator packages under `Catalog parts/`:
+`part-generators-<version>.zip` is the library you install. Under `Catalog parts/` it holds:
 
-- `<Vendor>/<SERIES> <generator>/`: native `.sc` and STEP files for the valid `codes.txt` entries of each Checked (or higher)
-  generator, checked on the files shipped, plus a provenance README and an optional preview.
 - `Generators/<id>/`: one folder per design package, containing `generator.toml`, `generator.rhai` (when used),
   `tables/*.csv`, the built `.sc` model, `sources.toml`, `PROVENANCE.md`, and `provenance/data/*.csv`.
 - A top-level `README.md` and `LICENSE`.
+
+`catalog-parts-<pack>-<version>.zip` are the ready-made parts, for use without the generators. Each pack holds, under
+`Catalog parts/<Vendor>/<SERIES> <generator>/`, native `.sc` and STEP files for the valid `codes.txt` entries of its Checked (or
+higher) generators, checked on the files shipped, plus a provenance README and an optional preview. Up to v0.5.9 one zip held both.
 
 A SolidCraft release that supports library generator packages makes them available to **Insert From Ordering Code**
 when the library is installed, and its Parts Library panel hides the package folders; older releases show them as folders. Each package's ordering-code prefixes come from the templates in its `generator.toml`, rather

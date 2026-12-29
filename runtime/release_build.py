@@ -17,8 +17,8 @@ def part_name(c) -> str:
     return sc.slug(c.code) + "".join(f" ({o})" for o in sorted(k for k, v in c.opts.items() if v is True))
 
 
-def _pack(i: int, gdir: str, work: str) -> tuple[bool, str]:
-    """Build, check and copy code number i. -> (True, its PACK line) or (False, why it is refused)."""
+def _pack(i: int, gdir: str, work: str) -> tuple[bool, str, str | None]:
+    """Build, check and copy code number i. -> (True, its PACK line, the design that made it) or (False, why it is refused, None)."""
     g, c = _g, _codes[i]
     opts = sorted(k for k, v in c.opts.items() if v is True)
     fname = part_name(c)
@@ -27,23 +27,23 @@ def _pack(i: int, gdir: str, work: str) -> tuple[bool, str]:
         try:
             part = g.parse(c.code, **c.opts)
             step = own / (c.name + ".step")
-            path, _ = g.insert(c.code, own, c.name, step)
+            path, rep = g.insert(c.code, own, c.name, step)
             Path(path).write_bytes(design_picture.compact(Path(path).read_bytes()))     # before the check: it reads the file that ships
             body = model.first_body(path, own)
             with contextlib.redirect_stdout(io.StringIO()) as buf:
                 ok = model.spec_check(g, part, path, own, body, c.code).print()
         except (ValueError, SystemExit, model.ModelError) as ex:
-            return False, f"{g.id} {c.code}: {ex}"
+            return False, f"{g.id} {c.code}: {ex}", None
         last = buf.getvalue().strip().splitlines()[-1] if buf.getvalue().strip() else ""
         if not ok:
-            return False, f"{g.id} {c.code}: spec check fails on the built design ({last})"
+            return False, f"{g.id} {c.code}: spec check fails on the built design ({last})", None
         shutil.copyfile(path, Path(gdir) / (fname + ".sc"))
         shutil.copyfile(step, Path(gdir) / (fname + ".step"))
-    return True, f"PACK  {c.code} {' '.join(opts)}  {last}"
+    return True, f"PACK  {c.code} {' '.join(opts)}  {last}", (rep or {}).get("design")
 
 
 def pack(g, gdir: Path, work: Path, jobs: int):
-    """Yield (ok, line) for every valid code of the generator, in the order of codes.txt."""
+    """Yield (ok, line, design) for every valid code of the generator, in the order of codes.txt."""
     global _g, _codes
     _g, _codes = g, [c for c in g.codes() if c.valid]
     if not _codes:
@@ -52,14 +52,14 @@ def pack(g, gdir: Path, work: Path, jobs: int):
     for c in _codes:
         other = names.setdefault(part_name(c), c.code)
         if other != c.code:
-            yield False, f"{g.id} {c.code}: same file name as {other}, one of the two parts would be lost"
+            yield False, f"{g.id} {c.code}: same file name as {other}, one of the two parts would be lost", None
             return
     work.mkdir(parents=True, exist_ok=True)
     try:
         for manifest in sorted(g.dir.glob("parametric/*/generator.toml")):
             model.build_design(manifest.parent)
     except (ValueError, OSError, model.ModelError) as ex:
-        yield from ((False, f"{g.id} {c.code}: {ex}") for c in _codes)
+        yield from ((False, f"{g.id} {c.code}: {ex}", None) for c in _codes)
         return
     n = len(_codes)
     # A worker that dies raises BrokenProcessPool here: the release stops instead of leaving a part out.
