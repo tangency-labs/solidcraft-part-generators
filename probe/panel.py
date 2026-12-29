@@ -38,20 +38,21 @@ try:
             subprocess.run(["xdotool", "mousemove", str(700 + i * 5), "300"], env=env, check=True); time.sleep(0.5)
         subprocess.run(["import", "-window", "root", str(out / f"{name}.png")], env=env, check=True)
     top = root / "Catalog parts"
-    # the same designs with the picture in full color, as SolidCraft writes it
-    twin = root.parent / "twin" / "twin"; twin.mkdir(parents=True)
-    for q in sorted(top.glob("SKF/*/*.sc"))[:4]:
-        shutil.copy(q, twin / f"{q.stem}-palette.sc")
-        with zipfile.ZipFile(q) as a, zipfile.ZipFile(twin / f"{q.stem}-full.sc", "w") as z:
-            im = io.BytesIO(); Image.open(io.BytesIO(a.read("cache/thumbnail.png"))).convert("RGBA").save(im, "PNG"); im = im.getvalue()
-            for i in a.infolist():
-                d = a.read(i)
-                if i.filename == "cache/thumbnail.png": d = im
-                if i.filename == "cache/thumbnail.json": d = json.dumps(json.loads(d) | {"payload": hashlib.sha256(im).hexdigest()}).encode()
-                z.writestr(i, d)
-    shot("5-twins-still", root.parent / "twin", "twin"); wiggle("5-twins-mouse")
-    for n, sub in (("6-skf", "SKF/ACBB ball-bearing"), ("7-misumi", "MISUMI/" + sorted(d.name for d in (top / "MISUMI").iterdir() if d.is_dir())[0]), ("8-hiwin", "HIWIN/" + sorted(d.name for d in (top / "HIWIN").iterdir() if d.is_dir())[0])):
-        shot(n + "-still", root, f"Catalog parts/{sub}"); wiggle(n + "-mouse")
+    cli = str(Path(app).with_name("solidcraft-cli"))
+    fams = ["MISUMI/" + sorted(d.name for d in (top / "MISUMI").iterdir() if d.is_dir())[0], "HIWIN/" + sorted(d.name for d in (top / "HIWIN").iterdir() if d.is_dir())[0]]
+    fams += ["MISUMI/" + sorted(d.name for d in (top / "MISUMI").iterdir() if d.is_dir())[k] for k in (40, 120, 200)]
+    for f in fams:                        # how long the real program needs to read each STEP file
+        for q in sorted((top / f).glob("*.step")):
+            js = out / "s.json"; js.write_text(json.dumps({"commands": [{"command": "doc.open", "params": {"path": str(q)}}]}))
+            t = time.time(); r = subprocess.run([cli, "run", str(js), "--quiet"], capture_output=True, text=True, env=env)
+            print("STEP", f, q.stat().st_size, "bytes", round(time.time() - t, 1), "s, exit", r.returncode, r.stderr[-200:], flush=True)
+    only = root.parent / "only-sc" / "only-sc"
+    shutil.copytree(root, only, ignore=shutil.ignore_patterns("*.step", "Generators"))
+    for n, f in enumerate(fams):          # without the STEP files first, so that no slow one is still being drawn
+        shot(f"9-{n}-sc-only", only, f"Catalog parts/{f}")
+    for n, f in enumerate(fams):
+        shot(f"10-{n}-both", root, f"Catalog parts/{f}"); t = time.time()
+        while time.time() - t < 90: wiggle(f"10-{n}-both-{int(time.time() - t)}s")
 finally:
     try: os.killpg(p.pid, signal.SIGTERM)
     except ProcessLookupError: pass
