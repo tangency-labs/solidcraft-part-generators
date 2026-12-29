@@ -422,7 +422,7 @@
     "R",
     "1R"
    ],
-   "valid_codes": 98,
+   "valid_codes": 95,
    "matches": [
     {
      "id": "nut",
@@ -467,7 +467,7 @@
    ],
    "path": "vendors/hiwin/fdi/ball-screw",
    "level": "Reviewed",
-   "sources_hash": "sha256:db7ab884f8e874950d79cde7c2a854855c371fd7dd984d94d192375bd99ed87f"
+   "sources_hash": "sha256:b12bcc5784fab2d6d45eac3c977fbdbcf71f9687af691bf0241bd047368de066"
   },
   {
    "id": "hiwin.fdv.ball-screw",
@@ -1612,7 +1612,7 @@
    ],
    "path": "vendors/hiwin/rdi/ball-screw",
    "level": "Reviewed",
-   "sources_hash": "sha256:9e5accd48aa8126cdac6ff7e1754ee175c61d60df51e8fd62b09d0e21edcc24a"
+   "sources_hash": "sha256:82223aaf22ee4c4f69727e8882966f2f74ffbc0e3127355d7251bdf6a1d0b2cb"
   },
   {
    "id": "hiwin.rg.guideway",
@@ -1750,7 +1750,7 @@
     "R",
     "1R"
    ],
-   "valid_codes": 83,
+   "valid_codes": 82,
    "matches": [
     {
      "id": "nut",
@@ -1795,7 +1795,7 @@
    ],
    "path": "vendors/hiwin/rsi/ball-screw",
    "level": "Reviewed",
-   "sources_hash": "sha256:c3dc145161f09f4e62a997b488583b83810c2b1a70a6994567107cb5d9132ed3"
+   "sources_hash": "sha256:169339f9700b3d82f92242b11e3ebea77b3ed68884845d1fc9cd37b50e89419c"
   },
   {
    "id": "hiwin.we.guideway",
