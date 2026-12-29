@@ -42,8 +42,8 @@ def _pack(i: int, gdir: str, work: str) -> tuple[bool, str, str | None]:
     return True, f"PACK  {c.code} {' '.join(opts)}  {last}", (rep or {}).get("design")
 
 
-def pack(g, gdir: Path, work: Path, jobs: int):
-    """Yield (ok, line, design) for every valid code of the generator, in the order of codes.txt."""
+def pack(g, gdir: Path, work: Path, jobs: int, one: bool = False):
+    """Yield (ok, line, design) for every valid code of the generator, in the order of codes.txt; with `one` only for its middle code."""
     global _g, _codes
     _g, _codes = g, [c for c in g.codes() if c.valid]
     if not _codes:
@@ -54,6 +54,8 @@ def pack(g, gdir: Path, work: Path, jobs: int):
         if other != c.code:
             yield False, f"{g.id} {c.code}: same file name as {other}, one of the two parts would be lost", None
             return
+    if one:
+        _codes = sample(_codes, 1)
     work.mkdir(parents=True, exist_ok=True)
     try:
         for manifest in sorted(g.dir.glob("parametric/*/generator.toml")):

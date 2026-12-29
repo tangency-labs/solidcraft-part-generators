@@ -390,6 +390,10 @@ vendors = ["w"]
         for f in list((other / "parametric/ab-part").iterdir()):
             f.rename(f.with_name(f.name.replace("ab-part", "cd-part")))
         (other / "parametric/ab-part").rename(other / "parametric/cd-part")
+        codes = self.root / self.d / "codes.txt"
+        codes.write_text(codes.read_text().rstrip("\n") + "\nAB-2\nAB-3\n")
+        for n in (2, 3):
+            write(self.root, f"{self.d}/checks/0.57.0/AB-{n}.txt", "PASS  length\n1/1 passed\n")
         write(self.root, "release-packs.toml", self.PACKS)
         gen = self.root / "runtime/model.py"
         gen.write_text(gen.read_text().replace("return path, None", 'return path, {"design": "ab-part" if g.id == "v.s.g" else "cd-part"}'))
@@ -404,10 +408,13 @@ vendors = ["w"]
             with zipfile.ZipFile(self.root / f"dist/{f}.zip") as z:
                 names[f] = {n for n in z.namelist() if not n.endswith("/")}
         library = names["parts-2.3.4"]
-        self.assertTrue(all(n.startswith("Catalog/Generators/") for n in library - {"Catalog/README.md", "Catalog/LICENSE"}), library)
+        parts = {n for n in library if n.endswith((".sc", ".step")) and not n.startswith("Catalog/Generators/")}
+        self.assertEqual({n.split("/")[1] for n in parts}, {"V", "W"})
+        self.assertEqual(len(parts), 4, "one part of each family, as .sc and STEP")
+        self.assertLessEqual({"Catalog/V/S g/AB-2.sc", "Catalog/V/S g/AB-2.step"}, parts)
         self.assertLessEqual({"Catalog/Generators/ab-part/ab-part.sc", "Catalog/Generators/cd-part/cd-part.sc"}, library)
         self.assertEqual(names["catalog-parts-first-2.3.4"], {"Catalog/README first.md", "Catalog/LICENSE", "Catalog/V/S g/README.md",
-                                                              "Catalog/V/S g/AB-1.sc", "Catalog/V/S g/AB-1.step"})
+                                                              *(f"Catalog/V/S g/AB-{n}.{ext}" for n in (1, 2, 3) for ext in ("sc", "step"))})
         self.assertEqual({n.split("/")[1] for n in names["catalog-parts-rest-2.3.4"]}, {"README rest.md", "LICENSE", "W"})
         self.assertEqual(self.manifest()["release"]["asset"], "parts-2.3.4.zip")        # a pack writes no listing
         r = self.run_("--summary", "dist")
@@ -441,7 +448,7 @@ vendors = ["w"]
         limits = self.root / "runtime/release_packs.py"
         text = limits.read_text()
         for old, new, args, why in (("MAX_PACKAGES = 256", "MAX_PACKAGES = 1", (), "2 generator packages; SolidCraft lists 1 "),
-                                    ("MAX_ENTRIES = 20_000", "MAX_ENTRIES = 7", ("--pack", "first"), "8 entries; SolidCraft installs a library of at most 7"),
+                                    ("MAX_ENTRIES = 20_000", "MAX_ENTRIES = 7", ("--pack", "first"), "12 entries; SolidCraft installs a library of at most 7"),
                                     ("MAX_UNPACKED = 4 * 1024**3", "MAX_UNPACKED = 9", ("--pack", "first"), "bytes unpacked; SolidCraft installs at most 9")):
             with self.subTest(why=why):
                 self.assertIn(old, text)

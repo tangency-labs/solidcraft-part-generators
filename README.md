@@ -440,6 +440,7 @@ Workshop, and their ready-made parts into the packs of `release-packs.toml` (`do
 
 - `Generators/<id>/`: one folder per design package, containing `generator.toml`, `generator.rhai` (when used),
   `tables/*.csv`, the built `.sc` model, `sources.toml`, `PROVENANCE.md`, and `provenance/data/*.csv`.
+- `<Vendor>/<SERIES> <generator>/`: one ready-made part of each generator, so that the Parts Library panel shows the families.
 - A top-level `README.md` and `LICENSE`.
 
 `catalog-parts-<pack>-<version>.zip` are the ready-made parts, for use without the generators. Each pack holds, under

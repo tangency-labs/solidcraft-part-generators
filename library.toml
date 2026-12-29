@@ -1,6 +1,6 @@
 # The parts-library release of this repository: what tools/release packs and the manifest it writes for the SolidCraft parts index
-# (tangency-labs/solidcraft-parts, docs/manifest.md there). The library holds the generator packages. The ready-made parts, one
-# native design (.sc) and one STEP file per valid code in each generator's codes.txt, are in the packs beside it (release-packs.toml):
+# (tangency-labs/solidcraft-parts, docs/manifest.md there). The library holds the generator packages and one ready-made part of
+# each. All ready-made parts, a native design (.sc) and a STEP file per valid code in codes.txt, are in the packs beside it (release-packs.toml):
 # only codes whose spec check passes on the SolidCraft release they were built with.
 # Listed in the parts index only once a generator is Checked and released (docs/parts-library.md).
 

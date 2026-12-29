@@ -1,5 +1,5 @@
 # The ready-made parts of a release (.sc and STEP files, one of each per tested code), as zips beside the parts library
-# (docs/parts-library.md). With this file, the library zip holds the generator packages only, and every family is in exactly one
+# (docs/parts-library.md). With this file, the library zip holds the generator packages and one part of each, and every family is in exactly one
 # pack: `series` names <vendor>/<series> folders and wins over `vendors`, which takes what is left of those vendors.
 # tools/release --packs prints what each pack holds. SolidCraft installs a library zip of at most 20,000 entries (runtime/release_packs.py).
 
