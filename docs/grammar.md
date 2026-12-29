@@ -3263,7 +3263,7 @@ S1: MISUMI 2019 US p.1292; S2: the duplicate Guide Rails table on p.1205 agrees.
 | Field | Offered values | Source |
 | --- | --- | --- |
 | type | SGL (black), SGLM (electroless nickel plating) | pp.1205 and 1292 type tables |
-| N | no holes; the draft refuses 2H, 3H, 4H, and 5H | pp.1205 and 1292 H columns |
+| N | no holes; 2H, 3H, 4H, and 5H are refused | pp.1205 and 1292 H columns |
 | B | 22, 25, 32, 38 | pp.1205 and 1292 B columns |
 | T | 3, 5, 6, 10 | pp.1205 and 1292 T columns |
 | L | 50–1000, whole millimeters | pp.1205 and 1292 L columns |
