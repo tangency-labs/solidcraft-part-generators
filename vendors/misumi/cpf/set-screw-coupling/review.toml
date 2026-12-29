@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-23"
-commit = "a5e28241442f0b32bbbe382963aa360eb797e9b0"
-sources_hash = "sha256:b941561d79e499f81b4fd4084d8e152c4c9cff256856fe317b82df367f707e4f"
-method = "Independent AI re-read. Rendered the cited p.1120 PDF large and wrote down the tables, the faces of every letter, the screw directions, the note and the sleeve views before opening data, recipe, reader or checker. Then compared every cell of data/ with that reading, followed the values through the recipe and the check by reading them, and measured the D 32 step from the vector paths. Corrected in the check and the texts: the step position and end of the D 32 sleeve bore and the choice of screw on a small bore are no longer checked. No geometry was built in SolidCraft."
+date = "2026-12-28"
+commit = "36c78b822eae946216efd1e75c5fdab9068730da"
+sources_hash = "sha256:9a61e0d0d5c3784fea3294525c39c55c66451d2afc4d8a99276b6aa9e263403e"
+method = "Independent AI re-read. Rendered the cited p.1120 PDF large and wrote down the tables, the faces of every letter, the screw directions, the note and the sleeve views before opening data, recipe, reader or checker. Then compared every cell of data/ with that reading, followed the values through the recipe and the check by reading them, and measured the D 32 step from the vector paths. Corrected in the check and the texts: the step position and end of the D 32 sleeve bore and the choice of screw on a small bore are no longer checked. No geometry was built in SolidCraft. Addition of 2026-12-28: the 4 rows of data/masses.csv read against the printed mass column of p.1120 by another reader than their writer, all agree; the rest of data/ and sources.toml is unchanged since the reading above."
 
 [[row]]
 id = 1

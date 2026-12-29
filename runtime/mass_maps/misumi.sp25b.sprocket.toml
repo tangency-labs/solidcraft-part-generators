@@ -1,0 +1,32 @@
+[[part]]
+what = 'No. 25'
+codes = '(?P<key>(?P<ss>S?)SP25B\d+)-S-\d+'
+data = 'sizes.csv'
+find = '{key}'
+also = ['{key}-S-{s_bore}']
+printed = 'mass'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+why = "Printed weight differs, dimensions checked: the printed masses rise in uneven steps (140 g for 24, 25 and 26 teeth of SP25B), and both types print the same mass although their hubs differ."
+
+[[part]]
+what = 'No. 35, 9 to 11 teeth'
+codes = '(?P<key>(?P<ss>S?)B?SP35B(9|10|11))-S-\d+'
+data = 'sizes.csv'
+find = '{key}'
+also = ['{key}-S-{s_bore}']
+printed = 'mass'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+why = "Printed weight differs, dimensions checked: the smallest sprockets come out up to 14 % light. Masses of 60 to 90 g are printed to 10 g, which explains up to 8 %."
+
+[[part]]
+what = 'No. 35, 12 teeth and up'
+codes = '(?P<key>(?P<ss>S?)B?SP35B(1[2-9]|[2-4]\d))-S-\d+'
+data = 'sizes.csv'
+find = '{key}'
+also = ['{key}-S-{s_bore}']
+printed = 'mass'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+why = "Uneven printed values: 120 g stands for 12, 13 and 14 teeth, and 370 and 380 g for 22 and 23 teeth between 360 and 430 g. The other sizes agree within 6 %."

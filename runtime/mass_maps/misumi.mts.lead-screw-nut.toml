@@ -1,0 +1,48 @@
+[[part]]
+codes = 'MTSPF[RL](?P<d>\d+)'
+data = 'compact.csv'
+find = '{d}'
+printed = 'mass_round'
+unit = 'g'
+record = 'volume of the nominal shape'
+material = 'brass'
+why = "The thread is drawn as a bore at its minor diameter, which leaves the thread space of the nut solid. Size 28 stays about 16 % heavy after that. The compact size 25 row repeats the masses of size 22 (174 and 143 g), so that printed value is doubtful."
+
+[[part]]
+codes = 'MTSPN[RL](?P<d>\d+)'
+data = 'compact.csv'
+find = '{d}'
+printed = 'mass_two_hole'
+unit = 'g'
+record = 'volume of the nominal shape'
+material = 'brass'
+why = "The thread is drawn as a bore at its minor diameter, which leaves the thread space of the nut solid. Size 28 stays about 16 % heavy after that. The compact size 25 row repeats the masses of size 22 (174 and 143 g), so that printed value is doubtful."
+
+[[part]]
+codes = 'MTSQR(?P<d>\d+)'
+data = 'slotted.csv'
+find = '{d}'
+printed = 'mass'
+unit = 'g'
+record = 'volume of the nominal shape'
+material = 'brass'
+why = "The thread is drawn as a bore at its minor diameter, which leaves the thread space of the nut solid."
+
+[[part]]
+codes = 'MTRF[RL](?P<d>\d+)'
+data = 'flanged.csv'
+find = '{d}'
+printed = 'mass'
+unit = 'g'
+record = 'volume of the nominal shape'
+material = 'brass'
+why = "The thread is drawn as a bore at its minor diameter, which leaves the thread space of the nut solid."
+
+[[part]]
+codes = 'MTXF[RL](?P<d>\d+)'
+data = 'fine.csv'
+find = '{d}'
+printed = 'mass'
+unit = 'g'
+record = 'volume of the nominal shape'
+material = 'brass'

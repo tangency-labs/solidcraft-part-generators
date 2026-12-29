@@ -1,6 +1,6 @@
 # MISUMI B, BR, FL and MFL small deep groove ball bearings
 
-Version 0.1.1: double shielded small deep groove ball bearings, plain and flanged, from MISUMI's 2019 US catalog, as used in
+Version 0.1.2: double shielded small deep groove ball bearings, plain and flanged, from MISUMI's 2019 US catalog, as used in
 Voron printers. Every data row in `data/` cites its source in `sources.toml`. No MISUMI CAD or images are included.
 
 ## Codes

@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""tools/mass-compare [GENERATOR_DIR ...] [--all] [--tsv FILE]: compare the mass each catalog page prints with the drawn part's volume times
+the density of its material (runtime/mass_maps/<generator id>.toml says how, runtime/densities.csv the densities), and list every row more
+than 10 % off (5 % for plain blocks and brackets) with what explains it. No SolidCraft and no network. Evidence only: a difference never
+fails. Exits 1 only on a map that does not work and on a generator that is in no map and not in runtime/mass_maps/none.toml."""
+import argparse, sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from runtime import mass_compare, registry, row_reader
+
+ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+ap.add_argument("dirs", nargs="*", help="generator folders (default: all, which takes a few minutes)")
+ap.add_argument("--all", action="store_true", help="list every row, not only those over the limit, every data row no code reaches and every code no group covers")
+ap.add_argument("--tsv", metavar="FILE", help="also write every row as a tab-separated table")
+a = ap.parse_args()
+every = registry.generators()
+gens = every
+if a.dirs:
+    want = {Path(d).resolve() for d in a.dirs}
+    if unknown := want - {g.dir.resolve() for g in every}:
+        ap.error(f"no generator folder {sorted(map(str, unknown))[0]}")
+    gens = [g for g in every if g.dir.resolve() in want]
+
+bad, results = 0, []
+try:
+    none = mass_compare.load_none()
+    lacking, stale = mass_compare.unlisted([g.id for g in every])
+    for g in gens:
+        if g.id in lacking:
+            bad += 1; print(f"FAIL  {g.id}: no printed mass is mapped; add runtime/mass_maps/{g.id}.toml, or say why not in none.toml")
+        elif g.id in none:
+            if a.all or a.dirs:
+                print(f"none  {g.id}: {none[g.id]}")
+        else:
+            try:
+                results.append(mass_compare.compare(g, row_reader.read))
+            except mass_compare.MapError as ex:              # the other generators are still compared
+                bad += 1; print(f"FAIL  {g.id}: {ex}")
+except mass_compare.MapError as ex:
+    raise SystemExit(f"FAIL  {ex}")
+if not a.dirs:
+    for name in stale:
+        bad += 1; print(f"FAIL  runtime/mass_maps: {name} is no generator, or is both in a map and in none.toml")
+
+for r in results:
+    shown = [line for line in r.lines if a.all or line.over]
+    if shown:
+        print(f"\n{r.generator}")
+    before = None
+    for line in shown:
+        if line.what != before and line.what:
+            print(f"  {line.what}")
+        before = line.what
+        span = f"  ({line.codes} codes, {line.lowest:+.0f} to {line.highest:+.0f} %)" if line.codes > 1 else ""
+        print(f"    {line.code:<28} printed {line.printed:>8} {line.unit:<7} computed {line.computed:>8.4g}  {line.difference:+7.1f} %"
+              f"{'  OVER' if line.over else ''}{span}")
+        if line.note:
+            print(f"      note: {line.note}")
+    for why in dict.fromkeys(line.why or "no explanation yet: read the page and add `why` to the map" for line in shown if line.over):
+        print(f"    why: {why}")
+    for what, row, code in r.missing:
+        print(f"missing  {r.generator} {what + ' ' if what else ''}{row}: no mass in the data table ({'code ' + code if code else 'no code of codes.txt reaches it'})")
+    for source, rows in r.unread:
+        names = rows if a.all else rows[:1]
+        print(f"unread  {r.generator} {source}: {len(rows)} rows no code of codes.txt reaches: {', '.join(names)}{' ...' if len(names) < len(rows) else ''}")
+    if r.outside:
+        names = r.outside if a.all else r.outside[:1]
+        print(f"outside  {r.generator}: {len(r.outside)} valid codes are in no group of the map: {', '.join(names)}{' ...' if len(names) < len(r.outside) else ''}")
+    for error in r.errors:
+        bad += 1; print(f"FAIL  {r.generator} {error}")
+if a.tsv:
+    Path(a.tsv).write_text(mass_compare.table(results))
+lines = [line for r in results for line in r.lines]
+over = [line for line in lines if line.over]
+print(f"\n{len(results)} generators, {len(lines)} printed masses compared, {len(over)} over their limit ({sum(line.open for line in over)} of them "
+      f"open: nothing on the page explains them yet), {sum(len(r.missing) for r in results)} missing. Evidence only: a difference is a reason to read the page again, not a failure.")
+sys.exit(1 if bad else 0)

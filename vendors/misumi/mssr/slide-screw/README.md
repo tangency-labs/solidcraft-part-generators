@@ -1,6 +1,6 @@
 # MISUMI miniature slide screws with resin nut
 
-`misumi.mssr.slide-screw` 0.1.0: small stainless screws with a flanged resin nut, D 4 to 12 mm with leads 1 to 36 mm, and the nut bracket.
+`misumi.mssr.slide-screw` 0.1.1: small stainless screws with a flanged resin nut, D 4 to 12 mm with leads 1 to 36 mm, and the nut bracket.
 Source: MISUMI FA catalog 2019 US, p.850 (one end and both ends stepped) and p.851 (straight, nut alone, bracket). Every data row in
 `data/` cites it. Not made, endorsed or checked by MISUMI.
 

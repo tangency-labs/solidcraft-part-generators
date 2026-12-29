@@ -1,0 +1,30 @@
+[[part]]
+codes = '(?P<key>MGCC\d)'
+data = 'mgcc.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+why = "Material: the magnet and its steel inside the plastic body are not modeled and the whole body is computed as plastic. The printed mass rises with the holding force (21 to 25 g) for one outline."
+[part.bodies]
+"Catch body" = 'polyacetal'
+"Catch plate" = '430 stainless steel'
+
+[[part]]
+codes = '(?P<key>MGCCU\d)'
+data = 'mgccu.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = 'polyacetal'
+why = "Material: the magnet inside the plastic coat is not modeled and the whole body is computed as plastic."
+
+[[part]]
+codes = '(?P<key>JMCG\d[BW])'
+data = 'jmcg.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+why = "Rounding and simplification: 1.5 g is printed to about 0.5 g, and the spring jaws and the tongue are plain blocks, as declared."
+[part.bodies]
+"Female side" = 'polyacetal'
+"Male side" = 'nylon 6'

@@ -1,0 +1,18 @@
+[[part]]
+codes = 'JLN(?P<d>\d+)'
+data = 'sizes.csv'
+find = '{d}'
+printed = 'weight_steel'
+unit = 'g'
+record = 'volume of the nominal shape'
+material = 'carbon steel'
+why = "JLN25 and JLN35: the printed steel mass is out of line. The stainless mass of the same shape agrees within 3 %. JLN10: rounding to 1 g."
+
+[[part]]
+codes = 'JLNS(?P<d>\d+)'
+data = 'sizes.csv'
+find = '{d}'
+printed = 'weight_stainless'
+unit = 'g'
+record = 'volume of the nominal shape'
+material = 'austenitic stainless steel'

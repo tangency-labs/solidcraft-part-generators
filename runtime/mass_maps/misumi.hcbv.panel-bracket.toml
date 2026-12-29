@@ -1,0 +1,28 @@
+[[part]]
+codes = '(?P<key>HCBV[568](-45)?)(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = 'carbon steel'
+limit = 5
+why = "Small: under 6 %. The bend radii are scaled from the figure."
+
+[[part]]
+codes = '(?P<key>SHCBV[568](-45)?)(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = 'austenitic stainless steel'
+limit = 5
+why = "Printed weight differs, dimensions checked: the page prints lower masses of their own for the stainless brackets. They differ from the steel ones, which agree, only in the thickness of the sheet."
+
+[[part]]
+codes = '(?P<key>HCBAB?[68]S?)(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = 'aluminum alloy'
+limit = 5

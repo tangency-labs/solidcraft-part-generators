@@ -1,0 +1,19 @@
+[[part]]
+codes = '(?P<key>HBL(SS|SSB|SD|BL)[68](-45)?)(-S(ET|ST|EU|SU|EP|SP|EC))?'
+data = 'types.csv'
+find = '{key}'
+where = "design != 'plate'"
+printed = 'mass_g'
+unit = 'g'
+material = 'aluminum alloy'
+limit = 5
+
+[[part]]
+codes = '(?P<key>HBLPL[68]-\d+)'
+data = 'types.csv'
+find = '{key}'
+where = "design == 'plate'"
+printed = 'mass_g'
+unit = 'g'
+material = 'carbon steel'
+limit = 5

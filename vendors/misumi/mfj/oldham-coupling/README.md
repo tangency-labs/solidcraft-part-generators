@@ -1,6 +1,6 @@
 # MISUMI large bore Oldham couplings
 
-`misumi.mfj.oldham-coupling` 0.2.0: set screw MFJ and keyed MFJWK, clamping MFJC, MFJCLK, MFJCRK and MFJCWK, and the high rigidity MFJGWK
+`misumi.mfj.oldham-coupling` 0.2.1: set screw MFJ and keyed MFJWK, clamping MFJC, MFJCLK, MFJCRK and MFJCWK, and the high rigidity MFJGWK
 and MFJCGWK, D 44 to 70, bores 14 to 38 mm. Source: MISUMI FA catalog 2019 US, pp.1110 and 1111. Every data row in `data/` cites it. Not made, endorsed or checked by MISUMI.
 
 ## Codes

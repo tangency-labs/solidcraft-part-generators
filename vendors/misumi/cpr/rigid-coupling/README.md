@@ -1,6 +1,6 @@
 # MISUMI rigid couplings
 
-`misumi.cpr.rigid-coupling` 0.1.0: rigid shaft couplings with set screws (CPR aluminum, CPRS stainless steel) and clamping ones
+`misumi.cpr.rigid-coupling` 0.1.1: rigid shaft couplings with set screws (CPR aluminum, CPRS stainless steel) and clamping ones
 (CPRC aluminum, CPRSC stainless steel). Source: MISUMI FA catalog 2019 US, p.1125. Every data row in `data/` cites it.
 Not made, endorsed or checked by MISUMI.
 

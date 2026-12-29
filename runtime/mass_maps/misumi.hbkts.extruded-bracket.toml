@@ -1,0 +1,20 @@
+[[part]]
+codes = '(?P<key>(?!HBLTHB?5)[A-Z]+5(-4)?)(-S(ET|ST|EU|SU|EP|SP|EC))?'
+data = 'types.csv'
+find = '{key}'
+also = ['{key}']
+printed = 'mass_g'
+unit = 'g'
+material = 'aluminum alloy'
+limit = 5
+why = "Rounding and scaled features: masses of 15 to 36 g are printed to 1 g, and the screw boss and its ramps are scaled from the figure."
+
+[[part]]
+codes = '(?P<key>HBLTHB?5)(-S(ET|ST|EU|SU|EP|SP|EC))?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = 'aluminum alloy'
+limit = 5
+why = "One printed mass for two widths: p.2696 prints 15 g for this 12 mm wide bracket as for the 14 mm wide HBLTS5, which agrees."

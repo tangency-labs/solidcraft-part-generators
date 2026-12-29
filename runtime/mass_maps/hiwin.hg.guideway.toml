@@ -1,0 +1,27 @@
+[[part]]
+what = 'block'
+codes = '(?P<model>HG[HLW]\d+[CH][ABC])(?!\d).*'
+data = 'block-details.csv'
+find = '{model}'
+printed = 'mass_kg'
+unit = 'kg'
+why = "Hollow, declared: the block is drawn without its return ways and ball or roller channels, and the end caps as solid plastic. The kind of plastic is not printed."
+[part.bodies]
+"*_Block1" = 'carbon steel'
+"*_End*" = 'end cap plastic'
+[part.skip]
+"*Grease*" = 'grease nipple'
+
+[[part]]
+what = 'rail'
+codes = 'HGR(?P<size>\d+)(?P<way>[RT])(?P<L>[\d.]+).*'
+data = 'rail-masses.csv'
+find = 'HGR{size}{way}'
+also = ['{key}1000']
+printed = 'mass_kg_m'
+unit = 'kg/m'
+length = 'L'
+[part.bodies]
+"*Rail" = 'carbon steel'
+[part.skip]
+"*Cap*" = 'bolt cap'

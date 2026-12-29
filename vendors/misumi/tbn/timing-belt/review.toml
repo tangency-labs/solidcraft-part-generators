@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-23"
-commit = "df354c7fd5d3e9519b3b1c7bd403f1aa262cf2d6"
-sources_hash = "sha256:0adcdfce22364ce2783eaabaface013b9b5fabf23a48f286e0b48dc3e9029f42"
-method = "Rendered the pinned PDF of pp.1434-1435 and read the drawing, profile table, width columns and availability cells before opening data/. Dots and dashes by script from the ruled lines and glyph positions of the page, compared with data/ afterwards. No geometry was built in SolidCraft. Read again 2026-12-23, the changes for SolidCraft up to commit 82bbc7b8: the offered numbers are split into two cells; joined they are the same 24 lists as before. No row changed; the page was not re-read for this."
+date = "2026-12-28"
+commit = "36c78b822eae946216efd1e75c5fdab9068730da"
+sources_hash = "sha256:c46bc7a57f670e69ac0ba5ca3b754b0048df0544b469797d9914a1de48ca9a91"
+method = "Rendered the pinned PDF of pp.1434-1435 and read the drawing, profile table, width columns and availability cells before opening data/. Dots and dashes by script from the ruled lines and glyph positions of the page, compared with data/ afterwards. No geometry was built in SolidCraft. Read again 2026-12-23, the changes for SolidCraft up to commit 82bbc7b8: the offered numbers are split into two cells; joined they are the same 24 lists as before. No row changed; the page was not re-read for this. Addition of 2026-12-28: the 7 rows of data/masses.csv read against the printed mass column of p.1434 by another reader than their writer, all agree; the rest of data/ and sources.toml is unchanged since the reading above."
 
 [[row]]
 id = 1

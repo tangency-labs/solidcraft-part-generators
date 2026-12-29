@@ -4179,7 +4179,7 @@
   {
    "id": "misumi.brg.ball-bearing",
    "name": "MISUMI small deep groove ball bearings: B and BR double shielded, FL and MFL double shielded with flange",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -4256,7 +4256,7 @@
    ],
    "path": "vendors/misumi/brg/ball-bearing",
    "level": "Reviewed",
-   "sources_hash": "sha256:c2b3b5dc6c520b4a894b2c4f9619d251404ae91bfd32b5ad995cca1c49348f6e"
+   "sources_hash": "sha256:5448425d17f18c5dd9a18b77d7cad8614e914d2b5b453e599d1971acd85a2395"
   },
   {
    "id": "misumi.brw.support-unit",
@@ -5542,7 +5542,7 @@
   {
    "id": "misumi.cfu.cam-follower",
    "name": "MISUMI cam followers, standard, d 5 to 10 (CFUR, CFU, CFFR, CFR and stainless and low dust forms)",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -5619,12 +5619,12 @@
    ],
    "path": "vendors/misumi/cfu/cam-follower",
    "level": "Reviewed",
-   "sources_hash": "sha256:92c90c17ce124079cecb6e07cdc557496b739d31e089c2b9552c6fda70a715e4"
+   "sources_hash": "sha256:31f74bf18ddb675a5dcae6ca7be9a049f361eb6f48f29fb582b6a3a0af4147dd"
   },
   {
    "id": "misumi.ckz.caster",
    "name": "MISUMI casters: plate mount (CKZJ, CKZK, CGZJ) and screw-in (CSTUN, CSTUNS)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -5706,7 +5706,7 @@
    ],
    "path": "vendors/misumi/ckz/caster",
    "level": "Reviewed",
-   "sources_hash": "sha256:43851910b2cf19ae17fe0403b7637953482cba8e5ba186566a63d05dceaca59f"
+   "sources_hash": "sha256:946823b1180c3cbd77cbf2117d769868a0e61e4c29bdfad7516ccf847c14321c"
   },
   {
    "id": "misumi.clbs.bearing-spacer",
@@ -6257,7 +6257,7 @@
   {
    "id": "misumi.cpdw.disc-coupling",
    "name": "MISUMI disc couplings, clamping (CPDW, CPDT, CPDD, CPDS)",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -6313,12 +6313,12 @@
    ],
    "path": "vendors/misumi/cpdw/disc-coupling",
    "level": "Reviewed",
-   "sources_hash": "sha256:6ec2b4d10734b36970821bf7f16eaa936e087575cdd1ff0d247c53e61c72d933"
+   "sources_hash": "sha256:417ed7430c529b0b4187b5b38e13c822cf2a015c3dc546116794d10678bf0e2a"
   },
   {
    "id": "misumi.cpf.set-screw-coupling",
    "name": "MISUMI sleeved set screw couplings (CPF)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -6367,12 +6367,12 @@
    ],
    "path": "vendors/misumi/cpf/set-screw-coupling",
    "level": "Reviewed",
-   "sources_hash": "sha256:b941561d79e499f81b4fd4084d8e152c4c9cff256856fe317b82df367f707e4f"
+   "sources_hash": "sha256:9a61e0d0d5c3784fea3294525c39c55c66451d2afc4d8a99276b6aa9e263403e"
   },
   {
    "id": "misumi.cpj.jaw-coupling",
    "name": "MISUMI jaw couplings, set screw (CPJ, CPJK)",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -6422,12 +6422,12 @@
    ],
    "path": "vendors/misumi/cpj/jaw-coupling",
    "level": "Reviewed",
-   "sources_hash": "sha256:d0064b61a58474339643cbb3af004ce858226cfcd2063d2e8674cde06e2835a9"
+   "sources_hash": "sha256:942dcfb11e1ed8f82531fa3c6d974fd8b6e41ddb7e008fbd49c55454c2298a34"
   },
   {
    "id": "misumi.cpr.rigid-coupling",
    "name": "MISUMI rigid couplings, set screw and clamping (CPR, CPRS, CPRC, CPRSC)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -6498,7 +6498,7 @@
    ],
    "path": "vendors/misumi/cpr/rigid-coupling",
    "level": "Reviewed",
-   "sources_hash": "sha256:2b587cef80baee6f0ece599281f0cd26199e6d475496c6440e62ab1f64b2392d"
+   "sources_hash": "sha256:3acc2fa8d0514b6db87da440255c300fb552bab8106bcb72f9456e0e5178cb7f"
   },
   {
    "id": "misumi.dclb.stepped-spacer",
@@ -8637,7 +8637,7 @@
   {
    "id": "misumi.gbn.belt-2gt",
    "name": "MISUMI GBN 2GT (GT2) endless timing belts, 4, 6 and 9 mm wide",
-   "version": "0.1.3",
+   "version": "0.1.4",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -8689,7 +8689,7 @@
    ],
    "path": "vendors/misumi/gbn/belt-2gt",
    "level": "Reviewed",
-   "sources_hash": "sha256:cfb31dd642ac3d1e73da2fcfd4a232586c3ff2e6f56284ad4d980223177acd24"
+   "sources_hash": "sha256:d79ffafcd6a6bf1b5c0d47fd61aa025b13899119f74b1aa69d5c8f7e7ab235c6"
   },
   {
    "id": "misumi.gdt.chain-rail",
@@ -16633,7 +16633,7 @@
   {
    "id": "misumi.lhbb.bushing-block",
    "name": "MISUMI wide linear bushing blocks (LHBBW, LHBBS, LHBBL and their variants)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -16714,7 +16714,7 @@
    ],
    "path": "vendors/misumi/lhbb/bushing-block",
    "level": "Reviewed",
-   "sources_hash": "sha256:8306da0f494068509781db220929e29654c153e354502b7fa33539ec27d9d12c"
+   "sources_hash": "sha256:128daca49ac3ded8d675ca363e0cfa5c0487d2435cc945eba11536c27fadff91"
   },
   {
    "id": "misumi.lhrk.flanged-bushing",
@@ -16960,7 +16960,7 @@
   {
    "id": "misumi.lmu.linear-bushing",
    "name": "MISUMI LMU single and LMUW double standard linear bushings",
-   "version": "0.1.2",
+   "version": "0.1.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -17010,7 +17010,7 @@
    ],
    "path": "vendors/misumi/lmu/linear-bushing",
    "level": "Reviewed",
-   "sources_hash": "sha256:855ebd3a0c7dfc5d97054d8f462be6506ebfa2d67faeecc2722ba4c045b71ce2"
+   "sources_hash": "sha256:5e7225def3d030d60b0f56d56be162091ed554f054e65b76ca6f3a2c33f15453"
   },
   {
    "id": "misumi.lpsta.locating-pin",
@@ -17304,7 +17304,7 @@
   {
    "id": "misumi.mfj.oldham-coupling",
    "name": "MISUMI large bore Oldham couplings (MFJ, MFJC and keyed and high rigidity types)",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -17438,7 +17438,7 @@
    ],
    "path": "vendors/misumi/mfj/oldham-coupling",
    "level": "Reviewed",
-   "sources_hash": "sha256:2de6f01ed4478815b6eb8832823f7418dfc0e82ace63dd728276a623abfc8012"
+   "sources_hash": "sha256:f8503a8519aa80e6422811bdd0547c2dcde61014b2af1f40f372a96d8b215a33"
   },
   {
    "id": "misumi.mpra.pillow-block",
@@ -17660,7 +17660,7 @@
   {
    "id": "misumi.mssr.slide-screw",
    "name": "MISUMI miniature slide screws with resin nut (MSSRA, MSSRW, MSSR, MSSRN) and the nut bracket MSSRH",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -17781,7 +17781,7 @@
    ],
    "path": "vendors/misumi/mssr/slide-screw",
    "level": "Reviewed",
-   "sources_hash": "sha256:9f0d67fe0ca6924be1c57dd95edab6318059356d1e78dbc06fb0844e7c3d6a44"
+   "sources_hash": "sha256:71277bc5659e29b91bf6a92f5dbf3f0482d9873ca195f36011e280d7ead9ab59"
   },
   {
    "id": "misumi.msv.dowel-pin",
@@ -26887,7 +26887,7 @@
   {
    "id": "misumi.tbn.timing-belt",
    "name": "MISUMI TBN and TUN timing belts, MXL, XL, L and H",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -26939,12 +26939,12 @@
    ],
    "path": "vendors/misumi/tbn/timing-belt",
    "level": "Reviewed",
-   "sources_hash": "sha256:0adcdfce22364ce2783eaabaface013b9b5fabf23a48f286e0b48dc3e9029f42"
+   "sources_hash": "sha256:c46bc7a57f670e69ac0ba5ca3b754b0048df0544b469797d9914a1de48ca9a91"
   },
   {
    "id": "misumi.tbo.timing-belt",
    "name": "MISUMI open end and long timing belts TBO, HTBO, PTBOG, TTBO, LTBJ",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -27015,7 +27015,7 @@
    ],
    "path": "vendors/misumi/tbo/timing-belt",
    "level": "Reviewed",
-   "sources_hash": "sha256:8aabaf6ed5bf6a067122272309024da43102feec4428da9ddf58838895f33fdd"
+   "sources_hash": "sha256:ab9295fcd01b975910b8505bf86fae4932e9ad9b96a7b057c4aa4b970bcadc28"
   },
   {
    "id": "misumi.tcl.flanged-collar",
@@ -27362,7 +27362,7 @@
   {
    "id": "misumi.unka.universal-joint",
    "name": "MISUMI universal joints, single and double (UNKA, UNKW)",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -27415,7 +27415,7 @@
    ],
    "path": "vendors/misumi/unka/universal-joint",
    "level": "Reviewed",
-   "sources_hash": "sha256:12ce7f3b1781928984dd8f8701c1798b36ef39ce464cede517f381f5f373d33d"
+   "sources_hash": "sha256:230fc719ea559a15d07bbe1d438f3162c80ebe59e1bac7e47052729c3bac9097"
   },
   {
    "id": "misumi.urws.urethane-washer",
@@ -27567,7 +27567,7 @@
   {
    "id": "misumi.uwasn.round-bar-handle",
    "name": "MISUMI round bar handles (UGFN, UWASN, UWASNB, UWANSS, UWANG, UWANSG, USAST, USASTS)",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -27682,7 +27682,7 @@
    ],
    "path": "vendors/misumi/uwasn/round-bar-handle",
    "level": "Reviewed",
-   "sources_hash": "sha256:560af3018ee3b251781cebee5154f870e2353a6f3039da11d336354af629a010"
+   "sources_hash": "sha256:ff5a810fe7eb63ca9772762b16b34355a7616265b9ce2a8ee3c178628597f73f"
   },
   {
    "id": "misumi.wba.screw-hole-washer",

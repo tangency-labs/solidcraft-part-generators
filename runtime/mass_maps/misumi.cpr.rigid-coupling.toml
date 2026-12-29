@@ -1,0 +1,17 @@
+[[part]]
+codes = '(?P<type>CPRC?)(?P<D>\d+)-.*'
+data = 'masses.csv'
+find = '{type}{D}'
+printed = 'mass_g'
+unit = 'g'
+material = 'aluminum alloy'
+why = "CPRC16: the steel clamp screws are not drawn, and few grams are printed to 1 g. CPR16: one printed mass for every bore, and the smallest bore is the heaviest."
+
+[[part]]
+codes = '(?P<type>CPRSC?)(?P<D>\d+)-.*'
+data = 'masses.csv'
+find = '{type}{D}'
+printed = 'mass_g'
+unit = 'g'
+material = 'austenitic stainless steel'
+why = "One printed mass for every bore of a size: the smallest bore of codes.txt is the heaviest. The screws are not drawn."

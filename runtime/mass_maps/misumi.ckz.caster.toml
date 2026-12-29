@@ -1,0 +1,8 @@
+[[part]]
+codes = '(?P<key>CKZ[JK]\d+|CGZJ\d+|CSTUNS?\d+[AB])-[HPNDR]'
+data = 'masses.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = 'carbon steel'
+why = "Material and hollow: the whole caster is one body computed as steel, while the wheel is plastic or rubber and the fork is bent sheet. The page also contradicts itself: its table of sets of four (p.3140) gives 600, 1090 and 1180 g per CGZJ caster where the mass column prints 800, 1000 and 1100 g."
