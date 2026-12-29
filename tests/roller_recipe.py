@@ -380,13 +380,6 @@ class Coded:
                 hole['side'] = -hole['side']
         self.assertIn('clearance hole opens on the +Z side only', self.failed(code, other_side))
 
-    def test_a_thread_that_stops_short_of_a_wall_fails(self):
-        """The tapped holes run through the wall of the core. The length is not printed: right, the row is a GAP and never a PASS."""
-        rows = ['thread through the wall of the core, +Z, up', 'thread through the wall of the core, -Y, toward the viewer']
-        self.assert_reach(self.TAPPED, rows)
-        self.assert_reach(self.RELIEVED, rows)
-        self.assert_reach(self.STRADDLED, rows, .5)     # a relief shorter than the hole is wide: the inner end may lie on d or on d + 1
-
     def test_a_loose_code_is_read_as_one_part(self):
         strict = self.LONG
         kind, rest = re.fullmatch(r'([A-Z]+)(.*)', strict).groups()

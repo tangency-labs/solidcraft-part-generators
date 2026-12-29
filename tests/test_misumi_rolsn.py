@@ -76,6 +76,13 @@ class Rolsn(Shared, Coded, unittest.TestCase):
                 m['bodies'][body].update(crown=None, steps=[[a, b, top]])
             self.assertIn('crowned: no straight wall on the outside', self.failed(code, flat))
 
+    def test_a_thread_that_stops_short_of_a_wall_fails(self):
+        """The tapped holes run through the wall of the core. The length is not printed: right, the row is a GAP and never a PASS."""
+        rows = ['thread through the wall of the core, +Z, up', 'thread through the wall of the core, -Y, toward the viewer']
+        self.assert_reach(self.TAPPED, rows)
+        self.assert_reach(self.RELIEVED, rows)
+        self.assert_reach(self.STRADDLED, rows, .5)     # a relief shorter than the hole is wide: the inner end may lie on d or on d + 1
+
     def test_a_roller_without_its_holes_fails(self):
         def plain(m):
             m['threads'].clear()
