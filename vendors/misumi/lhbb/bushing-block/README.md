@@ -1,6 +1,6 @@
 # MISUMI wide linear bushing blocks
 
-`misumi.lhbb.bushing-block` 0.1.0: aluminum pillow blocks with two linear bushings, `LHBBW` (double), `LHBBS` (medium long) and `LHBBL` (long).
+`misumi.lhbb.bushing-block` 0.1.1: aluminum pillow blocks with two linear bushings, `LHBBW` (double), `LHBBS` (medium long) and `LHBBL` (long).
 Source: MISUMI FA catalog 2019 US, p.400 (the later edition of the page file, `_001`), with the bushing sizes of p.375. Every data row in `data/`
 cites it. Not made, endorsed or checked by MISUMI.
 

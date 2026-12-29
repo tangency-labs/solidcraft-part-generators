@@ -1,6 +1,6 @@
 # MISUMI open end and long timing belts
 
-`misumi.tbo.timing-belt` 0.1.0: the open end belts of p.1445 and the joint-machined long belts of p.1444 of MISUMI's 2019 US catalog.
+`misumi.tbo.timing-belt` 0.1.1: the open end belts of p.1445 and the joint-machined long belts of p.1444 of MISUMI's 2019 US catalog.
 Every data row in `data/` cites its source. Not made, endorsed or checked by MISUMI.
 
 ## Codes

@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-23"
-commit = "26ddcf138766f5aee98ef8e4c1baa1eb00ce8750"
-sources_hash = "sha256:12ce7f3b1781928984dd8f8701c1798b36ef39ce464cede517f381f5f373d33d"
-method = "Read p.1130 (cited PDF, pinned sha256 matches) with the figures enlarged before the notes and data; compared the table by eye. No geometry was built."
+date = "2026-12-28"
+commit = "36c78b822eae946216efd1e75c5fdab9068730da"
+sources_hash = "sha256:230fc719ea559a15d07bbe1d438f3162c80ebe59e1bac7e47052729c3bac9097"
+method = "Read p.1130 (cited PDF, pinned sha256 matches) with the figures enlarged before the notes and data; compared the table by eye. No geometry was built. Addition of 2026-12-28: the 10 rows of data/masses.csv read against the printed mass column of p.1130 by another reader than their writer, all agree; the rest of data/ and sources.toml is unchanged since the reading above."
 
 [[row]]
 id = 1

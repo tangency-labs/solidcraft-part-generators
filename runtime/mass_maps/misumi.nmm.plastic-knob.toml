@@ -1,0 +1,79 @@
+[[part]]
+what = 'mushroom'
+codes = '(?P<type>NM[MF])(?P<no>\d+-\d+)'
+data = 'mushroom.csv'
+find = '{no}'
+printed = 'mass_{type}'
+unit = 'g'
+material = 'phenol resin'
+why = "Material: the plastic head and its steel stud or insert are one body computed as plastic, so most knobs come out light. The tapped knobs that come out heavy have a hollow underside that is drawn solid."
+
+[[part]]
+what = 'butterfly'
+codes = '(?P<type>NWGMC)(?P<no>\d+)(-[\w-]+)?'
+data = 'butterfly.csv'
+find = '{no}'
+printed = 'mass'
+unit = 'g'
+material = 'phenol resin'
+why = "Material: the plastic head and its steel stud or insert are one body computed as plastic, so most knobs come out light. The tapped knobs that come out heavy have a hollow underside that is drawn solid."
+
+[[part]]
+what = 'wing'
+codes = '(?P<type>NWG[MF])(?P<no>\d+-\d+)'
+data = 'wing.csv'
+find = '{no}'
+printed = 'mass_{type}'
+unit = 'g'
+material = 'ABS'
+why = "Material: the plastic head and its steel stud or insert are one body computed as plastic, so most knobs come out light. The tapped knobs that come out heavy have a hollow underside that is drawn solid."
+
+[[part]]
+what = 'three'
+codes = '(?P<type>NT(M|LF))(?P<no>\d+)(-[\w-]+)?'
+data = 'three.csv'
+find = '{no}'
+printed = 'mass_{type}'
+unit = 'g'
+material = 'phenol resin'
+why = "Material: the plastic head and its steel stud or insert are one body computed as plastic, so most knobs come out light. The tapped knobs that come out heavy have a hollow underside that is drawn solid."
+
+[[part]]
+what = 'star'
+codes = '(?P<type>NKP[MF])(?P<no>\d+)(-[\w-]+)?'
+data = 'star.csv'
+find = '{no}'
+printed = 'mass_{type}'
+unit = 'g'
+material = 'nylon 6'
+why = "Material: the plastic head and its steel stud or insert are one body computed as plastic, so most knobs come out light. The tapped knobs that come out heavy have a hollow underside that is drawn solid."
+
+[[part]]
+what = 'cross'
+codes = '(?P<type>NCR[MF])(?P<no>\d+)(-[\w-]+)?'
+data = 'cross.csv'
+find = '{no}'
+printed = 'mass_{type}'
+unit = 'g'
+material = 'nylon 6'
+why = "Material: the plastic head and its steel stud or insert are one body computed as plastic, so most knobs come out light. The tapped knobs that come out heavy have a hollow underside that is drawn solid."
+
+[[part]]
+what = 'five'
+codes = '(?P<type>NPE[MF])(?P<no>\d+)(-[\w-]+)?'
+data = 'five.csv'
+find = '{no}'
+printed = 'mass_{type}'
+unit = 'g'
+material = 'ABS'
+why = "Material: the plastic head and its steel stud or insert are one body computed as plastic, so most knobs come out light. The tapped knobs that come out heavy have a hollow underside that is drawn solid."
+
+[[part]]
+what = 'six'
+codes = '(?P<type>NH(M|MS|F))(?P<no>\d+)(-[\w-]+)?'
+data = 'six.csv'
+find = '{no}'
+printed = 'mass_{type}'
+unit = 'g'
+material = 'ABS'
+why = "Material: the plastic head and its steel stud or insert are one body computed as plastic, so most knobs come out light. The tapped knobs that come out heavy have a hollow underside that is drawn solid."

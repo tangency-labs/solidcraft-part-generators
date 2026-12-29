@@ -1,6 +1,6 @@
 id = "misumi.lhbb.bushing-block"
 name = "MISUMI wide linear bushing blocks (LHBBW, LHBBS, LHBBL and their variants)"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "LHBBL16"

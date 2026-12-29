@@ -1,6 +1,6 @@
 id = "misumi.tbo.timing-belt"
 name = "MISUMI open end and long timing belts TBO, HTBO, PTBOG, TTBO, LTBJ"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "TBO-H100-100"

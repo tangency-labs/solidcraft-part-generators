@@ -1,0 +1,21 @@
+[[part]]
+what = 'open end'
+codes = '(?P<type>TBOG|TBO|HTBOG|HTBO|PTBOG|TTBO)-(?P<p>XL|L|H|T5|T10|AT5|AT10|S3M|S5M|S8M|P5M|P8M)(?P<w>\d{3})-\d+'
+data = 'masses.csv'
+find = "open-{p}-{'rubber' if type in 'TBOG|HTBOG|PTBOG' else 'polyurethane'}"
+printed = 'g_per_m_per_10mm * part.belt_w / 10'
+unit = 'g/m'
+length = 'part.belt_len'
+material = "{'chloroprene rubber' if type in 'TBOG|HTBOG|PTBOG' else 'polyurethane'}"
+why = "Hollow, declared: the teeth are drawn as a strip of full belt thickness, without the gaps between them. The tension cords and the exact compound are not printed."
+
+[[part]]
+what = 'long'
+codes = '(?P<type>LTB[JNR])-(?P<p>L|H|T5|T10|AT5|AT10|S5M|S8M)(?P<w>\d{3})-\d+'
+data = 'masses.csv'
+find = 'long-{p}-{type}'
+printed = 'g_per_m_per_10mm * part.belt_w / 10'
+unit = 'g/m'
+length = 'part.belt_len'
+material = 'polyurethane'
+why = "Hollow, declared: the teeth are drawn as a strip of full belt thickness, without the gaps between them. The tension cords and the exact compound are not printed."

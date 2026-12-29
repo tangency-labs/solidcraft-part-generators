@@ -1,0 +1,26 @@
+[[part]]
+codes = 'FJK(?P<type>BB?|BF|BS)(?P<M>\d+)(-(?P<L>\d+))?'
+data = 'squared.csv'
+find = '{row}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if type in 'BS|CS' else 'carbon steel'}"
+why = "One printed mass for several selectable lengths, and threads drawn as full cylinders."
+
+[[part]]
+codes = 'FJK(?P<type>C[FS]?)(?P<M>\d+)(-(?P<L>\d+))?'
+data = 'hex.csv'
+find = '{row}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if type in 'BS|CS' else 'carbon steel'}"
+why = "One printed mass for several selectable lengths, and threads drawn as full cylinders."
+
+[[part]]
+codes = 'FJKF(?P<M>\d+)-(?P<L>\d+)'
+data = 'flanged.csv'
+find = '{row}'
+printed = 'mass_g'
+unit = 'g'
+material = 'carbon steel'
+why = "One printed mass for several selectable lengths, and threads drawn as full cylinders."

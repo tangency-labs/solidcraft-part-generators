@@ -1,6 +1,6 @@
 id = "misumi.cpf.set-screw-coupling"
 name = "MISUMI sleeved set screw couplings (CPF)"
-version = "0.1.0"
+version = "0.1.1"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "CPF25-8-10"

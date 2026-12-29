@@ -1,0 +1,28 @@
+[[part]]
+what = 'block'
+codes = 'SSEB[SM]?L?[VZ]?\d+-\d+'
+data = 'sizes.csv'
+find = '{row}'
+printed = 'block_kg'
+unit = 'kg'
+why = "Declared: the ball grooves, balls, retainers and recesses are not modeled, the end caps are plain blocks with a scaled width, and small blocks are printed to 1 g."
+[part.bodies]
+"Block 1" = '440C stainless steel'
+"End cap 1 *" = 'end cap plastic'
+[part.skip]
+"Rail" = 'its own line'
+
+[[part]]
+what = 'rail'
+codes = 'SSE2?B[SM]?L?[VZ]?\d+-(?P<L>\d+)'
+data = 'sizes.csv'
+find = '{row}'
+printed = 'rail_kgm'
+unit = 'kg/m'
+length = 'L'
+why = "Printed weight differs, dimensions checked for size 8 only: the ball grooves of the rail are drawn without a size and are not modeled; the other sizes agree within 10 %."
+[part.bodies]
+"Rail" = '440C stainless steel'
+[part.skip]
+"Block *" = 'its own line'
+"End cap *" = 'its own line'

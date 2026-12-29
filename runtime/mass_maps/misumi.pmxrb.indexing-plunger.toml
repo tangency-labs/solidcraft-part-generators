@@ -1,0 +1,22 @@
+[[part]]
+what = 'lever'
+codes = 'PMXR[BM](?P<n>\d+)'
+data = 'lever.csv'
+find = '{n}'
+printed = 'mass'
+unit = 'g'
+material = 'carbon steel'
+why = "Hollow, declared: the spring and the inside of the body are not modeled, and the lever is a plain bar of a chosen width."
+
+[[part]]
+what = 'fine lever'
+codes = 'S?PXVBK?(?P<n>\d+-\d+)'
+data = 'fine_pins.csv'
+find = '{n}'
+printed = 'mass'
+unit = 'g'
+why = "Hollow and material, declared: the spring and the inside of the body are not modeled, and the nylon lever cap is one body with the steel."
+[part.bodies]
+"Main" = 'carbon steel'
+[part.skip]
+"Nut" = 'the page prints one mass for the types with and without a nut'

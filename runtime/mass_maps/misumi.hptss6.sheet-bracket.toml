@@ -1,0 +1,59 @@
+[[part]]
+codes = '(?P<key>(?P<ss>S?)HPT(SS|LS|TS|B[SD]|BDW|GS)6)(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+limit = 5
+why = "One printed mass for steel and stainless steel, whose sheets differ in thickness."
+
+[[part]]
+codes = '(?P<key>(?P<ss>S?)HPTSSL6)(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+limit = 5
+why = "A doubled value: the page prints twice the mass of the strip with 2 holes, but the strip with 4 holes is longer than two of them (115 against 110 mm)."
+
+[[part]]
+codes = '(?P<key>(?P<ss>S?)HPTLD6(-50)?)(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+limit = 5
+why = "Printed the wrong way round, it seems: 250 g stands at the plate with 48 mm wide legs and 230 g at the one with 58 mm. Exchanged, both agree within 3 %."
+
+[[part]]
+codes = '(?P<key>(?P<ss>S?)HPTTD6)(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+limit = 5
+why = "Printed weight differs, dimensions checked: the printed mass fits a sheet of 2.3 mm within 1 %; the page prints 3.2 mm for steel (read again, enlarged)."
+
+[[part]]
+codes = '(?P<key>(?P<ss>S?)HPTCUL6)(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+limit = 5
+why = "Printed weight differs, dimensions checked: the printed outline and thickness give a heavier gusset in steel; the stainless one, 2 mm thick, agrees. One mass is printed for both."
+
+[[part]]
+codes = '(?P<key>(?P<ss>S?)HPT(PS6|BD6-50))(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = "{'austenitic stainless steel' if ss == 'S' else 'carbon steel'}"
+limit = 5
+why = "Printed weight differs, dimensions checked, but small: under 9 %. Every size of the outline is printed."

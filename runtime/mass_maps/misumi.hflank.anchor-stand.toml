@@ -1,0 +1,9 @@
+[[part]]
+codes = '(?P<key>HFLAN[KB][68]-\d+)(-SET)?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = 'carbon steel'
+limit = 5
+why = "Declared: the printed masses fit the steel angle without its hole and slots."

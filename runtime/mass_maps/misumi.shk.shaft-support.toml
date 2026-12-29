@@ -1,0 +1,44 @@
+[[part]]
+what = 'standard'
+codes = 'SHKL(?P<m>[BMS])T(?P<D>\d+)'
+data = 'standard-sizes.csv'
+key = '{D}'
+find = '{D}'
+printed = 'mass'
+unit = 'g'
+material = "{'austenitic stainless steel' if m == 'S' else 'carbon steel'}"
+limit = 5
+why = "A contradiction on the page: the printed masses fit the plate T 12, 16, 20 and width W 22, 32, 40 of the slit type (size 8: 61.3 g computed, 60 g printed; size 25: 225.6 and 222), not the T 10, 10, 12 and W 20, 26, 30 printed for this type. The other three types agree within 5 %. The README already asks for a second look at these rows."
+
+[[part]]
+what = 'slit'
+codes = 'SHKS(?P<m>[BMS])T(?P<D>\d+)'
+data = 'slit-sizes.csv'
+key = '{D}'
+find = '{D}'
+printed = 'mass'
+unit = 'g'
+material = "{'austenitic stainless steel' if m == 'S' else 'carbon steel'}"
+limit = 5
+
+[[part]]
+what = 'side-slit'
+codes = 'SHKW(?P<m>[BMS])T(?P<D>\d+)'
+data = 'side-slit-sizes.csv'
+key = '{D}'
+find = '{D}'
+printed = 'mass'
+unit = 'g'
+material = "{'austenitic stainless steel' if m == 'S' else 'carbon steel'}"
+limit = 5
+
+[[part]]
+what = 'split'
+codes = 'SHKP(?P<m>[BMS])T(?P<D>\d+)'
+data = 'split-sizes.csv'
+key = '{D}'
+find = '{D}'
+printed = 'mass'
+unit = 'g'
+material = "{'austenitic stainless steel' if m == 'S' else 'carbon steel'}"
+limit = 5

@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-22"
-commit = "99e1549c7ac19f94a69ff1ad5cd3114692e4e62e"
-sources_hash = "sha256:9f0d67fe0ca6924be1c57dd95edab6318059356d1e78dbc06fb0844e7c3d6a44"
-method = "Second reading of 2019 US pp.850-851 from the page render and vectors before the writer's notes."
+date = "2026-12-28"
+commit = "36c78b822eae946216efd1e75c5fdab9068730da"
+sources_hash = "sha256:71277bc5659e29b91bf6a92f5dbf3f0482d9873ca195f36011e280d7ead9ab59"
+method = "Second reading of 2019 US pp.850-851 from the page render and vectors before the writer's notes. Addition of 2026-12-28: the 16 rows of data/masses.csv read against the printed mass column of p.851 by another reader than their writer, all agree; the rest of data/ and sources.toml is unchanged since the reading above."
 
 [[row]]
 id = 1

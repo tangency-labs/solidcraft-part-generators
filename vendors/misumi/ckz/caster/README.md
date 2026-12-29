@@ -1,6 +1,6 @@
 # MISUMI casters
 
-`misumi.ckz.caster` 0.1.0: plate mount casters for super heavy loads (CKZJ swivel, CKZK fixed), low profile swivel casters (CGZJ) and
+`misumi.ckz.caster` 0.1.1: plate mount casters for super heavy loads (CKZJ swivel, CKZK fixed), low profile swivel casters (CGZJ) and
 screw-in swivel casters (CSTUN, and CSTUNS with a brake). Source: MISUMI FA catalog 2019 US, pp.3140 and 3141. Every data row in
 `data/` cites it. Not made, endorsed or checked by MISUMI.
 
