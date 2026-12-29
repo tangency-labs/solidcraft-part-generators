@@ -1,0 +1,75 @@
+# The ready-made parts of a release (.sc and STEP files, one of each per tested code), as zips beside the parts library
+# (docs/parts-library.md). With this file, the library zip holds the generator packages and one part of each, and every family is in exactly one
+# pack: `series` names <vendor>/<series> folders and wins over `vendors`, which takes what is left of those vendors.
+# tools/release --packs prints what each pack holds. SolidCraft installs a library zip of at most 20,000 entries (runtime/release_packs.py).
+
+[[pack]]
+id = "misumi-framing"
+name = "MISUMI framing, brackets, hinges and handles"
+series = [
+    "misumi/bba", "misumi/catch", "misumi/ckz", "misumi/cltbd", "misumi/dnr", "misumi/ecrk", "misumi/fjkb", "misumi/hajp",
+    "misumi/hbkts", "misumi/hblbs", "misumi/hblcr", "misumi/hblcs", "misumi/hblfs", "misumi/hblfsn5", "misumi/hblfsr6",
+    "misumi/hblss", "misumi/hblss6", "misumi/hblss8", "misumi/hblts845", "misumi/hcbv", "misumi/hfafst", "misumi/hfbcm",
+    "misumi/hfc", "misumi/hfgss", "misumi/hfhl", "misumi/hflank", "misumi/hfpal", "misumi/hfs", "misumi/hftank", "misumi/hhsoy",
+    "misumi/hinge", "misumi/hnfjn", "misumi/hnt", "misumi/hntl", "misumi/hok", "misumi/hpsc", "misumi/hptss", "misumi/hptss6",
+    "misumi/hptss8", "misumi/hptts8", "misumi/hrlflj", "misumi/hsca", "misumi/htj", "misumi/kbyk", "misumi/klka", "misumi/ksbc",
+    "misumi/lcsa", "misumi/mc01", "misumi/neth", "misumi/nmm", "misumi/paal", "misumi/past", "misumi/pasus", "misumi/pbd",
+    "misumi/piss", "misumi/pya", "misumi/sbrk", "misumi/se", "misumi/sjk", "misumi/slcb", "misumi/stn", "misumi/thus",
+    "misumi/uwasn", "misumi/xjp", "misumi/xplt", "misumi/xplte", "misumi/xppt",
+]
+
+[[pack]]
+id = "misumi-linear"
+name = "MISUMI shafts, supports, bushings and linear motion"
+series = [
+    "misumi/bnf", "misumi/brw", "misumi/bsq", "misumi/bssc", "misumi/cbsw", "misumi/edc", "misumi/fncl", "misumi/fxaa",
+    "misumi/fxab", "misumi/fxac", "misumi/fxca", "misumi/fxcb", "misumi/fxcc", "misumi/fxfa", "misumi/fxfb", "misumi/fxfc",
+    "misumi/fxha", "misumi/fxhb", "misumi/fxhc", "misumi/fxka", "misumi/fxkb", "misumi/grfz", "misumi/grpz", "misumi/grr",
+    "misumi/grrf", "misumi/jfma", "misumi/jzb", "misumi/jzw", "misumi/kncl", "misumi/lb", "misumi/lbs", "misumi/lcsr",
+    "misumi/lhbb", "misumi/lhrk", "misumi/lmst", "misumi/lmu", "misumi/mpra", "misumi/mrs", "misumi/mssr", "misumi/mts",
+    "misumi/mtsfr", "misumi/mtwz", "misumi/ofb", "misumi/rdoc", "misumi/rdrc", "misumi/rgoc", "misumi/sccn", "misumi/scs",
+    "misumi/scsbr", "misumi/sdsj", "misumi/sfa", "misumi/sfgkr", "misumi/sfgkrr", "misumi/sfhkr", "misumi/sfhkrr", "misumi/sfj",
+    "misumi/sfmkr", "misumi/sfmkrr", "misumi/sfmrps", "misumi/sfr", "misumi/sfrhp", "misumi/sgcb", "misumi/sgra", "misumi/sgrmz",
+    "misumi/shf", "misumi/shk", "misumi/shmtb", "misumi/shqb", "misumi/shsc", "misumi/shsp", "misumi/shtb", "misumi/shtbt",
+    "misumi/sli", "misumi/snc", "misumi/spj", "misumi/sseb", "misumi/sselb", "misumi/sth", "misumi/strl", "misumi/tcl",
+    "misumi/tfzb", "misumi/utw",
+]
+
+[[pack]]
+id = "misumi-transmission"
+name = "MISUMI belts, gears, couplings, bearings and rollers"
+series = [
+    "misumi/abg", "misumi/afbd", "misumi/agtf", "misumi/aroe", "misumi/atp", "misumi/bch", "misumi/bgb", "misumi/bgc",
+    "misumi/bgr", "misumi/bjs", "misumi/bng", "misumi/brg", "misumi/btg", "misumi/bvf", "misumi/bvgh", "misumi/cbd", "misumi/cdg",
+    "misumi/cfu", "misumi/cgl", "misumi/cgr", "misumi/clbs", "misumi/clbu", "misumi/cmf", "misumi/cmfl", "misumi/cmg",
+    "misumi/cpdw", "misumi/cpf", "misumi/cpj", "misumi/cpr", "misumi/drcbw", "misumi/fcl", "misumi/fsrp", "misumi/funt",
+    "misumi/gbn", "misumi/gdt", "misumi/geab", "misumi/geahb", "misumi/gpa", "misumi/hdh", "misumi/idp", "misumi/jiglx",
+    "misumi/jln", "misumi/mbwac", "misumi/mfj", "misumi/nlba", "misumi/nll", "misumi/pbt", "misumi/pln", "misumi/rfc",
+    "misumi/rfs", "misumi/rgea", "misumi/rng", "misumi/rolla", "misumi/rols", "misumi/rolsn", "misumi/ronus", "misumi/rorb",
+    "misumi/rorla", "misumi/rorpos", "misumi/rorusp", "misumi/rousp", "misumi/sdrch", "misumi/sgdt", "misumi/sgl", "misumi/sp25b",
+    "misumi/tbc", "misumi/tbcf", "misumi/tbck", "misumi/tbn", "misumi/tbo", "misumi/tns", "misumi/umbbr", "misumi/unka",
+    "misumi/wgh", "misumi/ws",
+]
+
+[[pack]]
+id = "misumi-locating"
+name = "MISUMI locating, fastening and other parts"
+vendors = ["misumi"]
+
+[[pack]]
+id = "hiwin-ball-screws"
+name = "HIWIN ball screws"
+series = [
+    "hiwin/dfsv", "hiwin/fdi", "hiwin/fdv", "hiwin/fdw", "hiwin/fsh", "hiwin/fsi", "hiwin/fsv", "hiwin/fsw", "hiwin/ofsi",
+    "hiwin/ofsw", "hiwin/rdi", "hiwin/rsi",
+]
+
+[[pack]]
+id = "hiwin-guideways"
+name = "HIWIN linear guideways"
+vendors = ["hiwin"]
+
+[[pack]]
+id = "bearings-motors"
+name = "SKF bearings and LDO motors"
+vendors = ["ldo", "skf"]
