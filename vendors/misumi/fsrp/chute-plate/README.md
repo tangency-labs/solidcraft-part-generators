@@ -16,7 +16,4 @@ A is X, B is Y, and T is Z. The polished broad face is +Z. A is printed with ±0
 
 Not guaranteed: One-sided polish is on +Z; protective film and finish are not modeled or checked.
 
-Nothing has been built in SolidCraft. Build, measurement, preview, proof, and independent
-catalog review remain outstanding. No review or check record is supplied.
-
 Not made, endorsed or checked by MISUMI.

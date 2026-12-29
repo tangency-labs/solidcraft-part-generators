@@ -216,6 +216,16 @@ class Catalog(unittest.TestCase):
             changed[1][2]['cylinder']['radius']+=.1
             self.assertIn('12 outside diameter',failures(code,changed))
 
+    def test_vertical_cuts_reach_the_part(self):
+        # The second axis of an XZ sketch points to -Z: a cut at the part's height has a negative second coordinate.
+        recipe=json.loads((PKG/(PKG.name+'.recipe.json')).read_text())['commands']
+        starts=[i for i,c in enumerate(recipe) if c['command']=='sketch.create' and c['params']['plane']=='XZ']
+        self.assertEqual(len(starts),2)
+        for i in starts:
+            self.assertEqual(recipe[i]['params']['offset'],'-1')
+            self.assertEqual([p[1] for p in recipe[i+1]['params']['points']],[0,0,'-(corner)'])
+            self.assertEqual(recipe[i+3]['params']['distance'],'width+2')
+
     def test_tables_rows_and_recipe(self):
         for name,expected in GEN.module('tables').tables(PKG.name).items():
             with (PKG/'tables'/name).open(newline='') as f:

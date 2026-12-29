@@ -12,6 +12,6 @@ F ends at the right wall of the left groove and S at the left wall of the right 
 
 Refused: additional or end-open keyways, touching grooves or end bevels, all alterations, unknown sizes, unavailable stainless sizes, wrong increments, and codes outside each printed range. D6 is offered at g6 limits -0.004 / -0.012 mm from p.858. The p.861 cell prints 0.004 / -0.012; the p.858 common table prints -0.004 / -0.012 for the same class and size.
 
-Nothing has been built in SolidCraft. Checks, preview, proof and an independent page reading (including review.toml hole census) remain outstanding. The checker reads data/ independently of the reader tables and measures feature locations, walls, floor and both end bevels. Material, finish, surface roughness and production accuracy are not checked.
+The checker reads data/ independently of the reader tables and measures feature locations, walls, floor and both end bevels. Material, finish, surface roughness and production accuracy are not checked.
 
 Not made, endorsed or checked by MISUMI.
