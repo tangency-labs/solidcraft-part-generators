@@ -1,0 +1,9 @@
+CMFLB5-16	CMFLB5-16: height is outside the printed range 17 to 28 (2019 US catalog p.1082)
+CMFLB5-29	CMFLB5-29: height is outside the printed range 17 to 28 (2019 US catalog p.1082)
+CMFLB5-17.5	CMFLB5-17.5: use whole millimeters for height (2019 US catalog p.1082)
+CMFLB5-A	CMFLB5-A: use whole millimeters for height (2019 US catalog p.1082)
+CMFLB5-0	CMFLB5-0: use whole millimeters for height (2019 US catalog p.1082)
+CMFLB5-000	CMFLB5-000: use whole millimeters for height (2019 US catalog p.1082)
+CMFLB5-9999999999999999999	CMFLB5-9999999999999999999: use whole millimeters for height (2019 US catalog p.1082)
+CMFLB5-28-ZZ	CMFLB5-28-ZZ: option ZZ is not printed; use CMFLB5-28 (2019 US catalog p.1082)
+CMFLB99-28	`CMFLB99-28` is not a MISUMI CMFL L-shaped follower brackets ordering code
