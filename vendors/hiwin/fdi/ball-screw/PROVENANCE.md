@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Reviewed**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.71.0; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-25); not reviewed by a person.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.72.1; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-25); not reviewed by a person.
 
 **Needs SolidCraft 0.57.0 or newer.** Older releases refuse these designs and name the version they need.
 
@@ -42,120 +42,118 @@ Data tables (every row cites a source id and page):
 - `data/lengths.csv`: 11 rows
 - `data/marks.csv`: 10 rows
 - `data/oil.csv`: 2 rows
+- `data/refused.csv`: 3 rows
 - `data/rules.csv`: 5 rows
 - `data/scaled.csv`: 72 rows
 - `data/sizes.csv`: 72 rows
 
-Sources hash: `sha256:db7ab884f8e874950d79cde7c2a854855c371fd7dd984d94d192375bd99ed87f` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:b12bcc5784fab2d6d45eac3c977fbdbcf71f9687af691bf0241bd047368de066` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.71.0: 4710 of 4710 dimension rows match, over 98 codes.
+   - SolidCraft 0.72.1: 4572 of 4572 dimension rows match, over 95 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `R16-5T3-FDI` | - | 46/46 | `checks/0.71.0/R16-5T3-FDI.txt` |
-   | `R16-5T4-FDI` | - | 46/46 | `checks/0.71.0/R16-5T4-FDI.txt` |
-   | `R20-5T3-FDI` | - | 46/46 | `checks/0.71.0/R20-5T3-FDI.txt` |
-   | `R20-5T4-FDI` | - | 46/46 | `checks/0.71.0/R20-5T4-FDI.txt` |
-   | `R20-6T3-FDI` | - | 46/46 | `checks/0.71.0/R20-6T3-FDI.txt` |
-   | `R20-6T4-FDI` | - | 46/46 | `checks/0.71.0/R20-6T4-FDI.txt` |
-   | `R25-2.5T5-FDI` | - | 47/47 | `checks/0.71.0/R25-2.5T5-FDI.txt` |
-   | `R25-5T3-FDI` | - | 46/46 | `checks/0.71.0/R25-5T3-FDI.txt` |
-   | `R25-5T4-FDI` | - | 46/46 | `checks/0.71.0/R25-5T4-FDI.txt` |
-   | `R25-6T3-FDI` | - | 46/46 | `checks/0.71.0/R25-6T3-FDI.txt` |
-   | `R25-6T4-FDI` | - | 46/46 | `checks/0.71.0/R25-6T4-FDI.txt` |
-   | `R25-10T3-FDI` | - | 46/46 | `checks/0.71.0/R25-10T3-FDI.txt` |
-   | `R28-5T5-FDI` | - | 46/46 | `checks/0.71.0/R28-5T5-FDI.txt` |
-   | `R28-10T4-FDI` | - | 46/46 | `checks/0.71.0/R28-10T4-FDI.txt` |
-   | `R32-2.5T6-FDI` | - | 46/46 | `checks/0.71.0/R32-2.5T6-FDI.txt` |
-   | `R32-5T3-FDI` | - | 46/46 | `checks/0.71.0/R32-5T3-FDI.txt` |
-   | `R32-5T4-FDI` | - | 46/46 | `checks/0.71.0/R32-5T4-FDI.txt` |
-   | `R32-5T6-FDI` | - | 46/46 | `checks/0.71.0/R32-5T6-FDI.txt` |
-   | `R32-5.08T4-FDI` | - | 46/46 | `checks/0.71.0/R32-5.08T4-FDI.txt` |
-   | `R32-6T3-FDI` | - | 46/46 | `checks/0.71.0/R32-6T3-FDI.txt` |
-   | `R32-6T4-FDI` | - | 46/46 | `checks/0.71.0/R32-6T4-FDI.txt` |
-   | `R32-6T6-FDI` | - | 46/46 | `checks/0.71.0/R32-6T6-FDI.txt` |
-   | `R32-8T3-FDI` | - | 46/46 | `checks/0.71.0/R32-8T3-FDI.txt` |
-   | `R32-8T4-FDI` | - | 46/46 | `checks/0.71.0/R32-8T4-FDI.txt` |
-   | `R32-10T3-FDI` | - | 46/46 | `checks/0.71.0/R32-10T3-FDI.txt` |
-   | `R32-10T4-FDI` | - | 46/46 | `checks/0.71.0/R32-10T4-FDI.txt` |
-   | `R40-5T4-FDI` | - | 46/46 | `checks/0.71.0/R40-5T4-FDI.txt` |
-   | `R40-5T6-FDI` | - | 46/46 | `checks/0.71.0/R40-5T6-FDI.txt` |
-   | `R40-6T4-FDI` | - | 46/46 | `checks/0.71.0/R40-6T4-FDI.txt` |
-   | `R40-6T6-FDI` | - | 46/46 | `checks/0.71.0/R40-6T6-FDI.txt` |
-   | `R40-8T4-FDI` | - | 46/46 | `checks/0.71.0/R40-8T4-FDI.txt` |
-   | `R40-8T6-FDI` | - | 46/46 | `checks/0.71.0/R40-8T6-FDI.txt` |
-   | `R40-10T3-FDI` | - | 46/46 | `checks/0.71.0/R40-10T3-FDI.txt` |
-   | `R40-10T4-FDI` | - | 46/46 | `checks/0.71.0/R40-10T4-FDI.txt` |
-   | `R40-10T5-FDI` | - | 46/46 | `checks/0.71.0/R40-10T5-FDI.txt` |
-   | `R40-12T3-FDI` | - | 46/46 | `checks/0.71.0/R40-12T3-FDI.txt` |
-   | `R40-12T4-FDI` | - | 46/46 | `checks/0.71.0/R40-12T4-FDI.txt` |
-   | `R45-10T4-FDI` | - | 46/46 | `checks/0.71.0/R45-10T4-FDI.txt` |
-   | `R45-12T3-FDI` | - | 46/46 | `checks/0.71.0/R45-12T3-FDI.txt` |
-   | `R45-16T3-FDI` | - | 46/46 | `checks/0.71.0/R45-16T3-FDI.txt` |
-   | `R50-5T4-FDI` | - | 46/46 | `checks/0.71.0/R50-5T4-FDI.txt` |
-   | `R50-5T6-FDI` | - | 46/46 | `checks/0.71.0/R50-5T6-FDI.txt` |
-   | `R50-6T4-FDI` | - | 46/46 | `checks/0.71.0/R50-6T4-FDI.txt` |
-   | `R50-6T6-FDI` | - | 46/46 | `checks/0.71.0/R50-6T6-FDI.txt` |
-   | `R50-8T4-FDI` | - | 46/46 | `checks/0.71.0/R50-8T4-FDI.txt` |
-   | `R50-8T6-FDI` | - | 46/46 | `checks/0.71.0/R50-8T6-FDI.txt` |
-   | `R50-10T3-FDI` | - | 46/46 | `checks/0.71.0/R50-10T3-FDI.txt` |
-   | `R50-10T4-FDI` | - | 46/46 | `checks/0.71.0/R50-10T4-FDI.txt` |
-   | `R50-10T6-FDI` | - | 46/46 | `checks/0.71.0/R50-10T6-FDI.txt` |
-   | `R50-12T3-FDI` | - | 46/46 | `checks/0.71.0/R50-12T3-FDI.txt` |
-   | `R50-12T4-FDI` | - | 46/46 | `checks/0.71.0/R50-12T4-FDI.txt` |
-   | `R63-6T4-FDI` | - | 46/46 | `checks/0.71.0/R63-6T4-FDI.txt` |
-   | `R63-6T6-FDI` | - | 46/46 | `checks/0.71.0/R63-6T6-FDI.txt` |
-   | `R63-8T4-FDI` | - | 46/46 | `checks/0.71.0/R63-8T4-FDI.txt` |
-   | `R63-8T6-FDI` | - | 46/46 | `checks/0.71.0/R63-8T6-FDI.txt` |
-   | `R63-10T4-FDI` | - | 46/46 | `checks/0.71.0/R63-10T4-FDI.txt` |
-   | `R63-10T6-FDI` | - | 46/46 | `checks/0.71.0/R63-10T6-FDI.txt` |
-   | `R63-12T4-FDI` | - | 46/46 | `checks/0.71.0/R63-12T4-FDI.txt` |
-   | `R63-12T6-FDI` | - | 46/46 | `checks/0.71.0/R63-12T6-FDI.txt` |
-   | `R80-10T4-FDI` | - | 46/46 | `checks/0.71.0/R80-10T4-FDI.txt` |
-   | `R80-10T6-FDI` | - | 46/46 | `checks/0.71.0/R80-10T6-FDI.txt` |
-   | `R80-12T4-FDI` | - | 46/46 | `checks/0.71.0/R80-12T4-FDI.txt` |
-   | `R80-12T6-FDI` | - | 46/46 | `checks/0.71.0/R80-12T6-FDI.txt` |
-   | `R80-16T3-FDI` | - | 46/46 | `checks/0.71.0/R80-16T3-FDI.txt` |
-   | `R80-16T4-FDI` | - | 46/46 | `checks/0.71.0/R80-16T4-FDI.txt` |
-   | `R80-20T3-FDI` | - | 46/46 | `checks/0.71.0/R80-20T3-FDI.txt` |
-   | `R80-20T4-FDI` | - | 46/46 | `checks/0.71.0/R80-20T4-FDI.txt` |
-   | `R100-12T4-FDI` | - | 46/46 | `checks/0.71.0/R100-12T4-FDI.txt` |
-   | `R100-12T6-FDI` | - | 46/46 | `checks/0.71.0/R100-12T6-FDI.txt` |
-   | `R100-16T4-FDI` | - | 46/46 | `checks/0.71.0/R100-16T4-FDI.txt` |
-   | `R100-16T6-FDI` | - | 46/46 | `checks/0.71.0/R100-16T6-FDI.txt` |
-   | `R100-20T4-FDI` | - | 46/46 | `checks/0.71.0/R100-20T4-FDI.txt` |
-   | `R16-5T4-FDI-1310-1410-0.018` | - | 54/54 | `checks/0.71.0/R16-5T4-FDI-1310-1410-0.018.txt` |
-   | `R16-5T3-FDI-78-115-0.018` | - | 54/54 | `checks/0.71.0/R16-5T3-FDI-78-115-0.018.txt` |
-   | `R20-6T4-FDI-1300-1400-0.008` | - | 54/54 | `checks/0.71.0/R20-6T4-FDI-1300-1400-0.008.txt` |
-   | `R20-5T3-FDI-78-115-0.018` | - | 54/54 | `checks/0.71.0/R20-5T3-FDI-78-115-0.018.txt` |
-   | `R25-10T3-FDI-900-1000-0.0035` | - | 54/54 | `checks/0.71.0/R25-10T3-FDI-900-1000-0.0035.txt` |
-   | `R25-2.5T5-FDI-87-124-0.018` | - | 55/55 | `checks/0.71.0/R25-2.5T5-FDI-87-124-0.018.txt` |
-   | `R28-10T4-FDI-2900-3000-0.023` | - | 54/54 | `checks/0.71.0/R28-10T4-FDI-2900-3000-0.023.txt` |
-   | `R28-5T5-FDI-110-147-0.018` | - | 54/54 | `checks/0.71.0/R28-5T5-FDI-110-147-0.018.txt` |
-   | `R32-10T4-FDI-2400-2500-0.012` | - | 54/54 | `checks/0.71.0/R32-10T4-FDI-2400-2500-0.012.txt` |
-   | `R32-2.5T6-FDI-106-143-0.018` | - | 54/54 | `checks/0.71.0/R32-2.5T6-FDI-106-143-0.018.txt` |
-   | `R40-12T4-FDI-2200-2300-0.005` | - | 54/54 | `checks/0.71.0/R40-12T4-FDI-2200-2300-0.005.txt` |
-   | `R40-5T4-FDI-96-133-0.018` | - | 54/54 | `checks/0.71.0/R40-5T4-FDI-96-133-0.018.txt` |
-   | `R45-16T3-FDI-3100-3200-0.006` | - | 54/54 | `checks/0.71.0/R45-16T3-FDI-3100-3200-0.006.txt` |
-   | `R45-10T4-FDI-160-197-0.018` | - | 54/54 | `checks/0.71.0/R45-10T4-FDI-160-197-0.018.txt` |
-   | `R50-12T4-FDI-4900-5000-0.018` | - | 54/54 | `checks/0.71.0/R50-12T4-FDI-4900-5000-0.018.txt` |
-   | `R50-5T4-FDI-96-133-0.018` | - | 54/54 | `checks/0.71.0/R50-5T4-FDI-96-133-0.018.txt` |
-   | `R63-12T6-FDI-5900-6000-0.008` | - | 54/54 | `checks/0.71.0/R63-12T6-FDI-5900-6000-0.008.txt` |
-   | `R63-6T4-FDI-115-152-0.018` | - | 54/54 | `checks/0.71.0/R63-6T4-FDI-115-152-0.018.txt` |
-   | `R80-20T4-FDI-1900-2000-0.0035` | - | 54/54 | `checks/0.71.0/R80-20T4-FDI-1900-2000-0.0035.txt` |
-   | `R80-10T4-FDI-172-209-0.018` | - | 54/54 | `checks/0.71.0/R80-10T4-FDI-172-209-0.018.txt` |
-   | `R100-20T4-FDI-9900-10000-0.023` | - | 54/54 | `checks/0.71.0/R100-20T4-FDI-9900-10000-0.023.txt` |
-   | `R100-12T4-FDI-190-227-0.018` | - | 54/54 | `checks/0.71.0/R100-12T4-FDI-190-227-0.018.txt` |
-   | `R32-10T4-FDI-800-1000-0.018` | - | 54/54 | `checks/0.71.0/R32-10T4-FDI-800-1000-0.018.txt` |
-   | `R32-10T4-FDI-250-350-0.018` | - | 54/54 | `checks/0.71.0/R32-10T4-FDI-250-350-0.018.txt` |
-   | `1R32-10T4-FDI-800-1000-0.018` | - | 54/54 | `checks/0.71.0/1R32-10T4-FDI-800-1000-0.018.txt` |
-   | `1R32-10T4-FDI` | - | 46/46 | `checks/0.71.0/1R32-10T4-FDI.txt` |
+   | `R16-5T3-FDI` | - | 46/46 | `checks/0.72.1/R16-5T3-FDI.txt` |
+   | `R16-5T4-FDI` | - | 46/46 | `checks/0.72.1/R16-5T4-FDI.txt` |
+   | `R20-5T3-FDI` | - | 46/46 | `checks/0.72.1/R20-5T3-FDI.txt` |
+   | `R20-5T4-FDI` | - | 46/46 | `checks/0.72.1/R20-5T4-FDI.txt` |
+   | `R20-6T3-FDI` | - | 46/46 | `checks/0.72.1/R20-6T3-FDI.txt` |
+   | `R20-6T4-FDI` | - | 46/46 | `checks/0.72.1/R20-6T4-FDI.txt` |
+   | `R25-2.5T5-FDI` | - | 47/47 | `checks/0.72.1/R25-2.5T5-FDI.txt` |
+   | `R25-5T3-FDI` | - | 46/46 | `checks/0.72.1/R25-5T3-FDI.txt` |
+   | `R25-5T4-FDI` | - | 46/46 | `checks/0.72.1/R25-5T4-FDI.txt` |
+   | `R25-6T3-FDI` | - | 46/46 | `checks/0.72.1/R25-6T3-FDI.txt` |
+   | `R25-6T4-FDI` | - | 46/46 | `checks/0.72.1/R25-6T4-FDI.txt` |
+   | `R25-10T3-FDI` | - | 46/46 | `checks/0.72.1/R25-10T3-FDI.txt` |
+   | `R28-5T5-FDI` | - | 46/46 | `checks/0.72.1/R28-5T5-FDI.txt` |
+   | `R28-10T4-FDI` | - | 46/46 | `checks/0.72.1/R28-10T4-FDI.txt` |
+   | `R32-2.5T6-FDI` | - | 46/46 | `checks/0.72.1/R32-2.5T6-FDI.txt` |
+   | `R32-5T3-FDI` | - | 46/46 | `checks/0.72.1/R32-5T3-FDI.txt` |
+   | `R32-5T4-FDI` | - | 46/46 | `checks/0.72.1/R32-5T4-FDI.txt` |
+   | `R32-5T6-FDI` | - | 46/46 | `checks/0.72.1/R32-5T6-FDI.txt` |
+   | `R32-5.08T4-FDI` | - | 46/46 | `checks/0.72.1/R32-5.08T4-FDI.txt` |
+   | `R32-6T3-FDI` | - | 46/46 | `checks/0.72.1/R32-6T3-FDI.txt` |
+   | `R32-6T4-FDI` | - | 46/46 | `checks/0.72.1/R32-6T4-FDI.txt` |
+   | `R32-6T6-FDI` | - | 46/46 | `checks/0.72.1/R32-6T6-FDI.txt` |
+   | `R32-8T3-FDI` | - | 46/46 | `checks/0.72.1/R32-8T3-FDI.txt` |
+   | `R32-8T4-FDI` | - | 46/46 | `checks/0.72.1/R32-8T4-FDI.txt` |
+   | `R32-10T3-FDI` | - | 46/46 | `checks/0.72.1/R32-10T3-FDI.txt` |
+   | `R32-10T4-FDI` | - | 46/46 | `checks/0.72.1/R32-10T4-FDI.txt` |
+   | `R40-5T4-FDI` | - | 46/46 | `checks/0.72.1/R40-5T4-FDI.txt` |
+   | `R40-5T6-FDI` | - | 46/46 | `checks/0.72.1/R40-5T6-FDI.txt` |
+   | `R40-6T4-FDI` | - | 46/46 | `checks/0.72.1/R40-6T4-FDI.txt` |
+   | `R40-6T6-FDI` | - | 46/46 | `checks/0.72.1/R40-6T6-FDI.txt` |
+   | `R40-8T4-FDI` | - | 46/46 | `checks/0.72.1/R40-8T4-FDI.txt` |
+   | `R40-8T6-FDI` | - | 46/46 | `checks/0.72.1/R40-8T6-FDI.txt` |
+   | `R40-10T3-FDI` | - | 46/46 | `checks/0.72.1/R40-10T3-FDI.txt` |
+   | `R40-10T4-FDI` | - | 46/46 | `checks/0.72.1/R40-10T4-FDI.txt` |
+   | `R40-10T5-FDI` | - | 46/46 | `checks/0.72.1/R40-10T5-FDI.txt` |
+   | `R40-12T3-FDI` | - | 46/46 | `checks/0.72.1/R40-12T3-FDI.txt` |
+   | `R40-12T4-FDI` | - | 46/46 | `checks/0.72.1/R40-12T4-FDI.txt` |
+   | `R45-10T4-FDI` | - | 46/46 | `checks/0.72.1/R45-10T4-FDI.txt` |
+   | `R45-12T3-FDI` | - | 46/46 | `checks/0.72.1/R45-12T3-FDI.txt` |
+   | `R45-16T3-FDI` | - | 46/46 | `checks/0.72.1/R45-16T3-FDI.txt` |
+   | `R50-5T4-FDI` | - | 46/46 | `checks/0.72.1/R50-5T4-FDI.txt` |
+   | `R50-5T6-FDI` | - | 46/46 | `checks/0.72.1/R50-5T6-FDI.txt` |
+   | `R50-6T4-FDI` | - | 46/46 | `checks/0.72.1/R50-6T4-FDI.txt` |
+   | `R50-6T6-FDI` | - | 46/46 | `checks/0.72.1/R50-6T6-FDI.txt` |
+   | `R50-8T4-FDI` | - | 46/46 | `checks/0.72.1/R50-8T4-FDI.txt` |
+   | `R50-8T6-FDI` | - | 46/46 | `checks/0.72.1/R50-8T6-FDI.txt` |
+   | `R50-10T3-FDI` | - | 46/46 | `checks/0.72.1/R50-10T3-FDI.txt` |
+   | `R50-10T4-FDI` | - | 46/46 | `checks/0.72.1/R50-10T4-FDI.txt` |
+   | `R50-10T6-FDI` | - | 46/46 | `checks/0.72.1/R50-10T6-FDI.txt` |
+   | `R50-12T3-FDI` | - | 46/46 | `checks/0.72.1/R50-12T3-FDI.txt` |
+   | `R50-12T4-FDI` | - | 46/46 | `checks/0.72.1/R50-12T4-FDI.txt` |
+   | `R63-6T4-FDI` | - | 46/46 | `checks/0.72.1/R63-6T4-FDI.txt` |
+   | `R63-6T6-FDI` | - | 46/46 | `checks/0.72.1/R63-6T6-FDI.txt` |
+   | `R63-8T4-FDI` | - | 46/46 | `checks/0.72.1/R63-8T4-FDI.txt` |
+   | `R63-8T6-FDI` | - | 46/46 | `checks/0.72.1/R63-8T6-FDI.txt` |
+   | `R63-10T4-FDI` | - | 46/46 | `checks/0.72.1/R63-10T4-FDI.txt` |
+   | `R63-10T6-FDI` | - | 46/46 | `checks/0.72.1/R63-10T6-FDI.txt` |
+   | `R63-12T4-FDI` | - | 46/46 | `checks/0.72.1/R63-12T4-FDI.txt` |
+   | `R63-12T6-FDI` | - | 46/46 | `checks/0.72.1/R63-12T6-FDI.txt` |
+   | `R80-10T4-FDI` | - | 46/46 | `checks/0.72.1/R80-10T4-FDI.txt` |
+   | `R80-10T6-FDI` | - | 46/46 | `checks/0.72.1/R80-10T6-FDI.txt` |
+   | `R80-12T4-FDI` | - | 46/46 | `checks/0.72.1/R80-12T4-FDI.txt` |
+   | `R80-12T6-FDI` | - | 46/46 | `checks/0.72.1/R80-12T6-FDI.txt` |
+   | `R80-16T3-FDI` | - | 46/46 | `checks/0.72.1/R80-16T3-FDI.txt` |
+   | `R80-16T4-FDI` | - | 46/46 | `checks/0.72.1/R80-16T4-FDI.txt` |
+   | `R80-20T3-FDI` | - | 46/46 | `checks/0.72.1/R80-20T3-FDI.txt` |
+   | `R80-20T4-FDI` | - | 46/46 | `checks/0.72.1/R80-20T4-FDI.txt` |
+   | `R100-12T4-FDI` | - | 46/46 | `checks/0.72.1/R100-12T4-FDI.txt` |
+   | `R100-12T6-FDI` | - | 46/46 | `checks/0.72.1/R100-12T6-FDI.txt` |
+   | `R16-5T4-FDI-1310-1410-0.018` | - | 54/54 | `checks/0.72.1/R16-5T4-FDI-1310-1410-0.018.txt` |
+   | `R16-5T3-FDI-78-115-0.018` | - | 54/54 | `checks/0.72.1/R16-5T3-FDI-78-115-0.018.txt` |
+   | `R20-6T4-FDI-1300-1400-0.008` | - | 54/54 | `checks/0.72.1/R20-6T4-FDI-1300-1400-0.008.txt` |
+   | `R20-5T3-FDI-78-115-0.018` | - | 54/54 | `checks/0.72.1/R20-5T3-FDI-78-115-0.018.txt` |
+   | `R25-10T3-FDI-900-1000-0.0035` | - | 54/54 | `checks/0.72.1/R25-10T3-FDI-900-1000-0.0035.txt` |
+   | `R25-2.5T5-FDI-87-124-0.018` | - | 55/55 | `checks/0.72.1/R25-2.5T5-FDI-87-124-0.018.txt` |
+   | `R28-10T4-FDI-2900-3000-0.023` | - | 54/54 | `checks/0.72.1/R28-10T4-FDI-2900-3000-0.023.txt` |
+   | `R28-5T5-FDI-110-147-0.018` | - | 54/54 | `checks/0.72.1/R28-5T5-FDI-110-147-0.018.txt` |
+   | `R32-10T4-FDI-2400-2500-0.012` | - | 54/54 | `checks/0.72.1/R32-10T4-FDI-2400-2500-0.012.txt` |
+   | `R32-2.5T6-FDI-106-143-0.018` | - | 54/54 | `checks/0.72.1/R32-2.5T6-FDI-106-143-0.018.txt` |
+   | `R40-12T4-FDI-2200-2300-0.005` | - | 54/54 | `checks/0.72.1/R40-12T4-FDI-2200-2300-0.005.txt` |
+   | `R40-5T4-FDI-96-133-0.018` | - | 54/54 | `checks/0.72.1/R40-5T4-FDI-96-133-0.018.txt` |
+   | `R45-16T3-FDI-3100-3200-0.006` | - | 54/54 | `checks/0.72.1/R45-16T3-FDI-3100-3200-0.006.txt` |
+   | `R45-10T4-FDI-160-197-0.018` | - | 54/54 | `checks/0.72.1/R45-10T4-FDI-160-197-0.018.txt` |
+   | `R50-12T4-FDI-4900-5000-0.018` | - | 54/54 | `checks/0.72.1/R50-12T4-FDI-4900-5000-0.018.txt` |
+   | `R50-5T4-FDI-96-133-0.018` | - | 54/54 | `checks/0.72.1/R50-5T4-FDI-96-133-0.018.txt` |
+   | `R63-12T6-FDI-5900-6000-0.008` | - | 54/54 | `checks/0.72.1/R63-12T6-FDI-5900-6000-0.008.txt` |
+   | `R63-6T4-FDI-115-152-0.018` | - | 54/54 | `checks/0.72.1/R63-6T4-FDI-115-152-0.018.txt` |
+   | `R80-20T4-FDI-1900-2000-0.0035` | - | 54/54 | `checks/0.72.1/R80-20T4-FDI-1900-2000-0.0035.txt` |
+   | `R80-10T4-FDI-172-209-0.018` | - | 54/54 | `checks/0.72.1/R80-10T4-FDI-172-209-0.018.txt` |
+   | `R100-12T6-FDI-9900-10000-0.023` | - | 54/54 | `checks/0.72.1/R100-12T6-FDI-9900-10000-0.023.txt` |
+   | `R100-12T4-FDI-190-227-0.018` | - | 54/54 | `checks/0.72.1/R100-12T4-FDI-190-227-0.018.txt` |
+   | `R32-10T4-FDI-800-1000-0.018` | - | 54/54 | `checks/0.72.1/R32-10T4-FDI-800-1000-0.018.txt` |
+   | `R32-10T4-FDI-250-350-0.018` | - | 54/54 | `checks/0.72.1/R32-10T4-FDI-250-350-0.018.txt` |
+   | `1R32-10T4-FDI-800-1000-0.018` | - | 54/54 | `checks/0.72.1/1R32-10T4-FDI-800-1000-0.018.txt` |
+   | `1R32-10T4-FDI` | - | 46/46 | `checks/0.72.1/1R32-10T4-FDI.txt` |
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 25.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 28.
 
 2. **Independent review:** `review.toml`, by independent second reader on 2026-12-25 (8 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -169,7 +167,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The nut stands in the middle of the shaft: a chosen place, not a catalog dimension. The flange is on the left.
 - Longest shafts are those of Table 4.10 for the accuracy grade; longer ones are available upon request and are refused here.
 - For diameters 50 and 55 in the grades C0 to C3 and from 63 up in C0 to C4 (accuracy 0.0035 to 0.008, from 63 up to 0.012), Table 4.10 asks to consult HIWIN before ordering.
-- Where the table prints two nut diameters, the larger one is drawn. The catalog calls the smaller one the minimum nut diameter available and prints no code for it; the smaller value is named in the part description.
+- Where the table prints two nut diameters, the larger one is drawn. The catalog calls the smaller one the minimum nut diameter available and prints no code for it; the smaller value is not stated on the part. Models 100-16T4, 100-16T6, 100-20T4 are refused: the second nut diameter could not be confirmed.
 - Oil hole: thread by flange thickness is printed; its distance from the flange face and its depth are scaled from the drawing (the smallest result over every printed length of the same view, rounded down to 0.1 mm). Its passage to the balls has no size and is left out.
 - 1/8PT oil holes (flange 12 mm and thicker) are a plain blind bore of 8.566 mm (approximate); the taper thread is not modeled. M6 oil holes are tapped, their bore is the thread less its printed pitch.
 - Behind the fit length the barrel is printed D -0.1/-0.3 and is drawn at D -0.2, the middle. The fit diameter D g6 is drawn at its nominal size.
@@ -185,7 +183,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.fdi.ball-screw",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:db7ab884f8e874950d79cde7c2a854855c371fd7dd984d94d192375bd99ed87f"
+  "sources_hash": "sha256:b12bcc5784fab2d6d45eac3c977fbdbcf71f9687af691bf0241bd047368de066"
 }
 ```
 
