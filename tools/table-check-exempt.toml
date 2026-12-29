@@ -1,3 +1,81 @@
-# Only catalogs without a text layer qualify. Each [[exempt]] needs
-# generator, source (from sources.toml), and a specific reason.
-exempt = []
+# Each [[exempt]] needs generator, source (from sources.toml), and a specific reason.
+# Two kinds qualify: a catalog without a text layer, and, with reviewed = true, a catalog file that isn't read by machine.
+# The second kind holds only while the hash in review.toml matches the data: any change to sources.toml or data/*.csv ends it.
+
+[[exempt]]
+generator = "hiwin.dfsv.ball-screw"
+source = "S1"
+reviewed = true
+reason = "this catalog file isn't read by machine; another reader compared the rows, see review.toml"
+
+[[exempt]]
+generator = "hiwin.fdi.ball-screw"
+source = "S1"
+reviewed = true
+reason = "this catalog file isn't read by machine; another reader compared the rows, see review.toml"
+
+[[exempt]]
+generator = "hiwin.fdv.ball-screw"
+source = "S1"
+reviewed = true
+reason = "this catalog file isn't read by machine; another reader compared the rows, see review.toml"
+
+[[exempt]]
+generator = "hiwin.fdw.ball-screw"
+source = "S1"
+reviewed = true
+reason = "this catalog file isn't read by machine; another reader compared the rows, see review.toml"
+
+[[exempt]]
+generator = "hiwin.fsh.ball-screw"
+source = "S1"
+reviewed = true
+reason = "this catalog file isn't read by machine; another reader compared the rows, see review.toml"
+
+[[exempt]]
+generator = "hiwin.fsi.ball-screw"
+source = "S1"
+reviewed = true
+reason = "this catalog file isn't read by machine; another reader compared the rows, see review.toml"
+
+[[exempt]]
+generator = "hiwin.fsi.miniature-ball-screw"
+source = "S1"
+reviewed = true
+reason = "this catalog file isn't read by machine; another reader compared the rows, see review.toml"
+
+[[exempt]]
+generator = "hiwin.fsv.ball-screw"
+source = "S1"
+reviewed = true
+reason = "this catalog file isn't read by machine; another reader compared the rows, see review.toml"
+
+[[exempt]]
+generator = "hiwin.fsw.ball-screw"
+source = "S1"
+reviewed = true
+reason = "this catalog file isn't read by machine; another reader compared the rows, see review.toml"
+
+[[exempt]]
+generator = "hiwin.ofsi.ball-screw"
+source = "S1"
+reviewed = true
+reason = "this catalog file isn't read by machine; another reader compared the rows, see review.toml"
+
+[[exempt]]
+generator = "hiwin.ofsw.ball-screw"
+source = "S1"
+reviewed = true
+reason = "this catalog file isn't read by machine; another reader compared the rows, see review.toml"
+
+[[exempt]]
+generator = "hiwin.rdi.ball-screw"
+source = "S1"
+reviewed = true
+reason = "this catalog file isn't read by machine; another reader compared the rows, see review.toml"
+
+[[exempt]]
+generator = "hiwin.rsi.ball-screw"
+source = "S1"
+reviewed = true
+reason = "this catalog file isn't read by machine; another reader compared the rows, see review.toml"

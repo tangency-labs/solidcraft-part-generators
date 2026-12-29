@@ -206,6 +206,93 @@ class CoverageTests(unittest.TestCase):
                 with contextlib.redirect_stderr(io.StringIO()):
                     self.assertEqual(main(['--verify']), 1)
 
+    def test_reviewed_exemption_ends_when_the_data_changes(self):
+        import contextlib
+        import io
+        import tempfile
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from runtime.provenance import sources_hash
+        from runtime.table_check import main
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root/'runtime').mkdir()
+            (root/'tools').mkdir()
+            entry = '[[exempt]]\ngenerator="hiwin.fsi.ball-screw"\nsource="S1"\nreason="see review.toml"\n'
+            allow = root/'tools/table-check-exempt.toml'
+            allow.write_text(entry + 'reviewed=true\n')
+            gen = root/'vendors/hiwin/fsi/ball-screw'
+            (gen/'data').mkdir(parents=True)
+            (gen/'generator.toml').write_text('')
+            sources, sizes, review = gen/'sources.toml', gen/'data/sizes.csv', gen/'review.toml'
+            sources.write_text('[[source]]\nid="S1"\nurl="https://example.invalid/a.pdf"\n')
+            sizes.write_text('model,D\nA,30\nB,34\n')
+
+            def write_review(verdict='agree', reviewer='Reader', stamp=None):
+                stamp = stamp or sources_hash(SimpleNamespace(dir=gen))
+                review.write_text(f'reviewer="{reviewer}"\nauthor="Author"\nsources_hash="{stamp}"\n'
+                                  f'[[row]]\nid=1\nverdict="agree"\n[[row]]\nid=2\nverdict="{verdict}"\n')
+
+            def run(*args):
+                out, err = io.StringIO(), io.StringIO()
+                with patch('runtime.table_check.__file__', str(root/'runtime/table_check.py')), \
+                        patch('runtime.table_check.urlopen', side_effect=AssertionError('downloaded a catalog')), \
+                        contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    return int(main(list(args))), out.getvalue(), err.getvalue()
+
+            self.assertEqual(run('--verify')[0], 1)  # no review yet
+            write_review()
+            code, out, _ = run('--verify')
+            self.assertEqual(code, 0)
+            self.assertIn('hiwin.fsi.ball-screw: exempt (S1)', out)
+
+            good = sizes.read_text()
+            sizes.write_text(good.replace('34', '35'))  # one changed cell
+            code, _, err = run('--verify')
+            self.assertEqual(code, 1)
+            self.assertIn('the data changed after the review', err)
+            sizes.write_text(good + 'C,40\n')  # one more row
+            self.assertEqual(run('--verify')[0], 1)
+            sizes.write_text(good)
+            (gen/'data/extra.csv').write_text('a\n1\n')  # one more table
+            self.assertEqual(run('--verify')[0], 1)
+            (gen/'data/extra.csv').unlink()
+            self.assertEqual(run('--verify')[0], 0)
+
+            for wrong in (dict(verdict='disagree'), dict(reviewer='Author'), dict(reviewer='')):
+                write_review(**wrong)
+                self.assertEqual(run('--verify')[0], 1, wrong)
+            write_review()
+            try:
+                import pypdf  # noqa: F401
+            except ImportError:
+                return
+            self.assertEqual(run()[0], 0)  # the comparison itself skips it and downloads nothing
+
+    def test_reviewed_exemptions_are_the_13_ball_screws(self):
+        import tomllib
+        from pathlib import Path
+        path = Path(__file__).resolve().parents[1]/'tools/table-check-exempt.toml'
+        entries = [e for e in tomllib.loads(path.read_text())['exempt'] if e.get('reviewed')]
+        self.assertEqual(sorted(e['generator'] for e in entries), [
+            'hiwin.dfsv.ball-screw',
+            'hiwin.fdi.ball-screw',
+            'hiwin.fdv.ball-screw',
+            'hiwin.fdw.ball-screw',
+            'hiwin.fsh.ball-screw',
+            'hiwin.fsi.ball-screw',
+            'hiwin.fsi.miniature-ball-screw',
+            'hiwin.fsv.ball-screw',
+            'hiwin.fsw.ball-screw',
+            'hiwin.ofsi.ball-screw',
+            'hiwin.ofsw.ball-screw',
+            'hiwin.rdi.ball-screw',
+            'hiwin.rsi.ball-screw',
+        ])
+        self.assertEqual({e['reason'] for e in entries},
+                         {"this catalog file isn't read by machine; another reader compared the rows, see review.toml"})
+
 
 class RegionTests(unittest.TestCase):
     def test_side_by_side_tables_and_row_filters(self):

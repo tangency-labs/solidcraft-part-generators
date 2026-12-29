@@ -690,6 +690,27 @@ def cached_pdf(url, cache):
     return path
 
 
+def review_problem(gen):
+    """Why review.toml does not carry an exemption with `reviewed = true`; None if it does.
+
+    The exemption stands only while another reader's review is of exactly the current sources.toml and data/*.csv.
+    """
+    from types import SimpleNamespace
+    from runtime.provenance import sources_hash
+    path = gen/'review.toml'
+    if not path.exists():
+        return 'no review.toml'
+    review = tomllib.loads(path.read_text())
+    rows = review.get('row', [])
+    if not rows or any(row.get('verdict') != 'agree' for row in rows):
+        return 'review.toml does not agree with every row'
+    if not review.get('reviewer') or review['reviewer'] == review.get('author'):
+        return 'review.toml names no reader other than the author'
+    if review.get('sources_hash') != sources_hash(SimpleNamespace(dir=gen)):
+        return 'the data changed after the review; another reader must compare the rows again'
+    return None
+
+
 def coverage(gen, root):
     """Return an explicit exemption or a missing-map error for HIWIN only."""
     if not gen.is_relative_to(root/'vendors/hiwin'):
@@ -701,6 +722,10 @@ def coverage(gen, root):
             sources = tomllib.loads((gen/'sources.toml').read_text())['source']
             if not entry['reason'].strip() or entry['source'] not in {s['id'] for s in sources}:
                 raise ValueError(f'{identity}: invalid table-check exemption')
+            if entry.get('reviewed'):
+                problem = review_problem(gen)
+                if problem:
+                    raise ValueError(f'{identity}: table-check exemption refused: {problem}')
             return f"{identity}: exempt ({entry['source']}): {entry['reason']}"
     if not (gen/'table-check.toml').exists():
         return f'{identity} has no table-check map: add one and run tools/table-check with the catalog'
