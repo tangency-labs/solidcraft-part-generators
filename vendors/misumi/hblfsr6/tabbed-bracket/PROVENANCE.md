@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-29); not reviewed by a person.
 
 ## Ordering codes
 
@@ -43,7 +43,7 @@ Data tables (every row cites a source id and page):
 - `data/nut_fixing_scaled.csv`: 1 rows
 - `data/types.csv`: 1 rows
 
-Sources hash: `sha256:893ca2cdf45964a81cf6347e19da6050e67f039228e5235650190d902f30fade` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:8425ca907cc1bfe11022447cc34d8601823a3bd855ba406522dddbbf2e1f5a2c` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -52,7 +52,7 @@ Sources hash: `sha256:893ca2cdf45964a81cf6347e19da6050e67f039228e5235650190d902f
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 8.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer (second reader) on 2026-12-29 (9 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -60,7 +60,7 @@ Sources hash: `sha256:893ca2cdf45964a81cf6347e19da6050e67f039228e5235650190d902f
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Side wall thickness, upright thickness, the heights of the two tips and the free edge between them are not printed: scaled from the figure, rounded down to 0.1 mm (approximate).
-- The foot slot's two ends are printed; its width is scaled from the isometric view. The upright slot's width is printed; its two ends are scaled from the side view (approximate).
+- The foot slot's square end and the center of its round end are printed; its width is scaled from the isometric view. The upright slot's width is printed; its two ends are scaled from the side view (approximate).
 - Width and height of the foot's long tab are printed. Its length, the whole long tab of the upright and the end tabs are scaled from the figure (approximate).
 - The side-to-side place of the foot's end tabs is chosen: no view shows it.
 - The shallow relief behind the upright is scaled (0.4 deep). The one under the foot is left out: no view shows its width.
@@ -75,7 +75,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hblfsr6.tabbed-bracket",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:893ca2cdf45964a81cf6347e19da6050e67f039228e5235650190d902f30fade"
+  "sources_hash": "sha256:8425ca907cc1bfe11022447cc34d8601823a3bd855ba406522dddbbf2e1f5a2c"
 }
 ```
 

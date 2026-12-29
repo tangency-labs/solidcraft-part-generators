@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-29); not reviewed by a person.
 
 ## Ordering codes
 
@@ -61,7 +61,7 @@ Data tables (every row cites a source id and page):
 - `data/types.csv`: 10 rows
 - `data/wheels.csv`: 9 rows
 
-Sources hash: `sha256:cc6f33a6e94294074d4abfec75b25255260d4a84beb29047a07ec2a921c0a2f2` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:29258bac75fd8ae4ce50e3c3d4434b6754b9368a23058f66e71be78ecaf14268` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -70,7 +70,7 @@ Sources hash: `sha256:cc6f33a6e94294074d4abfec75b25255260d4a84beb29047a07ec2a921
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 30.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog AI reviewer (second reader) on 2026-12-29 (12 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -78,7 +78,7 @@ Sources hash: `sha256:cc6f33a6e94294074d4abfec75b25255260d4a84beb29047a07ec2a921
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - The round nose of the single-sided tracks has no printed size. It is scaled from the drawing and rounded down to 0.1 mm: its top lies 0.2, 0.4 and 0.4 mm below the 90 degree point for No. 1, 2 and 3 (derived).
-- The round edges of the double-sided tracks and of the rails follow from the printed W and W1, tangent to both flanks; their radius is not printed.
+- The round edges of the double-sided tracks and of the rails follow from W and W1, tangent to both flanks; their radius is not printed. For BVGUR and BVGURS the page prints W in parentheses, a reference size, so it is shown in the check as a declared gap.
 - The page prints a land K of 0.229 mm for every wheel. The printed A, MDW Inside and MDW Outside give 0.228, 0.203 and 0.305 mm for No. 1, 2 and 3. These three sizes decide the fit and are kept; K is shown in the check as a declared gap.
 - (G) and (H), the relief groove of the wheel, are printed as reference sizes that may change. A single wheel has the round groove floor of the drawing; the wheels of a set have a flat floor of the same width and depth.
 - Balls, inner rings, seals and shields of the wheels are not modeled: a wheel is one solid ring with the printed bore. Load ratings, seal and temperature range are stated as printed and never checked.
@@ -86,7 +86,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - The threads d1 and d2 of the carriage plate are plain through holes of the nominal diameter; the screws of a set are plain cylinders. Flat washers and hexagon sockets are not modeled. The heads of the screws CB3-22 and CB6-25 are from p.2378.
 - The place of a carriage on its rail, and the 5 mm between two carriages, are an illustration: the carriages roll.
 - The adjusting bushings are drawn turned so that their wheel axes lie on the printed Y2; this moves the wheel axes along the rail by the printed X. A real set is adjusted by turning these bushings.
-- BV2GU25 with L 90 and BV2GU25L and BV2GU44 with L 90, 140 and 190 are printed but refused: with the plates 5 mm apart the wheels of two carriages do not all stand on the rail.
+- BV2GU25 with L 90 and BV2GU25L and BV2GU44 with L 90, 140 and 190 are printed but refused: the wheels of two carriages do not all stand on the rail, even with the plates touching.
 - Printed tolerances are stated or left out; only the limits of the wheel and bushing bores and of the wheel diameter D are checked. Material, hardness and surface treatment, MTC included, never change the shape.
 
 ## Stamp stored on a placed part
@@ -96,7 +96,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.bvgh.v-guide",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:cc6f33a6e94294074d4abfec75b25255260d4a84beb29047a07ec2a921c0a2f2"
+  "sources_hash": "sha256:29258bac75fd8ae4ce50e3c3d4434b6754b9368a23058f66e71be78ecaf14268"
 }
 ```
 
