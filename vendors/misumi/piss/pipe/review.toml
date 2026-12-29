@@ -70,7 +70,8 @@ codes = "PIS[SKN][0-9]+-[0-9]+-[0-9]+-WMC"
 holes = 1
 source = "S1"
 page = "2497"
-note = "One continuous through bore with two tapped end regions, each 2M from its own end face. This is one stepped bore, not two disconnected holes. No overlap rule is inferred."
+note = "One continuous through bore with two tapped end regions, each 2M from its own end face. This is one stepped bore, not two disconnected holes. No overlap rule is inferred. SolidCraft 0.57.0 lists the bore of the same solid as two pieces in 15 of 22 codes; every other row of the check is the same on 0.57.0 and 0.72.1."
+since = "0.72"
 
 [[holes]]
 codes = "PIPS[0-9]+-[0-9.]+-[0-9]+"
