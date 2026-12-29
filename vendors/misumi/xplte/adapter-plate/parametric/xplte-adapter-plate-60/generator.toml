@@ -4,8 +4,6 @@ name = "MISUMI XPLTE XY-stage adapter plates"
 license = "CC0-1.0"
 model = "xplte-adapter-plate-60.sc"
 
-[inputs]
-
 [parameters]
 key = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
 

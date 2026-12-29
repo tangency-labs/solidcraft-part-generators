@@ -4,8 +4,6 @@ name = "MISUMI THUS unshrunk heat-shrink tubes"
 license = "CC0-1.0"
 model = "thus-unshrunk-tube.sc"
 
-[inputs]
-
 [parameters]
 nominal = { type = "text", min = 1, max = 12, escape = "[A-Za-z0-9.]" }
 

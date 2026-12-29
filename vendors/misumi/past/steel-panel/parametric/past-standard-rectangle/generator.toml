@@ -4,8 +4,6 @@ name = "MISUMI standard steel panels"
 license = "CC0-1.0"
 model = "past-standard-rectangle.sc"
 
-[inputs]
-
 [parameters]
 part_type = { type = "choice", values = ["PAST"] }
 rest = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.-]" }

@@ -4,8 +4,6 @@ name = "MISUMI BBA setup plates"
 license = "CC0-1.0"
 model = "bba-setup-plate-4-200-300.sc"
 
-[inputs]
-
 [parameters]
 key = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
 

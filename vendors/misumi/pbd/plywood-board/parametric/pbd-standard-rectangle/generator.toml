@@ -4,8 +4,6 @@ name = "MISUMI standard rectangular plywood boards"
 license = "CC0-1.0"
 model = "pbd-standard-rectangle.sc"
 
-[inputs]
-
 [parameters]
 part_type = { type = "choice", values = ["PBD", "MPBD"] }
 rest = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.-]" }
