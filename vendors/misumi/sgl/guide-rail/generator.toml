@@ -29,4 +29,4 @@ negative_examples = ["UNLISTED"]
 part_type = { choices = ["SGL", "SGLM"] }
 
 [guarantee]
-not_guaranteed = ["Black finish or electroless nickel plating and surface roughness are not geometry.", "No SolidCraft build, dimensional proof, preview, or independent review has been performed."]
+not_guaranteed = ["Black finish or electroless nickel plating and surface roughness are not geometry."]

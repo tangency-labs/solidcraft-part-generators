@@ -1,0 +1,13 @@
+FSRP0.5-100-100	size combination is not listed on p.1207
+FSRP0.8-49-100	length is outside the printed range or increment on p.1207
+FSRP0.8-801-100	length is outside the printed range or increment on p.1207
+FSRP0.8-200-501	B is outside the printed range for A on p.1207
+FSRP0.8-201-801	B is outside the printed range for A on p.1207
+FSRP0.8-201-49	B is outside the printed range for A on p.1207
+FSRP1.0-100.5-100	length must be written as whole millimeters
+FSRP1.0-100-X	B must be written as whole millimeters
+FSRP0.8-50-	B must be written as whole millimeters
+FSRP0.8-50	use FSRP0.8-300-200 with the printed size fields and separators
+FSRPA0.8-100-100	folded and welded types are not modeled; use flat FSRP only
+FSRPB1.5-300-200-30-30	folded and welded types are not modeled; use flat FSRP only
+FSRP0.8-300200	missing separator; use 0.8-300-200

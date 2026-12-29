@@ -8,9 +8,7 @@ No size is inferred for the unspecified end chamfers.
 L is 150–1000 in 5 mm steps (171 ordering codes). The diameter is 12 mm. Both end chamfers are omitted because the 2-C label gives no size; their size and the volume are never checked.
 
 Dimensions are nominal; the printed limits of L (and A/B for FSRP) are stored in data/sizes.csv.
-The part lies along +X from zero. Rectangular strips occupy positive Y and Z.
-For L sections the vertical wall is at Y=0 and the projecting lip is at +Z.
-The round guide is centered on the X axis. Finish is appearance only.
+The part lies along +X from zero, centered on the X axis. Finish is appearance only.
 
 The 12 label spans opposite outside tangencies of the round rod. L is end-plane to end-plane. The 2-C leader points to the end chamfers but supplies no chamfer size.
 

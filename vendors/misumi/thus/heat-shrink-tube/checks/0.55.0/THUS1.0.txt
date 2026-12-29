@@ -1,0 +1,13 @@
+== THUS1.0
+PASS      one closed unshrunk tube              spec         1  got          1           [S1 2019 US p.1980]
+PASS      Length, axial end to axial end        spec        20  got    20.0000  +-0.005  [S1 2019 US p.1980]
+PASS      inner and outer coaxial walls         spec         2  got          2           [S1 2019 US p.1980]
+PASS      Inner Dia., unshrunk bore             spec       1.4  got     1.4000  +-0.25   [S1 2019 US p.1980]
+PASS      Thickness, unshrunk wall              spec       0.1  got     0.1000  +-0.005  [S1 2019 US p.1980]
+PASS      two annular end faces                 spec         2  got          2           [S1 2019 US p.1980]
+PASS      start axial end                       spec         0  got     0.0000  +-0.005  [S1 2019 US p.1980]
+PASS      far axial end                         spec        20  got    20.0000  +-0.005  [S1 2019 US p.1980]
+GAP       after-shrinking limits                spec       0.5  got          -           [S1 2019 US p.1980] different physical state; never checked
+GAP       material and color                    spec catalog description  got          -           [S1 2019 US p.1980] not geometry; never checked
+GAP       number of holes, counted on the page  spec         1  got          -           [S1 p.1980] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+8/8 passed, 3 declared gaps (GAP rows: shown, not counted)
