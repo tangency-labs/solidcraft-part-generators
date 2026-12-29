@@ -1,6 +1,6 @@
 # MISUMI SFGKR g6 straight keyway shafts
 
-Draft catalog implementation from the 2019 US catalog, pp.856-857, with common details on p.853. No vendor CAD was used.
+Made from the 2019 US catalog, pp.856-857, with common details on p.853. No vendor CAD was used.
 
 Lengths follow the ordering tables; the availability grids on pp.857 and 861 are coarser.
 
