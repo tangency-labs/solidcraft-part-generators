@@ -47,6 +47,10 @@ jobs:
       - name: Rehearsal, one part of every generator built again alone
         if: github.event_name != 'push'
         run: tools/release-compare dist/*-"${TAG#v}".zip
+      - name: Rehearsal, keep the manifest
+        if: github.event_name != 'push'
+        uses: actions/upload-artifact@v4
+        with: { name: rehearsal-manifest, path: "dist/*/*.json", if-no-files-found: error, retention-days: 7 }
       - name: GitHub release
         if: github.event_name == 'push'
         run: |
