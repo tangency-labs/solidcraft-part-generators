@@ -29,6 +29,14 @@ Every generator page (PROVENANCE.md) carries a **Verified by** line built from t
 dimension row against the cited pages (cell by cell, <date>); not reviewed by a person". A page never implies a person checked it
 unless `reviewer_kind = "person"`.
 
+## Printed minimum and maximum values
+
+Some pages print only a limit, such as the smallest corner size `r min.` of a bearing. The part is then drawn at the printed limit, and the
+check compares the part with that number. The row's name says so (`r1,2 (printed minimum) bore corner`), a GAP row says that the real shape and
+size are not checked, and `sources.toml` says that the real one may be larger (or smaller, for a maximum). Such a row proves that the part
+carries the printed number in the printed place, not that a real part measures exactly that. With all three in place the reviewer marks the row
+`agree`; a row that calls the limit an exact size is a finding.
+
 ## Counting the holes
 
 A recipe and its check are often written from one reading of the drawing. If that reading takes a circle for a bore, the recipe drills it

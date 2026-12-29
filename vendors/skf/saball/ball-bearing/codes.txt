@@ -1,0 +1,128 @@
+1200ETN9
+2200E2RS1TN9
+2200ETN9
+1201ETN9
+2201E2RS1TN9
+2201ETN9
+1301ETN9
+2301
+1202ETN9
+2202E2RS1TN9
+2202ETN9
+1302ETN9
+2302E2RS1TN9
+2302
+1203ETN9
+2203E2RS1TN9
+2203ETN9
+1303ETN9
+2303E2RS1TN9
+2303M
+1204ETN9
+2204E2RS1TN9
+2204ETN9
+1304ETN9
+2304E2RS1TN9
+2304TN9
+1205ETN9
+2205E2RS1TN9
+2205ETN9
+1305ETN9
+2305E2RS1TN9
+2305ETN9
+1206ETN9
+2206E2RS1TN9
+2206ETN9
+1306ETN9
+2306E2RS1TN9
+2306
+1207ETN9
+2207E2RS1TN9
+2207ETN9
+1307ETN9
+2307E2RS1TN9
+2307ETN9
+1208ETN9
+2208E2RS1TN9
+2208ETN9
+1308ETN9
+2308E2RS1TN9
+2308ETN9
+1209ETN9
+2209E2RS1TN9
+2209ETN9
+1309ETN9
+2309E2RS1TN9
+2309ETN9
+1210ETN9
+2210E2RS1TN9
+2210ETN9
+1310ETN9
+2310E2RS1TN9
+2310
+1211ETN9
+2211E2RS1TN9
+2211ETN9
+1311ETN9
+2311
+1212ETN9
+2212E2RS1TN9
+2212ETN9
+1312ETN9
+2312
+1213ETN9
+2213E2RS1TN9
+2213ETN9
+1313ETN9
+2313
+1214ETN9
+2214E2RS1TN9
+2214
+1314
+2314
+1215
+2215ETN9
+1315
+2315
+1216
+2216ETN9
+1316
+2316
+1217
+2217
+1317
+2317
+2317M
+1218
+2218
+1318
+2318
+1219
+2219
+1319
+2319M
+1220
+2220
+1320
+2320
+1222
+2222
+1322M
+1224M
+1226M
+!1200ETN9C3  # Unlisted size or designation; use the printed alternatives
+!1200ETN9S1  # Unlisted size or designation; use the printed alternatives
+!1200ETN9GJN  # Unlisted size or designation; use the printed alternatives
+!1299  # Unlisted size or designation; use the printed alternatives
+!12AA  # Unlisted size or designation; use the printed alternatives
+!1200  # Unlisted size or designation; use the printed alternatives
+!1204EKTN9  # 1204EKTN9: tapered bore is outside this cylindrical-bore generator; use 1204 ETN9 for the cylindrical bore
+!1205EKTN9  # 1205EKTN9: tapered bore is outside this cylindrical-bore generator; use 1205 ETN9 for the cylindrical bore
+!2205E2RS1KTN9  # 2205E2RS1KTN9: tapered bore is outside this cylindrical-bore generator; use 2205 E-2RS1TN9 for the cylindrical bore
+!2205EKTN9  # 2205EKTN9: tapered bore is outside this cylindrical-bore generator; use 2205 ETN9 for the cylindrical bore
+!1305EKTN9  # 1305EKTN9: tapered bore is outside this cylindrical-bore generator; use 1305 ETN9 for the cylindrical bore
+!2305E2RS1KTN9  # 2305E2RS1KTN9: tapered bore is outside this cylindrical-bore generator; use 2305 E-2RS1TN9 for the cylindrical bore
+!2305EKTN9  # 2305EKTN9: tapered bore is outside this cylindrical-bore generator; use 2305 ETN9 for the cylindrical bore
+!1206EKTN9  # 1206EKTN9: tapered bore is outside this cylindrical-bore generator; use 1206 ETN9 for the cylindrical bore
+!2206E2RS1KTN9  # 2206E2RS1KTN9: tapered bore is outside this cylindrical-bore generator; use 2206 E-2RS1TN9 for the cylindrical bore
+!2206EKTN9  # 2206EKTN9: tapered bore is outside this cylindrical-bore generator; use 2206 ETN9 for the cylindrical bore

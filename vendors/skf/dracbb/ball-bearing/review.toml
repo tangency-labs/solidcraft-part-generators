@@ -1,0 +1,24 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "dabdef31384e181dedad4325ef20c7bd8ea0d72f"
+sources_hash = "sha256:cf28889e7a59b107fda3644edda9acbf8376b8df2f792bccf9389e019dc7080c"
+method = "Read local PDF drawings rendered with pypdfium2 and recorded dimension endpoints and sides for all families before opening any generator folder; sealed those endpoint notes with SHA-256. Compared every data CSV cell by script with the supplied sealed independent reading where represented, explicitly distinguishing code metadata, declared appearance choices and derived values from printed dimensions. Reread changed rows and source claims on the local page images, then statically traced the recipe, Rhai reader, Python reader, checker and row map. Compared mapped configuration values and reader-table projections by a separate script. Nothing was built or measured in SolidCraft; no geometry check, lint or test suite was run. Hole entries are catalog readings, not measured hole lists. No person review is asserted. Second look on 2026-12-26 compared the open corner row with local page images, the current minimum-value rule, all three required disclosures and the recipe/checker feature endpoints; this was a static review without builds."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 119 offered designations and the d, D, B, d1, d2, D1, D2, selected shoulders, minimum r1,2, a and page cells equal the sealed reading of pp.424-429. Empty shoulder cells correspond to printed dashes. The five changed DNRCBM refusal rows were reread on pp.424,426 and Table 7 p.395: C, b, f, D3 and D4 are printed, but ring end-gap geometry is not. The refusal now names that missing geometry without denying the printed groove and ring dimensions."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Second look: compared p.37 and the bore/outside corner labels on p.424 with r1,2 min on p.425, the recipe profiles and src/check.py expected/evaluate. For 3200 ATN9, d=10, D=30, B=14 and r=0.6 give face diameters 11.2/28.8 and cylinder endpoints x=0.6/13.4 at the marked corners. The corner row names explicitly say printed minimum; the Corner shape GAP excludes actual rounding and tolerance; sources.toml dimension 1 allows a rounded or larger real corner. All three disclosures are present. These equalities check the chosen minimum representation, not exact manufactured endpoints; the corrected shoulder mapping remains consistent with the earlier reading."
+
+[[holes]]
+codes = "3[23][0-9]{2}[A-Z0-9]+"
+holes = 2
+source = "S1"
+page = "424,426,428"
+note = "One axial round through bore in the inner ring and one coaxial raceway opening through the outer ring. No mounting holes or threads shown. Cage pockets, rolling elements and covers are omitted; their unprinted pocket counts are not inferred."

@@ -1,0 +1,11 @@
+3200ATN9C3	3200ATN9C3: not a printed designation; offered for 3200: 3200 ATN9, 3200 A-2Z, 3200 A-2RS1; unlisted clearance, heat treatment and grease suffixes are refused
+3200ATN9S1	3200ATN9S1: not a printed designation; offered for 3200: 3200 ATN9, 3200 A-2Z, 3200 A-2RS1; unlisted clearance, heat treatment and grease suffixes are refused
+3200ATN9GJN	3200ATN9GJN: not a printed designation; offered for 3200: 3200 ATN9, 3200 A-2Z, 3200 A-2RS1; unlisted clearance, heat treatment and grease suffixes are refused
+3299	3299: not a printed size of SKF double row angular contact ball bearings 32 and 33; use a designation from the cited product table
+32AA	32AA: not a printed size of SKF double row angular contact ball bearings 32 and 33; use a designation from the cited product table
+3200	3200: not a printed designation; offered for 3200: 3200 ATN9, 3200 A-2Z, 3200 A-2RS1; unlisted clearance, heat treatment and grease suffixes are refused
+3308DNRCBM	3308DNRCBM: snap ring version is not modeled; table 7 on p.395 does not print the snap ring gap geometry; other printed designs of this size: 3308 A, 3308 ATN9, 3308 DMA, 3308 DTN9, 3308 A-2Z, 3308 A-2RS1
+3309DNRCBM	3309DNRCBM: snap ring version is not modeled; table 7 on p.395 does not print the snap ring gap geometry; other printed designs of this size: 3309 A, 3309 ATN9, 3309 DMA, 3309 A-2Z, 3309 A-2RS1
+3310DNRCBM	3310DNRCBM: snap ring version is not modeled; table 7 on p.395 does not print the snap ring gap geometry; other printed designs of this size: 3310 A, 3310 ATN9, 3310 DMA, 3310 A-2Z, 3310 A-2RS1
+3311DNRCBM	3311DNRCBM: snap ring version is not modeled; table 7 on p.395 does not print the snap ring gap geometry; other printed designs of this size: 3311 DMA, 3311 A, 3311 ATN9, 3311 A-2Z, 3311 A-2RS1
+3313DNRCBM	3313DNRCBM: snap ring version is not modeled; table 7 on p.395 does not print the snap ring gap geometry; other printed designs of this size: 3313 A, 3313 A-2Z

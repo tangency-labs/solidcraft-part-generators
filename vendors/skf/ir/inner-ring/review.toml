@@ -1,0 +1,35 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "7b07bf3c7c5b8e366a12d9c0f95ff19252c3724b"
+sources_hash = "sha256:504ef079760a3db64ba202f80eebfca5eec730994cb808a380df46812e0a8ddb"
+method = "Read local PDF drawings rendered with pypdfium2 and recorded dimension endpoints and sides for all families before opening any generator folder; sealed those endpoint notes with SHA-256. Compared every data CSV cell by script with the supplied sealed independent reading where represented, explicitly distinguishing code metadata, declared appearance choices and derived values from printed dimensions. Reread changed rows and source claims on the local page images, then statically traced the recipe, Rhai reader, Python reader, checker and row map. Compared mapped configuration values and reader-table projections by a separate script. Nothing was built or measured in SolidCraft; no geometry check, lint or test suite was run. Hole entries are catalog readings, not measured hole lists. No person review is asserted. Second look on 2026-12-26 compared the open corner row with local page images, the current minimum-value rule, all three required disclosures and the recipe/checker feature endpoints; this was a static review without builds. Current reread on 2026-12-26: independently read the local page images for row 3 of drdgbb, hk, ir and axk, and rows 1 and 2 of ir; compared feature endpoints, small and large examples, recipes, checkers, sources and part descriptions under the printed minimum and maximum rule. No builds or tests were run for this reread."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Rechecked the d bore, F outside raceway and B full-width endpoints on pp.660-662 against data/bearings.csv, the row map, recipe configuration rows, generator.rhai lookup and src/check.py. IR 5x8x12 maps d/F/B/r=5/8/12/0.3; IR 240x265x60 maps 240/265/60/2. The revised profile retains those bore and envelope dimensions, uses F/2 from x=0 to B with square outside ends, and applies r only to the bore. The checker reads F through the independent reader as the outside envelope and no longer passes F-2r outside-face diameters or r-based outside setbacks. The p.660 IS1 designation remains distinct, and the p.660 LR 30 degree relief is not transferred to IR. This is a static trace, not a measurement of a built ring."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Compared the IR and IR IS1 sections on p.660 and the IR section on p.662 with the revised recipe, src/check.py, sources.toml dimension 2, README.md and generator.rhai. The pages draw shallow lead-ins at both outside ends without dimensions; the revised recipe omits them and revolves a full-width F cylinder with square outside ends. All three descriptions explicitly name that omission and the omitted IS1 lubrication hole. The checker has a separate Outside lead-ins GAP and no minimum-corner checks on the outside; its bore-corner rows remain separate. The passage size and complete circumferential count are not inferred. The simplified shape and its stated limitations agree."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Compared p.37 and the bore-corner r1,2 labels and minimum column on pp.660-662 with the revised recipe, src/check.py, sources.toml, README.md and generator.rhai. IR 5x8x12 uses r=0.3 only at the bore: mouth diameter 5.6, bore endpoints x=0.3/11.7; IR 240x265x60 uses r=2: mouth diameter 244, bore endpoints x=2/58. The outside stays F=8 or 265 with square ends at x=0/B; no unprinted outside setback is assigned r. The checker labels bore corner rows printed minimum and its GAP explicitly leaves actual corner shape, size and tolerance unchecked. Source dimension 3 locates r at the bore and disclaims rounded shape and larger extents; README.md and the reader disclose the omitted outside lead-ins. Both the feature placement and all three minimum-value disclosures now agree."
+
+[[holes]]
+codes = "IR[0-9]+X[0-9]+X[0-9]+(?:\\.[0-9]+)?"
+holes = 1
+source = "S1"
+page = "660-662"
+note = "One round unthreaded axial through bore, accessible from both ends. No additional mounting holes, flanges or counterbores shown for plain IR."
+
+[[holes]]
+codes = "IR8X12X10IS1"
+uncounted = "One axial bore plus at least one radial passage through the wall is visible. The section does not establish the complete circumferential passage count or size. The IS1 passage is disclosed as omitted, and d bore is measured separately; no total hole count is asserted."
+source = "S1"
+page = "660"

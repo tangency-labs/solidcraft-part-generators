@@ -18,6 +18,9 @@ def missing_prefixes(prefixes, codes):
 
 
 def drawn_prefixes(generator, prefixes):
+    if generator.id == 'skf.hk.needle-bearing':
+        # BK is described, but table 7.2 supplies no offered closed-end cup sizes.
+        return prefixes - {'BK'}
     if generator.id == 'misumi.se.cable-carrier':
         # SE200F to SZ300F are read only to be refused: two of their bracket holes have no printed places.
         return prefixes - set(generator.module('catalogue').NOT_MADE)
@@ -173,6 +176,7 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.hfpal.composite-cover':
         # The perforated covers are routed to explicit refusals.
         return prefixes - set(generator.module('catalogue').REFUSALS)
+
     if generator.id == 'misumi.hnfjn.compact-mounts':
         # The isometric-only anchors are read only so that they reach their "not modeled" refusal.
         return prefixes - {'HFSANK', 'HFSANKW'}

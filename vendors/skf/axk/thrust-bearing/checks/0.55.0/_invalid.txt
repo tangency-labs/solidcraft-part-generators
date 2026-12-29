@@ -1,0 +1,9 @@
+AXK0414	AXK0414: the table prints AXK 0414 TN; the TN suffix is required
+LS0414	LS0414: no LS washer is offered in this row; use AS 0414 (1 mm thick)
+LS0515	LS0515: no LS washer is offered in this row; use AS 0515 (1 mm thick)
+AXK0414TNC3	AXK0414TNC3: unlisted designation or suffix; printed: AXK 0414 TN
+AXK0414TNS1	AXK0414TNS1: unlisted designation or suffix; printed: AXK 0414 TN
+AXK0414TNMT33	AXK0414TNMT33: unlisted designation or suffix; printed: AXK 0414 TN
+AXK0414TNP6	AXK0414TNP6: unlisted designation or suffix; printed: AXK 0414 TN
+AXK9999	AXK9999: no offered size in SKF catalog pp.906-909; only printed designations are accepted
+LS1024C3	LS1024C3: unlisted designation or suffix; printed: LS 1024

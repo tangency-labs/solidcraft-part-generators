@@ -1,0 +1,39 @@
+[meta]
+clean_room = "Only the public SKF rolling bearings catalog was used. No vendor CAD, code or images are included."
+
+[[source]]
+id = "S1"
+sha256 = "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2"
+catalogue = "SKF Rolling bearings, PUB BU/P1 17000/1 EN, October 2018, product table 1.6"
+url = "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf"
+pages = "printed pp.334-337; printed p.37; PDF pages are printed pages plus 2"
+
+[[dimension]]
+id = 1
+item = "Offered designations, printed d, D, B, r and approximate d1 and D1; data/bearings.csv cites each row and continuation page"
+value = ""
+source = ["S1"]
+source_text = "printed product table and dimension drawing"
+page = "334-337"
+status = "published"
+note = "d1 and D1 are printed as approximately equal on pp.335, 337; they are appearance only and GAP rows, never checked. The other recipe parameters map to printed dimensions; omitted detail is listed in not_guaranteed."
+
+[[dimension]]
+id = 2
+item = "The inner and outer rings have approximate d1 and D1 shoulders (pp.335, 337), never checked; their raceways, balls and cage are simplified, appearance, approximate. The rolling set is one annulus inset from the faces by a chosen quarter of B; it never turns."
+value = ""
+source = ["S1"]
+source_text = "appearance choices and omissions"
+page = "334-337"
+status = "approximate"
+note = "Never checked as a catalog dimension."
+
+[[dimension]]
+id = 3
+item = "Interpretation of the printed minimum chamfer size"
+value = ""
+source = ["S1"]
+source_text = "Chamfer dimensions"
+page = "37"
+status = "published"
+note = "Minimum radial and axial corner extents are modeled as straight 45 degree chamfers of the minimum size. Rounded shape and larger permitted extents are not claimed."

@@ -3622,3 +3622,19 @@ Refused: extra or end-open keyways, all alterations, supplied retaining rings, u
 | KA, A | Whole millimeters, nominal b <= A <= 100; closed keyway clear of bevels and groove walls | keyway table and longitudinal view |
 
 Refused: extra or end-open keyways, all alterations, supplied retaining rings, unavailable stainless sizes, and unprinted sizes or increments. See the generator README for source conflicts. No SolidCraft build or proof has been performed.
+
+## misumi.rfc.roller-follower-pin
+
+`{type}{D}-{L}`, for example `RFC5-30`. Source: MISUMI FA catalog 2019 US, p.1086.
+
+Prefixes: `RFC`, `RFCS`. D is 5, 6, 8, 10, 12, 15, 17 or 20. L is respectively 20–44, 22–46, 22–47, 25–48, 25–48, 25–52, 25–58 or 25–68, in whole millimeters. L spans the inner walls of the two grooves; overall length is L + 2M. M includes groove width m and locates the inboard wall from its own end.
+
+Refused: other sizes, fractional length values, and unsupported options. L spans the two inner groove walls; overall length is L + 2M. M runs from each end face to the inner groove wall and includes width m. Shaft uses the middle of the printed g6 limits. Groove d and m use their printed nominal values. Undimensioned end chamfers are omitted. Material and roughness are not checked; retaining rings are not included.
+
+## misumi.rfs.roller-follower-pin
+
+`{type}{D}-{L}`, for example `RFS5-30`. Source: MISUMI FA catalog 2019 US, p.1086.
+
+Prefixes: `RFS`, `RFSS`. D is 5, 6, 8, 10, 12, 15, 17 or 20. L is respectively 20–44, 22–46, 22–47, 25–48, 25–48, 25–52, 25–58 or 25–68, in whole millimeters. L spans the inner flange face to the inner groove wall; overall length is T + L + M. M includes groove width m and locates the right groove inboard wall from the right end.
+
+Refused: other sizes, fractional length values, and unsupported options. Flange is at LEFT, x=0..T. L spans the inner flange face to the inner groove wall; overall length is T + L + M. M runs from the right end face to the inner groove wall and includes width m. Root R0.3 or less is omitted. Shaft uses the middle of the printed g6 limits. Groove d and m use their printed nominal values. Undimensioned end chamfers are omitted. Material and roughness are not checked; retaining rings are not included.

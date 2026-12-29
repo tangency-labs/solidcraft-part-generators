@@ -1,0 +1,24 @@
+== 22330CCJAW33VA406
+PASS      closed rings                                                        spec Inner ring, Outer ring  got Inner ring, Outer ring           [S1 SKF catalog pp.802-803]
+PASS      Inner ring: left axial end                                          spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.802-803]
+PASS      Inner ring: right axial end                                         spec       108  got   108.0000  +-0.005  [S1 SKF catalog pp.802-803]
+PASS      Outer ring: left axial end                                          spec         0  got    -0.0000  +-0.005  [S1 SKF catalog pp.802-803]
+PASS      Outer ring: right axial end                                         spec       108  got   108.0000  +-0.005  [S1 SKF catalog pp.802-803]
+PASS      Outer ring: outside along Y                                         spec       320  got   320.0000  +-0.005  [S1 SKF catalog pp.802-803]
+PASS      Outer ring: outside along Z                                         spec       320  got   320.0000  +-0.005  [S1 SKF catalog pp.802-803]
+PASS      Inner ring: d bore at left (x = 0)                                  spec       150  got   150.0000  +-0.005  [S1 SKF catalog pp.802-803] circle at x = 4
+PASS      Inner ring: r1,2 (printed minimum) bore corner at left (x = 0)      spec       158  got   158.0000  +-0.005  [S1 SKF catalog pp.802-803] circle at x = 0
+GAP       Inner ring: d2 shoulder at left (x = 0)                             spec       188  got      188.0           [S1 SKF catalog pp.802-803] SKF marks this shoulder approximate; never checked
+PASS      Inner ring: d bore at right (x = B)                                 spec       150  got   150.0000  +-0.005  [S1 SKF catalog pp.802-803] circle at x = 104
+PASS      Inner ring: r1,2 (printed minimum) bore corner at right (x = B)     spec       158  got   158.0000  +-0.005  [S1 SKF catalog pp.802-803] circle at x = 108
+GAP       Inner ring: d2 shoulder at right (x = B)                            spec       188  got      188.0           [S1 SKF catalog pp.802-803] SKF marks this shoulder approximate; never checked
+PASS      Outer ring: D outside at left (x = 0)                               spec       320  got   320.0000  +-0.005  [S1 SKF catalog pp.802-803] circle at x = 4
+PASS      Outer ring: r1,2 (printed minimum) outside corner at left (x = 0)   spec       312  got   312.0000  +-0.005  [S1 SKF catalog pp.802-803] circle at x = 0
+GAP       Outer ring: D1/D2 shoulder at left (x = 0)                          spec       266  got      266.0           [S1 SKF catalog pp.802-803] SKF marks this shoulder approximate; never checked
+PASS      Outer ring: D outside at right (x = B)                              spec       320  got   320.0000  +-0.005  [S1 SKF catalog pp.802-803] circle at x = 104
+PASS      Outer ring: r1,2 (printed minimum) outside corner at right (x = B)  spec       312  got   312.0000  +-0.005  [S1 SKF catalog pp.802-803] circle at x = 108
+GAP       Outer ring: D1/D2 shoulder at right (x = B)                         spec       266  got      266.0           [S1 SKF catalog pp.802-803] SKF marks this shoulder approximate; never checked
+GAP       Internal geometry                                                   spec not dimensioned  got          -           [S1 SKF catalog pp.802-803] Rolling elements, cage, seals and raceways omitted; appearance, approximate; never checked
+GAP       Corner shape                                                        spec printed minimum  got          -           [S1 SKF catalog pp.802-803] Straight chamfers represent minimum dimensions; actual rounding and tolerance not checked
+PASS      number of holes, counted on the page                                spec         2  got          2           [S1 p.776,790,792-813] the page shows 5, 3 of them not modeled: Two coaxial openings in the separate rings plus three radial round lubrication through holes in the outer ring, explicitly stated for E and W33. The three radial holes are not modeled, as disclosed. Hole diameter K is printed but full placement and groove depth are not. Omitted cage pockets are not counted.
+16/16 passed, 6 declared gaps (GAP rows: shown, not counted)

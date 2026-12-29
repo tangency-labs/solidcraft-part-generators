@@ -270,6 +270,8 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI standard PET plates](vendors/misumi/pya/pet-plate/) | misumi.pya.pet-plate | 0.1.0 | Reviewed | 25 | PYA, PYBA, PYDA, PYTA, PYBTA, … |
 | [MISUMI rods with selectable or configurable outer diameter (RDOC, RDOS, FRDOC and their other materials)](vendors/misumi/rdoc/rod/) | misumi.rdoc.rod | 0.1.0 | Reviewed | 51 | RDOC, RDOB, RDOM, RDSS, RDSSB, … |
 | [MISUMI hexagonal rods (RDRC, RDRF, RDRS, RDRG, RDRA)](vendors/misumi/rdrc/hexagonal-rod/) | misumi.rdrc.hexagonal-rod | 0.1.0 | Reviewed | 46 | RDRC, RDRF, RDRS, RDRG, RDRA |
+| [MISUMI RFC straight roller follower pins](vendors/misumi/rfc/roller-follower-pin/) | misumi.rfc.roller-follower-pin | 0.1.0 | Reviewed | 16 | RFC, RFCS |
+| [MISUMI RFS flanged roller follower pins](vendors/misumi/rfs/roller-follower-pin/) | misumi.rfs.roller-follower-pin | 0.1.0 | Reviewed | 16 | RFS, RFSS |
 | [MISUMI rack gears (RGEA standard lengths, RGEAL and LRGEA configurable lengths)](vendors/misumi/rgea/rack-gear/) | misumi.rgea.rack-gear | 0.1.0 | Reviewed | 90 | RGEA, RGEAR, RGEAS, RGEAB, RGEAM, … |
 | [MISUMI precision rods (RGOC, RGOB, RGOM, RGOF, RGOS, RGOCG, RGOFG)](vendors/misumi/rgoc/precision-rod/) | misumi.rgoc.precision-rod | 0.1.0 | Reviewed | 43 | RGOC, RGOB, RGOM, RGOF, RGOS, … |
 | [MISUMI return guides for double speed chain extrusions (RNG)](vendors/misumi/rng/return-guide/) | misumi.rng.return-guide | 0.1.0 | Reviewed | 3 | RNG |
@@ -366,12 +368,21 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI XPLTE XY-stage adapter plates](vendors/misumi/xplte/adapter-plate/) | misumi.xplte.adapter-plate | 0.1.0 | Reviewed | 2 | XPLTE |
 | [MISUMI XPPT stage bases](vendors/misumi/xppt/stage-base/) | misumi.xppt.stage-base | 0.1.0 | Reviewed | 3 | XPPT |
 | [SKF single row angular contact ball bearings 72 and 73](vendors/skf/acbb/ball-bearing/) | skf.acbb.ball-bearing | 0.1.0 | Reviewed | 69 | 72, 73 |
+| [SKF Needle roller thrust assemblies AXK and AS, LS washers](vendors/skf/axk/thrust-bearing/) | skf.axk.thrust-bearing | 0.1.0 | Reviewed | 88 | AS, LS, AXK |
 | [SKF single row deep groove ball bearings 60, 62 and 63](vendors/skf/dgbb/ball-bearing/) | skf.dgbb.ball-bearing | 0.1.0 | Reviewed | 138 | 60, 62, 63 |
+| [SKF double row angular contact ball bearings 32 and 33](vendors/skf/dracbb/ball-bearing/) | skf.dracbb.ball-bearing | 0.1.0 | Reviewed | 119 | 32, 33 |
+| [SKF Double row deep groove ball bearings 42 and 43](vendors/skf/drdgbb/ball-bearing/) | skf.drdgbb.ball-bearing | 0.1.0 | Reviewed | 33 | 42, 43 |
 | [SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2](vendors/skf/ge/radial-bearing/) | skf.ge.radial-bearing | 0.1.4 | Reviewed | 11 | GE |
+| [SKF Drawn cup needle roller bearings HK](vendors/skf/hk/needle-bearing/) | skf.hk.needle-bearing | 0.1.0 | Reviewed | 83 | HK, BK |
+| [SKF Needle roller bearing inner rings IR](vendors/skf/ir/inner-ring/) | skf.ir.inner-ring | 0.1.0 | Reviewed | 162 | IR |
+| [SKF Needle roller and cage assemblies K](vendors/skf/k/needle-cage/) | skf.k.needle-cage | 0.1.0 | Reviewed | 119 | K |
 | [SKF needle roller bearings with machined rings NA 49](vendors/skf/na/needle-bearing/) | skf.na.needle-bearing | 0.1.0 | Reviewed | 29 | NA49 |
 | [SKF single row cylindrical roller bearings NU 2 and NU 3](vendors/skf/nu/roller-bearing/) | skf.nu.roller-bearing | 0.1.0 | Reviewed | 72 | NU2, NU3 |
+| [SKF self-aligning ball bearings 12, 13, 22 and 23](vendors/skf/saball/ball-bearing/) | skf.saball.ball-bearing | 0.1.0 | Reviewed | 112 | 12, 13, 22, 23 |
+| [SKF spherical roller bearings 222 and 223](vendors/skf/sphroller/roller-bearing/) | skf.sphroller.roller-bearing | 0.1.0 | Reviewed | 99 | 222, 223 |
 | [SKF thin section deep groove ball bearings 618 and 619](vendors/skf/thin/ball-bearing/) | skf.thin.ball-bearing | 0.1.0 | Reviewed | 134 | 618, 619 |
 | [SKF single direction thrust ball bearings 511 and 512](vendors/skf/thrust/ball-bearing/) | skf.thrust.ball-bearing | 0.1.0 | Reviewed | 89 | 511, 512 |
+| [SKF double direction thrust ball bearings 522 and 523](vendors/skf/thrustdd/ball-bearing/) | skf.thrustdd.ball-bearing | 0.1.0 | Reviewed | 38 | 522, 523 |
 
 <!-- generators:end -->
 

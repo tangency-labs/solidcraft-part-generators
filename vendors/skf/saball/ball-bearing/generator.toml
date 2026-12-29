@@ -1,0 +1,31 @@
+id = "skf.saball.ball-bearing"
+name = "SKF self-aligning ball bearings 12, 13, 22 and 23"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "1200ETN9"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["SKF self-aligning ball bearings 12, 13, 22 and 23"]
+keywords = ["rolling bearing", "catalog bearing"]
+vendor = "SKF"
+
+[[declares.matches]]
+id = "saball-ball-bearing"
+generator = "saball-ball-bearing"
+pattern = '^(12|13|22|23)\d{2}(?:[ ./-]?(?:E[ ./-]?(?:2RS1[ ./-]?)?)?TN9|[ ./-]?M)?$'
+flags = "i"
+confidence = "exact"
+examples = ["1200ETN9", "1301ETN9", "2200E2RS1TN9", "2301"]
+negative_examples = ["1200ETN9C3", "22205E"]
+
+[inputs]
+series = { choices = ["12", "13", "22", "23"] }
+
+[guarantee]
+not_guaranteed = ["Cylindrical bores only. Tapered K designations, miniature and extended inner ring series are outside this generator.", "Balls, cages, seals and spherical raceways are omitted (appearance, approximate). Both rings are plain annuli; the bearing does not articulate or turn.", "Shoulder diameters d1/D1 (sealed: d2/D2, stored in the same columns) are approximate in the catalog and are GAP rows, never checked. No unprinted sizes are scaled or inferred.", "Corners are straight 45 degree chamfers of the printed minimum r1,2. Actual corner shape and larger chamfers are not guaranteed.", "Clearance, heat treatment, grease, tolerance, mass, load and speed ratings, abutment recommendations and internal performance are not modeled. Unlisted ordering suffixes are refused."]

@@ -1,0 +1,277 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "RFC",
+        "unit": "text",
+        "comment": "Ordering code field"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "size_code",
+        "expression": "20",
+        "unit": "text",
+        "comment": "Ordering code field"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "value_code",
+        "expression": "30",
+        "unit": "text",
+        "comment": "Ordered integer as written"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length",
+        "expression": "30",
+        "unit": "mm",
+        "comment": "Ordered L between inner groove walls"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shaft_d",
+        "expression": "19.9865",
+        "unit": "mm",
+        "comment": "Shaft diameter at the middle of the printed g6 limits; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "groove_d",
+        "expression": "19",
+        "unit": "mm",
+        "comment": "Printed table dimension; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "groove_w",
+        "expression": "1.35",
+        "unit": "mm",
+        "comment": "Printed table dimension; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "end_offset",
+        "expression": "5",
+        "unit": "mm",
+        "comment": "Printed table dimension; see sources.toml"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "RFC straight roller follower pins"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "AxialProfile"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            "shaft_d/2"
+          ],
+          [
+            "end_offset-groove_w",
+            "shaft_d/2"
+          ],
+          [
+            "end_offset-groove_w",
+            "groove_d/2"
+          ],
+          [
+            "end_offset",
+            "groove_d/2"
+          ],
+          [
+            "end_offset",
+            "shaft_d/2"
+          ],
+          [
+            "length+end_offset",
+            "shaft_d/2"
+          ],
+          [
+            "length+end_offset",
+            "groove_d/2"
+          ],
+          [
+            "length+end_offset+groove_w",
+            "groove_d/2"
+          ],
+          [
+            "length+end_offset+groove_w",
+            "shaft_d/2"
+          ],
+          [
+            "length+2*end_offset",
+            "shaft_d/2"
+          ],
+          [
+            "length+2*end_offset",
+            0
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": "AxialProfile",
+        "axis": "X",
+        "angle": "360 deg",
+        "name": "TurnedProfile",
+        "body_name": "Main"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "part_type",
+          "size_code",
+          "length",
+          "value_code",
+          "shaft_d",
+          "groove_d",
+          "groove_w",
+          "end_offset"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "5",
+        "values": {
+          "param:shaft_d": "4.992",
+          "param:groove_d": "4",
+          "param:groove_w": "0.7",
+          "param:end_offset": "2"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "6",
+        "values": {
+          "param:shaft_d": "5.992",
+          "param:groove_d": "5",
+          "param:groove_w": "0.7",
+          "param:end_offset": "2"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8",
+        "values": {
+          "param:shaft_d": "7.9905",
+          "param:groove_d": "7",
+          "param:groove_w": "0.9",
+          "param:end_offset": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10",
+        "values": {
+          "param:shaft_d": "9.9905",
+          "param:groove_d": "9.6",
+          "param:groove_w": "1.15",
+          "param:end_offset": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12",
+        "values": {
+          "param:shaft_d": "11.9885",
+          "param:groove_d": "11.5",
+          "param:groove_w": "1.15",
+          "param:end_offset": "3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15",
+        "values": {
+          "param:shaft_d": "14.9885",
+          "param:groove_d": "14.3",
+          "param:groove_w": "1.15",
+          "param:end_offset": "4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "17",
+        "values": {
+          "param:shaft_d": "16.9885",
+          "param:groove_d": "16.2",
+          "param:groove_w": "1.15",
+          "param:end_offset": "4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20",
+        "values": {
+          "param:shaft_d": "19.9865",
+          "param:groove_d": "19",
+          "param:groove_w": "1.35",
+          "param:end_offset": "5"
+        }
+      }
+    },
+    {
+      "command": "config.activate",
+      "params": {
+        "row": "20"
+      }
+    }
+  ]
+}

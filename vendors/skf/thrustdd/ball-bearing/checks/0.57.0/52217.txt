@@ -1,0 +1,30 @@
+== 52217
+PASS      closed washers                                                        spec Left housing washer, Right housing washer, Shaft washer  got Left housing washer, Right housing washer, Shaft washer           [S1 SKF catalog pp.488-489]
+PASS      H, outside housing face to outside housing face                       spec        55  got    55.0000  +-0.005  [S1 SKF catalog pp.488-489]
+PASS      Left outside housing face at origin                                   spec         0  got    -0.0000  +-0.005  [S1 SKF catalog pp.488-489]
+PASS      B, shaft washer thickness                                             spec        12  got    12.0000  +-0.005  [S1 SKF catalog pp.488-489]
+PASS      Shaft washer: d bore at left                                          spec        70  got    70.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 22.5
+PASS      Shaft washer: r3,4 (printed minimum) bore corner at left              spec        72  got    72.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 21.5
+PASS      Shaft washer: d bore at right                                         spec        70  got    70.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 32.5
+PASS      Shaft washer: r3,4 (printed minimum) bore corner at right             spec        72  got    72.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 33.5
+PASS      Left housing washer: D along axis 1                                   spec       125  got   125.0000  +-0.005  [S1 SKF catalog pp.488-489]
+PASS      Left housing washer: D along axis 2                                   spec       125  got   125.0000  +-0.005  [S1 SKF catalog pp.488-489]
+PASS      Left housing washer: D outside at left                                spec       125  got   125.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 1
+PASS      Left housing washer: r1,2 (printed minimum) outside corner at left    spec       123  got   123.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = -2.22045e-16
+PASS      Left housing washer: D outside at right                               spec       125  got   125.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 8.8
+PASS      Left housing washer: r1,2 (printed minimum) outside corner at right   spec       123  got   123.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 9.8
+PASS      Right housing washer: D along axis 1                                  spec       125  got   125.0000  +-0.005  [S1 SKF catalog pp.488-489]
+PASS      Right housing washer: D along axis 2                                  spec       125  got   125.0000  +-0.005  [S1 SKF catalog pp.488-489]
+PASS      Right housing washer: D outside at left                               spec       125  got   125.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 46.2
+PASS      Right housing washer: r1,2 (printed minimum) outside corner at left   spec       123  got   123.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 45.2
+PASS      Right housing washer: D outside at right                              spec       125  got   125.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 54
+PASS      Right housing washer: r1,2 (printed minimum) outside corner at right  spec       123  got   123.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 55
+GAP       D1 housing washer bore                                                spec         -  got          -           [S1 SKF catalog pp.488-489] Catalog approximation; never checked
+GAP       Housing washer thickness                                              spec         -  got          -           [S1 SKF catalog pp.488-489] Scaled from section against H and B, rounded down to 0.1 mm; never checked
+GAP       Shaft washer outside                                                  spec         -  got          -           [S1 SKF catalog pp.488-489] Scaled against D only (same drawing line), rounded down to 0.1 mm; never checked
+GAP       Shaft washer axial location                                           spec         -  got          -           [S1 SKF catalog pp.488-489] Symmetric placement from drawing, not a printed dimension; never checked
+GAP       Internal geometry                                                     spec         -  got          -           [S1 SKF catalog pp.488-489] Balls, cages and raceways omitted; appearance, approximate; never checked
+GAP       Housing bore corner                                                   spec         -  got          -           [S1 SKF catalog pp.488-489] Our choice, not a printed dimension; never checked
+GAP       Corner shape                                                          spec         -  got          -           [S1 SKF catalog pp.488-489] Straight chamfers at printed minima; actual rounding and tolerances not checked
+PASS      number of holes, counted on the page                                  spec         3  got          3           [S1 p.486,488] One axial through bore in each of three washers: d in the central shaft washer and approximate D1 in each housing washer. No radial, threaded, blind or counterbored holes shown. Omitted balls and cages supply no countable printed pocket pattern.
+21/21 passed, 7 declared gaps (GAP rows: shown, not counted)

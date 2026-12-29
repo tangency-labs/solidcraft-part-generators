@@ -20277,6 +20277,92 @@
    "sources_hash": "sha256:6bb36428a96f04d5a35a6fabd5555149a06fc6e3453476e1af28076af5c2a16a"
   },
   {
+   "id": "misumi.rfc.roller-follower-pin",
+   "name": "MISUMI RFC straight roller follower pins",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "RFC straight roller follower pins"
+   ],
+   "keywords": [
+    "roller-follower-pin"
+   ],
+   "prefixes": [
+    "RFC",
+    "RFCS"
+   ],
+   "valid_codes": 16,
+   "matches": [
+    {
+     "id": "rfc-roller-follower-pin",
+     "generator": "rfc-roller-follower-pin",
+     "pattern": "^(?P<typ>RFCS|RFC)(?P<size>[A-Za-z0-9.]+)-(?P<value>[A-Za-z0-9.]+)(?:-(?P<alt>[A-Za-z0-9]+))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{typ}",
+      "size": "{size}",
+      "alt": "{alt}",
+      "value": "{value}"
+     },
+     "examples": [
+      "RFC5-30"
+     ],
+     "negative_examples": [
+      "NOTACODE"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/rfc/roller-follower-pin",
+   "level": "Reviewed",
+   "sources_hash": "sha256:3d715b9063015ba6a4404c6d359c19ac821f3e134cd18e0b275ff213f22a8307"
+  },
+  {
+   "id": "misumi.rfs.roller-follower-pin",
+   "name": "MISUMI RFS flanged roller follower pins",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "RFS flanged roller follower pins"
+   ],
+   "keywords": [
+    "roller-follower-pin"
+   ],
+   "prefixes": [
+    "RFS",
+    "RFSS"
+   ],
+   "valid_codes": 16,
+   "matches": [
+    {
+     "id": "rfs-roller-follower-pin",
+     "generator": "rfs-roller-follower-pin",
+     "pattern": "^(?P<typ>RFSS|RFS)(?P<size>[A-Za-z0-9.]+)-(?P<value>[A-Za-z0-9.]+)(?:-(?P<alt>[A-Za-z0-9]+))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{typ}",
+      "size": "{size}",
+      "alt": "{alt}",
+      "value": "{value}"
+     },
+     "examples": [
+      "RFS5-30"
+     ],
+     "negative_examples": [
+      "NOTACODE"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/rfs/roller-follower-pin",
+   "level": "Reviewed",
+   "sources_hash": "sha256:90f4928999821511d97f5d57c6bf0bbb70c9b9f81f1199a6e373fdcdcb39e740"
+  },
+  {
    "id": "misumi.rgea.rack-gear",
    "name": "MISUMI rack gears (RGEA standard lengths, RGEAL and LRGEA configurable lengths)",
    "version": "0.1.0",
@@ -29264,6 +29350,85 @@
    "sources_hash": "sha256:2b8542be018927c3d569ac33e65673a9921a7feeb61608cc7f4ff5b129ceae6e"
   },
   {
+   "id": "skf.axk.thrust-bearing",
+   "name": "SKF Needle roller thrust assemblies AXK and AS, LS washers",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "SKF",
+   "labels": [
+    "Needle roller thrust assemblies AXK and AS, LS washers"
+   ],
+   "keywords": [
+    "rolling bearing",
+    "catalog dimensions"
+   ],
+   "prefixes": [
+    "AS",
+    "LS",
+    "AXK"
+   ],
+   "valid_codes": 88,
+   "matches": [
+    {
+     "id": "axk-thrust-bearing",
+     "generator": "axk-thrust-bearing",
+     "pattern": "^(?P<series>AXK)(?P<size> ?\\d{4,6}(?:[ ./-]?TN)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "{series}",
+      "size": "{size}"
+     },
+     "examples": [
+      "AXK0414TN"
+     ],
+     "negative_examples": [
+      "AXK0414TNC3"
+     ]
+    },
+    {
+     "id": "axk-as-washer",
+     "generator": "axk-as-washer",
+     "pattern": "^(?P<series>AS)(?P<size> ?\\d{4,6})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "{series}",
+      "size": "{size}"
+     },
+     "examples": [
+      "AS0414"
+     ],
+     "negative_examples": [
+      "AS0414C3",
+      "ASBC15"
+     ]
+    },
+    {
+     "id": "axk-ls-washer",
+     "generator": "axk-ls-washer",
+     "pattern": "^(?P<series>LS)(?P<size> ?\\d{4,6})$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "{series}",
+      "size": "{size}"
+     },
+     "examples": [
+      "LS0619"
+     ],
+     "negative_examples": [
+      "LS0619C3",
+      "LSFB6-48"
+     ]
+    }
+   ],
+   "path": "vendors/skf/axk/thrust-bearing",
+   "level": "Reviewed",
+   "sources_hash": "sha256:add05f8abbdad9a7ec01695fb4549e0e4bc45a14efc0378efe9c217e62115e0e"
+  },
+  {
    "id": "skf.dgbb.ball-bearing",
    "name": "SKF single row deep groove ball bearings 60, 62 and 63",
    "version": "0.1.0",
@@ -29325,6 +29490,89 @@
    "sources_hash": "sha256:79708c8da452afcd51ae4ea9fd86f7292fd8547a14f8766db72a84b13cacae2f"
   },
   {
+   "id": "skf.dracbb.ball-bearing",
+   "name": "SKF double row angular contact ball bearings 32 and 33",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "SKF",
+   "labels": [
+    "SKF double row angular contact ball bearings 32 and 33"
+   ],
+   "keywords": [
+    "rolling bearing",
+    "catalog bearing"
+   ],
+   "prefixes": [
+    "32",
+    "33"
+   ],
+   "valid_codes": 119,
+   "matches": [
+    {
+     "id": "dracbb-ball-bearing",
+     "generator": "dracbb-ball-bearing",
+     "pattern": "^(32|33)\\d{2}[ ./-]?(?:A[ ./-]?(?:TN9|2Z|2RS1)?|D[ ./-]?(?:J1|MA|TN9))$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "3200ATN9",
+      "3302ATN9"
+     ],
+     "negative_examples": [
+      "3200ATN9C3"
+     ]
+    }
+   ],
+   "path": "vendors/skf/dracbb/ball-bearing",
+   "level": "Reviewed",
+   "sources_hash": "sha256:cf28889e7a59b107fda3644edda9acbf8376b8df2f792bccf9389e019dc7080c"
+  },
+  {
+   "id": "skf.drdgbb.ball-bearing",
+   "name": "SKF Double row deep groove ball bearings 42 and 43",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "SKF",
+   "labels": [
+    "Double row deep groove ball bearings 42 and 43"
+   ],
+   "keywords": [
+    "rolling bearing",
+    "catalog dimensions"
+   ],
+   "prefixes": [
+    "42",
+    "43"
+   ],
+   "valid_codes": 33,
+   "matches": [
+    {
+     "id": "drdgbb-ball-bearing",
+     "generator": "drdgbb-ball-bearing",
+     "pattern": "^(?P<series>42|43)(?P<size>\\d{2}[ ./-]?ATN9)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "{series}",
+      "size": "{size}"
+     },
+     "examples": [
+      "4200ATN9",
+      "4301ATN9"
+     ],
+     "negative_examples": [
+      "4200",
+      "4205ZZ"
+     ]
+    }
+   ],
+   "path": "vendors/skf/drdgbb/ball-bearing",
+   "level": "Reviewed",
+   "sources_hash": "sha256:035eac06ac32a5a5c2ebe370c98126e4c7e8c664aff5f4b954fc66005f894c29"
+  },
+  {
    "id": "skf.ge.radial-bearing",
    "name": "SKF GE radial spherical plain bearings: GE .. E, GE .. ES, GE .. C and GE .. CJ2",
    "version": "0.1.4",
@@ -29380,6 +29628,133 @@
    "path": "vendors/skf/ge/radial-bearing",
    "level": "Reviewed",
    "sources_hash": "sha256:29c3398a5f58c07bf5bc170107ea7529ad7d535656e9449f7c98bc77a1660d8a"
+  },
+  {
+   "id": "skf.hk.needle-bearing",
+   "name": "SKF Drawn cup needle roller bearings HK",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "SKF",
+   "labels": [
+    "Drawn cup needle roller bearings HK"
+   ],
+   "keywords": [
+    "rolling bearing",
+    "catalog dimensions"
+   ],
+   "prefixes": [
+    "HK",
+    "BK"
+   ],
+   "valid_codes": 83,
+   "matches": [
+    {
+     "id": "hk-needle-bearing",
+     "generator": "hk-needle-bearing",
+     "pattern": "^(?P<series>HK)(?P<size> ?\\d{4}(?:[ ./-]?(?:TN|2RS))?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "{series}",
+      "size": "{size}"
+     },
+     "examples": [
+      "HK0306TN"
+     ],
+     "negative_examples": [
+      "HK0306TNC3",
+      "BK1010"
+     ]
+    }
+   ],
+   "path": "vendors/skf/hk/needle-bearing",
+   "level": "Reviewed",
+   "sources_hash": "sha256:3f2392c7561499019efade563842463a15ae0113865c149f168bd59ce5fe4e0a"
+  },
+  {
+   "id": "skf.ir.inner-ring",
+   "name": "SKF Needle roller bearing inner rings IR",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "SKF",
+   "labels": [
+    "Needle roller bearing inner rings IR"
+   ],
+   "keywords": [
+    "rolling bearing",
+    "catalog dimensions"
+   ],
+   "prefixes": [
+    "IR"
+   ],
+   "valid_codes": 162,
+   "matches": [
+    {
+     "id": "ir-inner-ring",
+     "generator": "ir-inner-ring",
+     "pattern": "^(?P<series>IR)(?P<size> ?\\d+X\\d+X\\d+(?:\\.\\d+)?(?:[ ./-]?IS1)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "{series}",
+      "size": "{size}"
+     },
+     "examples": [
+      "IR5X8X12"
+     ],
+     "negative_examples": [
+      "IR8X12X10VGS"
+     ]
+    }
+   ],
+   "path": "vendors/skf/ir/inner-ring",
+   "level": "Reviewed",
+   "sources_hash": "sha256:504ef079760a3db64ba202f80eebfca5eec730994cb808a380df46812e0a8ddb"
+  },
+  {
+   "id": "skf.k.needle-cage",
+   "name": "SKF Needle roller and cage assemblies K",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "SKF",
+   "labels": [
+    "Needle roller and cage assemblies K"
+   ],
+   "keywords": [
+    "rolling bearing",
+    "catalog dimensions"
+   ],
+   "prefixes": [
+    "K"
+   ],
+   "valid_codes": 119,
+   "matches": [
+    {
+     "id": "k-needle-cage",
+     "generator": "k-needle-cage",
+     "pattern": "^(?P<series>K)(?P<size> ?\\d+X\\d+X\\d+(?:[ ./-]?TN)?)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "{series}",
+      "size": "{size}"
+     },
+     "examples": [
+      "K3X5X7TN"
+     ],
+     "negative_examples": [
+      "K3X5X7TNC3",
+      "KHFS5-2020-1000",
+      "KBYK20"
+     ]
+    }
+   ],
+   "path": "vendors/skf/k/needle-cage",
+   "level": "Reviewed",
+   "sources_hash": "sha256:437a3bffaa07d75e207f71e733f1366bb803d11649ffe67af6938b997f13b64a"
   },
   {
    "id": "skf.na.needle-bearing",
@@ -29491,6 +29866,89 @@
    "path": "vendors/skf/nu/roller-bearing",
    "level": "Reviewed",
    "sources_hash": "sha256:e8a7921e6d0d37b749f6c946b9b7bc178f5cc320797828b5410eb126cf1f3411"
+  },
+  {
+   "id": "skf.saball.ball-bearing",
+   "name": "SKF self-aligning ball bearings 12, 13, 22 and 23",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "SKF",
+   "labels": [
+    "SKF self-aligning ball bearings 12, 13, 22 and 23"
+   ],
+   "keywords": [
+    "rolling bearing",
+    "catalog bearing"
+   ],
+   "prefixes": [
+    "12",
+    "13",
+    "22",
+    "23"
+   ],
+   "valid_codes": 112,
+   "matches": [
+    {
+     "id": "saball-ball-bearing",
+     "generator": "saball-ball-bearing",
+     "pattern": "^(12|13|22|23)\\d{2}(?:[ ./-]?(?:E[ ./-]?(?:2RS1[ ./-]?)?)?TN9|[ ./-]?M)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "1200ETN9",
+      "1301ETN9",
+      "2200E2RS1TN9",
+      "2301"
+     ],
+     "negative_examples": [
+      "1200ETN9C3",
+      "22205E"
+     ]
+    }
+   ],
+   "path": "vendors/skf/saball/ball-bearing",
+   "level": "Reviewed",
+   "sources_hash": "sha256:ba47f3c9e91b921af37c1da841accc8528de8f76422d0dee47d1c9117a7e7aab"
+  },
+  {
+   "id": "skf.sphroller.roller-bearing",
+   "name": "SKF spherical roller bearings 222 and 223",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "SKF",
+   "labels": [
+    "SKF spherical roller bearings 222 and 223"
+   ],
+   "keywords": [
+    "rolling bearing",
+    "catalog bearing"
+   ],
+   "prefixes": [
+    "222",
+    "223"
+   ],
+   "valid_codes": 99,
+   "matches": [
+    {
+     "id": "sphroller-roller-bearing",
+     "generator": "sphroller-roller-bearing",
+     "pattern": "^(222|223)\\d{2}(?:/?20)?[ ./-]?(?:E|EJA|CCJA|CC|CA)(?:[ ./-]?W33)?(?:[ ./-]?VA40[0-9])?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "2220520E",
+      "22308EVA405"
+     ],
+     "negative_examples": [
+      "2220520EC3"
+     ]
+    }
+   ],
+   "path": "vendors/skf/sphroller/roller-bearing",
+   "level": "Reviewed",
+   "sources_hash": "sha256:a1e804bd660eeb6d71b1732aeab8004a7ed4fb34d3b3504afab87ae3de4b390f"
   },
   {
    "id": "skf.thin.ball-bearing",
@@ -29606,6 +30064,45 @@
    "path": "vendors/skf/thrust/ball-bearing",
    "level": "Reviewed",
    "sources_hash": "sha256:411e9ced12a515efe7e824f69871f89af0f1ca9f68fa7086f3da67a14817b0a1"
+  },
+  {
+   "id": "skf.thrustdd.ball-bearing",
+   "name": "SKF double direction thrust ball bearings 522 and 523",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "SKF",
+   "labels": [
+    "SKF double direction thrust ball bearings 522 and 523"
+   ],
+   "keywords": [
+    "rolling bearing",
+    "catalog bearing"
+   ],
+   "prefixes": [
+    "522",
+    "523"
+   ],
+   "valid_codes": 38,
+   "matches": [
+    {
+     "id": "thrustdd-ball-bearing",
+     "generator": "thrustdd-ball-bearing",
+     "pattern": "^(522|523)\\d{2}[ ./-]?M?$",
+     "flags": "i",
+     "confidence": "exact",
+     "examples": [
+      "52202",
+      "52305"
+     ],
+     "negative_examples": [
+      "52202C3"
+     ]
+    }
+   ],
+   "path": "vendors/skf/thrustdd/ball-bearing",
+   "level": "Reviewed",
+   "sources_hash": "sha256:d4b3fe639c835971e2dc0f0ab8bd4048b4bd7e4a700b43596b434cc160496e95"
   }
  ]
 }

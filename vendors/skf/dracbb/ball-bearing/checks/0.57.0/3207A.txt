@@ -1,0 +1,24 @@
+== 3207A
+PASS      closed rings                                                        spec Inner ring, Outer ring  got Inner ring, Outer ring           [S1 SKF catalog pp.424-425]
+PASS      Inner ring: left axial end                                          spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.424-425]
+PASS      Inner ring: right axial end                                         spec        27  got    27.0000  +-0.005  [S1 SKF catalog pp.424-425]
+PASS      Outer ring: left axial end                                          spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.424-425]
+PASS      Outer ring: right axial end                                         spec        27  got    27.0000  +-0.005  [S1 SKF catalog pp.424-425]
+PASS      Outer ring: outside along Y                                         spec        72  got    72.0000  +-0.005  [S1 SKF catalog pp.424-425]
+PASS      Outer ring: outside along Z                                         spec        72  got    72.0000  +-0.005  [S1 SKF catalog pp.424-425]
+PASS      Inner ring: d bore at left (x = 0)                                  spec        35  got    35.0000  +-0.005  [S1 SKF catalog pp.424-425] circle at x = 1.1
+PASS      Inner ring: r1,2 (printed minimum) bore corner at left (x = 0)      spec      37.2  got    37.2000  +-0.005  [S1 SKF catalog pp.424-425] circle at x = 0
+GAP       Inner ring: d1/d2 shoulder at left (x = 0)                          spec      45.4  got       45.4           [S1 SKF catalog pp.424-425] SKF marks this shoulder approximate; never checked
+PASS      Inner ring: d bore at right (x = B)                                 spec        35  got    35.0000  +-0.005  [S1 SKF catalog pp.424-425] circle at x = 25.9
+PASS      Inner ring: r1,2 (printed minimum) bore corner at right (x = B)     spec      37.2  got    37.2000  +-0.005  [S1 SKF catalog pp.424-425] circle at x = 27
+GAP       Inner ring: d1/d2 shoulder at right (x = B)                         spec      45.4  got       45.4           [S1 SKF catalog pp.424-425] SKF marks this shoulder approximate; never checked
+PASS      Outer ring: D outside at left (x = 0)                               spec        72  got    72.0000  +-0.005  [S1 SKF catalog pp.424-425] circle at x = 1.1
+PASS      Outer ring: r1,2 (printed minimum) outside corner at left (x = 0)   spec      69.8  got    69.8000  +-0.005  [S1 SKF catalog pp.424-425] circle at x = 0
+GAP       Outer ring: D1/D2 shoulder at left (x = 0)                          spec      63.9  got       63.9           [S1 SKF catalog pp.424-425] SKF marks this shoulder approximate; never checked
+PASS      Outer ring: D outside at right (x = B)                              spec        72  got    72.0000  +-0.005  [S1 SKF catalog pp.424-425] circle at x = 25.9
+PASS      Outer ring: r1,2 (printed minimum) outside corner at right (x = B)  spec      69.8  got    69.8000  +-0.005  [S1 SKF catalog pp.424-425] circle at x = 27
+GAP       Outer ring: D1/D2 shoulder at right (x = B)                         spec      63.9  got       63.9           [S1 SKF catalog pp.424-425] SKF marks this shoulder approximate; never checked
+GAP       Internal geometry                                                   spec not dimensioned  got          -           [S1 SKF catalog pp.424-425] Rolling elements, cage, seals and raceways omitted; appearance, approximate; never checked
+GAP       Corner shape                                                        spec printed minimum  got          -           [S1 SKF catalog pp.424-425] Straight chamfers represent minimum dimensions; actual rounding and tolerance not checked
+PASS      number of holes, counted on the page                                spec         2  got          2           [S1 p.424,426,428] One axial round through bore in the inner ring and one coaxial raceway opening through the outer ring. No mounting holes or threads shown. Cage pockets, rolling elements and covers are omitted; their unprinted pocket counts are not inferred.
+16/16 passed, 6 declared gaps (GAP rows: shown, not counted)

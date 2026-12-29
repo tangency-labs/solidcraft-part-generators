@@ -1,0 +1,35 @@
+id = "skf.hk.needle-bearing"
+name = "SKF Drawn cup needle roller bearings HK"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HK0306TN"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Drawn cup needle roller bearings HK"]
+keywords = ["rolling bearing", "catalog dimensions"]
+vendor = "SKF"
+
+[[declares.matches]]
+id = "hk-needle-bearing"
+generator = "hk-needle-bearing"
+pattern = '^(?P<series>HK)(?P<size> ?\d{4}(?:[ ./-]?(?:TN|2RS))?)$'
+flags = "i"
+confidence = "exact"
+params = { series = "{series}", size = "{size}" }
+examples = ["HK0306TN"]
+negative_examples = ["HK0306TNC3", "BK1010"]
+
+[inputs]
+series = { choices = ["HK", "BK"] }
+
+[guarantee]
+not_guaranteed = [
+  "Fw is the diameter under the rollers inside the bearing, not a printed end-face opening. End-face openings are GAP rows. The cup, needles, cage and seals are one annulus with the printed Fw, D and C; cup lips, roller pockets, raceways and lubrication holes are omitted (appearance, approximate). BK is refused because table 7.2 offers no BK dimensions.",
+  "The printed minimum corner sizes are represented by straight 45 degree chamfers; rounded corner shape and tolerances are not guaranteed. Unlisted clearance, heat treatment, tolerance and grease suffixes are refused. Load ratings, speeds, mass and abutment recommendations are not modeled or checked."
+]

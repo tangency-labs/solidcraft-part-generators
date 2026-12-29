@@ -1,0 +1,31 @@
+== 4302ATN9
+PASS      closed bodies                                               spec Balls and cage, Inner ring, Outer ring  got Balls and cage, Inner ring, Outer ring           [S1 SKF catalog pp.334, 335]
+PASS      Assembly first face x=0                                     spec         0  got    -0.0000  +-0.005  [S1 SKF catalog pp.334, 335]
+PASS      Assembly B overall width                                    spec        17  got    17.0000  +-0.005  [S1 SKF catalog pp.334, 335]
+PASS      Assembly outside envelope Y                                 spec        42  got    42.0000  +-0.005  [S1 SKF catalog pp.334, 335]
+PASS      Assembly outside envelope Z                                 spec        42  got    42.0000  +-0.005  [S1 SKF catalog pp.334, 335]
+PASS      Inner ring: first face x=0                                  spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.334, 335]
+PASS      Inner ring: B at last face                                  spec        17  got    17.0000  +-0.005  [S1 SKF catalog pp.334, 335]
+PASS      Inner ring: centered on axis Y                              spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.334, 335]
+PASS      Inner ring: centered on axis Z                              spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.334, 335]
+PASS      Inner ring: d bore, first end of chamfer                    spec        15  got    15.0000  +-0.005  [S1 SKF catalog pp.334, 335] circle at x=1
+PASS      Inner ring: r (printed minimum) bore corner, first face     spec        17  got    17.0000  +-0.005  [S1 SKF catalog pp.334, 335] circle at x=0
+PASS      Inner ring: d bore, last end of chamfer                     spec        15  got    15.0000  +-0.005  [S1 SKF catalog pp.334, 335] circle at x=16
+PASS      Inner ring: r (printed minimum) bore corner, last face      spec        17  got    17.0000  +-0.005  [S1 SKF catalog pp.334, 335] circle at x=17
+GAP       Inner ring: extra profile circles                           spec not printed  got          -           [S1 SKF catalog pp.334, 335] The catalog does not specify a complete profile-circle inventory; never checked.
+PASS      Outer ring: first face x=0                                  spec         0  got    -0.0000  +-0.005  [S1 SKF catalog pp.334, 335]
+PASS      Outer ring: B at last face                                  spec        17  got    17.0000  +-0.005  [S1 SKF catalog pp.334, 335]
+PASS      Outer ring: radial envelope Y                               spec        42  got    42.0000  +-0.005  [S1 SKF catalog pp.334, 335]
+PASS      Outer ring: centered on axis Y                              spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.334, 335]
+PASS      Outer ring: radial envelope Z                               spec        42  got    42.0000  +-0.005  [S1 SKF catalog pp.334, 335]
+PASS      Outer ring: centered on axis Z                              spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.334, 335]
+PASS      Outer ring: D outside, first end of chamfer                 spec        42  got    42.0000  +-0.005  [S1 SKF catalog pp.334, 335] circle at x=1
+PASS      Outer ring: r (printed minimum) outside corner, first face  spec        40  got    40.0000  +-0.005  [S1 SKF catalog pp.334, 335] circle at x=0
+PASS      Outer ring: D outside, last end of chamfer                  spec        42  got    42.0000  +-0.005  [S1 SKF catalog pp.334, 335] circle at x=16
+PASS      Outer ring: r (printed minimum) outside corner, last face   spec        40  got    40.0000  +-0.005  [S1 SKF catalog pp.334, 335] circle at x=17
+GAP       Outer ring: extra profile circles                           spec not printed  got          -           [S1 SKF catalog pp.334, 335] The catalog does not specify a complete profile-circle inventory; never checked.
+GAP       Inner ring: d1 shoulder diameter                            spec      24.5  got          -           [S1 SKF catalog pp.334, 335] Printed approximately equal (pp.335, 337); appearance only, never checked.
+GAP       Outer ring: D1 shoulder diameter                            spec      32.5  got          -           [S1 SKF catalog pp.334, 335] Printed approximately equal (pp.335, 337); appearance only, never checked.
+GAP       Appearance and omitted details                              spec not printed  got          -           [S1 SKF catalog pp.334, 335] Balls, cage, raceways and rolling-set inset are appearance only; straight chamfers at the printed minimum; actual corner shape, size and tolerance are not checked.
+GAP       number of holes, counted on the page                        spec         -  got          -           [S1 p.334,336] The section shows one shaft bore in the inner ring, an outer-ring raceway opening and cage pockets whose complete count is not printed. The two rings and rolling-set proxy are separate annuli; no catalog total for cage pockets is inferred. The checker measures d bore and D outside, while approximate shoulders and rolling-set details are GAP. No mounting holes or threads are shown.
+23/23 passed, 6 declared gaps (GAP rows: shown, not counted)

@@ -1,0 +1,9 @@
+RFC5-19	RFC5-19: length is outside the printed range 20 to 44 (2019 US catalog p.1086)
+RFC5-45	RFC5-45: length is outside the printed range 20 to 44 (2019 US catalog p.1086)
+RFC5-20.5	RFC5-20.5: use whole millimeters for length (2019 US catalog p.1086)
+RFC5-A	RFC5-A: use whole millimeters for length (2019 US catalog p.1086)
+RFC5-0	RFC5-0: use whole millimeters for length (2019 US catalog p.1086)
+RFC5-000	RFC5-000: use whole millimeters for length (2019 US catalog p.1086)
+RFC5-9999999999999999999	RFC5-9999999999999999999: use whole millimeters for length (2019 US catalog p.1086)
+RFC5-30-ZZ	RFC5-30-ZZ: option ZZ is not printed; use RFC5-30 (2019 US catalog p.1086)
+RFC99-30	`RFC99-30` is not a MISUMI RFC straight roller follower pins ordering code

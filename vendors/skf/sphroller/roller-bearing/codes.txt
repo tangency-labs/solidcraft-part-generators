@@ -1,0 +1,132 @@
+2220520E
+22205E
+22206E
+22207E
+22208E
+22308EVA405
+22308E
+22209E
+22309EVA405
+22309E
+22210E
+22310EVA405
+22310E
+22211E
+22311E
+22311EVA405
+22212E
+22312E
+22312EVA405
+22213E
+22313E
+22313EVA405
+22214E
+22314E
+22314EVA405
+22215E
+22315E
+22315EJAVA405
+22216E
+22316E
+22316EJAVA405
+22217E
+22317E
+22317EJAVA405
+22317EJAVA406
+22218E
+22318E
+22318EJAVA405
+22219E
+22319E
+22319EJAVA405
+22220E
+22320E
+22320EJAVA405
+22320EJAVA406
+22222E
+22322E
+22322EJAVA405
+22322EJAVA406
+22224E
+22324CCW33
+22324CCJAW33VA405
+22324CCJAW33VA406
+22226E
+22326CCW33
+22326CCJAW33VA405
+22326CCJAW33VA406
+22228CCW33
+22328CCW33
+22328CCJAW33VA405
+22328CCJAW33VA406
+22230CCW33
+22330CCW33
+22330CCJAW33VA405
+22330CCJAW33VA406
+22232CCW33
+22332CCW33
+22332CCJAW33VA405
+22332CCJAW33VA406
+22234CCW33
+22334CCW33
+22334CCJAW33VA405
+22334CCJAW33VA406
+22236CCW33
+22336CCW33
+22336CCJAW33VA405
+22336CCJAW33VA406
+22238CCW33
+22338CCW33
+22338CCJAW33VA405
+22338CCJAW33VA406
+22240CCW33
+22340CCW33
+22340CCJAW33VA405
+22340CCJAW33VA406
+22244CCW33
+22344CCW33
+22344CCJAW33VA405
+22248CCW33
+22348CCW33
+22348CCJAW33VA405
+22252CCW33
+22352CCW33
+22256CCW33
+22356CCW33
+22260CCW33
+22264CCW33
+22272CAW33
+22380CAW33
+!2220520EC3  # Unlisted size or designation; use the printed alternatives
+!2220520ES1  # Unlisted size or designation; use the printed alternatives
+!2220520EGJN  # Unlisted size or designation; use the printed alternatives
+!22299  # Unlisted size or designation; use the printed alternatives
+!222AA  # Unlisted size or designation; use the printed alternatives
+!22205/20  # Unlisted size or designation; use the printed alternatives
+!22205EK  # 22205EK: tapered bore is outside this cylindrical-bore generator; use 22205 E for the cylindrical bore
+!22206EK  # 22206EK: tapered bore is outside this cylindrical-bore generator; use 22206 E for the cylindrical bore
+!22207EK  # 22207EK: tapered bore is outside this cylindrical-bore generator; use 22207 E for the cylindrical bore
+!22208EK  # 22208EK: tapered bore is outside this cylindrical-bore generator; use 22208 E for the cylindrical bore
+!22308EK  # 22308EK: tapered bore is outside this cylindrical-bore generator; use 22308 E for the cylindrical bore
+!22209EK  # 22209EK: tapered bore is outside this cylindrical-bore generator; use 22209 E for the cylindrical bore
+!22309EK  # 22309EK: tapered bore is outside this cylindrical-bore generator; use 22309 E for the cylindrical bore
+!22210EK  # 22210EK: tapered bore is outside this cylindrical-bore generator; use 22210 E for the cylindrical bore
+!22310EK  # 22310EK: tapered bore is outside this cylindrical-bore generator; use 22310 E for the cylindrical bore
+!22211EK  # 22211EK: tapered bore is outside this cylindrical-bore generator; use 22211 E for the cylindrical bore
+
+# Printed sealed versions, not modeled (pp.798-808).
+!22324-2CS5/VT143  # sealed version, not modeled
+!22326-2CS5/VT143  # sealed version, not modeled
+!22228-2CS5/VT143  # sealed version, not modeled
+!22328-2CS5/VT143  # sealed version, not modeled
+!22230-2CS5/VT143  # sealed version, not modeled
+!22330-2CS5/VT143  # sealed version, not modeled
+!22232-2CS5/VT143  # sealed version, not modeled
+!22332-2CS5/VT143  # sealed version, not modeled
+!22234-2CS5/VT143  # sealed version, not modeled
+!22236-2CS5/VT143  # sealed version, not modeled
+!22238-2CS5/VT143  # sealed version, not modeled
+!22338-2CS5/VT143  # sealed version, not modeled
+!22240-2CS5/VT143  # sealed version, not modeled
+!22244-2CS5/VT143  # sealed version, not modeled
+!22344-2CS5/VT143  # sealed version, not modeled

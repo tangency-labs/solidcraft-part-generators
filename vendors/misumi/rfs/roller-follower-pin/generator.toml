@@ -1,0 +1,33 @@
+id = "misumi.rfs.roller-follower-pin"
+name = "MISUMI RFS flanged roller follower pins"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "RFS5-30"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["RFS flanged roller follower pins"]
+keywords = ["roller-follower-pin"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "rfs-roller-follower-pin"
+generator = "rfs-roller-follower-pin"
+pattern = '^(?P<typ>RFSS|RFS)(?P<size>[A-Za-z0-9.]+)-(?P<value>[A-Za-z0-9.]+)(?:-(?P<alt>[A-Za-z0-9]+))?$'
+flags = "i"
+confidence = "exact"
+params = { part_type = "{typ}", size = "{size}", alt = "{alt}", value = "{value}" }
+examples = ["RFS5-30"]
+negative_examples = ["NOTACODE"]
+
+[inputs]
+part_type = { choices = ["RFS", "RFSS"] }
+length = { min = 20, max = 68 }
+
+[guarantee]
+not_guaranteed = ["Flange is at LEFT, x=0..T. L spans the inner flange face to the inner groove wall; overall length is T + L + M. M runs from the right end face to the inner groove wall and includes width m. Root R0.3 or less is omitted. Shaft uses the middle of the printed g6 limits. Groove d and m use their printed nominal values. Undimensioned end chamfers are omitted. Material and roughness are not checked; retaining rings are not included."]

@@ -1,0 +1,8 @@
+4200	4200: the table prints 4200 ATN9; the ATN9 suffix is required
+4200ATN9C3	4200ATN9C3: unlisted designation or suffix; printed: 4200 ATN9
+4200ATN9S1	4200ATN9S1: unlisted designation or suffix; printed: 4200 ATN9
+4200ATN9MT33	4200ATN9MT33: unlisted designation or suffix; printed: 4200 ATN9
+4200ATN9P6	4200ATN9P6: unlisted designation or suffix; printed: 4200 ATN9
+4300ATN9	4300ATN9: no offered size in SKF catalog pp.334-337; only printed designations are accepted
+4205ATN9C3	4205ATN9C3: unlisted designation or suffix; printed: 4205 ATN9
+4205ZZ	4205ZZ: unlisted designation or suffix; printed: 4205 ATN9
