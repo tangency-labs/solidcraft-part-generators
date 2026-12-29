@@ -59,7 +59,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | Name | ID | Version | Level | Valid codes | Ordering-code prefixes |
 |------|----|---------|-------|-------------|------------------------|
 | [HIWIN AG angle linear guideway](vendors/hiwin/ag/guideway/) | hiwin.ag.guideway | 0.1.11 | Reviewed | 10 | AG20C, AG20H, AG25C, AG25H, AG30C, … |
-| [HIWIN CG ball guideway: rail, block or rail with blocks](vendors/hiwin/cg/guideway/) | hiwin.cg.guideway | 0.1.1 | Reviewed | 82 | CGH, CGL, CGW, CGR |
+| [HIWIN CG ball guideway: rail, block or rail with blocks](vendors/hiwin/cg/guideway/) | hiwin.cg.guideway | 0.1.2 | Reviewed | 82 | CGH, CGL, CGW, CGR |
 | [HIWIN CRG roller guideway: rail, block or rail with blocks](vendors/hiwin/crg/guideway/) | hiwin.crg.guideway | 0.2.2 | Reviewed | 168 | CRGH, CRGL, CRGW, CRGR |
 | [HIWIN DFSV ball screws, ground high lead double start nut with flange and return tubes above the nut](vendors/hiwin/dfsv/ball-screw/) | hiwin.dfsv.ball-screw | 0.1.0 | Reviewed | 17 | 2R, R, 1R |
 | [HIWIN EG low-profile linear guideway: rail, block or rail with blocks](vendors/hiwin/eg/guideway/) | hiwin.eg.guideway | 0.3.0 | Reviewed | 23 | EGH, EGW, EGR |
@@ -386,7 +386,7 @@ Every design template must yield non-empty ordering-code prefixes: SolidCraft up
 For a leading choice, list the types the design draws first, within the first 64 prefixes. No other generator's design may
 read your codes (`tests/test_code_ownership.py`). Use US spelling in user-visible text. Run the light checks in
 [Before you push](CONTRIBUTING.md#before-you-push); the spec check runs on GitHub in `generator.yml`, nightly or by hand, on
-SolidCraft 0.55.0, 0.57.0 and 0.71.0.
+SolidCraft 0.55.0, 0.57.0 and 0.72.1.
 
 ## Parts-library release
 
