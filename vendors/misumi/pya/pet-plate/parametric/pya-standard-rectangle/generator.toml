@@ -4,8 +4,6 @@ name = "MISUMI standard PET plates"
 license = "CC0-1.0"
 model = "pya-standard-rectangle.sc"
 
-[inputs]
-
 [parameters]
 part_type = { type = "choice", values = ["PYA", "PYBA", "PYDA", "PYTA", "PYBTA", "L-PYA", "L-PYBA", "L-PYDA", "L-PYTA", "L-PYBTA"] }
 rest = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.-]" }
