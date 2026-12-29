@@ -33,6 +33,31 @@ def levels(edges, axis, at, radius):
     return sorted(found)
 
 
+def diameter_at(edges, axis, at, where, want):
+    """The diameter nearest to `want` of the circular edges about the line through `at` at `where` along `axis`, None without any."""
+    others = [i for i in range(3) if i != axis]
+    radii = {round(math.hypot(p[0][others[0]] - at[0], p[0][others[1]] - at[1]), 4) for p in map(points, edges) if p and near(p[0][axis], where)}
+    return min((2 * r for r in radii if any(near(v, where) for v in levels(edges, axis, at, r))), key=lambda d: abs(d - want), default=None)
+
+
+def stud_rows(rows, name, edges, threads, axis, at, free, root, size, src):
+    """The stud about the line through `at`: M at its free end, and that M and the thread go on to the root. The page prints the length of the
+    stud, but draws a turned relief at its root without a size, which we leave out: the rows for the root and for the reach of the thread
+    compare with our drawing, GAP rows and never a catalog PASS. A thinner root and a thread that stops short of an end fail them."""
+    others = [i for i in range(3) if i != axis]
+    rows.num(f"{name}: M diameter at the free end", size, diameter_at(edges, axis, at, free, size), TOL, src)
+    why = "our simplification: the relief at the root is drawn without a size and left out; compared with our drawing, not the catalog; "
+    shank = diameter_at(edges, axis, at, root, size)
+    rows.rows.append((GAP if near(shank, size) else False, f"{name}: M diameter at the root", f"{size:g}", "-" if shank is None else f"{shank:.4f}",
+                      f"+-{TOL:g}", src, why + "another diameter fails"))
+    spans = [sorted(t["axis_point"][axis] + t["axis"][axis] * t[end] for end in ("start", "end")) for t in threads
+             if abs(t["axis"][axis]) > .999999 and all(near(t["axis_point"][i], c) for i, c in zip(others, at))]
+    span = spans[0] if len(spans) == 1 else None
+    right = span is not None and near(span[0], free, .01) and near(span[1], root, .01)
+    rows.rows.append((GAP if right else False, f"{name}: thread from the free end to the root", f"{free:g} to {root:g}",
+                      f"{span[0]:.3f} to {span[1]:.3f}" if span else "-", "+-0.01", src, why + "a thread that stops short fails"))
+
+
 def level(*values):
     return [round(v, 3) for v in sorted(values)]
 
@@ -143,6 +168,7 @@ def roller(rows, part, bodies, faces, edges, threads, src):
     rows.eq("threads", 1 if stud else 0, len(threads), src)
     if stud:
         rows.eq("stud thread", part.thread, threads[0].get("designation") if len(threads) == 1 else None, src)
+        stud_rows(rows, "stud", body, threads, 0, (0, 0), -part.stud_len, 0, float(part.thread[1:]), src)
         bottom = -part.stud_len + DRAWING["slot_depth"]
         width = DRAWING["slot_w"] / 2
         found = bool(planes(sharp, 0, -1, bottom)) and bool(planes(sharp, 1, 1, -width)) and bool(planes(sharp, 1, -1, width))
@@ -181,8 +207,7 @@ def unit(rows, part, bodies, faces, edges, threads, src):
             corner = part.S / math.sqrt(3)
             box(rows, f"roller {i}, hex S and H with stud L", body, (x - part.S / 2, -corner, height - part.stud_len),
                 (x + part.S / 2, corner, height + part.H), src)
-            rows.true(f"roller {i}, stud M", level(height - part.stud_len) == levels(edges.get(f"Roller{i}", []), 2, (x, 0),
-                                                                                part.stud_d / 2)[:1], src)
+            stud_rows(rows, f"roller {i}, stud", edges.get(f"Roller{i}", []), threads, 2, (x, 0), height - part.stud_len, height, part.stud_d, src)
         else:
             wide = part.flange_d / 2
             box(rows, f"roller {i}, flange D H and body L", body, (x - wide, -wide, height - part.body_len),

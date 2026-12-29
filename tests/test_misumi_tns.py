@@ -143,7 +143,8 @@ def bar(p, mirror=False, **swap):
                'bbox': {'min': [-v['end'], -half, -v['T']], 'max': [v['L'] + v['G'], half, 0]}},
               {'name': 'Tension pin', 'closed': True,
                'bbox': {'min': [-v['H'] / 2, -v['W'] / 2, -tail], 'max': [v['H'] / 2, v['W'] / 2, Y + F + w + e]}}]
-    return {'bodies': bodies}, {'Link bar': bar_faces, 'Tension pin': pin_faces}, {'Link bar': [], 'Tension pin': edges}
+    return {'bodies': bodies}, {'Link bar': bar_faces, 'Tension pin': pin_faces}, {'Link bar': [], 'Tension pin': edges}, [
+        {'designation': f'M{p.M}', 'axis': [0, 0, 1], 'axis_point': [0, 0, 0], 'start': -tail, 'end': -3}]
 
 
 def plate(p, mirror=False, **swap):
@@ -160,7 +161,7 @@ def plate(p, mirror=False, **swap):
     for radius, cx, cz in ((p.R, p.T + p.R, p.T + p.R), (.5, A - .5, p.T - .5)):
         faces.append(face((x(cx), 0, cz), radius=radius, axis=(0, 1, 0), origin=(x(cx), 0, cz)))
     bodies = [{'name': p.code, 'closed': True, 'bbox': {'min': [0, -B / 2, 0], 'max': [A, B / 2, H]}}]
-    return {'bodies': bodies}, {p.code: faces}, {p.code: []}
+    return {'bodies': bodies}, {p.code: faces}, {p.code: []}, []
 
 
 def failures(part, built):
@@ -189,6 +190,19 @@ class Check(unittest.TestCase):
         self.assertTrue(failures(part, bar(part, mirror=True)), 'mirrored: clearance half on +Y')
         big = GEN.parse('TNSRL20-Y12-F10-L50')
         self.assertTrue(failures(big, bar(big, end=big.H / 2 + 3)), 'D 20 without its footnote')
+
+    def test_a_pin_thread_that_is_too_short_fails(self):
+        """M x 2 and the 3 mm spigot are printed: PASS rows."""
+        low, high = 'pin thread: from the tip, M x 2 behind the collar face', 'pin thread: to the P spigot, 3 behind the collar face'
+        for code in self.CODES:
+            part = GEN.parse(code)
+            *rest, (thread,) = bar(part)
+            verdict = {r[1]: r[0] for r in checker.evaluate(part, *rest, [thread]).rows}
+            self.assertEqual((verdict[low], verdict[high]), (True, True), code)
+            tip = thread['start']
+            for start, end, bad in ((tip, tip + .1, [high]), (tip + 1, -3, [low]), (tip, -4, [high]), (-3.1, -3, [low]), (tip, 0, [high])):
+                self.assertEqual([r[1] for r in failures(part, (*rest, [dict(thread, start=start, end=end)]))], bad, (code, start, end))
+            self.assertIn('threads', [r[1] for r in failures(part, (*rest, []))])
 
     def test_swapped_letters_and_the_mirror_image_fail_for_the_plate(self):
         for code in ('SDPT8', 'SDPT10', 'SDPT12'):

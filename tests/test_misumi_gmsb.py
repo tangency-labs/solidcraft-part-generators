@@ -332,6 +332,18 @@ class Checker(unittest.TestCase):
         measurement, faces, threads = model(part)
         self.assertTrue(failed(part, (measurement, faces, [dict(threads[0], end=-part.L + 2)])), 'thread on the shoulder')
 
+    def test_a_thread_shorter_than_f_fails(self):
+        """M not equal to D: the start of the thread is our simplification, a GAP row; M = D: F is the printed effective thread, a PASS row."""
+        for code in SAMPLES:
+            part = catalogue.parse(code)
+            measurement, faces, threads = model(part)
+            name = f'M{part.M:g}: ' + ('starts at L' if part.equal else 'runs from the shoulder, over all of F')
+            verdict = {row[1]: row[0] for row in check.evaluate(part, measurement, faces, threads).rows}
+            self.assertEqual(verdict[name], True if part.equal else 'GAP', code)
+            for end in (-(part.L + part.F - .1), -(part.L + 1), -(part.L - 1)):           # the last 0.1 mm at the tip, 1 mm short, on the shoulder
+                self.assertEqual(failed(part, (measurement, faces, [dict(threads[0], end=end)])), [name], (code, end))
+            self.assertIn(f'M{part.M:g}: ends at the tip, L + F', failed(part, (measurement, faces, [dict(threads[0], start=-(part.L + .1))])), code)
+
     def test_a_neck_or_a_missing_step_fails(self):
         part = catalogue.parse('GMSB8-30')
         measurement, faces, threads = model(part)

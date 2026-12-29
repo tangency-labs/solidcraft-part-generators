@@ -78,6 +78,17 @@ def _pin(rows, part, box, faces, edges, src):
     rows.eq("pin diameters", ", ".join(f"{v:g}" for v in want), ", ".join(f"{v:g}" for v in round_), src)
 
 
+def _pin_thread(rows, part, threads, src):
+    """M from the tip, M x 2 behind the collar face, to the P spigot, which is 3 long: all printed."""
+    size = f"M{part.M}"
+    rows.eq("threads", size, ", ".join(str(t.get("designation")) for t in threads) or "none", src)
+    spans = [sorted(t["axis_point"][2] + t["axis"][2] * t[k] for k in ("start", "end")) for t in threads
+             if abs(t["axis"][2]) > .999999 and math.hypot(*t["axis_point"][:2]) < TOL]
+    span = spans[0] if len(spans) == 1 else (None, None)
+    rows.num("pin thread: from the tip, M x 2 behind the collar face", -part.tail, span[0], .01, src)
+    rows.num("pin thread: to the P spigot, 3 behind the collar face", -part.spigot_l, span[1], .01, src)
+
+
 def _bar(rows, part, box, faces, src):
     half = part.B / 2
     _box(rows, box, [(f"end before the pin hole: H/2+{part.end - part.H / 2:g}", 0, "min", -part.end),
@@ -142,8 +153,8 @@ def body_names(part):
     return (part.code,) if part.part_type == "SDPT" else ("Link bar", "Tension pin")
 
 
-def evaluate(part, measurement, faces, edges):
-    """`faces`, `edges`: body name -> model.faces / model.edges reply list."""
+def evaluate(part, measurement, faces, edges, threads):
+    """`faces`, `edges`: body name -> model.faces / model.edges reply list; `threads`: model.threads."""
     rows = Rows()
     src = f"{part.source} 2019 US p.{part.page}"
     bodies = {b.get("name"): b for b in measurement.get("bodies", [])}
@@ -158,6 +169,7 @@ def evaluate(part, measurement, faces, edges):
         rows.eq("closed bodies", "Link bar, Tension pin", ", ".join(sorted(str(n) for n in closed)), src)
         _bar(rows, part, bodies.get("Link bar", {}).get("bbox"), faces["Link bar"], src)
         _pin(rows, part, bodies.get("Tension pin", {}).get("bbox"), faces["Tension pin"], edges["Tension pin"], src)
+        _pin_thread(rows, part, threads, src)
         for name in ("width of the ring groove and length of the pin end beyond it", "height of the clamp screw axis in T",
                      "idler, retaining ring, clamp screw, nuts, washers, chamfers"):
             rows.rows.append((GAP, name, "not printed", "-", "", src, "appearance, approximate or a separate item; never checked"))
@@ -174,7 +186,8 @@ def check(part, design, out):
     commands = [{"command": "inspect.measure", "params": {}}]
     for name in names:
         commands += [{"command": "model.faces", "params": {"body": name}}, {"command": "model.edges", "params": {"body": name}}]
+    commands.append({"command": "model.threads", "params": {}})
     result = run_measure(design, commands, out, "chain-tensioner")
     faces = {n: _reply(result[1 + 2 * i], "faces") for i, n in enumerate(names)}
     edges = {n: _reply(result[2 + 2 * i], "edges") for i, n in enumerate(names)}
-    return evaluate(part, result[0], faces, edges)
+    return evaluate(part, result[0], faces, edges, _reply(result[-1], "threads"))

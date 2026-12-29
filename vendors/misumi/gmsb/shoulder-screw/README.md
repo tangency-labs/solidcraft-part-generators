@@ -1,6 +1,6 @@
 # MISUMI shoulder bolts and low head shoulder screws
 
-`misumi.gmsb.shoulder-screw` 0.1.0: screws with a ground shoulder between head and thread, 21 types. Source: MISUMI FA catalog 2019 US, pp.2414
+`misumi.gmsb.shoulder-screw` 0.1.1: screws with a ground shoulder between head and thread, 21 types. Source: MISUMI FA catalog 2019 US, pp.2414
 and 2415. Every data row in `data/` cites it. Not made, endorsed or checked by MISUMI.
 
 ## Codes
