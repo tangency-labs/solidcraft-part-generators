@@ -690,6 +690,31 @@ def cached_pdf(url, cache):
     return path
 
 
+def review_problem(gen):
+    """Why review.toml does not carry an exemption with `reviewed = true`; None if it does.
+
+    On top of the rules for the Reviewed level (runtime/provenance.py) the review names its author and agrees with every row.
+    """
+    from types import SimpleNamespace
+    from runtime.provenance import review_problems
+    try:
+        problems = review_problems(SimpleNamespace(dir=gen))
+        if problems is None:
+            return 'no review.toml'
+        review = tomllib.loads((gen/'review.toml').read_text())
+        rows = review.get('row', [])
+        names = [str(review.get(key) or '').strip().casefold() for key in ('reviewer', 'author')]
+        if not all(names):
+            problems.append('review.toml must name the reviewer and the author')
+        elif names[0] == names[1] and 'the reviewer is the author' not in problems:
+            problems.append('the reviewer is the author')
+        if not rows or any(row.get('verdict') != 'agree' for row in rows):
+            problems.append('the review does not agree with every row')
+    except (ValueError, TypeError, AttributeError, KeyError, OSError) as error:
+        return f'review.toml or sources.toml cannot be read ({type(error).__name__}: {error})'
+    return '; '.join(problems) or None
+
+
 def coverage(gen, root):
     """Return an explicit exemption or a missing-map error for HIWIN only."""
     if not gen.is_relative_to(root/'vendors/hiwin'):
@@ -701,6 +726,10 @@ def coverage(gen, root):
             sources = tomllib.loads((gen/'sources.toml').read_text())['source']
             if not entry['reason'].strip() or entry['source'] not in {s['id'] for s in sources}:
                 raise ValueError(f'{identity}: invalid table-check exemption')
+            if entry.get('reviewed'):
+                problem = review_problem(gen)
+                if problem:
+                    raise ValueError(f'{identity}: table-check exemption refused: {problem}')
             return f"{identity}: exempt ({entry['source']}): {entry['reason']}"
     if not (gen/'table-check.toml').exists():
         return f'{identity} has no table-check map: add one and run tools/table-check with the catalog'

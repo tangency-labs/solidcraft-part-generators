@@ -187,6 +187,25 @@ class Shared:
     def failed(self, code, edit=None):
         return {name for name, ok in self.results(code, edit).items() if not ok}
 
+    def assert_reach(self, code, rows, slack=0):
+        """`rows`: the names of the rows that hold the threads of `code` to both walls, in the order of the threads. `slack`: the play of
+        the inner end."""
+        part = self.gen.parse(code)
+        solids, threads = replies(model(self.gen, code))
+        verdict = lambda cut: {r[1]: r[0] for r in self.checker.evaluate(part, solids, cut).rows}
+        right = verdict(threads)
+        self.assertEqual([right[name] for name in rows], ['GAP'] * len(rows), code)
+        self.assertEqual([name for name, ok in right.items() if not ok], [])
+        for name, thread in zip(rows, threads):
+            low, high = thread['start'], thread['end']
+            middle = (low + high) / 2
+            for start, end in ((middle - .05, middle + .05), (low, low + .1), (high - .1, high),
+                               (low, high - .5 - slack), (low + .5 + slack, high), (low, high + .5 + slack), (low - .5 - slack, high)):
+                cut = [dict(t, start=start, end=end) if t is thread else t for t in threads]
+                self.assertIs(verdict(cut)[name], False, (code, name, start, end))
+            crest = [dict(t, start=t['start'] + 4e-5 * (1 if t['start'] < 0 else -1), end=t['end'] + 4e-5 * (1 if t['end'] < 0 else -1)) for t in threads]
+            self.assertEqual(verdict(crest)[name], 'GAP')       # SolidCraft gives the ends of a thread on a round wall a hair inside it
+
     def python(self, code):
         try:
             return self.gen.parse(code).code, None
