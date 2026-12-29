@@ -50,10 +50,19 @@ jobs = []
 for folder in sorted({p.parent for p in top.glob("*/*/*.sc") if p.parts[len(top.parts)] != "Generators"}):
     part = sorted(folder.glob("*.sc"))[0]
     jobs.append(("file", str(part.relative_to(top)), [{"command": "component.insert_design", "params": {"path": str(part)}}]))
-for i in ids:
-    m = tomllib.loads((top / "Generators" / i / "generator.toml").read_text())
-    code = next((e.get("code") for e in m.get("example", []) if e.get("code")), None)
-    if code: jobs.append(("generator", i + " " + code, [{"command": "generator.insert", "params": {"generator": i, "code": code}}]))
+from runtime import registry
+owner = {q.parent.name: g for g in registry.generators() for q in g.dir.glob("parametric/*/generator.toml")}
+owner |= {tomllib.loads(q.read_text())["id"]: g for g in registry.generators() for q in g.dir.glob("parametric/*/generator.toml")}
+def first_code(i):
+    codes = [c.code for c in owner[i].codes() if c.valid] if i in owner else []
+    for at in range(0, len(codes), 100):
+        res, err = cli([{"command": "generator.parse", "params": {"generator": i, "code": c}} for c in codes[at:at+100]])
+        for c, r in zip(codes[at:at+100], res or []):
+            if isinstance(r, dict) and r.get("ok"): return i, c
+    return i, None
+with ThreadPoolExecutor(4) as pool: found = list(pool.map(first_code, ids))
+print("packages without a code of ours:", [i for i, c in found if not c][:20])
+jobs += [("generator", i + " " + c, [{"command": "generator.insert", "params": {"generator": i, "code": c}}]) for i, c in found if c]
 print("designs to make", Counter(j[0] for j in jobs), flush=True)
 
 def make(k):
