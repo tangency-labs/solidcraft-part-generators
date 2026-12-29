@@ -1738,6 +1738,18 @@ pp.1474 and 1475 (Spur Gears, Pressure Angle 20 degrees, Module 0.8).
 
 Refused: the tapped types from 51 teeth on (l2 is not printed), brass where the page prints a dash for its strength, and every alteration.
 
+## misumi.hblfsr6.tabbed-bracket
+
+`HBLFSR6[-{alteration}]`, for example `HBLFSR6` or `HBLFSR6-C`. Source: MISUMI FA catalog 2019 US, pp.2736 and 2737.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HBLFSR6 | p.2736 part table |
+| alteration | one of C, SET, SST, SEU, SSU, SEP, SSP, SEC | p.2736 alteration tables |
+
+Refused: a missing hyphen (the refusal gives the code meant), any other alteration, and HBLFSNK6, HBLFSNE6, HBLFSH6 and HABL6, each with
+the reason.
+
 ## misumi.hblts845.extruded-bracket
 
 `{type}[-{alteration}]`, for example `HBLTSW8` or `HBLTD8-45-C`. Source: MISUMI FA catalog 2019 US, pp.2820 and 2821.

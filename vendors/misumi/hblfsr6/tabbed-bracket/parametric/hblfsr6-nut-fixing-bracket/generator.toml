@@ -1,0 +1,22 @@
+format = "solidcraft-generator/2"
+id = "hblfsr6-nut-fixing-bracket"
+name = "MISUMI nut-fixing bracket for 6 series extrusions"
+license = "CC0-1.0"
+model = "hblfsr6-nut-fixing-bracket.sc"
+
+[parameters]
+stem = { type = "choice", values = ["HBLFSR6", "HBLFSNK6", "HBLFSNE6", "HBLFSH6", "HABL6"] }
+tail = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+joined = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{stem}[\-{tail}]'
+
+[[template]]    # a hyphen is missing: refused, with the code it stands for
+pattern = '{stem}{joined}'
+
+[rows."HBLFSR6"]
+source = "S1"
+page = "2019 US p.2736"
+status = "needs_review"
+note = "Printed outline, foot slot ends, upright slot width and foot long tab; walls, other tab sizes and relief scaled from the figure"

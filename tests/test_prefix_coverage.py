@@ -79,6 +79,7 @@ def drawn_prefixes(generator, prefixes):
         return prefixes & {row['stem'] for row in generator.module('catalogue').TYPES.values()}
 
     if generator.id == 'misumi.hblfsn5.tabbed-bracket':
+    if generator.id == 'misumi.hblfsr6.tabbed-bracket':
         # The printed types that are not made are read only so that they reach their refusal, which gives the reason.
         return prefixes - set(generator.module('catalogue').NOT_MADE)
     if generator.id == 'misumi.hblts845.extruded-bracket':
