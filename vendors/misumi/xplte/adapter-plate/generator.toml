@@ -1,0 +1,35 @@
+id = "misumi.xplte.adapter-plate"
+name = "MISUMI XPLTE XY-stage adapter plates"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "XPLTE40"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["XPLTE XY-stage adapter plates"]
+keywords = ["catalog accessory", "machine frame"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "xplte"
+generator = "xplte-adapter-plate-40"
+pattern = '^XPLTE[0-9]+(?:-[0-9]+)*$'
+flags = "i"
+confidence = "exact"
+examples = ["XPLTE40", "XPLTE60"]
+negative_examples = ["XPLTE", "XPLTEA"]
+
+[inputs]
+size = { choices = ["40", "60"] }
+
+[guarantee]
+not_guaranteed = [
+  "Tap-drill diameters are appearance choices, not catalog dimensions; they are GAP rows and never checked against nominal taps. Threads are semantic annotations, not helical geometry.",
+  "Material, finish and roughness are catalog descriptions; finish thickness and unprinted edge treatments are omitted. No dimensions are scaled.",
+  "Associated stages, screws and shafts are omitted."
+]

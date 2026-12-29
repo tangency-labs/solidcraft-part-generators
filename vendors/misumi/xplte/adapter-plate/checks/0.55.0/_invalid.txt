@@ -1,0 +1,6 @@
+XPLTE50	XPLTE50: size is not listed on 2019 US p.2021; listed: 40, 60
+XPLTE80	XPLTE80: size is not listed on 2019 US p.2021; listed: 40, 60
+XPLTE60-R	XPLTE60-R: size is not listed on 2019 US p.2021; listed: 40, 60
+XPLTEA	XPLTEA: size is not listed on 2019 US p.2021; listed: 40, 60
+XPLTE4	XPLTE4: size is not listed on 2019 US p.2021; listed: 40, 60
+XPLTE040	XPLTE040: size is not listed on 2019 US p.2021; listed: 40, 60

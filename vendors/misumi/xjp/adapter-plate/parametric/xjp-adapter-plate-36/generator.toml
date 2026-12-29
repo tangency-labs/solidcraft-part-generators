@@ -1,0 +1,16 @@
+format = "solidcraft-generator/2"
+id = "xjp-adapter-plate-36"
+name = "MISUMI XJP XY-axis adapter plates"
+license = "CC0-1.0"
+model = "xjp-adapter-plate-36.sc"
+
+[parameters]
+key = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = 'XJP{key}'
+
+[rows."36"]
+source = "S1"
+page = "2030"
+status = "needs_review"

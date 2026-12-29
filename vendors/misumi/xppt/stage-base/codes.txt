@@ -1,0 +1,8 @@
+XPPT1
+XPPT2
+XPPT3
+!XPPT0  # nonlisted combination, malformed size, or unprinted suffix
+!XPPT4  # nonlisted combination, malformed size, or unprinted suffix
+!XPPT2-R  # nonlisted combination, malformed size, or unprinted suffix
+!XPPTA  # nonlisted combination, malformed size, or unprinted suffix
+!XPPT01  # nonlisted combination, malformed size, or unprinted suffix

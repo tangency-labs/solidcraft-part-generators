@@ -1,0 +1,35 @@
+id = "misumi.sfgkr.keyway-shaft"
+name = "MISUMI SFGKR g6 straight keyway shafts"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SFGKR20-200-KA30-A50"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Rotary shaft", "Keyway shaft", "g6"]
+keywords = ["rotary shaft", "closed keyway"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "sfgkr-shaft"
+generator = "sfgkr-shaft"
+pattern = '^(NSFGKR|PSFGKR|SSFGKR|SFGKR)[0-9]{1,2}-.*$'
+flags = "i"
+confidence = "exact"
+examples = ["SFGKR20-200-KA30-A50"]
+negative_examples = ["OTHER20-200", "SFGKR20"]
+
+[inputs]
+part_type = { choices = ["SFGKR", "NSFGKR", "PSFGKR", "SSFGKR"] }
+
+[guarantee]
+not_guaranteed = [
+ "One closed keyway only, on +Z. Extra keyways, end-open keyways, alterations and supplied retaining rings are refused.",
+ "The shaft diameter and keyway width are modeled at the middle of the printed limits; keyway depth is nominal. Root radius is chosen at the middle of its printed interval (chosen value, GAP; never checked as an exact dimension).",
+ "Material, finish, roughness and manufacturing accuracy are not geometry checks. No mass is inferred."
+]

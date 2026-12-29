@@ -1,0 +1,65 @@
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA catalog 2019 US: Rotary Shafts"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0860_001.pdf"
+sha256 = "076a885043db9d19c75a803d073d75086e8d299a1135513b209bf24d4388911f"
+pages = "860-861"
+retrieved = "2026-12-25"
+
+[[source]]
+id = "S2"
+catalogue = "MISUMI FA catalog 2019 US: Rotary Shafts"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0852.pdf"
+sha256 = "aae4fed2e9673056f972150d792d00cf838e8d840aa227a2d0382f7568bd3d66"
+pages = "853"
+retrieved = "2026-12-25"
+
+[[dimension]]
+id = 1
+item = "D and its limits, L range, b and its limits, t and its upper deviation, root radius interval and orderable types"
+value = ""
+source = ["S1"]
+source_text = "printed tables and dimension labels"
+page = "860-861, type and size tables, keyway detail and availability tables"
+status = "published"
+note = "data/sizes.csv and data/types.csv; reference b is drawn within its printed tolerance."
+
+[[dimension]]
+id = 2
+item = "C0.5 at both shaft ends; KA and A; F and S locating the inner groove walls"
+value = ""
+source = ["S1"]
+source_text = "dimension labels and ordering table"
+page = "860, longitudinal and end views"
+status = "labelled"
+note = "One keyway modeled. The full keyway length includes its semicircular ends."
+
+[[dimension]]
+id = 3
+item = "General dimension tolerance and groove root diameter d and width m, with their limits"
+value = ""
+source = ["S2"]
+source_text = "printed common detail tables"
+page = "853, detailed retaining groove and general tolerance tables"
+status = "published"
+note = "Groove dimensions are explicitly common to rotary and driving shafts, not borrowed from a different feature."
+
+[[dimension]]
+id = 4
+item = "Chosen root radius within the printed interval"
+value = ""
+source = ["S1"]
+source_text = "choice inside printed interval"
+page = "860, detailed keyway dimensions"
+status = "approximate"
+note = "Midpoint of r_min and r_max; disclosed as chosen, never an exact PASS. No scaled values."
+
+[[dimension]]
+id = 5
+item = "Groove dimensional data citation"
+value = ""
+source = ["S2"]
+source_text = "common groove dimensions"
+page = "853"
+status = "published"
+note = "data/grooves.csv cites the common p.853 details directly; data/sizes.csv cites the orderable shaft sizes."

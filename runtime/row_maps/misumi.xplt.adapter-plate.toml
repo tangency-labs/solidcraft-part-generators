@@ -1,0 +1,18 @@
+
+[[rows]]
+designs = ["xplt-adapter-plate-40"]
+data = "parameters.csv"
+key = "{key}"
+same = true
+
+[[rows]]
+designs = ["xplt-adapter-plate-60"]
+data = "parameters.csv"
+key = "{key}"
+same = true
+
+[[rows]]
+designs = ["xplt-adapter-plate-80"]
+data = "parameters.csv"
+key = "{key}"
+same = true

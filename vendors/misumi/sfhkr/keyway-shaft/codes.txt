@@ -1,0 +1,63 @@
+SFHKR8-200-KA30-A50
+NSFHKR8-200-KA30-A50
+PSFHKR8-200-KA30-A50
+SSFHKR8-200-KA30-A50
+SFHKR10-200-KA30-A50
+NSFHKR10-200-KA30-A50
+PSFHKR10-200-KA30-A50
+SSFHKR10-200-KA30-A50
+SFHKR6-200-KA30-A50
+NSFHKR6-200-KA30-A50
+PSFHKR6-200-KA30-A50
+SSFHKR6-200-KA30-A50
+SFHKR12-200-KA30-A50
+NSFHKR12-200-KA30-A50
+PSFHKR12-200-KA30-A50
+SSFHKR12-200-KA30-A50
+SFHKR15-200-KA30-A50
+NSFHKR15-200-KA30-A50
+PSFHKR15-200-KA30-A50
+SSFHKR15-200-KA30-A50
+SFHKR17-200-KA30-A50
+NSFHKR17-200-KA30-A50
+PSFHKR17-200-KA30-A50
+SSFHKR17-200-KA30-A50
+SFHKR20-200-KA30-A50
+NSFHKR20-200-KA30-A50
+PSFHKR20-200-KA30-A50
+SSFHKR20-200-KA30-A50
+SFHKR25-200-KA30-A50
+NSFHKR25-200-KA30-A50
+PSFHKR25-200-KA30-A50
+SSFHKR25-200-KA30-A50
+SFHKR30-200-KA30-A50
+NSFHKR30-200-KA30-A50
+PSFHKR30-200-KA30-A50
+SSFHKR30-200-KA30-A50
+SFHKR35-200-KA30-A50
+NSFHKR35-200-KA30-A50
+PSFHKR35-200-KA30-A50
+SSFHKR35-200-KA30-A50
+SFHKR40-200-KA30-A50
+NSFHKR40-200-KA30-A50
+PSFHKR40-200-KA30-A50
+SSFHKR40-200-KA30-A50
+SFHKR50-200-KA30-A50
+NSFHKR50-200-KA30-A50
+PSFHKR50-200-KA30-A50
+SSFHKR50-200-KA30-A50
+!SFHKR7-200-KA30-A50  # D is not a printed size for this series.
+!SFHKR20-14.9-KA1-A8  # L is outside the printed range for this diameter.
+!SFHKR20-1000.1-KA30-A50  # L is outside the printed range for this diameter.
+!SFHKR20-200.01-KA30-A50  # L takes 0.1 mm steps; keyway and groove positions and A take whole millimeters.
+!SFHKR20-200-KA30.1-A50  # L takes 0.1 mm steps; keyway and groove positions and A take whole millimeters.
+!SFHKR20-200-KA30-A5  # A must be at least nominal b and at most 100 mm.
+!SFHKR20-200-KA30-A101  # A must be at least nominal b and at most 100 mm.
+!SFHKR20-200-KA190-A50  # The keyway must lie within the printed axial limits.
+!SFHKR20-200-KA0-A50  # End-open keyways and keyways touching a groove or end bevel are not modeled.
+!SFHKR20-200-KA30-A50-KB100-B20  # Extra keyways and alterations are not modeled.
+!SFHKR20-200-KA30-A50-FC100-G10  # Extra keyways and alterations are not modeled.
+!SFHKR20-200-KA30-A50-UNKNOWN  # Extra keyways and alterations are not modeled.
+!SFHKR20-200-KAFOO-A50  # L takes 0.1 mm steps; keyway and groove positions and A take whole millimeters.
+!SFHKR20-200-KA30  # Use L-KA<KA>-A<A>, with F<F>-S<S> before KA for grooved types.
+!SFHKR20-200-A50-KA30  # Use L-KA<KA>-A<A>, with F<F>-S<S> before KA for grooved types.

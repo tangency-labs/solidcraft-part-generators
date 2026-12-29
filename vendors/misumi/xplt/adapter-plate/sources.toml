@@ -1,0 +1,67 @@
+[meta]
+clean_room = "Public catalog page only; no vendor CAD or external geometry."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA catalog 2019 US"
+edition = "2019 US"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2022.pdf"
+sha256 = "ceed8449e80101899bc18566387619a7e220bf5f0797cd87efc95b7bbcbecd68"
+fetched = "2026-12-25"
+pages = "2022"
+
+[[dimension]]
+id = 1
+item = "Outline, thickness and plan corner cuts"
+value = ""
+source = ["S1"]
+source_text = "catalog drawing and table"
+page = "2022, accessory drawing and ordering table"
+status = "published"
+note = "data/sizes.csv; printed dimensions of this accessory only."
+
+[[dimension]]
+id = 2
+item = "Hole axes, diameters, counterbore depths and opening sides"
+value = ""
+source = ["S1"]
+source_text = "catalog drawing and table"
+page = "2022, accessory drawing and ordering table"
+status = "published"
+note = "data/holes.csv; coordinates relative to the center of the plan view, derived from printed pitches. Top is the displayed plan side (+Z), bottom is the opposite side (-Z)."
+
+[[dimension]]
+id = 3
+item = "Offered ordering sizes and thread designations"
+value = ""
+source = ["S1"]
+source_text = "catalog drawing and table"
+page = "2022, accessory drawing and ordering table"
+status = "published"
+note = "data/sizes.csv and data/holes.csv. Unqualified threads are through; XPLT40 prints 9-M3 Depth 5, which specifies thread depth only. Blind-bore bottom depth and shape are not printed."
+
+[[dimension]]
+id = 4
+item = "Chosen tap-drill diameters"
+value = ""
+source = ["S1"]
+source_text = "catalog drawing and table"
+page = "2022, accessory drawing and ordering table"
+status = "approximate"
+note = "data/taps.csv; modeling choices, never catalog-dimension passes."
+
+[[dimension]]
+id = 5
+item = "Material and surface description"
+source = ["S1"]
+page = "2022, accessory material note"
+status = "published"
+note = "data/materials.csv; descriptive properties, never a geometry pass."
+
+[[dimension]]
+id = 6
+item = "XPLT40 blind-bore bottom depth and shape"
+source = ["S1"]
+page = "2022, XPLT40 accessory drawing, 9-M3 Depth 5"
+status = "approximate"
+note = "The printed 5 is thread depth. Flat blind floors are modeling choices; floor Z, bore ends Z, total flat-face count and volume are GAP rows. Thread designation, location and depth remain checked."

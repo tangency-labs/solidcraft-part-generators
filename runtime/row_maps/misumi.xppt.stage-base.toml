@@ -1,0 +1,18 @@
+
+[[rows]]
+designs = ["xppt-stage-base-1"]
+data = "parameters.csv"
+key = "{key}"
+same = true
+
+[[rows]]
+designs = ["xppt-stage-base-2"]
+data = "parameters.csv"
+key = "{key}"
+same = true
+
+[[rows]]
+designs = ["xppt-stage-base-3"]
+data = "parameters.csv"
+key = "{key}"
+same = true

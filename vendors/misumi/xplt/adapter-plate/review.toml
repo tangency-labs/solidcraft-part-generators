@@ -1,0 +1,58 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:695e45630b5f24487ff664468f61560ee969a31c75e843e6415ca98b5d2e775d"
+method = "Inspected the local catalog drawings with pypdfium2 and recorded dimension endpoints, sides and hole counts before opening the generator folders; sealed those notes. Compared every data CSV cell by script with the separate sealed reading or explicit page-based derivations and metadata, and reread differing cells and correction rows on enlarged page images. Read the current recipes, code readers, checker sources, row maps and README against those features. Rechecked the page 1086 length endpoints on a larger rendering after the initial notes. Supplied PDF hashes match the cited editions. Nothing was built; no SolidCraft, geometric check, lint or test was run. Hole counts describe the page, not a measured solid."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Page 2022: square widths 40, 60, 80 and full thickness 8 match all three rows. Unprinted edge breaks are omitted."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Page 2022: every mounting and thread coordinate matches the separate reading. All 4/6/6 mounting bores are 4.5 through, with front counterbores 8 diameter and 4.4 deep. The nine size-40 M3 threads enter the front to depth 5; the checker now leaves their unprinted drill floors, bore-end positions and dependent volume as GAP."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Page 2022: XPLT40/60/80 have 9 M3, 9 M4, 11 M4 threads respectively. Size 40 specifies thread depth 5; sizes 60 and 80 do not specify thread depth and use the disclosed through interpretation. The extra two size-80 threads are x = 0, y = +/-16."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Page 2022 does not dimension the 2.5 or 3.3 tap drills. These remain approximate and are never passed as printed diameters."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Page 2022: aluminum alloy and black anodize agree as descriptive properties."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Page 2022 dimensions thread depth 5, not drill-bottom shape or depth. The recipe still chooses flat floors at Z = 3, but the README, source entry and checker now identify those floors, bore ends, face count and dependent volume as GAP. Only the printed thread designation, location and extent are checked."
+
+[[holes]]
+codes = "XPLT40"
+holes = 13
+source = "S1"
+page = "2022"
+note = "9 threaded holes; 4 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores. Nine M3 holes are blind from front; four round bores through."
+
+[[holes]]
+codes = "XPLT60"
+holes = 15
+source = "S1"
+page = "2022"
+note = "9 threaded holes; 6 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores."
+
+[[holes]]
+codes = "XPLT80"
+holes = 17
+source = "S1"
+page = "2022"
+note = "11 threaded holes; 6 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores."

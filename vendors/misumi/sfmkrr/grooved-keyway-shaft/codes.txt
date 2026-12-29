@@ -1,0 +1,55 @@
+SFMKRR6-200-F10-S15-KA30-A50
+NSFMKRR6-200-F10-S15-KA30-A50
+PSFMKRR6-200-F10-S15-KA30-A50
+SFMKRR8-200-F10-S15-KA30-A50
+NSFMKRR8-200-F10-S15-KA30-A50
+PSFMKRR8-200-F10-S15-KA30-A50
+SSFMKRR8-200-F10-S15-KA30-A50
+SFMKRR10-200-F10-S15-KA30-A50
+NSFMKRR10-200-F10-S15-KA30-A50
+PSFMKRR10-200-F10-S15-KA30-A50
+SSFMKRR10-200-F10-S15-KA30-A50
+SFMKRR12-200-F10-S15-KA30-A50
+NSFMKRR12-200-F10-S15-KA30-A50
+PSFMKRR12-200-F10-S15-KA30-A50
+SSFMKRR12-200-F10-S15-KA30-A50
+SFMKRR15-200-F10-S15-KA30-A50
+NSFMKRR15-200-F10-S15-KA30-A50
+PSFMKRR15-200-F10-S15-KA30-A50
+SSFMKRR15-200-F10-S15-KA30-A50
+SFMKRR20-200-F10-S15-KA30-A50
+NSFMKRR20-200-F10-S15-KA30-A50
+PSFMKRR20-200-F10-S15-KA30-A50
+SSFMKRR20-200-F10-S15-KA30-A50
+SFMKRR25-200-F10-S15-KA30-A50
+NSFMKRR25-200-F10-S15-KA30-A50
+PSFMKRR25-200-F10-S15-KA30-A50
+SSFMKRR25-200-F10-S15-KA30-A50
+SFMKRR30-200-F10-S15-KA30-A50
+NSFMKRR30-200-F10-S15-KA30-A50
+PSFMKRR30-200-F10-S15-KA30-A50
+SSFMKRR30-200-F10-S15-KA30-A50
+SFMKRR35-200-F10-S15-KA30-A50
+NSFMKRR35-200-F10-S15-KA30-A50
+PSFMKRR35-200-F10-S15-KA30-A50
+SSFMKRR35-200-F10-S15-KA30-A50
+!SFMKRR7-200-F10-S15-KA30-A50  # D is not a printed size for this series.
+!SFMKRR20-14.9-F10-S15-KA1-A8  # L is outside the printed range for this diameter.
+!SFMKRR20-1000.1-F10-S15-KA30-A50  # L is outside the printed range for this diameter.
+!SFMKRR20-200.01-F10-S15-KA30-A50  # L takes 0.1 mm steps; keyway and groove positions and A take whole millimeters.
+!SFMKRR20-200-F10-S15-KA30.1-A50  # L takes 0.1 mm steps; keyway and groove positions and A take whole millimeters.
+!SFMKRR20-200-F10-S15-KA30-A5  # A must be at least nominal b and at most 100 mm.
+!SFMKRR20-200-F10-S15-KA30-A101  # A must be at least nominal b and at most 100 mm.
+!SFMKRR20-200-F10-S15-KA190-A50  # The keyway must lie within the printed axial limits.
+!SFMKRR20-200-F10-S15-KA0-A50  # The keyway must lie within the printed axial limits.
+!SFMKRR20-200-F10-S15-KA30-A50-KB100-B20  # Extra keyways and alterations are not modeled.
+!SFMKRR20-200-F10-S15-KA30-A50-FC100-G10  # Extra keyways and alterations are not modeled.
+!SFMKRR20-200-F10-S15-KA30-A50-UNKNOWN  # Extra keyways and alterations are not modeled.
+!SFMKRR20-200-F10-S15-KAFOO-A50  # L takes 0.1 mm steps; keyway and groove positions and A take whole millimeters.
+!SFMKRR20-200-F10-S15-KA30  # Use L-KA<KA>-A<A>, with F<F>-S<S> before KA for grooved types.
+!SFMKRR20-200-F10-S15-A50-KA30  # Use L-KA<KA>-A<A>, with F<F>-S<S> before KA for grooved types.
+!SFMKRR20-200-F1-S15-KA30-A50  # F and S must lie between the printed minimum and 150 mm.
+!SFMKRR20-200-F10-S151-KA30-A50  # F and S must lie between the printed minimum and 150 mm.
+!SFMKRR20-200-F10-S15-KA10-A50  # End-open keyways and keyways touching a groove or end bevel are not modeled.
+!SFMKRRA20-200-F10-S15-KA30-A50  # Supplied retaining rings are printed but not modeled; use SFMKRR20-200-F10-S15-KA30-A50.
+!SSFMKRR6-200-F10-S15-KA30-A50  # This diameter is not offered in stainless steel for this series.
