@@ -1,0 +1,26 @@
+== NLBA8-40-300
+PASS      one closed body                                              spec         1  got          1           [S1 2019 US p.1202]
+PASS      L envelope                                                   spec       300  got   300.0000  +-1      [S1 2019 US p.1202] printed limits
+PASS      W envelope                                                   spec        40  got    40.0000  +-0.005  [S1 2019 US p.1202] nominal; no manufacturing tolerance inferred
+PASS      T envelope                                                   spec         8  got     8.0000  +-0.005  [S1 2019 US p.1202] nominal; no manufacturing tolerance inferred
+PASS      origin X                                                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.1202] orientation convention
+PASS      origin Y                                                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.1202] orientation convention
+PASS      origin Z                                                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.1202] orientation convention
+PASS      start end (-X) planes                                        spec         1  got          1           [S1 2019 US p.1202]
+PASS      start end (-X) position 1                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.1202]
+PASS      far end (+X) planes                                          spec         1  got          1           [S1 2019 US p.1202]
+PASS      far end (+X) position 1                                      spec       300  got   300.0000  +-0.005  [S1 2019 US p.1202]
+PASS      lower width edge (-Y) planes                                 spec         1  got          1           [S1 2019 US p.1202]
+PASS      lower width edge (-Y) position 1                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1202]
+PASS      upper width edge (+Y) planes                                 spec         1  got          1           [S1 2019 US p.1202]
+PASS      upper width edge (+Y) position 1                             spec        40  got    40.0000  +-0.005  [S1 2019 US p.1202]
+PASS      back broad face (-Z) planes                                  spec         1  got          1           [S1 2019 US p.1202]
+PASS      back broad face (-Z) position 1                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.1202]
+PASS      front broad face (+Z) planes                                 spec         1  got          1           [S1 2019 US p.1202]
+PASS      front broad face (+Z) position 1                             spec         8  got     8.0000  +-0.005  [S1 2019 US p.1202]
+PASS      six flat faces                                               spec         6  got          6           [S1 2019 US p.1202]
+PASS      volume from printed dimensions                               spec   9.6e+04  got 96000.0000  +-0.096  [S1 2019 US p.1202]
+PASS      no cylindrical holes                                         spec         0  got          0           [S1 2019 US p.1202]
+GAP       Material properties and surface roughness are not geometry.  spec         -  got          -           [S1 2019 US p.1202] never checked
+PASS      number of holes, counted on the page                         spec         0  got          0           [S1 p.1202] The NLBA no-hole drawing has no drilled holes or recesses. Neighboring NLBB counterbores do not apply.
+23/23 passed, 1 declared gap (GAP rows: shown, not counted)

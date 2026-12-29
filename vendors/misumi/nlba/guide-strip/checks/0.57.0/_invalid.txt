@@ -1,0 +1,9 @@
+NLBA3-30-100	size combination is not listed on p.1202
+NLBA4-15-100	size combination is not listed on p.1202
+NLBA5-25-99	length is outside the printed range or increment on p.1202
+NLBA5-25-1801	length is outside the printed range or increment on p.1202
+NLBA5-25-100.5	length must be written as whole millimeters
+NLBA5-25-X	length must be written as whole millimeters
+NLBA5-25100	missing separator; use 5-25-100
+NLBA5-25-100-TCC5	use NLBA5-25-1200 with the printed size fields and separators
+NLBA05-25-100	size combination is not listed on p.1202

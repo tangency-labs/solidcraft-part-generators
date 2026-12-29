@@ -1,0 +1,10 @@
+SGL2H-22-3-100	hole patterns are not modeled; use N for the no-hole rail
+SGLM5H-25-5-800-G14-V15-W265-X480-Y600-Z785	hole patterns are not modeled; use N for the no-hole rail
+SGLN-24-3-100	size combination is not listed on p.1292
+SGLN-22-4-100	size combination is not listed on p.1292
+SGLMN-22-3-49	length is outside the printed range or increment on p.1292
+SGLN-22-3-1001	length is outside the printed range or increment on p.1292
+SGLN-22-3-100.5	length must be written as whole millimeters
+SGLN-22-3-X	length must be written as whole millimeters
+SGLN-22-3100	missing separator; use N-22-3-100
+SGLLN-22-3-100	SGLL is absent from both ordering tables; use SGL or SGLM

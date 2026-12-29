@@ -29,4 +29,4 @@ negative_examples = ["UNLISTED"]
 part_type = { choices = ["CGL"] }
 
 [guarantee]
-not_guaranteed = ["Bend radii are drawn but not dimensioned; omitted, with a sharp bend. Bend radius and volume are never checked.", "Polish is on the outside (+Z) of the horizontal leg; surface finish is not geometry.", "No SolidCraft build, dimensional proof, preview, or independent review has been performed."]
+not_guaranteed = ["Bend radii are drawn but not dimensioned; omitted, with a sharp bend. Bend radius and volume are never checked.", "Polish is on the outside (+Z) of the horizontal leg; surface finish is not geometry."]
