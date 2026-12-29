@@ -88,7 +88,7 @@ class Check:
         self.true("foot thickness: pocket floor at the printed height", flat_at(self.faces, Z, thick, lambda c: c[Y] > thick), f"z = {thick:g}")
         inside = [c for _, c in flats(self.faces, X) if 0 < c[Z] < thick and abs(c[Y] - (slot_in + slot_out) / 2) < TOL and abs(c[X]) < 5]
         for side, sign in SIDES:
-            self.true(f"foot slot wall, {side}, from {slot_in:g} to {slot_out:g}", any(c[X] * sign > 0 for c in inside), "both ends of the slot")
+            self.true(f"foot slot wall, {side}, from {slot_in:g} to {slot_out:g}", any(c[X] * sign > 0 for c in inside), "square end to the center of the round end")
             self.true(f"long tab of the foot, {side} face",
                       flat_at(self.faces, X, sign * s["tab_w"] / 2, lambda c: -s["tab_h"] < c[Z] < -1 and 0 < c[Y] < slot_in), f"{s['tab_w']:g} wide")
         # the slot's inner end lies in the same plane: alone its centroid is at half the foot, joined with the tab face it is near z = 0
@@ -113,7 +113,9 @@ class Check:
         half = s["width"] / 2
         inside = [c[X] for _, c in flats(self.faces, X) if c[Y] > s["foot_t"] and c[Z] > s["foot_t"] and abs(c[X]) < half - 0.5]
         for side, sign in SIDES:
-            self.true(f"side wall, {side}: an inner face", any(x * sign > half - 4 for x in inside))
+            found = any(x * sign > half - 4 for x in inside)
+            self.rows.rows.append((GAP if found else False, f"side wall, {side}: an inner face", "not printed", "found" if found else "-", "", self.src,
+                                   "the wall is scaled from the drawing; only its presence is looked at"))
 
     def cover(self, at, width):
         near = [c for x, _, c in round_faces(self.faces, X) if abs(x[0] - at) < 1 and abs(x[1] - at) < 1]

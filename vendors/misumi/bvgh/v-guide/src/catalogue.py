@@ -92,8 +92,8 @@ def numbers(typ):
 
 
 def two_carriages_from(no):
-    """The shortest printed L on which the wheel axes of two carriages all stand: the plates 5 mm apart (an illustration), the outer wheel
-    axes A + 5 + X2 apart."""
+    """The shortest printed L on which the wheel axes of two carriages all stand: the outer wheel axes are A + 5 + X2 apart.
+    The 5 mm between the plates are an illustration; any gap from 0 to 15 mm gives the same lengths."""
     row, step = SETS[no], DRAWING["length_step"]
     length = row["l_min"]
     while length < row["A"] + DRAWING["carriage_gap"] + row["X2"]:
@@ -142,8 +142,8 @@ def rail_problem(typ, no, text):
         return (f"{name}: L {length} mm is not offered, only {step} mm steps from {row['l_min']} mm {page}; "
                 f"nearest: {typ}{no}-{alt}{below} and {typ}{no}-{alt}{below + step}")
     if design == SET_2 and value < two_carriages_from(no):
-        return (f"{name}: the wheels of two carriages do not all fit on a rail of L {length} mm; "
-                f"L {two_carriages_from(no)} mm and longer are made {page}")
+        return (f"{name}: printed {page} but not made, because the wheels of two carriages do not all fit on a rail of L {length} mm; "
+                f"L {two_carriages_from(no)} mm and longer are made")
     return ""
 
 

@@ -1,0 +1,193 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer (second reader)"
+author = "AI writing lane"
+date = "2026-12-29"
+commit = "7c5c1f5a0522e8455cbf59f6fc0797cfc9ce95bd"
+sources_hash = "sha256:cc6f33a6e94294074d4abfec75b25255260d4a84beb29047a07ec2a921c0a2f2"
+method = "Pages 724, 725 and 2378 rendered large from the pinned PDFs and read cell by cell (every table, every drawing dimension, the hole counts) before any file of the generator was opened; then data/, sources.toml, the recipes, the code parser, src/check.py and the README were compared with that reading. The scaled track nose was compared by eye and pixel count on a 9x render. No geometry was built and no SolidCraft tool was run."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All cells of data/wheels.csv match the printed table: A, B, d, D, MDW Inside and Outside, (G), (H), one merged K 0.229, loads, seals. A, MDW Inside and MDW Outside give lands of 0.228, 0.203 and 0.305 mm, so K fits No. 1 only. The page dimensions D between E and F at the groove; the row of src/check.py that measures D at the corner of bevel and side face checks a place the page does not dimension."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "D +-0.051, d 0/-0.0076, the 90 degree groove and 45 degree bevels as drawn."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "All six rows match, with tolerances and screws. The end view puts the bore above the hexagon axis, toward a corner."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "All three rows match; lip on the face of the front view, G to the leg face, J to the lip face, B1 from the underside of the lip."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "The drawn nose is under 1 point high; the derived 0.2, 0.4 and 0.4 mm follow from the smallest ratio, rounded down. Scaled, not printed."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "max. R0.254 at the inner corner under the lip."
+
+[[row]]
+id = 7
+verdict = "disagree"
+note = "The values match, but page 725 prints W in parentheses in the drawing and in the table, a reference size. src/check.py passes 'W/2, center line to the round edge' for BVGUR and BVGURS as a printed size; it must be a GAP row and the note here should say reference."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "All three rows of the unit table match, including F, H, the wheels, bushings and screws of each set; fixed bushings are one long side, adjusting bushings the other."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "4-C2; N 20 (+-1.0 on the drawings, +-0.01 in the tables of page 725); pitch 50."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Materials, hardness, surfaces, temperatures and MTC for BVGTNL only, written as BVGTNL1-MTC740."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "CB3-22: head 5.5 by 3; CB6-25: head 10 by 6; both lengths are in the fully threaded range."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "Not printed, marked approximate. The shortest BV2GU lengths do not in fact depend on the 5 mm: any gap from 0 to 15 mm gives the same 140 and 240."
+
+[[holes]]
+codes = 'BVGH[ST]?[123]'
+holes = 1
+source = "S1"
+page = "724"
+note = "the through bore of the wheel"
+
+[[holes]]
+codes = 'BVGBS[123]-[CE]'
+holes = 1
+source = "S1"
+page = "725"
+note = "the through bore"
+
+[[holes]]
+codes = 'BVGTN(L[123]-(MTC)?|SL[123]-)90'
+holes = 2
+source = "S1"
+page = "725"
+note = "mounting holes of the track, (L - 40)/50 + 1 at L 90"
+
+[[holes]]
+codes = 'BVGTN(L[123]-(MTC)?|SL[123]-)140'
+holes = 3
+source = "S1"
+page = "725"
+note = "mounting holes of the track, (L - 40)/50 + 1 at L 140"
+
+[[holes]]
+codes = 'BVGTN(L[123]-(MTC)?|SL[123]-)640'
+holes = 13
+source = "S1"
+page = "725"
+note = "mounting holes of the track, (L - 40)/50 + 1 at L 640"
+
+[[holes]]
+codes = 'BVGTN(L[123]-(MTC)?|SL[123]-)740'
+holes = 15
+source = "S1"
+page = "725"
+note = "mounting holes of the track, (L - 40)/50 + 1 at L 740"
+
+[[holes]]
+codes = 'BVGTN(L[123]-(MTC)?|SL[123]-)1790'
+holes = 36
+source = "S1"
+page = "725"
+note = "mounting holes of the track, (L - 40)/50 + 1 at L 1790"
+
+[[holes]]
+codes = 'BVGURS?(25|44)-90'
+holes = 2
+source = "S1"
+page = "725"
+note = "mounting holes of the track, (L - 40)/50 + 1 at L 90"
+
+[[holes]]
+codes = 'BVGURS?(25|44)-640'
+holes = 13
+source = "S1"
+page = "725"
+note = "mounting holes of the track, (L - 40)/50 + 1 at L 640"
+
+[[holes]]
+codes = 'BVGURS?(25|44)-1740'
+holes = 35
+source = "S1"
+page = "725"
+note = "mounting holes of the track, (L - 40)/50 + 1 at L 1740"
+
+[[holes]]
+codes = 'BVGU(25|25L|44)-90'
+holes = 20
+source = "S1"
+page = "724"
+note = "2 rail holes, and per carriage (1) 6 d1 and 4 d2 holes in the plate, 4 wheel bores and 4 bushing bores"
+
+[[holes]]
+codes = 'BVGU(25|25L|44)-240'
+holes = 23
+source = "S1"
+page = "724"
+note = "5 rail holes, and per carriage (1) 6 d1 and 4 d2 holes in the plate, 4 wheel bores and 4 bushing bores"
+
+[[holes]]
+codes = 'BVGU(25|25L|44)-840'
+holes = 35
+source = "S1"
+page = "724"
+note = "17 rail holes, and per carriage (1) 6 d1 and 4 d2 holes in the plate, 4 wheel bores and 4 bushing bores"
+
+[[holes]]
+codes = 'BVGU(25|25L|44)-1740'
+holes = 53
+source = "S1"
+page = "724"
+note = "35 rail holes, and per carriage (1) 6 d1 and 4 d2 holes in the plate, 4 wheel bores and 4 bushing bores"
+
+[[holes]]
+codes = 'BV2GU(25|25L|44)-140'
+holes = 39
+source = "S1"
+page = "724"
+note = "3 rail holes, and per carriage (2) 6 d1 and 4 d2 holes in the plate, 4 wheel bores and 4 bushing bores"
+
+[[holes]]
+codes = 'BV2GU(25|25L|44)-240'
+holes = 41
+source = "S1"
+page = "724"
+note = "5 rail holes, and per carriage (2) 6 d1 and 4 d2 holes in the plate, 4 wheel bores and 4 bushing bores"
+
+[[holes]]
+codes = 'BV2GU(25|25L|44)-840'
+holes = 53
+source = "S1"
+page = "724"
+note = "17 rail holes, and per carriage (2) 6 d1 and 4 d2 holes in the plate, 4 wheel bores and 4 bushing bores"
+
+[[holes]]
+codes = 'BV2GU(25|25L|44)-1740'
+holes = 71
+source = "S1"
+page = "724"
+note = "35 rail holes, and per carriage (2) 6 d1 and 4 d2 holes in the plate, 4 wheel bores and 4 bushing bores"

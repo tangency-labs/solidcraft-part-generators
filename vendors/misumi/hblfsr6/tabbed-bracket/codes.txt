@@ -8,5 +8,5 @@ HBLFSR6-SEC
 !HBLFSNK6  # hollows behind both legs
 !HBLFSNE6  # hollows behind both legs
 !HBLFSNK6-C  # hollows behind both legs
-!HBLFSH6  # dia 6.3
+!HBLFSH6  # no thickness for its upright
 !HABL6  # set of a joint plate

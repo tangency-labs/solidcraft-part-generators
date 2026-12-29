@@ -85,7 +85,7 @@ alteration = { choices = ["MTC"] }
 [guarantee]
 not_guaranteed = [
   "The round nose of the single-sided tracks has no printed size. It is scaled from the drawing and rounded down to 0.1 mm: its top lies 0.2, 0.4 and 0.4 mm below the 90 degree point for No. 1, 2 and 3 (derived).",
-  "The round edges of the double-sided tracks and of the rails follow from the printed W and W1, tangent to both flanks; their radius is not printed.",
+  "The round edges of the double-sided tracks and of the rails follow from W and W1, tangent to both flanks; their radius is not printed. For BVGUR and BVGURS the page prints W in parentheses, a reference size, so it is shown in the check as a declared gap.",
   "The page prints a land K of 0.229 mm for every wheel. The printed A, MDW Inside and MDW Outside give 0.228, 0.203 and 0.305 mm for No. 1, 2 and 3. These three sizes decide the fit and are kept; K is shown in the check as a declared gap.",
   "(G) and (H), the relief groove of the wheel, are printed as reference sizes that may change. A single wheel has the round groove floor of the drawing; the wheels of a set have a flat floor of the same width and depth.",
   "Balls, inner rings, seals and shields of the wheels are not modeled: a wheel is one solid ring with the printed bore. Load ratings, seal and temperature range are stated as printed and never checked.",
@@ -93,6 +93,6 @@ not_guaranteed = [
   "The threads d1 and d2 of the carriage plate are plain through holes of the nominal diameter; the screws of a set are plain cylinders. Flat washers and hexagon sockets are not modeled. The heads of the screws CB3-22 and CB6-25 are from p.2378.",
   "The place of a carriage on its rail, and the 5 mm between two carriages, are an illustration: the carriages roll.",
   "The adjusting bushings are drawn turned so that their wheel axes lie on the printed Y2; this moves the wheel axes along the rail by the printed X. A real set is adjusted by turning these bushings.",
-  "BV2GU25 with L 90 and BV2GU25L and BV2GU44 with L 90, 140 and 190 are printed but refused: with the plates 5 mm apart the wheels of two carriages do not all stand on the rail.",
+  "BV2GU25 with L 90 and BV2GU25L and BV2GU44 with L 90, 140 and 190 are printed but refused: the wheels of two carriages do not all stand on the rail, even with the plates touching.",
   "Printed tolerances are stated or left out; only the limits of the wheel and bushing bores and of the wheel diameter D are checked. Material, hardness and surface treatment, MTC included, never change the shape."
 ]

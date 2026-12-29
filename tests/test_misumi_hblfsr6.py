@@ -279,7 +279,7 @@ class Codes(unittest.TestCase):
         'HBLFSNK6-C': 'hollows behind both legs',
         'HBLFSNE6': 'hollows behind both legs',
         'HBLFSNE6-SEC': 'hollows behind both legs',
-        'HBLFSH6': 'dia 6.2 (isometric view) and 2 x dia 6.3 (side view)',
+        'HBLFSH6': 'no thickness for its upright and side walls',
         'HABL6': 'a set of a joint plate, a joint bracket and a screw',
     }
 

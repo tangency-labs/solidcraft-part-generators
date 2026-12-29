@@ -131,10 +131,11 @@ fn suggest(typ, rest) {                 // a hyphen is missing: names every real
     refuse("invalid", typ + rest + ": did you mean " + names + last + "?");
 }
 fn too_short(typ, no, text) {
-    let out = typ + no + "-" + text + ": the wheels of two carriages do not all fit on a rail of L ";
+    let out = typ + no + "-" + text + ": printed " + page_of(typ);
+    out += " but not made, because the wheels of two carriages do not all fit on a rail of L ";
     out += text + " mm; L ";
-    out += shown("two", no, "two_min") + " mm and longer are made ";
-    out + page_of(typ)
+    out += shown("two", no, "two_min") + " mm and longer are made";
+    out
 }
 fn describe(typ, number) {
     let text = "MISUMI " + number + " 90 degree V-guide unit with two carriages, 2019 US catalog p.";

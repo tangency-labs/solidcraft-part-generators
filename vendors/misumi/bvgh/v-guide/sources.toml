@@ -23,7 +23,7 @@ source = ["S1"]
 source_text = "printed table and wheel drawing"
 page = "724 table and drawing of the 90 degree V-guide wheel"
 status = "published"
-note = "data/wheels.csv. D is printed between the points E and F of the drawing, where the relief walls end, and equals two MDW Inside. (G) and (H) are reference sizes. The note below the table changes the seal of BVGHS No. 2 and 3."
+note = "data/wheels.csv. D is printed between the points E and F of the drawing, where the relief walls end, and equals two MDW Inside. (G) and (H) are reference sizes. K is printed as 0.229 for every size, while MDW Inside + MDW Outside - A gives 0.228, 0.203 and 0.305 for No. 1, 2 and 3; those three sizes are kept. The note below the table changes the seal of BVGHS No. 2 and 3."
 
 [[dimension]]
 id = 2
@@ -83,7 +83,7 @@ source = ["S1"]
 source_text = "printed table"
 page = "725 BVGUR and BVGURS table and drawing"
 status = "published"
-note = "data/double-tracks.csv. W1 is the dimension at the intersection of the 90 degree flanks; the edges are rounded to W."
+note = "data/double-tracks.csv. W1 is the dimension at the intersection of the 90 degree flanks; the edges are rounded to W, which the page prints in parentheses, a reference size; it is a declared gap in the check of these tracks."
 
 [[dimension]]
 id = 8
@@ -133,4 +133,4 @@ source = ["S1"]
 source_text = "not printed; an illustration"
 page = "724 drawing of the unit shows one carriage"
 status = "approximate"
-note = "data/drawing.csv. It also decides the shortest BV2GU rail that is made: 140 mm for No. 25, 240 mm for No. 25L and 44."
+note = "data/drawing.csv. The shortest BV2GU rails that are made, 140 mm for No. 25 and 240 mm for No. 25L and 44, are the same for any gap from 0 to 15 mm."

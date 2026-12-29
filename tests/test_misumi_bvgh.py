@@ -373,8 +373,8 @@ class Recipe(unittest.TestCase):
         self.assertEqual(built, rows)
 
     def test_scaled_and_reference_sizes_are_gaps_and_never_passes(self):
-        for code, words in (('BVGH2', ('K land', '(G)/2', '(H)', 'material')), ('BVGBS1-E', ('chamfers', 'material')),
-                            ('BVGTNL2-1790', ('round nose', 'inner corner', 'material')), ('BVGUR25-90', ('radius of the round edges', 'material')),
+        for code, words in (('BVGH2', ('D at the corner', 'K land', '(G)/2', '(H)', 'material')), ('BVGBS1-E', ('chamfers', 'material')),
+                            ('BVGTNL2-1790', ('round nose', 'inner corner', 'material')), ('BVGUR25-90', ('W/2', 'radius of the round edges', 'material')),
                             ('BVGU25-90', ('threads of the plate', 'washers', 'K land'))):
             verdicts = results(code, build(code))
             for word in words:
@@ -392,7 +392,7 @@ class Recipe(unittest.TestCase):
                 ('BVGTNL1-90', {'lip_step': 1.6}, 'J front'), ('BVGTNL1-90', {'lip_h': 3.2}, 'MD 90'), ('BVGTNL1-90', {'hole_drop': 4.1}, 'B1'),
                 ('BVGTNL1-90', {'hole_d': 3.6}, 'diameter'), ('BVGTNL1-90', {'hole_end': 21}, 'N at the start'), ('BVGTNL1-90', {'hole_pitch': 49}, 'P hole 1'),
                 ('BVGTNL1-90', {'hole_count': 1}, 'number of holes'), ('BVGTNL1-90', {'rail_length': 91}, 'L length'),
-                ('BVGUR25-90', {'rail_w': 25.1}, 'W/2'), ('BVGUR25-90', {'rail_w1': 25.8}, 'W1/2'), ('BVGUR25-90', {'rail_t': 4.6}, 'T thickness'),
+                ('BVGU25-90', {'rail_w': 25.1}, 'W/2'), ('BVGUR25-90', {'rail_w1': 25.8}, 'W1/2'), ('BVGUR25-90', {'rail_t': 4.6}, 'T thickness'),
                 ('BVGUR25-90', {'rail_hole_d': 5.6}, 'diameter'),
                 ('BVGU25-90', {'plate_a': 81}, 'A along'), ('BVGU25-90', {'plate_b': 71}, 'B across'), ('BVGU25-90', {'plate_e': 9}, 'E plate'),
                 ('BVGU25-90', {'plate_f': 10.1}, 'F middle'), ('BVGU25-90', {'mount_x': 69}, 'X1 along'), ('BVGU25-90', {'axle_x': 41}, 'X2 along'),

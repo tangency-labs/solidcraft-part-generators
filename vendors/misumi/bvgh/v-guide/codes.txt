@@ -71,7 +71,7 @@ BV2GU44-840
 !BVGU30-840  # BVGU30-840: No. 30 is not listed (2019 US catalog p.724); listed: 25, 25L, 44
 !BVGU25L840  # BVGU25L840: did you mean BVGU25L-840?
 !BVGU44  # BVGU44: add the length L, BVGU44-90 to BVGU44-1740 in 50 mm steps (2019 US catalog p.724)
-!BV2GU25-90  # BV2GU25-90: the wheels of two carriages do not all fit on a rail of L 90 mm; L 140 mm and longer are made (2019 US catalog p.724)
-!BV2GU25L-190  # BV2GU25L-190: the wheels of two carriages do not all fit on a rail of L 190 mm; L 240 mm and longer are made (2019 US catalog p.724)
-!BV2GU44-190  # BV2GU44-190: the wheels of two carriages do not all fit on a rail of L 190 mm; L 240 mm and longer are made (2019 US catalog p.724)
+!BV2GU25-90  # BV2GU25-90: printed (2019 US catalog p.724) but not made, because the wheels of two carriages do not all fit on a rail of L 90 mm; L 140 mm and longer are made
+!BV2GU25L-190  # BV2GU25L-190: printed (2019 US catalog p.724) but not made, because the wheels of two carriages do not all fit on a rail of L 190 mm; L 240 mm and longer are made
+!BV2GU44-190  # BV2GU44-190: printed (2019 US catalog p.724) but not made, because the wheels of two carriages do not all fit on a rail of L 190 mm; L 240 mm and longer are made
 !BV2GU25  # BV2GU25: add the length L, BV2GU25-140 to BV2GU25-1740 in 50 mm steps (2019 US catalog p.724)
