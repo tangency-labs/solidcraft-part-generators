@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Ray"
-date = "2026-12-23"
-commit = "20fc72c528b05b6fbe4b3d322f7ad3ae074f8a4b"
-sources_hash = "sha256:8aabaf6ed5bf6a067122272309024da43102feec4428da9ddf58838895f33fdd"
-method = "Rendered pp.1444-1445 and noted every table, drawing and example before reading data/, the generator or the writer's text. Then compared data/, the readers, the recipe and the checker by reading and ran the tests and row-check. No SolidCraft build or person review."
+date = "2026-12-28"
+commit = "36c78b822eae946216efd1e75c5fdab9068730da"
+sources_hash = "sha256:ab9295fcd01b975910b8505bf86fae4932e9ad9b96a7b057c4aa4b970bcadc28"
+method = "Rendered pp.1444-1445 and noted every table, drawing and example before reading data/, the generator or the writer's text. Then compared data/, the readers, the recipe and the checker by reading and ran the tests and row-check. No SolidCraft build or person review. Addition of 2026-12-28: the 30 rows of data/masses.csv read against the printed mass column of pp.1444 and 1445 by another reader than their writer, all agree; the rest of data/ and sources.toml is unchanged since the reading above."
 
 [[row]]
 id = 1
