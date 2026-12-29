@@ -1,0 +1,29 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:bd757b57677bb89587b67917f0df9e397c548be5721246dc64de8d7057e58beb"
+method = "Inspected the local catalog drawings with pypdfium2 and recorded dimension endpoints, sides and hole counts before opening the generator folders; sealed those notes. Compared every data CSV cell by script with the separate sealed reading or explicit page-based derivations and metadata, and reread differing cells and correction rows on enlarged page images. Read the current recipes, code readers, checker sources, row maps and README against those features. Rechecked the page 1086 length endpoints on a larger rendering after the initial notes. Supplied PDF hashes match the cited editions. Nothing was built; no SolidCraft, geometric check, lint or test was run. Hole counts describe the page, not a measured solid."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Pages 3034-3035: PAST A50-1200, B50-1000, T1/1.6/2.3, with A>=B printed. The availability grid uses bands; the ordering table and printed inequality give the exact bounds. A and B cover the full outline; T covers both broad faces. Recipe and readers preserve those endpoints."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Every retained thickness selection and tolerance cell matches the separate reading and page. The recipe extrudes by T; the checker measures outer face separation. No thickness comes from a neighboring feature."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "The printed envelope tolerances and the material and finish descriptions agree. The checker measures A/B/T on outer faces, with the lower left bottom corner as datum; coatings, layers and material properties remain metadata. No one-sided geometric feature is invented."
+
+[[holes]]
+codes = "PAST-.*"
+holes = 0
+source = "S1"
+page = "3034"
+note = "Zero holes in every supported standard rectangle and its recipe. Optional machined or perforated types are excluded, not silently drawn as plain plates. No holes are implied by thickness or finish."

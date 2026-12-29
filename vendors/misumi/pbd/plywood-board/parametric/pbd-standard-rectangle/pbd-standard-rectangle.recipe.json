@@ -1,0 +1,176 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "PBD",
+        "unit": "text",
+        "comment": "Ordering type"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "code_text",
+        "expression": "PBD20-600-400",
+        "unit": "text",
+        "comment": "Canonical ordering code"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width",
+        "expression": "600",
+        "unit": "mm",
+        "comment": "A, outer end face to outer end face"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "height",
+        "expression": "400",
+        "unit": "mm",
+        "comment": "B, outer side face to outer side face"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thick",
+        "expression": "20",
+        "unit": "mm",
+        "comment": "T, bottom to top broad face"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Panel"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "Outline"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "width",
+            0
+          ],
+          [
+            "width",
+            "height"
+          ],
+          [
+            0,
+            "height"
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Outline",
+        "distance": "thick",
+        "operation": "new",
+        "body_name": "Main",
+        "name": "StandardRectangle"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "part_type",
+          "code_text",
+          "width",
+          "height",
+          "thick"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PBD-12",
+        "values": {
+          "param:thick": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PBD-16",
+        "values": {
+          "param:thick": "16"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "PBD-20",
+        "values": {
+          "param:thick": "20"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBD-10",
+        "values": {
+          "param:thick": "10"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBD-15",
+        "values": {
+          "param:thick": "15"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBD-20",
+        "values": {
+          "param:thick": "20"
+        }
+      }
+    },
+    {
+      "command": "config.activate",
+      "params": {
+        "row": "PBD-20"
+      }
+    }
+  ]
+}

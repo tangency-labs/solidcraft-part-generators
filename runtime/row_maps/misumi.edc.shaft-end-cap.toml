@@ -1,0 +1,13 @@
+[[rows]]
+designs = ["edc-shaft-end-cap"]
+data = "sizes.csv"
+key = "{key}"
+codes = ["EDCB{D}"]
+[rows.values]
+outside_d = "D1"
+recess_d = "D"
+thickness = "T"
+recess_depth = "F"
+bore_d = "d"
+left_c = "left_c"
+right_c = "right_c"

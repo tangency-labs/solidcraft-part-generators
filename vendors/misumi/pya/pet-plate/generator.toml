@@ -1,0 +1,34 @@
+id = "misumi.pya.pet-plate"
+name = "MISUMI standard PET plates"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "PYA-600-400-1"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Pet plates", "Rectangular plate"]
+keywords = ["panel", "plate", "cover", "machine frame"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "standard-rectangle"
+generator = "pya-standard-rectangle"
+pattern = '^(PYA|PYBA|PYDA|PYTA|PYBTA|L-PYA|L-PYBA|L-PYDA|L-PYTA|L-PYBTA)[A-Z0-9.-]+$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["PYA-600-400-1"]
+negative_examples = ["UNRELATED1"]
+
+[inputs]
+part_type = { choices = ["PYA", "PYBA", "PYDA", "PYTA", "PYBTA", "L-PYA", "L-PYBA", "L-PYDA", "L-PYTA", "L-PYBTA"] }
+A = { min = 20, max = 2000 }
+B = { min = 20, max = 1000 }
+
+[guarantee]
+not_guaranteed = ["Pre-drilled types, countersinks, keyholes, thread inserts, blind-joint notches, corner reliefs, corner radii and corner cuts are not modeled. Thin PYSH sheets use different ordering codes and are not offered here.", "Only standard unmachined rectangles are modeled. No dimensions are scaled. Material, coating, surface roughness and internal layers are metadata only; no finish side is assigned when the catalog gives no geometric datum."]

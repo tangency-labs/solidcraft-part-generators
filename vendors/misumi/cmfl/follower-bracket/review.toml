@@ -1,0 +1,24 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:c3fd5e0b4d4270c47b0537997ca9f995eb3dd6493a3928ca792c1d707e1d78f5"
+method = "Inspected the local catalog drawings with pypdfium2 and recorded dimension endpoints, sides and hole counts before opening the generator folders; sealed those notes. Compared every data CSV cell by script with the separate sealed reading or explicit page-based derivations and metadata, and reread differing cells and correction rows on enlarged page images. Read the current recipes, code readers, checker sources, row maps and README against those features. Rechecked the page 1086 length endpoints on a larger rendering after the initial notes. Supplied PDF hashes match the cited editions. Nothing was built; no SolidCraft, geometric check, lint or test was run. Hole counts describe the page, not a measured solid."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Page 1082: all five d rows, h ranges, H additions, T/L1/L/W/W1/d1 match cell by cell. W and W1 start at the outside BACK plane, not the inside wall. The foot projects forward (+X); recipe and checker place vertical holes at X = W1. For d5, W20/W1=13/T8; for d12, W28/W1=20/T12. Both have two plain vertical mounting through bores and one horizontal follower through bore, with no counterbores."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Page 1082: CMFLB and CMFL use carbon steel with black oxide or electroless nickel; CMFLS uses untreated stainless steel. Descriptive only."
+
+[[holes]]
+codes = "CMFL(B|S)?(5|6|8|10|12)-[0-9]+"
+holes = 3
+source = "S1"
+page = "1082"
+note = "One horizontal round d follower through bore plus TWO vertical plain d1 mounting through holes. Three cylinder cuts match three holes."

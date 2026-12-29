@@ -1,0 +1,21 @@
+CMFB6-25
+CMFB8-25
+CMFB10-25
+CMFB12-25
+CMF6-25
+CMF8-25
+CMF10-25
+CMF12-25
+CMFS6-25
+CMFS8-25
+CMFS10-25
+CMFS12-25
+!CMFB6-11  # Not an offered size, whole-millimeter value or supported option
+!CMFB6-26  # Not an offered size, whole-millimeter value or supported option
+!CMFB6-12.5  # Not an offered size, whole-millimeter value or supported option
+!CMFB6-A  # Not an offered size, whole-millimeter value or supported option
+!CMFB6-0  # Not an offered size, whole-millimeter value or supported option
+!CMFB6-000  # Not an offered size, whole-millimeter value or supported option
+!CMFB6-9999999999999999999  # Not an offered size, whole-millimeter value or supported option
+!CMFB6-25-ZZ  # Not an offered size, whole-millimeter value or supported option
+!CMFB99-25  # Not an offered size, whole-millimeter value or supported option

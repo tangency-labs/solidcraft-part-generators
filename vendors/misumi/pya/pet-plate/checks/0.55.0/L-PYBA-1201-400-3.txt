@@ -1,0 +1,16 @@
+== L-PYBA-1201-400-3
+PASS      one closed body                         spec         1  got          1           [S1 2019 US p.3074]
+PASS      rectangular boundary faces              spec         6  got          6           [S1 2019 US p.3074]
+PASS      flat boundary faces                     spec         6  got          6           [S1 2019 US p.3074]
+PASS      A outer face separation                 spec      1201  got  1201.0000  +-1      [S1 2019 US p.3074]
+PASS      A left face position                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.3074] datum position; the reflected solid must not extend behind the datum
+PASS      A right face position                   spec      1201  got  1201.0000  +-1      [S1 2019 US p.3074] datum position; the reflected solid must not extend behind the datum
+PASS      B outer face separation                 spec       400  got   400.0000  +-1      [S1 2019 US p.3074]
+PASS      B front face position                   spec         0  got     0.0000  +-0.005  [S1 2019 US p.3074] datum position; the reflected solid must not extend behind the datum
+PASS      B back face position                    spec       400  got   400.0000  +-1      [S1 2019 US p.3074] datum position; the reflected solid must not extend behind the datum
+PASS      T outer face separation                 spec         3  got     3.0000  +-0.2    [S1 2019 US p.3074]
+PASS      T bottom face position                  spec         0  got     0.0000  +-0.005  [S1 2019 US p.3074] datum position; the reflected solid must not extend behind the datum
+PASS      T top face position                     spec         3  got     3.0000  +-0.2    [S1 2019 US p.3074] datum position; the reflected solid must not extend behind the datum
+GAP       finish and internal material structure  spec  metadata  got          -           [S1 2019 US p.3074] not geometry; never checked; no finish side is invented
+GAP       number of holes, counted on the page    spec         0  got          -           [S1 p.3074] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+12/12 passed, 2 declared gaps (GAP rows: shown, not counted)

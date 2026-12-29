@@ -1,0 +1,29 @@
+EDCB10
+EDCB12
+EDCB15
+EDCB17
+EDCB20
+EDCB25
+EDCB30
+EDCB35
+EDCB40
+EDCM10
+EDCM12
+EDCM15
+EDCM17
+EDCM20
+EDCM25
+EDCM30
+EDCM35
+EDCM40
+EDCS10
+EDCS12
+EDCS15
+EDCS17
+EDCS20
+EDCS25
+EDCS30
+EDCS35
+EDCS40
+!EDCB10-ZZ  # Not an offered size, whole-millimeter value or supported option
+!EDCB99  # Not an offered size, whole-millimeter value or supported option

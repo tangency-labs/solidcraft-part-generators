@@ -1,0 +1,46 @@
+format = "solidcraft-generator/2"
+id = "paal-standard-rectangle"
+name = "MISUMI standard aluminum panels"
+license = "CC0-1.0"
+model = "paal-standard-rectangle.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["PAAL"] }
+rest = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}\-{rest}'
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."PAAL-1"]
+source = "S1"
+page = "2019 US p.3030"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PAAL-1.5"]
+source = "S1"
+page = "2019 US p.3030"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PAAL-2"]
+source = "S1"
+page = "2019 US p.3030"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PAAL-3"]
+source = "S1"
+page = "2019 US p.3030"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PAAL-5"]
+source = "S1"
+page = "2019 US p.3030"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"

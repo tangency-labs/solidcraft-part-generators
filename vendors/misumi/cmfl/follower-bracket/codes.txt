@@ -1,0 +1,24 @@
+CMFLB5-28
+CMFLB6-28
+CMFLB8-28
+CMFLB10-28
+CMFLB12-28
+CMFL5-28
+CMFL6-28
+CMFL8-28
+CMFL10-28
+CMFL12-28
+CMFLS5-28
+CMFLS6-28
+CMFLS8-28
+CMFLS10-28
+CMFLS12-28
+!CMFLB5-16  # Not an offered size, whole-millimeter value or supported option
+!CMFLB5-29  # Not an offered size, whole-millimeter value or supported option
+!CMFLB5-17.5  # Not an offered size, whole-millimeter value or supported option
+!CMFLB5-A  # Not an offered size, whole-millimeter value or supported option
+!CMFLB5-0  # Not an offered size, whole-millimeter value or supported option
+!CMFLB5-000  # Not an offered size, whole-millimeter value or supported option
+!CMFLB5-9999999999999999999  # Not an offered size, whole-millimeter value or supported option
+!CMFLB5-28-ZZ  # Not an offered size, whole-millimeter value or supported option
+!CMFLB99-28  # Not an offered size, whole-millimeter value or supported option

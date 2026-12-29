@@ -1,0 +1,24 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:cd85dfd44f0d5ff4f133f293cae31804ca4782880c6a2960d118f588447debf7"
+method = "Inspected the local catalog drawings with pypdfium2 and recorded dimension endpoints, sides and hole counts before opening the generator folders; sealed those notes. Compared every data CSV cell by script with the separate sealed reading or explicit page-based derivations and metadata, and reread differing cells and correction rows on enlarged page images. Read the current recipes, code readers, checker sources, row maps and README against those features. Rechecked the page 1086 length endpoints on a larger rendering after the initial notes. Supplied PDF hashes match the cited editions. Nothing was built; no SolidCraft, geometric check, lint or test was run. Hole counts describe the page, not a measured solid."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Page 1082: all four d rows, h ranges, H additions, T/L1/L/d1/d2/t match cell by cell. H is base to top; h is base to follower axis. The recipe places two vertical d2 through bores with d1 counterbores opening at the TOP, floors H-t, and one horizontal follower through bore. The checker measures the correct top floors and both follower rims. Small d6 at h12 gives H18 and floor13; d12 at h40 gives H51 and floor40."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Page 1082: CMFB and CMF use carbon steel with black oxide or electroless nickel; CMFS uses untreated stainless steel. Descriptive only."
+
+[[holes]]
+codes = "CMF(B|S)?(6|8|10|12)-[0-9]+"
+holes = 3
+source = "S1"
+page = "1082"
+note = "One horizontal round d through follower bore plus TWO vertical d2 through mounting holes, each counterbored d1 from TOP; no threads or blind bores. Five cylinder cuts are three holes, not five."
