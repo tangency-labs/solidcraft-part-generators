@@ -112,6 +112,7 @@ class Check:
     def walls(self, s):
         half = s["width"] / 2
         inside = [c[X] for _, c in flats(self.faces, X) if c[Y] > s["foot_t"] and c[Z] > s["foot_t"] and abs(c[X]) < half - 0.5]
+        self.inner = inside
         for side, sign in SIDES:
             found = any(x * sign > half - 4 for x in inside)
             self.rows.rows.append((GAP if found else False, f"side wall, {side}: an inner face", "not printed", "found" if found else "-", "", self.src,
@@ -131,6 +132,10 @@ class Check:
             self.num(f"cover thread, {side}: from the back of the upright", at, one[2][Y])
             self.num(f"cover thread, {side}: over the underside of the foot", at, one[2][Z])
             self.num(f"cover thread, {side}: starts at the side face", sign * width / 2, one[4] if sign > 0 else one[3])
+            end = one[3] if sign > 0 else one[4]
+            self.true(f"cover thread, {side}: ends at the inner face of its side wall",
+                      end is not None and any(x * sign > width / 2 - 4 and abs(x - end) < TOL for x in self.inner),
+                      "through the wall and no further; the wall itself is not printed")
         self.gap("cover thread length (the wall is not printed)", "cover tap drill")
 
 

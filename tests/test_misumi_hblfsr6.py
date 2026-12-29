@@ -247,6 +247,20 @@ class Check(unittest.TestCase):
             threads[1] = dict(threads[0])
         self.assertIn('cover thread, +X side, your left', failed('HBLFSR6-C', one_side))
 
+    def test_a_cover_thread_ends_at_the_pocket(self):
+        """One blind thread fails on its own side only; a thread through both walls is in neither of them."""
+        def short(measurement, faces, threads):
+            next(t for t in threads if t['axis_point'][0] > 0)['end'] = 1.0
+
+        def through(measurement, faces, threads):
+            for t in threads:
+                t['end'] = 2 * abs(t['axis_point'][0])
+        self.assertEqual(failed('HBLFSR6-C', short), ['cover thread, +X side, your left: ends at the inner face of its side wall'])
+        names = failed('HBLFSR6-C', through)
+        for side, _ in checker.SIDES:
+            self.assertIn(f'cover thread, {side}', names)
+            self.assertIn(f'cover thread, {side}: ends at the inner face of its side wall', names)
+
     def test_unprinted_sizes_are_gaps(self):
         gaps = [r[1] for r in rows_of('HBLFSR6-C') if label(r[0]) == 'GAP']
         for name in ('foot: slot width', 'upright thickness', 'upright: slot ends and long tab', 'side wall thickness', 'end tabs',
@@ -255,6 +269,11 @@ class Check(unittest.TestCase):
 
 
 class Recipe(unittest.TestCase):
+    def test_cover_threads_run_one_wall_each(self):
+        """The two cover bores share one axis: SolidCraft runs a `full` thread along both when nothing stands between them."""
+        threads = [c['params'] for c in recipe_of(DESIGN) if c['command'] == 'solid.thread']
+        self.assertEqual([(t['extent'], t.get('length')) for t in threads], [('length', 'rib')] * 2)
+
     def test_thread_picks(self):
         self.assertEqual(thread_picks.check_picks(self, recipe_of(DESIGN), DESIGN), 2)
 
