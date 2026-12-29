@@ -9,25 +9,28 @@ permissions: { contents: read }
 jobs:
   probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
+    timeout-minutes: 60
     env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: python3 -m pip install pillow==13.0.0
       - run: |
-          for v in 0.57.0 ${{ inputs.sc_ver }}; do
-            gh release download "v$v" --repo tangency-labs/solidcraft --pattern "solidcraft-$v-linux-x86_64.tar.gz" --dir "$RUNNER_TEMP/sc"
-            tar -xzf "$RUNNER_TEMP/sc/solidcraft-$v-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/sc"
-          done
+          v=${{ inputs.sc_ver }}
+          gh release download "v$v" --repo tangency-labs/solidcraft --pattern "solidcraft-$v-linux-x86_64.tar.gz" --dir "$RUNNER_TEMP/sc"
+          tar -xzf "$RUNNER_TEMP/sc/solidcraft-$v-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/sc"
           gh release download v0.5.9 --pattern part-generators-0.5.9.zip --dir "$RUNNER_TEMP/old"
-      - name: packages of this commit
+          gh release download v0.3.0 --pattern part-generators-0.3.0.zip --dir "$RUNNER_TEMP/old"
+      - name: installer
         run: |
-          export SC_CLI="$RUNNER_TEMP/sc/solidcraft-0.57.0-linux-x86_64/bin/solidcraft-cli" SC_VER=0.57.0
-          time python3 probe/pack.py "$RUNNER_TEMP/new"
-          (cd "$RUNNER_TEMP/new" && zip -qr9 ../small.zip . && ls -l ../small.zip && zipinfo -t ../small.zip)
-      - name: update
+          bash probe/installer/fetch.sh "v${{ inputs.sc_ver }}"
+          rustup toolchain install 1.100.1 --profile minimal
+          cd probe/installer && cargo +1.100.1 build --release
+          for v in 0.3.0 0.5.9; do ./target/release/installer-probe "$RUNNER_TEMP/old/part-generators-$v.zip" "$RUNNER_TEMP/libs" "$v"; done
+          find "$RUNNER_TEMP/libs" -maxdepth 2
+      - name: loading
+        if: always()
         run: |
-          export SC_CLI="$RUNNER_TEMP/sc/solidcraft-${{ inputs.sc_ver }}-linux-x86_64/bin/solidcraft-cli" SC_VER=${{ inputs.sc_ver }} XDG_DATA_HOME="$RUNNER_TEMP/data"
-          python3 -u probe/update.py "$RUNNER_TEMP/old/part-generators-0.5.9.zip" "$RUNNER_TEMP/new" "$RUNNER_TEMP/work"
+          export SC_CLI="$RUNNER_TEMP/sc/solidcraft-${{ inputs.sc_ver }}-linux-x86_64/bin/solidcraft-cli"
+          command -v /usr/bin/time || sudo apt-get install -y time
+          nproc; python3 -u probe/load.py "$RUNNER_TEMP/load"

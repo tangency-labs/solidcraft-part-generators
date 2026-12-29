@@ -1,0 +1,6 @@
+[package]
+name = "installer-probe"
+version = "0.0.0"
+edition = "2024"
+[dependencies]
+zip = { version = "=9.1.3", default-features = false, features = ["deflate"] }
