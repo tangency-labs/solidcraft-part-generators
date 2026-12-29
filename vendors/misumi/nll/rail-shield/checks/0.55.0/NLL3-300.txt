@@ -1,0 +1,30 @@
+== NLL3-300
+PASS      one closed body                                                                                   spec         1  got          1           [S1 2019 US p.1204]
+PASS      L envelope                                                                                        spec       305  got   300.0000  +-5      [S1 2019 US p.1204] printed limits
+PASS      overall width envelope                                                                            spec         5  got     5.0000  +-0.005  [S1 2019 US p.1204] nominal; no manufacturing tolerance inferred
+PASS      overall height envelope                                                                           spec        20  got    20.0000  +-0.005  [S1 2019 US p.1204] nominal; no manufacturing tolerance inferred
+PASS      origin X                                                                                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.1204] orientation convention
+PASS      origin Y                                                                                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.1204] orientation convention
+PASS      origin Z                                                                                          spec         0  got     0.0000  +-0.005  [S1 2019 US p.1204] orientation convention
+PASS      start end (-X) planes                                                                             spec         1  got          1           [S1 2019 US p.1204]
+PASS      start end (-X) position 1                                                                         spec         0  got     0.0000  +-0.005  [S1 2019 US p.1204]
+PASS      far end (+X) planes                                                                               spec         1  got          1           [S1 2019 US p.1204]
+PASS      far end (+X) position 1                                                                           spec       300  got   300.0000  +-0.005  [S1 2019 US p.1204]
+PASS      outside vertical leg (-Y) planes                                                                  spec         1  got          1           [S1 2019 US p.1204]
+PASS      outside vertical leg (-Y) position 1                                                              spec         0  got     0.0000  +-0.005  [S1 2019 US p.1204]
+PASS      inside vertical wall (+Y) planes                                                                  spec         1  got          1           [S1 2019 US p.1204]
+PASS      inside vertical wall (+Y) position 1                                                              spec         3  got     3.0000  +-0.005  [S1 2019 US p.1204]
+PASS      free lip tip (+Y) planes                                                                          spec         1  got          1           [S1 2019 US p.1204]
+PASS      free lip tip (+Y) position 1                                                                      spec         5  got     5.0000  +-0.005  [S1 2019 US p.1204]
+PASS      vertical leg bottom (-Z) planes                                                                   spec         1  got          1           [S1 2019 US p.1204]
+PASS      vertical leg bottom (-Z) position 1                                                               spec         0  got     0.0000  +-0.005  [S1 2019 US p.1204]
+PASS      underside of top lip (-Z) planes                                                                  spec         1  got          1           [S1 2019 US p.1204]
+PASS      underside of top lip (-Z) position 1                                                              spec       -18  got   -18.0000  +-0.005  [S1 2019 US p.1204]
+PASS      outside top lip (+Z) planes                                                                       spec         1  got          1           [S1 2019 US p.1204]
+PASS      outside top lip (+Z) position 1                                                                   spec        20  got    20.0000  +-0.005  [S1 2019 US p.1204]
+PASS      volume from the printed L section                                                                 spec  1.92e+04  got 19200.0000  +-0.0192 [S1 2019 US p.1204]
+PASS      flat face count                                                                                   spec         8  got          8           [S1 2019 US p.1204]
+PASS      no cylindrical holes                                                                              spec         0  got          0           [S1 2019 US p.1204]
+GAP       Material properties, straightening after delivery in rolls, and surface finish are not geometry.  spec         -  got          -           [S1 2019 US p.1204] never checked
+GAP       number of holes, counted on the page                                                              spec         0  got          -           [S1 p.1204] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+26/26 passed, 2 declared gaps (GAP rows: shown, not counted)

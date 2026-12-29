@@ -1,0 +1,3 @@
+key,width,height,wall,lip,length_min,length_max,length_step,length_lower,length_upper,source,page,status
+3,5,20,3,2,50,9900,1,0,10,S1,1204,published
+5,7,20,5,2,50,9900,1,0,10,S1,1204,published

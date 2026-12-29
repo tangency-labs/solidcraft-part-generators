@@ -1,0 +1,39 @@
+[meta]
+clean_room = "Public catalog page only; no vendor CAD or external geometry."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA catalog 2019 US"
+edition = "2019 US"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1980.pdf"
+sha256 = "b40f8f58f27d2bb2ff3c1d88a86f876d3e91c54c537086e6228032ad41b421b2"
+fetched = "2026-12-25"
+pages = "1980"
+
+[[dimension]]
+id = 1
+item = "Unshrunk inner diameter, wall thickness and length"
+value = ""
+source = ["S1"]
+source_text = "catalog drawing and table"
+page = "1980, accessory drawing and ordering table"
+status = "published"
+note = "data/sizes.csv; nominal No. is not the inner diameter."
+
+[[dimension]]
+id = 2
+item = "Bore tolerance and after-shrinking limits"
+value = ""
+source = ["S1"]
+source_text = "catalog drawing and table"
+page = "1980, accessory drawing and ordering table"
+status = "published"
+note = "data/sizes.csv; recovery dimensions are a declared gap for the unshrunk part."
+
+[[dimension]]
+id = 3
+item = "Material and surface description"
+source = ["S1"]
+page = "1980, accessory material note"
+status = "published"
+note = "data/materials.csv; descriptive properties, never a geometry pass."

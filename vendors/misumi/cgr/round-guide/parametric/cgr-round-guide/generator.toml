@@ -1,0 +1,18 @@
+format = "solidcraft-generator/2"
+id = "cgr-round-guide"
+name = "MISUMI CGR round rod work guides"
+license = "CC0-1.0"
+model = "cgr-round-guide.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["CGR"] }
+tail = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.\\-]" }
+
+[[template]]
+pattern = '{part_type}\-{tail}'
+
+[rows."standard"]
+source = "S1"
+page = "1293"
+status = "needs_review"
+note = "Nominal printed dimensions"

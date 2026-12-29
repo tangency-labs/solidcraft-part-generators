@@ -1,0 +1,4 @@
+key,width,height,length_min,length_max,length_step,length_lower,length_upper,width_min,width_max,width_max_short,short_until,width_lower,width_upper,source,page,status
+0.8,200,0.8,50,800,1,-0.5,0.5,50,800,500,200,0,1,S1,1207,published
+1.0,200,1,50,800,1,-0.5,0.5,50,800,500,200,0,1,S1,1207,published
+1.5,200,1.5,50,800,1,-0.5,0.5,50,800,500,200,0,1,S1,1207,published
