@@ -1,0 +1,314 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "CMFB",
+        "unit": "text",
+        "comment": "Ordering code field"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "size_code",
+        "expression": "12",
+        "unit": "text",
+        "comment": "Ordering code field"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "value_code",
+        "expression": "25",
+        "unit": "text",
+        "comment": "Ordered integer as written"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "height",
+        "expression": "25",
+        "unit": "mm",
+        "comment": "Ordered whole-millimeter value; cited size range"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_d",
+        "expression": "12",
+        "unit": "mm",
+        "comment": "Printed table dimension; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "top_add",
+        "expression": "11",
+        "unit": "mm",
+        "comment": "Printed table dimension; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thickness",
+        "expression": "12",
+        "unit": "mm",
+        "comment": "Printed table dimension; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width",
+        "expression": "44",
+        "unit": "mm",
+        "comment": "Printed table dimension; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pitch",
+        "expression": "28",
+        "unit": "mm",
+        "comment": "Printed table dimension; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_d",
+        "expression": "6.5",
+        "unit": "mm",
+        "comment": "Printed table dimension; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "counter_d",
+        "expression": "11",
+        "unit": "mm",
+        "comment": "Printed table dimension; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "counter_t",
+        "expression": "11",
+        "unit": "mm",
+        "comment": "Printed table dimension; see sources.toml"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "CMF standard follower brackets"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "thickness",
+        "width": "width",
+        "height": "height+top_add",
+        "corner": [
+          0,
+          "-width/2",
+          0
+        ],
+        "operation": "new",
+        "body_name": "Main",
+        "name": "Blank"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "thickness+2",
+        "base": [
+          -1,
+          0,
+          "height"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "targets": [
+          "Main"
+        ],
+        "name": "FollowerBore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "mount_d",
+        "height": "height+top_add+2",
+        "base": [
+          "thickness/2",
+          "-pitch/2",
+          -1
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Main"
+        ],
+        "name": "MountLeft"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counter_d",
+        "height": "counter_t+1",
+        "base": [
+          "thickness/2",
+          "-pitch/2",
+          "height+top_add-counter_t"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Main"
+        ],
+        "name": "CounterboreLeft"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "mount_d",
+        "height": "height+top_add+2",
+        "base": [
+          "thickness/2",
+          "pitch/2",
+          -1
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Main"
+        ],
+        "name": "MountRight"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counter_d",
+        "height": "counter_t+1",
+        "base": [
+          "thickness/2",
+          "pitch/2",
+          "height+top_add-counter_t"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "targets": [
+          "Main"
+        ],
+        "name": "CounterboreRight"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "part_type",
+          "size_code",
+          "height",
+          "value_code",
+          "bore_d",
+          "top_add",
+          "thickness",
+          "width",
+          "pitch",
+          "mount_d",
+          "counter_d",
+          "counter_t"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "6",
+        "values": {
+          "param:bore_d": "6",
+          "param:top_add": "6",
+          "param:thickness": "10",
+          "param:width": "38",
+          "param:pitch": "24",
+          "param:mount_d": "4.5",
+          "param:counter_d": "7.5",
+          "param:counter_t": "5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8",
+        "values": {
+          "param:bore_d": "8",
+          "param:top_add": "7",
+          "param:thickness": "12",
+          "param:width": "38",
+          "param:pitch": "24",
+          "param:mount_d": "5.5",
+          "param:counter_d": "9.5",
+          "param:counter_t": "6.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10",
+        "values": {
+          "param:bore_d": "10",
+          "param:top_add": "10",
+          "param:thickness": "12",
+          "param:width": "42",
+          "param:pitch": "26",
+          "param:mount_d": "6.5",
+          "param:counter_d": "11",
+          "param:counter_t": "10"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12",
+        "values": {
+          "param:bore_d": "12",
+          "param:top_add": "11",
+          "param:thickness": "12",
+          "param:width": "44",
+          "param:pitch": "28",
+          "param:mount_d": "6.5",
+          "param:counter_d": "11",
+          "param:counter_t": "11"
+        }
+      }
+    },
+    {
+      "command": "config.activate",
+      "params": {
+        "row": "12"
+      }
+    }
+  ]
+}

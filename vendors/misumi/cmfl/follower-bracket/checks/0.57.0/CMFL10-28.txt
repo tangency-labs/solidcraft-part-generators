@@ -1,0 +1,20 @@
+== CMFL10-28
+PASS      one closed part                                      spec         1  got          1           [S1 2019 US p.1082]
+PASS      d follower bore at rear                              spec        10  got    10.0000  +-1e-05  [S1 2019 US p.1082] circular rim at X=0; diameter
+PASS      d follower bore at front                             spec        10  got    10.0000  +-1e-05  [S1 2019 US p.1082] circular rim at X=12; diameter
+PASS      left mounting bottom                                 spec       6.5  got     6.5000  +-1e-05  [S1 2019 US p.1082] circular rim at Z=0; diameter
+PASS      left mounting upper small-bore end                   spec       6.5  got     6.5000  +-1e-05  [S1 2019 US p.1082] circular rim at Z=12; diameter
+PASS      right mounting bottom                                spec       6.5  got     6.5000  +-1e-05  [S1 2019 US p.1082] circular rim at Z=0; diameter
+PASS      right mounting upper small-bore end                  spec       6.5  got     6.5000  +-1e-05  [S1 2019 US p.1082] circular rim at Z=12; diameter
+PASS      T foot TOP                                           spec        12  got    12.0000  +-1e-05  [S1 2019 US p.1082] flat face in this feature region
+PASS      T upright FRONT above foot                           spec        12  got    12.0000  +-1e-05  [S1 2019 US p.1082] flat face in this feature region
+PASS      planar feature faces including floors                spec         8  got          8           [S1 2019 US p.1082]
+PASS      min X location                                       spec         0  got    -0.0000  +-1e-05  [S1 2019 US p.1082]
+PASS      min Y location                                       spec       -21  got   -21.0000  +-1e-05  [S1 2019 US p.1082]
+PASS      min Z location                                       spec         0  got    -0.0000  +-1e-05  [S1 2019 US p.1082]
+PASS      max X location                                       spec        28  got    28.0000  +-1e-05  [S1 2019 US p.1082]
+PASS      max Y location                                       spec        21  got    21.0000  +-1e-05  [S1 2019 US p.1082]
+PASS      max Z location                                       spec        38  got    38.0000  +-1e-05  [S1 2019 US p.1082]
+GAP       omitted details and nongeometric catalog properties  spec  declared  got          -           [S1 2019 US p.1082] Foot projects toward positive X, from the rear plane x=0. W1 is measured from that rear plane. H=h+top. Unspecified edge breaks, material, roughness and finish are not checked; no follower or mounting hardware is included. Never checked.
+PASS      number of holes, counted on the page                 spec         3  got          3           [S1 p.1082] One horizontal round d follower through bore plus TWO vertical plain d1 mounting through holes. Three cylinder cuts match three holes.
+17/17 passed, 1 declared gap (GAP rows: shown, not counted)

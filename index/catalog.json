@@ -5077,6 +5077,95 @@
    "sources_hash": "sha256:28b9ca3707bf5b0cd97391202236b4f3732b96b2a59abd98f3f451d5af3a4ecf"
   },
   {
+   "id": "misumi.cmf.follower-bracket",
+   "name": "MISUMI CMF standard follower brackets",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "CMF standard follower brackets"
+   ],
+   "keywords": [
+    "follower-bracket"
+   ],
+   "prefixes": [
+    "CMFB",
+    "CMF",
+    "CMFS"
+   ],
+   "valid_codes": 12,
+   "matches": [
+    {
+     "id": "cmf-follower-bracket",
+     "generator": "cmf-follower-bracket",
+     "pattern": "^(?P<typ>CMFB|CMFS|CMF)(?P<size>\\d[0-9.]*)-(?P<value>[A-Za-z0-9.]+)(?:-(?P<alt>[A-Za-z0-9]+))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{typ}",
+      "size": "{size}",
+      "alt": "{alt}",
+      "value": "{value}"
+     },
+     "examples": [
+      "CMFB6-25"
+     ],
+     "negative_examples": [
+      "NOTACODE",
+      "CMFLB5-28"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cmf/follower-bracket",
+   "level": "Reviewed",
+   "sources_hash": "sha256:cd85dfd44f0d5ff4f133f293cae31804ca4782880c6a2960d118f588447debf7"
+  },
+  {
+   "id": "misumi.cmfl.follower-bracket",
+   "name": "MISUMI CMFL L-shaped follower brackets",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "CMFL L-shaped follower brackets"
+   ],
+   "keywords": [
+    "follower-bracket"
+   ],
+   "prefixes": [
+    "CMFLB",
+    "CMFL",
+    "CMFLS"
+   ],
+   "valid_codes": 15,
+   "matches": [
+    {
+     "id": "cmfl-follower-bracket",
+     "generator": "cmfl-follower-bracket",
+     "pattern": "^(?P<typ>CMFLB|CMFLS|CMFL)(?P<size>[A-Za-z0-9.]+)-(?P<value>[A-Za-z0-9.]+)(?:-(?P<alt>[A-Za-z0-9]+))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{typ}",
+      "size": "{size}",
+      "alt": "{alt}",
+      "value": "{value}"
+     },
+     "examples": [
+      "CMFLB5-28"
+     ],
+     "negative_examples": [
+      "NOTACODE"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/cmfl/follower-bracket",
+   "level": "Reviewed",
+   "sources_hash": "sha256:c3fd5e0b4d4270c47b0537997ca9f995eb3dd6493a3928ca792c1d707e1d78f5"
+  },
+  {
    "id": "misumi.cmg.pivot-pin",
    "name": "MISUMI precision pivot pins, cotter pin",
    "version": "0.1.0",
@@ -5829,6 +5918,49 @@
    "path": "vendors/misumi/ecrk/rubber-foot",
    "level": "Reviewed",
    "sources_hash": "sha256:e2ad0e837f138e4830975d923f3517c2cc46eb5fbe339bc71f3059f23ca4cc83"
+  },
+  {
+   "id": "misumi.edc.shaft-end-cap",
+   "name": "MISUMI EDC shaft end caps",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "EDC shaft end caps"
+   ],
+   "keywords": [
+    "shaft-end-cap"
+   ],
+   "prefixes": [
+    "EDCB",
+    "EDCM",
+    "EDCS"
+   ],
+   "valid_codes": 27,
+   "matches": [
+    {
+     "id": "edc-shaft-end-cap",
+     "generator": "edc-shaft-end-cap",
+     "pattern": "^(?P<typ>EDCB|EDCM|EDCS)(?P<size>[A-Za-z0-9.]+)(?:-(?P<alt>[A-Za-z0-9]+))?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "part_type": "{typ}",
+      "size": "{size}",
+      "alt": "{alt}"
+     },
+     "examples": [
+      "EDCB10"
+     ],
+     "negative_examples": [
+      "NOTACODE"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/edc/shaft-end-cap",
+   "level": "Reviewed",
+   "sources_hash": "sha256:d7df0375ca1f2365003c53c61c9e06f0deac7cf64bebb3890696e6f27a088d0c"
   },
   {
    "id": "misumi.fjkb.leveling-bolt",
@@ -10312,6 +10444,53 @@
    "path": "vendors/misumi/hflank/anchor-stand",
    "level": "Reviewed",
    "sources_hash": "sha256:21cab6aa9d6755e3099dde9809558f4ac229eeb83cb1108a4039fcfbdddafdb6"
+  },
+  {
+   "id": "misumi.hfpal.composite-cover",
+   "name": "MISUMI standard composite cover panels",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Composite cover panels",
+    "Rectangular plate"
+   ],
+   "keywords": [
+    "panel",
+    "plate",
+    "cover",
+    "machine frame"
+   ],
+   "prefixes": [
+    "HFPAL",
+    "HFPALT",
+    "HFPSTW",
+    "HFPSTB",
+    "HFPSLW",
+    "HFPAPA",
+    "HFPAPB"
+   ],
+   "valid_codes": 5,
+   "matches": [
+    {
+     "id": "standard-rectangle",
+     "generator": "hfpal-standard-rectangle",
+     "pattern": "^(HFPAL|HFPALT|HFPSTW|HFPSTB|HFPSLW|HFPAPA|HFPAPB)[A-Z0-9.-]+$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "HFPAL-3-600-400"
+     ],
+     "negative_examples": [
+      "UNRELATED1"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/hfpal/composite-cover",
+   "level": "Reviewed",
+   "sources_hash": "sha256:149f9d053dae958cac7028f3928b210c135c4b8863bc9377e5437231a1db9857"
   },
   {
    "id": "misumi.hfs.extrusion",
@@ -17510,6 +17689,173 @@
    "sources_hash": "sha256:6c4f4ea34fdf9b2ec9f357500094f0c399c9abcc1f9e84b374e4b8e2c5eb9e36"
   },
   {
+   "id": "misumi.paal.aluminum-panel",
+   "name": "MISUMI standard aluminum panels",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Aluminum panels",
+    "Rectangular plate"
+   ],
+   "keywords": [
+    "panel",
+    "plate",
+    "cover",
+    "machine frame"
+   ],
+   "prefixes": [
+    "PAAL"
+   ],
+   "valid_codes": 5,
+   "matches": [
+    {
+     "id": "standard-rectangle",
+     "generator": "paal-standard-rectangle",
+     "pattern": "^(PAAL)[A-Z0-9.-]+$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "PAAL-600-400-1"
+     ],
+     "negative_examples": [
+      "UNRELATED1"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/paal/aluminum-panel",
+   "level": "Reviewed",
+   "sources_hash": "sha256:9ceccd8342edf621c3f4da415394a33caa812f417c81aa7534090adb23778b23"
+  },
+  {
+   "id": "misumi.past.steel-panel",
+   "name": "MISUMI standard steel panels",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Steel panels",
+    "Rectangular plate"
+   ],
+   "keywords": [
+    "panel",
+    "plate",
+    "cover",
+    "machine frame"
+   ],
+   "prefixes": [
+    "PAST"
+   ],
+   "valid_codes": 3,
+   "matches": [
+    {
+     "id": "standard-rectangle",
+     "generator": "past-standard-rectangle",
+     "pattern": "^(PAST)[A-Z0-9.-]+$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "PAST-600-400-1"
+     ],
+     "negative_examples": [
+      "UNRELATED1"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/past/steel-panel",
+   "level": "Reviewed",
+   "sources_hash": "sha256:bd757b57677bb89587b67917f0df9e397c548be5721246dc64de8d7057e58beb"
+  },
+  {
+   "id": "misumi.pasus.stainless-panel",
+   "name": "MISUMI standard stainless steel panels",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Stainless steel panels",
+    "Rectangular plate"
+   ],
+   "keywords": [
+    "panel",
+    "plate",
+    "cover",
+    "machine frame"
+   ],
+   "prefixes": [
+    "PASUS",
+    "PHSUS",
+    "PMSUS"
+   ],
+   "valid_codes": 15,
+   "matches": [
+    {
+     "id": "standard-rectangle",
+     "generator": "pasus-standard-rectangle",
+     "pattern": "^(PASUS|PHSUS|PMSUS)[A-Z0-9.-]+$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "PASUS-600-400-0.8"
+     ],
+     "negative_examples": [
+      "UNRELATED1"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pasus/stainless-panel",
+   "level": "Reviewed",
+   "sources_hash": "sha256:419bc75ef5f4f2f0976a38cbf27130e8cd843d0e11ee3ea121229de169e75030"
+  },
+  {
+   "id": "misumi.pbd.plywood-board",
+   "name": "MISUMI standard rectangular plywood boards",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Rectangular plywood boards",
+    "Rectangular plate"
+   ],
+   "keywords": [
+    "panel",
+    "plate",
+    "cover",
+    "machine frame"
+   ],
+   "prefixes": [
+    "PBD",
+    "MPBD"
+   ],
+   "valid_codes": 6,
+   "matches": [
+    {
+     "id": "standard-rectangle",
+     "generator": "pbd-standard-rectangle",
+     "pattern": "^(PBD|MPBD)[A-Z0-9.-]+$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "PBD12-600-400"
+     ],
+     "negative_examples": [
+      "UNRELATED1"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pbd/plywood-board",
+   "level": "Reviewed",
+   "sources_hash": "sha256:0de9c0747f97cf2ad6058e9e82c30ae912c48e8adb314db707b1aea825fca84c"
+  },
+  {
    "id": "misumi.pbt.pillow-block",
    "name": "MISUMI cast pillow blocks and diamond flange units (PBT, PBR, HBT, HBR, PDR, PDB and PDRCP)",
    "version": "0.1.0",
@@ -18486,6 +18832,56 @@
    "path": "vendors/misumi/pxa/indexing-plunger",
    "level": "Reviewed",
    "sources_hash": "sha256:320d7973efab8f6e514490cf860a8ce3d4d7bb31eef6cd617e051ebfa4ab8fee"
+  },
+  {
+   "id": "misumi.pya.pet-plate",
+   "name": "MISUMI standard PET plates",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Pet plates",
+    "Rectangular plate"
+   ],
+   "keywords": [
+    "panel",
+    "plate",
+    "cover",
+    "machine frame"
+   ],
+   "prefixes": [
+    "PYA",
+    "PYBA",
+    "PYDA",
+    "PYTA",
+    "PYBTA",
+    "L-PYA",
+    "L-PYBA",
+    "L-PYDA",
+    "L-PYTA",
+    "L-PYBTA"
+   ],
+   "valid_codes": 25,
+   "matches": [
+    {
+     "id": "standard-rectangle",
+     "generator": "pya-standard-rectangle",
+     "pattern": "^(PYA|PYBA|PYDA|PYTA|PYBTA|L-PYA|L-PYBA|L-PYDA|L-PYTA|L-PYBTA)[A-Z0-9.-]+$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "PYA-600-400-1"
+     ],
+     "negative_examples": [
+      "UNRELATED1"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/pya/pet-plate",
+   "level": "Reviewed",
+   "sources_hash": "sha256:792df403bbfeb8fc58a935c1af2a734f2615e97b5e1cad4e307652b9c3f0fbee"
   },
   {
    "id": "misumi.rdoc.rod",

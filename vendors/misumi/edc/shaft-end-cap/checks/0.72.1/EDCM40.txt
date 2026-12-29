@@ -1,0 +1,24 @@
+== EDCM40
+PASS      one closed part                                      spec         1  got          1           [S1 2019 US p.1056]
+PASS      left d through hole                                  spec        14  got    14.0000  +-1e-05  [S1 2019 US p.1056] circular rim at X=0; diameter
+PASS      left outside chamfer rim                             spec        46  got    46.0000  +-1e-05  [S1 2019 US p.1056] circular rim at X=0; diameter
+PASS      left outside chamfer wall                            spec        47  got    47.0000  +-1e-05  [S1 2019 US p.1056] circular rim at X=0.5; diameter
+PASS      right outside chamfer wall                           spec        47  got    47.0000  +-1e-05  [S1 2019 US p.1056] circular rim at X=9.7; diameter
+PASS      right outside chamfer rim                            spec      46.4  got    46.4000  +-1e-05  [S1 2019 US p.1056] circular rim at X=10; diameter
+PASS      right recess mouth                                   spec      40.6  got    40.6000  +-1e-05  [S1 2019 US p.1056] circular rim at X=10; diameter
+PASS      right recess chamfer wall                            spec        40  got    40.0000  +-1e-05  [S1 2019 US p.1056] circular rim at X=9.7; diameter
+PASS      right recess floor D                                 spec        40  got    40.0000  +-1e-05  [S1 2019 US p.1056] circular rim at X=6; diameter
+PASS      right recess floor d                                 spec        14  got    14.0000  +-1e-05  [S1 2019 US p.1056] circular rim at X=6; diameter
+PASS      left end                                             spec         0  got     0.0000  +-1e-05  [S1 2019 US p.1056] flat face in this feature region
+PASS      right end                                            spec        10  got    10.0000  +-1e-05  [S1 2019 US p.1056] flat face in this feature region
+PASS      F recess floor from RIGHT                            spec         6  got     6.0000  +-1e-05  [S1 2019 US p.1056] flat face in this feature region
+PASS      planar feature faces including floors                spec         3  got          3           [S1 2019 US p.1056]
+PASS      min X location                                       spec         0  got    -0.0000  +-1e-05  [S1 2019 US p.1056]
+PASS      min Y location                                       spec     -23.5  got   -23.5000  +-1e-05  [S1 2019 US p.1056]
+PASS      min Z location                                       spec     -23.5  got   -23.5000  +-1e-05  [S1 2019 US p.1056]
+PASS      max X location                                       spec        10  got    10.0000  +-1e-05  [S1 2019 US p.1056]
+PASS      max Y location                                       spec      23.5  got    23.5000  +-1e-05  [S1 2019 US p.1056]
+PASS      max Z location                                       spec      23.5  got    23.5000  +-1e-05  [S1 2019 US p.1056]
+GAP       omitted details and nongeometric catalog properties  spec  declared  got          -           [S1 2019 US p.1056] Recess opens on the right (x=T); its floor is x=T-F. Ds is a reference rim diameter. R0.5max at the internal root is omitted. Surface roughness and finish are not checked; no screws are included. Never checked.
+PASS      number of holes, counted on the page                 spec         1  got          1           [S1 p.1056] One coaxial round d through opening in the back wall, stepped to the D recess opening RIGHT. A recess is not a second hole; one revolved profile produces both steps.
+21/21 passed, 1 declared gap (GAP rows: shown, not counted)

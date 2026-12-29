@@ -1,0 +1,106 @@
+format = "solidcraft-generator/2"
+id = "pasus-standard-rectangle"
+name = "MISUMI standard stainless steel panels"
+license = "CC0-1.0"
+model = "pasus-standard-rectangle.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["PASUS", "PHSUS", "PMSUS"] }
+rest = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.-]" }
+joined = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}\-{rest}'
+
+[[template]]
+pattern = '{part_type}{joined}'
+
+[rows."PASUS-0.8"]
+source = "S1"
+page = "2019 US p.3032"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PASUS-1"]
+source = "S1"
+page = "2019 US p.3032"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PASUS-1.2"]
+source = "S1"
+page = "2019 US p.3032"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PASUS-1.5"]
+source = "S1"
+page = "2019 US p.3032"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PASUS-2"]
+source = "S1"
+page = "2019 US p.3032"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PASUS-2.5"]
+source = "S1"
+page = "2019 US p.3032"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PASUS-3"]
+source = "S1"
+page = "2019 US p.3032"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PHSUS-0.8"]
+source = "S1"
+page = "2019 US p.3032"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PHSUS-1"]
+source = "S1"
+page = "2019 US p.3032"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PHSUS-1.2"]
+source = "S1"
+page = "2019 US p.3032"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PHSUS-1.5"]
+source = "S1"
+page = "2019 US p.3032"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PHSUS-2"]
+source = "S1"
+page = "2019 US p.3032"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PHSUS-2.5"]
+source = "S1"
+page = "2019 US p.3032"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PHSUS-3"]
+source = "S1"
+page = "2019 US p.3032"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"
+
+[rows."PMSUS-1"]
+source = "S1"
+page = "2019 US p.3032"
+status = "needs_review"
+note = "Printed standard rectangle thickness; A and B supplied by the reader within the printed ranges"

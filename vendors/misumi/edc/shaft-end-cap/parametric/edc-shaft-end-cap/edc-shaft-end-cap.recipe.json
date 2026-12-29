@@ -1,0 +1,314 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "EDCB",
+        "unit": "text",
+        "comment": "Ordering code field"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "size_code",
+        "expression": "40",
+        "unit": "text",
+        "comment": "Ordering code field"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outside_d",
+        "expression": "47",
+        "unit": "mm",
+        "comment": "Printed table dimension; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "recess_d",
+        "expression": "40",
+        "unit": "mm",
+        "comment": "Printed table dimension; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thickness",
+        "expression": "10",
+        "unit": "mm",
+        "comment": "Printed table dimension; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "recess_depth",
+        "expression": "4",
+        "unit": "mm",
+        "comment": "Printed table dimension; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_d",
+        "expression": "14",
+        "unit": "mm",
+        "comment": "Printed table dimension; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "left_c",
+        "expression": "0.5",
+        "unit": "mm",
+        "comment": "Printed table dimension; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "right_c",
+        "expression": "0.3",
+        "unit": "mm",
+        "comment": "Printed table dimension; see sources.toml"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "EDC shaft end caps"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "AxialProfile"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            0,
+            "bore_d/2"
+          ],
+          [
+            0,
+            "outside_d/2-left_c"
+          ],
+          [
+            "left_c",
+            "outside_d/2"
+          ],
+          [
+            "thickness-right_c",
+            "outside_d/2"
+          ],
+          [
+            "thickness",
+            "outside_d/2-right_c"
+          ],
+          [
+            "thickness",
+            "recess_d/2+right_c"
+          ],
+          [
+            "thickness-right_c",
+            "recess_d/2"
+          ],
+          [
+            "thickness-recess_depth",
+            "recess_d/2"
+          ],
+          [
+            "thickness-recess_depth",
+            "bore_d/2"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "sketch": "AxialProfile",
+        "axis": "X",
+        "angle": "360 deg",
+        "name": "TurnedProfile",
+        "body_name": "Main"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "part_type",
+          "size_code",
+          "outside_d",
+          "recess_d",
+          "thickness",
+          "recess_depth",
+          "bore_d",
+          "left_c",
+          "right_c"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10",
+        "values": {
+          "param:outside_d": "14",
+          "param:recess_d": "10",
+          "param:thickness": "5",
+          "param:recess_depth": "2",
+          "param:bore_d": "4.5",
+          "param:left_c": "0.5",
+          "param:right_c": "0.3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12",
+        "values": {
+          "param:outside_d": "16",
+          "param:recess_d": "12",
+          "param:thickness": "5",
+          "param:recess_depth": "2",
+          "param:bore_d": "5.5",
+          "param:left_c": "0.5",
+          "param:right_c": "0.3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15",
+        "values": {
+          "param:outside_d": "19",
+          "param:recess_d": "15",
+          "param:thickness": "5",
+          "param:recess_depth": "2",
+          "param:bore_d": "5.5",
+          "param:left_c": "0.5",
+          "param:right_c": "0.3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "17",
+        "values": {
+          "param:outside_d": "21",
+          "param:recess_d": "17",
+          "param:thickness": "7",
+          "param:recess_depth": "3",
+          "param:bore_d": "6.6",
+          "param:left_c": "0.5",
+          "param:right_c": "0.3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20",
+        "values": {
+          "param:outside_d": "26",
+          "param:recess_d": "20",
+          "param:thickness": "7",
+          "param:recess_depth": "3",
+          "param:bore_d": "6.6",
+          "param:left_c": "0.5",
+          "param:right_c": "0.3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25",
+        "values": {
+          "param:outside_d": "31",
+          "param:recess_d": "25",
+          "param:thickness": "7",
+          "param:recess_depth": "3",
+          "param:bore_d": "6.6",
+          "param:left_c": "0.5",
+          "param:right_c": "0.3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "30",
+        "values": {
+          "param:outside_d": "37",
+          "param:recess_d": "30",
+          "param:thickness": "8",
+          "param:recess_depth": "3",
+          "param:bore_d": "9",
+          "param:left_c": "0.5",
+          "param:right_c": "0.3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "35",
+        "values": {
+          "param:outside_d": "42",
+          "param:recess_d": "35",
+          "param:thickness": "10",
+          "param:recess_depth": "4",
+          "param:bore_d": "11",
+          "param:left_c": "0.5",
+          "param:right_c": "0.3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "40",
+        "values": {
+          "param:outside_d": "47",
+          "param:recess_d": "40",
+          "param:thickness": "10",
+          "param:recess_depth": "4",
+          "param:bore_d": "14",
+          "param:left_c": "0.5",
+          "param:right_c": "0.3"
+        }
+      }
+    },
+    {
+      "command": "config.activate",
+      "params": {
+        "row": "40"
+      }
+    }
+  ]
+}

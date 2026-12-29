@@ -1,0 +1,11 @@
+key,thicknesses,a_min,a_max,b_min,b_max,ordered,material,surface,example,source,page,status,ab_tol,large_ab_tol,large_ab_above
+PYA,1|2|3|4|5|8,20,1200,20,1000,yes,PET,Transparent,PYA-600-400-1,S1,3074,published,1,,
+PYBA,3|4|5,20,1200,20,1000,yes,PET,Smoke brown,PYBA-600-400-3,S1,3074,published,1,,
+PYDA,3|5,20,1200,20,1000,yes,PET,Orange,PYDA-600-400-3,S1,3074,published,1,,
+PYTA,3|5,20,1200,20,1000,yes,Antistatic PET,Transparent,PYTA-600-400-3,S1,3074,published,1,,
+PYBTA,3|5,20,1200,20,1000,yes,Antistatic PET,Smoke brown,PYBTA-600-400-3,S1,3074,published,1,,
+L-PYA,3|5,1201,2000,20,1000,yes,PET,Transparent,L-PYA-1201-400-3,S1,3074,published,1,,
+L-PYBA,3|5,1201,2000,20,1000,yes,PET,Smoke brown,L-PYBA-1201-400-3,S1,3074,published,1,,
+L-PYDA,3|5,1201,2000,20,1000,yes,PET,Orange,L-PYDA-1201-400-3,S1,3074,published,1,,
+L-PYTA,3|5,1201,2000,20,1000,yes,Antistatic PET,Transparent,L-PYTA-1201-400-3,S1,3074,published,1,,
+L-PYBTA,3|5,1201,2000,20,1000,yes,Antistatic PET,Smoke brown,L-PYBTA-1201-400-3,S1,3074,published,1,,

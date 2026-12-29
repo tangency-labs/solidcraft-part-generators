@@ -1,0 +1,6 @@
+key,thicknesses,a_min,a_max,b_min,b_max,ordered,material,surface,example,source,page,status,ab_tol,large_ab_tol,large_ab_above
+HFPAL,3,50,1800,50,900,yes,Polyethylene foam with 3004 aluminum alloy surfaces,Silver polyester baked finish,HFPAL-3-600-400,S1,3036,published,1,,
+HFPALT,3,50,1800,50,900,yes,Polyethylene foam with 3004 aluminum alloy surfaces,Ivory antistatic polyester baked finish,HFPALT-3-600-400,S1,3036,published,1,,
+HFPSTW,3,50,1800,50,900,yes,Polyethylene foam with low carbon steel surfaces,White board polyester baked finish,HFPSTW-3-600-400,S1,3036,published,1,,
+HFPSTB,3,50,1800,50,900,yes,Polyethylene foam with 1100 aluminum alloy surfaces,Black polyester baked finish,HFPSTB-3-600-400,S1,3036,published,1,,
+HFPSLW,5,50,1800,50,900,yes,White polyethylene foam with 3004 aluminum alloy surfaces,Silver polyester baked finish,HFPSLW-5-600-400,S1,3036,published,1,,
