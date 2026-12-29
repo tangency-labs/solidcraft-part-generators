@@ -1,0 +1,33 @@
+id = "misumi.cmfl.follower-bracket"
+name = "MISUMI CMFL L-shaped follower brackets"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "CMFLB5-28"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["CMFL L-shaped follower brackets"]
+keywords = ["follower-bracket"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "cmfl-follower-bracket"
+generator = "cmfl-follower-bracket"
+pattern = '^(?P<typ>CMFLB|CMFLS|CMFL)(?P<size>[A-Za-z0-9.]+)-(?P<value>[A-Za-z0-9.]+)(?:-(?P<alt>[A-Za-z0-9]+))?$'
+flags = "i"
+confidence = "exact"
+params = { part_type = "{typ}", size = "{size}", alt = "{alt}", value = "{value}" }
+examples = ["CMFLB5-28"]
+negative_examples = ["NOTACODE"]
+
+[inputs]
+part_type = { choices = ["CMFLB", "CMFL", "CMFLS"] }
+height = { min = 17, max = 64 }
+
+[guarantee]
+not_guaranteed = ["Foot projects toward positive X, from the rear plane x=0. W1 is measured from that rear plane. H=h+top. Unspecified edge breaks, material, roughness and finish are not checked; no follower or mounting hardware is included."]

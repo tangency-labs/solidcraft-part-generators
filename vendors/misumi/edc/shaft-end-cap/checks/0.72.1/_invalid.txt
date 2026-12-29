@@ -1,0 +1,2 @@
+EDCB10-ZZ	EDCB10-ZZ: option ZZ is not printed; use EDCB10 (2019 US catalog p.1056)
+EDCB99	`EDCB99` is not a MISUMI EDC shaft end caps ordering code

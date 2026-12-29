@@ -1,0 +1,14 @@
+PYA-19-20-1	A is outside the printed range 20 to 1200 mm
+PYA-1201-20-1	A is outside the printed range 20 to 1200 mm
+PYA-1200-19-1	B is outside the printed range 20 to 1000 mm
+PYA-1200-1001-1	B is outside the printed range 20 to 1000 mm
+PYA-600-400-9.9	T is not offered for PYA; printed T values: 1|2|3|4|5|8
+PYA-0600-400-1	A and B must be whole millimeters without leading zeros; use PYA-600-400-1
+PYA-600.5-400-1	A and B must be whole millimeters without leading zeros; use PYA-600-400-1
+PYA-SIZE-400-1	A and B must be whole millimeters without leading zeros; use PYA-600-400-1
+PYA-600-SIZE-1	A and B must be whole millimeters without leading zeros; use PYA-600-400-1
+PYA-600-400-SIZE	T is not offered for PYA; printed T values: 1|2|3|4|5|8
+PYA-600-400-1-CN10	Only the unmachined standard rectangle is modeled; use PYA-600-400-1
+PYA4H-600-400-1	Only the unmachined standard rectangle is modeled; use PYA-600-400-1
+PYA-20-21-1	The catalog requires A >= B; exchange A and B
+PYA600-400-1	Only the unmachined standard rectangle is modeled; use PYA-600-400-1

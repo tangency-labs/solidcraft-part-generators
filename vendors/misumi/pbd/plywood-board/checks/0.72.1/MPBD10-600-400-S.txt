@@ -1,0 +1,16 @@
+== MPBD10-600-400-S
+PASS      one closed body                         spec         1  got          1           [S1 2019 US p.3052]
+PASS      rectangular boundary faces              spec         6  got          6           [S1 2019 US p.3052]
+PASS      flat boundary faces                     spec         6  got          6           [S1 2019 US p.3052]
+PASS      A outer face separation                 spec       600  got   600.0000  +-0.5    [S1 2019 US p.3052]
+PASS      A left face position                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.3052] datum position; the reflected solid must not extend behind the datum
+PASS      A right face position                   spec       600  got   600.0000  +-0.5    [S1 2019 US p.3052] datum position; the reflected solid must not extend behind the datum
+PASS      B outer face separation                 spec       400  got   400.0000  +-0.5    [S1 2019 US p.3052]
+PASS      B front face position                   spec         0  got     0.0000  +-0.005  [S1 2019 US p.3052] datum position; the reflected solid must not extend behind the datum
+PASS      B back face position                    spec       400  got   400.0000  +-0.5    [S1 2019 US p.3052] datum position; the reflected solid must not extend behind the datum
+PASS      T outer face separation                 spec        10  got    10.0000  +-0.5    [S1 2019 US p.3052]
+PASS      T bottom face position                  spec         0  got     0.0000  +-0.005  [S1 2019 US p.3052] datum position; the reflected solid must not extend behind the datum
+PASS      T top face position                     spec        10  got    10.0000  +-0.5    [S1 2019 US p.3052] datum position; the reflected solid must not extend behind the datum
+GAP       finish and internal material structure  spec  metadata  got          -           [S1 2019 US p.3052] not geometry; never checked; no finish side is invented
+PASS      number of holes, counted on the page    spec         0  got          0           [S1 p.3052] Zero holes in every supported standard rectangle and its recipe. Optional machined or perforated types are excluded, not silently drawn as plain plates. No holes are implied by thickness or finish.
+13/13 passed, 1 declared gap (GAP rows: shown, not counted)

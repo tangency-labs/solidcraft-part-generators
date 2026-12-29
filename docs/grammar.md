@@ -3346,3 +3346,81 @@ Refused: `ACH6` and `ACH6-KIT` (packs of seven shims, the refusal names the piec
 | Z | 10 to 350 in whole degrees, HPSCZ and HPSCWZ only | p.2168 size table |
 
 Refused: the alterations SC, PC and NC, an angle on the other types, and every size the page does not print.
+
+## misumi.paal.aluminum-panel
+
+`{type}-{A}-{B}-{T}`, for example `PAAL-600-400-1`.
+Source: MISUMI FA catalog 2019 US, pp.3030-3031, Standard Type table.
+Types: PAAL. A and B are whole millimeters in the per-type ranges in `data/types.csv`;
+T is one of that type's selections in `data/sizes.csv`. No A/B ordering restriction is added.
+
+PAALC diamond tread plates, pre-drilled types, countersinks, corner reliefs and all bending and hole-position alterations are not modeled.
+
+## misumi.past.steel-panel
+
+`{type}-{A}-{B}-{T}`, for example `PAST-600-400-1`.
+Source: MISUMI FA catalog 2019 US, pp.3034-3035, Standard Type table.
+Types: PAST. A and B are whole millimeters in the per-type ranges in `data/types.csv`;
+T is one of that type's selections in `data/sizes.csv`. A must be at least B.
+
+Pre-drilled types, countersinks, corner reliefs and hole-position alterations are not modeled.
+
+## misumi.pasus.stainless-panel
+
+`{type}-{A}-{B}-{T}`, for example `PASUS-600-400-0.8`.
+Source: MISUMI FA catalog 2019 US, pp.3032-3033, Standard Type table.
+Types: PASUS, PHSUS, PMSUS. A and B are whole millimeters in the per-type ranges in `data/types.csv`;
+T is one of that type's selections in `data/sizes.csv`. A must be at least B.
+
+Pre-drilled types, countersinks, corner reliefs and hole-position alterations are not modeled. Brush direction is not specified by the catalog.
+
+## misumi.pbd.plywood-board
+
+`{type}{T}-{A}-{B}[-S]`, for example `PBD12-600-400`.
+Source: MISUMI FA catalog 2019 US, pp.3052-3053, Standard Type table.
+Types: PBD, MPBD. A and B are whole millimeters in the per-type ranges in `data/types.csv`;
+T is one of that type's selections in `data/sizes.csv`. No A/B ordering restriction is added.
+The S suffix is required only for MPBD; PBD has no color suffix.
+Rounded, notched and drilled shapes, four-corner cuts and edge chamfer alterations are not modeled.
+
+## misumi.pya.pet-plate
+
+`{type}-{A}-{B}-{T}`, for example `PYA-600-400-1`.
+Source: MISUMI FA catalog 2019 US, pp.3074-3075, Standard Type table.
+Types: PYA, PYBA, PYDA, PYTA, PYBTA, L-PYA, L-PYBA, L-PYDA, L-PYTA, L-PYBTA. A and B are whole millimeters in the per-type ranges in `data/types.csv`;
+T is one of that type's selections in `data/sizes.csv`. A must be at least B.
+
+Pre-drilled types, countersinks, keyholes, thread inserts, blind-joint notches, corner reliefs, corner radii and corner cuts are not modeled. Thin PYSH sheets use different ordering codes and are not offered here.
+
+## misumi.hfpal.composite-cover
+
+`{type}-{T}-{A}-{B}`, for example `HFPAL-3-600-400`.
+Source: MISUMI FA catalog 2019 US, pp.3036-3037, Standard Type table.
+Types: HFPAL, HFPALT, HFPSTW, HFPSTB, HFPSLW. A and B are whole millimeters in the per-type ranges in `data/types.csv`;
+T is one of that type's selections in `data/sizes.csv`. A must be at least B.
+
+HFPSLW is offered at nominal 5 mm thickness. The p.3036 accuracy panel prints +/-0.3 mm and the p.3037 characteristic table prints +/-0.5 mm; neither thickness tolerance is checked. HFPAPA and HFPAPB perforated types, pre-drilled types and hole-position alterations are not modeled.
+
+## misumi.cmf.follower-bracket
+
+`{type}{d}-{h}`, for example `CMFB6-25`. Source: MISUMI FA catalog 2019 US, p.1082.
+
+Prefixes: `CMFB`, `CMF`, `CMFS`. d is 6, 8, 10 or 12. h is respectively 12–25, 15–30, 20–35 or 20–40, in whole millimeters. Mounting counterbores open on top; depth t is measured from that face.
+
+Refused: other sizes, fractional length or height values, and unsupported options. Mounting counterbores d1 open on TOP, depth t measured from z=H. d2 continues through to the bottom. H=h+top. Unspecified edge breaks, material, roughness and finish are not checked; no follower or mounting hardware is included.
+
+## misumi.cmfl.follower-bracket
+
+`{type}{d}-{h}`, for example `CMFLB5-28`. Source: MISUMI FA catalog 2019 US, p.1082.
+
+Prefixes: `CMFLB`, `CMFL`, `CMFLS`. d is 5, 6, 8, 10 or 12. h is respectively 17–28, 17–32, 20–38, 25–52 or 28–64, in whole millimeters. W1 locates the base holes from the rear plane.
+
+Refused: other sizes, fractional length or height values, and unsupported options. Foot projects toward positive X, from the rear plane x=0. W1 is measured from that rear plane. H=h+top. Unspecified edge breaks, material, roughness and finish are not checked; no follower or mounting hardware is included.
+
+## misumi.edc.shaft-end-cap
+
+`{type}{D}`, for example `EDCB10`. Source: MISUMI FA catalog 2019 US, p.1056.
+
+Prefixes: `EDCB`, `EDCM`, `EDCS`. D is 10, 12, 15, 17, 20, 25, 30, 35 or 40. No extra order options are printed. The recess faces right, its depth F measured from the right face.
+
+Refused: other sizes, fractional length or height values, and unsupported options. Recess opens on the right (x=T); its floor is x=T-F. Ds is a reference rim diameter. R0.5max at the internal root is omitted. Surface roughness and finish are not checked; no screws are included.

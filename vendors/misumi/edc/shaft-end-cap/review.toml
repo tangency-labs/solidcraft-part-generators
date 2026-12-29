@@ -1,0 +1,24 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:d7df0375ca1f2365003c53c61c9e06f0deac7cf64bebb3890696e6f27a088d0c"
+method = "Inspected the local catalog drawings with pypdfium2 and recorded dimension endpoints, sides and hole counts before opening the generator folders; sealed those notes. Compared every data CSV cell by script with the separate sealed reading or explicit page-based derivations and metadata, and reread differing cells and correction rows on enlarged page images. Read the current recipes, code readers, checker sources, row maps and README against those features. Rechecked the page 1086 length endpoints on a larger rendering after the initial notes. Supplied PDF hashes match the cited editions. Nothing was built; no SolidCraft, geometric check, lint or test was run. Hole counts describe the page, not a measured solid."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Page 1056: all nine D/D1/Ds/T/F/d rows and C0.5/C0.3 agree. The recess opens RIGHT at x=T; its floor is T-F. The recipe realizes Ds at the outer chamfer rim, D1-0.6, rather than adding an undimensioned land. For D10 the floor is x3, for D40 it is x6. One coaxial hole continues through the back wall. The omitted internal root radius is a maximum, not a selected size."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Page 1056: EDCB and EDCM use carbon steel with black oxide or electroless nickel; EDCS uses stainless steel. Treatment is descriptive only."
+
+[[holes]]
+codes = "EDC(B|M|S)[0-9]+"
+holes = 1
+source = "S1"
+page = "1056"
+note = "One coaxial round d through opening in the back wall, stepped to the D recess opening RIGHT. A recess is not a second hole; one revolved profile produces both steps."

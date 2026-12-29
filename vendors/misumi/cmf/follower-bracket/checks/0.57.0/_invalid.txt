@@ -1,0 +1,9 @@
+CMFB6-11	CMFB6-11: height is outside the printed range 12 to 25 (2019 US catalog p.1082)
+CMFB6-26	CMFB6-26: height is outside the printed range 12 to 25 (2019 US catalog p.1082)
+CMFB6-12.5	CMFB6-12.5: use whole millimeters for height (2019 US catalog p.1082)
+CMFB6-A	CMFB6-A: use whole millimeters for height (2019 US catalog p.1082)
+CMFB6-0	CMFB6-0: use whole millimeters for height (2019 US catalog p.1082)
+CMFB6-000	CMFB6-000: use whole millimeters for height (2019 US catalog p.1082)
+CMFB6-9999999999999999999	CMFB6-9999999999999999999: use whole millimeters for height (2019 US catalog p.1082)
+CMFB6-25-ZZ	CMFB6-25-ZZ: option ZZ is not printed; use CMFB6-25 (2019 US catalog p.1082)
+CMFB99-25	`CMFB99-25` is not a MISUMI CMF standard follower brackets ordering code

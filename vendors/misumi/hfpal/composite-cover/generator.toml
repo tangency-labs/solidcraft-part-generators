@@ -1,0 +1,34 @@
+id = "misumi.hfpal.composite-cover"
+name = "MISUMI standard composite cover panels"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HFPAL-3-600-400"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Composite cover panels", "Rectangular plate"]
+keywords = ["panel", "plate", "cover", "machine frame"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "standard-rectangle"
+generator = "hfpal-standard-rectangle"
+pattern = '^(HFPAL|HFPALT|HFPSTW|HFPSTB|HFPSLW|HFPAPA|HFPAPB)[A-Z0-9.-]+$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["HFPAL-3-600-400"]
+negative_examples = ["UNRELATED1"]
+
+[inputs]
+part_type = { choices = ["HFPAL", "HFPALT", "HFPSTW", "HFPSTB", "HFPSLW"] }
+A = { min = 50, max = 1800 }
+B = { min = 50, max = 900 }
+
+[guarantee]
+not_guaranteed = ["HFPSLW is offered at nominal 5 mm thickness. The accuracy panel on p.3036 prints +/-0.3 mm and the characteristic table on p.3037 prints +/-0.5 mm; both are disclosed, and neither thickness tolerance is checked. HFPAPA and HFPAPB perforated types, pre-drilled types and hole-position alterations are not modeled.", "Only standard unmachined rectangles are modeled. No dimensions are scaled. Material, coating, surface roughness and internal layers are metadata only; no finish side is assigned when the catalog gives no geometric datum."]

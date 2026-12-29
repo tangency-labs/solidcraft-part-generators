@@ -1,0 +1,4 @@
+key,thicknesses,a_min,a_max,b_min,b_max,ordered,material,surface,example,source,page,status,ab_tol,large_ab_tol,large_ab_above
+PASUS,0.8|1|1.2|1.5|2|2.5|3,50,1200,50,1000,yes,304 stainless steel,One side #400 ground,PASUS-600-400-0.8,S1,3032,published,.5,1,1000
+PHSUS,0.8|1|1.2|1.5|2|2.5|3,50,1200,50,1000,yes,304 stainless steel,Brushed marks,PHSUS-600-400-0.8,S1,3032,published,.5,1,1000
+PMSUS,1,50,800,50,800,yes,304 stainless steel,One side mirror finish,PMSUS-600-400-1,S1,3032,published,.5,1,1000
