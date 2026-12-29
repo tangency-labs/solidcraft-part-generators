@@ -373,7 +373,7 @@ class Recipe(unittest.TestCase):
         self.assertEqual(built, rows)
 
     def test_scaled_and_reference_sizes_are_gaps_and_never_passes(self):
-        for code, words in (('BVGH2', ('D at the corner', 'K land', '(G)/2', '(H)', 'material')), ('BVGBS1-E', ('chamfers', 'material')),
+        for code, words in (('BVGH2', ('(D) between E and F', 'K land', '(G)/2', '(H)', 'material')), ('BVGBS1-E', ('chamfers', 'material')),
                             ('BVGTNL2-1790', ('round nose', 'inner corner', 'material')), ('BVGUR25-90', ('W/2', 'radius of the round edges', 'material')),
                             ('BVGU25-90', ('threads of the plate', 'washers', 'K land'))):
             verdicts = results(code, build(code))

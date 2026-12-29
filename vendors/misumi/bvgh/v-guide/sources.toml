@@ -23,7 +23,7 @@ source = ["S1"]
 source_text = "printed table and wheel drawing"
 page = "724 table and drawing of the 90 degree V-guide wheel"
 status = "published"
-note = "data/wheels.csv. D is printed between the points E and F of the drawing, where the relief walls end, and equals two MDW Inside. (G) and (H) are reference sizes. K is printed as 0.229 for every size, while MDW Inside + MDW Outside - A gives 0.228, 0.203 and 0.305 for No. 1, 2 and 3; those three sizes are kept. The note below the table changes the seal of BVGHS No. 2 and 3."
+note = "data/wheels.csv. D +-0.051 is dimensioned on the side view at the corners of bevel and side face and equals two MDW Inside; between the points E and F, where the relief walls end, the page prints (D) in parentheses, a reference size. (G) and (H) are reference sizes. K is printed as 0.229 for every size, while MDW Inside + MDW Outside - A gives 0.228, 0.203 and 0.305 for No. 1, 2 and 3; those three sizes are kept. The note below the table changes the seal of BVGHS No. 2 and 3."
 
 [[dimension]]
 id = 2

@@ -127,9 +127,9 @@ def wheel_rows(rows, name, size, faces, edges, src, round_floor=True):
         rows.num(at + "MDW Outside, where the extended outer bevels meet", size["mdw_outside"], tip + bevel * land_out if bevel else None, TOL, src)
         rows.num(at + "inner flank, half of the 90 degrees", 45, math.degrees(math.atan(1 / flank)) if flank else None, .1, src)
         rows.num(at + "outer bevel, 45 degrees", 45, math.degrees(math.atan(1 / bevel)) if bevel else None, .1, src)
-        rows.gap(at + "D at the corner of bevel and side face", size["D"], twice(corner), src, "the page dimensions D between E and F, not at this corner")
+        rows.num(at + "D at the corner of bevel and side face", size["D"], twice(corner), DRAWING["wheel_D_tolerance"], src, "printed +-0.051")
         if round_floor:
-            rows.num(at + "D between E and F, where the relief walls end", size["D"], twice(wall), DRAWING["wheel_D_tolerance"], src, "printed +-0.051")
+            rows.gap(at + "(D) between E and F, where the relief walls end", size["D"], twice(wall), src, "printed in parentheses here, a reference size")
         rows.gap(at + "K land", size["K"], less(land_out, land_in), src,
                  "one K is printed for all sizes; A, MDW Inside and MDW Outside give MDW Inside + MDW Outside - A, and these fit sizes are kept")
         rows.gap(at + "(G)/2 relief groove", size["G"] / 2, relief, src, "a printed reference size, subject to change")

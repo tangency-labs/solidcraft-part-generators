@@ -2,14 +2,14 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer (second reader)"
 author = "AI writing lane"
 date = "2026-12-29"
-commit = "7c5c1f5a0522e8455cbf59f6fc0797cfc9ce95bd"
-sources_hash = "sha256:cc6f33a6e94294074d4abfec75b25255260d4a84beb29047a07ec2a921c0a2f2"
+commit = "1cbc406b88c357d84c64407aaa18b99669d6c39a"
+sources_hash = "sha256:5de0699f24f9deda6fc956a64323ea32fabe62e7ee34c60f113bd9e44b29caeb"
 method = "Pages 724, 725 and 2378 rendered large from the pinned PDFs and read cell by cell (every table, every drawing dimension, the hole counts) before any file of the generator was opened; then data/, sources.toml, the recipes, the code parser, src/check.py and the README were compared with that reading. The scaled track nose was compared by eye and pixel count on a 9x render. No geometry was built and no SolidCraft tool was run."
 
 [[row]]
 id = 1
 verdict = "agree"
-note = "All cells of data/wheels.csv match the printed table: A, B, d, D, MDW Inside and Outside, (G), (H), one merged K 0.229, loads, seals. A, MDW Inside and MDW Outside give lands of 0.228, 0.203 and 0.305 mm, so K fits No. 1 only. The page dimensions D between E and F at the groove; the row of src/check.py that measures D at the corner of bevel and side face checks a place the page does not dimension."
+note = "All cells of data/wheels.csv match the printed table: A, B, d, D, MDW Inside and Outside, (G), (H), one merged K 0.229, loads, seals. A, MDW Inside and MDW Outside give lands of 0.228, 0.203 and 0.305 mm, so K fits No. 1 only, as the note says. The drawing dimensions D twice: (D), in parentheses, between E and F in the groove detail, and D +-0.051 on the side view, whose lines are at the corners of bevel and side face. src/check.py declares the corner row a GAP and says the page does not dimension D there; that is wrong (it followed an earlier mistaken remark of this review) and the row should be compared again."
 
 [[row]]
 id = 2
@@ -38,8 +38,8 @@ note = "max. R0.254 at the inner corner under the lip."
 
 [[row]]
 id = 7
-verdict = "disagree"
-note = "The values match, but page 725 prints W in parentheses in the drawing and in the table, a reference size. src/check.py passes 'W/2, center line to the round edge' for BVGUR and BVGURS as a printed size; it must be a GAP row and the note here should say reference."
+verdict = "agree"
+note = "The values match. W is printed in parentheses on page 725 and plain on page 724; the note says reference, and src/check.py declares it a GAP for BVGUR and BVGURS and compares it for the rail of a set."
 
 [[row]]
 id = 8
@@ -64,7 +64,7 @@ note = "CB3-22: head 5.5 by 3; CB6-25: head 10 by 6; both lengths are in the ful
 [[row]]
 id = 12
 verdict = "agree"
-note = "Not printed, marked approximate. The shortest BV2GU lengths do not in fact depend on the 5 mm: any gap from 0 to 15 mm gives the same 140 and 240."
+note = "Not printed, marked approximate. The shortest BV2GU lengths, 140 and 240, are the same for any gap from 0 to 15 mm, as the note says."
 
 [[holes]]
 codes = 'BVGH[ST]?[123]'

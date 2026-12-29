@@ -2,8 +2,8 @@ reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer (second reader)"
 author = "AI writing lane"
 date = "2026-12-29"
-commit = "7c5c1f5a0522e8455cbf59f6fc0797cfc9ce95bd"
-sources_hash = "sha256:893ca2cdf45964a81cf6347e19da6050e67f039228e5235650190d902f30fade"
+commit = "1cbc406b88c357d84c64407aaa18b99669d6c39a"
+sources_hash = "sha256:4794efa29a278c8987b1f192c8d76b1a3aedf1b21d11f3227784069c41eca036"
 method = "Pages 2736 and 2737 rendered large from the pinned PDF and read (tables, every drawing dimension with the ends of its lines, holes) before any file of the generator was opened; scaled sizes compared with the vector paths of the side and back views. Then data/, sources.toml, the recipe, the code parser, src/check.py and the README were compared with that reading. No geometry was built and no SolidCraft tool was run."
 
 [[row]]
@@ -14,7 +14,7 @@ note = "28 and 28 from the corner of the mounting faces, 20 wide (10 + 10), M5 a
 [[row]]
 id = 2
 verdict = "agree"
-note = "4.5 is printed only at the toe of the isometric view; its lines run from the bottom corner of the toe to a place on the toe's side face, where no pocket floor can be seen. The SR6 side view draws the floor 4.0 high and the toe's front edge about 2.5 to 3.1 high, so neither is 4.5. Foot thickness is the better reading (the HBLFSH6 side view on page 2737 dimensions the same 4.5 to its floor), but the SR6 drawing alone does not prove it, and the note of sources.toml words it too firmly."
+note = "4.5 is printed only at the toe of the isometric view; the SR6 side view draws the floor 4.0 high and the toe's front edge about 2.5 to 3.1 high. Foot thickness is the better reading (the HBLFSH6 side view on page 2737 dimensions 4.5 to its floor) but the SR6 drawing alone does not prove it, as the note says."
 
 [[row]]
 id = 3
@@ -44,12 +44,12 @@ note = "C and all seven sets are listed for HBLFSR6."
 [[row]]
 id = 8
 verdict = "agree"
-note = "The parts are left out on purpose. For HBLFSH6 the two dia 6.3 can be the two ends of its foot slot (13 and 23 from the back), so the page need not contradict itself with dia 6.2; the reason in data/not_made.csv should not rest on that alone."
+note = "The parts are left out on purpose. The reason for HBLFSH6 is true of page 2737. Unprinted walls and toe alone would not set it apart from HBLFSR6, which is scaled; what does is that no view of HBLFSH6 shows the width of its tabs."
 
 [[row]]
 id = 9
-verdict = "disagree"
-note = "The height of the upright's long tab, 4.0, is taken from the 4 printed for the foot's tab, another feature; the side view draws this tab about 4.8 high. An unprinted size is scaled from its own drawing or left out. The other scaled values agree within the reading accuracy."
+verdict = "agree"
+note = "The upright's long tab, 4.8, is scaled from its own side view (4.96 pt at 1.0335 pt/mm, rounded down). That view draws the foot's tab, printed 4, at the same height, so the real tab may be lower; the size is marked as measured. The other scaled values agree within the reading accuracy."
 
 [[holes]]
 codes = 'HBLFSR6(-(SET|SST|SEU|SSU|SEP|SSP|SEC))?'

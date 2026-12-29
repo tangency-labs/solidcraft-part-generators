@@ -20,7 +20,7 @@ alterations are screw and nut sets; they are stated in the part properties and a
 - `HBLFSNK6`, `HBLFSNE6`: the side views draw hollows about 2.5 mm deep behind both 4.5 mm legs, and no view prints or shows how wide they
   are. A solid leg would be the wrong part. The page draws the tabs of `HBLFSNK6` under the foot and those of `HBLFSNE6` behind the
   upright; on the 5 series page `HBLFSNK5` and `HBLFSNE5` are the other way round.
-- `HBLFSH6`: the page prints no thickness for its upright and side walls, no size for the corner of its toe and no outline of its tabs.
+- `HBLFSH6`: the page prints no thickness for its upright and side walls, no size for the corner of its toe, and no view shows how wide its tabs are.
 - `HABL6`: a set of a joint plate, a joint bracket and a screw. The hook that grips the slot, the thickness of the bracket's arms, the
   bends of the plate and how the parts sit in each other are not printed.
 
