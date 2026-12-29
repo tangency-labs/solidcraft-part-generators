@@ -8,7 +8,7 @@ file in the index (`libraries/<publisher>/<library>.json`); the Workshop reads t
 This repository ships such a release, in two kinds of files:
 
 - **The library**, `part-generators-<version>.zip`: the generator packages, under `Catalog parts/Generators/`, and one
-  ready-made part of each generator (the middle code of `codes.txt`). This is the one listing in the index. Installing it makes
+  ready-made design (`.sc`, no STEP file) of each generator (the middle code of `codes.txt`). This is the one listing in the index. Installing it makes
   the packages available to **Insert From Ordering Code**; the Parts Library panel hides package folders and shows the parts. Host-side Python checkers and build scripts are not shipped.
 - **The packs**, `catalog-parts-<pack>-<version>.zip`: every valid code of every Checked (or higher) generator's `codes.txt` as a
   native design and a STEP file, each spec-checked on the file shipped. They are downloads on the same GitHub release and are not
@@ -81,7 +81,7 @@ catalog-parts-<pack>-<version>.zip
 part-generators-<version>.zip
 └── Catalog parts/
     ├── README.md  LICENSE
-    ├── <Vendor>/<SERIES> <generator>/   one part, laid out as in a pack
+    ├── <Vendor>/<SERIES> <generator>/   one part, laid out as in a pack, without the STEP file
     └── Generators/<id>/
         ├── generator.toml
         ├── generator.rhai (when used)

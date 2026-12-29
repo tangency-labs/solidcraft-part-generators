@@ -410,8 +410,8 @@ vendors = ["w"]
         library = names["parts-2.3.4"]
         parts = {n for n in library if n.endswith((".sc", ".step")) and not n.startswith("Catalog/Generators/")}
         self.assertEqual({n.split("/")[1] for n in parts}, {"V", "W"})
-        self.assertEqual(len(parts), 4, "one part of each family, as .sc and STEP")
-        self.assertLessEqual({"Catalog/V/S g/AB-2.sc", "Catalog/V/S g/AB-2.step"}, parts)
+        self.assertEqual(len(parts), 2, "one design of each family, no STEP file")
+        self.assertIn("Catalog/V/S g/AB-2.sc", parts)
         self.assertLessEqual({"Catalog/Generators/ab-part/ab-part.sc", "Catalog/Generators/cd-part/cd-part.sc"}, library)
         self.assertEqual(names["catalog-parts-first-2.3.4"], {"Catalog/README first.md", "Catalog/LICENSE", "Catalog/V/S g/README.md",
                                                               *(f"Catalog/V/S g/AB-{n}.{ext}" for n in (1, 2, 3) for ext in ("sc", "step"))})
