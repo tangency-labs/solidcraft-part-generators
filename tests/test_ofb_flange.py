@@ -168,6 +168,20 @@ class RoundMeasurements(unittest.TestCase):
                 self.assertGreater(items[1]['point'][0], 0)
             self.assertTrue(any(row[0] is False and row[1].startswith('t counterbore') for row in rows))
 
+    def test_the_flange_thickness_is_taken_on_bare_metal(self):
+        """The point lay inside a counterbore of the compact flanges with four holes; which face SolidCraft then takes is its choice."""
+        import math
+        from ofb_flange_src.round_check import flange_point, positions
+        for code in samples():
+            r = catalogue(code)
+            square, compact = r['type'] == 'MPTSZ', r['type'] in ('SHTNZ', 'MPTNZ', 'MPTNP')
+            point, barrel = flange_point(r), float(r['outer_mm'])/2
+            room = [math.dist(point, hole) - float(r['counterbore_d_mm'])/2 for hole in positions(r)]
+            room += [math.hypot(*point) - barrel, float(r['square_width_mm' if square else 'flange_d_mm'])/2 - (max(point) if square else math.hypot(*point))]
+            if compact:
+                room.append(barrel + 3 - point[0])                          # the flats are D + 6 apart
+            self.assertGreater(min(room), 1, code)
+
 
 class EndDetailInventory(unittest.TestCase):
     def test_cited_end_labels_cover_every_flange_size(self):
