@@ -26,6 +26,17 @@ def positions(spec):
     return result
 
 
+def flange_point(spec):
+    """(y, z) on the bare face of the flange, half way between barrel and flange edge and clear of every counterbore: on the diagonal, or
+    straight up between the upper two holes of a compact flange with four, whose holes lie near the diagonal."""
+    radius = (float(spec['outer_mm'])+float(spec['flange_d_mm']))/4
+    if spec['type'] == 'MPTSZ':
+        radius = (float(spec['outer_mm'])+float(spec['square_width_mm']))/4
+    if spec['type'] in ('SHTNZ', 'MPTNZ', 'MPTNP') and spec['hole_count'] == '4':
+        return 0, radius
+    return radius/math.sqrt(2), radius/math.sqrt(2)
+
+
 def evaluate(code, measurement, faces, flange_thickness=None, recess_depths=(), edges=()):
     spec = catalogue(code)
     if spec['type'] not in ('MPKZ', 'MPTZ', 'MPTSZ', 'MPTNZ', 'SHTZ', 'SHTNZ', 'MPTP', 'MPTNP'):
@@ -99,11 +110,8 @@ def check(part, design, out, *, measure=None):
     from runtime.check import run_measure
     code = part if isinstance(part, str) else part.code
     spec = catalogue(code)
-    radius = (float(spec['outer_mm'])+float(spec['flange_d_mm']))/4
-    if spec['type'] == 'MPTSZ':
-        radius = (float(spec['outer_mm'])+float(spec['square_width_mm']))/4
-    diagonal = radius/math.sqrt(2)
-    datum = [0, diagonal, diagonal]
+    bare = flange_point(spec)
+    datum = [0, *bare]
     thickness = float(spec['flange_t_mm']) + (
         float(spec['flange_t_lower_mm'])+float(spec['flange_t_upper_mm']))/2
     commands = [{'command': 'inspect.measure', 'params': {}},
@@ -114,7 +122,7 @@ def check(part, design, out, *, measure=None):
             {'type': 'face', 'body': code, 'point': datum},
             {'type': 'face', 'body': code, 'point': point}]}}
 
-    commands.append(distance([thickness, diagonal, diagonal]))
+    commands.append(distance([thickness, *bare]))
     pitch = float(spec['pcd_mm'])
     locations = positions(spec)
     # Sample the counterbore's planar annulus, between d1 and d2, toward

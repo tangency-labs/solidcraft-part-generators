@@ -257,7 +257,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI NLBA UHMW no-hole guide strips](vendors/misumi/nlba/guide-strip/) | misumi.nlba.guide-strip | 0.1.0 | Reviewed | 28 | NLBA |
 | [MISUMI NLL L-shaped UHMW rail shields](vendors/misumi/nll/rail-shield/) | misumi.nll.rail-shield | 0.1.0 | Reviewed | 4 | NLL |
 | [MISUMI plastic knobs (mushroom, butterfly, wing, three, star, cross, five and six lobed)](vendors/misumi/nmm/plastic-knob/) | misumi.nmm.plastic-knob | 0.1.0 | Reviewed | 69 | NWGMC, NTM, NTLF, NKPM, NKPF, … |
-| [MISUMI US oil-free bushings](vendors/misumi/ofb/oil-free-bushing/) | misumi.ofb.oil-free-bushing | 0.1.5 | Checked | 189 | SHFZ, MPGZ, SHBZ, SHBR, SHTNZ, … |
+| [MISUMI US oil-free bushings](vendors/misumi/ofb/oil-free-bushing/) | misumi.ofb.oil-free-bushing | 0.1.6 | Checked | 189 | SHFZ, MPGZ, SHBZ, SHBR, SHTNZ, … |
 | [MISUMI standard aluminum panels](vendors/misumi/paal/aluminum-panel/) | misumi.paal.aluminum-panel | 0.1.0 | Reviewed | 5 | PAAL |
 | [MISUMI standard steel panels](vendors/misumi/past/steel-panel/) | misumi.past.steel-panel | 0.1.0 | Reviewed | 3 | PAST |
 | [MISUMI standard stainless steel panels](vendors/misumi/pasus/stainless-panel/) | misumi.pasus.stainless-panel | 0.1.0 | Reviewed | 15 | PASUS, PHSUS, PMSUS |
