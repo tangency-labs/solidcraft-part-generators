@@ -16,6 +16,9 @@ The shaft runs along X with the lead screw at -X; the base is at Z = 0 and the s
 mounting holes, the bearing seat, the two M6 holes (12 deep, from the stop plate face), bearings as plain rings, collar, and the stop
 plate with its counterbored holes, split clamp slot, M6 clamp screw holes (tapped on the right seen from the plate end) and side relief.
 
+The length of the clamp screw thread is worked out from the catalog drawing and is not printed as a value. The thread is drawn from the side
+face to the slit: (52 - 2) / 2 = 25 mm on the large plate (LP), (33 - 2) / 2 = 15.5 mm on the others.
+
 Several details are not dimensioned in the catalog and are approximate; see `generator.toml`.
 
 Not made, endorsed or checked by MISUMI.

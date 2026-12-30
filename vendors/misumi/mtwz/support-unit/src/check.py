@@ -173,7 +173,7 @@ def clamp_thread_row(rows, part, threads, width, slot, high, source):
     right = ends is not None and found[0].get('designation') == 'M6' and abs(ends[0] - slot/2) <= .01 and abs(ends[1] - width/2) <= .01
     rows.rows.append((GAP if right else False, 'clamp screw thread M6 from the slit to the side face', f'{slot/2:g} to {width/2:g}',
                       f'{ends[0]:.3f} to {ends[1]:.3f}' if ends else '-', '+-0.01', source,
-                      'drawn on the page without a length: compared with our drawing, not the catalog; a thread that stops short fails'))
+                      'worked out from the catalog drawing, (width - slit) / 2, not printed as a value: compared with our drawing; a thread that stops short fails'))
 
 
 def plate_rows(rows, part, boxes, faces, threads):
