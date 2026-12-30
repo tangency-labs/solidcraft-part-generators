@@ -1,6 +1,6 @@
 # MISUMI US oil-free bushings
 
-Generator `misumi.ofb.oil-free-bushing`, version `0.1.4`, uses the cited
+Generator `misumi.ofb.oil-free-bushing`, version `0.1.6`, uses the cited
 2019 MISUMI US catalog tables, without manufacturer CAD.
 
 ## Coverage
@@ -77,3 +77,6 @@ words from SolidCraft and the checker. No accepted code changed.
 
 Version 0.1.4 leaves the `end_outer_r` cell of the SHFZ and MPGZ rows empty: their pages (p.449, p.446) print no outer end
 radius, and no part ever used the number. No part or accepted code changed.
+
+Version 0.1.6 changes the check only: on the compact flanges with four holes it took the flange thickness at a point inside a counterbore,
+which SolidCraft 0.77.0 measures to the counterbore floor. It now takes a point on the bare face. No part or accepted code changed.
