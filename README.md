@@ -278,7 +278,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI precision rods (RGOC, RGOB, RGOM, RGOF, RGOS, RGOCG, RGOFG)](vendors/misumi/rgoc/precision-rod/) | misumi.rgoc.precision-rod | 0.1.0 | Reviewed | 43 | RGOC, RGOB, RGOM, RGOF, RGOS, … |
 | [MISUMI return guides for double speed chain extrusions (RNG)](vendors/misumi/rng/return-guide/) | misumi.rng.return-guide | 0.1.0 | Reviewed | 3 | RNG |
 | [MISUMI pipe rollers, straight type (ROLLA, ROLLM, ROLLS, ROLAU, ROLAG)](vendors/misumi/rolla/pipe-roller/) | misumi.rolla.pipe-roller | 0.1.0 | Reviewed | 97 | ROLLA, ROLAU, ROLAG, ROLLM, ROLLS |
-| [MISUMI rollers, straight and crowned (ROLS, ROUS, ROCS and 33 other types)](vendors/misumi/rols/roller/) | misumi.rols.roller | 0.1.0 | Reviewed | 148 | ROCS, ROCA, ROCUS, ROCUA, ROCGS, … |
+| [MISUMI rollers, straight and crowned (ROLS, ROUS, ROCS and 33 other types)](vendors/misumi/rols/roller/) | misumi.rols.roller | 0.1.1 | Reviewed | 148 | ROCS, ROCA, ROCUS, ROCUA, ROCGS, … |
 | [MISUMI tapped rollers, straight and crowned (ROLSN, ROUSN, ROCSN and 9 other types)](vendors/misumi/rolsn/tapped-roller/) | misumi.rolsn.tapped-roller | 0.1.1 | Reviewed | 122 | ROCSN, ROCAN, ROCUSN, ROCUAN, ROLSN, … |
 | [MISUMI straight rollers with set screw holes (RONUS, ROEKUS, ROENUS and 14 other types)](vendors/misumi/ronus/set-screw-roller/) | misumi.ronus.set-screw-roller | 0.1.1 | Reviewed | 78 | RONUS, RONUA, RONGS, RONGA, RONHA, … |
 | [MISUMI rollers with bearings, straight and crowned (RORB, RORUS, ROCRS and 36 other types)](vendors/misumi/rorb/bearing-roller/) | misumi.rorb.bearing-roller | 0.1.0 | Reviewed | 66 | ROCRB, ROCRM, ROCRS, ROCRA, ROCRUS, … |
