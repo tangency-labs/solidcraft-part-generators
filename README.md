@@ -251,7 +251,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 | [MISUMI lead screws with stepped ends (MTSRK, MTSLK, MTSWK and MTSYK, with their finishes)](vendors/misumi/mts/lead-screw/) | misumi.mts.lead-screw | 0.1.0 | Reviewed | 94 | MTSRK, MTSBRK, RMTSRK, MTSTRK, MTSLK, … |
 | [MISUMI brass lead screw nuts (MTSPF, MTSPN, MTSQ, MTRF and MTXF)](vendors/misumi/mts/lead-screw-nut/) | misumi.mts.lead-screw-nut | 0.1.0 | Reviewed | 40 | MTSPFR, MTSPFL, MTSPNR, MTSQR, MTRFR, … |
 | [MISUMI flanged lead screw nuts, flatted or square flange (MTSN, MTSG and MTSC)](vendors/misumi/mtsfr/flanged-nut/) | misumi.mtsfr.flanged-nut | 0.1.0 | Reviewed | 60 | MTSNR, MTSNL, MTSGR, MTSGL, MTSCR, … |
-| [MISUMI lead screw support units (MTWZ fixed side, its stop plate and indicator mount sets, MTUZ support side)](vendors/misumi/mtwz/support-unit/) | misumi.mtwz.support-unit | 0.1.1 | Reviewed | 32 | MTUZ, MTWZ |
+| [MISUMI lead screw support units (MTWZ fixed side, its stop plate and indicator mount sets, MTUZ support side)](vendors/misumi/mtwz/support-unit/) | misumi.mtwz.support-unit | 0.1.2 | Reviewed | 32 | MTUZ, MTWZ |
 | [MISUMI circular posts, thread length and diameter configurable (NETH, NETL, NETPS, PETP, SETH types)](vendors/misumi/neth/circular-post/) | misumi.neth.circular-post | 0.1.0 | Reviewed | 67 | NETL, NETLS, ETKL, ETKLS, PETL, … |
 | [MISUMI countersunk neodymium magnets (NHXCC, NHXCS)](vendors/misumi/nhxc/countersunk-magnet/) | misumi.nhxc.countersunk-magnet | 0.1.0 | Reviewed | 48 | NHXCC, NHXCCH, NHXCS, NHXCSH |
 | [MISUMI NLBA UHMW no-hole guide strips](vendors/misumi/nlba/guide-strip/) | misumi.nlba.guide-strip | 0.1.0 | Reviewed | 28 | NLBA |
