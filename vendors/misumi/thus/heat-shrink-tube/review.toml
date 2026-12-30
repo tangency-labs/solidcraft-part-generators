@@ -1,0 +1,50 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:aaf7ea911bd84ff96f73355ddc67f3c554af2969f5d616d24187ab6b2cc7265b"
+method = "Inspected the local catalog drawings with pypdfium2 and recorded dimension endpoints, sides and hole counts before opening the generator folders; sealed those notes. Compared every data CSV cell by script with the separate sealed reading or explicit page-based derivations and metadata, and reread differing cells and correction rows on enlarged page images. Read the current recipes, code readers, checker sources, row maps and README against those features. Rechecked the page 1086 length endpoints on a larger rendering after the initial notes. Supplied PDF hashes match the cited editions. Nothing was built; no SolidCraft, geometric check, lint or test was run. Hole counts describe the page, not a measured solid."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Page 1980: unshrunk bores 0.8/1.4/1.9/2.3 for labels 0.8/1.0/1.5/2.0, radial wall 0.1 and full length 20 all match. The recipe revolves a tube with one continuous bore."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Page 1980: bore tolerance +/-0.25; recovered bore maxima 0.4/0.5/0.75/1.0 and recovered wall minimum 0.25 are limits in a different state. The checker leaves recovery as GAP."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Page 1980: black soft polyolefin with the stated irradiation process. The cross-linked material wording is descriptive; no material or recovery behavior is checked."
+
+[[holes]]
+codes = "THUS0.8"
+holes = 1
+source = "S1"
+page = "1980"
+note = "One continuous round axial through bore, both ends open; no threads or counterbores."
+
+[[holes]]
+codes = "THUS1.0"
+holes = 1
+source = "S1"
+page = "1980"
+note = "One continuous round axial through bore, both ends open; no threads or counterbores."
+
+[[holes]]
+codes = "THUS1.5"
+holes = 1
+source = "S1"
+page = "1980"
+note = "One continuous round axial through bore, both ends open; no threads or counterbores."
+
+[[holes]]
+codes = "THUS2.0"
+holes = 1
+source = "S1"
+page = "1980"
+note = "One continuous round axial through bore, both ends open; no threads or counterbores."

@@ -1,0 +1,30 @@
+== 52228
+PASS      closed washers                                                        spec Left housing washer, Right housing washer, Shaft washer  got Left housing washer, Right housing washer, Shaft washer           [S1 SKF catalog pp.488-489]
+PASS      H, outside housing face to outside housing face                       spec        81  got    81.0000  +-0.005  [S1 SKF catalog pp.488-489]
+PASS      Left outside housing face at origin                                   spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.488-489]
+PASS      B, shaft washer thickness                                             spec        18  got    18.0000  +-0.005  [S1 SKF catalog pp.488-489]
+PASS      Shaft washer: d bore at left                                          spec       120  got   120.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 32.6
+PASS      Shaft washer: r3,4 (printed minimum) bore corner at left              spec     122.2  got   122.2000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 31.5
+PASS      Shaft washer: d bore at right                                         spec       120  got   120.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 48.4
+PASS      Shaft washer: r3,4 (printed minimum) bore corner at right             spec     122.2  got   122.2000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 49.5
+PASS      Left housing washer: D along axis 1                                   spec       200  got   200.0000  +-0.005  [S1 SKF catalog pp.488-489]
+PASS      Left housing washer: D along axis 2                                   spec       200  got   200.0000  +-0.005  [S1 SKF catalog pp.488-489]
+PASS      Left housing washer: D outside at left                                spec       200  got   200.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 1.5
+PASS      Left housing washer: r1,2 (printed minimum) outside corner at left    spec       197  got   197.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 0
+PASS      Left housing washer: D outside at right                               spec       200  got   200.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 13
+PASS      Left housing washer: r1,2 (printed minimum) outside corner at right   spec       197  got   197.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 14.5
+PASS      Right housing washer: D along axis 1                                  spec       200  got   200.0000  +-0.005  [S1 SKF catalog pp.488-489]
+PASS      Right housing washer: D along axis 2                                  spec       200  got   200.0000  +-0.005  [S1 SKF catalog pp.488-489]
+PASS      Right housing washer: D outside at left                               spec       200  got   200.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 68
+PASS      Right housing washer: r1,2 (printed minimum) outside corner at left   spec       197  got   197.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 66.5
+PASS      Right housing washer: D outside at right                              spec       200  got   200.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 79.5
+PASS      Right housing washer: r1,2 (printed minimum) outside corner at right  spec       197  got   197.0000  +-0.005  [S1 SKF catalog pp.488-489] circle at x = 81
+GAP       D1 housing washer bore                                                spec         -  got          -           [S1 SKF catalog pp.488-489] Catalog approximation; never checked
+GAP       Housing washer thickness                                              spec         -  got          -           [S1 SKF catalog pp.488-489] Scaled from section against H and B, rounded down to 0.1 mm; never checked
+GAP       Shaft washer outside                                                  spec         -  got          -           [S1 SKF catalog pp.488-489] Scaled against D only (same drawing line), rounded down to 0.1 mm; never checked
+GAP       Shaft washer axial location                                           spec         -  got          -           [S1 SKF catalog pp.488-489] Symmetric placement from drawing, not a printed dimension; never checked
+GAP       Internal geometry                                                     spec         -  got          -           [S1 SKF catalog pp.488-489] Balls, cages and raceways omitted; appearance, approximate; never checked
+GAP       Housing bore corner                                                   spec         -  got          -           [S1 SKF catalog pp.488-489] Our choice, not a printed dimension; never checked
+GAP       Corner shape                                                          spec         -  got          -           [S1 SKF catalog pp.488-489] Straight chamfers at printed minima; actual rounding and tolerances not checked
+GAP       number of holes, counted on the page                                  spec         3  got          -           [S1 p.486,488] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+20/20 passed, 8 declared gaps (GAP rows: shown, not counted)

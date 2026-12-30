@@ -1,0 +1,54 @@
+reviewer_kind = "ai"
+reviewer = "independent second reader"
+author = "generator author"
+date = "2026-12-25"
+commit = "a0c8731e19a0838d30f27336fb54672ae7738388"
+sources_hash = "sha256:f25f0701a282f348fea7f425a3f9459ff3efd230fbc4e040b48680cec1e8f905"
+method = "Rendered the pages 15, 36, 39 and 85 of the catalog and wrote down from the drawing where each letter begins and ends, which side each feature is on and the holes of the end view, before opening the recipe and the check. Compared the data tables with the text of the pages by script and read unclear cells by eye. Compared the rows of the recipe and of the code reader with the data by script. Measured the scaled sizes again from the coordinates of the vector drawing. Not done: no part was built or measured, tools/check and tools/row-check were not run, and the hole counts were not compared with a built part."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "p.85: 32 models, 288 cells of data/sizes.csv and also model, diameter, lead and circuits compared with the page text by script: no difference, no printed model missing. One nut diameter is printed per model. As printed and kept: L 121 for 63-6T3 and Z 8.8 for 50-8T4."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.85. Seen from the side: the flange stands at the left end of the nut. L from the left flange face to the right end, T the flange, S from the right flange face to the right, Z the counterbore depth from the left face, so the counterbores open to the left, away from the barrel; X the through hole, Y the counterbore, F the rim, E the hole circle. End view: 6 bolt holes at 30, 90, 150, 210, 270 and 330 degrees from the oil hole, which stands at the right of the view, so the nearest are 30 degrees from it. D g6 over S next to the flange, -0.1/-0.3 behind it, drawn 0.2 smaller. In the recipe the flange and counterbores are at the left end (-X), the barrel points to +X, the oil hole to +Z and the bolt holes start 30 degrees from +Z: the same hand as the page."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "The note prints 1/8PT for every flange; column oil says so in all 32 rows."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Measured on p.85: oil hole axis 13.00 points from the left flange face, T 28.36, S 30.72, Z 13.00, L 144.00; in the end view depth 15.15, F 127.61, E 102.00, X 13.00, Y 17.96. The smallest result over T, S, Z and L for the place, and over F, E, X and Y for the depth, rounded down to 0.1 mm, gives all 32 rows of data/scaled.csv. Marked as measured, not printed."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "The page prints 1/8PT and no bore. 8.566 mm is the usual minor diameter of that thread, not from the page, and is marked approximate."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "p.36 Table 4.10 compared cell by cell with data/lengths.csv by script: no difference. Every diameter of this nut table has its column. The table shades diameter 50 at C0 to C3 and 63 at C0 to C4 as sizes to consult the manufacturer about; the lengths are printed all the same, and the generator does not mention the shading."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.15 read by eye: the 300p row gives 3.5, 5, 6, 8, 12, 18 and 23 micrometers for C0 to C6, the seven values of data/accuracy.csv."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.39 figure read by eye: start and direction, nominal diameter, lead, turns with T or S, nut type, thread length, total length, accuracy, in this order. The accepted codes follow it, and each letter of data/marks.csv has the meaning printed there. The figure prints no code for a nut alone; that form ends after the nut type."
+
+[[holes]]
+codes = '1?R[0-9]+-[0-9.]+T[0-9]-OFSI(-.*)?'
+holes = 8
+source = "S1"
+page = "85"
+note = "End view: 6 counterbored bolt holes and 1 oil hole in the rim; and the bore of the nut, on the shaft or empty. A counterbore belongs to its bolt hole."

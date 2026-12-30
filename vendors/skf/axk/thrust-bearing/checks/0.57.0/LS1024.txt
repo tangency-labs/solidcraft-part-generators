@@ -1,0 +1,21 @@
+== LS1024
+PASS      closed bodies                                          spec      Main  got       Main           [S1 SKF catalog pp.907, 907]
+PASS      Assembly first face x=0                                spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.907, 907]
+PASS      Assembly B overall width                               spec      2.75  got     2.7500  +-0.005  [S1 SKF catalog pp.907, 907]
+PASS      Assembly outside envelope Y                            spec        24  got    24.0000  +-0.005  [S1 SKF catalog pp.907, 907]
+PASS      Assembly outside envelope Z                            spec        24  got    24.0000  +-0.005  [S1 SKF catalog pp.907, 907]
+PASS      Main: first face x=0                                   spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.907, 907]
+PASS      Main: B at last face                                   spec      2.75  got     2.7500  +-0.005  [S1 SKF catalog pp.907, 907]
+PASS      Main: radial envelope Y                                spec        24  got    24.0000  +-0.005  [S1 SKF catalog pp.907, 907]
+PASS      Main: centered on axis Y                               spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.907, 907]
+PASS      Main: radial envelope Z                                spec        24  got    24.0000  +-0.005  [S1 SKF catalog pp.907, 907]
+PASS      Main: centered on axis Z                               spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.907, 907]
+PASS      Main: d bore, raceway face x=0                         spec        10  got    10.0000  +-0.005  [S1 SKF catalog pp.907, 907] circle at x=0
+PASS      Main: D outside, raceway face x=0                      spec        24  got    24.0000  +-0.005  [S1 SKF catalog pp.907, 907] circle at x=0
+PASS      Main: d bore, back chamfer begins                      spec        10  got    10.0000  +-0.005  [S1 SKF catalog pp.907, 907] circle at x=2.45
+PASS      Main: r (printed minimum) bore chamfer, back face x=B  spec      10.6  got    10.6000  +-0.005  [S1 SKF catalog pp.907, 907] circle at x=2.75
+GAP       Main: extra profile circles                            spec not printed  got          -           [S1 SKF catalog pp.907, 907] The catalog does not specify a complete profile-circle inventory; never checked.
+GAP       LS outside corner                                      spec not printed  got          -           [S1 SKF catalog pp.907, 907] Only the bore corner is marked 45 degrees and r1 on p.907; the matching outside corner is our choice.
+GAP       Appearance and omitted details                         spec not printed  got          -           [S1 SKF catalog pp.907, 907] AXK roller/cage detail is appearance; Ea and Eb are support limits, not part steps. Straight chamfers at the printed minimum (LS); actual corner shape, size and tolerance are not checked.
+PASS      number of holes, counted on the page                   spec         1  got          1           [S1 p.907,909] One concentric unthreaded axial through bore in each washer. LS right-face bore relief and the unnumbered outside relief add no separate hole. No mounting holes or threads shown.
+16/16 passed, 3 declared gaps (GAP rows: shown, not counted)

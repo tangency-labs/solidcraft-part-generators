@@ -1,0 +1,168 @@
+format = "solidcraft-generator/2"
+id = "nlba-guide-strip"
+name = "MISUMI NLBA UHMW no-hole guide strips"
+license = "CC0-1.0"
+model = "nlba-guide-strip.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["NLBA"] }
+tail = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.\\-]" }
+
+[[template]]
+pattern = '{part_type}{tail}'
+
+[rows."3-10"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."3-15"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."3-20"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."3-25"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."5-15"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."5-20"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."5-25"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."5-30"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."5-35"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."8-20"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."8-25"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."8-30"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."8-35"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."8-40"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."10-20"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."10-25"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."10-30"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."10-35"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."10-40"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."15-25"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."15-30"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."15-35"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."15-40"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."20-30"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."20-35"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."20-40"]
+source = "S1"
+page = "1202"
+status = "needs_review"
+note = "Nominal printed dimensions"

@@ -1,0 +1,31 @@
+[[part]]
+what = 'block'
+codes = '(?P<model>QR[HLW]\d+[CH][AC])(?!\d).*'
+data = 'blocks.csv'
+key = '{model}'
+find = '{model}'
+printed = 'block_kg'
+unit = 'kg'
+why = "Hollow, declared: the block is drawn without its return ways and ball or roller channels, and the end caps as solid plastic. The kind of plastic is not printed."
+[part.bodies]
+"Block 1" = 'carbon steel'
+"Block 1 front cap" = 'end cap plastic'
+"Block 1 rear cap" = 'end cap plastic'
+[part.skip]
+"*nipple" = 'grease nipple'
+"*dust protection*" = 'option'
+
+[[part]]
+what = 'rail'
+codes = 'QR[HLW](?P<size>\d+)[CH][AC]1(?P<way>[RT])(?P<L>[\d.]+).*'
+data = 'rails.csv'
+key = '{size}'
+find = '{size}'
+printed = 'rail_kg_m'
+unit = 'kg/m'
+length = 'L'
+why = "One printed mass for both mounting styles: the rail tapped from below (T) has no counterbores and comes out heavier than the rail with bolt holes (R), which agrees within 10 %. The rail section itself is drawn, not printed."
+[part.bodies]
+"Rail" = 'carbon steel'
+[part.skip]
+"Block 1*" = 'its own line'

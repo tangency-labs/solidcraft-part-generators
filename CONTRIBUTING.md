@@ -162,8 +162,16 @@ for no data value. It also lists the rows no code of `codes.txt` builds, each wi
 `--release <tag>` says whether a difference is in a release. A known difference that another pull request will fix goes in
 `tools/row-check-allow.toml` with both values, the date and the reason; the entry must be deleted with the fix, or the check fails.
 
+`tools/mass-compare [<dir>]` multiplies the volume of the drawn part by the density of the printed material and compares the result
+with the mass the catalog prints. It lists every row more than 10 % off (5 % for plain blocks and brackets) with what explains it: a
+hollow, a rib, a material, a rounding, or a wrong shape. It is evidence only: a difference is never a check row and never changes a
+shape by itself; it says which page to read again. Record a printed mass as a column of the generator's data, with source and page, and
+say in `runtime/mass_maps/<generator id>.toml` which cell it is and which body is made of what (the format is at the top of
+`runtime/mass_compare.py`; densities are in `runtime/densities.csv`). A page that prints no mass gets a line with that reason in
+`runtime/mass_maps/none.toml`.
+
 If generated files are stale, run `tools/tables`, `tools/provenance` and `tools/build-index` as needed, then check again.
-The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.72.1.
+The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.77.0.
 Each night `tools/nightly-plan` chooses the generators: those that changed since the last nightly that passed (their own files, or shared
 code their spec check runs), plus the seventh of the others whose turn it is that day. A night that failed, was canceled or did not
 start is made up for by the next one. When `main` has not moved since a pass, the generated-files and held-part jobs are skipped and only
@@ -319,6 +327,12 @@ HIWIN generators must have a map and a current pass record for verification and
 release. This requirement applies only to HIWIN for now; MISUMI generators
 without maps are not refused yet. Catalogs without a text layer may be listed
 in `tools/table-check-exempt.toml` with the generator id, source id, and reason.
+A catalog file that isn't read by machine may be listed there with `reviewed = true`,
+when another reader compared the rows. That exemption holds only while `review.toml`
+names a reader other than the author, has the verdict `agree` for every dimension row
+(`corrected` is not enough), and its `sources_hash` matches the current data: after any change
+to `sources.toml` or `data/*.csv`, `tools/table-check --verify` fails until another
+reader has compared the rows again.
 Exemptions are reported explicitly and do not count as comparison passes.
 
 

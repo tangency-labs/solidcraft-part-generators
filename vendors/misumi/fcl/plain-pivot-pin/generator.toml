@@ -1,0 +1,33 @@
+id = "misumi.fcl.plain-pivot-pin"
+name = "MISUMI FCL AA plain pivot pins"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "FCLAA-D3-L20-DKC"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["FCL AA plain pivot pins"]
+keywords = ["plain-pivot-pin"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "fcl-plain-pivot-pin"
+generator = "fcl-plain-pivot-pin"
+pattern = '^(?P<typ>GFCLSH|PFCLH|FCLSH|PFCL|GFCL|FCLH|FCLS|FCL)AA-D(?P<size>[A-Za-z0-9.]+)-L(?P<value>[A-Za-z0-9.]+)(?:-(?P<alt>[A-Za-z0-9]+))?$'
+flags = "i"
+confidence = "exact"
+params = { part_type = "{typ}", size = "{size}", alt = "{alt}", value = "{value}" }
+examples = ["FCLAA-D3-L20-DKC"]
+negative_examples = ["NOTACODE"]
+
+[inputs]
+part_type = { choices = ["FCL", "FCLH", "PFCL", "PFCLH", "GFCL", "FCLS", "FCLSH", "GFCLSH"] }
+length = { min = 5, max = 200 }
+
+[guarantee]
+not_guaranteed = ["Only AA pins with DKC (h6) are offered; base g6 pins and ends B through H are not modeled. Optional centering holes, identification grooves and unspecified edge breaks are omitted. Nominal D is permitted by h6; its numeric tolerance band, roughness, hardness and finish are not checked."]

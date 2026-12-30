@@ -35,6 +35,212 @@ caps (p.82, sizes 12 and 15) are the `caps` insert option, not part of the code.
 
 A refused MGW code names the rule and the code to order. The `caps` option covers sizes 12, 14 and 15.
 
+## hiwin.fsi.ball-screw
+
+`{start}{diameter}-{lead}{turns}-FSI[-{thread length}-{total length}-{accuracy}]`, for example `R32-10T4-FSI-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the FSI table, without 14-4T3 and 16-2.5T4 | pp.67-69 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.fsv.ball-screw
+
+`{start}{diameter}-{lead}{turns}-FSV[-{thread length}-{total length}-{accuracy}]`, for example `R32-6B2-FSV-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the FSV table | pp.55-57 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone; 12 models with another rolled nut (p.162) need the lengths and an accuracy up to 0.018. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.rsi.ball-screw
+
+`{start}{diameter}-{lead}{turns}-RSI[-{thread length}-{total length}-{accuracy}]`, for example `R32-10T4-RSI-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the RSI table | pp.70-71 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.fdi.ball-screw
+
+`{start}{diameter}-{lead}{turns}-FDI[-{thread length}-{total length}-{accuracy}]`, for example `R32-10T4-FDI-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the FDI table | pp.72-73 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.fsi.miniature-ball-screw
+
+`{start}{model}-FSI-{thread length}-{total length}-0.008`, for example `R8-2T3-FSI-110-168-0.008`. Source: HIWIN S99TE22-2009, printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39 |
+| model | 6-1.0T3, 8-1.0T3, 8-1.5T3, 8-2T3, 10-2T3, 10-2.5T3, 12-2T3, 12-2.5T3, 14-2T3, 14-4T3 | p.88-97 |
+| thread length, total length | only the pairs of the model's own code table | p.88-97 |
+| accuracy | 0.008 | p.88-97 |
+
+The lengths are required: these screws are printed only complete, with both ends machined. Refused: 6-1T3 and 8-1T3 with the printed spelling
+named, and the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1, C2, Q1).
+
+## hiwin.fdw.ball-screw
+
+`{start}{diameter}-{lead}{turns}-FDW[-{thread length}-{total length}-{accuracy}]`, for example `R32-10B1-FDW-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the FDW table, without 32-10B2, 36-10B2, 40-5B1, 40-10B2 and 40-12B2 | pp.64-66 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.fdv.ball-screw
+
+`{start}{diameter}-{lead}{turns}-FDV[-{thread length}-{total length}-{accuracy}]`, for example `R32-10B1-FDV-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the FDV table | pp.61-63 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.rdi.ball-screw
+
+`{start}{diameter}-{lead}{turns}-RDI[-{thread length}-{total length}-{accuracy}]`, for example `R32-10T4-RDI-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the RDI table | pp.74-75 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.fsw.ball-screw
+
+`{start}{diameter}-{lead}{turns}-FSW[-{thread length}-{total length}-{accuracy}]`, for example `R32-10B2-FSW-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the FSW table, without the ten models of data/refused.csv that also stand on p.99 to p.117 | pp.58-60 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone; diameters 15 and 60 are offered only so. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.ofsw.ball-screw
+
+`{start}{diameter}-{lead}{turns}-OFSW[-{thread length}-{total length}-{accuracy}]`, for example `R32-10A1-OFSW-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the OFSW table, without the eight models of data/refused.csv that also stand on p.129 to p.142 | pp.82-83 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.ofsi.ball-screw
+
+`{start}{diameter}-{lead}{turns}-OFSI[-{thread length}-{total length}-{accuracy}]`, for example `R32-10T3-OFSI-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the OFSI table | p.85 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.dfsv.ball-screw
+
+`{start}{diameter}-{lead}{turns}-DFSV[-{thread length}-{total length}-{accuracy}]`, for example `2R32-32A2-DFSV-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | 2R (double start, the D of DFSV) | p.39 |
+| diameter, lead, turns | the models of the DFSV table | p.87 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
+## hiwin.fsh.ball-screw
+
+`{start}{diameter}-{lead}{turns}-FSH[-{thread length}-{total length}-{accuracy}]`, for example `R32-32S2-FSH-800-1000-0.018`. Source: HIWIN S99TE22-2009,
+printed page numbers.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| start | R, 1R (both are a single start) | p.39, example of p.35 |
+| diameter, lead, turns | the models of the FSH table, without the five models of data/refused.csv | p.86 |
+| thread length | whole mm, from the nut length to the total length | p.39 |
+| total length | whole mm, up to the longest shaft of the diameter and grade | p.36 Table 4.10 |
+| accuracy | 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023 | p.15 Table 4.2 |
+
+Without the lengths the code is the nut alone. Refused: the options and note letters of p.39 (D, M, H, L, DIN, E2, R1, C1,
+C2, Q1) and every other start type.
+
 ## misumi.spj.hollow-shaft
 
 `{type}{D}-{L}[-M{thread}][-SC{n}][-DKC][-LKC]`, for example `SPJ20-350` or `SPTR30-730-M20-SC8`. Source: MISUMI FA catalog 2019 US, pp.276 and 277.
@@ -1532,6 +1738,18 @@ pp.1474 and 1475 (Spur Gears, Pressure Angle 20 degrees, Module 0.8).
 
 Refused: the tapped types from 51 teeth on (l2 is not printed), brass where the page prints a dash for its strength, and every alteration.
 
+## misumi.hblfsr6.tabbed-bracket
+
+`HBLFSR6[-{alteration}]`, for example `HBLFSR6` or `HBLFSR6-C`. Source: MISUMI FA catalog 2019 US, pp.2736 and 2737.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | HBLFSR6 | p.2736 part table |
+| alteration | one of C, SET, SST, SEU, SSU, SEP, SSP, SEC | p.2736 alteration tables |
+
+Refused: a missing hyphen (the refusal gives the code meant), any other alteration, and HBLFSNK6, HBLFSNE6, HBLFSH6 and HABL6, each with
+the reason.
+
 ## misumi.hblts845.extruded-bracket
 
 `{type}[-{alteration}]`, for example `HBLTSW8` or `HBLTD8-45-C`. Source: MISUMI FA catalog 2019 US, pp.2820 and 2821.
@@ -2325,7 +2543,7 @@ Refused: every other size, with the printed ones named.
 
 ## misumi.piss.pipe
 
-`{type}{D}-{V}-{L}`, optionally with `-LKC`, and `PIPS{D}-{t}-{L}`: `PISS20-10-400`, `PIPS4-1-125`. Source: MISUMI FA catalog 2019 US, p.2497.
+`{type}{D}-{V}-{L}`, optionally with `-LKC`, `-MC` or `-WMC`, and `PIPS{D}-{t}-{L}`: `PISS20-10-400`, `PISS20-8-400-MC`, `PIPS4-1-125`. Source: MISUMI FA catalog 2019 US, p.2497.
 
 | Field | Allowed values | Source |
 | --- | --- | --- |
@@ -2334,8 +2552,9 @@ Refused: every other size, with the printed ones named.
 | V, t | the bores 3 to 25 or walls 1 to 6 printed for D | p.2497 size tables |
 | L | 1 mm steps, 10 to 1000; PIPS up to 250, 500, 900 or 1000 by D | p.2497 size tables |
 | LKC | L 100 to 500, not for PIPS | Part Number Alterations |
+| MC, WMC | a tapped left end or both ends, the thread printed for D and V; L over 2M (MC) or 4M (WMC); not for PIPS or with LKC | Part Number Alterations |
 
-Refused: MC and WMC (no tap drill printed), PIPS with t 0.5 (the printed chamfer takes the whole wall).
+Refused: MC and WMC where the table prints no thread, D25 with V 6 (not in the size tables), PIPS with t 0.5 (the printed chamfer takes the whole wall).
 
 ## misumi.spgcc.spring-washer
 
@@ -3140,3 +3359,313 @@ Refused: `ACH6` and `ACH6-KIT` (packs of seven shims, the refusal names the piec
 | Z | 10 to 350 in whole degrees, HPSCZ and HPSCWZ only | p.2168 size table |
 
 Refused: the alterations SC, PC and NC, an angle on the other types, and every size the page does not print.
+
+## misumi.paal.aluminum-panel
+
+`{type}-{A}-{B}-{T}`, for example `PAAL-600-400-1`.
+Source: MISUMI FA catalog 2019 US, pp.3030-3031, Standard Type table.
+Types: PAAL. A and B are whole millimeters in the per-type ranges in `data/types.csv`;
+T is one of that type's selections in `data/sizes.csv`. No A/B ordering restriction is added.
+
+PAALC diamond tread plates, pre-drilled types, countersinks, corner reliefs and all bending and hole-position alterations are not modeled.
+
+## misumi.past.steel-panel
+
+`{type}-{A}-{B}-{T}`, for example `PAST-600-400-1`.
+Source: MISUMI FA catalog 2019 US, pp.3034-3035, Standard Type table.
+Types: PAST. A and B are whole millimeters in the per-type ranges in `data/types.csv`;
+T is one of that type's selections in `data/sizes.csv`. A must be at least B.
+
+Pre-drilled types, countersinks, corner reliefs and hole-position alterations are not modeled.
+
+## misumi.pasus.stainless-panel
+
+`{type}-{A}-{B}-{T}`, for example `PASUS-600-400-0.8`.
+Source: MISUMI FA catalog 2019 US, pp.3032-3033, Standard Type table.
+Types: PASUS, PHSUS, PMSUS. A and B are whole millimeters in the per-type ranges in `data/types.csv`;
+T is one of that type's selections in `data/sizes.csv`. A must be at least B.
+
+Pre-drilled types, countersinks, corner reliefs and hole-position alterations are not modeled. Brush direction is not specified by the catalog.
+
+## misumi.pbd.plywood-board
+
+`{type}{T}-{A}-{B}[-S]`, for example `PBD12-600-400`.
+Source: MISUMI FA catalog 2019 US, pp.3052-3053, Standard Type table.
+Types: PBD, MPBD. A and B are whole millimeters in the per-type ranges in `data/types.csv`;
+T is one of that type's selections in `data/sizes.csv`. No A/B ordering restriction is added.
+The S suffix is required only for MPBD; PBD has no color suffix.
+Rounded, notched and drilled shapes, four-corner cuts and edge chamfer alterations are not modeled.
+
+## misumi.pya.pet-plate
+
+`{type}-{A}-{B}-{T}`, for example `PYA-600-400-1`.
+Source: MISUMI FA catalog 2019 US, pp.3074-3075, Standard Type table.
+Types: PYA, PYBA, PYDA, PYTA, PYBTA, L-PYA, L-PYBA, L-PYDA, L-PYTA, L-PYBTA. A and B are whole millimeters in the per-type ranges in `data/types.csv`;
+T is one of that type's selections in `data/sizes.csv`. A must be at least B.
+
+Pre-drilled types, countersinks, keyholes, thread inserts, blind-joint notches, corner reliefs, corner radii and corner cuts are not modeled. Thin PYSH sheets use different ordering codes and are not offered here.
+
+## misumi.hfpal.composite-cover
+
+`{type}-{T}-{A}-{B}`, for example `HFPAL-3-600-400`.
+Source: MISUMI FA catalog 2019 US, pp.3036-3037, Standard Type table.
+Types: HFPAL, HFPALT, HFPSTW, HFPSTB, HFPSLW. A and B are whole millimeters in the per-type ranges in `data/types.csv`;
+T is one of that type's selections in `data/sizes.csv`. A must be at least B.
+
+HFPSLW is offered at nominal 5 mm thickness. The p.3036 accuracy panel prints +/-0.3 mm and the p.3037 characteristic table prints +/-0.5 mm; neither thickness tolerance is checked. HFPAPA and HFPAPB perforated types, pre-drilled types and hole-position alterations are not modeled.
+
+## misumi.cmf.follower-bracket
+
+`{type}{d}-{h}`, for example `CMFB6-25`. Source: MISUMI FA catalog 2019 US, p.1082.
+
+Prefixes: `CMFB`, `CMF`, `CMFS`. d is 6, 8, 10 or 12. h is respectively 12–25, 15–30, 20–35 or 20–40, in whole millimeters. Mounting counterbores open on top; depth t is measured from that face.
+
+Refused: other sizes, fractional length or height values, and unsupported options. Mounting counterbores d1 open on TOP, depth t measured from z=H. d2 continues through to the bottom. H=h+top. Unspecified edge breaks, material, roughness and finish are not checked; no follower or mounting hardware is included.
+
+## misumi.cmfl.follower-bracket
+
+`{type}{d}-{h}`, for example `CMFLB5-28`. Source: MISUMI FA catalog 2019 US, p.1082.
+
+Prefixes: `CMFLB`, `CMFL`, `CMFLS`. d is 5, 6, 8, 10 or 12. h is respectively 17–28, 17–32, 20–38, 25–52 or 28–64, in whole millimeters. W1 locates the base holes from the rear plane.
+
+Refused: other sizes, fractional length or height values, and unsupported options. Foot projects toward positive X, from the rear plane x=0. W1 is measured from that rear plane. H=h+top. Unspecified edge breaks, material, roughness and finish are not checked; no follower or mounting hardware is included.
+
+## misumi.edc.shaft-end-cap
+
+`{type}{D}`, for example `EDCB10`. Source: MISUMI FA catalog 2019 US, p.1056.
+
+Prefixes: `EDCB`, `EDCM`, `EDCS`. D is 10, 12, 15, 17, 20, 25, 30, 35 or 40. No extra order options are printed. The recess faces right, its depth F measured from the right face.
+
+Refused: other sizes, fractional length or height values, and unsupported options. Recess opens on the right (x=T); its floor is x=T-F. Ds is a reference rim diameter. R0.5max at the internal root is omitted. Surface roughness and finish are not checked; no screws are included.
+
+## misumi.nlba.guide-strip
+
+`NLBA{T}-{W}-{L}`, for example `NLBA5-25-1200`. S1: MISUMI 2019 US pp.1202–1203.
+
+| Field | Offered values | Source |
+| --- | --- | --- |
+| T / W | 3: 10/15/20/25; 5: 15/20/25/30/35; 8 or 10: 20/25/30/35/40; 15: 25/30/35/40; 20: 30/35/40 | p.1202 No Hole Type table |
+| L | 100–1800, whole millimeters | p.1202 No Hole Type table |
+
+Only the no-hole series is claimed. Counterbored NLBB/NLBBF rails belong to other series.
+Corner alterations are refused; no unprinted combinations or decimal lengths are offered.
+
+## misumi.nll.rail-shield
+
+`NLL{size}-{L}`, for example `NLL3-800`. S1: MISUMI 2019 US p.1204.
+
+| Field | Offered values | Source |
+| --- | --- | --- |
+| size | 3 or 5; vertical wall 3 or 5 mm, full width 5 or 7 mm, full height 20 mm, top lip 2 mm | p.1204 NLL3 and NLL5 sections |
+| L | 50–9900, whole millimeters | p.1204 length table |
+
+Only these two L shields are claimed. Delivery in rolls and subsequent straightening are not modeled.
+
+## misumi.fsrp.chute-plate
+
+`FSRP{T}-{A}-{B}`, for example `FSRP0.8-300-200`. S1: MISUMI 2019 US pp.1206–1207.
+
+| Field | Offered values | Source |
+| --- | --- | --- |
+| T | 0.8, 1.0, 1.5 | p.1207 Product Chute Thin Plates table |
+| A | 50–800, whole millimeters | p.1207 table |
+| B | 50–500 for A 50–200; 50–800 for A 201–800; whole millimeters | p.1207 merged B cells |
+
+Folded and welded suffix types are refused; FSRP takes only T, A, and B.
+The one-sided polished surface is +Z; finish and protective film are not modeled.
+
+## misumi.sgl.guide-rail
+
+`{type}N-{B}-{T}-{L}`, for example `SGLN-22-3-300` or `SGLMN-25-5-800`.
+S1: MISUMI 2019 US p.1292; S2: the duplicate Guide Rails table on p.1205 agrees.
+
+| Field | Offered values | Source |
+| --- | --- | --- |
+| type | SGL (black), SGLM (electroless nickel plating) | pp.1205 and 1292 type tables |
+| N | no holes; 2H, 3H, 4H, and 5H are refused | pp.1205 and 1292 H columns |
+| B | 22, 25, 32, 38 | pp.1205 and 1292 B columns |
+| T | 3, 5, 6, 10 | pp.1205 and 1292 T columns |
+| L | 50–1000, whole millimeters | pp.1205 and 1292 L columns |
+
+N takes no hole positions. SGLL beside the drawing is absent from both ordering tables and is refused.
+
+## misumi.cgl.angle-rail
+
+`CGL-{L}`, for example `CGL-380`. S1: MISUMI 2019 US p.1293, Conveyor Guide Rails.
+
+| Field | Offered values | Source |
+| --- | --- | --- |
+| L | 150–1000, 5 mm steps | p.1293 length table |
+
+The section's full legs are 8 and 10 mm, thickness 1.5 mm. Both ends of each free leg have C2 tip cuts.
+Bend radii have no printed size; they are omitted and never dimension-checked. No alterations are accepted.
+
+## misumi.cgr.round-guide
+
+`CGR-{L}`, for example `CGR-380`. S1: MISUMI 2019 US p.1293, Round Rod WorkGuide for Conveyors.
+
+| Field | Offered values | Source |
+| --- | --- | --- |
+| L | 150–1000, 5 mm steps | p.1293 length table |
+
+The rod is 12 mm in diameter. The drawing's `2-C` gives no chamfer size; those chamfers are omitted and declared gaps.
+No decimal lengths, unprinted increments, or alterations are accepted.
+
+The HIWIN CG design templates require the model letters after the size (CA/HA/CC/HC for blocks and sets, R/T for rails),
+so that numeric-only MISUMI CGL/CGR lengths do not enter the HIWIN reader. This changes discovery only, with no dimensional change.
+
+## misumi.thus.heat-shrink-tube
+
+`THUS{nominal}`, where nominal is exactly `0.8`, `1.0`, `1.5` or `2.0` (2019 US p.1980).
+The nominal label is separate from the unshrunk bore. Length is fixed at 20 mm and is not an ordering field.
+Refused: nonlisted nominal labels, extra length fields and truncated decimal labels; `THUS1` suggests `THUS1.0`.
+
+## misumi.bba.setup-plate
+
+`BBA{M}-{A}-{B}` (2019 US p.2020). M is 4 or 6. The printed A/B pairs are 120/120, 150/150, 200/200,
+120/200, 150/200, 120/300, 150/300 and 200/300; reversing A and B does not create an offered row.
+Refused: every other thread size or rectangle, incomplete fields and extra alterations. A recognizable missing internal hyphen suggests the printed code.
+
+## misumi.fcl.plain-pivot-pin
+
+`{type}AA-D{D}-L{L}-DKC`, for example `FCLAA-D3-L20-DKC`. Source: MISUMI FA catalog 2019 US, p.951 (including DKC).
+
+Prefixes: `FCL`, `FCLH`, `PFCL`, `PFCLH`, `GFCL`, `FCLS`, `FCLSH`, `GFCLSH`. D is 3 to 20 in whole millimeters. L is 5 to min(200, 20D), limited to 100 for D3 to D5, in 0.1 mm steps. Require DKC (h6); base g6 and all other end shapes are not modeled.
+
+Refused: other sizes, length increments finer than 0.1 mm, and unsupported options. Only AA pins with DKC (h6) are offered; base g6 pins and ends B through H are not modeled. Optional centering holes, identification grooves and unspecified edge breaks are omitted. Nominal D is permitted by h6; its numeric tolerance band, roughness, hardness and finish are not checked.
+
+## misumi.xplte.adapter-plate
+
+`XPLTE{No.}`, No. 40 or 60 (2019 US p.2021). These are the 6 mm thick XY-stage adapter plates.
+Refused: other sizes, letters in the size field and suffixes. XPLT codes belong to their separate family.
+
+## misumi.xplt.adapter-plate
+
+`XPLT{No.}`, No. 40, 60 or 80 (2019 US p.2022). These are the 8 mm thick adapter plates.
+Refused: other sizes, letters and suffixes. XPLTE codes belong to their separate family.
+
+## misumi.xjp.adapter-plate
+
+`XJP{No.}`, No. 25, 36 or 40 (2019 US p.2030). No.25 has actual width 24.8 mm; ordering XJP24.8 is refused.
+Other sizes and suffixes are refused. The secondary counterbores of XJP36 open on the opposite side.
+
+## misumi.xppt.stage-base
+
+`XPPT{No.}`, No. 1, 2 or 3 (2019 US p.2031). The central thread is M12x1, with the printed fine pitch.
+Refused: other numbers, leading zeros and suffixes. Primary counterbores open on the opposite side for No.1 and on the displayed plan side for No.2/3.
+
+## misumi.sfmkr.keyway-shaft
+
+`{type}{D}-{L}-KA{KA}-A{A}`. Source: MISUMI 2019 US, pp.856-857. Common details: p.853.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SFMKR, NSFMKR, PSFMKR, SSFMKR | type table |
+| D | 6, 8, 10, 12, 15, 20, 25, 30, 35 | size table; stainless exclusions apply |
+| L | Printed range of its D row, in 0.1 mm steps | size and availability tables |
+| KA, A | Whole millimeters, nominal b <= A <= 100; closed keyway clear of bevels | keyway table and longitudinal view |
+
+Refused: extra or end-open keyways, all alterations, supplied retaining rings, unavailable stainless sizes, and unprinted sizes or increments. See the generator README for source conflicts. No SolidCraft build or proof has been performed.
+
+## misumi.sfhkr.keyway-shaft
+
+`{type}{D}-{L}-KA{KA}-A{A}`. Source: MISUMI 2019 US, pp.856-857. Common details: p.853.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SFHKR, NSFHKR, PSFHKR, SSFHKR | type table |
+| D | 6, 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 50 | size table; stainless exclusions apply |
+| L | Printed range of its D row, in 0.1 mm steps | size and availability tables |
+| KA, A | Whole millimeters, nominal b <= A <= 100; closed keyway clear of bevels | keyway table and longitudinal view |
+
+Refused: extra or end-open keyways, all alterations, supplied retaining rings, unavailable stainless sizes, and unprinted sizes or increments. See the generator README for source conflicts. No SolidCraft build or proof has been performed.
+
+## misumi.sfgkr.keyway-shaft
+
+`{type}{D}-{L}-KA{KA}-A{A}`. Source: MISUMI 2019 US, pp.856-857. Common details: p.853.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SFGKR, NSFGKR, PSFGKR, SSFGKR | type table |
+| D | 6, 8, 10, 12, 13, 15, 16, 17, 18, 20, 22, 25, 30, 35, 40, 50 | size table; stainless exclusions apply |
+| L | Printed range of its D row, in 0.1 mm steps | size and availability tables |
+| KA, A | Whole millimeters, nominal b <= A <= 100; closed keyway clear of bevels | keyway table and longitudinal view |
+
+Refused: extra or end-open keyways, all alterations, supplied retaining rings, unavailable stainless sizes, and unprinted sizes or increments. See the generator README for source conflicts. No SolidCraft build or proof has been performed.
+
+## misumi.sfmkrr.grooved-keyway-shaft
+
+`{type}{D}-{L}-F{F}-S{S}-KA{KA}-A{A}`. Source: MISUMI 2019 US, pp.860-861. Common details: p.853.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SFMKRR, NSFMKRR, PSFMKRR, SSFMKRR | type table |
+| D | 6, 8, 10, 12, 15, 20, 25, 30, 35 | size table; stainless exclusions apply |
+| L | Printed range of its D row, in 0.1 mm steps | size and availability tables |
+| F, S | D-row minimum to 150, whole millimeters; locate the inner groove walls | size table and longitudinal view |
+| KA, A | Whole millimeters, nominal b <= A <= 100; closed keyway clear of bevels and groove walls | keyway table and longitudinal view |
+
+Refused: extra or end-open keyways, all alterations, supplied retaining rings, unavailable stainless sizes, and unprinted sizes or increments. See the generator README for source conflicts. No SolidCraft build or proof has been performed.
+
+## misumi.sfhkrr.grooved-keyway-shaft
+
+`{type}{D}-{L}-F{F}-S{S}-KA{KA}-A{A}`. Source: MISUMI 2019 US, pp.860-861. Common details: p.853.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SFHKRR, NSFHKRR, PSFHKRR, SSFHKRR | type table |
+| D | 6, 8, 10, 12, 15, 17, 20, 25, 30, 35, 40, 50 | size table; stainless exclusions apply |
+| L | Printed range of its D row, in 0.1 mm steps | size and availability tables |
+| F, S | D-row minimum to 150, whole millimeters; locate the inner groove walls | size table and longitudinal view |
+| KA, A | Whole millimeters, nominal b <= A <= 100; closed keyway clear of bevels and groove walls | keyway table and longitudinal view |
+
+Refused: extra or end-open keyways, all alterations, supplied retaining rings, unavailable stainless sizes, and unprinted sizes or increments. See the generator README for source conflicts. No SolidCraft build or proof has been performed.
+
+## misumi.sfgkrr.grooved-keyway-shaft
+
+`{type}{D}-{L}-F{F}-S{S}-KA{KA}-A{A}`. Source: MISUMI 2019 US, pp.860-861. Common details: p.853.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type | SFGKRR, NSFGKRR, PSFGKRR, SSFGKRR | type table |
+| D | 6, 8, 10, 12, 13, 15, 16, 17, 18, 20, 22, 25, 30, 35, 40, 50 | size table; stainless exclusions apply |
+| L | Printed range of its D row, in 0.1 mm steps | size and availability tables |
+| F, S | D-row minimum to 150, whole millimeters; locate the inner groove walls | size table and longitudinal view |
+| KA, A | Whole millimeters, nominal b <= A <= 100; closed keyway clear of bevels and groove walls | keyway table and longitudinal view |
+
+Refused: extra or end-open keyways, all alterations, supplied retaining rings, unavailable stainless sizes, and unprinted sizes or increments. See the generator README for source conflicts. No SolidCraft build or proof has been performed.
+
+## misumi.rfc.roller-follower-pin
+
+`{type}{D}-{L}`, for example `RFC5-30`. Source: MISUMI FA catalog 2019 US, p.1086.
+
+Prefixes: `RFC`, `RFCS`. D is 5, 6, 8, 10, 12, 15, 17 or 20. L is respectively 20–44, 22–46, 22–47, 25–48, 25–48, 25–52, 25–58 or 25–68, in whole millimeters. L spans the inner walls of the two grooves; overall length is L + 2M. M includes groove width m and locates the inboard wall from its own end.
+
+Refused: other sizes, fractional length values, and unsupported options. L spans the two inner groove walls; overall length is L + 2M. M runs from each end face to the inner groove wall and includes width m. Shaft uses the middle of the printed g6 limits. Groove d and m use their printed nominal values. Undimensioned end chamfers are omitted. Material and roughness are not checked; retaining rings are not included.
+
+## misumi.rfs.roller-follower-pin
+
+`{type}{D}-{L}`, for example `RFS5-30`. Source: MISUMI FA catalog 2019 US, p.1086.
+
+Prefixes: `RFS`, `RFSS`. D is 5, 6, 8, 10, 12, 15, 17 or 20. L is respectively 20–44, 22–46, 22–47, 25–48, 25–48, 25–52, 25–58 or 25–68, in whole millimeters. L spans the inner flange face to the inner groove wall; overall length is T + L + M. M includes groove width m and locates the right groove inboard wall from the right end.
+
+Refused: other sizes, fractional length values, and unsupported options. Flange is at LEFT, x=0..T. L spans the inner flange face to the inner groove wall; overall length is T + L + M. M runs from the right end face to the inner groove wall and includes width m. Root R0.3 or less is omitted. Shaft uses the middle of the printed g6 limits. Groove d and m use their printed nominal values. Undimensioned end chamfers are omitted. Material and roughness are not checked; retaining rings are not included.
+
+## misumi.bvgh.v-guide
+
+`{type}{No.}` for a wheel, `{type}{No.}-{specification}` for a bushing and `{type}{No.}-[MTC]{L}` for a track or a set, for example `BVGH3`, `BVGBS1-E`,
+`BVGTNL1-640`, `BVGTNL1-MTC740`, `BVGUR25-90` or `BVGU25-840`. Source: MISUMI FA catalog 2019 US, pp.724 and 725.
+
+| Field | Allowed values | Source |
+| --- | --- | --- |
+| type (wheel) | BVGH (bearing steel), BVGHS (stainless steel, rubber seal), BVGHT (stainless steel, to 260 C) | p.724 type table |
+| type (bushing) | BVGBS | p.725 |
+| type (track) | single-sided: BVGTNL (carbon steel), BVGTNSL (stainless steel); double-sided: BVGUR (carbon steel, black oxide), BVGURS (stainless steel) | p.725 type tables |
+| type (set) | BVGU (rail with one carriage), BV2GU (rail with two carriages) | p.724 |
+| No. | wheels, bushings and single-sided tracks: 1, 2, 3; double-sided tracks: 25, 44; sets: 25, 25L, 44 | pp.724, 725 |
+| specification | C (fixed) or E (eccentric) | p.725 |
+| L | 50 mm steps from 90 mm: to 1790 for the single-sided tracks, to 1740 for the double-sided tracks and the sets; BV2GU from 140 (No. 25) or 240 (No. 25L and 44) | pp.724, 725 |
+| MTC | before L, BVGTNL only: electroless nickel plating | p.725 Alteration |
+
+Refused: any other No., specification or L (the refusal names the printed list, range or both neighbors), MTC on any other type, and the shortest BV2GU
+rails, on which the wheels of two carriages do not all stand. A code that lacks its hyphen, L or specification is answered with the right code.

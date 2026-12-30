@@ -1,0 +1,10 @@
+[[rows]]
+designs = ["hk-needle-bearing"]
+data = "bearings.csv"
+key = '{replace(key, ".", "p")}'
+codes = ["{key}"]
+[rows.values]
+bore_d = "Fw"
+outer_d = "D"
+width_b = "C"
+corner_r = "r"

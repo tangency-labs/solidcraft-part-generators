@@ -1,0 +1,97 @@
+AXK0414TN
+AXK0515TN
+AXK0619TN
+AXK0821TN
+AXK1024
+AXK1226
+AXK1528
+AXK1730
+AXK2035
+AXK2542
+AXK3047
+AXK3552
+AXK4060
+AXK4565
+AXK5070
+AXK5578
+AXK6085
+AXK6590
+AXK7095
+AXK75100
+AXK80105
+AXK85110
+AS0414
+AS0515
+LS0619
+AS0619
+LS0821
+AS0821
+LS1024
+AS1024
+LS1226
+AS1226
+LS1528
+AS1528
+LS1730
+AS1730
+LS2035
+AS2035
+LS2542
+AS2542
+LS3047
+AS3047
+LS3552
+AS3552
+LS4060
+AS4060
+LS4565
+AS4565
+LS5070
+AS5070
+LS5578
+AS5578
+LS6085
+AS6085
+LS6590
+AS6590
+LS7095
+AS7095
+LS75100
+AS75100
+LS80105
+AS80105
+LS85110
+AS85110
+AXK90120
+AXK100135
+AXK110145
+AXK120155
+AXK130170
+AXK140180
+AXK150190
+AXK160200
+LS90120
+AS90120
+LS100135
+AS100135
+LS110145
+AS110145
+LS120155
+AS120155
+LS130170
+AS130170
+LS140180
+AS140180
+LS150190
+AS150190
+LS160200
+AS160200
+!AXK0414  # Unlisted size or suffix; see the catalog designation and refusal.
+!LS0414  # Unlisted size or suffix; see the catalog designation and refusal.
+!LS0515  # Unlisted size or suffix; see the catalog designation and refusal.
+!AXK0414TNC3  # Unlisted size or suffix; see the catalog designation and refusal.
+!AXK0414TNS1  # Unlisted size or suffix; see the catalog designation and refusal.
+!AXK0414TNMT33  # Unlisted size or suffix; see the catalog designation and refusal.
+!AXK0414TNP6  # Unlisted size or suffix; see the catalog designation and refusal.
+!AXK9999  # Unlisted size or suffix; see the catalog designation and refusal.
+!LS1024C3  # Unlisted size or suffix; see the catalog designation and refusal.

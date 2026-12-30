@@ -1,0 +1,34 @@
+id = "misumi.past.steel-panel"
+name = "MISUMI standard steel panels"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "PAST-600-400-1"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Steel panels", "Rectangular plate"]
+keywords = ["panel", "plate", "cover", "machine frame"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "standard-rectangle"
+generator = "past-standard-rectangle"
+pattern = '^(PAST)[A-Z0-9.-]+$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["PAST-600-400-1"]
+negative_examples = ["UNRELATED1"]
+
+[inputs]
+part_type = { choices = ["PAST"] }
+A = { min = 50, max = 1200 }
+B = { min = 50, max = 1000 }
+
+[guarantee]
+not_guaranteed = ["Pre-drilled types, countersinks, corner reliefs and hole-position alterations are not modeled.", "Only standard unmachined rectangles are modeled. No dimensions are scaled. Material, coating, surface roughness and internal layers are metadata only; no finish side is assigned when the catalog gives no geometric datum."]

@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-23"
-commit = "57fc0822229cd3120e4ff02bb81e19e64dcf5e7a"
-sources_hash = "sha256:2b587cef80baee6f0ece599281f0cd26199e6d475496c6440e62ab1f64b2392d"
-method = "Rendered p.1125 (right page of the cited PDF, pinned sha256, no later edition on the server) and enlarged both drawings. Wrote down the two ends of every letter, the side of every one-sided feature and the tables before opening data/, recipes, readers or checker. Then compared them, measured the drawing's vector paths, ran table-check against the PDF and the family and static tests. No geometry was built in SolidCraft."
+date = "2026-12-28"
+commit = "36c78b822eae946216efd1e75c5fdab9068730da"
+sources_hash = "sha256:3acc2fa8d0514b6db87da440255c300fb552bab8106bcb72f9456e0e5178cb7f"
+method = "Rendered p.1125 (right page of the cited PDF, pinned sha256, no later edition on the server) and enlarged both drawings. Wrote down the two ends of every letter, the side of every one-sided feature and the tables before opening data/, recipes, readers or checker. Then compared them, measured the drawing's vector paths, ran table-check against the PDF and the family and static tests. No geometry was built in SolidCraft. Addition of 2026-12-28: the 19 rows of data/masses.csv read against the printed mass column of p.1125 by another reader than their writer, all agree; the rest of data/ and sources.toml is unchanged since the reading above."
 
 [[row]]
 id = 1

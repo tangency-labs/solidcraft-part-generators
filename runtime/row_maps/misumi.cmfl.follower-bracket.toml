@@ -1,0 +1,14 @@
+[[rows]]
+designs = ["cmfl-follower-bracket"]
+data = "sizes.csv"
+key = "{key}"
+codes = ["CMFLB{D}-28"]
+[rows.values]
+bore_d = "D"
+top_add = "top"
+thickness = "T"
+width = "L"
+pitch = "L1"
+mount_d = "d1"
+foot_w = "W"
+foot_hole_x = "W1"

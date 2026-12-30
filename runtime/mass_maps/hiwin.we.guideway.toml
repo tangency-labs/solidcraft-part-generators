@@ -1,0 +1,64 @@
+[[part]]
+what = 'block'
+codes = '(?P<model>WEH\d+C[AC])Z.*'
+data = 'square.csv'
+key = '{model}'
+find = '{model}'
+printed = 'block_kg'
+unit = 'kg'
+why = "Hollow, declared: the block is drawn without its return ways and ball or roller channels, and the end caps as solid plastic. The kind of plastic is not printed."
+[part.bodies]
+"Block" = 'carbon steel'
+"Cap*" = 'end cap plastic'
+"Seal*" = 'end cap plastic'
+[part.skip]
+"Nipple" = 'grease nipple'
+"Scraper*" = 'option'
+"SecondSeal*" = 'option'
+
+[[part]]
+what = 'block'
+codes = '(?P<model>WEW\d+C[AC])Z.*'
+data = 'flange.csv'
+key = '{model}'
+find = '{model}'
+printed = 'block_kg'
+unit = 'kg'
+why = "Hollow, declared: the block is drawn without its return ways and ball or roller channels, and the end caps as solid plastic. The kind of plastic is not printed."
+[part.bodies]
+"Block" = 'carbon steel'
+"Cap*" = 'end cap plastic'
+"Seal*" = 'end cap plastic'
+[part.skip]
+"Nipple" = 'grease nipple'
+"Scraper*" = 'option'
+"SecondSeal*" = 'option'
+
+[[part]]
+what = 'rail'
+codes = 'WER(?P<size>\d+)R(?P<L>[\d.]+).*'
+data = 'square.csv'
+key = '{model}'
+find = 'WEH{size}CA'
+printed = 'rail_kg_m'
+unit = 'kg/m'
+length = 'L'
+[part.bodies]
+"Rail" = 'carbon steel'
+[part.skip]
+"BoltCap*" = 'bolt cap'
+"*trip" = 'option'
+
+[[part]]
+what = 'rail, tapped from below'
+codes = 'WER(?P<size>\d+)T(?P<L>[\d.]+).*'
+data = 'bottom.csv'
+key = '{model}'
+find = 'WER{size}T'
+printed = 'rail_kg_m'
+unit = 'kg/m'
+length = 'L'
+[part.bodies]
+"Rail" = 'carbon steel'
+[part.skip]
+"*" = 'option'

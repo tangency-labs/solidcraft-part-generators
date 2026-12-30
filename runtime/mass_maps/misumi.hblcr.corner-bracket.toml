@@ -1,0 +1,9 @@
+[[part]]
+codes = 'HBLCR5-[BS]'
+data = 'product.csv'
+find = 'HBLCR5'
+printed = 'mass_g'
+unit = 'g'
+material = 'AG40A zinc alloy'
+limit = 5
+why = "Hollow, declared: the casting is an open cube (Back Side view, p.2703) and is drawn solid. Its wall is not printed."

@@ -1,0 +1,26 @@
+== SGLN-25-6-300
+PASS      one closed body                                                                     spec         1  got          1           [S1 2019 US p.1292]
+PASS      L envelope                                                                          spec       301  got   300.0000  +-1      [S1 2019 US p.1292] printed limits
+PASS      B envelope                                                                          spec        25  got    25.0000  +-0.005  [S1 2019 US p.1292] nominal; no manufacturing tolerance inferred
+PASS      T envelope                                                                          spec         6  got     6.0000  +-0.005  [S1 2019 US p.1292] nominal; no manufacturing tolerance inferred
+PASS      origin X                                                                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.1292] orientation convention
+PASS      origin Y                                                                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.1292] orientation convention
+PASS      origin Z                                                                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.1292] orientation convention
+PASS      start end (-X) planes                                                               spec         1  got          1           [S1 2019 US p.1292]
+PASS      start end (-X) position 1                                                           spec         0  got     0.0000  +-0.005  [S1 2019 US p.1292]
+PASS      far end (+X) planes                                                                 spec         1  got          1           [S1 2019 US p.1292]
+PASS      far end (+X) position 1                                                             spec       300  got   300.0000  +-0.005  [S1 2019 US p.1292]
+PASS      lower width edge (-Y) planes                                                        spec         1  got          1           [S1 2019 US p.1292]
+PASS      lower width edge (-Y) position 1                                                    spec         0  got     0.0000  +-0.005  [S1 2019 US p.1292]
+PASS      upper width edge (+Y) planes                                                        spec         1  got          1           [S1 2019 US p.1292]
+PASS      upper width edge (+Y) position 1                                                    spec        25  got    25.0000  +-0.005  [S1 2019 US p.1292]
+PASS      back broad face (-Z) planes                                                         spec         1  got          1           [S1 2019 US p.1292]
+PASS      back broad face (-Z) position 1                                                     spec         0  got     0.0000  +-0.005  [S1 2019 US p.1292]
+PASS      front broad face (+Z) planes                                                        spec         1  got          1           [S1 2019 US p.1292]
+PASS      front broad face (+Z) position 1                                                    spec         6  got     6.0000  +-0.005  [S1 2019 US p.1292]
+PASS      six flat faces                                                                      spec         6  got          6           [S1 2019 US p.1292]
+PASS      volume from printed dimensions                                                      spec   4.5e+04  got 45000.0000  +-0.045  [S1 2019 US p.1292]
+PASS      no cylindrical holes                                                                spec         0  got          0           [S1 2019 US p.1292]
+GAP       Black finish or electroless nickel plating and surface roughness are not geometry.  spec         -  got          -           [S1 2019 US p.1292] never checked
+GAP       number of holes, counted on the page                                                spec         0  got          -           [S1 p.1292] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+22/22 passed, 2 declared gaps (GAP rows: shown, not counted)

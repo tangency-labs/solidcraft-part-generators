@@ -1,0 +1,24 @@
+== 3206A
+PASS      closed rings                                                        spec Inner ring, Outer ring  got Inner ring, Outer ring           [S1 SKF catalog pp.424-425]
+PASS      Inner ring: left axial end                                          spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.424-425]
+PASS      Inner ring: right axial end                                         spec      23.8  got    23.8000  +-0.005  [S1 SKF catalog pp.424-425]
+PASS      Outer ring: left axial end                                          spec         0  got    -0.0000  +-0.005  [S1 SKF catalog pp.424-425]
+PASS      Outer ring: right axial end                                         spec      23.8  got    23.8000  +-0.005  [S1 SKF catalog pp.424-425]
+PASS      Outer ring: outside along Y                                         spec        62  got    62.0000  +-0.005  [S1 SKF catalog pp.424-425]
+PASS      Outer ring: outside along Z                                         spec        62  got    62.0000  +-0.005  [S1 SKF catalog pp.424-425]
+PASS      Inner ring: d bore at left (x = 0)                                  spec        30  got    30.0000  +-0.005  [S1 SKF catalog pp.424-425] circle at x = 1
+PASS      Inner ring: r1,2 (printed minimum) bore corner at left (x = 0)      spec        32  got    32.0000  +-0.005  [S1 SKF catalog pp.424-425] circle at x = 0
+GAP       Inner ring: d1/d2 shoulder at left (x = 0)                          spec      38.7  got       38.7           [S1 SKF catalog pp.424-425] SKF marks this shoulder approximate; never checked
+PASS      Inner ring: d bore at right (x = B)                                 spec        30  got    30.0000  +-0.005  [S1 SKF catalog pp.424-425] circle at x = 22.8
+PASS      Inner ring: r1,2 (printed minimum) bore corner at right (x = B)     spec        32  got    32.0000  +-0.005  [S1 SKF catalog pp.424-425] circle at x = 23.8
+GAP       Inner ring: d1/d2 shoulder at right (x = B)                         spec      38.7  got       38.7           [S1 SKF catalog pp.424-425] SKF marks this shoulder approximate; never checked
+PASS      Outer ring: D outside at left (x = 0)                               spec        62  got    62.0000  +-0.005  [S1 SKF catalog pp.424-425] circle at x = 1
+PASS      Outer ring: r1,2 (printed minimum) outside corner at left (x = 0)   spec        60  got    60.0000  +-0.005  [S1 SKF catalog pp.424-425] circle at x = 0
+GAP       Outer ring: D1/D2 shoulder at left (x = 0)                          spec      55.2  got       55.2           [S1 SKF catalog pp.424-425] SKF marks this shoulder approximate; never checked
+PASS      Outer ring: D outside at right (x = B)                              spec        62  got    62.0000  +-0.005  [S1 SKF catalog pp.424-425] circle at x = 22.8
+PASS      Outer ring: r1,2 (printed minimum) outside corner at right (x = B)  spec        60  got    60.0000  +-0.005  [S1 SKF catalog pp.424-425] circle at x = 23.8
+GAP       Outer ring: D1/D2 shoulder at right (x = B)                         spec      55.2  got       55.2           [S1 SKF catalog pp.424-425] SKF marks this shoulder approximate; never checked
+GAP       Internal geometry                                                   spec not dimensioned  got          -           [S1 SKF catalog pp.424-425] Rolling elements, cage, seals and raceways omitted; appearance, approximate; never checked
+GAP       Corner shape                                                        spec printed minimum  got          -           [S1 SKF catalog pp.424-425] Straight chamfers represent minimum dimensions; actual rounding and tolerance not checked
+GAP       number of holes, counted on the page                                spec         2  got          -           [S1 p.424,426,428] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+15/15 passed, 7 declared gaps (GAP rows: shown, not counted)

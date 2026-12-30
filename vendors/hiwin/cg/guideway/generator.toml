@@ -1,6 +1,6 @@
 id = "hiwin.cg.guideway"
 name = "HIWIN CG ball guideway: rail, block or rail with blocks"
-version = "0.1.1"
+version = "0.1.2"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "CGW25CC2R460ZAPII+DD+CS"

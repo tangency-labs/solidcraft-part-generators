@@ -1,0 +1,77 @@
+# Wheels and bushings: every printed code.
+BVGH1
+BVGH2
+BVGH3
+BVGHS1
+BVGHS2
+BVGHS3
+BVGHT1
+BVGHT2
+BVGHT3
+BVGBS1-C
+BVGBS1-E
+BVGBS2-C
+BVGBS2-E
+BVGBS3-C
+BVGBS3-E
+# Single-sided tracks: every No., the shortest and the longest L, both types, with and without nickel plating.
+BVGTNL1-90
+BVGTNL1-640
+BVGTNL1-MTC740
+BVGTNL2-1790
+BVGTNL3-140
+BVGTNL3-MTC90
+BVGTNSL1-1790
+BVGTNSL2-90
+BVGTNSL3-640
+# Double-sided tracks.
+BVGUR25-90
+BVGUR25-640
+BVGUR44-1740
+BVGURS25-1740
+BVGURS44-90
+# Sets with one carriage and with two, every No., from the shortest rail that is made.
+BVGU25-90
+BVGU25-240
+BVGU25-840
+BVGU25L-90
+BVGU25L-840
+BVGU44-90
+BVGU44-1740
+BV2GU25-140
+BV2GU25-840
+BV2GU25L-240
+BV2GU25L-1740
+BV2GU44-240
+BV2GU44-840
+# Refused, with the reason.
+!BVGH4  # BVGH4: No. 4 is not listed (2019 US catalog p.724); listed: 1, 2, 3
+!BVGHT25  # BVGHT25: No. 25 is not listed (2019 US catalog p.724); listed: 1, 2, 3
+!BVGBS4-C  # BVGBS4-C: No. 4 is not listed (2019 US catalog p.725); listed: 1, 2, 3
+!BVGBS1-D  # BVGBS1-D: specification D is not printed (2019 US catalog p.725); printed: C (fixed) and E (eccentric)
+!BVGBS1  # BVGBS1: add the specification: BVGBS1-C (fixed) or BVGBS1-E (eccentric) (2019 US catalog p.725)
+!BVGBS1E  # BVGBS1E: did you mean BVGBS1-E?
+!BVGTNL4-640  # BVGTNL4-640: No. 4 is not listed (2019 US catalog p.725); listed: 1, 2, 3
+!BVGTNL1-600  # BVGTNL1-600: L 600 mm is not offered, only 50 mm steps from 90 mm (2019 US catalog p.725); nearest: BVGTNL1-590 and BVGTNL1-640
+!BVGTNL1-MTC745  # BVGTNL1-MTC745: L 745 mm is not offered, only 50 mm steps from 90 mm (2019 US catalog p.725); nearest: BVGTNL1-MTC740 and BVGTNL1-MTC790
+!BVGTNL1-40  # BVGTNL1-40: L 40 mm is outside the printed range 90 to 1790 mm (2019 US catalog p.725)
+!BVGTNSL2-1840  # BVGTNSL2-1840: L 1840 mm is outside the printed range 90 to 1790 mm (2019 US catalog p.725)
+!BVGTNL1-640.5  # BVGTNL1-640.5: 640.5 is not a length in whole millimeters, such as 640 (2019 US catalog p.725)
+!BVGTNL1-0640  # BVGTNL1-0640: 0640 is not a length in whole millimeters, such as 640 (2019 US catalog p.725)
+!BVGTNL1-MTC  # BVGTNL1-MTC: MTC is not a length in whole millimeters, such as 640 (2019 US catalog p.725)
+!BVGTNSL1-MTC740  # BVGTNSL1-MTC740: MTC (electroless nickel plating) is printed for BVGTNL only (2019 US catalog p.725)
+!BVGTNL1-640-MTC  # BVGTNL1-640-MTC: did you mean BVGTNL1-MTC640?
+!BVGTNL1640  # BVGTNL1640: did you mean BVGTNL1-640?
+!BVGTNL1  # BVGTNL1: add the length L, BVGTNL1-90 to BVGTNL1-1790 in 50 mm steps (2019 US catalog p.725)
+!BVGUR30-90  # BVGUR30-90: No. 30 is not listed (2019 US catalog p.725); listed: 25, 44
+!BVGUR25-1790  # BVGUR25-1790: L 1790 mm is outside the printed range 90 to 1740 mm (2019 US catalog p.725)
+!BVGUR25-MTC90  # BVGUR25-MTC90: MTC (electroless nickel plating) is printed for BVGTNL only (2019 US catalog p.725)
+!BVGURS4490  # BVGURS4490: did you mean BVGURS44-90?
+!BVGU25-800  # BVGU25-800: L 800 mm is not offered, only 50 mm steps from 90 mm (2019 US catalog p.724); nearest: BVGU25-790 and BVGU25-840
+!BVGU30-840  # BVGU30-840: No. 30 is not listed (2019 US catalog p.724); listed: 25, 25L, 44
+!BVGU25L840  # BVGU25L840: did you mean BVGU25L-840?
+!BVGU44  # BVGU44: add the length L, BVGU44-90 to BVGU44-1740 in 50 mm steps (2019 US catalog p.724)
+!BV2GU25-90  # BV2GU25-90: printed (2019 US catalog p.724) but not made, because the wheels of two carriages do not all fit on a rail of L 90 mm; L 140 mm and longer are made
+!BV2GU25L-190  # BV2GU25L-190: printed (2019 US catalog p.724) but not made, because the wheels of two carriages do not all fit on a rail of L 190 mm; L 240 mm and longer are made
+!BV2GU44-190  # BV2GU44-190: printed (2019 US catalog p.724) but not made, because the wheels of two carriages do not all fit on a rail of L 190 mm; L 240 mm and longer are made
+!BV2GU25  # BV2GU25: add the length L, BV2GU25-140 to BV2GU25-1740 in 50 mm steps (2019 US catalog p.724)

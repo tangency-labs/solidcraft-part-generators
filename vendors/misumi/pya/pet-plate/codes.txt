@@ -1,0 +1,39 @@
+PYA-600-400-1
+PYA-600-400-2
+PYA-600-400-3
+PYA-600-400-4
+PYA-600-400-5
+PYA-600-400-8
+PYBA-600-400-3
+PYBA-600-400-4
+PYBA-600-400-5
+PYDA-600-400-3
+PYDA-600-400-5
+PYTA-600-400-3
+PYTA-600-400-5
+PYBTA-600-400-3
+PYBTA-600-400-5
+L-PYA-1201-400-3
+L-PYA-1201-400-5
+L-PYBA-1201-400-3
+L-PYBA-1201-400-5
+L-PYDA-1201-400-3
+L-PYDA-1201-400-5
+L-PYTA-1201-400-3
+L-PYTA-1201-400-5
+L-PYBTA-1201-400-3
+L-PYBTA-1201-400-5
+!PYA-19-20-1  # A below its printed range
+!PYA-1201-20-1  # A above its printed range
+!PYA-1200-19-1  # B below its printed range
+!PYA-1200-1001-1  # B above its printed range
+!PYA-600-400-9.9  # T is not a printed selection
+!PYA-0600-400-1  # leading zero in A
+!PYA-600.5-400-1  # fractional A
+!PYA-SIZE-400-1  # letters in A
+!PYA-600-SIZE-1  # letters in B
+!PYA-600-400-SIZE  # letters in T
+!PYA-600-400-1-CN10  # altered rectangle is not modeled
+!PYA4H-600-400-1  # pre-drilled type is not modeled
+!PYA-20-21-1  # A must be at least B
+!PYA600-400-1  # missing separator after the type

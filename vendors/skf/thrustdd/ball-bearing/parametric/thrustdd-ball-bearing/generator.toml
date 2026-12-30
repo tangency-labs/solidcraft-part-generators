@@ -1,0 +1,244 @@
+format = "solidcraft-generator/2"
+id = "thrustdd-ball-bearing"
+name = "SKF double direction thrust ball bearings 522 and 523"
+license = "CC0-1.0"
+model = "thrustdd-ball-bearing.sc"
+
+[parameters]
+series = { type = "choice", values = ["522", "523"] }
+bore = { type = "text", min = 2, max = 2 }
+head = { type = "choice", values = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"] }
+tail = { type = "text", min = 1, max = 12 }
+more_head = { type = "choice", values = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"] }
+more_tail = { type = "text", min = 1, max = 12 }
+
+[[template]]
+pattern = '{series}{bore}[{head}[{tail}]][-{more_head}[{more_tail}]]'
+
+[rows."52202"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52204"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52205"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52305"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52206"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52306"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52207"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52208"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52307"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52308"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52209"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52309"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52210"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52310"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52211"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52311"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52212"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52312"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52213"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52214"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52313"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52314"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52215"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52315"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52216"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52316"]
+source = "S1"
+page = "486"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52217"]
+source = "S1"
+page = "488"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52218"]
+source = "S1"
+page = "488"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52220"]
+source = "S1"
+page = "488"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52320"]
+source = "S1"
+page = "488"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52222"]
+source = "S1"
+page = "488"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52224"]
+source = "S1"
+page = "488"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52226"]
+source = "S1"
+page = "488"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52228"]
+source = "S1"
+page = "488"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52230M"]
+source = "S1"
+page = "488"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52232M"]
+source = "S1"
+page = "488"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52234M"]
+source = "S1"
+page = "488"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."52236M"]
+source = "S1"
+page = "488"
+status = "needs_review"
+note = "Catalog dimensions"

@@ -1,0 +1,21 @@
+== BVGBS2-E
+PASS      closed bodies                           spec   Bushing  got    Bushing           [S1 2019 US p.725]
+PASS      flat faces square to the axis           spec         3  got          3           [S1 2019 US p.725] two ends and the back of the head
+PASS      head end face at x = 0                  spec         0  got     0.0000  +-0.005  [S1 2019 US p.725]
+PASS      L end face to end face                  spec     17.24  got    17.2400  +-0.005  [S1 2019 US p.725]
+PASS      l1 head, from its end face to its back  spec      6.45  got     6.4500  +-0.005  [S1 2019 US p.725]
+PASS      D shank at the back of the head         spec      9.52  got     9.5200  +-0.005  [S1 2019 US p.725]
+PASS      D shank at its free end (+X)            spec      9.52  got     9.5200  +-0.005  [S1 2019 US p.725]
+PASS      hexagon, number of flats                spec         6  got          6           [S1 2019 US p.725]
+PASS      B/2, flat of the hexagon at -Y          spec       6.5  got     6.5000  +-0.005  [S1 2019 US p.725] a corner points to +Z, as drawn
+PASS      B/2, flat of the hexagon at +Y          spec       6.5  got     6.5000  +-0.005  [S1 2019 US p.725] a corner points to +Z, as drawn
+PASS      every flat at B/2 from the shank axis   spec       yes  got        yes           [S1 2019 US p.725]
+PASS      the flats belong to the head            spec       yes  got        yes           [S1 2019 US p.725]
+PASS      d bore                                  spec     6.009  got     6.0000  +-0.009001 [S1 2019 US p.725] printed limits 6 to 6.018 mm
+PASS      X bore axis above the shank axis (+Z)   spec       0.6  got     0.6000  +-0.005  [S1 2019 US p.725] eccentric
+PASS      bore axis beside the shank axis (Y)     spec         0  got     0.0000  +-0.005  [S1 2019 US p.725]
+PASS      the bore goes through                   spec       yes  got        yes           [S1 2019 US p.725]
+GAP       chamfers of head and shank              spec drawn, no size printed  got          -           [S1 2019 US p.725] left out; never checked
+GAP       material, hardness, surface             spec 303 stainless steel  got          -           [S1 2019 US p.725] stated as printed; never checked
+GAP       number of holes, counted on the page    spec         1  got          -           [S1 p.725] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+16/16 passed, 3 declared gaps (GAP rows: shown, not counted)

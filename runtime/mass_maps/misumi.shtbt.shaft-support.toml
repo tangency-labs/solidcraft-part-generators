@@ -1,0 +1,50 @@
+[[part]]
+what = 'set screw'
+codes = 'SHTB(?P<m>[TMS])(?P<no>\d+)'
+data = 'set-sizes.csv'
+key = '{No}'
+find = '{no}'
+printed = 'mass'
+unit = 'g'
+record = 'volume with R1 and C1'
+material = "{'austenitic stainless steel' if m == 'S' else 'carbon steel'}"
+limit = 5
+why = "A doubtful printed row 815 (read again on p.304, the data is as printed): the steel and the aluminum mass both ask for about 3.7 cm3 where the printed letters give 4.9 cm3, as if T were about 7.5. The other eight sizes agree."
+
+[[part]]
+what = 'set screw, aluminum'
+codes = 'SHTBA(?P<no>\d+)'
+data = 'set-sizes.csv'
+key = '{No}'
+find = '{no}'
+printed = 'mass_al'
+unit = 'g'
+record = 'volume with R1 and C1'
+material = '514.0 aluminum casting'
+limit = 5
+why = "A doubtful printed row 815 (read again on p.304, the data is as printed): the steel and the aluminum mass both ask for about 3.7 cm3 where the printed letters give 4.9 cm3, as if T were about 7.5. The other eight sizes agree. 1020 and 2030: the steel set screw is not in the aluminum body, and small masses are printed to 1 g."
+
+[[part]]
+what = 'wide slit'
+codes = 'SHTC[TM]N(?P<D>\d+)'
+data = 'wide-slit-sizes.csv'
+key = '{D}'
+find = '{D}'
+printed = 'mass'
+unit = 'g'
+record = 'volume with R1 and C1'
+material = 'carbon steel'
+limit = 5
+
+[[part]]
+what = 'wide split'
+codes = 'SHTD[TM]N(?P<D>\d+)'
+data = 'wide-split-sizes.csv'
+key = '{D}'
+find = '{D}'
+printed = 'mass'
+unit = 'g'
+record = 'volume with R1 and C1'
+material = 'carbon steel'
+limit = 5
+why = "The two steel clamp screws are part of the printed mass and are not drawn."

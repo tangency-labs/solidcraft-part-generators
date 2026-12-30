@@ -1,0 +1,67 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-25"
+commit = "a0c8731e19a0838d30f27336fb54672ae7738388"
+sources_hash = "sha256:ea6b6a16f818b19dca421ac7355952d8e811256852362a0753959de90c957fb3"
+method = "Read the drawing on p.82 (rendered large) before opening the recipe, the checker or the README, and wrote down where each letter ends and the angle of every hole; the same drawing stands on p.83. Compared all 61 table rows with data/sizes.csv by script from the page text. Took the line ends of the drawing from the PDF again and redid the scaled values. Compared the 53 design rows and the reader's tables with data/, and read pp.84 and 129 to 142 for the refusals. No model was built and no test was run."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "pp.82-83: 61 rows, every d, lead, circuits, D, L, F, T, E, X, Y, Z and S agrees with sizes.csv, in the printed order."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "p.82. Side view: flange at the left, one barrel to the right, oil hole and return tubes toward the reader. L from the left flange face to the barrel end, T the flange, Z from the left flange face, Y the counterbore open in that face, X the bore on the barrel side, S from the barrel side of the flange to the line on the barrel, D g6 on that length and D -0.1/-0.3 behind it. End view, seen on the left flange face: oil hole at the right (0 degrees), bolt holes at 30, 90, 150, 210, 270 and 330 degrees on E. The recipe has the flange at the left, the barrel to +X, the oil hole to +Z and the bolt holes at the same angles from it, so it is not mirrored. It draws D for S and D -0.2 behind it, and the README says so."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "p.82: 1/8PT OIL HOLE, without a condition on T. Six models are marked none because the hole is left out of the part, not because the page omits it; README and generator.toml name them."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Measured again: T 22.93, S 45.85, Z 10.51, L 133.73, oil hole axis 11.46 from the left flange face; F 129.91, E 105.08, X 10.51, Y 18.15, oil hole depth 19.10 points. The note's numbers are the same lengths in a unit 0.13 percent smaller, so every ratio agrees. Each value is the smallest result, rounded down; where the result falls on a full 0.1 mm the two readings differ by 0.1 mm at most. Remark: the drawing puts the hole in the middle of T. For 25-4B1, 25-4B2, 32-12A1, 32-12B1 and 36-16B1 the smallest result comes from their short S, and for 16-5A1 from L, where 4.2 mm misses the bore radius of 4.283 mm by less than 0.1 mm; that rule, not the page, removes their oil hole."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "The page prints the thread only; 8.566 mm is marked approximate and not from the page."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Second nut on the finished screw pages: p.129 28-5B2 length 86, p.133 32-8B1 82, p.134 32-10B1 100, p.136 40-5B2 67 x 89 with flange 101, p.138 40-10B1 82 x 103 with flange 124, p.139 40-12B1 four holes 45 degrees from the two others, p.140 45-10B1 103, p.142 50-10B2 93 x 163. Not in the nut table and printed on pp.130, 131, 132, 135, 137 and 141: 28-6B2, 32-5B2, 32-6B2, 36-10B1, 40-8B2, 50-10B1. p.84 prints 14 models with 2 starts. All agree with refused.csv."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "p.36 Table 4.10 read as an image: the C0 to C6 cells of diameters 16 to 70 agree with lengths.csv, compared by script with the values typed from the page. Remark, no wrong value: Table 4.10 prints C0 to C3 for diameters 50 and 55 and C0 to C4 from 63 up on gray, 'Please consult with HIWIN in this area'. The generator makes shafts in those cells and does not repeat that note."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "p.15 Table 4.2, row for 300 mm: 3.5, 5, 6, 8, 12, 18, 23 (0.001 mm) for C0 to C6; the HIWIN row of Table 4.3 prints the same."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "p.39 prints start type, R, diameter, lead, turns, nut letters, thread length, total length, lead deviation in 300 mm, note. The finished screws write R32-8B1-OFSW with the three numbers in the same order. E2, R1, C1, C2, Q1 (optional functions), D, M, H, L (note) and DIN (note 6) are printed there, and the refusals name them as printed."
+
+[[holes]]
+codes = '1?R(16-5A1|25-4B1|25-4B2|32-12A1|32-12B1|36-16B1)-OFSW(-.+)?'
+holes = 8
+not_modeled = 1
+source = "S1"
+page = "82"
+note = "end view: six counterbored bolt holes at 30, 90, 150, 210, 270 and 330 degrees, the oil hole in the rim at 0 degrees, and the bore of the nut. The oil hole is not modeled on these six models."
+
+[[holes]]
+codes = '1?R(?!(16-5A1|25-4B1|25-4B2|32-12A1|32-12B1|36-16B1)-).+-OFSW(-.+)?'
+holes = 8
+source = "S1"
+page = "82"
+note = "end view: six counterbored bolt holes at 30, 90, 150, 210, 270 and 330 degrees, the oil hole in the rim at 0 degrees, and the bore of the nut. The slotted circles on the barrel are screws, not holes."

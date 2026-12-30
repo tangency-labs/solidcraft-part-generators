@@ -1,0 +1,2 @@
+key,thicknesses,a_min,a_max,b_min,b_max,ordered,material,surface,example,source,page,status,ab_tol,large_ab_tol,large_ab_above
+PAAL,1|1.5|2|3|5,50,1200,50,1000,no,5052 aluminum alloy,Clear anodize,PAAL-600-400-1,S1,3030,published,1,,

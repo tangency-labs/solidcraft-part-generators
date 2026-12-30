@@ -1,0 +1,35 @@
+id = "skf.k.needle-cage"
+name = "SKF Needle roller and cage assemblies K"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "K3X5X7TN"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Needle roller and cage assemblies K"]
+keywords = ["rolling bearing", "catalog dimensions"]
+vendor = "SKF"
+
+[[declares.matches]]
+id = "k-needle-cage"
+generator = "k-needle-cage"
+pattern = '^(?P<series>K)(?P<size> ?\d+X\d+X\d+(?:[ ./-]?TN)?)$'
+flags = "i"
+confidence = "exact"
+params = { series = "{series}", size = "{size}" }
+examples = ["K3X5X7TN"]
+negative_examples = ["K3X5X7TNC3", "KHFS5-2020-1000", "KBYK20"]
+
+[inputs]
+series = { choices = ["K"] }
+
+[guarantee]
+not_guaranteed = [
+  "Fw and Ew are diameters under and over the rollers inside the assembly, not printed end-face openings. End-face openings are GAP rows. The needle rollers and cage are one annulus bounded by Fw, Ew and U (appearance, approximate). Roller count, pockets, cage details and operational clearance are omitted. The table prints no chamfer.",
+  "Unlisted clearance, heat treatment, tolerance and grease suffixes are refused. Load ratings, speeds, mass and abutment recommendations are not modeled or checked."
+]

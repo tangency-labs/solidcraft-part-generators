@@ -1,0 +1,21 @@
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA catalog 2019 US: flat chute plates"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_1206.pdf"
+sha256 = "03bc88271b9bfbd3672dcbc1570cd62246cee0cb7a45d1f2d76fe11e0d0b6efc"
+retrieved = "2026-12-25"
+pages = "1206–1207"
+
+[[dimension]]
+id = 1
+item = "Size rows, offered dimensions, ordering fields and limits"
+value = ""
+source = ["S1"]
+source_text = "printed table and drawing labels"
+page = "1206–1207, FSRP drawing and ordering table"
+status = "published"
+note = "data/sizes.csv; no dimensions taken from CAD. Folded FSRPA/FSRPB and welded FSRPAW/FSRPBW/FSRPVW forms are not modeled."
+
+# Unprinted features have no invented numeric data rows.
+# width=200 is a selectable recipe starting value; width_min/max are the printed B domain.
+# short_until=200 is the final A of the merged B=50–500 cell; it is not a feature length.

@@ -1,0 +1,34 @@
+id = "misumi.pbd.plywood-board"
+name = "MISUMI standard rectangular plywood boards"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "PBD12-600-400"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Rectangular plywood boards", "Rectangular plate"]
+keywords = ["panel", "plate", "cover", "machine frame"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "standard-rectangle"
+generator = "pbd-standard-rectangle"
+pattern = '^(PBD|MPBD)[A-Z0-9.-]+$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["PBD12-600-400"]
+negative_examples = ["UNRELATED1"]
+
+[inputs]
+part_type = { choices = ["PBD", "MPBD"] }
+A = { min = 200, max = 1200 }
+B = { min = 200, max = 1000 }
+
+[guarantee]
+not_guaranteed = ["Rounded, notched and drilled shapes, four-corner cuts and edge chamfer alterations are not modeled.", "Only standard unmachined rectangles are modeled. No dimensions are scaled. Material, coating, surface roughness and internal layers are metadata only; no finish side is assigned when the catalog gives no geometric datum."]

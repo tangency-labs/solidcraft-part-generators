@@ -1,0 +1,28 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "7b07bf3c7c5b8e366a12d9c0f95ff19252c3724b"
+sources_hash = "sha256:035eac06ac32a5a5c2ebe370c98126e4c7e8c664aff5f4b954fc66005f894c29"
+method = "Read local PDF drawings rendered with pypdfium2 and recorded dimension endpoints and sides for all families before opening any generator folder; sealed those endpoint notes with SHA-256. Compared every data CSV cell by script with the supplied sealed independent reading where represented, explicitly distinguishing code metadata, declared appearance choices and derived values from printed dimensions. Reread changed rows and source claims on the local page images, then statically traced the recipe, Rhai reader, Python reader, checker and row map. Compared mapped configuration values and reader-table projections by a separate script. Nothing was built or measured in SolidCraft; no geometry check, lint or test suite was run. Hole entries are catalog readings, not measured hole lists. No person review is asserted. Second look on 2026-12-26 compared the open corner row with local page images, the current minimum-value rule, all three required disclosures and the recipe/checker feature endpoints; this was a static review without builds. Current reread on 2026-12-26: independently read the local page images for row 3 of drdgbb, hk, ir and axk, and rows 1 and 2 of ir; compared feature endpoints, small and large examples, recipes, checkers, sources and part descriptions under the printed minimum and maximum rule. No builds or tests were run for this reread."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 33 offered designations and d/D/B/d1/D1/r1,2 values and page cells equal the sealed reading of pp.334-337. The headings on p.335 explicitly mark d1 and D1 approximately equal; these now remain GAP rather than passed shoulder or inner-ring envelope checks. The separate appearance row rolling_inset=0.25 is a declared choice, not a printed value."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "The p.334 section shows two ball rows but supplies no ball count, ball size, cage dimensions or raceway profile. The recipe uses two annuli and an inset rolling-set annulus; the changed descriptions and checker now identify shoulder diameters and rolling-set inset as appearance. None of those omitted or chosen dimensions passes as a catalog dimension."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Compared p.37 and the bore/outside corner labels and minimum column on pp.334-337 with the recipe, src/check.py, sources.toml, README.md and generator.rhai. For 4200 ATN9, r=0.6 gives bore/outside face diameters 11.2/28.8 and cylinder endpoints x=0.6/13.4; for 4218 ATN9, r=2 gives 94/156 and x=2/38. These are the marked corners, not the approximate shoulders. The checker labels the corner rows printed minimum, its GAP explicitly leaves actual corner shape, size and tolerance unchecked, and source dimension 3 disclaims rounded shape and larger permitted extents. README.md describes the straight minimum-size chamfers, and the reader leaves shoulders and rolling-set detail as appearance. All three minimum-value disclosures are present; the chosen extents do not claim an actual production corner size."
+
+[[holes]]
+codes = "4[23][0-9]{2}ATN9"
+uncounted = "The section shows one shaft bore in the inner ring, an outer-ring raceway opening and cage pockets whose complete count is not printed. The two rings and rolling-set proxy are separate annuli; no catalog total for cage pockets is inferred. The checker measures d bore and D outside, while approximate shoulders and rolling-set details are GAP. No mounting holes or threads are shown."
+source = "S1"
+page = "334,336"

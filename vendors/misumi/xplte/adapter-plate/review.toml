@@ -1,0 +1,46 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:d081252e6c5b8172dcb23c9b38dcca143b56725e41bc983e4a5a74ae1a636776"
+method = "Inspected the local catalog drawings with pypdfium2 and recorded dimension endpoints, sides and hole counts before opening the generator folders; sealed those notes. Compared every data CSV cell by script with the separate sealed reading or explicit page-based derivations and metadata, and reread differing cells and correction rows on enlarged page images. Read the current recipes, code readers, checker sources, row maps and README against those features. Rechecked the page 1086 length endpoints on a larger rendering after the initial notes. Supplied PDF hashes match the cited editions. Nothing was built; no SolidCraft, geometric check, lint or test was run. Hole counts describe the page, not a measured solid."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Page 2021: squares 40 and 60, thickness 6, four outline C1 corner cuts. The 1.6 symbols describe surface roughness and do not create face chamfers."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Page 2021: corrected size-40 mounting centers are x = +/-10, y = +/-12.5, following 20 horizontal and 25 vertical pitch. All four changed hole rows and their parameter and recipe coordinates agree on rereading. Size 60 has eight bores at x = +/-10, +/-20 and y = +/-12.5. Counterbores 8 diameter, depth 4.5 enter the shown face on both sizes."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Page 2021: XPLTE40 and XPLTE60 only, with eight M3 or M4 taps on the perimeter of the centered three-by-three grid. Thread depths are unspecified and use the disclosed through interpretation; the 4.5 mounting bores are explicitly through."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Page 2021 does not dimension tap drills 2.5 and 3.3. They are approximate and the checker records GAP."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Page 2021: aluminum alloy and black anodize agree as descriptive properties."
+
+[[holes]]
+codes = "XPLTE40"
+holes = 12
+source = "S1"
+page = "2021"
+note = "8 threaded holes; 4 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores."
+
+[[holes]]
+codes = "XPLTE60"
+holes = 16
+source = "S1"
+page = "2021"
+note = "8 threaded holes; 8 front/top counterbores; 0 opposite/back counterbores. Count holes, not extra cylinders for counterbores."

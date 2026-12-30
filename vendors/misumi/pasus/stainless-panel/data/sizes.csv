@@ -1,0 +1,16 @@
+key,type,T,t_tol,source,page,status
+PASUS-0.8,PASUS,0.8,0.09,S1,3032,published
+PASUS-1,PASUS,1,0.1,S1,3032,published
+PASUS-1.2,PASUS,1.2,0.1,S1,3032,published
+PASUS-1.5,PASUS,1.5,0.12,S1,3032,published
+PASUS-2,PASUS,2,0.17,S1,3032,published
+PASUS-2.5,PASUS,2.5,0.2,S1,3032,published
+PASUS-3,PASUS,3,0.25,S1,3032,published
+PHSUS-0.8,PHSUS,0.8,0.09,S1,3032,published
+PHSUS-1,PHSUS,1,0.1,S1,3032,published
+PHSUS-1.2,PHSUS,1.2,0.1,S1,3032,published
+PHSUS-1.5,PHSUS,1.5,0.12,S1,3032,published
+PHSUS-2,PHSUS,2,0.17,S1,3032,published
+PHSUS-2.5,PHSUS,2.5,0.2,S1,3032,published
+PHSUS-3,PHSUS,3,0.25,S1,3032,published
+PMSUS-1,PMSUS,1,0.1,S1,3032,published

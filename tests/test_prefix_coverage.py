@@ -18,6 +18,9 @@ def missing_prefixes(prefixes, codes):
 
 
 def drawn_prefixes(generator, prefixes):
+    if generator.id == 'skf.hk.needle-bearing':
+        # BK is described, but table 7.2 supplies no offered closed-end cup sizes.
+        return prefixes - {'BK'}
     if generator.id == 'misumi.se.cable-carrier':
         # SE200F to SZ300F are read only to be refused: two of their bracket holes have no printed places.
         return prefixes - set(generator.module('catalogue').NOT_MADE)
@@ -33,6 +36,9 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'hiwin.ag.guideway':
         # AG20C has no dimension row in catalog p.210 and the reader refuses it.
         return prefixes - {'AG20C'}
+    if generator.id == 'hiwin.dfsv.ball-screw':
+        # R and 1R are read only so that they reach their refusal, which names the 2R code: DFSV screws have two thread starts.
+        return prefixes - {'R', '1R'}
     if generator.id == 'misumi.lb.linear-bushing':
         # Economy (E-, C-) and the pending US types are claimed only so that they reach an explicit
         # refusal; the reader rejects them as not modeled, so they have no valid example.
@@ -72,7 +78,7 @@ def drawn_prefixes(generator, prefixes):
         # HBLSP5 and the black HBLSTB5, which the page does not print, are read only so that they reach their refusal.
         return prefixes & {row['stem'] for row in generator.module('catalogue').TYPES.values()}
 
-    if generator.id == 'misumi.hblfsn5.tabbed-bracket':
+    if generator.id in ('misumi.hblfsn5.tabbed-bracket', 'misumi.hblfsr6.tabbed-bracket'):
         # The printed types that are not made are read only so that they reach their refusal, which gives the reason.
         return prefixes - set(generator.module('catalogue').NOT_MADE)
     if generator.id == 'misumi.hblts845.extruded-bracket':
@@ -167,6 +173,10 @@ def drawn_prefixes(generator, prefixes):
     if generator.id == 'misumi.unka.universal-joint':
         # The rubber covers are read only so that they reach their refusal: only their outside diameter is printed.
         return prefixes - {'CSC'}
+    if generator.id == 'misumi.hfpal.composite-cover':
+        # The perforated covers are routed to explicit refusals.
+        return prefixes - set(generator.module('catalogue').REFUSALS)
+
     if generator.id == 'misumi.hnfjn.compact-mounts':
         # The isometric-only anchors are read only so that they reach their "not modeled" refusal.
         return prefixes - {'HFSANK', 'HFSANKW'}

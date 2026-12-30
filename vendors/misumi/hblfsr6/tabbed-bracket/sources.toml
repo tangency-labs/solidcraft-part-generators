@@ -1,0 +1,99 @@
+[meta]
+clean_room = "Public MISUMI catalog pages only; no CAD and no page image in the repository."
+
+[[source]]
+id = "S1"
+sha256 = "6210074a7deaf59ccec41a3fa9a6b5577873e31e100666826e82f676438c3a8f"
+catalogue = "MISUMI FA catalog 2019 US: Tabbed Brackets (HFS6 Series) and Post-Assembly Insertion Easy Brackets"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2736_001.pdf"
+pages = "2736 (left page of the PDF) and 2737 (right page)"
+
+[[dimension]]
+id = 1
+item = "HBLFSR6 legs, width and M5 axis"
+value = "28, 28, 20, 12, 12"
+source = ["S1"]
+source_text = "drawing label"
+page = "2736 isometric, side view and back view"
+status = "labelled"
+note = "Both legs are 28 long from the corner of the two mounting faces."
+
+[[dimension]]
+id = 2
+item = "HBLFSR6 foot thickness"
+value = "4.5"
+source = ["S1"]
+source_text = "drawing label"
+page = "2736 isometric, at the toe"
+status = "labelled"
+note = "Read as the thickness of the foot. The figure labels 4.5 only at the toe, where no pocket floor can be seen, so the figure alone does not prove it; the side view draws the floor 4.0 high. HBLFSH6 on page 2737 has the same 4.5 dimensioned to its floor."
+
+[[dimension]]
+id = 3
+item = "HBLFSR6 foot slot: end next to the corner, nearer and farther screw place"
+value = "11.7, 15, 22.3"
+source = ["S1"]
+source_text = "drawing label"
+page = "2736 side view, below the foot"
+status = "labelled"
+note = "11.7 is also the face of the long tab toward the tip."
+
+[[dimension]]
+id = 4
+item = "HBLFSR6 slot width of the upright"
+value = "6.2"
+source = ["S1"]
+source_text = "drawing label"
+page = "2736 back view, above"
+status = "labelled"
+note = "The back view shows the slot of the upright. The foot slot is scaled, see row 9."
+
+[[dimension]]
+id = 5
+item = "HBLFSR6 long tab of the foot: width and height"
+value = "8, 4"
+source = ["S1"]
+source_text = "drawing label"
+page = "2736 back view, below"
+status = "labelled"
+note = "The side view draws the same tab 4.8 high; the printed 4 is used."
+
+[[dimension]]
+id = 6
+item = "HBLFSR6 mass, applicable screw and nut, allowable load, material, surface treatment"
+value = "15 g, CBM6-12, HNTT6-6, 1176 N, ADC12, none"
+source = ["S1"]
+source_text = "printed table"
+page = "2736 tables beside and below the figure"
+status = "published"
+note = "data/types.csv."
+
+[[dimension]]
+id = 7
+item = "Alteration codes of HBLFSR6"
+value = "C, SET, SST, SEU, SSU, SEP, SSP, SEC"
+source = ["S1"]
+source_text = "printed table"
+page = "2736 alteration tables"
+status = "published"
+note = "SEC has a dot for HBLFSL6 and HBLFSR6 and a dash for HBLFSNK6 and HBLFSNE6."
+
+[[dimension]]
+id = 8
+item = "HBLFSNK6, HBLFSNE6, HBLFSH6 and HABL6 not made"
+value = ""
+source = ["S1"]
+source_text = "drawing label"
+page = "2736 side views of HBLFSNK6 and HBLFSNE6; 2737 figures of HBLFSH6 and HABL6"
+status = "labelled"
+note = "The reasons are in data/not_made.csv. The hollows of HBLFSNK6 and HBLFSNE6 are drawn about 2.5 mm deep in a 4.5 mm wall."
+
+[[dimension]]
+id = 9
+item = "HBLFSR6 foot slot width, upright thickness and slot, side walls, toe and top, tab places, end tabs, relief behind the upright"
+value = ""
+source = ["S1"]
+source_text = "measured from the figure"
+page = "2736 isometric, side view and back view of HBLFSR6"
+status = "measured"
+note = "Line positions from the vector drawing, divided by the largest points-per-mm scale among the printed lengths of the same view and direction, rounded down to 0.1 mm. The upright's round slot end is drawn at 23.0 in the back view and 22.3 in the side view; the smaller is used. The height of its long tab is not printed; it is scaled from the side view like the others, 4.8, and the 4 printed for the foot's tab is not used for it; its two sides lie on the extension lines of the printed 8. The side-to-side place of the foot's end tabs and the 4.2 tap drill are chosen, not measured."

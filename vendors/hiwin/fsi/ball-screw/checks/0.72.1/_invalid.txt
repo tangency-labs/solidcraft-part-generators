@@ -1,0 +1,29 @@
+R32-7T4-FSI	R32-7T4-FSI: model 32-7T4 is not in the FSI table (HIWIN S99TE22-2009 p.67-69); offered for diameter 32: 32-5T3, 32-5T4, 32-5T6, 32-6T3, 32-6T4, 32-6T6, 32-8T3, 32-8T4, 32-10T3, 32-10T4
+R40-10X9-FSI	R40-10X9-FSI: model 40-10X9 is not in the FSI table (HIWIN S99TE22-2009 p.67-69); offered for diameter 40: 40-5T4, 40-5T6, 40-5.08T6, 40-6T4, 40-6T6, 40-8T4, 40-8T6, 40-10T3, 40-10T4
+R32-10T4-FSI-1000	R32-10T4-FSI-1000: after FSI the code has <thread length>-<total length>-<accuracy>, such as R32-10T4-FSI-800-1000-0.018, or nothing for the nut alone (HIWIN S99TE22-2009 p.39)
+R32-10T4-FSI-800-1000	R32-10T4-FSI-800-1000: after FSI the code has <thread length>-<total length>-<accuracy>, such as R32-10T4-FSI-800-1000-0.018, or nothing for the nut alone (HIWIN S99TE22-2009 p.39)
+R32-10T4-FSI-800-1000-0.018-X	R32-10T4-FSI-800-1000-0.018-X: after FSI the code has <thread length>-<total length>-<accuracy>, such as R32-10T4-FSI-800-1000-0.018, or nothing for the nut alone (HIWIN S99TE22-2009 p.39)
+R32-10T4-FSI-800.5-1000-0.018	R32-10T4-FSI-800.5-1000-0.018: thread length 800.5 is not a whole number of millimeters from 1 to 99999 (HIWIN S99TE22-2009 p.39)
+R32-10T4-FSI-800-0-0.018	R32-10T4-FSI-800-0-0.018: total length 0 is not a whole number of millimeters from 1 to 99999 (HIWIN S99TE22-2009 p.39)
+R32-10T4-FSI-800-1000-0.050	R32-10T4-FSI-800-1000-0.050: accuracy 0.050 is not offered (HIWIN S99TE22-2009 p.15); offered: 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023
+R32-10T4-FSI-800-1000-0.01	R32-10T4-FSI-800-1000-0.01: accuracy 0.01 is not offered (HIWIN S99TE22-2009 p.15); offered: 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023
+R32-10T4-FSI-800-1000-C5	R32-10T4-FSI-800-1000-C5: accuracy C5 is not offered (HIWIN S99TE22-2009 p.15); offered: 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023
+R32-10T4-FSI-1001-1000-0.018	R32-10T4-FSI-1001-1000-0.018: thread length 1001 mm is longer than total length 1000 mm (HIWIN S99TE22-2009 p.39)
+R32-10T4-FSI-82-1000-0.018	R32-10T4-FSI-82-1000-0.018: thread length 82 mm is shorter than the nut, 83 mm (HIWIN S99TE22-2009 p.68)
+R32-10T4-FSI-800-1201-0.0035	R32-10T4-FSI-800-1201-0.0035: total length 1201 mm is above 1200 mm, the longest shaft of diameter 32 at 0.0035, grade C0 (HIWIN S99TE22-2009 p.36)
+R32-10T4-FSI-800-3001-0.018	R32-10T4-FSI-800-3001-0.018: total length 3001 mm is above 3000 mm, the longest shaft of diameter 32 at 0.018, grade C5 (HIWIN S99TE22-2009 p.36)
+R32-10T4-FSI-800-1000-0.018-D	R32-10T4-FSI-800-1000-0.018-D: D, biaxial movement, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FSI-800-1000-0.018
+R32-10T4-FSI-800-1000-0.018-M	R32-10T4-FSI-800-1000-0.018-M: M, stainless steel, upon request, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FSI-800-1000-0.018
+R32-10T4-FSI-800-1000-0.018-H	R32-10T4-FSI-800-1000-0.018-H: H, hollow shaft, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FSI-800-1000-0.018
+R32-10T4-FSI-800-1000-0.018-L	R32-10T4-FSI-800-1000-0.018-L: L, heavy load type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FSI-800-1000-0.018
+R32-10T4-FSI-800-1000-0.018-DIN	R32-10T4-FSI-800-1000-0.018-DIN: DIN, DIN 69051 type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FSI-800-1000-0.018
+R32-10T4-FSI-800-1000-0.018-E2	R32-10T4-FSI-800-1000-0.018-E2: E2, self-lubrication, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FSI-800-1000-0.018
+R32-10T4-FSI-800-1000-0.018-R1	R32-10T4-FSI-800-1000-0.018-R1: R1, rotating nut, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FSI-800-1000-0.018
+R32-10T4-FSI-800-1000-0.018-C1	R32-10T4-FSI-800-1000-0.018-C1: C1, cool type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FSI-800-1000-0.018
+R32-10T4-FSI-800-1000-0.018-C2	R32-10T4-FSI-800-1000-0.018-C2: C2, cool type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FSI-800-1000-0.018
+R32-10T4-FSI-800-1000-0.018-Q1	R32-10T4-FSI-800-1000-0.018-Q1: Q1, ball spacers, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FSI-800-1000-0.018
+R32-10T4-FSI-M	R32-10T4-FSI-M: M, stainless steel, upon request, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-10T4-FSI
+R14-4T3-FSI	R14-4T3-FSI: two nuts are printed for model 14-4T3: a round flange of 48 mm with six holes (HIWIN S99TE22-2009 p.67) and a flange of 45 mm with two flats and four holes (p.97); the screw of p.97 is ordered with its lengths, such as R14-4T3-FSI-148-230-0.008
+R16-2.5T4-FSI	R16-2.5T4-FSI: two nuts are printed for model 16-2.5T4: diameter 27 with the hole circle 34 (HIWIN S99TE22-2009 p.67) and diameter 25 with the hole circle 35 (p.128); near sizes are 16-2T3 and 16-5T4
+R16-2T4-FSI	R16-2T4-FSI: model 16-2T4 is not in the FSI nut table (HIWIN S99TE22-2009 p.67-69); it is printed only as a finished screw with machined ends (p.127), which is not made here; the near nut is 16-2T3
+R14-2.54T3-FSI-300-400-0.018	R14-2.54T3-FSI-300-400-0.018: no longest shaft is printed for diameter 14 (HIWIN S99TE22-2009 p.36), so only the nut alone is made: R14-2.54T3-FSI

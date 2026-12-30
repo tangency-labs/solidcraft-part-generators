@@ -1,0 +1,8 @@
+K3X5X7	K3X5X7: the table prints K 3x5x7 TN; the TN suffix is required
+K3X5X7TNC3	K3X5X7TNC3: unlisted designation or suffix; printed: K 3x5x7 TN
+K3X5X7TNS1	K3X5X7TNS1: unlisted designation or suffix; printed: K 3x5x7 TN
+K3X5X7TNMT33	K3X5X7TNMT33: unlisted designation or suffix; printed: K 3x5x7 TN
+K3X5X7TNP6	K3X5X7TNP6: unlisted designation or suffix; printed: K 3x5x7 TN
+K3X5X8TN	K3X5X8TN: no offered size in SKF catalog pp.614-617; only printed designations are accepted
+K14X18X15	K14X18X15: unlisted designation or suffix; printed: K 14x18x15 TN
+K20X24X17ZW	K20X24X17ZW: unlisted designation or suffix; printed: K 20x24x17

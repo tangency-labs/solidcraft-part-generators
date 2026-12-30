@@ -1,0 +1,65 @@
+[[part]]
+what = 'single round'
+designs = 'single_round'
+codes = '(?P<S>S?)LH.*'
+data = 'single_sizes.csv'
+find = '{row}'
+printed = 'round_mass_g'
+unit = 'g'
+material = "{'440C stainless steel' if S == 'S' else 'bearing steel'}"
+why = "Hollow, declared: the bushing is drawn as a plain tube, without the ball circuits and the plastic retainer."
+
+[[part]]
+what = 'single square'
+designs = 'single_square'
+codes = '(?P<S>S?)LH.*'
+data = 'single_sizes.csv'
+find = '{row}'
+printed = 'square_mass_g'
+unit = 'g'
+material = "{'440C stainless steel' if S == 'S' else 'bearing steel'}"
+why = "Hollow, declared: the bushing is drawn as a plain tube, without the ball circuits and the plastic retainer."
+
+[[part]]
+what = 'single compact'
+designs = 'single_compact?'
+codes = '(?P<S>S?)LH.*'
+data = 'single_sizes.csv'
+find = '{row}'
+printed = 'compact_mass_g'
+unit = 'g'
+material = "{'440C stainless steel' if S == 'S' else 'bearing steel'}"
+why = "Hollow, declared: the bushing is drawn as a plain tube, without the ball circuits and the plastic retainer."
+
+[[part]]
+what = 'double round'
+designs = 'double_round'
+codes = '(?P<S>S?)LH.*'
+data = 'double_sizes.csv'
+find = '{row}'
+printed = 'round_mass_g'
+unit = 'g'
+material = "{'440C stainless steel' if S == 'S' else 'bearing steel'}"
+why = "Hollow, declared: the bushing is drawn as a plain tube, without the ball circuits and the plastic retainer."
+
+[[part]]
+what = 'double square'
+designs = 'double_square'
+codes = '(?P<S>S?)LH.*'
+data = 'double_sizes.csv'
+find = '{row}'
+printed = 'square_mass_g'
+unit = 'g'
+material = "{'440C stainless steel' if S == 'S' else 'bearing steel'}"
+why = "Hollow, declared: the bushing is drawn as a plain tube, without the ball circuits and the plastic retainer."
+
+[[part]]
+what = 'double compact'
+designs = 'double_compact?'
+codes = '(?P<S>S?)LH.*'
+data = 'double_sizes.csv'
+find = '{row}'
+printed = 'compact_mass_g'
+unit = 'g'
+material = "{'440C stainless steel' if S == 'S' else 'bearing steel'}"
+why = "Hollow, declared: the bushing is drawn as a plain tube, without the ball circuits and the plastic retainer."

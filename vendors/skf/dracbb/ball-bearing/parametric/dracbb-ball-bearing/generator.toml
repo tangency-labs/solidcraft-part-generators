@@ -1,0 +1,730 @@
+format = "solidcraft-generator/2"
+id = "dracbb-ball-bearing"
+name = "SKF double row angular contact ball bearings 32 and 33"
+license = "CC0-1.0"
+model = "dracbb-ball-bearing.sc"
+
+[parameters]
+series = { type = "choice", values = ["32", "33"] }
+bore = { type = "text", min = 2, max = 2 }
+head = { type = "choice", values = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"] }
+tail = { type = "text", min = 1, max = 12 }
+more_head = { type = "choice", values = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"] }
+more_tail = { type = "text", min = 1, max = 12 }
+
+[[template]]
+pattern = '{series}{bore}[{head}[{tail}]][-{more_head}[{more_tail}]]'
+
+[rows."3200ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3201ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3202ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3302ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3203ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3303ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3204A"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3204ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3304A"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3304ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3205A"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3205ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3305A"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3305ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3206A"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3206ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3306A"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3306ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3207A"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3207ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3307A"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3307ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3307DJ1"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3208A"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3208ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3308A"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3308ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3308DMA"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3308DTN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3209A"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3209ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3309A"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3309ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3309DMA"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3210A"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3210ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3310A"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3310ATN9"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3310DMA"]
+source = "S1"
+page = "424"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3211A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3211ATN9"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3311DMA"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3311A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3311ATN9"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3212A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3212ATN9"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3312A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3213A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3313A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3214A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3314A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3215A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3315A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3216A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3316A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3217A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3317A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3218A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3318A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3219A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3319A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3220A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3320A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3222A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3322A"]
+source = "S1"
+page = "426"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3200A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3200A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3201A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3201A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3202A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3202A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3302A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3302A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3203A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3203A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3303A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3303A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3204A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3204A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3304A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3304A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3205A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3205A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3305A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3305A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3206A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3206A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3306A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3306A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3207A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3207A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3307A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3307A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3208A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3208A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3308A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3308A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3209A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3209A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3309A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3309A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3210A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3210A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3310A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3310A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3211A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3211A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3311A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3311A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3212A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3212A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3312A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3213A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3213A2RS1"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3313A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3214A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3314A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3215A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"
+
+[rows."3315A2Z"]
+source = "S1"
+page = "428"
+status = "needs_review"
+note = "Catalog dimensions"

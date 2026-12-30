@@ -1,0 +1,26 @@
+== RFSS17-30
+PASS      one closed part                                      spec         1  got          1           [S1 2019 US p.1086]
+PASS      left end H                                           spec        23  got    23.0000  +-1e-05  [S1 2019 US p.1086] circular rim at X=0; diameter
+PASS      left end plane                                       spec         0  got     0.0000  +-1e-05  [S1 2019 US p.1086] flat face in this feature region
+PASS      right end D                                          spec     16.99  got    16.9885  +-0.0055 [S1 2019 US p.1086] circular rim at X=38; diameter
+PASS      right end plane                                      spec        38  got    38.0000  +-1e-05  [S1 2019 US p.1086] flat face in this feature region
+PASS      H flange at LEFT shoulder                            spec        23  got    23.0000  +-1e-05  [S1 2019 US p.1086] circular rim at X=4; diameter
+PASS      D shaft at LEFT shoulder                             spec     16.99  got    16.9885  +-0.0055 [S1 2019 US p.1086] circular rim at X=4; diameter
+PASS      T left flange thickness                              spec         4  got     4.0000  +-1e-05  [S1 2019 US p.1086] flat face in this feature region
+PASS      right groove inboard d                               spec      16.2  got    16.2000  +-1e-05  [S1 2019 US p.1086] circular rim at X=34; diameter
+PASS      right groove inboard D                               spec     16.99  got    16.9885  +-0.0055 [S1 2019 US p.1086] circular rim at X=34; diameter
+PASS      right groove inboard wall                            spec        34  got    34.0000  +-1e-05  [S1 2019 US p.1086] flat face in this feature region
+PASS      right groove outboard d                              spec      16.2  got    16.2000  +-1e-05  [S1 2019 US p.1086] circular rim at X=35.15; diameter
+PASS      right groove outboard D                              spec     16.99  got    16.9885  +-0.0055 [S1 2019 US p.1086] circular rim at X=35.15; diameter
+PASS      right groove outboard wall                           spec     35.15  got    35.1500  +-1e-05  [S1 2019 US p.1086] flat face in this feature region
+PASS      planar feature faces including floors                spec         5  got          5           [S1 2019 US p.1086]
+PASS      min X location                                       spec         0  got     0.0000  +-1e-05  [S1 2019 US p.1086]
+PASS      min Y location                                       spec     -11.5  got   -11.5000  +-1e-05  [S1 2019 US p.1086]
+PASS      min Z location                                       spec     -11.5  got   -11.5000  +-1e-05  [S1 2019 US p.1086]
+PASS      max X location                                       spec        38  got    38.0000  +-1e-05  [S1 2019 US p.1086]
+PASS      max Y location                                       spec      11.5  got    11.5000  +-1e-05  [S1 2019 US p.1086]
+PASS      max Z location                                       spec      11.5  got    11.5000  +-1e-05  [S1 2019 US p.1086]
+GAP       shaft size selected within g6 limits                 spec  midpoint  got          -           [S1 2019 US p.1086] Chosen midpoint is never checked as an exact target; D rows check the printed interval.
+GAP       omitted details and nongeometric catalog properties  spec  declared  got          -           [S1 2019 US p.1086] Flange is at LEFT, x=0..T. L spans the inner flange face to the inner groove wall; overall length is T + L + M. M runs from the right end face to the inner groove wall and includes width m. Root R0.3 or less is omitted. Shaft uses the middle of the printed g6 limits. Groove d and m use their printed nominal values. Undimensioned end chamfers are omitted. Material and roughness are not checked; retaining rings are not included. Never checked.
+PASS      number of holes, counted on the page                 spec         0  got          0           [S1 p.1086] Annular retaining grooves are external recesses, not drilled holes.
+22/22 passed, 2 declared gaps (GAP rows: shown, not counted)

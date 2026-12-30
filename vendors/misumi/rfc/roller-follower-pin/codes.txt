@@ -1,0 +1,25 @@
+RFC5-30
+RFC6-30
+RFC8-30
+RFC10-30
+RFC12-30
+RFC15-30
+RFC17-30
+RFC20-30
+RFCS5-30
+RFCS6-30
+RFCS8-30
+RFCS10-30
+RFCS12-30
+RFCS15-30
+RFCS17-30
+RFCS20-30
+!RFC5-19  # Not an offered size, whole-millimeter value or supported option
+!RFC5-45  # Not an offered size, whole-millimeter value or supported option
+!RFC5-20.5  # Not an offered size, whole-millimeter value or supported option
+!RFC5-A  # Not an offered size, whole-millimeter value or supported option
+!RFC5-0  # Not an offered size, whole-millimeter value or supported option
+!RFC5-000  # Not an offered size, whole-millimeter value or supported option
+!RFC5-9999999999999999999  # Not an offered size, whole-millimeter value or supported option
+!RFC5-30-ZZ  # Not an offered size, whole-millimeter value or supported option
+!RFC99-30  # Not an offered size, whole-millimeter value or supported option

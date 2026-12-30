@@ -1,0 +1,33 @@
+id = "misumi.rfc.roller-follower-pin"
+name = "MISUMI RFC straight roller follower pins"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "RFC5-30"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["RFC straight roller follower pins"]
+keywords = ["roller-follower-pin"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "rfc-roller-follower-pin"
+generator = "rfc-roller-follower-pin"
+pattern = '^(?P<typ>RFCS|RFC)(?P<size>[A-Za-z0-9.]+)-(?P<value>[A-Za-z0-9.]+)(?:-(?P<alt>[A-Za-z0-9]+))?$'
+flags = "i"
+confidence = "exact"
+params = { part_type = "{typ}", size = "{size}", alt = "{alt}", value = "{value}" }
+examples = ["RFC5-30"]
+negative_examples = ["NOTACODE"]
+
+[inputs]
+part_type = { choices = ["RFC", "RFCS"] }
+length = { min = 20, max = 68 }
+
+[guarantee]
+not_guaranteed = ["L spans the two inner groove walls; overall length is L + 2M. M runs from each end face to the inner groove wall and includes width m. Shaft uses the middle of the printed g6 limits. Groove d and m use their printed nominal values. Undimensioned end chamfers are omitted. Material and roughness are not checked; retaining rings are not included."]

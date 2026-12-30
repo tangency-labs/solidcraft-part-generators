@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""tools/release-compare ZIP [--per-generator N]: build parts of a packed release again, one after another, and compare them.
+"""tools/release-compare ZIP [--pack ID] [--per-generator N]: build parts of a packed release again, one after another, and compare them.
 
-tools/release builds parts side by side. This takes N codes (default 1) of every generator, builds each one alone,
+tools/release builds parts side by side. This takes N codes (default 1) of every generator (of the pack, when the zip is one), builds each one alone,
 and compares it with the file in the zip: every line of the spec check with its hole count, the measured body with its volume, and
 the STEP geometry. A spec check that fails counts as a difference. The .sc files are not compared byte by byte, and both builds use the
 model of this run: whether a model is right is for the spec check. Prints one line per code and exits 1 on any difference."""
@@ -9,16 +9,23 @@ import argparse, sys, tempfile, zipfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from runtime import registry, model, provenance, release_build
+from runtime import registry, model, provenance, release_build, release_packs
 
 ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 ap.add_argument("zip")
+ap.add_argument("--pack", metavar="ID", help="the zip is this pack of release-packs.toml")
 ap.add_argument("--per-generator", type=int, default=1, metavar="N")
 a = ap.parse_args()
 if a.per_generator < 1:
     ap.error("--per-generator must be at least 1")
 
-picked = [(g, c) for g in registry.generators() if provenance.badge(g)[0] is not None
+generators = [g for g in registry.generators() if provenance.badge(g)[0] is not None]
+if a.pack:
+    try:
+        generators = release_packs.split(release_packs.load(ROOT) or [], generators)[a.pack]
+    except (KeyError, ValueError) as ex:
+        raise SystemExit(f"no pack {a.pack!r}: {ex}")
+picked = [(g, c) for g in generators
           for c in release_build.sample([c for c in g.codes() if c.valid], a.per_generator)]
 if not picked:
     raise SystemExit("no code to compare")

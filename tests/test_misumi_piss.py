@@ -91,6 +91,25 @@ def built(code, **change):
         top[-1:] = [(ax - outer + ar, outer), (x1, ar + ax - x1)]
     points = [(x0, inner)] + top + [(x1, inner)]
     volume, edges = turned(points)
+    threads, shoulders = [], []
+    for command in RECIPES[design]:
+        p = command['params']
+        if command['command'] == 'solid.cylinder' and p['name'] not in off:
+            start = at(p['base'][0], numbers)
+            low, high = max(x0, start), min(x1, start + at(p['height'], numbers))
+            radius = at(p['diameter'], numbers) / 2
+            mouth, shoulder = (low, high) if start < x0 else (high, low)
+            volume -= math.pi * (radius ** 2 - inner ** 2) * (high - low)
+            edges = [e for e in edges if e != circle(mouth, inner)]
+            edges += [circle(mouth, radius), circle(shoulder, radius), circle(shoulder, inner)]
+            shoulders.append(shoulder)
+        if command['command'] == 'solid.thread' and p['name'] not in off:
+            depth = at(p['length'], numbers)
+            low, high = (x0, x0 + depth) if p['from'][0] < 0 else (x1 - depth, x1)
+            threads.append({'designation': p['designation'], 'axis': [1, 0, 0], 'axis_point': [0, 0, 0], 'start': low, 'end': high})
+    if threads:
+        faces = [{'surface_type': 'plane', 'plane_normal': [1, 0, 0], 'centroid': [x, 0, 0]} for x in [x0, x1] + shoulders]
+        return {'bodies': [{'closed': True, 'volume_mm3': volume, 'bbox': box(points)}]}, edges, faces, threads
     return {'bodies': [{'closed': True, 'volume_mm3': volume, 'bbox': box(points)}]}, edges
 
 
@@ -124,6 +143,18 @@ class Check(unittest.TestCase):
             for name in names:
                 for by in (-.1, .1):
                     self.assertNotEqual(failed(code, built(code, **{name: state(code)[1][name] + by})), set(), (code, name, by))
+
+    def test_untapped_outline_and_volume_stay_checked(self):
+        for code in ('PISS20-10-400', 'PISK20-10-400', 'PISN20-10-400', 'PIPS30-4-200'):
+            shape = built(code)
+            rows = {r[1]: r for r in checker.evaluate(GEN.parse(code), *shape).rows}
+            self.assertIs(rows['volume from the printed letters'][0], True, code)
+            self.assertIs(rows['circular edges of the outline'][0], True, code)
+            shape[0]['bodies'][0]['volume_mm3'] += 100
+            self.assertIn('volume from the printed letters', failed(code, shape))
+            shape = built(code)
+            shape[1].pop()
+            self.assertIn('circular edges of the outline', failed(code, shape))
 
     def test_swapped_letters_fail(self):
         self.assertNotEqual(failed('PISS20-10-400', built('PISS20-10-400', pipe_d=10, hole_d=20)), set())

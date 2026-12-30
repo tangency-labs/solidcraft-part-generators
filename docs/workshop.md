@@ -23,7 +23,8 @@ such as `labelled` in the original data are not promoted to an engine review bad
 No vendor images, logos, host programs or build scripts are included.
 
 Since v0.5.2, `tools/release` also uses `package_files` to put these same package
-contents in `Catalog parts/Generators/<id>/` inside the parts-library zip.
+contents in `Catalog parts/Generators/<id>/` inside the parts-library zip
+(the ready-made parts are in the packs beside it).
 Installing that library makes the packages available to **Insert From Ordering
 Code**; the Parts Library panel hides the package folders. Package ordering-code
 prefixes come from the manifest's `[[template]]` patterns and parameter definitions,

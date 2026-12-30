@@ -1,0 +1,34 @@
+[[rows]]
+designs = ["axk-thrust-bearing"]
+data = "bearings.csv"
+match = '(?P<qkind>AXK)(?P<qsize>.+)'
+key = "{key}"
+codes = ["{key}"]
+[rows.values]
+bore_d = "d"
+outer_d = "D"
+width_b = "Dw"
+
+[[rows]]
+designs = ["axk-as-washer"]
+data = "bearings.csv"
+match = '(?P<qkind>AS)(?P<qsize>.+)'
+key = "{key}"
+codes = ["{key}"]
+[rows.values]
+bore_d = "d"
+outer_d = "D"
+width_b = "AS_thickness"
+
+[[rows]]
+designs = ["axk-ls-washer"]
+data = "bearings.csv"
+match = '(?P<qkind>LS)(?P<qsize>.+)'
+key = "{key}"
+codes = ["{key}"]
+[rows.values]
+bore_d = "d"
+outer_d = "D"
+width_b = "B"
+corner_r = "r"
+

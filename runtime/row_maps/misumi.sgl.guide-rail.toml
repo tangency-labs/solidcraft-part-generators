@@ -1,0 +1,7 @@
+[[rows]]
+designs = ["sgl-guide-rail"]
+data = "sizes.csv"
+key = "{key}"
+[rows.values]
+width = "width"
+height = "height"

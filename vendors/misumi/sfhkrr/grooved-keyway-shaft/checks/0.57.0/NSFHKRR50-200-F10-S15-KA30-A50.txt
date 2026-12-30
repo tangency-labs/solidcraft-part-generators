@@ -1,0 +1,29 @@
+== NSFHKRR50-200-F10-S15-KA30-A50
+PASS      one closed shaft                       spec         1  got          1           [S1 2019 US p.860]
+PASS      left end X                             spec         0  got    -0.0000  +-1e-05  [S1 2019 US p.860]
+PASS      L end to end                           spec       200  got   200.0000  +-0.5    [S2 2019 US p.853]
+PASS      D shaft cylinder                       spec     49.99  got    49.9875  +-0.0125 [S1 2019 US p.860]
+PASS      D envelope Y                           spec     49.99  got    49.9875  +-0.0125 [S1 2019 US p.860]
+PASS      D envelope Z                           spec     49.99  got    49.9875  +-0.0125 [S1 2019 US p.860]
+PASS      t +Z crest to keyway floor             spec       5.6  got     5.5000  +-0.1    [S1 2019 US p.860]
+PASS      b -1Y keyway wall from center          spec     6.989  got     6.9892  +-0.01075 [S1 2019 US p.860]
+PASS      b +1Y keyway wall from center          spec     6.989  got     6.9892  +-0.01075 [S1 2019 US p.860]
+PASS      closed keyway end cylinders            spec         2  got          2           [S1 2019 US p.860]
+PASS      KA left end to keyway start            spec        30  got    30.0000  +-0.2    [S2 2019 US p.853]
+PASS      A complete keyway length               spec        50  got    50.0000  +-0.3    [S2 2019 US p.853]
+PASS      keyway root round walls                spec         2  got          2           [S1 2019 US p.860]
+PASS      r root rounds inside printed interval  spec       yes  got        yes           [S1 2019 US p.860]
+GAP       r chosen keyway root radius            spec     0.325  got     0.3250           [S1 2019 US p.860] DECLARED GAP: chosen midpoint; never checked as an exact dimension
+PASS      C0.5 left radial leg                   spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.860]
+PASS      C0.5 left axial leg                    spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.860]
+PASS      C0.5 right radial leg                  spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.860]
+PASS      C0.5 right axial leg                   spec       0.5  got     0.5000  +-0.005  [S1 2019 US p.860]
+PASS      F left groove inner wall               spec        10  got    10.0000  +-0.2    [S2 2019 US p.853]
+PASS      m left groove width                    spec      2.27  got     2.2000  +-0.07   [S2 2019 US p.853]
+PASS      d left groove root                     spec     46.88  got    47.0000  +-0.125  [S2 2019 US p.853]
+PASS      S right groove inner wall              spec        15  got    15.0000  +-0.2    [S2 2019 US p.853]
+PASS      m right groove width                   spec      2.27  got     2.2000  +-0.07   [S2 2019 US p.853]
+PASS      d right groove root                    spec     46.88  got    47.0000  +-0.125  [S2 2019 US p.853]
+GAP       material, finish and roughness         spec    stated  got          -           [S1 2019 US p.860] not geometry; never checked
+PASS      number of holes, counted on the page   spec         0  got          0           [S1 p.860] All printed shaft sizes on p.860: zero round, threaded, through, or blind drilled holes; no entry side. One to three surface keyway pockets enter radially from the same side and are not holes. Recipe makes one pocket, matching its declared subset. Two annular outside retaining-ring grooves, one at each end, are not holes. Supplied rings are refused and not part of this recipe.
+25/25 passed, 2 declared gaps (GAP rows: shown, not counted)

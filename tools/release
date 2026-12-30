@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""tools/release [--out DIR] [--tag TAG] [--commit SHA] [--keep] [--jobs N]: pack the parts-library release described in library.toml.
+"""tools/release [--pack ID] [--out DIR] [--tag TAG] [--commit SHA] [--keep] [--jobs N]: pack the parts-library release described in library.toml.
+
+With release-packs.toml a release is several zips: the library itself, with the generator packages and one ready-made design (.sc) of each
+generator (plain tools/release; SolidCraft's Parts Library panel hides packages, so without those parts it would look empty), and one
+zip of all ready-made parts per pack (--pack ID), each made by a run of its own. Without that file the library holds everything.
 
 For every generator at the Checked level or above, every valid code in its codes.txt is inserted with SolidCraft's generator.insert
 of the generator's design (its model built from the recipe, solidcraft-cli SC_VER) into a native design (.sc) and a STEP file, and
@@ -17,17 +21,24 @@ packed and the release is refused. Out come, in DIR (default dist/):
   <publisher>/<library>.json      the manifest to add as libraries/<publisher>/<library>.json in tangency-labs/solidcraft-parts,
                                   checked against schema/parts-library.schema.json
 The zip is reproducible for the same designs: sorted entries, fixed timestamps (SOURCE_DATE_EPOCH or 1980-01-01 UTC) and modes.
+  catalog-parts-<ID>-<version>.zip  a pack (--pack ID), in the same layout without Generators/, with its .sha256
+  <name of the zip>.report.json   what is in it, its size and how long it took, for --summary
+A zip SolidCraft would refuse or only partly offer is refused here (runtime/release_packs.py: entries, bytes, packages).
+--packs prints the packs as JSON; --summary DIR reads the reports of one release in DIR, prints a table, and fails when a file is
+missing or a ready-made part comes from a generator package the release does not ship.
+--rehearsal packs a library with more generator packages than SolidCraft lists all the same and notes it in the report: --summary
+prints the reason and fails, so that a rehearsal reaches its last step and still cannot pass.
 --tag must be v<version> when given (CI passes the pushed tag); --commit records the commit the tag points to.
 
 The listing in the parts index (runtime/index_listing.py), instead of packing:
   --check-index           fail when the index lists an older release than the newest published one and no pull request lists it
   --open-index-pr FILE    move the listing to the manifest FILE (the release's <library>.json): a new commit on the ONE open
                           listing pull request (it keeps its number and review), or a new pull request if none is open"""
-import argparse, hashlib, json, os, re, shlex, shutil, subprocess, sys, tomllib
+import argparse, collections, hashlib, json, os, shlex, shutil, subprocess, sys, time, tomllib
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from runtime import registry, provenance, sc, model, card, release_build
+from runtime import registry, provenance, sc, model, card, release_build, release_packs
 from runtime.schema import validate
 from runtime.archive import source_epoch, write_zip
 
@@ -44,6 +55,10 @@ ap.add_argument("--commit")
 ap.add_argument("--keep", action="store_true", help="keep the unpacked folder next to the zip")
 ap.add_argument("--check-index", action="store_true", help="check the parts index lists the newest release (or a PR does)")
 ap.add_argument("--open-index-pr", metavar="MANIFEST", help="update the open parts index listing pull request (or open one) for this release manifest")
+ap.add_argument("--pack", metavar="ID", help="pack the ready-made parts of this pack (release-packs.toml) instead of the library")
+ap.add_argument("--packs", action="store_true", help="print the packs and what they hold as JSON")
+ap.add_argument("--summary", metavar="DIR", help="check that DIR holds every file of the release and print their sizes")
+ap.add_argument("--rehearsal", action="store_true", help="pack a library with too many generator packages all the same; --summary then refuses the release")
 ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1, metavar="N", help="parts built at the same time (default: one per CPU)")
 a = ap.parse_args()
 if a.jobs < 1:
@@ -70,19 +85,54 @@ if (a.open_index_pr and not a.check_index and os.environ.get("GITHUB_ACTIONS")
 if a.check_index or a.open_index_pr:
     from runtime import index_listing
     sys.exit(index_listing.check(lib) if a.check_index else index_listing.open_pr(lib, Path(a.open_index_pr)))
+ver = lib["version"]
+try:
+    packs = release_packs.load(ROOT)
+    members = release_packs.split(packs, [g for g in registry.generators() if provenance.badge(g)[0] is not None]) if packs else {}
+except ValueError as e:
+    raise SystemExit(str(e))
+pack = next((p for p in packs or [] if p["id"] == a.pack), None)
+if a.pack and pack is None:
+    raise SystemExit(f"{release_packs.FILE} has no pack {a.pack!r}")
+if a.packs:
+    print(json.dumps([{"id": p["id"], "name": p["name"], "asset": release_packs.asset(p, ver), "generators": len(members[p["id"]]),
+                       "codes": sum(c.valid for g in members[p["id"]] for c in g.codes())} for p in packs or []]))
+    sys.exit(0)
+if a.summary:
+    here = Path(a.summary)
+    reports, missing = [], []
+    for name in [f"{lib['library']}-{ver}.zip"] + [release_packs.asset(p, ver) for p in packs or []]:
+        f = here / (name + ".report.json")
+        if f.is_file() and (here / name).is_file():
+            reports.append(json.loads(f.read_text()))
+        else:
+            missing.append(name)
+    print("| File | Families | Parts | Packages | Entries | MB | Unpacked MB | Minutes |\n|---|---|---|---|---|---|---|---|")
+    for r in reports:
+        print(f"| {r['asset']} | {r['families']} | {r['codes']} | {len(r['packages'])} | {r['entries']} | {r['size'] / 1e6:.0f} | {r['unpacked'] / 1e6:.0f} | {r['seconds'] / 60:.0f} |")
+    wrong = [f"missing: {m}" for m in missing] + [f"{r['asset']}: {why}" for r in reports for why in r["refused"]] + release_packs.uncovered(reports)
+    for w in wrong:
+        print("REFUSED  " + w)
+    sys.exit(1 if wrong else 0)
+started = time.monotonic()
 from runtime.table_check import main as table_check
 if table_check(["--verify"]):
     raise SystemExit("release requires a clean local table-check")
-ver = lib["version"]
 tag = f"v{ver}"
 if a.tag and a.tag != tag:
     raise SystemExit(f"tag {a.tag!r} does not match library.toml version {ver!r} (expected {tag})")
-asset = f"{lib['library']}-{ver}.zip"
+with_packages = pack is None
+one_part = packs is not None and pack is None      # one ready-made part per generator; the others are in the packs
+asset = release_packs.asset(pack, ver) if pack else f"{lib['library']}-{ver}.zip"
+if with_packages:       # before anything is built: this takes no time and a release takes hours
+    count = sum(1 for g in registry.generators() if provenance.badge(g)[0] is not None for _ in g.dir.glob("parametric/*/generator.toml"))
+    if (why := release_packs.over_limits(0, 0, count)) and not a.rehearsal:
+        raise SystemExit(f"{asset}: " + "; ".join(why))
 out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-stage = out / f"{lib['library']}-{ver}"
+stage = out / asset.removesuffix(".zip")
 shutil.rmtree(stage, ignore_errors=True)
 top = stage / lib["folder"]
-work = out / ".work"
+work = out / (".work-" + pack["id"] if pack else ".work")
 
 def vendor_name(g) -> str:
     vt = g.dir.parent.parent / "vendor.toml"
@@ -102,30 +152,38 @@ def workshop():
     return _workshop
 
 _workshop = None
-MAX_ASSET = 2 * 1024**3          # GitHub's limit for one release file, and the parts index's (scripts/check.py)
+MAX_ASSET = release_packs.MAX_ASSET
 GENERATORS = "Generators"        # <folder>/Generators/<id>/: one generator package each
 PACKAGE_EXTS = {".toml", ".rhai", ".csv"}   # allowed only inside a package folder
 problems: list[str] = []
 rows = []
 packages: dict[str, str] = {}    # package id -> generator id
-for g in registry.generators():
+designs: dict[str, dict] = {}    # generator id -> {package id that made its parts: how many}
+for g in members[pack["id"]] if pack else registry.generators():
     level, why = provenance.badge(g)
     if level is None:
         print(f"SKIP  {g.id}: {why}")
         continue
     gdir = top / vendor_name(g) / folder_name(g)
     gdir.mkdir(parents=True, exist_ok=True)
-    n = 0
-    for ok, line in release_build.pack(g, gdir, work, a.jobs):
+    n, made = 0, collections.Counter()
+    for ok, line, design in release_build.pack(g, gdir, work, a.jobs, one=one_part):
         if ok:
             n += 1
+            made[design] += 1
             print(line, flush=True)
         else:
             problems.append(line)
+    if one_part:
+        # The Parts Library panel draws a STEP file's tile from the model, and with SolidCraft 0.77.0 that tile, and often the design's
+        # beside it, stayed blank. A design carries its own picture; the STEP files are in the packs.
+        for step in gdir.glob("*.step"):
+            step.unlink()
+    designs[g.id] = {tomllib.loads((g.dir / "parametric" / d / "generator.toml").read_text())["id"]: k for d, k in made.items() if d}
     shutil.copyfile(g.dir / "PROVENANCE.md", gdir / "README.md")
     if (g.dir / "preview.png").exists():
         shutil.copyfile(g.dir / "preview.png", gdir / "preview.png")
-    for manifest in sorted(g.dir.glob("parametric/*/generator.toml")):
+    for manifest in sorted(g.dir.glob("parametric/*/generator.toml")) if with_packages else ():
         try:
             model.build_design(manifest.parent)
             m, pfiles = workshop().package_files(g, manifest.parent)
@@ -148,22 +206,30 @@ if not rows:
     raise SystemExit("no generator is at the Checked level: nothing to release")
 
 # top-level README and LICENSE
-lines = [f"# {lib['name']}", "", lib["description"], "",
-         f"Version {ver}, built with SolidCraft {sc.VER}. Every part here is generated from the manufacturer's published catalog",
-         "dimensions by the generators in " + lib["homepage"] + ", and each one passed its generator's automatic spec check on the very",
-         "file shipped. Each folder's README.md says which catalog pages its numbers come from, how they were verified, and what is",
-         "not guaranteed (appearance details such as colors and unprinted chamfers).", "",
-         "| Folder | Generator | Level | Parts |", "|---|---|---|---|"]
+title = f"{lib['name']}: {pack['name']}" if pack else lib["name"]
+table = ["| Folder | Generator | Level | Parts |", "|---|---|---|---|"]
+if not one_part:
+    body = [f"Version {ver}, built with SolidCraft {sc.VER}. Every part here is generated from the manufacturer's published catalog",
+            "dimensions by the generators in " + lib["homepage"] + ", and each one passed its generator's automatic spec check on the very",
+            "file shipped. Each folder's README.md says which catalog pages its numbers come from, how they were verified, and what is",
+            "not guaranteed (appearance details such as colors and unprinted chamfers)."]
+else:
+    body = [f"Version {ver}, built with SolidCraft {sc.VER}. Each generator makes parts from the manufacturer's published catalog dimensions.",
+            "Its PROVENANCE.md says which catalog pages its numbers come from, how they were verified, and what is not guaranteed",
+            "(appearance details such as colors and unprinted chamfers). One tested part of each family is here ready-made, as .sc;",
+            f"all of them, as .sc and STEP, are in the catalog-parts-*.zip files of the same release: {lib['homepage']}/releases/tag/{tag}."]
+lines = [f"# {title}", "", lib["description"], "", *body, "", *table]
 for v, f, g, level, n in rows:
     lines.append(f"| {v}/{f} | `{g.id}` {g.manifest['version']} | {level} | {n} |")
 if packages:
     lines += ["", f"{GENERATORS}/ holds the generator packages ({', '.join(sorted(packages))}): type an ordering code in SolidCraft's",
-              "Insert Part From Ordering Code to get any listed size, not only the parts above. SolidCraft reads them from an installed",
+              "Insert Part From Ordering Code to get any listed size, not only the " + "parts above. SolidCraft reads them from an installed",
               "library, or copy one package folder into SolidCraft's generators folder."]
 lines += ["", "Manufacturer names and ordering codes are used only to say what each part is. This library is not made, endorsed or",
           "checked by the manufacturers. No manufacturer CAD file was used to make it.", "",
           f"License: {lib['license']} (LICENSE)."]
-(top / "README.md").write_text("\n".join(lines) + "\n")
+# A pack's note has a name of its own, so that packs unpacked into one folder keep theirs.
+(top / (f"README {pack['id']}.md" if pack else "README.md")).write_text("\n".join(lines) + "\n")
 shutil.copyfile(ROOT / "LICENSE", top / "LICENSE")
 
 # check the folder against the parts index's rules
@@ -191,12 +257,32 @@ for p in files:
     for i in range(1, len(parent.parts) + 1):
         directories.add(Path(*parent.parts[:i]).as_posix() + "/")
 directories.add(lib["folder"] + "/")
+unpacked = sum(p.stat().st_size for p in files)
+refused = release_packs.over_limits(0, 0, len(packages))
+if why := release_packs.over_limits(len(files) + len(directories), unpacked, 0) + ([] if a.rehearsal else refused):
+    raise SystemExit(f"{asset}: " + "; ".join(why))
+for why in refused:
+    print(f"REHEARSAL ONLY  {asset}: {why}")
 write_zip(zpath, {p.relative_to(stage).as_posix(): p.read_bytes() for p in files},
           source_epoch(), directories)
 if zpath.stat().st_size >= MAX_ASSET:
     raise SystemExit(f"{asset} is {zpath.stat().st_size} bytes; GitHub and the parts index take less than {MAX_ASSET}")
 digest = hashlib.sha256(zpath.read_bytes()).hexdigest()
 (out / (asset + ".sha256")).write_text(f"{digest}  {asset}\n")
+(out / (asset + ".report.json")).write_text(json.dumps({
+    "asset": asset, "families": len(rows), "codes": sum(r[4] for r in rows), "packages": sorted(packages),
+    "designs": designs, "refused": refused, "entries": len(files) + len(directories), "size": zpath.stat().st_size, "unpacked": unpacked,
+    "seconds": round(time.monotonic() - started)}, indent=1) + "\n")
+
+def finish():
+    shutil.rmtree(work, ignore_errors=True)
+    if not a.keep:
+        shutil.rmtree(stage)
+    print(f"wrote {zpath.relative_to(ROOT) if zpath.is_relative_to(ROOT) else zpath}: {parts} part files, {zpath.stat().st_size} bytes, sha256 {digest}")
+
+if pack:                # only the library is listed in the parts index
+    finish()
+    sys.exit(0)
 
 manifest = {
     "$schema": "../../schema/library.schema.json",
@@ -230,8 +316,5 @@ if errs:
     raise SystemExit("manifest does not match the parts index schema:\n" + "\n".join(errs))
 mdir = out / lib["publisher"]; mdir.mkdir(exist_ok=True)
 (mdir / f"{lib['library']}.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
-shutil.rmtree(work, ignore_errors=True)
-if not a.keep:
-    shutil.rmtree(stage)
-print(f"wrote {zpath.relative_to(ROOT) if zpath.is_relative_to(ROOT) else zpath}: {parts} part files, {zpath.stat().st_size} bytes, sha256 {digest}")
+finish()
 print(f"manifest: {(mdir / (lib['library'] + '.json'))}")

@@ -1,0 +1,14 @@
+PAST-49-50-1	A is outside the printed range 50 to 1200 mm
+PAST-1201-50-1	A is outside the printed range 50 to 1200 mm
+PAST-1200-49-1	B is outside the printed range 50 to 1000 mm
+PAST-1200-1001-1	B is outside the printed range 50 to 1000 mm
+PAST-600-400-9.9	T is not offered for PAST; printed T values: 1|1.6|2.3
+PAST-0600-400-1	A and B must be whole millimeters without leading zeros; use PAST-600-400-1
+PAST-600.5-400-1	A and B must be whole millimeters without leading zeros; use PAST-600-400-1
+PAST-SIZE-400-1	A and B must be whole millimeters without leading zeros; use PAST-600-400-1
+PAST-600-SIZE-1	A and B must be whole millimeters without leading zeros; use PAST-600-400-1
+PAST-600-400-SIZE	T is not offered for PAST; printed T values: 1|1.6|2.3
+PAST-600-400-1-CN10	Only the unmachined standard rectangle is modeled; use PAST-600-400-1
+PAST4H-600-400-1	Only the unmachined standard rectangle is modeled; use PAST-600-400-1
+PAST-50-51-1	The catalog requires A >= B; exchange A and B
+PAST600-400-1	Only the unmachined standard rectangle is modeled; use PAST-600-400-1

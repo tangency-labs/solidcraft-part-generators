@@ -1,0 +1,19 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:74442a821963890caaee0385d946a9d74900ce5221de4e661489a088bd48fa55"
+method = "Read local PDF drawings rendered with pypdfium2 and recorded dimension endpoints and sides for all families before opening any generator folder; sealed those endpoint notes with SHA-256. Compared every data CSV cell by script with the supplied sealed independent reading where represented, explicitly distinguishing code metadata, declared appearance choices and derived values from printed dimensions. Reread changed rows and source claims on the local page images, then statically traced the recipe, Rhai reader, Python reader, checker and row map. Compared mapped configuration values and reader-table projections by a separate script. Nothing was built or measured in SolidCraft; no geometry check, lint or test suite was run. Hole entries are catalog readings, not measured hole lists. No person review is asserted."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All three size rows and their limits equal the sealed pp.1206-1207 reading: T0.8/1.0/1.5; A50-800 step1, +/-0.5; B50-500 through A200 and B50-800 above A200, step1, +1/0. The selectable starting width 200 is not a fixed catalog width. The corrected Python and Rhai readers require a nonempty B. The flat box maps A to X, B to Y and T to Z, without holes or flanges. Folded and welded neighbors are explicitly outside scope."
+
+[[holes]]
+codes = "FSRP(?:0\\.8|1\\.0|1\\.5)-[0-9]+-[0-9]+"
+holes = 0
+source = "S1"
+page = "1206-1207"
+note = "Flat FSRP has no holes or flanges. Folded and welded neighbors are outside the accepted scope."

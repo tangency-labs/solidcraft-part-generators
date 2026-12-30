@@ -1,0 +1,91 @@
+HK0306TN
+HK0408
+HK0509
+HK0608
+HK0609
+HK0709
+HK0808
+HK0810
+HK08122RS
+HK0908
+HK0910
+HK0912
+HK1010
+HK1012
+HK10142RS
+HK1015
+HK1210
+HK1212
+HK12162RS
+HK1312
+HK1412
+HK1512
+HK1516
+HK1522
+HK1612
+HK1616
+HK16202RS
+HK1622
+HK1712
+HK1812
+HK18162RS
+HK1816
+HK2010
+HK2012
+HK20162RS
+HK2016
+HK20202RS
+HK2020
+HK2030
+HK2210
+HK2212
+HK22162RS
+HK2216
+HK22202RS
+HK2220
+HK2512
+HK25162RS
+HK2516
+HK25202RS
+HK2520
+HK2526
+HK25302RS
+HK2538
+HK2816
+HK28202RS
+HK2820
+HK3012
+HK30162RS
+HK3016
+HK3020
+HK3026
+HK3038
+HK3512
+HK3516
+HK35202RS
+HK3520
+HK4012
+HK40162RS
+HK4016
+HK40202RS
+HK4020
+HK4512
+HK4516
+HK45202RS
+HK4520
+HK5020
+HK50242RS
+HK5025
+HK5520
+HK5528
+HK6012
+HK6020
+HK6032
+!HK0306  # Unlisted size or suffix; see the catalog designation and refusal.
+!BK1010  # Unlisted size or suffix; see the catalog designation and refusal.
+!HK0306TNC3  # Unlisted size or suffix; see the catalog designation and refusal.
+!HK0306TNS1  # Unlisted size or suffix; see the catalog designation and refusal.
+!HK0306TNMT33  # Unlisted size or suffix; see the catalog designation and refusal.
+!HK0306TNP6  # Unlisted size or suffix; see the catalog designation and refusal.
+!HK9999  # Unlisted size or suffix; see the catalog designation and refusal.
+!HK1012RS  # Unlisted size or suffix; see the catalog designation and refusal.

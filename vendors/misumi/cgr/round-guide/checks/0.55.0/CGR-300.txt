@@ -1,0 +1,19 @@
+== CGR-300
+PASS      one closed body                                                                                                      spec         1  got          1           [S1 2019 US p.1293]
+PASS      L envelope                                                                                                           spec       300  got   300.0000  +-0.500001 [S1 2019 US p.1293] printed limits
+PASS      diameter (Y) envelope                                                                                                spec        12  got    12.0000  +-0.005  [S1 2019 US p.1293] nominal; no manufacturing tolerance inferred
+PASS      diameter (Z) envelope                                                                                                spec        12  got    12.0000  +-0.005  [S1 2019 US p.1293] nominal; no manufacturing tolerance inferred
+PASS      origin X                                                                                                             spec         0  got     0.0000  +-0.005  [S1 2019 US p.1293] orientation convention
+PASS      origin Y                                                                                                             spec        -6  got    -6.0000  +-0.005  [S1 2019 US p.1293] orientation convention
+PASS      origin Z                                                                                                             spec        -6  got    -6.0000  +-0.005  [S1 2019 US p.1293] orientation convention
+PASS      start end (-X) planes                                                                                                spec         1  got          1           [S1 2019 US p.1293]
+PASS      start end (-X) position 1                                                                                            spec         0  got     0.0000  +-0.005  [S1 2019 US p.1293]
+PASS      far end (+X) planes                                                                                                  spec         1  got          1           [S1 2019 US p.1293]
+PASS      far end (+X) position 1                                                                                              spec       300  got   300.0000  +-0.005  [S1 2019 US p.1293]
+PASS      one coaxial outside cylinder                                                                                         spec         1  got          1           [S1 2019 US p.1293]
+PASS      no other cylinders                                                                                                   spec         1  got          1           [S1 2019 US p.1293]
+PASS      12 outside diameter                                                                                                  spec        12  got    12.0000  +-0.005  [S1 2019 US p.1293]
+GAP       The drawing calls out 2-C without a chamfer size; both chamfers are omitted. Chamfers and volume are never checked.  spec         -  got          -           [S1 2019 US p.1293] never checked
+GAP       Surface roughness and material properties are not geometry.                                                          spec         -  got          -           [S1 2019 US p.1293] never checked
+GAP       number of holes, counted on the page                                                                                 spec         0  got          -           [S1 p.1293] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+14/14 passed, 3 declared gaps (GAP rows: shown, not counted)

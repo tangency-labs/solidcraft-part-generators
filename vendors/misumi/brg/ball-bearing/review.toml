@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-22"
-commit = "b27b2dbdb10611f541454f33a2e71b425d63aefe"
-sources_hash = "sha256:c2b3b5dc6c520b4a894b2c4f9619d251404ae91bfd32b5ad995cca1c49348f6e"
-method = "Rendered pages 1028 and 1032 (left pages of the two cited PDFs, pinned sha256 matches) at 288 dpi, read all four dimension tables, the headers and the enlarged section drawings as images. Compared every cell of data/bearings.csv, data/types.csv and data/appearance.csv and every number in the item texts with the page, following merged cells to their ruled edges. No geometry was built."
+date = "2026-12-28"
+commit = "36c78b822eae946216efd1e75c5fdab9068730da"
+sources_hash = "sha256:5448425d17f18c5dd9a18b77d7cad8614e914d2b5b453e599d1971acd85a2395"
+method = "Rendered pages 1028 and 1032 (left pages of the two cited PDFs, pinned sha256 matches) at 288 dpi, read all four dimension tables, the headers and the enlarged section drawings as images. Compared every cell of data/bearings.csv, data/types.csv and data/appearance.csv and every number in the item texts with the page, following merged cells to their ruled edges. No geometry was built. Addition of 2026-12-28: the 95 rows of data/masses.csv read against the printed mass column of pp.1028 and 1032 by another reader than their writer, all agree; the rest of data/ and sources.toml is unchanged since the reading above."
 
 [[row]]
 id = 1

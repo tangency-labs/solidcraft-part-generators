@@ -1,0 +1,36 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "7b07bf3c7c5b8e366a12d9c0f95ff19252c3724b"
+sources_hash = "sha256:add05f8abbdad9a7ec01695fb4549e0e4bc45a14efc0378efe9c217e62115e0e"
+method = "Read local PDF drawings rendered with pypdfium2 and recorded dimension endpoints and sides for all families before opening any generator folder; sealed those endpoint notes with SHA-256. Compared every data CSV cell by script with the supplied sealed independent reading where represented, explicitly distinguishing code metadata, declared appearance choices and derived values from printed dimensions. Reread changed rows and source claims on the local page images, then statically traced the recipe, Rhai reader, Python reader, checker and row map. Compared mapped configuration values and reader-table projections by a separate script. Nothing was built or measured in SolidCraft; no geometry check, lint or test suite was run. Hole entries are catalog readings, not measured hole lists. No person review is asserted. Second look on 2026-12-26 compared the open corner row with local page images, the current minimum-value rule, all three required disclosures and the recipe/checker feature endpoints; this was a static review without builds. Current reread on 2026-12-26: independently read the local page images for row 3 of drdgbb, hk, ir and axk, and rows 1 and 2 of ir; compared feature endpoints, small and large examples, recipes, checkers, sources and part descriptions under the printed minimum and maximum rule. No builds or tests were run for this reread."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 88 offered AXK/AS/LS designations and populated d/D/Dw/Ea/Eb/B/r/AS-thickness cells and page cells equal the sealed reading of pp.906-909. AS thickness is the 1 on both washer drawings, not table B. AXK TN occurs only at d=4,5,6,8; LS is absent at d=4,5. WS/GS and assembled stacks remain outside scope."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Pages 907 and 909 place the LS 45 degree bore chamfer on the right face, mapped to x=B; the left face is flat. The unnumbered outside relief on that same face is now explicitly a model choice and GAP. AS is a separate 1 mm washer. AXK cage/rollers are a disclosed annular proxy, and Ea/Eb remain support limits rather than invented part steps."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Compared p.37 and the LS right-hand 45 degree bore corner and r1,2 min column on pp.907,909, alongside the AXK/AS drawings on pp.906-909, with the recipes, src/check.py, sources.toml, README.md and the Rhai readers. LS 0619 has r=0.3: back bore mouth diameter 6.6 at x=B=2.75, with the bore chamfer starting at x=2.45; LS 160200 has r=1: mouth diameter 162 at x=9.5, start x=8.5. The left bore edge stays square; the unnumbered matching outside relief is GAP. The bore-corner row says printed minimum, the GAP explicitly leaves actual corner shape, size and tolerance unchecked, and source dimension 3 disclaims rounded shape and larger extents. The README and readers distinguish the marked bore corner from the chosen outside relief; no LS corner value is applied to AXK or AS. All three minimum-value disclosures are present."
+
+[[holes]]
+codes = "AXK[0-9]+(?:TN)?"
+holes = 1
+source = "S1"
+page = "906,908"
+note = "One central axial through opening. Cage pockets and individual rollers are omitted as disclosed; their unspecified circumferential count is not inferred."
+
+[[holes]]
+codes = "(?:AS|LS)[0-9]+"
+holes = 1
+source = "S1"
+page = "907,909"
+note = "One concentric unthreaded axial through bore in each washer. LS right-face bore relief and the unnumbered outside relief add no separate hole. No mounting holes or threads shown."

@@ -1,19 +1,49 @@
 name: release
-# On a tag v<version> (library.toml's version): re-check every generator, pack the parts-library zip (tools/release builds every
-# valid code, runs its spec check on the shipped file, and refuses on any failure), and attach the zip, its .sha256 and the
-# parts-index manifest to the GitHub release, then open the pull request that lists it in tangency-labs/solidcraft-parts
-# (docs/parts-library.md). A release is refused while the previous one is neither listed nor in an open index pull request.
+# On a tag v<version> (library.toml's version): check the repository, pack the parts library (generator packages) and, side by side,
+# the packs of ready-made parts of release-packs.toml. tools/release builds every valid code, runs its spec check on the shipped
+# file, and refuses on any failure. Only when every file is there and passes are they attached to the GitHub release, then the pull
+# request that lists the library in tangency-labs/solidcraft-parts is updated (docs/parts-library.md). A release is refused while
+# the previous one is neither listed nor in an open index pull request.
 on:
   push:
     tags: ["v*"]
-  workflow_dispatch:    # a rehearsal: builds, checks and packs everything the same way and publishes nothing
+  workflow_dispatch:    # a rehearsal: builds, checks and packs everything the same way and publishes nothing. A library with too many
+                        # generator packages stops a release before it builds; a rehearsal reports it and fails in its last step
 permissions:
   contents: write
 env:
   SC_VER: "0.57.0"
 jobs:
-  release:
-    runs-on: ubuntu-24.04   # 4 CPUs, free for a public repository; parts are built one per CPU (one at a time, 0.5.9 would take about 8 hours)
+  checks:
+    runs-on: ubuntu-24.04
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+      packs: ${{ steps.plan.outputs.packs }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Parts index lists the previous release
+        run: tools/release --check-index
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - run: tools/lint
+      - run: tools/provenance --check
+      - run: tools/build-index --check
+      - name: Release tag and packs
+        id: plan
+        run: |
+          set -o pipefail
+          tag="${GITHUB_REF_NAME}"
+          [ "${GITHUB_EVENT_NAME}" = push ] || tag="v$(python3 -c 'import tomllib;print(tomllib.load(open("library.toml","rb"))["version"])')"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          tools/release --packs > "$RUNNER_TEMP/packs.json"
+          cat "$RUNNER_TEMP/packs.json"
+          python3 -c 'import json,sys;print("packs="+json.dumps([p["id"] for p in json.load(sys.stdin)]))' < "$RUNNER_TEMP/packs.json" >> "$GITHUB_OUTPUT"
+  library:
+    needs: checks
+    runs-on: ubuntu-24.04
+    env: { TAG: "${{ needs.checks.outputs.tag }}" }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -27,35 +57,67 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
       - name: Pillow, for the small pictures in the packed designs (runtime/design_picture.py; HPND license)
         run: python3 -m pip install pillow==13.0.0
-      - name: Parts index lists the previous release
-        run: tools/release --check-index
-        env: { GH_TOKEN: "${{ github.token }}" }
-      - run: tools/lint
-      - run: tools/provenance --check
-      - run: tools/build-index --check
-      - name: Release tag
-        run: |
-          tag="${GITHUB_REF_NAME}"
-          [ "${GITHUB_EVENT_NAME}" = push ] || tag="v$(python3 -c 'import tomllib;print(tomllib.load(open("library.toml","rb"))["version"])')"
-          echo "TAG=$tag" >> "$GITHUB_ENV"
-      - run: tools/release --tag "$TAG" --commit "${GITHUB_SHA}"
+      - run: tools/release --tag "$TAG" --commit "${GITHUB_SHA}" ${{ github.event_name != 'push' && '--rehearsal' || '' }}
       - run: tools/workshop --tag "$TAG"
-      - name: Release files fit GitHub's limit of 1000
+      - uses: actions/upload-artifact@v4
+        with: { name: release-library, path: dist, compression-level: 0, retention-days: 7 }
+  pack:
+    needs: checks
+    runs-on: ubuntu-24.04   # 4 CPUs, free for a public repository; parts are built one per CPU, and a job may run 6 hours
+    strategy:
+      max-parallel: 3
+      fail-fast: ${{ github.event_name == 'push' }}
+      matrix:
+        pack: ${{ fromJSON(needs.checks.outputs.packs) }}
+    env: { TAG: "${{ needs.checks.outputs.tag }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: SolidCraft CLI
         run: |
-          ls -l dist/*.zip
-          n=$(find dist -type f | wc -l); echo "$n files"; [ "$n" -le 1000 ]
+          gh release download "v${SC_VER}" --repo tangency-labs/solidcraft --pattern "solidcraft-${SC_VER}-linux-x86_64.tar.gz" --dir "$RUNNER_TEMP/sc"
+          tar -xzf "$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/sc"
+          echo "SC_CLI=$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64/bin/solidcraft-cli" >> "$GITHUB_ENV"
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - name: Pillow, for the small pictures in the packed designs (runtime/design_picture.py; HPND license)
+        run: python3 -m pip install pillow==13.0.0
+      - run: tools/release --pack "${{ matrix.pack }}" --tag "$TAG"
+      - uses: actions/upload-artifact@v4
+        with: { name: "release-pack-${{ matrix.pack }}", path: dist, compression-level: 0, retention-days: 7 }
       - name: Rehearsal, one part of every generator built again alone
         if: github.event_name != 'push'
-        run: tools/release-compare dist/*-"${TAG#v}".zip
+        run: tools/release-compare --pack "${{ matrix.pack }}" "dist/catalog-parts-${{ matrix.pack }}-${TAG#v}.zip"
+  publish:
+    needs: [checks, library, pack]
+    runs-on: ubuntu-24.04
+    env: { TAG: "${{ needs.checks.outputs.tag }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "release-*", path: dist, merge-multiple: true }
+      - name: Checksums, and release files fit GitHub's limit of 1000
+        run: |
+          (cd dist && sha256sum -c -- *.zip.sha256)
+          n=$(find dist -type f ! -name '*.report.json' | wc -l); echo "$n files"; [ "$n" -le 1000 ]
+      - name: Every file is there, SolidCraft takes it, and every ready-made part has its generator in the library
+        run: |
+          set -o pipefail
+          tools/release --summary dist | tee -a "$GITHUB_STEP_SUMMARY"
+          rm dist/*.report.json
       - name: GitHub release
         if: github.event_name == 'push'
         run: |
-          ver="${GITHUB_REF_NAME#v}"
+          ver="${TAG#v}"
           read -r pub lib < <(python3 -c 'import tomllib;l=tomllib.load(open("library.toml","rb"));print(l["publisher"],l["library"])')
-          tools/release --tag "${GITHUB_REF_NAME}" --notes dist/release-notes.md
-          gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes-file dist/release-notes.md \
-            "dist/${lib}-${ver}.zip" "dist/${lib}-${ver}.zip.sha256" "dist/${pub}/${lib}.json" dist/workshop/*.zip dist/workshop/index.json dist/workshop/SHA256SUMS \
-            $(ls dist/"${lib}-card-${ver}.png" 2>/dev/null)
+          tools/release --tag "$TAG" --notes dist/release-notes.md
+          gh release create "$TAG" --title "$TAG" --notes-file dist/release-notes.md \
+            "dist/${lib}-${ver}.zip" "dist/${lib}-${ver}.zip.sha256" "dist/${pub}/${lib}.json" dist/catalog-parts-*.zip dist/catalog-parts-*.zip.sha256 \
+            dist/workshop/*.zip dist/workshop/index.json dist/workshop/SHA256SUMS $(ls dist/"${lib}-card-${ver}.png" 2>/dev/null)
         env: { GH_TOKEN: "${{ github.token }}" }
       - name: Parts index pull request
         if: github.event_name == 'push'

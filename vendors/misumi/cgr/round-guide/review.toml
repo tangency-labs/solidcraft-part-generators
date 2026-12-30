@@ -1,0 +1,24 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:b2eae6fa2f6ff526b5b24c2c68aa05a521e0464e82423fcbb5b658ebb8c5891c"
+method = "Read local PDF drawings rendered with pypdfium2 and recorded dimension endpoints and sides for all families before opening any generator folder; sealed those endpoint notes with SHA-256. Compared every data CSV cell by script with the supplied sealed independent reading where represented, explicitly distinguishing code metadata, declared appearance choices and derived values from printed dimensions. Reread changed rows and source claims on the local page images, then statically traced the recipe, Rhai reader, Python reader, checker and row map. Compared mapped configuration values and reader-table projections by a separate script. Nothing was built or measured in SolidCraft; no geometry check, lint or test suite was run. Hole entries are catalog readings, not measured hole lists. No person review is asserted."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All size and limit cells equal the sealed p.1293 reading: diameter 12, L150-1000 in steps of 5 with +/-0.5. The recipe cylinder is along X and L covers the whole cylinder. The corrected checker calls both transverse spans diameter and separately measures the outside cylinder; it no longer invents B/T labels."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Page 1293 prints 2-C with no magnitude on the two circular end rims. No neighboring CGL C2 value is borrowed. Both chamfers and dependent volume remain omitted/GAP, with no invented numerical chamfer claim. No holes are shown."
+
+[[holes]]
+codes = "CGR-[0-9]+"
+holes = 0
+source = "S1"
+page = "1293"
+note = "Solid round rod with no bore or side hole. The unspecified end chamfers are not holes."

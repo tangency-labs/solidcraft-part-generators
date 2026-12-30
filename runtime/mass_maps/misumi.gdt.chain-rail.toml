@@ -1,0 +1,9 @@
+[[part]]
+codes = '(?P<key>GD[TC]\d+)-(?P<L>\d+)'
+data = 'sizes.csv'
+find = '{key}'
+printed = 'kg_per_m'
+unit = 'kg/m'
+length = 'L'
+material = 'UHMW polyethylene'
+why = "A wrong printed value, declared: 0.36 kg/m of GDT60 would need a density of 1.77; the other five sizes agree within 1 %."

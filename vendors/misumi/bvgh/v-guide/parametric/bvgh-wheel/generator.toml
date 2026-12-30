@@ -1,0 +1,66 @@
+format = "solidcraft-generator/2"
+id = "bvgh-wheel"
+name = "MISUMI BVGH, BVGHS and BVGHT 90 degree V-guide wheels"
+license = "CC0-1.0"
+model = "bvgh-wheel.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["BVGH", "BVGHS", "BVGHT"] }
+no_code = { type = "text", min = 1, max = 6, escape = "[0-9A-Za-z]" }
+
+[[template]]
+pattern = '{part_type}{no_code}'
+
+[rows."BVGH1"]
+source = "S1"
+page = "2019 US p.724"
+status = "needs_review"
+note = "Printed A, B, d, MDW Inside, MDW Outside; (G) and (H) are printed reference sizes; bearing parts not modeled"
+
+[rows."BVGH2"]
+source = "S1"
+page = "2019 US p.724"
+status = "needs_review"
+note = "Printed A, B, d, MDW Inside, MDW Outside; (G) and (H) are printed reference sizes; bearing parts not modeled"
+
+[rows."BVGH3"]
+source = "S1"
+page = "2019 US p.724"
+status = "needs_review"
+note = "Printed A, B, d, MDW Inside, MDW Outside; (G) and (H) are printed reference sizes; bearing parts not modeled"
+
+[rows."BVGHS1"]
+source = "S1"
+page = "2019 US p.724"
+status = "needs_review"
+note = "Printed A, B, d, MDW Inside, MDW Outside; (G) and (H) are printed reference sizes; bearing parts not modeled"
+
+[rows."BVGHS2"]
+source = "S1"
+page = "2019 US p.724"
+status = "needs_review"
+note = "Printed A, B, d, MDW Inside, MDW Outside; (G) and (H) are printed reference sizes; bearing parts not modeled"
+
+[rows."BVGHS3"]
+source = "S1"
+page = "2019 US p.724"
+status = "needs_review"
+note = "Printed A, B, d, MDW Inside, MDW Outside; (G) and (H) are printed reference sizes; bearing parts not modeled"
+
+[rows."BVGHT1"]
+source = "S1"
+page = "2019 US p.724"
+status = "needs_review"
+note = "Printed A, B, d, MDW Inside, MDW Outside; (G) and (H) are printed reference sizes; bearing parts not modeled"
+
+[rows."BVGHT2"]
+source = "S1"
+page = "2019 US p.724"
+status = "needs_review"
+note = "Printed A, B, d, MDW Inside, MDW Outside; (G) and (H) are printed reference sizes; bearing parts not modeled"
+
+[rows."BVGHT3"]
+source = "S1"
+page = "2019 US p.724"
+status = "needs_review"
+note = "Printed A, B, d, MDW Inside, MDW Outside; (G) and (H) are printed reference sizes; bearing parts not modeled"

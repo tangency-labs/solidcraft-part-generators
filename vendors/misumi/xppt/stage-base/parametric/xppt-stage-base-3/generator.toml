@@ -1,0 +1,16 @@
+format = "solidcraft-generator/2"
+id = "xppt-stage-base-3"
+name = "MISUMI XPPT stage bases"
+license = "CC0-1.0"
+model = "xppt-stage-base-3.sc"
+
+[parameters]
+key = { type = "text", min = 1, max = 40, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = 'XPPT{key}'
+
+[rows."3"]
+source = "S1"
+page = "2031"
+status = "needs_review"

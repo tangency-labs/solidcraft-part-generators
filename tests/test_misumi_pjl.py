@@ -99,7 +99,8 @@ class Model:
                 self.steps.append((True, 'nose', radius))
             elif kind == 'solid.thread':
                 x, y, z = (number(c, v) for c in p['faces'][0]['point'])
-                self.threads.append((p['designation'], x, y, number(p['length'], v)))
+                hole = [d for _, k, d in self.steps if k == 'cylinder' and d[0] < x < d[1] and math.isclose(d[2], y)][-1]
+                self.threads.append((p['designation'], max(0, hole[0]), number(p['length'], v)))        # from the end toward -X, inside the part
 
     def inside(self, x, y, z):
         r, here = math.hypot(y, z), False
@@ -157,7 +158,7 @@ class Model:
         return total
 
     def reply(self):
-        """(measurement, faces, edges) as SolidCraft would answer, for the faces the check reads."""
+        """(measurement, faces, edges, threads) as SolidCraft would answer, for the faces the check reads."""
         xs, rs = self.stations()
         faces = []
         for r in sorted({d[2] for _, k, d in self.steps if k == 'cylinder'}):
@@ -205,7 +206,8 @@ class Model:
         lo, hi, top = min(u[0] for u in used), max(u[1] for u in used), max(u[2] for u in used)
         if self.nose:
             lo = 0
-        return {'bodies': [{'closed': True, 'bbox': {'min': [lo, -top, -top], 'max': [hi, top, top]}}]}, faces, edges
+        return {'bodies': [{'closed': True, 'bbox': {'min': [lo, -top, -top], 'max': [hi, top, top]}}]}, faces, edges, [
+            {'designation': name, 'axis': [1, 0, 0], 'axis_point': [0, 0, 0], 'start': x, 'end': x + length} for name, x, length in self.threads]
 
 
 def built(code):
@@ -287,19 +289,20 @@ class Geometry(unittest.TestCase):
     def test_the_check_fails_for_the_mirror_image(self):
         for code in (c for c in codes() if not c.startswith('!')):
             part = python(code)[0]
-            measurement, faces, edges = built(code).reply()
+            measurement, faces, edges, threads = built(code).reply()
             turn = lambda p: [part.overall - p[0], *p[1:]]
             faces = [dict(f, centroid=turn(f['centroid']), **({'plane_normal': [-f['plane_normal'][0], *f['plane_normal'][1:]]} if 'plane_normal' in f else {}))
                      for f in faces]
             edges = [{k: turn(p) for k, p in e.items()} for e in edges]
-            self.assertNotEqual(failures(part, (measurement, faces, edges)), [], code)
+            threads = [dict(t, axis=[-1, 0, 0], axis_point=[part.overall, 0, 0]) for t in threads]
+            self.assertNotEqual(failures(part, (measurement, faces, edges, threads)), [], code)
 
     def test_a_ball_nose_has_no_face_and_the_pin_wall_is_measured_by_area(self):
         # both as SolidCraft measured them: a round tip is no plane face, and a face's centroid is that of its area
         part = built('PJLR10-5').reply()
         self.assertNotIn(0, [f['centroid'][0] for f in part[1] if f.get('plane_normal', [0])[0] == -1])
         self.assertEqual(failures(GEN.parse('PJLR10-5'), part), [])
-        flat_ended = (part[0], part[1] + [{'plane_normal': [-1, 0, 0], 'centroid': [0, 0, 0]}], part[2])
+        flat_ended = (part[0], part[1] + [{'plane_normal': [-1, 0, 0], 'centroid': [0, 0, 0]}], *part[2:])
         self.assertIn('flat faces across the pin nose (it is a ball end)', failures(GEN.parse('PJLR10-5'), flat_ended))
         for code, area in (('PJLTP16-30', 713.5534),):       # SolidCraft's exact area of that face
             family = GEN.parse(code)
@@ -332,6 +335,23 @@ class Geometry(unittest.TestCase):
             want = {'pjtp': ['M%s' % size, part.values.get('tap')], 'pjr': ['M' + size], 'pjlh': [],
                     'jjppn': [] if size == '2' else ['M' + size]}[part.family]
             self.assertEqual(got, sorted(want), code)
+
+    def test_a_thread_that_is_too_short_fails(self):
+        """L1 of the body and L2 of the pin end are printed, PASS rows; the reach on the JJPPN sleeve is our drawing, a GAP row."""
+        for code, name, start, stop, kind in (('PJLTP16-20', 'body thread, L1 long from the body face: M16 ', 20, 55, True),
+                                              ('PJLTP16-20', 'thread in the pin end, L2 deep: M4 ', 0, 8, True),
+                                              ('PJLR16-20', 'body thread, L1 long from the body face: M16 ', 20, 55, True),
+                                              ('JJPPN4-3.5', 'thread over the M sleeve: M4 ', 28.5, 43.5, 'GAP')):
+            part = python(code)[0]
+            *rest, threads = built(code).reply()
+            verdict = {r[1]: r[0] for r in checker.evaluate(part, *rest, threads).rows}
+            low, high = [name + 'from x to x'] * 2 if kind == 'GAP' else (name + 'starts at x', name + 'ends at x')
+            self.assertEqual((verdict[low], verdict[high]), (kind, kind), code)
+            at = next(i for i, t in enumerate(threads) if (t['start'], t['end']) == (start, stop))
+            for ends, bad in (((start, start + .1), {high}), ((start, stop - 1), {high}), ((start + 1, stop), {low}), ((start, stop + 1), {high})):
+                cut = [dict(t, start=ends[0], end=ends[1]) if i == at else t for i, t in enumerate(threads)]
+                self.assertEqual(set(failures(part, (*rest, cut))), bad, (code, ends))
+            self.assertTrue(failures(part, (*rest, threads[:at] + threads[at + 1:])), code)
 
     def test_recipes_pass_the_static_checks(self):
         for design in DESIGN.values():

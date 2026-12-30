@@ -1,0 +1,21 @@
+== IR75X85X35
+PASS      closed bodies                                      spec      Main  got       Main           [S1 SKF catalog pp.661, 661]
+PASS      Assembly first face x=0                            spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.661, 661]
+PASS      Assembly B overall width                           spec        35  got    35.0000  +-0.005  [S1 SKF catalog pp.661, 661]
+PASS      Assembly outside envelope Y                        spec        85  got    85.0000  +-0.005  [S1 SKF catalog pp.661, 661]
+PASS      Assembly outside envelope Z                        spec        85  got    85.0000  +-0.005  [S1 SKF catalog pp.661, 661]
+PASS      Main: first face x=0                               spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.661, 661]
+PASS      Main: B at last face                               spec        35  got    35.0000  +-0.005  [S1 SKF catalog pp.661, 661]
+PASS      Main: radial envelope Y                            spec        85  got    85.0000  +-0.005  [S1 SKF catalog pp.661, 661]
+PASS      Main: centered on axis Y                           spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.661, 661]
+PASS      Main: radial envelope Z                            spec        85  got    85.0000  +-0.005  [S1 SKF catalog pp.661, 661]
+PASS      Main: centered on axis Z                           spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.661, 661]
+PASS      Main: d bore, first end of chamfer                 spec        75  got    75.0000  +-0.005  [S1 SKF catalog pp.661, 661] circle at x=1
+PASS      Main: r (printed minimum) bore corner, first face  spec        77  got    77.0000  +-0.005  [S1 SKF catalog pp.661, 661] circle at x=0
+PASS      Main: d bore, last end of chamfer                  spec        75  got    75.0000  +-0.005  [S1 SKF catalog pp.661, 661] circle at x=34
+PASS      Main: r (printed minimum) bore corner, last face   spec        77  got    77.0000  +-0.005  [S1 SKF catalog pp.661, 661] circle at x=35
+GAP       Main: extra profile circles                        spec not printed  got          -           [S1 SKF catalog pp.661, 661] The catalog does not specify a complete profile-circle inventory; never checked.
+GAP       Outside lead-ins                                   spec not printed  got          -           [S1 SKF catalog pp.661, 661] r1,2 is marked at the bore corner only (p.660); the lead-ins of the raceway have no printed size and are omitted.
+GAP       Appearance and omitted details                     spec not printed  got          -           [S1 SKF catalog pp.661, 661] Raceway lead-ins and IS1 lubrication hole are omitted; straight chamfers at the printed minimum; actual corner shape, size and tolerance are not checked.
+GAP       number of holes, counted on the page               spec         1  got          -           [S1 p.660-662] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+15/15 passed, 4 declared gaps (GAP rows: shown, not counted)

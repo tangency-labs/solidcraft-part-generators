@@ -1,0 +1,12 @@
+{"commands": [
+{"command": "parameters.add", "params": {"name": "part_type", "expression": "CGR", "unit": "text", "comment": "Ordering text"}},
+{"command": "parameters.add", "params": {"name": "tail_code", "expression": "380", "unit": "text", "comment": "Ordering text"}},
+{"command": "parameters.add", "params": {"name": "length", "expression": "380", "unit": "mm", "comment": "Nominal catalog dimension; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "width", "expression": "12", "unit": "mm", "comment": "Nominal catalog dimension; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "height", "expression": "12", "unit": "mm", "comment": "Nominal catalog dimension; see sources.toml"}},
+{"command": "component.create", "params": {"name": "round rod work guides"}},
+{"command": "solid.cylinder", "params": {"name": "RoundGuide", "diameter": "width", "height": "length", "axis": "X", "base": [0, 0, 0], "body_name": "Main", "operation": "new"}},
+{"command": "config.configure", "params": {"params": ["part_type", "tail_code", "length", "width", "height"], "features": []}},
+{"command": "config.row", "params": {"name": "standard", "values": {"param:width": "12", "param:height": "12"}}},
+{"command": "config.activate", "params": {"row": "standard"}}
+]}

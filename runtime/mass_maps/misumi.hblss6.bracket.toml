@@ -1,0 +1,19 @@
+[[part]]
+codes = '(?P<key>(?!HBLDSW)[A-Z]+6(-50)?)(-S(ET|ST|EU|SU|EP|SP|EC))?'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = 'aluminum alloy'
+limit = 5
+why = "Scaled features: the screw boss, the cavity walls and the diagonal wall are scaled from the isometric figure."
+
+[[part]]
+codes = '(?P<key>HBLDSWT?6)'
+data = 'types.csv'
+find = '{key}'
+printed = 'mass_g'
+unit = 'g'
+material = 'aluminum alloy'
+limit = 5
+why = "Printed weight differs, dimensions checked, declared: the printed 60 x 60 x 26 frame with 5 mm legs weighs about 60 g in aluminum, not 100 and 110 g."

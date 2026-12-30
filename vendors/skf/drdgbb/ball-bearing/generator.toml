@@ -1,0 +1,35 @@
+id = "skf.drdgbb.ball-bearing"
+name = "SKF Double row deep groove ball bearings 42 and 43"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "4200ATN9"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Double row deep groove ball bearings 42 and 43"]
+keywords = ["rolling bearing", "catalog dimensions"]
+vendor = "SKF"
+
+[[declares.matches]]
+id = "drdgbb-ball-bearing"
+generator = "drdgbb-ball-bearing"
+pattern = '^(?P<series>42|43)(?P<size>\d{2}[ ./-]?ATN9)$'
+flags = "i"
+confidence = "exact"
+params = { series = "{series}", size = "{size}" }
+examples = ["4200ATN9", "4301ATN9"]
+negative_examples = ["4200", "4205ZZ"]
+
+[inputs]
+series = { choices = ["42", "43"] }
+
+[guarantee]
+not_guaranteed = [
+  "The inner and outer rings have approximate d1 and D1 shoulders (pp.335, 337), never checked; their raceways, balls and cage are simplified, appearance, approximate. The rolling set is one annulus inset from the faces by a chosen quarter of B; it never turns.",
+  "The printed minimum corner sizes are represented by straight 45 degree chamfers; rounded corner shape and tolerances are not guaranteed. Unlisted clearance, heat treatment, tolerance and grease suffixes are refused. Load ratings, speeds, mass and abutment recommendations are not modeled or checked."
+]

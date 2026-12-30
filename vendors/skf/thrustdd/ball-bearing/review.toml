@@ -1,0 +1,29 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "dabdef31384e181dedad4325ef20c7bd8ea0d72f"
+sources_hash = "sha256:d4b3fe639c835971e2dc0f0ab8bd4048b4bd7e4a700b43596b434cc160496e95"
+method = "Read local PDF drawings rendered with pypdfium2 and recorded dimension endpoints and sides for all families before opening any generator folder; sealed those endpoint notes with SHA-256. Compared every data CSV cell by script with the supplied sealed independent reading where represented, explicitly distinguishing code metadata, declared appearance choices and derived values from printed dimensions. Reread changed rows and source claims on the local page images, then statically traced the recipe, Rhai reader, Python reader, checker and row map. Compared mapped configuration values and reader-table projections by a separate script. Nothing was built or measured in SolidCraft; no geometry check, lint or test suite was run. Hole entries are catalog readings, not measured hole lists. No person review is asserted. Second look on 2026-12-26 compared the open corner row with local page images, the current minimum-value rule, all three required disclosures and the recipe/checker feature endpoints; this was a static review without builds."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 38 offered 522/523 designations and d/D/H/B, approximate D1, minimum r1,2/r3,4 and page cells equal the sealed reading of pp.486-489. D1 is marked approximately equal on pp.487 and 489. It is the housing bore; B is central shaft washer thickness. Series 524 remains outside the declared scope."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "The changed scaled.csv rows were checked again against the sections on pp.486 and 488. The shaft-washer outside line coincides with the D line, so using D alone gives 32.0 for 52202, 150.0 for 52220 and 240.0 for 52234 M; every corrected shaft_D equals its row D. Every housing_t reproduces the disclosed min(H/42.3,B/8.4)*7.6 formula rounded down to 0.1 mm. These are schematic estimates, not uniquely printed manufactured sizes. The checker leaves thickness, shaft outside and centered absolute location as GAP; no scaled value is signed off as a printed dimension."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "Second look: compared p.37 and the distinct r1,2/r3,4 endpoints on p.486 with the minima on p.487, the recipe and src/check.py evaluate/circle. For 52202, shaft-bore r3,4=0.3 gives mouth diameter 10.6, while housing-outside r1,2=0.6 gives face diameter 30.8. Axial setbacks are measured from each washer's own ends; no scaled thickness or central position becomes a printed pass. Corner row names say printed minimum, the Corner shape GAP excludes actual rounding and tolerances, and sources.toml dimension 1 allows rounded or larger corners. All three disclosures are present. The unmarked housing-bore relief remains GAP. These equalities prove only the minimum representation."
+
+[[holes]]
+codes = "52[23][0-9]{2}M?"
+holes = 3
+source = "S1"
+page = "486,488"
+note = "One axial through bore in each of three washers: d in the central shaft washer and approximate D1 in each housing washer. No radial, threaded, blind or counterbored holes shown. Omitted balls and cages supply no countable printed pocket pattern."

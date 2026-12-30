@@ -1,0 +1,7 @@
+IR8X12X10	IR8X12X10: the table prints IR 8X12X10 IS1; the IS1 suffix is required
+IR5X8X12C3	IR5X8X12C3: unlisted designation or suffix; printed: IR 5x8x12
+IR5X8X12S1	IR5X8X12S1: unlisted designation or suffix; printed: IR 5x8x12
+IR5X8X12MT33	IR5X8X12MT33: unlisted designation or suffix; printed: IR 5x8x12
+IR5X8X12P6	IR5X8X12P6: unlisted designation or suffix; printed: IR 5x8x12
+IR8X12X10VGS	IR8X12X10VGS: unlisted designation or suffix; printed: IR 8X12X10 IS1
+IR5X8X13	IR5X8X13: no offered size in SKF catalog pp.660-662; only printed designations are accepted

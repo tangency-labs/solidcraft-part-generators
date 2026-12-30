@@ -1,0 +1,108 @@
+format = "solidcraft-generator/2"
+id = "sgl-guide-rail"
+name = "MISUMI SGL no-hole steel guide rails"
+license = "CC0-1.0"
+model = "sgl-guide-rail.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["SGL", "SGLM"] }
+tail = { type = "text", min = 1, max = 96, escape = "[A-Za-z0-9.\\-]" }
+
+[[template]]
+pattern = '{part_type}{tail}'
+
+[rows."22-3"]
+source = "S1"
+page = "1292"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."22-5"]
+source = "S1"
+page = "1292"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."22-6"]
+source = "S1"
+page = "1292"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."22-10"]
+source = "S1"
+page = "1292"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."25-3"]
+source = "S1"
+page = "1292"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."25-5"]
+source = "S1"
+page = "1292"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."25-6"]
+source = "S1"
+page = "1292"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."25-10"]
+source = "S1"
+page = "1292"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."32-3"]
+source = "S1"
+page = "1292"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."32-5"]
+source = "S1"
+page = "1292"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."32-6"]
+source = "S1"
+page = "1292"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."32-10"]
+source = "S1"
+page = "1292"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."38-3"]
+source = "S1"
+page = "1292"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."38-5"]
+source = "S1"
+page = "1292"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."38-6"]
+source = "S1"
+page = "1292"
+status = "needs_review"
+note = "Nominal printed dimensions"
+
+[rows."38-10"]
+source = "S1"
+page = "1292"
+status = "needs_review"
+note = "Nominal printed dimensions"

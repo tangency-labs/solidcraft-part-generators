@@ -29,6 +29,14 @@ Every generator page (PROVENANCE.md) carries a **Verified by** line built from t
 dimension row against the cited pages (cell by cell, <date>); not reviewed by a person". A page never implies a person checked it
 unless `reviewer_kind = "person"`.
 
+## Printed minimum and maximum values
+
+Some pages print only a limit, such as the smallest corner size `r min.` of a bearing. The part is then drawn at the printed limit, and the
+check compares the part with that number. The row's name says so (`r1,2 (printed minimum) bore corner`), a GAP row says that the real shape and
+size are not checked, and `sources.toml` says that the real one may be larger (or smaller, for a maximum). Such a row proves that the part
+carries the printed number in the printed place, not that a real part measures exactly that. With all three in place the reviewer marks the row
+`agree`; a row that calls the limit an exact size is a finding.
+
 ## Counting the holes
 
 A recipe and its check are often written from one reading of the drawing. If that reading takes a circle for a bore, the recipe drills it
@@ -68,6 +76,19 @@ review:
 - `tools/row-check-allow.toml` holds the known open differences, with date and reason. A generator with an entry there is not Reviewed.
 
 It proves that the design holds the numbers in `data/`, not that `data/` holds the numbers on the page; that is what the re-read is for.
+
+## The printed mass
+
+Where the catalog prints a mass, `tools/mass-compare <folder>` compares it with the drawn part's volume times the density of the printed
+material. Before you mark a review, read each line over its limit and its `why` (`runtime/mass_maps/<generator id>.toml`):
+
+- "Hollow, declared" must also stand in `not_guaranteed`, and the page must show the hollow.
+- "Open" means that nothing on the page explains the difference yet: read the dimensions of that row again first.
+- "outside", "unread" and "missing" lines name what was not compared: codes in no group, rows no code reaches, rows without a printed mass.
+- A `note` under a line says what the computed volume leaves out.
+- The densities marked `nominal` in `runtime/densities.csv` are usual values, not printed ones; a few percent mean nothing.
+
+A mass that agrees does not prove a shape, and one that differs does not disprove it. It is never a PASS row.
 
 ## Declared source conflicts
 

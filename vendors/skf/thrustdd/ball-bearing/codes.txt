@@ -1,0 +1,43 @@
+52202
+52204
+52205
+52305
+52206
+52306
+52207
+52208
+52307
+52308
+52209
+52309
+52210
+52310
+52211
+52311
+52212
+52312
+52213
+52214
+52313
+52314
+52215
+52315
+52216
+52316
+52217
+52218
+52220
+52320
+52222
+52224
+52226
+52228
+52230M
+52232M
+52234M
+52236M
+!52202C3  # Unlisted size or designation; use the printed alternatives
+!52202S1  # Unlisted size or designation; use the printed alternatives
+!52202GJN  # Unlisted size or designation; use the printed alternatives
+!52299  # Unlisted size or designation; use the printed alternatives
+!522AA  # Unlisted size or designation; use the printed alternatives

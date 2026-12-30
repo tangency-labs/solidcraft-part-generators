@@ -1,0 +1,29 @@
+== RFC6-30
+PASS      one closed part                                      spec         1  got          1           [S1 2019 US p.1086]
+PASS      left end D                                           spec     5.992  got     5.9920  +-0.004  [S1 2019 US p.1086] circular rim at X=0; diameter
+PASS      left end plane                                       spec         0  got     0.0000  +-1e-05  [S1 2019 US p.1086] flat face in this feature region
+PASS      right end D                                          spec     5.992  got     5.9920  +-0.004  [S1 2019 US p.1086] circular rim at X=34; diameter
+PASS      right end plane                                      spec        34  got    34.0000  +-1e-05  [S1 2019 US p.1086] flat face in this feature region
+PASS      left groove outboard d                               spec         5  got     5.0000  +-1e-05  [S1 2019 US p.1086] circular rim at X=1.3; diameter
+PASS      left groove outboard D                               spec     5.992  got     5.9920  +-0.004  [S1 2019 US p.1086] circular rim at X=1.3; diameter
+PASS      left groove outboard wall                            spec       1.3  got     1.3000  +-1e-05  [S1 2019 US p.1086] flat face in this feature region
+PASS      left groove inboard d                                spec         5  got     5.0000  +-1e-05  [S1 2019 US p.1086] circular rim at X=2; diameter
+PASS      left groove inboard D                                spec     5.992  got     5.9920  +-0.004  [S1 2019 US p.1086] circular rim at X=2; diameter
+PASS      left groove inboard wall                             spec         2  got     2.0000  +-1e-05  [S1 2019 US p.1086] flat face in this feature region
+PASS      right groove inboard d                               spec         5  got     5.0000  +-1e-05  [S1 2019 US p.1086] circular rim at X=32; diameter
+PASS      right groove inboard D                               spec     5.992  got     5.9920  +-0.004  [S1 2019 US p.1086] circular rim at X=32; diameter
+PASS      right groove inboard wall                            spec        32  got    32.0000  +-1e-05  [S1 2019 US p.1086] flat face in this feature region
+PASS      right groove outboard d                              spec         5  got     5.0000  +-1e-05  [S1 2019 US p.1086] circular rim at X=32.7; diameter
+PASS      right groove outboard D                              spec     5.992  got     5.9920  +-0.004  [S1 2019 US p.1086] circular rim at X=32.7; diameter
+PASS      right groove outboard wall                           spec      32.7  got    32.7000  +-1e-05  [S1 2019 US p.1086] flat face in this feature region
+PASS      planar feature faces including floors                spec         6  got          6           [S1 2019 US p.1086]
+PASS      min X location                                       spec         0  got     0.0000  +-1e-05  [S1 2019 US p.1086]
+PASS      min Y location                                       spec    -2.996  got    -2.9960  +-0.002  [S1 2019 US p.1086]
+PASS      min Z location                                       spec    -2.996  got    -2.9960  +-0.002  [S1 2019 US p.1086]
+PASS      max X location                                       spec        34  got    34.0000  +-1e-05  [S1 2019 US p.1086]
+PASS      max Y location                                       spec     2.996  got     2.9960  +-0.002  [S1 2019 US p.1086]
+PASS      max Z location                                       spec     2.996  got     2.9960  +-0.002  [S1 2019 US p.1086]
+GAP       shaft size selected within g6 limits                 spec  midpoint  got          -           [S1 2019 US p.1086] Chosen midpoint is never checked as an exact target; D rows check the printed interval.
+GAP       omitted details and nongeometric catalog properties  spec  declared  got          -           [S1 2019 US p.1086] L spans the two inner groove walls; overall length is L + 2M. M runs from each end face to the inner groove wall and includes width m. Shaft uses the middle of the printed g6 limits. Groove d and m use their printed nominal values. Undimensioned end chamfers are omitted. Material and roughness are not checked; retaining rings are not included. Never checked.
+PASS      number of holes, counted on the page                 spec         0  got          0           [S1 p.1086] Annular retaining grooves are external recesses, not drilled holes.
+25/25 passed, 2 declared gaps (GAP rows: shown, not counted)

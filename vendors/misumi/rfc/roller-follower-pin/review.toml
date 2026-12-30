@@ -1,0 +1,24 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:3d715b9063015ba6a4404c6d359c19ac821f3e134cd18e0b275ff213f22a8307"
+method = "Inspected the local catalog drawings with pypdfium2 and recorded dimension endpoints, sides and hole counts before opening the generator folders; sealed those notes. Compared every data CSV cell by script with the separate sealed reading or explicit page-based derivations and metadata, and reread differing cells and correction rows on enlarged page images. Read the current recipes, code readers, checker sources, row maps and README against those features. Rechecked the page 1086 length endpoints on a larger rendering after the initial notes. Supplied PDF hashes match the cited editions. Nothing was built; no SolidCraft, geometric check, lint or test was run. Hole counts describe the page, not a measured solid."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Page 1086: all eight size rows match, including corrected D12 M=3 and T=4. Enlarged drawing rereading shows L runs between the two INNER groove walls, not between the end faces; it excludes both M end portions. The current recipe, reader length property, README and checker use overall L+2M. M ends at the inner wall and includes m, so end land is M-m. For D5 at L20 overall is24, inner walls2/22; D20 at L68 overall78, inner walls5/73. Two annular grooves, zero drilled holes. The chosen g6 midpoint is disclosed and is not an exact catalog target."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Page 1086: RFC is carbon steel with black oxide; RFCS is untreated stainless steel. Descriptive only."
+
+[[holes]]
+codes = "RFC(S)?[0-9]+-[0-9]+"
+holes = 0
+source = "S1"
+page = "1086"
+note = "Annular retaining grooves are external recesses, not drilled holes."

@@ -1,0 +1,29 @@
+[meta]
+clean_room = "Only the public SKF rolling bearings catalog was used. No vendor CAD, code or images are included."
+
+[[source]]
+id = "S1"
+sha256 = "65e0919bee24975b9563ca0d9adf721a9e7efcf6d0fa32c18b8d119d37b190b2"
+catalogue = "SKF Rolling bearings, PUB BU/P1 17000/1 EN, October 2018, product table 7.1"
+url = "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf"
+pages = "printed pp.614-617; PDF pages are printed pages plus 2"
+
+[[dimension]]
+id = 1
+item = "Offered designations and printed Fw, Ew, U; data/bearings.csv cites each row and continuation page"
+value = ""
+source = ["S1"]
+source_text = "printed product table and dimension drawing"
+page = "614-617"
+status = "published"
+note = "The recipe parameters map to these printed letters; omitted detail is listed in not_guaranteed."
+
+[[dimension]]
+id = 2
+item = "Fw and Ew are diameters under and over the rollers inside the assembly, not printed end-face openings. End-face openings are GAP rows. The needle rollers and cage are one annulus bounded by Fw, Ew and U (appearance, approximate). Roller count, pockets, cage details and operational clearance are omitted. The table prints no chamfer."
+value = ""
+source = ["S1"]
+source_text = "appearance choices and omissions"
+page = "614-617"
+status = "approximate"
+note = "Never checked as a catalog dimension."

@@ -1,0 +1,35 @@
+id = "skf.ir.inner-ring"
+name = "SKF Needle roller bearing inner rings IR"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "IR5X8X12"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Needle roller bearing inner rings IR"]
+keywords = ["rolling bearing", "catalog dimensions"]
+vendor = "SKF"
+
+[[declares.matches]]
+id = "ir-inner-ring"
+generator = "ir-inner-ring"
+pattern = '^(?P<series>IR)(?P<size> ?\d+X\d+X\d+(?:\.\d+)?(?:[ ./-]?IS1)?)$'
+flags = "i"
+confidence = "exact"
+params = { series = "{series}", size = "{size}" }
+examples = ["IR5X8X12"]
+negative_examples = ["IR8X12X10VGS"]
+
+[inputs]
+series = { choices = ["IR"] }
+
+[guarantee]
+not_guaranteed = [
+  "The outside raceway is a cylinder F over the full width with square ends. The shallow lead-ins drawn at both ends have no printed size and are omitted, as is the IS1 lubrication hole (appearance, approximate).",
+  "The printed minimum corner sizes r1,2 belong to the bore and are represented by straight 45 degree chamfers there; rounded corner shape and tolerances are not guaranteed. Unlisted clearance, heat treatment, tolerance and grease suffixes are refused. Load ratings, speeds, mass and abutment recommendations are not modeled or checked."
+]

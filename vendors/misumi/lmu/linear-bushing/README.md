@@ -35,6 +35,7 @@ long and housed bushings and the ball splines. The 2019 US catalog is the newest
 
 ## Changes
 
+- **0.1.3:** the printed masses are recorded in `data/masses.csv`, as evidence only. No part changed.
 - **0.1.2:** says that the printed end rounds r are not modeled. No part changed.
 - **0.1.1, changed:** codes with an L, G or H suffix (for example `LMU12L`) moved to `misumi.lb.linear-bushing`;
   the plain `LMU<d>` and `LMUW<d>` codes stay here and build unchanged.

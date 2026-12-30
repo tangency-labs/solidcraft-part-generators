@@ -1,0 +1,9 @@
+[[rows]]
+designs = ["nll-rail-shield"]
+data = "sizes.csv"
+key = "{key}"
+[rows.values]
+width = "width"
+height = "height"
+wall = "wall"
+lip = "lip"

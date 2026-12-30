@@ -1,0 +1,4 @@
+key,reason,source,page,status
+14-4T3,"two nuts are printed for model 14-4T3: a round flange of 48 mm with six holes (HIWIN S99TE22-2009 p.67) and a flange of 45 mm with two flats and four holes (p.97); the screw of p.97 is ordered with its lengths, such as R14-4T3-FSI-148-230-0.008",S1,67,published
+16-2.5T4,two nuts are printed for model 16-2.5T4: diameter 27 with the hole circle 34 (HIWIN S99TE22-2009 p.67) and diameter 25 with the hole circle 35 (p.128); near sizes are 16-2T3 and 16-5T4,S1,67,published
+16-2T4,"model 16-2T4 is not in the FSI nut table (HIWIN S99TE22-2009 p.67-69); it is printed only as a finished screw with machined ends (p.127), which is not made here; the near nut is 16-2T3",S1,127,published

@@ -1,0 +1,22 @@
+== HK50242RS
+PASS      closed bodies                                             spec      Main  got       Main           [S1 SKF catalog pp.622, 623]
+PASS      Assembly first face x=0                                   spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.622, 623]
+PASS      Assembly C overall width                                  spec        24  got    24.0000  +-0.005  [S1 SKF catalog pp.622, 623]
+PASS      Assembly outside envelope Y                               spec        58  got    58.0000  +-0.005  [S1 SKF catalog pp.622, 623]
+PASS      Assembly outside envelope Z                               spec        58  got    58.0000  +-0.005  [S1 SKF catalog pp.622, 623]
+PASS      Main: first face x=0                                      spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.622, 623]
+PASS      Main: C at last face                                      spec        24  got    24.0000  +-0.005  [S1 SKF catalog pp.622, 623]
+PASS      Main: radial envelope Y                                   spec        58  got    58.0000  +-0.005  [S1 SKF catalog pp.622, 623]
+PASS      Main: centered on axis Y                                  spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.622, 623]
+PASS      Main: radial envelope Z                                   spec        58  got    58.0000  +-0.005  [S1 SKF catalog pp.622, 623]
+PASS      Main: centered on axis Z                                  spec         0  got     0.0000  +-0.005  [S1 SKF catalog pp.622, 623]
+PASS      Main: Fw roller envelope diameter                         spec        50  got    50.0000  +-0.005  [S1 SKF catalog pp.622, 623] roller envelope; axial position is not printed
+PASS      Main: D outside, first end of chamfer                     spec        58  got    58.0000  +-0.005  [S1 SKF catalog pp.622, 623] circle at x=0.8
+PASS      Main: r (printed minimum) cup outside corner, first face  spec      56.4  got    56.4000  +-0.005  [S1 SKF catalog pp.622, 623] circle at x=0
+PASS      Main: D outside, last end of chamfer                      spec        58  got    58.0000  +-0.005  [S1 SKF catalog pp.622, 623] circle at x=23.2
+PASS      Main: r (printed minimum) cup outside corner, last face   spec      56.4  got    56.4000  +-0.005  [S1 SKF catalog pp.622, 623] circle at x=24
+GAP       Main: extra profile circles                               spec not printed  got          -           [S1 SKF catalog pp.622, 623] The catalog does not specify a complete profile-circle inventory; never checked.
+GAP       End-face openings                                         spec not printed  got          -           [S1 SKF catalog pp.622, 623] Roller envelope diameters do not specify end-face openings; cup lips and cage end profiles are not dimensioned.
+GAP       Appearance and omitted details                            spec not printed  got          -           [S1 SKF catalog pp.622, 623] Cup lips, needles, cage, seals, raceways and lubrication holes; annular appearance only. Straight chamfers at the printed minimum; actual corner shape, size and tolerance are not checked.
+GAP       number of holes, counted on the page                      spec         1  got          -           [S1 p.618,620,622] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+16/16 passed, 4 declared gaps (GAP rows: shown, not counted)

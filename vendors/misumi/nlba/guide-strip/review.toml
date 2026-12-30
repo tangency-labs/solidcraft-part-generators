@@ -1,0 +1,19 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog AI reviewer"
+author = "Original generator contributor"
+date = "2026-12-26"
+commit = "f6a8b10bc451cacbe2b8a8d501f7a4512af2d0eb"
+sources_hash = "sha256:fec073927c6fa096dc51f52cd9d4040aacd9b46d433ea147ab1b9f4224c28b6d"
+method = "Read local PDF drawings rendered with pypdfium2 and recorded dimension endpoints and sides for all families before opening any generator folder; sealed those endpoint notes with SHA-256. Compared every data CSV cell by script with the supplied sealed independent reading where represented, explicitly distinguishing code metadata, declared appearance choices and derived values from printed dimensions. Reread changed rows and source claims on the local page images, then statically traced the recipe, Rhai reader, Python reader, checker and row map. Compared mapped configuration values and reader-table projections by a separate script. Nothing was built or measured in SolidCraft; no geometry check, lint or test suite was run. Hole entries are catalog readings, not measured hole lists. No person review is asserted."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "All 26 T/W pairs and L100-1800 step1 with +/-1 limits equal the sealed p.1202 reading. The recipe maps L to X, W to Y and T to Z and has six square faces with no holes. The neighboring NLBB/NLBBF counterbores and corner alterations are not transferred to NLBA. No unprinted geometric size is required by this sharp rectangular representation."
+
+[[holes]]
+codes = "NLBA(?:3|5|8|10|15|20)-[0-9]+-[0-9]+"
+holes = 0
+source = "S1"
+page = "1202"
+note = "The NLBA no-hole drawing has no drilled holes or recesses. Neighboring NLBB counterbores do not apply."

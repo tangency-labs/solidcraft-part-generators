@@ -1,0 +1,9 @@
+XJP25
+XJP36
+XJP40
+!XJP24.8  # nonlisted combination, malformed size, or unprinted suffix
+!XJP30  # nonlisted combination, malformed size, or unprinted suffix
+!XJP36-R  # nonlisted combination, malformed size, or unprinted suffix
+!XJPA  # nonlisted combination, malformed size, or unprinted suffix
+!XJP3  # nonlisted combination, malformed size, or unprinted suffix
+!XJP040  # nonlisted combination, malformed size, or unprinted suffix

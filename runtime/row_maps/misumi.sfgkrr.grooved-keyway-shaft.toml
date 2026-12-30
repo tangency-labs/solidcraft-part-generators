@@ -1,0 +1,14 @@
+[[rows]]
+designs = ["sfgkrr-shaft"]
+data = "sizes.csv"
+key = "{key}"
+[rows.join.groove]
+data = "grooves.csv"
+key = "{key}"
+[rows.values]
+shaft_d = "D + (D_lower + D_upper) / 2"
+slot_b = "b + (b_lower + b_upper) / 2"
+slot_t = "t"
+root_r = "(r_min + r_max) / 2"
+groove_d = "groove.groove_d"
+groove_m = "groove.groove_m"

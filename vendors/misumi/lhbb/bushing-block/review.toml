@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
 reviewer = "Second independent catalog AI reviewer"
 author = "Original generator contributor"
-date = "2026-12-22"
-commit = "67960d2921ea5596351468a45188f546d71f71dc"
-sources_hash = "sha256:8306da0f494068509781db220929e29654c153e354502b7fa33539ec27d9d12c"
-method = "First reading at 838cc690 (rows 1-14). Second reading by another reader, only of what changed since 9114b771: rendered p.400 (_001) and p.375, sha256 equal to sources.toml, before reading data/ or the writer's text; read the Part Number column of the p.375 single table and the M, d, ell, h and H1 cells with their merged spans, then ran the recipe by calculation for all 50 offered codes against that transcription. No geometry was built."
+date = "2026-12-28"
+commit = "36c78b822eae946216efd1e75c5fdab9068730da"
+sources_hash = "sha256:128daca49ac3ded8d675ca363e0cfa5c0487d2435cc945eba11536c27fadff91"
+method = "First reading at 838cc690 (rows 1-14). Second reading by another reader, only of what changed since 9114b771: rendered p.400 (_001) and p.375, sha256 equal to sources.toml, before reading data/ or the writer's text; read the Part Number column of the p.375 single table and the M, d, ell, h and H1 cells with their merged spans, then ran the recipe by calculation for all 50 offered codes against that transcription. No geometry was built. Addition of 2026-12-28: the 24 rows of data/masses.csv read against the printed mass column of p.400 by another reader than their writer, all agree; the rest of data/ and sources.toml is unchanged since the reading above."
 
 [[row]]
 id = 1

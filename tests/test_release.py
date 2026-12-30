@@ -368,6 +368,115 @@ def build_design(pkg, force=False):
         self.assertEqual(sample([5], 3), [5])
         self.assertEqual(sample([], 1), [])
 
+    PACKS = '''[[pack]]
+id = "first"
+name = "First makers"
+series = ["v/s"]
+[[pack]]
+id = "rest"
+name = "The rest"
+vendors = ["w"]
+'''
+
+    def two_vendors(self):
+        """Two makers with a generator package each, split over two packs."""
+        import shutil
+        self.package_fixture()
+        other = self.root / "vendors/w/s/g"
+        shutil.copytree(self.root / self.d, other)
+        for f in other.rglob("*"):
+            if f.is_file() and f.suffix in (".toml", ".json"):
+                f.write_text(f.read_text().replace("v.s.g", "w.s.g").replace("ab-part", "cd-part").replace("AB-{n", "CD-{n"))
+        for f in list((other / "parametric/ab-part").iterdir()):
+            f.rename(f.with_name(f.name.replace("ab-part", "cd-part")))
+        (other / "parametric/ab-part").rename(other / "parametric/cd-part")
+        codes = self.root / self.d / "codes.txt"
+        codes.write_text(codes.read_text().rstrip("\n") + "\nAB-2\nAB-3\n")
+        for n in (2, 3):
+            write(self.root, f"{self.d}/checks/0.57.0/AB-{n}.txt", "PASS  length\n1/1 passed\n")
+        write(self.root, "release-packs.toml", self.PACKS)
+        gen = self.root / "runtime/model.py"
+        gen.write_text(gen.read_text().replace("return path, None", 'return path, {"design": "ab-part" if g.id == "v.s.g" else "cd-part"}'))
+
+    def test_packs_hold_the_parts_and_the_library_the_packages(self):
+        self.two_vendors()
+        for args in ((), ("--pack", "first"), ("--pack", "rest")):
+            r = self.run_(*args)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        names = {}
+        for f in ("parts-2.3.4", "catalog-parts-first-2.3.4", "catalog-parts-rest-2.3.4"):
+            with zipfile.ZipFile(self.root / f"dist/{f}.zip") as z:
+                names[f] = {n for n in z.namelist() if not n.endswith("/")}
+        library = names["parts-2.3.4"]
+        parts = {n for n in library if n.endswith((".sc", ".step")) and not n.startswith("Catalog/Generators/")}
+        self.assertEqual({n.split("/")[1] for n in parts}, {"V", "W"})
+        self.assertEqual(len(parts), 2, "one design of each family, no STEP file")
+        self.assertIn("Catalog/V/S g/AB-2.sc", parts)
+        self.assertLessEqual({"Catalog/Generators/ab-part/ab-part.sc", "Catalog/Generators/cd-part/cd-part.sc"}, library)
+        self.assertEqual(names["catalog-parts-first-2.3.4"], {"Catalog/README first.md", "Catalog/LICENSE", "Catalog/V/S g/README.md",
+                                                              *(f"Catalog/V/S g/AB-{n}.{ext}" for n in (1, 2, 3) for ext in ("sc", "step"))})
+        self.assertEqual({n.split("/")[1] for n in names["catalog-parts-rest-2.3.4"]}, {"README rest.md", "LICENSE", "W"})
+        self.assertEqual(self.manifest()["release"]["asset"], "parts-2.3.4.zip")        # a pack writes no listing
+        r = self.run_("--summary", "dist")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual(r.stdout.count("| catalog-parts-"), 2)
+        report = self.root / "dist/parts-2.3.4.zip.report.json"
+        report.write_text(report.read_text().replace('"cd-part"', '"another"'))
+        (self.root / "dist/catalog-parts-first-2.3.4.zip").unlink()
+        r = self.run_("--summary", "dist")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("REFUSED  missing: catalog-parts-first-2.3.4.zip", r.stdout)
+        self.assertIn("REFUSED  catalog-parts-rest-2.3.4.zip: w.s.g parts were made by package cd-part", r.stdout)
+
+    def test_packs_that_miss_or_repeat_a_family_are_refused(self):
+        self.two_vendors()
+        more = '[[pack]]\nid = "more"\nname = "More"\n'
+        for text, why in ((self.PACKS.replace('"w"', '"x"'), "w.s.g is in no pack"),
+                          (self.PACKS.replace('"w"', '"w", "x"'), "no such vendor or series folder: x"),
+                          (self.PACKS + more + 'series = ["v/s"]\n', "v/s is in first and in more"),
+                          (self.PACKS + more, "pack more takes nothing")):
+            with self.subTest(why=why):
+                write(self.root, "release-packs.toml", text)
+                r = self.run_("--packs")
+                self.assertEqual(r.returncode, 1, r.stdout)
+                self.assertIn(why, r.stderr)
+        write(self.root, "release-packs.toml", self.PACKS)
+        self.assertIn("has no pack 'none'", self.run_("--pack", "none").stderr)
+
+    def test_zips_solidcraft_would_not_take_are_refused(self):
+        self.two_vendors()
+        limits = self.root / "runtime/release_packs.py"
+        text = limits.read_text()
+        for old, new, args, why in (("MAX_PACKAGES = 256", "MAX_PACKAGES = 1", (), "2 generator packages; SolidCraft lists 1 "),
+                                    ("MAX_ENTRIES = 20_000", "MAX_ENTRIES = 7", ("--pack", "first"), "12 entries; SolidCraft installs a library of at most 7"),
+                                    ("MAX_UNPACKED = 4 * 1024**3", "MAX_UNPACKED = 9", ("--pack", "first"), "bytes unpacked; SolidCraft installs at most 9")):
+            with self.subTest(why=why):
+                self.assertIn(old, text)
+                limits.write_text(text.replace(old, new))
+                r = self.run_(*args)
+                self.assertEqual(r.returncode, 1, r.stdout)
+                self.assertIn(why, r.stderr)
+                self.assertFalse(list((self.root / "dist").glob("*.zip")))
+
+    def test_a_rehearsal_packs_too_many_packages_and_the_summary_refuses_them(self):
+        self.two_vendors()
+        limits = self.root / "runtime/release_packs.py"
+        limits.write_text(limits.read_text().replace("MAX_PACKAGES = 256", "MAX_PACKAGES = 1"))
+        for args in (("--rehearsal",), ("--pack", "first"), ("--pack", "rest")):
+            r = self.run_(*args)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        r = self.run_("--summary", "dist")
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("REFUSED  parts-2.3.4.zip: 2 generator packages; SolidCraft lists 1 ", r.stdout)
+        self.assertEqual(r.stdout.count("| catalog-parts-"), 2)
+
+    def test_every_family_of_this_repository_is_in_one_pack(self):
+        r = run_tool(toolrepo.REPO, "release", "--packs")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for p in json.loads(r.stdout):
+            # two files per code; a folder with its note and picture per family
+            self.assertLess(2 * p["codes"] + 3 * p["generators"] + 20, 20_000, p["id"])
+
     def test_jobs_below_one_is_refused(self):
         self.assertEqual(self.run_("--jobs", "0").returncode, 2)
 

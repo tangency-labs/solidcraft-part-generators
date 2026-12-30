@@ -1,0 +1,25 @@
+RFS5-30
+RFS6-30
+RFS8-30
+RFS10-30
+RFS12-30
+RFS15-30
+RFS17-30
+RFS20-30
+RFSS5-30
+RFSS6-30
+RFSS8-30
+RFSS10-30
+RFSS12-30
+RFSS15-30
+RFSS17-30
+RFSS20-30
+!RFS5-19  # Not an offered size, whole-millimeter value or supported option
+!RFS5-45  # Not an offered size, whole-millimeter value or supported option
+!RFS5-20.5  # Not an offered size, whole-millimeter value or supported option
+!RFS5-A  # Not an offered size, whole-millimeter value or supported option
+!RFS5-0  # Not an offered size, whole-millimeter value or supported option
+!RFS5-000  # Not an offered size, whole-millimeter value or supported option
+!RFS5-9999999999999999999  # Not an offered size, whole-millimeter value or supported option
+!RFS5-30-ZZ  # Not an offered size, whole-millimeter value or supported option
+!RFS99-30  # Not an offered size, whole-millimeter value or supported option

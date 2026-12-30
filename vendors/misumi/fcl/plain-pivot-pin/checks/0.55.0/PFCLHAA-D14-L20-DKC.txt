@@ -1,0 +1,16 @@
+== PFCLHAA-D14-L20-DKC
+PASS      one closed part                                      spec         1  got          1           [S1 2019 US p.951]
+PASS      left end D                                           spec        14  got    14.0000  +-1e-05  [S1 2019 US p.951] circular rim at X=0; diameter
+PASS      left end plane                                       spec         0  got     0.0000  +-1e-05  [S1 2019 US p.951] flat face in this feature region
+PASS      right end D                                          spec        14  got    14.0000  +-1e-05  [S1 2019 US p.951] circular rim at X=20; diameter
+PASS      right end plane                                      spec        20  got    20.0000  +-1e-05  [S1 2019 US p.951] flat face in this feature region
+PASS      planar feature faces including floors                spec         2  got          2           [S1 2019 US p.951]
+PASS      min X location                                       spec         0  got     0.0000  +-1e-05  [S1 2019 US p.951]
+PASS      min Y location                                       spec        -7  got    -7.0000  +-1e-05  [S1 2019 US p.951]
+PASS      min Z location                                       spec        -7  got    -7.0000  +-1e-05  [S1 2019 US p.951]
+PASS      max X location                                       spec        20  got    20.0000  +-1e-05  [S1 2019 US p.951]
+PASS      max Y location                                       spec         7  got     7.0000  +-1e-05  [S1 2019 US p.951]
+PASS      max Z location                                       spec         7  got     7.0000  +-1e-05  [S1 2019 US p.951]
+GAP       omitted details and nongeometric catalog properties  spec  declared  got          -           [S1 2019 US p.951] Only AA pins with DKC (h6) are offered; base g6 pins and ends B through H are not modeled. Optional centering holes, identification grooves and unspecified edge breaks are omitted. Nominal D is permitted by h6; its numeric tolerance band, roughness, hardness and finish are not checked. Never checked.
+GAP       number of holes, counted on the page                 spec         0  got          -           [S1 p.950-951] SolidCraft 0.55.0 does not list holes reliably; compared from 0.57.0 on
+12/12 passed, 2 declared gaps (GAP rows: shown, not counted)

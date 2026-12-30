@@ -1,0 +1,4 @@
+key,name,material,surface,hardness,temperature,page
+BVGH,90 degree V-guide wheel,52100 bearing steel,none printed,60 to 62 HRC min.,0 to 100 C,724
+BVGHS,90 degree V-guide wheel,440C stainless steel equivalent,none printed,58 to 60 HRC min.,0 to 100 C,724
+BVGHT,90 degree V-guide wheel,440C stainless steel equivalent,none printed,58 to 60 HRC min.,-30 to 260 C,724

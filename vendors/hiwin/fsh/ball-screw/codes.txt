@@ -1,0 +1,57 @@
+# The nut alone, one code for every printed size that is offered this way.
+R20-20S4-FSH
+R25-25S2-FSH
+R25-25S4-FSH
+R32-32S2-FSH
+R40-40S2-FSH
+R40-40S4-FSH
+R50-50S2-FSH
+R50-50S4-FSH
+# On a shaft: the longest one of each diameter and a short one.
+R20-20S4-FSH-1600-1700-0.018
+R20-20S4-FSH-58-95-0.018
+R25-25S4-FSH-1700-1800-0.008
+R25-25S2-FSH-67-104-0.018
+R32-32S2-FSH-1100-1200-0.0035
+R32-32S2-FSH-85-122-0.018
+R40-40S4-FSH-3900-4000-0.023
+R40-40S2-FSH-102-139-0.018
+R50-50S4-FSH-4400-4500-0.012
+R50-50S2-FSH-125-162-0.018
+R32-32S2-FSH-800-1000-0.018
+R32-32S2-FSH-250-350-0.018
+1R32-32S2-FSH-800-1000-0.018
+1R32-32S2-FSH
+# Refused, with the reason both readers give.
+!R32-7T4-FSH  # R32-7T4-FSH: model 32-7T4 is not in the FSH table (HIWIN S99TE22-2009 p.86); offered for diameter 32: 32-32S2
+!R40-10X9-FSH  # R40-10X9-FSH: model 40-10X9 is not in the FSH table (HIWIN S99TE22-2009 p.86); offered for diameter 40: 40-40S2, 40-40S4
+!R32-32S2-FSH-1000  # R32-32S2-FSH-1000: after FSH the code has <thread length>-<total length>-<accuracy>, such as R32-32S2-FSH-800-1000-0.018, or nothing for the nut alone (HIWIN S99TE22-2009 p.39)
+!R32-32S2-FSH-800-1000  # R32-32S2-FSH-800-1000: after FSH the code has <thread length>-<total length>-<accuracy>, such as R32-32S2-FSH-800-1000-0.018, or nothing for the nut alone (HIWIN S99TE22-2009 p.39)
+!R32-32S2-FSH-800-1000-0.018-X  # R32-32S2-FSH-800-1000-0.018-X: after FSH the code has <thread length>-<total length>-<accuracy>, such as R32-32S2-FSH-800-1000-0.018, or nothing for the nut alone (HIWIN S99TE22-2009 p.39)
+!R32-32S2-FSH-800.5-1000-0.018  # R32-32S2-FSH-800.5-1000-0.018: thread length 800.5 is not a whole number of millimeters from 1 to 99999 (HIWIN S99TE22-2009 p.39)
+!R32-32S2-FSH-800-0-0.018  # R32-32S2-FSH-800-0-0.018: total length 0 is not a whole number of millimeters from 1 to 99999 (HIWIN S99TE22-2009 p.39)
+!R32-32S2-FSH-800-1000-0.050  # R32-32S2-FSH-800-1000-0.050: accuracy 0.050 is not offered (HIWIN S99TE22-2009 p.15); offered: 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023
+!R32-32S2-FSH-800-1000-0.01  # R32-32S2-FSH-800-1000-0.01: accuracy 0.01 is not offered (HIWIN S99TE22-2009 p.15); offered: 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023
+!R32-32S2-FSH-800-1000-C5  # R32-32S2-FSH-800-1000-C5: accuracy C5 is not offered (HIWIN S99TE22-2009 p.15); offered: 0.0035, 0.005, 0.006, 0.008, 0.012, 0.018, 0.023
+!R32-32S2-FSH-1001-1000-0.018  # R32-32S2-FSH-1001-1000-0.018: thread length 1001 mm is longer than total length 1000 mm (HIWIN S99TE22-2009 p.39)
+!R32-32S2-FSH-84-1000-0.018  # R32-32S2-FSH-84-1000-0.018: thread length 84 mm is shorter than the nut, 85 mm (HIWIN S99TE22-2009 p.86)
+!R32-32S2-FSH-800-1201-0.0035  # R32-32S2-FSH-800-1201-0.0035: total length 1201 mm is above 1200 mm, the longest shaft of diameter 32 at 0.0035, grade C0 (HIWIN S99TE22-2009 p.36)
+!R32-32S2-FSH-800-3001-0.018  # R32-32S2-FSH-800-3001-0.018: total length 3001 mm is above 3000 mm, the longest shaft of diameter 32 at 0.018, grade C5 (HIWIN S99TE22-2009 p.36)
+!R32-32S2-FSH-800-1000-0.018-D  # R32-32S2-FSH-800-1000-0.018-D: D, biaxial movement, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-32S2-FSH-800-1000-0.018
+!R32-32S2-FSH-800-1000-0.018-M  # R32-32S2-FSH-800-1000-0.018-M: M, stainless steel, upon request, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-32S2-FSH-800-1000-0.018
+!R32-32S2-FSH-800-1000-0.018-H  # R32-32S2-FSH-800-1000-0.018-H: H, hollow shaft, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-32S2-FSH-800-1000-0.018
+!R32-32S2-FSH-800-1000-0.018-L  # R32-32S2-FSH-800-1000-0.018-L: L, heavy load type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-32S2-FSH-800-1000-0.018
+!R32-32S2-FSH-800-1000-0.018-DIN  # R32-32S2-FSH-800-1000-0.018-DIN: DIN, DIN 69051 type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-32S2-FSH-800-1000-0.018
+!R32-32S2-FSH-800-1000-0.018-E2  # R32-32S2-FSH-800-1000-0.018-E2: E2, self-lubrication, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-32S2-FSH-800-1000-0.018
+!R32-32S2-FSH-800-1000-0.018-R1  # R32-32S2-FSH-800-1000-0.018-R1: R1, rotating nut, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-32S2-FSH-800-1000-0.018
+!R32-32S2-FSH-800-1000-0.018-C1  # R32-32S2-FSH-800-1000-0.018-C1: C1, cool type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-32S2-FSH-800-1000-0.018
+!R32-32S2-FSH-800-1000-0.018-C2  # R32-32S2-FSH-800-1000-0.018-C2: C2, cool type, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-32S2-FSH-800-1000-0.018
+!R32-32S2-FSH-800-1000-0.018-Q1  # R32-32S2-FSH-800-1000-0.018-Q1: Q1, ball spacers, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-32S2-FSH-800-1000-0.018
+!R32-32S2-FSH-M  # R32-32S2-FSH-M: M, stainless steel, upon request, is printed (HIWIN S99TE22-2009 p.39) but not modeled; without it: R32-32S2-FSH
+!R15-20S1-FSH-186-271-0.018  # R15-20S1-FSH-186-271-0.018: two nuts are printed for model 15-20S1: a round flange of 55 mm with two flats 36 apart (HIWIN S99TE22-2009 p.86) and a flange 36 wide and 50 high in the finished screw with machined ends of the same code (p.145)
+!R16-16T3-FSH  # R16-16T3-FSH: model 16-16T3 is not in the FSH table (HIWIN S99TE22-2009 p.86); offered for diameter 16: none
+!R15-20S1-FSH  # R15-20S1-FSH: two nuts are printed for model 15-20S1: a round flange of 55 mm with two flats 36 apart (HIWIN S99TE22-2009 p.86) and a flange 36 wide and 50 high in the finished screw with machined ends of the same code (p.145)
+!R16-16S2-FSH  # R16-16S2-FSH: two nuts are printed for model 16-16S2: diameter 32 with flange 53 and diameter 33 with flange 58 (HIWIN S99TE22-2009 p.86)
+!R16-16S4-FSH  # R16-16S4-FSH: two nuts are printed for model 16-16S4: diameter 32 with flange 53 and diameter 33 with flange 58 (HIWIN S99TE22-2009 p.86)
+!R20-20S2-FSH  # R20-20S2-FSH: two nuts are printed for model 20-20S2: diameter 39 with length 48 and diameter 38 with length 58 (HIWIN S99TE22-2009 p.86); the near model is 20-20S4
+!R32-32S4-FSH  # R32-32S4-FSH: the flange diameter F and the hole circle E are both printed as 74 for model 32-32S4 (HIWIN S99TE22-2009 p.86), so its bolt holes would cut through the rim; the near model is 32-32S2

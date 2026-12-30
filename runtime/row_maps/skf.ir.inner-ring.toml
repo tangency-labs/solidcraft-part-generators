@@ -1,0 +1,10 @@
+[[rows]]
+designs = ["ir-inner-ring"]
+data = "bearings.csv"
+key = '{replace(key, ".", "p")}'
+codes = ["{key}"]
+[rows.values]
+bore_d = "d"
+outer_d = "F"
+width_b = "B"
+corner_r = "r"

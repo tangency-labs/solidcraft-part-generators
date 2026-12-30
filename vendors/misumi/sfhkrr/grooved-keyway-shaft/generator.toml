@@ -1,0 +1,35 @@
+id = "misumi.sfhkrr.grooved-keyway-shaft"
+name = "MISUMI SFHKRR h7 grooved keyway shafts"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "SFHKRR20-200-F10-S15-KA30-A50"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Rotary shaft", "Keyway shaft", "h7"]
+keywords = ["rotary shaft", "closed keyway", "retaining groove"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "sfhkrr-shaft"
+generator = "sfhkrr-shaft"
+pattern = '^(NSFHKRR|PSFHKRR|SSFHKRR|SFHKRR)A?[0-9]{1,2}-.*$'
+flags = "i"
+confidence = "exact"
+examples = ["SFHKRR20-200-F10-S15-KA30-A50"]
+negative_examples = ["OTHER20-200", "SFHKRR20"]
+
+[inputs]
+part_type = { choices = ["SFHKRR", "NSFHKRR", "PSFHKRR", "SSFHKRR"] }
+
+[guarantee]
+not_guaranteed = [
+ "One closed keyway only, on +Z. Extra keyways, end-open keyways, alterations and supplied retaining rings are refused.",
+ "The shaft diameter and keyway width are modeled at the middle of the printed limits; keyway depth is nominal. Root radius is chosen at the middle of its printed interval (chosen value, GAP; never checked as an exact dimension).",
+ "Material, finish, roughness and manufacturing accuracy are not geometry checks. No mass is inferred."
+]
