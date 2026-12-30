@@ -216,8 +216,10 @@ def plate_rows(rows, part, boxes, faces, threads):
     screws = [(f['cylinder'], f['centroid']) for f in pf if f.get('cylinder') and f.get('centroid') and abs(f['cylinder']['axis'][1]) > .999999]
     tapped = [(c['origin'], m) for c, m in screws if c['radius'] < M6/2]     # any tap drill
     clear = [(c['origin'], m) for c, m in screws if c['radius'] > M6/2]
-    rows.eq('clamp screw tapped on the right (+Y)', 1, int(any(m[1] > 0 for o, m in tapped) and not any(m[1] < 0 for o, m in tapped)), source)
-    rows.eq('clamp screw clearance on the left (-Y)', 1, int(any(m[1] < 0 for o, m in clear) and not any(m[1] > 0 for o, m in clear)), source)
+    for name, found, way in (('clamp screw tapped on the right (+Y)', tapped, 1), ('clamp screw clearance on the left (-Y)', clear, -1)):
+        right = any(way*m[1] > 0 for o, m in found) and not any(way*m[1] < 0 for o, m in found)
+        rows.rows.append((GAP if right else False, name, 'yes', 'yes' if right else 'no', '', source,
+                          'the page draws the same lines on both sides of the slit and its M6 points at the right: our reading, not a catalog value'))
     clamp_thread_row(rows, part, threads, width, num(plate, 'slot_w'), h + up, source)
     rows.num('clamp screw above the shaft axis', up, worst([o[2] - h for o, m in tapped + clear], up), TOL, source)
     radius, gap = num(plate, 'notch_r'), float(plate['notch_gap'] or unit['X'])

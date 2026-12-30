@@ -44,7 +44,7 @@ not_guaranteed = [
   "The place of the bearings in the fixed unit (from l in from the lead screw face) is read from the drawing; the threaded retaining cap in front of them, with its bore and four face holes, and its recess are not modeled",
   "The bore behind the bearings (0.76 V), the nut recess diameter in the stop plate, the clamp screw position along the shaft, its clearance half, the indicator pin hole diameter and the M6 tap drill are approximate, not printed",
   "The bearing nut is a plain ring (appearance, approximate): its thread, spanner flats, set screw and set screw hole are not modeled. Clamp lever, cap screws, thread protector, retaining rings and their grooves, and the position indicator are not modeled",
-  "The length of the M6 clamp screw thread in the stop plate is worked out from the catalog drawing and is not printed as a value: the thread is drawn from the side face to the slit, so (52 - 2) / 2 = 25 on the large plate (LP) and (33 - 2) / 2 = 15.5 on the others",
+  "The length of the M6 clamp screw thread in the stop plate is worked out from the catalog drawing and is not printed as a value: the thread lines reach from the side face to the slit, so (52 - 2) / 2 = 25 on the large plate (LP) and (33 - 2) / 2 = 15.5 on the others. The page draws the same lines on both sides of the slit; that only the side the M6 points at is tapped, and the other is a clearance hole, is our reading of how the clamp works",
   "The cross relief cut behind the clamp of the stop plate is not drawn",
   "The clamp lever collar that the Q8 sets do not include (p.822 note) and the lever itself are not modeled",
   "The distance between the fixed and the support side in a -SET code is not a catalog value",
