@@ -12,7 +12,7 @@ on:
         default: ""
       sc_ver:
         description: "SolidCraft release"
-        default: "0.78.0"
+        default: "0.79.0"
 jobs:
   held:
     name: saved parts ${{ matrix.shard }}
